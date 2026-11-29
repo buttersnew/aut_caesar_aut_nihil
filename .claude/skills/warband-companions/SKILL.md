@@ -33,11 +33,11 @@ Every companion requires all of the following to be set in `initialize_npcs`:
 
 **Slots to set (via `troop_set_slot`):**
 - `slot_troop_morality_type` — primary morality (`tmt_*` constant or 0 if unset)
-- `slot_troop_morality_value` — strength of primary morality (1–4)
+- `slot_troop_morality_value` — strength of primary morality (1–4; negative = the companion *approves* of that type instead of objecting)
 - `slot_troop_2ary_morality_type` — secondary morality, or -1 to disable it; must differ from the primary, which is checked first
 - `slot_troop_2ary_morality_value` — strength, or 0 if the type is -1
 
-**Disabling a morality:** set the *type* to -1 and the value to 0. The companion then neither complains about nor approves of an action. Do not use -1 as the *value* for this: the current scripts treat a negative value with a valid type as approval. Some existing companions have such values ("Anti-..." in the overview); do not copy or change them unless asked.
+**Disabling a morality:** set the *type* to -1 and the value to 0. The companion then neither complains about nor approves of an action. Do not use -1 as the *value* for this: a negative value with a valid type means approval, and the companion's speech must then be an approval line ("Pro-..." in the overview), not a complaint. Approval companions: npc1, npc3, npc4, npc14, npc16, npc34, npc36 (secondary slots only).
 - `slot_troop_personalityclash_object` — troop they hate (or -1)
 - `slot_troop_personalityclash2_object` — second hate (or -1)
 - `slot_troop_personalitymatch_object` — troop they like (or -1)

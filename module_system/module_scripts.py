@@ -32468,7 +32468,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc36", slot_troop_renown, 150),
 
     (troop_set_slot, "trp_npc37", slot_troop_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc37", slot_troop_morality_value, -1),
+    (troop_set_slot, "trp_npc37", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc37", slot_troop_personalityclash_object, "trp_npc27"), #
@@ -32485,9 +32485,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc37", slot_troop_renown, 50),
 
     (troop_set_slot, "trp_npc38", slot_troop_morality_type, tmt_egalitarian),
-    (troop_set_slot, "trp_npc38", slot_troop_morality_value, -1),
+    (troop_set_slot, "trp_npc38", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_value, 1),
+    (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_value, -1), #negative = approves of aristocratic actions, matching his approval speech
     (troop_set_slot, "trp_npc38", slot_troop_personalityclash_object, "trp_npc36"), #
     (troop_set_slot, "trp_npc38", slot_troop_personalityclash2_object, "trp_npc34"), #
     (troop_set_slot, "trp_npc38", slot_troop_personalitymatch_object, "trp_npc37"), #
@@ -32518,9 +32518,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_mathildiz", slot_troop_age, 20),
 
     (troop_set_slot, "trp_npc40", slot_troop_morality_type, tmt_aristocratic), #
-    (troop_set_slot, "trp_npc40", slot_troop_morality_value, -1),
+    (troop_set_slot, "trp_npc40", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_type, tmt_egalitarian),
-    (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_value, -1),
+    (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_value, 2),
     (troop_set_slot, "trp_npc40", slot_troop_personalityclash_object, "trp_npc28"), #
     (troop_set_slot, "trp_npc40", slot_troop_personalityclash2_object, "trp_npc34"), #
     (troop_set_slot, "trp_npc40", slot_troop_personalitymatch_object, "trp_npc18"), #
