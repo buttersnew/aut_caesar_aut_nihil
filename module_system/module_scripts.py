@@ -32484,10 +32484,10 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc37", slot_troop_culture, "fac_culture_judean"),#judean
     (troop_set_slot, "trp_npc37", slot_troop_renown, 50),
 
-    (troop_set_slot, "trp_npc38", slot_troop_morality_type, tmt_egalitarian),
+    (troop_set_slot, "trp_npc38", slot_troop_morality_type, tmt_casualties),
     (troop_set_slot, "trp_npc38", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_value, -1), #negative = approves of aristocratic actions, matching his approval speech
+    (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_value, -1), #negative = approves of actions that violate aristocratic morality, matching his approval speech
     (troop_set_slot, "trp_npc38", slot_troop_personalityclash_object, "trp_npc36"), #
     (troop_set_slot, "trp_npc38", slot_troop_personalityclash2_object, "trp_npc34"), #
     (troop_set_slot, "trp_npc38", slot_troop_personalitymatch_object, "trp_npc37"), #
@@ -32689,13 +32689,12 @@ scripts = scripts_hardcoded + [
                 (try_end),
             (try_end),
         (try_end),
+    (try_end),
 
-        (try_begin),
-            (gt, "$npc_with_grievance", 0),
-            (eq, "$npc_praise_not_complaint", 0),
-            (str_store_troop_name, 4, "$npc_with_grievance"),
-            (display_message, "@{s4} looks upset.", message_alert),
-        (try_end),
+    (try_begin),
+        (ge, ":grievance_minimum", 0), # a complaint was raised by this action
+        (str_store_troop_name, s4, "$npc_with_grievance"),
+        (display_message, "@{s4} looks upset.", message_alert),
     (try_end),
 ]),
 

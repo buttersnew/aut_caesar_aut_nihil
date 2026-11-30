@@ -14,7 +14,7 @@ When `compile.py` fails or warns, diagnose with these common causes:
 3. **`undeclared identifiers found in module source: ...` / `illegal string parameter ...: no matching variable or identifier`**
    - Referenced entity ID (e.g., `"trp_my_troop"`) does not exist in the corresponding `module_*.py`, or has the wrong prefix (`p_` vs `pt_`, `mnu_` vs `str_`).
    - Verify the spelling and that the entry exists.
-   - Quoted identifiers (`"trp_npc1"`) resolve from the `module_*.py` files in a single run. **Unquoted** ones (`trp_npc1`, e.g. in `module_constants.py`) come from `IDs/ID_*.py`, written by the **previous** compile. After adding, removing, or reordering entries, compile twice, or constants such as `number_of_companions` are exported with stale values. A new unquoted identifier raises `NameError` until a compile has written its ID.
+   - Quoted identifiers (`"trp_example"`) resolve from the `module_*.py` files in a single run. **Unquoted** ones (`trp_example`, e.g. in `module_constants.py`) come from `IDs/ID_*.py`, written by the **previous** compile. After adding, removing, or reordering entries, compile twice, or constants such as `number_of_companions` are exported with stale values. A new unquoted identifier raises `NameError` until a compile has written its ID.
 
 4. **Error: `unassigned local variable ... used by operation ...`**
    - The variable is read before any operation assigns to it in the current block. Initialize `(assign, ":foo", 0),` near the top of the block or before the `try_begin` branch.

@@ -718,8 +718,8 @@ strings = [
   ("rob_caravan", "rob a merchant caravan"), # possibly remove
   ("sell_slavery", "sell people into slavery"),
 
-  ("flog_slave", "senselessly flogging and torturing slaves"),
-  ("kill_slave", "senselessly murdering slaves"),
+  ("flog_slave", "flog and torture slaves senselessly"),
+  ("kill_slave", "murder slaves senselessly"),
 
 # egalitarian
   ("men_hungry", "run out of food"), ##Done - simple triggers
@@ -1630,18 +1630,18 @@ strings = [
   ("npc29_morality_speech", "Ave commander. I only want to note that any commander with sense will not let his company {s21}."),
   ("npc30_morality_speech", "Ave commander. I only want to note that any commander with sense will not let his company {s21}."),
   ("npc31_morality_speech", "Commander, I must say I am not happy that we {s21}. I'm a warrior with honor and it is important to keep your word. You have given your word. When a warrior gives his word, he is bonded to it."),
-  ("npc32_morality_speech", "{!}."),
-  ("npc33_morality_speech", "{!}."),
+  ("npc32_morality_speech", "Dominus, forgive me, but I have studied every great battle since Alexander, and no great commander chose to {s21}. I came to you to learn how Romans win glory."),
+  ("npc33_morality_speech", "Dominus, forgive me if I speak out of turn, but I do not wish to {s21}. How shall I bring glory to my family name this way?"),
   ("npc34_morality_speech", "{Dominus/Domina}, I am not really happy that you {s21}. They may be our enemies but it is not good to harm innocent people."),
   ("npc35_morality_speech", "{!}"),
-  ("npc36_morality_speech", "{Dominus/Domina}, I am not really happy that you {s21}. Poor souls there hadn't been given a chance to redeem their sins yet when we slaughtered them like animals."),
-  ("npc37_morality_speech", "Commander I hope you do not get offended by what I will say but please refrain from running from battles, if you do then what would I write about?"),
+  ("npc36_morality_speech", "{Dominus/Domina}, I am not really happy that you {s21}. Those poor souls deserved mercy and a chance to redeem their sins."),
+  ("npc37_morality_speech", "Commander, I hope you do not get offended by what I will say, but please let us not {s21}. If we do, then what would I write about?"),
   ("npc38_morality_speech", "To win is always an objective but to lose so many men pursuing it is a waste of resources, try to not repeat the mistakes of the late Pyrrhus. Dominus, remember what he said: if he won in that fashion one more time, he would be ruined."),
   ("npc39_morality_speech", "{playername}, it's a bit tough for me to picture us {s21}. Maybe we could show a bit more mercy now and then - it would definitely help me sleep better."),
   ("npc40_morality_speech", "{Dominus/Domina}, I have to criticize your last decision. It's just dishounorable to {s21}. That should not happen again!"),
   ("npc41_morality_speech", "{Dominus/Domina}, I think it is terrible that you {s21}. A good chief should take care for his warband!"),
   ("npc42_morality_speech", "Chief, a warrior should never {s21}. That should not happen again! I am a proud and hounorable noble and warrior. I can't serve a chief who gives such orders!"),
-  ("npc43_morality_speech", "{Dominus/Domina}, what you did when you ordered us to {s21} is wrong. A chief who does not treat his men as free warriors will soon find himself alone in the desert. My people have always fought for their freedom. I will not serve someone who takes freedom from others without reason."),
+  ("npc43_morality_speech", "{Dominus/Domina}, it is wrong that we {s21}. A chief who does not care for free people will soon find himself alone in the desert. My people have always fought for their freedom, and they would not follow such a chief."),
   ("npc44_morality_speech", "Commander, I must speak. To {s21} is the act of a tyrant, not a leader. When Samosata was annexed, the Romans behaved like wolves among sheep. Do not let us become like them. A wise ruler builds; a tyrant only destroys."),
 
   ("npc1_2ary_morality_speech", "Master -- just so you know, I've got no problem if we {s21}."
@@ -1692,7 +1692,7 @@ strings = [
   ("npc35_2ary_morality_speech", "{!}"),
   ("npc36_2ary_morality_speech", "{Dominus/Domina} I am glad that you {s21}. Christus rewards pious souls in heaven and good deeds are those who help determine who is pious and who isn't."),
   ("npc37_2ary_morality_speech", "Commander -- just so you know, to run from battle is not how a conqueror like you should behave."),
-  ("npc38_2ary_morality_speech", "I fled from my father in order to be free, it would be hypocrite for me to criticize you."),
+  ("npc38_2ary_morality_speech", "Others may blame you that you {s21}, Dominus. But I fled from my father in order to be free, so it would be hypocritical of me to criticize you."),
   ("npc39_2ary_morality_speech", "{!}"),
   ("npc40_2ary_morality_speech", "{Dominus/Domina}, I am happy to serve you. But you should take care that we don't {s21}. That's really all I wanted to say. It really bothers me."),
   ("npc41_2ary_morality_speech", "{!}"),

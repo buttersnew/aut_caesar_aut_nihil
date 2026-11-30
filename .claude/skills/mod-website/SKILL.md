@@ -30,7 +30,7 @@ Maintain and improve the official website for the "Aut Caesar Aut Nihil" Mount &
    - Modify `index.template.html` to change the homepage structure or static content.
    - The `__DOWNLOAD_SECTIONS__` placeholder in `index.template.html` is replaced by the CI script with content from `_blocks/`.
 2. **Styling**:
-   - Update `style.css` for visual changes. Ensure the "dark mode" aesthetic is preserved (backgrounds `#141414`, text `#e5e5e5`).
+   - Update `style.css` for visual changes. Preserve the "dark mode" aesthetic by reusing the colors already defined there.
 3. **Build Process**:
    - The website is deployed via the `.github/workflows/static.yml` workflow.
    - Triggers: Push to `develop` or `main` touching `website/**`, completion of the release workflows, or manual dispatch.

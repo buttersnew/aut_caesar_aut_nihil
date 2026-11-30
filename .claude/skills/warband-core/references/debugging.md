@@ -7,8 +7,8 @@ When presented with an error log or code snippet, perform the following steps:
 
 1.  **Decode the Log:**
     *   **Identify the File:** Look for `Mission Template`, `Script`, `Simple Trigger`/`Trigger`, `Game Menu`, or `Presentation`.
-    *   **Identify the Trigger (if necessary):** Note the Trigger ID (e.g., `Trigger [143]`).
-    *   **Identify the Opcode:** Translate the numerical Opcode (e.g., `1783`) into its readable MS name (e.g., `agent_set_division`), see `header_operations.py` file.
+    *   **Identify the Trigger (if necessary):** Note the Trigger ID (`Trigger [N]`).
+    *   **Identify the Opcode:** Translate the numerical Opcode into its readable MS name by looking it up in `header_operations.py`.
     *   **Identify the Error Type:** Is it a Logic Error (`Invalid Agent ID`, `Invalid Troop ID`) or a Critical Crash (`EXCEPTION_ACCESS_VIOLATION`)?
 
 2.  **Locate the Context:**
