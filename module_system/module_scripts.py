@@ -17034,6 +17034,7 @@ scripts = scripts_hardcoded + [
             (neq, ":troop_no", "trp_kingdom_7_lord"),##not nero!
             (this_or_next|troop_slot_eq, ":troop_no", slot_troop_morality_type, tmt_egalitarian),
             (this_or_next|troop_slot_eq, ":troop_no", slot_troop_2ary_morality_type, tmt_egalitarian),
+            (this_or_next|troop_slot_eq, ":troop_no", slot_troop_morality_type, tmt_aristocratic),
             (this_or_next|troop_slot_eq, ":troop_no", slot_troop_2ary_morality_type, tmt_aristocratic),
             (troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_martial),
             (le, ":size", ":ideal_size"),
@@ -32467,9 +32468,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc36", slot_troop_renown, 150),
 
     (troop_set_slot, "trp_npc37", slot_troop_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc37", slot_troop_morality_value, -1),
-    (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_value, -1),
+    (troop_set_slot, "trp_npc37", slot_troop_morality_value, 2),
+    (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_type, -1),
+    (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc37", slot_troop_personalityclash_object, "trp_npc27"), #
     (troop_set_slot, "trp_npc37", slot_troop_personalityclash2_object, "trp_npc18"), #
     (troop_set_slot, "trp_npc37", slot_troop_personalitymatch_object, "trp_npc5"), #
@@ -32484,9 +32485,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc37", slot_troop_renown, 50),
 
     (troop_set_slot, "trp_npc38", slot_troop_morality_type, tmt_egalitarian),
-    (troop_set_slot, "trp_npc38", slot_troop_morality_value, -1),
+    (troop_set_slot, "trp_npc38", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_value, 1),
+    (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_value, -1), #negative = approves of aristocratic actions, matching his approval speech
     (troop_set_slot, "trp_npc38", slot_troop_personalityclash_object, "trp_npc36"), #
     (troop_set_slot, "trp_npc38", slot_troop_personalityclash2_object, "trp_npc34"), #
     (troop_set_slot, "trp_npc38", slot_troop_personalitymatch_object, "trp_npc37"), #
@@ -32517,9 +32518,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_mathildiz", slot_troop_age, 20),
 
     (troop_set_slot, "trp_npc40", slot_troop_morality_type, tmt_aristocratic), #
-    (troop_set_slot, "trp_npc40", slot_troop_morality_value, -1),
+    (troop_set_slot, "trp_npc40", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_type, tmt_egalitarian),
-    (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_value, -1),
+    (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_value, 2),
     (troop_set_slot, "trp_npc40", slot_troop_personalityclash_object, "trp_npc28"), #
     (troop_set_slot, "trp_npc40", slot_troop_personalityclash2_object, "trp_npc34"), #
     (troop_set_slot, "trp_npc40", slot_troop_personalitymatch_object, "trp_npc18"), #
@@ -32594,7 +32595,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc44", slot_troop_payment_request, 10000),
     (troop_set_slot, "trp_npc44", slot_troop_kingsupport_argument, argument_victory),
     (troop_set_slot, "trp_npc44", slot_troop_kingsupport_opponent, "trp_npc32"), #
-    (troop_set_slot, "trp_npc44", slot_troop_town_with_contacts, "p_town_22"), # Larbas
+    (troop_set_slot, "trp_npc44", slot_troop_town_with_contacts, "p_town_22"), # Antiochia
     (troop_set_slot, "trp_npc44", slot_lord_reputation_type, lrep_goodnatured),
     (troop_set_slot, "trp_npc44", slot_troop_culture, "fac_culture_syrian"),
     (troop_set_slot, "trp_npc44", slot_troop_age, 55),

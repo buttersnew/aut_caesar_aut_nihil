@@ -4265,7 +4265,7 @@ knows_warrior_npc|knows_weapon_master_2|knows_power_strike_3|knows_riding_2|know
 str_12|agi_12|int_12|cha_7|level(5),wp(90),
 knows_warrior_npc|knows_riding_4|knows_horse_archery_4|knows_power_draw_4|knows_leadership_2|knows_weapon_master_1,0x00000000bf10b18b5c6f972328324a6200000000001cd3310000000000000000],
 
-["npc6", "Firentrix", "Firentix", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
+["npc6", "Firentrix", "Firentrix", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
 [itm_iberian_light5,itm_caligea,itm_kopis,itm_wooden_shield],
 str_12|agi_12|int_10|cha_5|level(6), wp(105),
 knows_warrior_npc|knows_riding_2|knows_weapon_master_2|knows_power_strike_2|knows_athletics_3|knows_trainer_1|knows_leadership_1, 0x00000001660122c336d8951edbc7f7ff00000000001d32090000000000000000 ],
@@ -4399,7 +4399,7 @@ attrib_common_lady,wp(100),knows_common_lady,0x000000018000405a0b9b6ca6db4ab6dd0
 [itm_graves_simple_2,itm_roman_hammer,itm_judean_tunic_6],
 str_14|agi_14|int_10|cha_12|level(8), wp(125), knows_warrior_npc|knows_riding_3, 0x000000003f00c1806dcb3503dd492ea500000000001f27180000000000000000 ],
 
-["turakina","Eamane Turakina","Emane Turakina",tf_female|tf_hero,0,0,fac_commoners,
+["turakina","Eamane Turakina","Eamane Turakina",tf_female|tf_hero,0,0,fac_commoners,
 [itm_leather_boots, itm_alan_light_1, itm_war_spear,itm_sarmatian_bow, itm_sarmatian_arrows_2],
 attrib_level_16_warrior,wp(150),knows_level_16_warrior,0x00000001bf00b09a37cf9d0edb5120db00000000001c10d30000000000000000],
 

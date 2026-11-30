@@ -32,10 +32,8 @@ def resolve_string_node(node):
     Safely resolves AST string nodes, handling binary addition operations
     for string concatenations (e.g., "string1" + "string2").
     """
-    if hasattr(ast, 'Constant') and isinstance(node, ast.Constant) and isinstance(node.value, str):
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value
-    elif isinstance(node, ast.Str):
-        return node.s
     elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
         left = resolve_string_node(node.left)
         right = resolve_string_node(node.right)
