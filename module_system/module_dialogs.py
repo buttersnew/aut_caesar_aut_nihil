@@ -6623,7 +6623,7 @@ dialogs =[
 "close_window",[
   (str_store_party_name_link, s22, "p_town_13"),
   (quest_set_slot, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 3),
-  (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_4", 3, "@At the party, The Libyan told you about his desire to establish trade relations with silk merchants from China, as he loves working with silk. He presented to the group a new member to join, an Arab caravan guard named Ali, who will also serve as guide on our way to Bactria."
+  (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_4", 3, "@At the party, The Libyan told you about his desire to establish trade relations with silk merchants from China, as he loves working with silk. He presented to the group a new member to join, an Arab caravan guard named Ali, who will also serve as guide on your way to Bactria."
   +" Travell to {s22} and meet one of The Lybian's associates in a local tavern.", 0),
   (display_message, "str_quest_updated", message_alert),
   (jump_to_menu, "mnu_wlodowiecus_adventure_1_4_lybicus_feast_2"),
