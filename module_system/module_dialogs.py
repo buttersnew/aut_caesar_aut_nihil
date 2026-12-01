@@ -2072,14 +2072,11 @@ dialogs =[
   (else_try),
       (eq, "$temp1", 4), # Bad Meal
       (str_store_string, s1, "str_nero_reaction_bad_meal"),
+      (call_script, "script_change_player_relation_with_troop", "trp_kingdom_7_lord", -10),
   (try_end),
 ], "{s1}",
 "nero_gives_next_task_mac_tombs", [
   (call_script, "script_set_conversation_troop", "trp_kingdom_7_lord"),
-  (try_begin),
-      (eq, "$g_feast_outcome", 4), # Bad Meal
-      (call_script, "script_change_player_relation_with_troop", "trp_kingdom_7_lord", -10),
-  (try_end),
 ]],
 
 [anyone|other(trp_kingdom_7_lord), "nero_gives_next_task_mac_tombs", [
@@ -3326,16 +3323,16 @@ dialogs =[
 
 [anyone, "household_slave_punish_confirm",[
     (try_begin),
-        (le, "$g_player_honor", -60), # Dishounorable / Cruel Tyrant
+        (le, "$player_honor", -60), # Dishounorable / Cruel Tyrant
         (str_store_string, s1, "@Mercy, great {Dominus/Domina}! Please, mercy! Do not let them hurt me again! I will do anything, anything you ask!"),
     (else_try),
-        (le, "$g_player_honor", -20), # Low Honour / Harsh Master
+        (le, "$player_honor", -20), # Low Honour / Harsh Master
         (str_store_string, s1, "@No, {Dominus/Domina}, I beg of you! I have tried my best! Any punishment but the lash, please!"),
     (else_try),
-        (le, "$g_player_honor", 20), # Neutral / Stern Master
+        (le, "$player_honor", 20), # Neutral / Stern Master
         (str_store_string, s1, "@{Dominus/Domina}, please! If I have failed in my duties, tell me how, and I will atone for it. A flogging is not necessary!"),
     (else_try),
-        (le, "$g_player_honor", 60), # Hounorable / Fair Master
+        (le, "$player_honor", 60), # Hounorable / Fair Master
         (str_store_string, s1, "@{Dominus/Domina}? I... I do not understand. Have I truly given you cause for such displeasure? I promise I can fix whatever I have done wrong!"),
     (else_try), # Very High Honour / Kind Master
         (str_store_string, s1, "@You wish to punish me, {Dominus/Domina}? Surely there has been some misunderstanding! Please, tell me what troubles you. I live only to serve this household faithfully."),
@@ -3399,19 +3396,19 @@ dialogs =[
 
 [anyone, "household_slave_killed",[
     (try_begin),
-        (le, "$g_player_honor", -80), # Utterly Depraved
+        (le, "$player_honor", -80), # Utterly Depraved
         (str_store_string, s1, "@You are a demon in human form! May your soul find no peace in the afterlife!"),
     (else_try),
-        (le, "$g_player_honor", -40), # Known Tyrant
+        (le, "$player_honor", -40), # Known Tyrant
         (str_store_string, s1, "@So this is your justice? To kill a helpless servant? May the gods curse you for the tyrant you are!"),
     (else_try),
-        (le, "$g_player_honor", -10), # Harsh Master
+        (le, "$player_honor", -10), # Harsh Master
         (str_store_string, s1, "@No! You can't just--! Is this how my service ends? For what crime?!"),
     (else_try),
-        (le, "$g_player_honor", 20),  # Neutral/Stern Master
+        (le, "$player_honor", 20),  # Neutral/Stern Master
         (str_store_string, s1, "@Death? But... why? I don't understand what I have done to deserve this..."),
     (else_try),
-        (le, "$g_player_honor", 60),  # Hounorable Master
+        (le, "$player_honor", 60),  # Hounorable Master
         (str_store_string, s1, "@{Dominus/Domina}, please! There must be some mistake! I have always served you faithfully! Don't do this!"),
     (else_try), # Very High Honour / Kind Master
         (str_store_string, s1, "@I... I cannot believe this. I must have failed you in some terrible way... Forgive me, {Dominus/Domina}. I am ready."),
@@ -3492,7 +3489,7 @@ dialogs =[
 
 [anyone, "household_slave_ugly_insult",[
     (try_begin),
-        (lt, "$g_player_honor", 0),
+        (lt, "$player_honor", 0),
         (str_store_string, s1, "@Please, {Dominus/Domina}, my appearance is as the gods made it..."),
     (else_try),
         (str_store_string, s1, "@I... I beg your pardon, {Dominus/Domina}? I... I do not know what to say. I am sorry that my face offends you."),
@@ -3501,7 +3498,7 @@ dialogs =[
 "household_slave_ugly_response",[]],
 
 [anyone|plyr, "household_slave_ugly_response",[
-  (lt, "$g_player_honor", 0),
+  (lt, "$player_honor", 0),
 ],"Better hide your retarded visage in my presence.",
 "household_slave_ugly_veil_action",[
 ]],
@@ -3526,16 +3523,16 @@ dialogs =[
 
 [anyone, "household_slave_special_reward_confirm",[
     (try_begin),
-        (le, "$g_player_honor", -60), # Dishounorable / Cruel Tyrant
+        (le, "$player_honor", -60), # Dishounorable / Cruel Tyrant
         (str_store_string, s1, "@-- The slave begins to tremble uncontrollably, their eyes wide with sheer terror. --^^No... please, {Dominus/Domina}... not that... I beg of you..."),
     (else_try),
-        (le, "$g_player_honor", -20), # Low Honour / Harsh Master
+        (le, "$player_honor", -20), # Low Honour / Harsh Master
         (str_store_string, s1, "@-- A look of dread washes over the slave's face as they lower their eyes to the floor. --^^If... if that is your command, {Dominus/Domina}."),
     (else_try),
-        (le, "$g_player_honor", 20),  # Neutral / Stern Master
+        (le, "$player_honor", 20),  # Neutral / Stern Master
         (str_store_string, s1, "@-- The slave stands frozen for a moment, their expression unreadable. They offer a slow, submissive nod. --^^I understand, {Dominus/Domina}. I will... prepare myself."),
     (else_try),
-        (le, "$g_player_honor", 60),  # Hounorable / Fair Master
+        (le, "$player_honor", 60),  # Hounorable / Fair Master
         (str_store_string, s1, "@-- The slave looks up, clearly confused but not frightened. --^^You... wish me to attend you personally, {s10}? I... am honored by your notice. I will obey."),
     (else_try), # Very High Honour / Kind Master
         (str_store_string, s1, "@-- The slave seems genuinely taken aback, a blush rising on their cheeks. They seem to interpret your command as a sign of profound, if unusual, trust. --^^Of course, my {Dominus/Domina}. I am yours to command, in all things."),
@@ -46788,13 +46785,13 @@ I knew that I had found someone worthy of becoming a commander of my realm.", "l
   (quest_slot_eq, "qst_trial", slot_quest_giver_troop, "$g_talk_troop"),
   (quest_slot_eq, "qst_trial", slot_quest_current_state, event_fake),
   (try_begin),
-      (ge, "$g_player_honor", 100),
+      (ge, "$player_honor", 100),
       (str_store_string, s10, "@{playername}, finally you show up! I confess, this report from the procurator has me... perplexed. He claims you attempted to bribe him. Knowing your usual conduct, this accusation seems highly out of character. There must be more to this story. Explain yourself."),
   (else_try),
-      (ge, "$g_player_honor", 25),
+      (ge, "$player_honor", 25),
       (str_store_string, s10, "@{playername}, finally you show up! We need to address a serious matter. A procurator recently visited you and has reported an attempt on your part to bribe him. This is a grave accusation. I expect a full account."),
   (else_try),
-      (ge, "$g_player_honor", -30),
+      (ge, "$player_honor", -30),
       (str_store_string, s10, "@{playername}, finally you show up! I've received a rather... concerning report from the procurator who visited you. He alleges you tried to bribe him. Frankly, {playername}, while I'd hope for better, this sort of accusation is becoming less surprising. What do you have to say this time?"),
   (else_try),
       (str_store_string, s10, "@{playername}, finally you show up! Let's not mince words. The procurator's report is on my desk: you tried to bribe him. Honestly, am I supposed to feign shock? This kind of blatant maneuvering... it tests my patience. Speak, and make it convincing."),
@@ -93485,16 +93482,16 @@ I will need 500 denarii.", "bardo_sing2",[]],
 [anyone, "start",[
   (is_between, "$g_talk_troop", special_roman_merchants_begin, special_roman_merchants_end),
   (try_begin),
-      (le, "$g_player_honor", -60),
+      (le, "$player_honor", -60),
       (str_store_string, s1, "str_merchant_greeting_very_dishonorable"),
   (else_try),
-      (le, "$g_player_honor", -20),
+      (le, "$player_honor", -20),
       (str_store_string, s1, "str_merchant_greeting_dishonorable"),
   (else_try),
-      (le, "$g_player_honor", 20),
+      (le, "$player_honor", 20),
       (str_store_string, s1, "str_merchant_greeting_neutral"),
   (else_try),
-      (le, "$g_player_honor", 60),
+      (le, "$player_honor", 60),
       (str_store_string, s1, "str_merchant_greeting_honorable"),
   (else_try),
       (str_store_string, s1, "str_merchant_greeting_very_honorable"),
@@ -96551,26 +96548,26 @@ and that she would be dressed in the costume of a virgin, as a sort of reminder 
         (eq, "$g_talk_troop_met", 0),
         # --- FIRST ENCOUNTER ---
         (try_begin),
-            (gt, "$g_player_honor", 60),
+            (gt, "$player_honor", 60),
             (str_store_string, s1, "str_christian_priest_greet_first_meeting_vhonorable"),
         (else_try),
-            (gt, "$g_player_honor", 20),
+            (gt, "$player_honor", 20),
             (str_store_string, s1, "str_christian_priest_greet_first_meeting_honorable"),
         (else_try),
-            (ge, "$g_player_honor", -20),
+            (ge, "$player_honor", -20),
             (str_store_string, s1, "str_christian_priest_greet_first_meeting_neutral"),
         (else_try),
-            (ge, "$g_player_honor", -60),
+            (ge, "$player_honor", -60),
             (str_store_string, s1, "str_christian_priest_greet_first_meeting_dishonorable"),
         (else_try),
             (str_store_string, s1, "str_christian_priest_greet_first_meeting_vdisponorable"),
         (try_end),
     (else_try),
         (try_begin),
-            (gt, "$g_player_honor", 5),
+            (gt, "$player_honor", 5),
             (str_store_string, s1, "str_christian_priest_greet_later_positive"),
         (else_try),
-            (lt, "$g_player_honor", -5),
+            (lt, "$player_honor", -5),
             (str_store_string, s1, "str_christian_priest_greet_later_negative"),
         (else_try),
             (str_store_string, s1, "str_christian_priest_greet_later_neutral"),

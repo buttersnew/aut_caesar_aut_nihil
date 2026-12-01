@@ -18847,8 +18847,7 @@ scripts = scripts_hardcoded + [
 
         (try_begin),
             (eq, ":faction_no", "$players_kingdom"),
-            (val_sub, ":faction_score", 100),
-            (val_add, "$player_right_to_rule"),
+            (val_add, ":faction_score", "$player_right_to_rule"),
         (try_end),
 
         (try_begin),##if they have the same culture
@@ -28053,7 +28052,7 @@ scripts = scripts_hardcoded + [
 
     (assign, ":mercenary_amount", 0),
     (try_begin),
-        (this_or_next|is_between, minor_towns_begin, minor_towns_end),
+        (this_or_next|is_between, ":center_no", minor_towns_begin, minor_towns_end),
         (is_between, ":center_no", towns_begin, towns_end),
         (store_add, ":mercenary_amount", 10, ":prosperity"),
     (else_try),
