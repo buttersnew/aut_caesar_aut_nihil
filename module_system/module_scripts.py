@@ -96,6 +96,8 @@ scripts = scripts_hardcoded + [
         (eq, ":province",p_hisp_lusit),
         (str_store_string, s32, "str_hispania_simple"),
     (else_try),#africa
+        (this_or_next|eq, ":province",p_afrc_maur_ting),
+        (this_or_next|eq, ":province",p_afrc_garam),
         (this_or_next|eq, ":province",p_afrc_maur),
         (this_or_next|eq, ":province",p_afrc_afrc),
         (eq, ":province",p_afrc_cyre),
@@ -747,6 +749,8 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_kingdom_21_lord", slot_troop_age, 24),#<-- Moved from above
     (troop_set_slot, "trp_kingdom_22_lord", slot_troop_age, 33),#<-- Moved from above
     (troop_set_slot, "trp_kingdom_23_lord", slot_troop_age, 40),#<-- Moved from above
+    (troop_set_slot, "trp_kingdom_28_lord", slot_troop_age, 36),
+    (troop_set_slot, "trp_kingdom_29_lord", slot_troop_age, 60),
 
     (try_for_range, ":kings", kings_begin, kings_end),
        (troop_set_slot, ":kings", slot_troop_occupation, slto_kingdom_hero),
@@ -902,6 +906,11 @@ scripts = scripts_hardcoded + [
 	(troop_set_slot, "trp_kingdom_7_lady_27", slot_troop_age, 47),
 	(troop_set_slot, "trp_kingdom_7_lady_28", slot_troop_age, 14),
 	(troop_set_slot, "trp_kingdom_7_lady_new_4", slot_troop_age, 25),
+
+    (troop_set_slot, "trp_kingdom_28_lady_1", slot_troop_age, 39),
+    (troop_set_slot, "trp_kingdom_28_lady_2", slot_troop_age, 19),
+    (troop_set_slot, "trp_kingdom_29_lady_1", slot_troop_age, 50),
+    (troop_set_slot, "trp_kingdom_29_lady_2", slot_troop_age, 35),
 
    #trp_thestia_tomitia and trp_gwenhwyfar are special, we dont need them
     (try_for_range, ":cur_lady", "trp_kingdom_1_lady_1", "trp_gwenhwyfar"),
@@ -1065,6 +1074,12 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_knight_17_1", slot_troop_age, 41),
     (troop_set_slot, "trp_knight_17_2", slot_troop_age, 36),
     (troop_set_slot, "trp_knight_17_3", slot_troop_age, 40),
+
+    (troop_set_slot, "trp_knight_28_1", slot_troop_age, 41),
+    (troop_set_slot, "trp_knight_28_2", slot_troop_age, 23),
+
+    (troop_set_slot, "trp_knight_29_1", slot_troop_age, 35),
+    (troop_set_slot, "trp_knight_29_2", slot_troop_age, 19),
 
     (try_for_range, ":cur_lord", lords_begin, lords_end),
         (troop_set_slot, ":cur_lord", slot_troop_occupation, slto_kingdom_hero),
@@ -1870,6 +1885,19 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_knight_19_3", slot_troop_mother, ":same_mother"),
 
     (troop_set_slot, "trp_kingdom_19_lady_1", slot_troop_guardian, "trp_knight_19_3"),
+
+#Gaetuli (kingdom_28) - knight_28_1 married to kingdom_28_lady_1, lady_2 is their daughter
+    (troop_set_slot, "trp_knight_28_1", slot_troop_spouse, "trp_kingdom_28_lady_1"),
+    (troop_set_slot, "trp_kingdom_28_lady_1", slot_troop_spouse, "trp_knight_28_1"),
+    (troop_set_slot, "trp_kingdom_28_lady_2", slot_troop_mother, "trp_kingdom_28_lady_1"),
+    (troop_set_slot, "trp_kingdom_28_lady_2", slot_troop_father, "trp_knight_28_1"),
+
+#Garamantes (kingdom_29) - kingdom_29_lord married to kingdom_29_lady_1, lady_2 is their daughter
+    (troop_set_slot, "trp_kingdom_29_lord", slot_troop_spouse, "trp_kingdom_29_lady_1"),
+    (troop_set_slot, "trp_kingdom_29_lady_1", slot_troop_spouse, "trp_kingdom_29_lord"),
+    (troop_set_slot, "trp_kingdom_29_lady_2", slot_troop_mother, "trp_kingdom_29_lady_1"),
+    (troop_set_slot, "trp_kingdom_29_lady_2", slot_troop_father, "trp_kingdom_29_lord"),
+
 #####
 ###jeder zweite statthalter einer familie hat eine junge frau aus einer anderen Familie
     (troop_set_slot, "trp_kingdom_7_lady_15", slot_troop_spouse, "trp_statthalter_1"),
@@ -2232,6 +2260,8 @@ scripts = scripts_hardcoded + [
     (call_script, "script_set_trade_route_between_centers", "p_town_21", "p_town_31"),
     (call_script, "script_set_trade_route_between_centers", "p_town_21", "p_town_29"),
     (call_script, "script_set_trade_route_between_centers", "p_town_21", "p_town_6"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_21", "p_town_53"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_21", "p_town_54"),
 
     (call_script, "script_set_trade_route_between_centers", "p_town_22", "p_town_10"),
     (call_script, "script_set_trade_route_between_centers", "p_town_22", "p_town_27"),
@@ -2275,11 +2305,15 @@ scripts = scripts_hardcoded + [
     (call_script, "script_set_trade_route_between_centers", "p_town_28", "p_town_6"),
     (call_script, "script_set_trade_route_between_centers", "p_town_28", "p_town_34"),
     (call_script, "script_set_trade_route_between_centers", "p_town_28", "p_town_33"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_28", "p_town_53"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_28", "p_town_54"),
 
     (call_script, "script_set_trade_route_between_centers", "p_town_29", "p_town_28"),
     (call_script, "script_set_trade_route_between_centers", "p_town_29", "p_town_21"),
     (call_script, "script_set_trade_route_between_centers", "p_town_29", "p_town_20"),
     (call_script, "script_set_trade_route_between_centers", "p_town_29", "p_town_6"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_29", "p_town_53"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_29", "p_town_54"),
 
     (call_script, "script_set_trade_route_between_centers", "p_town_30", "p_town_31"),
     (call_script, "script_set_trade_route_between_centers", "p_town_30", "p_town_32"),
@@ -2412,6 +2446,16 @@ scripts = scripts_hardcoded + [
     (call_script, "script_set_trade_route_between_centers", "p_town_52", "p_town_27"),
     (call_script, "script_set_trade_route_between_centers", "p_town_52", "p_town_39"),
     (call_script, "script_set_trade_route_between_centers", "p_town_52", "p_town_17"),
+
+    (call_script, "script_set_trade_route_between_centers", "p_town_53", "p_town_21"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_53", "p_town_28"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_53", "p_town_54"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_53", "p_town_29"),
+
+    (call_script, "script_set_trade_route_between_centers", "p_town_54", "p_town_21"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_54", "p_town_28"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_54", "p_town_53"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_54", "p_town_29"),
 ]),
 
 ("initialize_faction_troop_types",[
@@ -2662,33 +2706,33 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_culture_arabian", slot_faction_reinforcements_c, "pt_mercenary_arab"),
 
 
-    (faction_set_slot, "fac_culture_berber", slot_faction_tier_1_troop, "trp_gaetuli_horseman"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_tier_2_troop, "trp_gaetuli_horseman"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_tier_3_troop, "trp_gaetuli_noble_horseman"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_tier_4_troop, "trp_gaetuli_noble_horseman"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_tier_5_troop, "trp_gaetuli_noble_horseman"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_tier_1_troop, "trp_gaetulian_skirmisher"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_tier_2_troop, "trp_gaetulian_skirmisher_cav"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_tier_3_troop, "trp_gaetulian_noble_spearman"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_tier_4_troop, "trp_gaetulian_noble_cav"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_tier_5_troop, "trp_gaetulian_noble_cav_vet"),
     (faction_set_slot, "fac_culture_berber", slot_faction_deserter_troop, "trp_berber_deserter"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_guard_troop, "trp_gaetuli_noble_horseman"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_messenger_troop, "trp_gaetuli_horseman"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_guard_troop, "trp_gaetuli_noble_horseman_merc"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_messenger_troop, "trp_gaetulian_skirmisher_cav_exp"),
     (faction_set_slot, "fac_culture_berber", slot_faction_prison_guard_troop, "trp_berber_prison_guard"),
     (faction_set_slot, "fac_culture_berber", slot_faction_castle_guard_troop, "trp_berber_castle_guard"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_reinforcements_a, "pt_mercenary_gaetulian"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_reinforcements_b, "pt_mercenary_gaetulian"),
-    (faction_set_slot, "fac_culture_berber", slot_faction_reinforcements_c, "pt_mercenary_gaetulian"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_reinforcements_a, "pt_kingdom_10_reinforcements_a"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_reinforcements_b, "pt_kingdom_10_reinforcements_b"),
+    (faction_set_slot, "fac_culture_berber", slot_faction_reinforcements_c, "pt_kingdom_10_reinforcements_c"),
 
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_tier_1_troop, "trp_garamantian_horseman"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_tier_2_troop, "trp_garamantian_horseman"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_tier_3_troop, "trp_garamantian_noble_horseman"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_tier_4_troop, "trp_garamantian_noble_horseman"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_tier_5_troop, "trp_garamantian_noble_horseman"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_deserter_troop, "trp_garamantian_deserter"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_guard_troop, "trp_gaetuli_noble_horseman"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_messenger_troop, "trp_gaetuli_horseman"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_prison_guard_troop, "trp_garamantian_prison_guard"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_castle_guard_troop, "trp_garamantian_castle_guard"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_reinforcements_a, "pt_mercenary_garamantian"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_reinforcements_b, "pt_mercenary_garamantian"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_reinforcements_c, "pt_mercenary_garamantian"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_tier_1_troop, "trp_garamantian_skirmisher"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_tier_2_troop, "trp_garamantian_skirmisher_cav"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_tier_3_troop, "trp_garamantian_noble_spearman"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_tier_4_troop, "trp_garamantian_noble_cav"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_tier_5_troop, "trp_garamantian_noble_cav_vet"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_deserter_troop, "trp_garamantian_deserter"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_guard_troop, "trp_gaetuli_noble_horseman_merc"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_messenger_troop, "trp_gaetulian_skirmisher_cav_exp"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_prison_guard_troop, "trp_garamantian_prison_guard"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_castle_guard_troop, "trp_garamantian_castle_guard"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_reinforcements_a, "pt_kingdom_11_reinforcements_a"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_reinforcements_b, "pt_kingdom_11_reinforcements_b"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_reinforcements_c, "pt_kingdom_11_reinforcements_c"),
 
     (faction_set_slot, "fac_culture_nubian", slot_faction_tier_1_troop, "trp_meroe_axemen"),
     (faction_set_slot, "fac_culture_nubian", slot_faction_tier_2_troop, "trp_meroe_axemen"),
@@ -2831,12 +2875,12 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_culture_berber", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
     (faction_set_slot, "fac_culture_berber", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
 
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_town_walker_male_troop, "trp_garamantian_town_walker"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_town_walker_female_troop, "trp_garamantian_town_walker_female"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_village_walker_male_troop, "trp_garamantian_village_walker"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_village_walker_female_troop, "trp_garamantian_village_walker_female"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
-    (faction_set_slot, "fac_culture_garmantian", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_town_walker_male_troop, "trp_garamantian_town_walker"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_town_walker_female_troop, "trp_garamantian_town_walker_female"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_village_walker_male_troop, "trp_garamantian_village_walker"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_village_walker_female_troop, "trp_garamantian_village_walker_female"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
+    (faction_set_slot, "fac_culture_garamantian", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
 
     (faction_set_slot, "fac_culture_nubian", slot_faction_town_walker_male_troop, "trp_nubian_town_walker"),
     (faction_set_slot, "fac_culture_nubian", slot_faction_town_walker_female_troop, "trp_nubian_town_walker_female"),
@@ -2979,6 +3023,14 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_kingdom_18", slot_faction_leader, "trp_kingdom_18_lord"),
     (troop_set_slot, "trp_kingdom_18_lord", slot_troop_renown, 400),
 
+    (faction_set_slot, "fac_kingdom_28", slot_faction_culture, "fac_culture_berber"),
+    (faction_set_slot, "fac_kingdom_28", slot_faction_leader, "trp_kingdom_28_lord"),
+    (troop_set_slot, "trp_kingdom_28_lord", slot_troop_renown, 300),
+
+    (faction_set_slot, "fac_kingdom_29", slot_faction_culture, "fac_culture_garamantian"),
+    (faction_set_slot, "fac_kingdom_29", slot_faction_leader, "trp_kingdom_29_lord"),
+    (troop_set_slot, "trp_kingdom_29_lord", slot_troop_renown, 400),
+
     (faction_set_slot, "fac_kingdom_19", slot_faction_culture, "fac_culture_germanic"),
     (faction_set_slot, "fac_kingdom_19", slot_faction_leader, "trp_kingdom_19_lord"),
     (troop_set_slot, "trp_kingdom_19_lord", slot_troop_renown, 300),
@@ -3034,6 +3086,8 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_kingdom_25", slot_faction_banner, "mesh_banner_35"), # vespasian
     (faction_set_slot, "fac_kingdom_26", slot_faction_banner, "mesh_banner_39"), # vitellius
     (faction_set_slot, "fac_kingdom_27", slot_faction_banner, "mesh_banner_29"), # galba
+    (faction_set_slot, "fac_kingdom_28", slot_faction_banner, "mesh_banner_52"), # gaetulians
+    (faction_set_slot, "fac_kingdom_29", slot_faction_banner, "mesh_banner_54"), # garamantians
 
     (call_script, "script_set_faction_icons"),
 ]),
@@ -3870,6 +3924,47 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_52", slot_center_silk_farms, 15),
     (party_set_slot, "p_town_52", slot_center_fishing_fleet, 0),
     (party_set_slot, "p_town_52", slot_center_frankincense, 5),
+
+    #mauretania - Larbas (Gaetuli) -- coastal North Africa, olives, grain, horses, dyes
+    (party_set_slot, "p_town_53", slot_center_breweries, 0),
+    (party_set_slot, "p_town_53", slot_center_wine_presses, 3),
+    (party_set_slot, "p_town_53", slot_center_olive_presses, 5),
+    (party_set_slot, "p_town_53", slot_center_acres_grain, 2500),
+    (party_set_slot, "p_town_53", slot_center_acres_olives, 2000),
+    (party_set_slot, "p_town_53", slot_center_acres_vineyard, 400),
+    (party_set_slot, "p_town_53", slot_center_acres_dates, 1500),
+    (party_set_slot, "p_town_53", slot_center_acres_pasture, 1500),
+    (party_set_slot, "p_town_53", slot_center_fishing_fleet, 8),
+    (party_set_slot, "p_town_53", slot_center_salt_pans, 2),
+    (party_set_slot, "p_town_53", slot_center_kirmiz_farms, 5),
+    (party_set_slot, "p_town_53", slot_center_iron_deposits, 3),
+    (party_set_slot, "p_town_53", slot_center_frankincense, 3),
+    (party_set_slot, "p_town_53", slot_center_head_horses, 20),
+    (party_set_slot, "p_town_53", slot_center_wool_looms, 15),
+    (party_set_slot, "p_town_53", slot_center_tanneries, 4),
+    (party_set_slot, "p_town_53", slot_center_pottery_kilns, 15),
+
+    #garamantia - Garama (Garamantes) -- deep Saharan oasis, dates, salt trade, iron working, horses
+    (party_set_slot, "p_town_54", slot_center_breweries, 0),
+    (party_set_slot, "p_town_54", slot_center_wine_presses, 0),
+    (party_set_slot, "p_town_54", slot_center_olive_presses, 0),
+    (party_set_slot, "p_town_54", slot_center_acres_grain, 400),
+    (party_set_slot, "p_town_54", slot_center_acres_vineyard, 0),
+    (party_set_slot, "p_town_54", slot_center_acres_dates, 3000),
+    (party_set_slot, "p_town_54", slot_center_acres_pasture, 400),
+    (party_set_slot, "p_town_54", slot_center_fishing_fleet, 0),
+    (party_set_slot, "p_town_54", slot_center_salt_pans, 4),
+    (party_set_slot, "p_town_54", slot_center_iron_deposits, 5),
+    (party_set_slot, "p_town_54", slot_center_smithies, 20),
+    (party_set_slot, "p_town_54", slot_center_frankincense, 10),
+    (party_set_slot, "p_town_54", slot_center_head_cattle, 8),
+    (party_set_slot, "p_town_54", slot_center_head_sheep, 8),
+    (party_set_slot, "p_town_54", slot_center_head_horses, 18),
+    (party_set_slot, "p_town_54", slot_center_wool_looms, 8),
+    (party_set_slot, "p_town_54", slot_center_pottery_kilns, 10),
+    (party_set_slot, "p_town_54", slot_center_tanneries, 3),
+    (party_set_slot, "p_town_54", slot_center_household_gardens, 1),
+    (party_set_slot, "p_town_54", slot_center_silver_deposits, 1),
 
     #Yalen (tools, wine, oil, smoked fish)  ##zentrales germania
     (party_set_slot, "p_town_15", slot_center_smithies, 20),
@@ -4754,6 +4849,36 @@ scripts = scripts_hardcoded + [
             (party_set_slot, ":village_no", slot_center_silk_farms, 8),
             (party_set_slot, ":village_no", slot_center_acres_dates, 2500),
             (party_set_slot, ":village_no", slot_center_kirmiz_farms, 8),
+    ###mauretania - Larbas (Gaetuli) -- coastal North Africa, olives, grain, horses
+        (else_try),
+            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_53"),
+            (party_set_slot, ":village_no", slot_center_acres_grain, 15000),
+            (party_set_slot, ":village_no", slot_center_acres_olives, 8000),
+            (party_set_slot, ":village_no", slot_center_acres_vineyard, 2000),
+            (party_set_slot, ":village_no", slot_center_acres_dates, 5000),
+            (party_set_slot, ":village_no", slot_center_acres_flax, 500),
+            (party_set_slot, ":village_no", slot_center_acres_pasture, 6000),
+            (party_set_slot, ":village_no", slot_center_head_horses, 60),
+            (party_set_slot, ":village_no", slot_center_head_cattle, 40),
+            (party_set_slot, ":village_no", slot_center_head_sheep, 50),
+            (party_set_slot, ":village_no", slot_center_fishing_fleet, 6),
+            (party_set_slot, ":village_no", slot_center_kirmiz_farms, 4),
+    ###garamantia - Garama (Garamantes) -- deep Saharan oasis, dates, salt, iron, horses
+        (else_try),
+            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_54"),
+            (party_set_slot, ":village_no", slot_center_acres_grain, 2000),
+            (party_set_slot, ":village_no", slot_center_acres_olives, 0),
+            (party_set_slot, ":village_no", slot_center_acres_vineyard, 0),
+            (party_set_slot, ":village_no", slot_center_acres_dates, 12000),
+            (party_set_slot, ":village_no", slot_center_acres_flax, 0),
+            (party_set_slot, ":village_no", slot_center_acres_pasture, 1500),
+            (party_set_slot, ":village_no", slot_center_head_horses, 50),
+            (party_set_slot, ":village_no", slot_center_head_cattle, 15),
+            (party_set_slot, ":village_no", slot_center_head_sheep, 20),
+            (party_set_slot, ":village_no", slot_center_fishing_fleet, 0),
+            (party_set_slot, ":village_no", slot_center_salt_pans, 6),
+            (party_set_slot, ":village_no", slot_center_iron_deposits, 4),
+            (party_set_slot, ":village_no", slot_center_frankincense, 8),
         (try_end),
         ##desert villages
         (try_begin),
@@ -5445,6 +5570,8 @@ scripts = scripts_hardcoded + [
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_asia_syr), #syria
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_asia_meso), #mesopotamia
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_afrc_egyp), #egypt
+        (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_afrc_maur_ting), #egypt
+        (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_afrc_garam), #egypt
         (party_slot_eq, ":center_no", slot_center_province, p_afrc_maur), #mauretania
         (try_begin),
             (party_slot_eq, ":center_no", slot_party_type, spt_town), #Tulga
@@ -7382,7 +7509,7 @@ scripts = scripts_hardcoded + [
         (else_try),
         (try_begin),
             (eq, ":use_comma", 1),
-            (str_store_string, s0, "@None"),
+            (str_store_string, s0, "str_dplmc_none_upper"),
         (else_try),
             (str_store_string, s0, "@^None"),
         (try_end),
@@ -14254,7 +14381,7 @@ scripts = scripts_hardcoded + [
             # (try_begin),
                 # (eq, ":faction_no", "$players_kingdom"),
           # (eq, "$g_infinite_camping", 0),
-                # (tutorial_box, "@You hear people say that {s31} borrowed some gold from {s32}.", "@Rumors"),
+                # (tutorial_box, "@You hear people say that {s31} borrowed some gold from {s32}.", "str_rumors"),
             # (try_end),
         (try_end),
     (try_end),
@@ -15101,9 +15228,14 @@ scripts = scripts_hardcoded + [
             (assign, ":burnt_village_icon", "icon_village_barbarian_burned"),
             (assign, ":deserted_village_icon", "icon_village_barbarian_deserted"),
         (else_try),
-            (this_or_next|party_slot_eq, ":village_no",slot_center_culture, "fac_culture_syrian"),
             (this_or_next|party_slot_eq, ":village_no",slot_center_culture, "fac_culture_berber"),
-            (this_or_next|party_slot_eq, ":village_no",slot_center_culture, "fac_culture_garmantian"),
+            (this_or_next|party_slot_eq, ":village_no",slot_center_culture, "fac_culture_garamantian"),
+            (party_slot_eq, ":village_no",slot_center_culture, "fac_culture_arabian"),
+            (assign, ":normal_village_icon", "icon_village_desert"),
+            (assign, ":burnt_village_icon", "icon_village_desert_burned"),
+            (assign, ":deserted_village_icon", "icon_village_desert_burned"),
+        (else_try),
+            (this_or_next|party_slot_eq, ":village_no",slot_center_culture, "fac_culture_syrian"),
             (this_or_next|party_slot_eq, ":village_no",slot_center_culture, "fac_culture_egyptian"),
             (this_or_next|party_slot_eq, ":village_no",slot_center_culture, "fac_culture_greek"),
             (this_or_next|party_slot_eq, ":village_no",slot_center_culture, "fac_culture_caucasian"),
@@ -16884,7 +17016,7 @@ scripts = scripts_hardcoded + [
             # (eq, "$cheat_mode", 1),
             # ##nested diplomacy end+
             # (assign, reg2, ":troop_amount"),
-            # # (str_store_string, s11, "@{reg2}"),
+            # # (str_store_string, s11, "str_reg2"),
             # (str_store_troop_name, s12, ":troop_type"),
             # (str_store_faction_name_link, s13, ":party_faction"),
             # (str_store_party_name_link, s14, ":center_no"),
@@ -16902,6 +17034,7 @@ scripts = scripts_hardcoded + [
             (neq, ":troop_no", "trp_kingdom_7_lord"),##not nero!
             (this_or_next|troop_slot_eq, ":troop_no", slot_troop_morality_type, tmt_egalitarian),
             (this_or_next|troop_slot_eq, ":troop_no", slot_troop_2ary_morality_type, tmt_egalitarian),
+            (this_or_next|troop_slot_eq, ":troop_no", slot_troop_morality_type, tmt_aristocratic),
             (this_or_next|troop_slot_eq, ":troop_no", slot_troop_2ary_morality_type, tmt_aristocratic),
             (troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_martial),
             (le, ":size", ":ideal_size"),
@@ -17011,7 +17144,7 @@ scripts = scripts_hardcoded + [
                 (gt, ":troop_wealth", ":cost"),
                 (try_begin), #debug
                     (ge, "$cheat_mode", 1),
-                    #(str_store_string, s11, "@{reg2}"),
+                    #(str_store_string, s11, "str_reg2"),
 
                     # (str_store_party_name_link, s14, ":center_no"),
                     (str_store_item_name, s11, ":item_no"),
@@ -18714,8 +18847,7 @@ scripts = scripts_hardcoded + [
 
         (try_begin),
             (eq, ":faction_no", "$players_kingdom"),
-            (val_sub, ":faction_score", 100),
-            (val_add, "$player_right_to_rule"),
+            (val_add, ":faction_score", "$player_right_to_rule"),
         (try_end),
 
         (try_begin),##if they have the same culture
@@ -27548,7 +27680,7 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":town_no", "p_town_39"),
             (this_or_next|eq, ":town_no", "p_town_27"),
             (eq, ":town_no", "p_town_40"),
-            (store_random_in_range, ":troop_no", eastern_mercenary_troops_begin, "trp_garamantian_horseman"),
+            (store_random_in_range, ":troop_no", eastern_mercenary_troops_begin, "trp_garamantian_horseman_merc"),
             (store_random_in_range, ":amount", 5, 20),
         (else_try),##spain mercs
             (this_or_next|eq, ":town_no", "p_town_32"),
@@ -27560,7 +27692,7 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":town_no", "p_town_21"),
             (this_or_next|eq, ":town_no", "p_town_28"),
             (eq, ":town_no", "p_town_29"),
-            (store_random_in_range, ":troop_no", "trp_garamantian_horseman", "trp_meroe_archers"),
+            (store_random_in_range, ":troop_no", "trp_garamantian_horseman_merc", "trp_meroe_archers"),
             (store_random_in_range, ":amount", 4, 24),
         (else_try),##kush mercs and egyptians
             (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_egyptian"),
@@ -27920,7 +28052,7 @@ scripts = scripts_hardcoded + [
 
     (assign, ":mercenary_amount", 0),
     (try_begin),
-        (this_or_next|is_between, minor_towns_begin, minor_towns_end),
+        (this_or_next|is_between, ":center_no", minor_towns_begin, minor_towns_end),
         (is_between, ":center_no", towns_begin, towns_end),
         (store_add, ":mercenary_amount", 10, ":prosperity"),
     (else_try),
@@ -28856,50 +28988,56 @@ scripts = scripts_hardcoded + [
 # INPUT: troop_no
 # OUTPUT: none
 ("add_troop_to_cur_tableau_for_character",[
-    (store_script_param, ":troop_no",1),
+    (store_script_param, ":troop_no", 1),
 
-    (set_fixed_point_multiplier, 100),
-
+    (set_fixed_point_multiplier, 100),#JC new PARAMS
     (cur_tableau_clear_override_items),
     (cur_tableau_set_override_flags, af_override_fullhelm),
-##       (cur_tableau_set_override_flags, af_override_head|af_override_weapons),
-
-    (init_position, pos2),
     (cur_tableau_set_camera_parameters, 1, 4, 8, 10, 10000),
+    #HORSE
+    (troop_get_inventory_slot, ":horse_item", ":troop_no", ek_horse),
+    (try_begin),
+        (gt, ":horse_item", 0),
+        (init_position, pos3),
+        (position_move_x, pos3, 45),
+        (position_move_y, pos3, -250),
+        (position_move_z, pos3, -32),
+        (position_rotate_z, pos3, 25),
+        (cur_tableau_add_horse, ":horse_item", pos3, anim_horse_stand, 0),
+    (try_end),
+    #TROOP
+    (init_position, pos2),
+    (position_move_z, pos2, -32),
+    (position_rotate_z, pos2, 45),
+    (try_begin),
+        (troop_is_hero, ":troop_no"),
+        (cur_tableau_add_troop, ":troop_no", pos2, anim_stand_man, -1),
+    (else_try),
+        (store_mul, ":random_seed", ":troop_no", 126233),
+        (val_mod, ":random_seed", 1000),
+        (val_add, ":random_seed", 1),
+        (cur_tableau_add_troop, ":troop_no", pos2, anim_stand_man, ":random_seed"),
+    (try_end),
 
+    #CAMERA
     (init_position, pos5),
-    (assign, ":cam_height", 150),
-#       (val_mod, ":camera_distance", 5),
-    (assign, ":camera_distance", 360),
-    (assign, ":camera_yaw", -15),
-    (assign, ":camera_pitch", -18),
-    (assign, ":animation", anim_stand_man),
-
+    (assign, ":cam_height", 105),
+    (assign, ":camera_distance", 375),
+    (assign, ":camera_yaw", 15),
+    (assign, ":camera_pitch", -2),
     (position_set_z, pos5, ":cam_height"),
-
     # camera looks towards -z axis
     (position_rotate_x, pos5, -90),
     (position_rotate_z, pos5, 180),
-
     # now apply yaw and pitch
     (position_rotate_y, pos5, ":camera_yaw"),
     (position_rotate_x, pos5, ":camera_pitch"),
     (position_move_z, pos5, ":camera_distance", 0),
     (position_move_x, pos5, 5, 0),
-
-    (try_begin),
-        (troop_is_hero, ":troop_no"),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
-    (else_try),
-        (store_mul, ":random_seed", ":troop_no", 126233),
-        (val_mod, ":random_seed", 1000),
-        (val_add, ":random_seed", 1),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
-    (try_end),
     (cur_tableau_set_camera_position, pos5),
-
+    #LIGHT
     (copy_position, pos8, pos5),
-    (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
+    (position_rotate_x, pos8, -90), #y axis aligned with camera now.  z is up
     (position_rotate_z, pos8, 30),
     (position_rotate_x, pos8, -60),
     (cur_tableau_add_sun_light, pos8, 175,150,125),
@@ -29324,29 +29462,29 @@ scripts = scripts_hardcoded + [
        (cur_tableau_add_sun_light, pos8, 175,150,125),
      ]),
 
-  #script_get_prosperity_text_to_s50
-  # INPUT: center_no
-  # OUTPUT: none
-  ("get_prosperity_text_to_s50",
-    [(store_script_param, ":center_no", 1),
-     (party_get_slot, ":prosperity", ":center_no", slot_town_prosperity),
-     (val_div, ":prosperity", 20),
-     (try_begin),
-       (eq, ":prosperity", 0), #0..19
-       (str_store_string, s50, "@Very Poor"),
-     (else_try),
-       (eq, ":prosperity", 1), #20..39
-       (str_store_string, s50, "@Poor"),
-     (else_try),
-       (eq, ":prosperity", 2), #40..59
-       (str_store_string, s50, "@Average"),
-     (else_try),
-       (eq, ":prosperity", 3), #60..79
-       (str_store_string, s50, "@Rich"),
-     (else_try),
-       (str_store_string, s50, "@Very Rich"), #80..99
-     (try_end),
-     ]),
+#script_get_prosperity_text_to_s50
+# INPUT: center_no
+# OUTPUT: none
+("get_prosperity_text_to_s50",[
+    (store_script_param, ":center_no", 1),
+    (party_get_slot, ":prosperity", ":center_no", slot_town_prosperity),
+    (val_div, ":prosperity", 20),
+    (try_begin),
+        (eq, ":prosperity", 0), #0..19
+        (str_store_string, s50, "@Very Poor"),
+    (else_try),
+        (eq, ":prosperity", 1), #20..39
+        (str_store_string, s50, "@Poor"),
+    (else_try),
+        (eq, ":prosperity", 2), #40..59
+        (str_store_string, s50, "@Average"),
+    (else_try),
+        (eq, ":prosperity", 3), #60..79
+        (str_store_string, s50, "@Rich"),
+    (else_try),
+        (str_store_string, s50, "@Very Rich"), #80..99
+    (try_end),
+]),
 
 #script_spawn_bandits
 # INPUT: none
@@ -29380,25 +29518,25 @@ scripts = scripts_hardcoded + [
     (try_end),
 
     (try_begin), #now garamantes raiders
-        (party_template_get_slot, ":bandit_lair_party", "pt_garamantes", slot_party_template_lair_party),
+        (party_template_get_slot, ":bandit_lair_party", "pt_nasamones", slot_party_template_lair_party),
         (gt, ":bandit_lair_party", 1),
-        (store_num_parties_of_template, ":num_parties", "pt_garamantes"),
+        (store_num_parties_of_template, ":num_parties", "pt_nasamones"),
 
-        (neg|party_slot_ge, "p_garmantian_town_1", slot_party_looted_left_days, 1),
+        (neg|party_slot_ge, "p_nasamones_town_1", slot_party_looted_left_days, 1),
         (lt,":num_parties",5),
 
         (store_random_in_range, ":r", 0, 100),
         (try_begin),
             (lt, ":r", 30),
-            (assign, ":spawn_point", "p_sea_raider_spawn_point_21"),
+            (assign, ":spawn_point", "p_sea_raider_spawn_point_12"),
         (else_try),
             (assign, ":spawn_point", "p_sea_raider_spawn_point_23"),
         (try_end),
         (set_spawn_radius, 15),
-        (call_script, "script_spawn_party",":spawn_point","pt_garamantes"),
+        (call_script, "script_spawn_party",":spawn_point","pt_nasamones"),
 
         (assign, ":spawned_party", reg0),
-        (call_script, "script_store_party", ":spawned_party", "pt_garamantes"),
+        (call_script, "script_store_party", ":spawned_party", "pt_nasamones"),
         (party_set_ai_behavior, ":spawned_party", ai_bhvr_patrol_party),
         (party_set_ai_object, ":spawned_party", ":spawn_point"),
         (party_set_slot, ":spawned_party", slot_party_spawn_point, ":spawn_point"),
@@ -29435,11 +29573,11 @@ scripts = scripts_hardcoded + [
     (try_end),
 
     (try_begin), #now gaetuli raiders
-        (party_template_get_slot, ":bandit_lair_party", "pt_gaetuli", slot_party_template_lair_party),
+        (party_template_get_slot, ":bandit_lair_party", "pt_baquates", slot_party_template_lair_party),
         (gt, ":bandit_lair_party", 1),
 
-        (store_num_parties_of_template, ":num_parties", "pt_gaetuli"),
-        (neg|party_slot_ge, "p_gaetulian_town_1", slot_party_looted_left_days, 1),
+        (store_num_parties_of_template, ":num_parties", "pt_baquates"),
+        (neg|party_slot_ge, "p_baquates_town_1", slot_party_looted_left_days, 1),
         (lt,":num_parties",5),
 
         (store_random_in_range, ":r", 0, 100),
@@ -29450,9 +29588,9 @@ scripts = scripts_hardcoded + [
             (assign, ":spawn_point", "p_sea_raider_spawn_point_2"),
         (try_end),
         (set_spawn_radius, 15),
-        (call_script, "script_spawn_party",":spawn_point","pt_gaetuli"),
+        (call_script, "script_spawn_party",":spawn_point","pt_baquates"),
         (assign, ":spawned_party", reg0),
-        (call_script, "script_store_party", ":spawned_party","pt_gaetuli"),
+        (call_script, "script_store_party", ":spawned_party","pt_baquates"),
         (party_set_ai_behavior, ":spawned_party", ai_bhvr_patrol_party),
         (party_set_ai_object, ":spawned_party", ":spawn_point"),
         (party_set_slot, ":spawned_party", slot_party_spawn_point, ":spawn_point"),
@@ -29550,6 +29688,32 @@ scripts = scripts_hardcoded + [
         (party_set_slot, ":spawned_party", slot_party_spawn_point, ":spawn_point"),
         (party_set_slot, ":spawned_party", slot_party_type, spt_minor_faction_raiders),
         # (party_set_faction, ":spawned_party", ":germanic_faction"),
+    (try_end),
+
+    (try_begin), #now autololes raiders
+        (party_template_get_slot, ":bandit_lair_party", "pt_autololes", slot_party_template_lair_party),
+        (gt, ":bandit_lair_party", 1),
+
+        (store_num_parties_of_template, ":num_parties", "pt_autololes"),
+        (lt,":num_parties",5),
+
+        (store_random_in_range, ":r", 0, 100),
+        (try_begin),
+            (le, ":r", 20),
+            (assign, ":spawn_point", "p_sea_raider_spawn_point_21"),
+        (else_try),
+            (le, ":r", 40),
+            (assign, ":spawn_point", "p_sea_raider_spawn_point_2"),
+        (else_try),
+            (assign, ":spawn_point", "p_sea_raider_spawn_point_24"),
+        (try_end),
+        (set_spawn_radius, 15),
+        (call_script, "script_spawn_party",":spawn_point","pt_autololes"),
+        (assign, ":spawned_party", reg0),
+        (party_set_ai_behavior, ":spawned_party", ai_bhvr_patrol_party),
+        (party_set_ai_object, ":spawned_party", ":spawn_point"),
+        (party_set_slot, ":spawned_party", slot_party_spawn_point, ":spawn_point"),
+        (party_set_slot, ":spawned_party", slot_party_type, spt_minor_faction_raiders),
     (try_end),
 
     #britannia: p_town_43, p_town_1, p_town_24, p_town_44, p_castle_14, p_castle_5
@@ -29882,8 +30046,9 @@ scripts = scripts_hardcoded + [
 			(party_set_flags, ":new_camp", pf_disabled, 1),
 		(else_try),
 			(this_or_next|eq, ":bandit_template", "pt_nubian"),
-			(this_or_next|eq, ":bandit_template", "pt_garamantes"),
-			(eq, ":bandit_template", "pt_gaetuli"),
+			(this_or_next|eq, ":bandit_template", "pt_nasamones"),
+			(this_or_next|eq, ":bandit_template", "pt_baquates"),
+			(eq, ":bandit_template", "pt_autololes"),
 			(party_template_set_slot, ":bandit_template", slot_party_template_lair_party, ":new_camp"),
 			(party_set_flags, ":new_camp", pf_disabled, 0),
             (party_set_flags, ":new_camp", pf_always_visible, 1),
@@ -30321,6 +30486,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_sewers_name_dacian"),
             (assign, ":string_description", "str_sewers_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_sewers_name_berber"),
+            (assign, ":string_description", "str_sewers_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_sewers_name_garamantian"),
+            (assign, ":string_description", "str_sewers_description_garamantian"),
         (try_end),
 
         (str_store_string, s0, ":string_name"),
@@ -30360,6 +30533,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_mills_name_dacian"),
             (assign, ":string_description", "str_mills_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_mills_name_berber"),
+            (assign, ":string_description", "str_mills_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_mills_name_garamantian"),
+            (assign, ":string_description", "str_mills_description_garamantian"),
         (try_end),
 
         (str_store_string, s0, ":string_name"),
@@ -30400,6 +30581,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_looms_name_dacian"),
             (assign, ":string_description", "str_looms_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_looms_name_berber"),
+            (assign, ":string_description", "str_looms_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_looms_name_garamantian"),
+            (assign, ":string_description", "str_looms_description_garamantian"),
         (try_end),
 
         (str_store_string, s0, ":string_name"),
@@ -30439,6 +30628,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_smithies_name_dacian"),
             (assign, ":string_description", "str_smithies_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_smithies_name_berber"),
+            (assign, ":string_description", "str_smithies_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_smithies_name_garamantian"),
+            (assign, ":string_description", "str_smithies_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30483,6 +30680,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_roads_name_dacian"),
             (assign, ":string_description", "str_roads_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_roads_name_berber"),
+            (assign, ":string_description", "str_roads_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_roads_name_garamantian"),
+            (assign, ":string_description", "str_roads_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30521,6 +30726,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_hospital_name_dacian"),
             (assign, ":string_description", "str_hospital_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_hospital_name_berber"),
+            (assign, ":string_description", "str_hospital_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_hospital_name_garamantian"),
+            (assign, ":string_description", "str_hospital_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30559,6 +30772,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_habour_name_dacian"),
             (assign, ":string_description", "str_habour_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_habour_name_berber"),
+            (assign, ":string_description", "str_habour_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_habour_name_garamantian"),
+            (assign, ":string_description", "str_habour_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30597,6 +30818,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_farming_name_dacian"),
             (assign, ":string_description", "str_farming_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_farming_name_berber"),
+            (assign, ":string_description", "str_farming_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_farming_name_garamantian"),
+            (assign, ":string_description", "str_farming_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30635,6 +30864,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_pasture_name_dacian"),
             (assign, ":string_description", "str_pasture_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_pasture_name_berber"),
+            (assign, ":string_description", "str_pasture_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_pasture_name_garamantian"),
+            (assign, ":string_description", "str_pasture_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30673,6 +30910,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_trader_name_dacian"),
             (assign, ":string_description", "str_trader_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_trader_name_berber"),
+            (assign, ":string_description", "str_trader_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_trader_name_garamantian"),
+            (assign, ":string_description", "str_trader_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30747,6 +30992,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_firefighters_name_dacian"),
             (assign, ":string_description", "str_firefighters_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_firefighters_name_berber"),
+            (assign, ":string_description", "str_firefighters_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_firefighters_name_garamantian"),
+            (assign, ":string_description", "str_firefighters_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30791,6 +31044,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_school_name_dacian"),
             (assign, ":string_description", "str_school_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_school_name_berber"),
+            (assign, ":string_description", "str_school_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_school_name_garamantian"),
+            (assign, ":string_description", "str_school_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30847,6 +31108,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_forum_name_dacian"),
             (assign, ":string_description", "str_forum_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_forum_name_berber"),
+            (assign, ":string_description", "str_forum_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_forum_name_garamantian"),
+            (assign, ":string_description", "str_forum_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30893,6 +31162,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_theatre_name_dacian"),
             (assign, ":string_description", "str_theatre_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_theatre_name_berber"),
+            (assign, ":string_description", "str_theatre_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_theatre_name_garamantian"),
+            (assign, ":string_description", "str_theatre_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30931,6 +31208,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_public_baths_name_dacian"),
             (assign, ":string_description", "str_public_baths_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_public_baths_name_berber"),
+            (assign, ":string_description", "str_public_baths_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_public_baths_name_garamantian"),
+            (assign, ":string_description", "str_public_baths_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30969,6 +31254,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_triumphal_arch_name_dacian"),
             (assign, ":string_description", "str_triumphal_arch_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_triumphal_arch_name_berber"),
+            (assign, ":string_description", "str_triumphal_arch_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_triumphal_arch_name_garamantian"),
+            (assign, ":string_description", "str_triumphal_arch_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31010,6 +31303,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_barracks_name_dacian"),
             (assign, ":string_description", "str_barracks_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_barracks_name_berber"),
+            (assign, ":string_description", "str_barracks_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_barracks_name_garamantian"),
+            (assign, ":string_description", "str_barracks_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31048,6 +31349,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_culture_name_dacian"),
             (assign, ":string_description", "str_culture_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_culture_name_berber"),
+            (assign, ":string_description", "str_culture_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_culture_name_garamantian"),
+            (assign, ":string_description", "str_culture_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31086,6 +31395,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, ":string_name", "str_culture_name_dacian"),
             (assign, ":string_description", "str_culture_description_dacian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_berber"),#Berber
+            (assign, ":string_name", "str_culture_name_berber"),
+            (assign, ":string_description", "str_culture_description_berber"),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),#Garamantian
+            (assign, ":string_name", "str_culture_name_garamantian"),
+            (assign, ":string_description", "str_culture_description_garamantian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31731,7 +32048,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc11", slot_troop_personalityclash2_object, "trp_npc5"), #katrin - beheshtur
     (troop_set_slot, "trp_npc11", slot_troop_personalitymatch_object, "trp_npc10"), #katrin likes bunduk
     (troop_set_slot, "trp_npc11", slot_troop_home, "p_town_35"), #Praven
-    (troop_set_slot, "trp_npc11", slot_troop_payment_request, 10000),
+    (troop_set_slot, "trp_npc11", slot_troop_payment_request, 1000),
     (troop_set_slot, "trp_npc11", slot_troop_kingsupport_argument, argument_claim),
     (troop_set_slot, "trp_npc11", slot_troop_kingsupport_opponent, "trp_npc15"), #borcha
     (troop_set_slot, "trp_npc11", slot_troop_town_with_contacts, "p_town_35"), #praven
@@ -31831,9 +32148,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc17", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc17", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc17", slot_troop_2ary_morality_value, 0),
-    (troop_set_slot, "trp_npc17", slot_troop_personalityclash_object, -1), #
+    (troop_set_slot, "trp_npc17", slot_troop_personalityclash_object, "trp_npc18"), # Arminius Octavianus - aristocratic martinet
     (troop_set_slot, "trp_npc17", slot_troop_personalityclash2_object, -1), #
-    (troop_set_slot, "trp_npc17", slot_troop_personalitymatch_object, -1), #
+    (troop_set_slot, "trp_npc17", slot_troop_personalitymatch_object, "trp_npc20"), # Secundus Minor - fellow rogue
     (troop_set_slot, "trp_npc17", slot_troop_home, "p_castle_27"), #Rome
     (troop_set_slot, "trp_npc17", slot_troop_payment_request, 0),
     (troop_set_slot, "trp_npc17", slot_troop_kingsupport_argument, argument_benefit),
@@ -31849,7 +32166,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc18", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc18", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc18", slot_troop_personalityclash_object, "trp_npc37"), #
-    (troop_set_slot, "trp_npc18", slot_troop_personalityclash2_object, "trp_npc11"), #
+    (troop_set_slot, "trp_npc18", slot_troop_personalityclash2_object, "trp_npc21"), # Drusus - Greens vs Blues chariot-team rivalry
     (troop_set_slot, "trp_npc18", slot_troop_personalitymatch_object, "trp_npc19"), #
     (troop_set_slot, "trp_npc18", slot_troop_home, "p_village_152"), #Rome
     (troop_set_slot, "trp_npc18", slot_troop_payment_request, 6000),
@@ -31864,8 +32181,8 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc19", slot_troop_morality_value, 3),
     (troop_set_slot, "trp_npc19", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc19", slot_troop_2ary_morality_value, 0),
-    (troop_set_slot, "trp_npc19", slot_troop_personalityclash_object, "trp_npc16"), #
-    (troop_set_slot, "trp_npc19", slot_troop_personalityclash2_object, "trp_npc11"), #
+    (troop_set_slot, "trp_npc19", slot_troop_personalityclash_object, "trp_npc21"), # Drusus - Greens fanatic Tertius cannot abide Blues supporter
+    (troop_set_slot, "trp_npc19", slot_troop_personalityclash2_object, "trp_npc17"), # Anicetus - pirate vs disciplined soldier
     (troop_set_slot, "trp_npc19", slot_troop_personalitymatch_object, "trp_npc40"), #
     (troop_set_slot, "trp_npc19", slot_troop_home, "p_town_6"), #Rome
     (troop_set_slot, "trp_npc19", slot_troop_payment_request, 6000),
@@ -31880,8 +32197,8 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc20", slot_troop_morality_value, 3),
     (troop_set_slot, "trp_npc20", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc20", slot_troop_2ary_morality_value, 0),
-    (troop_set_slot, "trp_npc20", slot_troop_personalityclash_object, "trp_npc16"), #
-    (troop_set_slot, "trp_npc20", slot_troop_personalityclash2_object, "trp_npc11"), #
+    (troop_set_slot, "trp_npc20", slot_troop_personalityclash_object, "trp_npc26"), # Albinus Basilius - bankrupt merchant plays equestrian, bets on Blues
+    (troop_set_slot, "trp_npc20", slot_troop_personalityclash2_object, "trp_npc23"), # Lucius Varrus Drusus - roguish vs pacifist
     (troop_set_slot, "trp_npc20", slot_troop_personalitymatch_object, "trp_npc42"), #
     (troop_set_slot, "trp_npc20", slot_troop_home, "p_town_10"), #Tarsus
     (troop_set_slot, "trp_npc20", slot_troop_payment_request, 6000),
@@ -31897,7 +32214,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc21", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc21", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc21", slot_troop_personalityclash_object, "trp_npc16"), #
-    (troop_set_slot, "trp_npc21", slot_troop_personalityclash2_object, "trp_npc11"), #
+    (troop_set_slot, "trp_npc21", slot_troop_personalityclash2_object, "trp_npc19"), # Tertius Maior - Blue vs Greens zealot, mutual circus hatred
     (troop_set_slot, "trp_npc21", slot_troop_personalitymatch_object, "trp_npc22"), #
     (troop_set_slot, "trp_npc21", slot_troop_home, "p_town_34"), #Neapolis
     (troop_set_slot, "trp_npc21", slot_troop_payment_request, 6000),
@@ -31928,9 +32245,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc23", slot_troop_morality_value, 3),
     (troop_set_slot, "trp_npc23", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc23", slot_troop_2ary_morality_value, 0),
-    (troop_set_slot, "trp_npc23", slot_troop_personalityclash_object, -1), #
+    (troop_set_slot, "trp_npc23", slot_troop_personalityclash_object, "trp_npc30"), # Rombus - casual about violence
     (troop_set_slot, "trp_npc23", slot_troop_personalityclash2_object, -1), #
-    (troop_set_slot, "trp_npc23", slot_troop_personalitymatch_object, -1), #
+    (troop_set_slot, "trp_npc23", slot_troop_personalitymatch_object, "trp_npc29"), # Fabianus - gentle, good-natured
     (troop_set_slot, "trp_npc23", slot_troop_home, "p_town_34"), #Neapolis
     (troop_set_slot, "trp_npc23", slot_troop_payment_request, 6000),
     (troop_set_slot, "trp_npc23", slot_troop_kingsupport_argument, argument_claim),
@@ -31945,7 +32262,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc24", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc24", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc24", slot_troop_personalityclash_object, "trp_npc42"), #
-    (troop_set_slot, "trp_npc24", slot_troop_personalityclash2_object, "trp_npc11"), #
+    (troop_set_slot, "trp_npc24", slot_troop_personalityclash2_object, "trp_npc22"), # Libertus Tiro - aristocratic veteran vs freedman; status clash
     (troop_set_slot, "trp_npc24", slot_troop_personalitymatch_object, "trp_npc25"), #
     (troop_set_slot, "trp_npc24", slot_troop_home, "p_village_56"), #Brindisium
     (troop_set_slot, "trp_npc24", slot_troop_payment_request, 6000),
@@ -31960,9 +32277,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc25", slot_troop_morality_value, 3),
     (troop_set_slot, "trp_npc25", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc25", slot_troop_2ary_morality_value, 0),
-    (troop_set_slot, "trp_npc25", slot_troop_personalityclash_object, "trp_npc16"), #
-    (troop_set_slot, "trp_npc25", slot_troop_personalityclash2_object, "trp_npc11"), #
-    (troop_set_slot, "trp_npc25", slot_troop_personalitymatch_object, "trp_npc26"), #
+    (troop_set_slot, "trp_npc25", slot_troop_personalityclash_object, "trp_npc37"), # Josephus - scribes in camp unnerve him
+    (troop_set_slot, "trp_npc25", slot_troop_personalityclash2_object, "trp_npc30"), # Rombus - crude drunk who disturbs camp life
+    (troop_set_slot, "trp_npc25", slot_troop_personalitymatch_object, "trp_npc24"), # Sidonius Apollinaris - mutual deep bond
     (troop_set_slot, "trp_npc25", slot_troop_home, "p_town_28"), #Carthago
     (troop_set_slot, "trp_npc25", slot_troop_payment_request, 6000),
     (troop_set_slot, "trp_npc25", slot_troop_kingsupport_argument, argument_claim),
@@ -31976,8 +32293,8 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc26", slot_troop_morality_value, 3),
     (troop_set_slot, "trp_npc26", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc26", slot_troop_2ary_morality_value, 0),
-    (troop_set_slot, "trp_npc26", slot_troop_personalityclash_object, "trp_npc16"), #
-    (troop_set_slot, "trp_npc26", slot_troop_personalityclash2_object, "trp_npc11"), #
+    (troop_set_slot, "trp_npc26", slot_troop_personalityclash_object, "trp_npc17"), # Anicetus - bankrupt merchant has no love for pirates
+    (troop_set_slot, "trp_npc26", slot_troop_personalityclash2_object, "trp_npc19"), # Tertius - fanatic paints obscenities on walls
     (troop_set_slot, "trp_npc26", slot_troop_personalitymatch_object, "trp_npc27"), #
     (troop_set_slot, "trp_npc26", slot_troop_home, "p_castle_21"), #Taurica
     (troop_set_slot, "trp_npc26", slot_troop_payment_request, 6000),
@@ -31993,7 +32310,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc27", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc27", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc27", slot_troop_personalityclash_object, "trp_npc31"), #
-    (troop_set_slot, "trp_npc27", slot_troop_personalityclash2_object, "trp_npc37"), #
+    (troop_set_slot, "trp_npc27", slot_troop_personalityclash2_object, "trp_npc18"), # Arminius Octavianus - insufferable Greens partisan
     (troop_set_slot, "trp_npc27", slot_troop_personalitymatch_object, "trp_npc33"), #
     (troop_set_slot, "trp_npc27", slot_troop_home, "p_town_31"), #Augusta Emerita
     (troop_set_slot, "trp_npc27", slot_troop_payment_request, 6000),
@@ -32009,7 +32326,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc28", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc28", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc28", slot_troop_personalityclash_object, "trp_npc40"), #
-    (troop_set_slot, "trp_npc28", slot_troop_personalityclash2_object, "trp_npc11"), #
+    (troop_set_slot, "trp_npc28", slot_troop_personalityclash2_object, "trp_npc37"), # Josephus - note-taker in camp; Anicius fears scribes after career ruin
     (troop_set_slot, "trp_npc28", slot_troop_personalitymatch_object, "trp_npc29"), #
     (troop_set_slot, "trp_npc28", slot_troop_home, "p_town_3"), #Augusta
     (troop_set_slot, "trp_npc28", slot_troop_payment_request, 6000),
@@ -32024,8 +32341,8 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc29", slot_troop_morality_value, 3),
     (troop_set_slot, "trp_npc29", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc29", slot_troop_2ary_morality_value, 0),
-    (troop_set_slot, "trp_npc29", slot_troop_personalityclash_object, "trp_npc16"), #
-    (troop_set_slot, "trp_npc29", slot_troop_personalityclash2_object, "trp_npc11"), #
+    (troop_set_slot, "trp_npc29", slot_troop_personalityclash_object, "trp_npc42"), # Chaditox - breaks formation discipline
+    (troop_set_slot, "trp_npc29", slot_troop_personalityclash2_object, "trp_npc17"), # Anicetus - pirate in ranks troubles the honourable veteran
     (troop_set_slot, "trp_npc29", slot_troop_personalitymatch_object, "trp_npc30"), #
     (troop_set_slot, "trp_npc29", slot_troop_home, "p_town_34"), #Neapolis
     (troop_set_slot, "trp_npc29", slot_troop_payment_request, 6000),
@@ -32040,9 +32357,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc30", slot_troop_morality_value, 3),
     (troop_set_slot, "trp_npc30", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc30", slot_troop_2ary_morality_value, 0),
-    (troop_set_slot, "trp_npc30", slot_troop_personalityclash_object, "trp_npc16"), #
-    (troop_set_slot, "trp_npc30", slot_troop_personalityclash2_object, "trp_npc11"), #
-    (troop_set_slot, "trp_npc30", slot_troop_personalitymatch_object, "trp_npc3"), #
+    (troop_set_slot, "trp_npc30", slot_troop_personalityclash_object, "trp_npc23"), # Lucius Varrus Drusus - pacifist frustrates the blunt sailor
+    (troop_set_slot, "trp_npc30", slot_troop_personalityclash2_object, "trp_npc11"), # Dionysia - she told him to stop pestering Pulchra
+    (troop_set_slot, "trp_npc30", slot_troop_personalitymatch_object, "trp_npc29"), # Fabianus - drinking buddy
     (troop_set_slot, "trp_npc30", slot_troop_home, "p_village_38"), #Itius Portus
     (troop_set_slot, "trp_npc30", slot_troop_payment_request, 6000),
     (troop_set_slot, "trp_npc30", slot_troop_kingsupport_argument, argument_claim),
@@ -32058,7 +32375,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc31", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc31", slot_troop_personalityclash_object, -1), #
     (troop_set_slot, "trp_npc31", slot_troop_personalityclash2_object, -1), #
-    (troop_set_slot, "trp_npc31", slot_troop_personalitymatch_object, -1), #
+    (troop_set_slot, "trp_npc31", slot_troop_personalitymatch_object, "trp_npc43"), # Sabalus, fellow African warrior
     (troop_set_slot, "trp_npc31", slot_troop_home, "p_town_21"), #Africa
     (troop_set_slot, "trp_npc31", slot_troop_payment_request, 15000),
     (troop_set_slot, "trp_npc31", slot_troop_kingsupport_argument, argument_victory),
@@ -32068,13 +32385,13 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc31", slot_troop_age, 36),
     (troop_set_slot, "trp_npc31", slot_troop_culture, "fac_culture_berber"),
 
-    (troop_set_slot, "trp_npc32", slot_troop_morality_type, 0),
+    (troop_set_slot, "trp_npc32", slot_troop_morality_type, tmt_aristocratic),
     (troop_set_slot, "trp_npc32", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc32", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc32", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc32", slot_troop_personalityclash_object, "trp_npc33"), #
-    (troop_set_slot, "trp_npc32", slot_troop_personalityclash2_object, -1), #
-    (troop_set_slot, "trp_npc32", slot_troop_personalitymatch_object, -1), #
+    (troop_set_slot, "trp_npc32", slot_troop_personalityclash2_object, "trp_npc43"), # Sabalus the Berber rebel
+    (troop_set_slot, "trp_npc32", slot_troop_personalitymatch_object, "trp_npc3"), # Pulchra - shy crush
     (troop_set_slot, "trp_npc32", slot_troop_home, "p_town_6"), #Rome
     (troop_set_slot, "trp_npc32", slot_troop_payment_request, 0),
     (troop_set_slot, "trp_npc32", slot_troop_kingsupport_argument, argument_benefit),
@@ -32084,13 +32401,13 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc32", slot_troop_age, 28),
     (troop_set_slot, "trp_npc32", slot_troop_culture, "fac_culture_roman"),
 
-    (troop_set_slot, "trp_npc33", slot_troop_morality_type, 0),
+    (troop_set_slot, "trp_npc33", slot_troop_morality_type, tmt_aristocratic),
     (troop_set_slot, "trp_npc33", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc33", slot_troop_2ary_morality_type, -1),
     (troop_set_slot, "trp_npc33", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc33", slot_troop_personalityclash_object, "trp_npc32"), #
     (troop_set_slot, "trp_npc33", slot_troop_personalityclash2_object, -1), #
-    (troop_set_slot, "trp_npc33", slot_troop_personalitymatch_object, -1), #
+    (troop_set_slot, "trp_npc33", slot_troop_personalitymatch_object, "trp_npc27"), # Lucullus Caepio - fellow Blues fan, mutual bond
     (troop_set_slot, "trp_npc33", slot_troop_home, "p_town_33"), #Tarentum
     (troop_set_slot, "trp_npc33", slot_troop_payment_request, 0),
     (troop_set_slot, "trp_npc33", slot_troop_kingsupport_argument, argument_benefit),
@@ -32150,9 +32467,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc36", slot_troop_renown, 150),
 
     (troop_set_slot, "trp_npc37", slot_troop_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc37", slot_troop_morality_value, -1),
-    (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_value, -1),
+    (troop_set_slot, "trp_npc37", slot_troop_morality_value, 2),
+    (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_type, -1),
+    (troop_set_slot, "trp_npc37", slot_troop_2ary_morality_value, 0),
     (troop_set_slot, "trp_npc37", slot_troop_personalityclash_object, "trp_npc27"), #
     (troop_set_slot, "trp_npc37", slot_troop_personalityclash2_object, "trp_npc18"), #
     (troop_set_slot, "trp_npc37", slot_troop_personalitymatch_object, "trp_npc5"), #
@@ -32166,10 +32483,10 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc37", slot_troop_culture, "fac_culture_judean"),#judean
     (troop_set_slot, "trp_npc37", slot_troop_renown, 50),
 
-    (troop_set_slot, "trp_npc38", slot_troop_morality_type, tmt_egalitarian),
-    (troop_set_slot, "trp_npc38", slot_troop_morality_value, -1),
+    (troop_set_slot, "trp_npc38", slot_troop_morality_type, tmt_casualties),
+    (troop_set_slot, "trp_npc38", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_type, tmt_aristocratic),
-    (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_value, 1),
+    (troop_set_slot, "trp_npc38", slot_troop_2ary_morality_value, -1), #negative = approves of actions that violate aristocratic morality, matching his approval speech
     (troop_set_slot, "trp_npc38", slot_troop_personalityclash_object, "trp_npc36"), #
     (troop_set_slot, "trp_npc38", slot_troop_personalityclash2_object, "trp_npc34"), #
     (troop_set_slot, "trp_npc38", slot_troop_personalitymatch_object, "trp_npc37"), #
@@ -32200,9 +32517,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_mathildiz", slot_troop_age, 20),
 
     (troop_set_slot, "trp_npc40", slot_troop_morality_type, tmt_aristocratic), #
-    (troop_set_slot, "trp_npc40", slot_troop_morality_value, -1),
+    (troop_set_slot, "trp_npc40", slot_troop_morality_value, 2),
     (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_type, tmt_egalitarian),
-    (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_value, -1),
+    (troop_set_slot, "trp_npc40", slot_troop_2ary_morality_value, 2),
     (troop_set_slot, "trp_npc40", slot_troop_personalityclash_object, "trp_npc28"), #
     (troop_set_slot, "trp_npc40", slot_troop_personalityclash2_object, "trp_npc34"), #
     (troop_set_slot, "trp_npc40", slot_troop_personalitymatch_object, "trp_npc18"), #
@@ -32247,6 +32564,41 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_npc42", slot_troop_culture, "fac_culture_sarmatian"),
     (troop_set_slot, "trp_npc42", slot_troop_age, 24),
     (troop_set_slot, "trp_npc42", slot_troop_renown, 200),
+
+    (troop_set_slot, "trp_npc43", slot_troop_morality_type, tmt_egalitarian), #
+    (troop_set_slot, "trp_npc43", slot_troop_morality_value, 3),
+    (troop_set_slot, "trp_npc43", slot_troop_2ary_morality_type, -1),
+    (troop_set_slot, "trp_npc43", slot_troop_2ary_morality_value, 0),
+    (troop_set_slot, "trp_npc43", slot_troop_personalityclash_object, "trp_npc32"), # Gaius Lemonius, Roman who looks down on Berber rebel
+    (troop_set_slot, "trp_npc43", slot_troop_personalityclash2_object, -1), #
+    (troop_set_slot, "trp_npc43", slot_troop_personalitymatch_object, "trp_npc31"), # Ra Karak, fellow African warrior
+    (troop_set_slot, "trp_npc43", slot_troop_home, "p_town_53"), # Larbas, Gaetulian town
+    (troop_set_slot, "trp_npc43", slot_troop_payment_request, 5000),
+    (troop_set_slot, "trp_npc43", slot_troop_kingsupport_argument, argument_victory),
+    (troop_set_slot, "trp_npc43", slot_troop_kingsupport_opponent, "trp_npc32"), #
+    (troop_set_slot, "trp_npc43", slot_troop_town_with_contacts, "p_town_53"), # Larbas
+    (troop_set_slot, "trp_npc43", slot_lord_reputation_type, lrep_martial),
+    (troop_set_slot, "trp_npc43", slot_troop_culture, "fac_culture_berber"),
+    (troop_set_slot, "trp_npc43", slot_troop_age, 32),
+    (troop_set_slot, "trp_npc43", slot_troop_renown, 150),
+
+
+    (troop_set_slot, "trp_npc44", slot_troop_morality_type, tmt_humanitarian), #
+    (troop_set_slot, "trp_npc44", slot_troop_morality_value, 3),
+    (troop_set_slot, "trp_npc44", slot_troop_2ary_morality_type, -1),
+    (troop_set_slot, "trp_npc44", slot_troop_2ary_morality_value, 0),
+    (troop_set_slot, "trp_npc44", slot_troop_personalityclash_object, "trp_npc14"), # Titus
+    (troop_set_slot, "trp_npc44", slot_troop_personalityclash2_object, "trp_npc27"), # Lucullus Caepio
+    (troop_set_slot, "trp_npc44", slot_troop_personalitymatch_object, "trp_npc37"), # Yosef
+    (troop_set_slot, "trp_npc44", slot_troop_home, "p_castle_42"), # Samosata
+    (troop_set_slot, "trp_npc44", slot_troop_payment_request, 10000),
+    (troop_set_slot, "trp_npc44", slot_troop_kingsupport_argument, argument_victory),
+    (troop_set_slot, "trp_npc44", slot_troop_kingsupport_opponent, "trp_npc32"), #
+    (troop_set_slot, "trp_npc44", slot_troop_town_with_contacts, "p_town_22"), # Antiochia
+    (troop_set_slot, "trp_npc44", slot_lord_reputation_type, lrep_goodnatured),
+    (troop_set_slot, "trp_npc44", slot_troop_culture, "fac_culture_syrian"),
+    (troop_set_slot, "trp_npc44", slot_troop_age, 55),
+    (troop_set_slot, "trp_npc44", slot_troop_renown, 200),
 
     (store_sub, "$number_of_npc_slots", slot_troop_strings_end, slot_troop_intro),
     (try_for_range, ":npc", companions_begin, companions_end),
@@ -32336,13 +32688,12 @@ scripts = scripts_hardcoded + [
                 (try_end),
             (try_end),
         (try_end),
+    (try_end),
 
-        (try_begin),
-            (gt, "$npc_with_grievance", 0),
-            (eq, "$npc_praise_not_complaint", 0),
-            (str_store_troop_name, 4, "$npc_with_grievance"),
-            (display_message, "@{s4} looks upset.", message_alert),
-        (try_end),
+    (try_begin),
+        (ge, ":grievance_minimum", 0), # a complaint was raised by this action
+        (str_store_troop_name, s4, "$npc_with_grievance"),
+        (display_message, "@{s4} looks upset.", message_alert),
     (try_end),
 ]),
 
@@ -37440,7 +37791,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_parthian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_arabian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_berber"),
-        (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_garmantian"),
+        (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_garamantian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_nubian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_syrian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_egyptian"),
@@ -39691,7 +40042,7 @@ scripts = scripts_hardcoded + [
         (assign, ":result", -1),
         (troop_set_slot, "trp_province_array", ":legion", -1),#clear it else
     (try_end),
-    # (str_store_string, s10, "str_none"),
+    # (str_store_string, s10, "str_dplmc_none"),
     # (try_begin),
     #     (gt, ":result", -1),
     #     (str_store_party_name, s10, ":result"),
@@ -40103,6 +40454,12 @@ scripts = scripts_hardcoded + [
         (this_or_next|troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_greek"),
         (troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_roman"),
         (store_random_in_range, ":random", "itm_roman_noble_dress_1", "itm_roman_femal_rich1_new"),
+        (troop_add_item, ":lady_no", ":random", 0),
+        (troop_add_item, ":lady_no", "itm_ring_2", 0),
+    (else_try),
+        (this_or_next|troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_garamantian"),
+        (troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_berber"),
+        (store_random_in_range, ":random", "itm_green_dress", "itm_sarranid_lady_dress"),
         (troop_add_item, ":lady_no", ":random", 0),
         (troop_add_item, ":lady_no", "itm_ring_2", 0),
     (else_try),
@@ -45004,7 +45361,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_germanic"),
         (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_arabian"),
         (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_berber"),
-        (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_garmantian"),
+        (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_garamantian"),
         (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_nubian"),
         (faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_saka"),
 
@@ -45279,7 +45636,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_germanic"),
         (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_arabian"),
         (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_berber"),
-        (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_garmantian"),
+        (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_garamantian"),
         (this_or_next|faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_nubian"),
         (faction_slot_eq, ":actor_faction", slot_faction_culture, "fac_culture_saka"),
 
@@ -50749,7 +51106,7 @@ scripts = scripts_hardcoded + [
             (le, ":r", 2),
             (store_distance_to_party_from_party, ":dist", ":village_no", "p_sea_raider_spawn_point_2"),
             (le, ":dist", 30),
-            (assign, ":bandit_troop", "trp_garamantian_horseman"),
+            (assign, ":bandit_troop", "trp_garamantian_horseman_merc"),
         (else_try),
             (store_random_in_range, ":r", 0, 6),
             (le, ":r", 2),
@@ -54213,7 +54570,7 @@ scripts = scripts_hardcoded + [
         (eq, ":ffaction", "fac_culture_berber"),
         (assign, reg0, formation_ranks),
     (else_try),
-        (eq, ":ffaction", "fac_culture_garmantian"),
+        (eq, ":ffaction", "fac_culture_garamantian"),
         (assign, reg0, formation_ranks),
     (else_try),
         (eq, ":ffaction", "fac_culture_nubian"),
@@ -59466,6 +59823,12 @@ scripts = scripts_hardcoded + [
                 (else_try),
                     (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_sarmatian"),
                     (assign, ":icon", "icon_sarmatian_cavalry"),
+                (else_try),
+                    (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_berber"),
+                    (assign, ":icon", "icon_african_cavalry"),
+                (else_try),
+                    (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_garamantian"),
+                    (assign, ":icon", "icon_african_cavalry"),
                 (try_end),
             (else_try),
                 # on water
@@ -59521,6 +59884,12 @@ scripts = scripts_hardcoded + [
                     (assign, ":icon", "icon_eastern_archer"),
                 (else_try),
                     (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_egyptian"),
+                    (assign, ":icon", "icon_african_cavalry"),
+                (else_try),
+                    (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_garamantian"),
+                    (assign, ":icon", "icon_african_cavalry"),
+                (else_try),
+                    (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_berber"),
                     (assign, ":icon", "icon_african_cavalry"),
                 (else_try),
                     (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_caucasian"),
@@ -59618,9 +59987,10 @@ scripts = scripts_hardcoded + [
             (try_end),
         (else_try),
             (this_or_next|eq, ":party_template", "pt_egyptian_rebels"),
-            (this_or_next|eq, ":party_template", "pt_garamantes"),
+            (this_or_next|eq, ":party_template", "pt_nasamones"),
+            (this_or_next|eq, ":party_template", "pt_autololes"),
             (this_or_next|eq, ":party_template", "pt_nubian"),
-            (eq, ":party_template", "pt_gaetuli"),
+            (eq, ":party_template", "pt_baquates"),
             (try_begin),
                 (party_slot_eq, ":party_no", slot_party_on_water, 1),
                 (assign, ":icon", "icon_boat_simple"),
@@ -60628,6 +60998,12 @@ scripts = scripts_hardcoded + [
     (else_try),
         (party_slot_eq, ":center", slot_center_province, p_afrc_maur),
         (val_add, ":modifier", 5),
+    (else_try),
+        (party_slot_eq, ":center", slot_center_province, p_afrc_garam),
+        (val_add, ":modifier", 2),
+    (else_try),
+        (party_slot_eq, ":center", slot_center_province, p_afrc_maur_ting),
+        (val_add, ":modifier", 2),
     (else_try),
         (party_slot_eq, ":center", slot_center_province, p_afrc_afrc),
         (val_add, ":modifier", 10),
@@ -62254,7 +62630,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, "p_town_10"),
     (else_try),
         #3.africa I Mauretania
-       # (this_or_next | party_slot_eq, ":target_party", slot_center_province, p_afrc_afrc),
+        (this_or_next|party_slot_eq, ":target_party", slot_center_province, p_afrc_maur_ting),
         (party_slot_eq, ":target_party", slot_center_province, p_afrc_maur),
         (assign, reg0, "p_town_28"),
     (else_try),
@@ -62952,8 +63328,8 @@ scripts = scripts_hardcoded + [
 ]),
 
 ("init_desert_cities",[
-    (faction_set_slot, "fac_gaetuli", slot_faction_leader, "trp_gaetulian_king"),
-    (faction_set_slot, "fac_garamantes", slot_faction_leader, "trp_garamantian_king"),
+    (faction_set_slot, "fac_baquates", slot_faction_leader, "trp_baquates_king"),
+    (faction_set_slot, "fac_nasamones", slot_faction_leader, "trp_nasamones_king"),
     (faction_set_slot, "fac_nabataea", slot_faction_leader, "trp_arabian_king"),
     (faction_set_slot, "fac_kush", slot_faction_leader, "trp_nubian_king"),
     (faction_set_slot, "fac_irish", slot_faction_leader, "trp_irish_king"),
@@ -62963,8 +63339,8 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_dahae", slot_faction_leader, "trp_saka_king"),
 
     (troop_set_slot, "trp_arabian_king", slot_troop_age, 55),
-    (troop_set_slot, "trp_garamantian_king", slot_troop_age, 25),
-    (troop_set_slot, "trp_gaetulian_king", slot_troop_age, 61),
+    (troop_set_slot, "trp_nasamones_king", slot_troop_age, 25),
+    (troop_set_slot, "trp_baquates_king", slot_troop_age, 61),
     (troop_set_slot, "trp_nubian_king", slot_troop_age, 35),
     (troop_set_slot, "trp_irish_king", slot_troop_age, 18),
     (troop_set_slot, "trp_slavic_king", slot_troop_age, 25),
@@ -62973,8 +63349,8 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_saka_king", slot_troop_age, 32),
 
     (troop_set_slot, "trp_arabian_queen", slot_troop_age, 30),
-    (troop_set_slot, "trp_garamantian_queen", slot_troop_age, 16),
-    (troop_set_slot, "trp_gaetulian_queen", slot_troop_age, 45),
+    (troop_set_slot, "trp_baquates_princess", slot_troop_age, 16),
+    (troop_set_slot, "trp_baquates_queen", slot_troop_age, 45),
 
     (try_for_range, ":minor_faction_lord", minor_kings_begin, minor_kings_end),
         (call_script, "script_age_troop_one_year", ":minor_faction_lord"),
@@ -62989,27 +63365,29 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_arabian_king", slot_troop_spouse, "trp_arabian_queen"),
     (troop_set_slot, "trp_arabian_queen", slot_troop_spouse, "trp_arabian_king"),
 
-    (troop_set_slot, "trp_garamantian_king", slot_troop_spouse, "trp_garamantian_queen"),
-    (troop_set_slot, "trp_garamantian_queen", slot_troop_spouse, "trp_garamantian_king"),
+    # (troop_set_slot, "trp_nasamones_king", slot_troop_spouse, "trp_baquates_princess"),
+    # (troop_set_slot, "trp_baquates_princess", slot_troop_spouse, "trp_nasamones_king"),
 
-    (troop_set_slot, "trp_gaetulian_king", slot_troop_spouse, "trp_gaetulian_queen"),
-    (troop_set_slot, "trp_gaetulian_queen", slot_troop_spouse, "trp_gaetulian_king"),
+    (troop_set_slot, "trp_baquates_king", slot_troop_spouse, "trp_baquates_queen"),
+    (troop_set_slot, "trp_baquates_queen", slot_troop_spouse, "trp_baquates_king"),
+
+    (troop_set_slot, "trp_baquates_princess", slot_troop_mother, "trp_baquates_queen"),
+    (troop_set_slot, "trp_baquates_princess", slot_troop_father, "trp_baquates_king"),
 
     (party_add_leader, "p_georgian_town_1", "trp_georgian_king"),
-    (party_add_leader, "p_gaetulian_town_1", "trp_gaetulian_king"),
-    (party_add_leader, "p_garmantian_town_1", "trp_garamantian_king"),
+    (party_add_leader, "p_baquates_town_1", "trp_baquates_king"),
+    (party_add_leader, "p_nasamones_town_1", "trp_nasamones_king"),
     (party_add_leader, "p_arabian_town_1", "trp_arabian_king"),
     (party_add_leader, "p_nubian_town_1", "trp_nubian_king"),
     (party_add_leader, "p_irish_town_1", "trp_irish_king"),
     (party_add_leader, "p_danish_town_1", "trp_danish_king"),
     (party_add_leader, "p_slavic_town_1", "trp_slavic_king"),
     (party_add_members, "p_arabian_town_1", "trp_arabian_queen", 1),
-    (party_add_members, "p_garmantian_town_1", "trp_garamantian_queen", 1),
-    (party_add_members, "p_gaetulian_town_1", "trp_gaetulian_queen", 1),
+    (party_add_members, "p_baquates_town_1", "trp_baquates_queen", 1),
     (party_add_members, "p_dahae_town_1", "trp_saka_king", 1),
 
-    (party_set_slot, "p_gaetulian_town_1", slot_center_province, p_afrc_afrc),
-    (party_set_slot, "p_garmantian_town_1", slot_center_province, p_afrc_garamantia),
+    (party_set_slot, "p_baquates_town_1", slot_center_province, p_afrc_afrc),
+    (party_set_slot, "p_nasamones_town_1", slot_center_province, p_afrc_garam),
     (party_set_slot, "p_arabian_town_1", slot_center_province, p_asia_arab),
     (party_set_slot, "p_nubian_town_1", slot_center_province, p_afrc_nubia),
     (party_set_slot, "p_irish_town_1", slot_center_province, p_brit_cale),
@@ -63018,8 +63396,8 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_georgian_town_1", slot_center_province, p_asia_cauc),
     (party_set_slot, "p_dahae_town_1", slot_center_province, p_asia_chor),
 
-    (party_set_slot, "p_gaetulian_town_1", slot_town_prosperity, 40),
-    (party_set_slot, "p_garmantian_town_1", slot_town_prosperity, 70),
+    (party_set_slot, "p_baquates_town_1", slot_town_prosperity, 40),
+    (party_set_slot, "p_nasamones_town_1", slot_town_prosperity, 70),
     (party_set_slot, "p_arabian_town_1", slot_town_prosperity, 80),
     (party_set_slot, "p_nubian_town_1", slot_town_prosperity, 65),
     (party_set_slot, "p_irish_town_1", slot_town_prosperity, 40),
@@ -63028,8 +63406,8 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_georgian_town_1", slot_town_prosperity, 40),
     (party_set_slot, "p_dahae_town_1", slot_town_prosperity, 85),
 
-    (party_set_slot, "p_gaetulian_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_garmantian_town_1", slot_center_has_barracks, 1),
+    (party_set_slot, "p_baquates_town_1", slot_center_has_barracks, 1),
+    (party_set_slot, "p_nasamones_town_1", slot_center_has_barracks, 1),
     (party_set_slot, "p_arabian_town_1", slot_center_has_barracks, 1),
     (party_set_slot, "p_nubian_town_1", slot_center_has_barracks, 1),
     (party_set_slot, "p_irish_town_1", slot_center_has_barracks, 1),
@@ -63039,8 +63417,8 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_dahae_town_1", slot_center_has_barracks, 1),
 
     (party_set_slot, "p_irish_town_1", slot_center_capital, 40000),
-    (party_set_slot, "p_gaetulian_town_1", slot_center_capital, 60000),
-    (party_set_slot, "p_garmantian_town_1", slot_center_capital, 80000),
+    (party_set_slot, "p_baquates_town_1", slot_center_capital, 60000),
+    (party_set_slot, "p_nasamones_town_1", slot_center_capital, 80000),
     (party_set_slot, "p_arabian_town_1", slot_center_capital, 90000),
     (party_set_slot, "p_nubian_town_1", slot_center_capital, 70000),
     (party_set_slot, "p_slavic_town_1", slot_center_capital, 45000),
@@ -63048,8 +63426,8 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_georgian_town_1", slot_center_capital, 40000),
     (party_set_slot, "p_dahae_town_1", slot_center_capital, 100000),
 
-    (party_set_slot, "p_gaetulian_town_1", slot_town_center, "scn_gaetulian_town_1"),
-    (party_set_slot, "p_garmantian_town_1", slot_town_center, "scn_garmantian_town_1"),
+    (party_set_slot, "p_baquates_town_1", slot_town_center, "scn_baquates_town_1"),
+    (party_set_slot, "p_nasamones_town_1", slot_town_center, "scn_nasamones_town_1"),
     (party_set_slot, "p_arabian_town_1", slot_town_center, "scn_arabian_town_1"),
     (party_set_slot, "p_nubian_town_1", slot_town_center, "scn_nubian_town_1"),
     (party_set_slot, "p_irish_town_1", slot_town_center, "scn_irish_town_1"),
@@ -63058,8 +63436,8 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_georgian_town_1", slot_town_center, "scn_georgian_town_1"),
     (party_set_slot, "p_dahae_town_1", slot_town_center, "scn_dahae_town_1"),
 
-    (party_set_slot, "p_gaetulian_town_1", slot_town_lord, "trp_gaetulian_king"),
-    (party_set_slot, "p_garmantian_town_1", slot_town_lord, "trp_garamantian_king"),
+    (party_set_slot, "p_baquates_town_1", slot_town_lord, "trp_baquates_king"),
+    (party_set_slot, "p_nasamones_town_1", slot_town_lord, "trp_nasamones_king"),
     (party_set_slot, "p_arabian_town_1", slot_town_lord, "trp_arabian_king"),
     (party_set_slot, "p_nubian_town_1", slot_town_lord, "trp_nubian_king"),
     (party_set_slot, "p_irish_town_1", slot_town_lord, "trp_irish_king"),
@@ -63068,17 +63446,17 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_georgian_town_1", slot_town_lord, "trp_georgian_king"),
     (party_set_slot, "p_dahae_town_1", slot_town_lord, "trp_saka_king"),
 
-    (party_set_slot, "p_gaetulian_town_1", slot_center_head_cattle, 200),
-    (party_set_slot, "p_gaetulian_town_1", slot_center_head_sheep, 200),
-    (party_set_slot, "p_gaetulian_town_1", slot_center_head_horses, 200),
-    (party_set_slot, "p_gaetulian_town_1", slot_center_acres_pasture, 1500),
-    (party_set_slot, "p_gaetulian_town_1", slot_center_walrus_fleet, 10),
+    (party_set_slot, "p_baquates_town_1", slot_center_head_cattle, 200),
+    (party_set_slot, "p_baquates_town_1", slot_center_head_sheep, 200),
+    (party_set_slot, "p_baquates_town_1", slot_center_head_horses, 200),
+    (party_set_slot, "p_baquates_town_1", slot_center_acres_pasture, 1500),
+    (party_set_slot, "p_baquates_town_1", slot_center_walrus_fleet, 10),
 
-    (party_set_slot, "p_garmantian_town_1", slot_center_head_cattle, 220),
-    (party_set_slot, "p_garmantian_town_1", slot_center_head_sheep, 230),
-    (party_set_slot, "p_garmantian_town_1", slot_center_head_horses, 200),
-    (party_set_slot, "p_garmantian_town_1", slot_center_acres_pasture, 2500),
-    (party_set_slot, "p_garmantian_town_1", slot_center_walrus_fleet, 10),
+    (party_set_slot, "p_nasamones_town_1", slot_center_head_cattle, 220),
+    (party_set_slot, "p_nasamones_town_1", slot_center_head_sheep, 230),
+    (party_set_slot, "p_nasamones_town_1", slot_center_head_horses, 200),
+    (party_set_slot, "p_nasamones_town_1", slot_center_acres_pasture, 2500),
+    (party_set_slot, "p_nasamones_town_1", slot_center_walrus_fleet, 10),
 
     (party_set_slot, "p_nubian_town_1", slot_center_head_cattle, 220),
     (party_set_slot, "p_nubian_town_1", slot_center_head_sheep, 230),
@@ -63132,18 +63510,18 @@ scripts = scripts_hardcoded + [
 
     (party_set_slot, "p_arabian_town_1", slot_center_culture, "fac_culture_arabian"),
     (party_set_slot, "p_nubian_town_1", slot_center_culture, "fac_culture_nubian"),
-    (party_set_slot, "p_garmantian_town_1", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_gaetulian_town_1", slot_center_culture, "fac_culture_berber"),
+    (party_set_slot, "p_nasamones_town_1", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_baquates_town_1", slot_center_culture, "fac_culture_berber"),
     (party_set_slot, "p_irish_town_1", slot_center_culture, "fac_culture_celtic"),
     (party_set_slot, "p_slavic_town_1", slot_center_culture, "fac_culture_germanic"),
     (party_set_slot, "p_danish_town_1", slot_center_culture, "fac_culture_germanic"),
     (party_set_slot, "p_georgian_town_1", slot_center_culture, "fac_culture_caucasian"),
     (party_set_slot, "p_dahae_town_1", slot_center_culture, "fac_culture_saka"),
 
-    (faction_set_slot, "fac_gaetuli", slot_faction_reinforcements_a, "pt_gaetuli"),
+    (faction_set_slot, "fac_baquates", slot_faction_reinforcements_a, "pt_baquates"),
     (faction_set_slot, "fac_kush", slot_faction_reinforcements_a, "pt_nubian"),
     (faction_set_slot, "fac_nabataea", slot_faction_reinforcements_a, "pt_nabatean"),
-    (faction_set_slot, "fac_garamantes", slot_faction_reinforcements_a, "pt_garamantes"),
+    (faction_set_slot, "fac_nasamones", slot_faction_reinforcements_a, "pt_nasamones"),
     (faction_set_slot, "fac_dahae", slot_faction_reinforcements_a, "pt_sakas"),
     (faction_set_slot, "fac_irish", slot_faction_reinforcements_a, "pt_irish"),
     (faction_set_slot, "fac_slavic", slot_faction_reinforcements_a, "pt_slavs"),
@@ -63161,27 +63539,27 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_nabataea", slot_faction_prison_guard_troop, "trp_arabian_richmerchant"),
     (faction_set_slot, "fac_nabataea", slot_faction_castle_guard_troop, "trp_arabian_poormerchant"),
 
-    (faction_set_slot, "fac_garamantes", slot_faction_tier_1_troop, "trp_tavern_npc1_afr"),
-    (faction_set_slot, "fac_garamantes", slot_faction_tier_2_troop, "trp_garamantian_horseman"),
-    (faction_set_slot, "fac_garamantes", slot_faction_tier_3_troop, "trp_garamantian_noble_horseman"),
-    (faction_set_slot, "fac_garamantes", slot_faction_village_walker_male_troop, "trp_garamantian_village_walker"),
-    (faction_set_slot, "fac_garamantes", slot_faction_village_walker_female_troop, "trp_garamantian_village_walker_female"),
-    (faction_set_slot, "fac_garamantes", slot_faction_town_walker_male_troop, "trp_garamantian_town_walker"),
-    (faction_set_slot, "fac_garamantes", slot_faction_town_walker_female_troop, "trp_garamantian_town_walker_female"),
-    (faction_set_slot, "fac_garamantes", slot_faction_messenger_troop, "trp_african_tavernkeeper"),
-    (faction_set_slot, "fac_garamantes", slot_faction_prison_guard_troop, "trp_african_richmerchant"),
-    (faction_set_slot, "fac_garamantes", slot_faction_castle_guard_troop, "trp_african_poormerchant"),
+    (faction_set_slot, "fac_nasamones", slot_faction_tier_1_troop, "trp_tavern_npc1_afr"),
+    (faction_set_slot, "fac_nasamones", slot_faction_tier_2_troop, "trp_garamantian_horseman_merc"),
+    (faction_set_slot, "fac_nasamones", slot_faction_tier_3_troop, "trp_garamantian_noble_horseman_merc"),
+    (faction_set_slot, "fac_nasamones", slot_faction_village_walker_male_troop, "trp_garamantian_village_walker"),
+    (faction_set_slot, "fac_nasamones", slot_faction_village_walker_female_troop, "trp_garamantian_village_walker_female"),
+    (faction_set_slot, "fac_nasamones", slot_faction_town_walker_male_troop, "trp_garamantian_town_walker"),
+    (faction_set_slot, "fac_nasamones", slot_faction_town_walker_female_troop, "trp_garamantian_town_walker_female"),
+    (faction_set_slot, "fac_nasamones", slot_faction_messenger_troop, "trp_african_tavernkeeper"),
+    (faction_set_slot, "fac_nasamones", slot_faction_prison_guard_troop, "trp_african_richmerchant"),
+    (faction_set_slot, "fac_nasamones", slot_faction_castle_guard_troop, "trp_african_poormerchant"),
 
-    (faction_set_slot, "fac_gaetuli", slot_faction_tier_1_troop, "trp_tavern_npc1_afr"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_tier_2_troop, "trp_gaetuli_horseman"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_tier_3_troop, "trp_gaetuli_noble_horseman"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_village_walker_male_troop, "trp_berber_village_walker"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_village_walker_female_troop, "trp_berber_village_walker_female"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_town_walker_male_troop, "trp_berber_town_walker"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_town_walker_female_troop, "trp_berber_town_walker_female"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_messenger_troop, "trp_african_tavernkeeper"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_prison_guard_troop, "trp_african_richmerchant"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_castle_guard_troop, "trp_african_poormerchant"),
+    (faction_set_slot, "fac_baquates", slot_faction_tier_1_troop, "trp_tavern_npc1_afr"),
+    (faction_set_slot, "fac_baquates", slot_faction_tier_2_troop, "trp_gaetuli_horseman_merc"),
+    (faction_set_slot, "fac_baquates", slot_faction_tier_3_troop, "trp_gaetuli_noble_horseman_merc"),
+    (faction_set_slot, "fac_baquates", slot_faction_village_walker_male_troop, "trp_berber_village_walker"),
+    (faction_set_slot, "fac_baquates", slot_faction_village_walker_female_troop, "trp_berber_village_walker_female"),
+    (faction_set_slot, "fac_baquates", slot_faction_town_walker_male_troop, "trp_berber_town_walker"),
+    (faction_set_slot, "fac_baquates", slot_faction_town_walker_female_troop, "trp_berber_town_walker_female"),
+    (faction_set_slot, "fac_baquates", slot_faction_messenger_troop, "trp_african_tavernkeeper"),
+    (faction_set_slot, "fac_baquates", slot_faction_prison_guard_troop, "trp_african_richmerchant"),
+    (faction_set_slot, "fac_baquates", slot_faction_castle_guard_troop, "trp_african_poormerchant"),
 
     (faction_set_slot, "fac_kush", slot_faction_tier_1_troop, "trp_tavern_npc1_afr"),
     (faction_set_slot, "fac_kush", slot_faction_tier_2_troop, "trp_meroe_guard"),
@@ -63252,8 +63630,8 @@ scripts = scripts_hardcoded + [
     ##to enable formations just give them culture
     (faction_set_slot, "fac_kush", slot_faction_culture, "fac_culture_nubian"),
     (faction_set_slot, "fac_nabataea", slot_faction_culture, "fac_culture_arabian"),
-    (faction_set_slot, "fac_gaetuli", slot_faction_culture, "fac_culture_berber"),
-    (faction_set_slot, "fac_garamantes", slot_faction_culture, "fac_culture_garmantian"),
+    (faction_set_slot, "fac_baquates", slot_faction_culture, "fac_culture_berber"),
+    (faction_set_slot, "fac_nasamones", slot_faction_culture, "fac_culture_garamantian"),
     (faction_set_slot, "fac_irish", slot_faction_culture, "fac_culture_celtic"),
     (faction_set_slot, "fac_slavic", slot_faction_culture, "fac_culture_germanic"),
     (faction_set_slot, "fac_danish", slot_faction_culture, "fac_culture_germanic"),
@@ -63262,8 +63640,8 @@ scripts = scripts_hardcoded + [
 
       ##new desert cities, they need garrison
     (try_for_range, ":unused", 0, 13),
-        (party_add_template, "p_gaetulian_town_1", "pt_gaetuli"),
-        (party_add_template, "p_garmantian_town_1", "pt_garamantes"),
+        (party_add_template, "p_baquates_town_1", "pt_baquates"),
+        (party_add_template, "p_nasamones_town_1", "pt_nasamones"),
         (party_add_template, "p_arabian_town_1", "pt_nabatean"),
         (party_add_template, "p_nubian_town_1", "pt_nubian"),
         (party_add_template, "p_irish_town_1", "pt_irish"),
@@ -63291,7 +63669,7 @@ scripts = scripts_hardcoded + [
     (store_script_param, ":enemies", 1),
     (troop_set_slot, "trp_player", slot_troop_culture, "fac_culture_roman"),
     (val_add, "$g_unrest", 15),##add unrest
-    (display_message, "@Stability of the Empire decreases", color_bad_news),
+    (display_message, "str_stability_message_negative", color_bad_news),
     ##add equipment
     ##edit: this can be found now in a chest in the palace
     # (troop_add_item, "trp_player", "itm_laurel_gold", 0),
@@ -65926,7 +66304,7 @@ scripts = scripts_hardcoded + [
         (eq, ":faction_no", "fac_culture_berber"),#12
         (str_store_string, s1, "@Regional Mercenaries"),
     (else_try),
-        (eq, ":faction_no", "fac_culture_garmantian"),#13
+        (eq, ":faction_no", "fac_culture_garamantian"),#13
         (str_store_string, s1, "@Generic Mercenaries and Peasants"),
     (else_try),
         (eq, ":faction_no", "fac_culture_nubian"),#14
@@ -65935,13 +66313,19 @@ scripts = scripts_hardcoded + [
         (eq, ":faction_no", "fac_culture_saka"),#15
         (str_store_string, s1, "@Followers"),
     (else_try),
-        (eq, ":faction_no", "fac_culture_syrian"),#15
+        (eq, ":faction_no", "fac_culture_syrian"),#16
         (str_store_string, s1, "@Syrians"),
+    (else_try),
+        (eq, ":faction_no", "fac_culture_egyptian"),#17
+        (str_store_string, s1, "@Garamantes"),
+    (else_try),
+        (eq, ":faction_no", "fac_culture_greek"),#18
+        (str_store_string, s1, "@Berber"),
     (else_try),
         (str_store_string, s1, "str_noone"),
     (try_end),
 
-    (create_text_overlay, reg1, "@{s1}", tf_center_justify|tf_vertical_align_center),
+    (create_text_overlay, reg1, "str_s1", tf_center_justify|tf_vertical_align_center),
     (position_set_x, pos1, 500),
     (position_set_y, pos1, 692),
     (overlay_set_position, reg1, pos1),
@@ -65952,7 +66336,7 @@ scripts = scripts_hardcoded + [
     (store_script_param, ":pos_x", 3),
     (store_script_param, ":pos_y", 4),
     (str_store_troop_name, s1, ":troop_no"),
-    (create_text_overlay, reg1, "@{s1}", tf_center_justify|tf_vertical_align_center),
+    (create_text_overlay, reg1, "str_s1", tf_center_justify|tf_vertical_align_center),
     (position_set_x, pos1, 800),
     (position_set_y, pos1, 800),
     (overlay_set_size, reg1, pos1),
@@ -65996,28 +66380,30 @@ scripts = scripts_hardcoded + [
     (store_script_param, ":faction_no", 2),
     (store_sub, ":cur_presentation", ":faction_no", "fac_culture_dacian"),
     (val_add, ":cur_presentation", "prsnt_upgrade_tree_1"),
-    (assign, reg10, ":cur_presentation"),
-    (str_store_faction_name, s10, ":faction_no"),
-    (display_message, "@cur_presentation {reg10}, {s10}"),
+
+    # (assign, reg10, ":cur_presentation"),
+    # (str_store_faction_name, s10, ":faction_no"),
+    # (display_message, "@cur_presentation {reg10}, {s10}"),
+
     (try_begin),
         (eq, ":prsnt_object", "$g_presentation_obj_1"),
         (store_sub, ":change_presentation", ":cur_presentation", 1),
         (try_begin),
             (lt, ":change_presentation", "prsnt_upgrade_tree_1"),
-            (assign, ":change_presentation", "prsnt_upgrade_tree_14"),
+            (assign, ":change_presentation", "prsnt_upgrade_tree_16"),
         (try_end),
-        (assign, reg10, ":change_presentation"),
-        (display_message, "@g_presentation_obj_1 Change to {reg10}"),
+        # (assign, reg10, ":change_presentation"),
+        # (display_message, "@g_presentation_obj_1 Change to {reg10}"),
         (start_presentation, ":change_presentation"),
     (else_try),
         (eq, ":prsnt_object", "$g_presentation_obj_2"),
         (store_add, ":change_presentation", ":cur_presentation", 1),
         (try_begin),
-            (gt, ":change_presentation", "prsnt_upgrade_tree_14"),
+            (gt, ":change_presentation", "prsnt_upgrade_tree_16"),
             (assign, ":change_presentation", "prsnt_upgrade_tree_1"),
         (try_end),
-        (assign, reg10, ":change_presentation"),
-        (display_message, "@g_presentation_obj_2 Change to {reg10}"),
+        # (assign, reg10, ":change_presentation"),
+        # (display_message, "@g_presentation_obj_2 Change to {reg10}"),
         (start_presentation, ":change_presentation"),
     (else_try),
         (eq, ":prsnt_object", "$g_presentation_obj_5"),
@@ -66257,7 +66643,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|eq, ":latifundia_culture", "fac_culture_syrian"),
         (this_or_next|eq, ":latifundia_culture", "fac_culture_nubian"),
         (this_or_next|eq, ":latifundia_culture", "fac_culture_saka"),
-        (this_or_next|eq, ":latifundia_culture", "fac_culture_garmantian"),
+        (this_or_next|eq, ":latifundia_culture", "fac_culture_garamantian"),
         (this_or_next|eq, ":latifundia_culture", "fac_culture_berber"),
         (this_or_next|eq, ":latifundia_culture", "fac_culture_arabian"),
         (this_or_next|eq, ":latifundia_culture", "fac_culture_bosporan"),
@@ -67600,11 +67986,11 @@ scripts = scripts_hardcoded + [
     (troop_add_item,"trp_yaaba","itm_african_shield_2"),
     (troop_add_item,"trp_yaaba","itm_african_shield_3"),
     (troop_add_item,"trp_yaaba","itm_african_round_shield"),
-    (troop_add_item,"trp_yaaba","itm_garmantian_armor_1"),
-    (troop_add_item,"trp_yaaba","itm_garmantian_armor_2"),
-    (troop_add_item,"trp_yaaba","itm_garmantian_armor_3"),
-    (troop_add_item,"trp_yaaba","itm_garmantian_armor_4"),
-    (troop_add_item,"trp_yaaba","itm_garmantian_armor_5"),
+    (troop_add_item,"trp_yaaba","itm_garamantian_armor_1"),
+    (troop_add_item,"trp_yaaba","itm_garamantian_armor_2"),
+    (troop_add_item,"trp_yaaba","itm_garamantian_armor_3"),
+    (troop_add_item,"trp_yaaba","itm_garamantian_armor_4"),
+    (troop_add_item,"trp_yaaba","itm_garamantian_armor_5"),
     (troop_add_item,"trp_yaaba","itm_numidian_armor_1"),
     (troop_add_item,"trp_yaaba","itm_numidian_armor_2"),
     (troop_add_item,"trp_yaaba","itm_numidian_armor_3"),
@@ -67695,8 +68081,8 @@ scripts = scripts_hardcoded + [
     (troop_add_item,"trp_african_richmerchant","itm_wine"),
     (troop_add_item,"trp_african_richmerchant","itm_wine"),
     (troop_add_item,"trp_african_richmerchant","itm_wine"),
-    (troop_add_item,"trp_african_richmerchant","itm_garmantian_armor_1"),
-    (troop_add_item,"trp_african_richmerchant","itm_garmantian_armor_2"),
+    (troop_add_item,"trp_african_richmerchant","itm_garamantian_armor_1"),
+    (troop_add_item,"trp_african_richmerchant","itm_garamantian_armor_2"),
     (troop_add_item,"trp_african_richmerchant","itm_numidian_armor_4"),
     (troop_add_item,"trp_african_richmerchant","itm_numidian_armor_5"),
     (troop_add_item,"trp_african_richmerchant","itm_javelin_berber"),
@@ -67841,9 +68227,9 @@ scripts = scripts_hardcoded + [
     (troop_add_item,"trp_african_poormerchant","itm_nubian_kite_shield_3"),
     (troop_add_item,"trp_african_poormerchant","itm_nubian_kite_shield_4"),
     (troop_add_item,"trp_african_poormerchant","itm_nubian_kite_shield_5"),
-    (troop_add_item,"trp_african_poormerchant","itm_garmantian_armor_3"),
-    (troop_add_item,"trp_african_poormerchant","itm_garmantian_armor_4"),
-    (troop_add_item,"trp_african_poormerchant","itm_garmantian_armor_5"),
+    (troop_add_item,"trp_african_poormerchant","itm_garamantian_armor_3"),
+    (troop_add_item,"trp_african_poormerchant","itm_garamantian_armor_4"),
+    (troop_add_item,"trp_african_poormerchant","itm_garamantian_armor_5"),
     (troop_sort_inventory, "trp_african_poormerchant"),
     (try_for_range, ":item", "itm_african_shield_1", "itm_indian_shield_1"),
         (troop_add_item,"trp_african_poormerchant",":item"),
@@ -69265,22 +69651,22 @@ scripts = scripts_hardcoded + [
                 (store_random_in_range, ":r", 0, 8),
                 (assign, ":head", -1),
             (else_try),
-                (eq, ":culture", "fac_culture_garmantian"),#garamantian
+                (eq, ":culture", "fac_culture_garamantian"),#garamantian
                 (store_random_in_range, ":r", 3, 8),
                 (try_begin),
                     (eq, ":r", 3),
-                    (assign, ":body", "itm_garmantian_armor_1"),
+                    (assign, ":body", "itm_garamantian_armor_1"),
                 (else_try),
                     (eq, ":r", 4),
-                    (assign, ":body", "itm_garmantian_armor_2"),
+                    (assign, ":body", "itm_garamantian_armor_2"),
                 (else_try),
                     (eq, ":r", 5),
-                    (assign, ":body", "itm_garmantian_armor_3"),
+                    (assign, ":body", "itm_garamantian_armor_3"),
                 (else_try),
                     (eq, ":r", 6),
-                    (assign, ":body", "itm_garmantian_armor_4"),
+                    (assign, ":body", "itm_garamantian_armor_4"),
                 (else_try),
-                    (assign, ":body", "itm_garmantian_armor_5"),
+                    (assign, ":body", "itm_garamantian_armor_5"),
                 (try_end),
                 (assign, ":foot", "itm_caligea"),
                 (store_random_in_range, ":r", 0, 14),
@@ -69499,7 +69885,7 @@ scripts = scripts_hardcoded + [
             (else_try),
                 (this_or_next|eq, ":culture", "fac_culture_judean"),#judean
                 (this_or_next|eq, ":culture", "fac_culture_berber"),#berber
-                (this_or_next|eq, ":culture", "fac_culture_garmantian"),#garamantian
+                (this_or_next|eq, ":culture", "fac_culture_garamantian"),#garamantian
                 (this_or_next|eq, ":culture", "fac_culture_syrian"),#syrian
                 (this_or_next|eq, ":culture", "fac_culture_egyptian"),#egyptian
                 (this_or_next|eq, ":culture", "fac_culture_caucasian"),#armenian
@@ -69684,7 +70070,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_persian_holy_side_2", slot_center_culture, "fac_culture_parthian"),
     (party_set_slot, "p_arabian_holy_side_1", slot_center_culture, "fac_culture_arabian"),
     (party_set_slot, "p_african_holy_side_1", slot_center_culture, "fac_culture_berber"),
-    (party_set_slot, "p_african_holy_side_2", slot_center_culture, "fac_culture_garmantian"),
+    (party_set_slot, "p_african_holy_side_2", slot_center_culture, "fac_culture_garamantian"),
     (party_set_slot, "p_african_holy_side_3", slot_center_culture, "fac_culture_nubian"),
     #troops
     (party_set_slot, "p_german_temple_1", slot_priest_troop, "trp_norse_priest"),
@@ -69959,8 +70345,8 @@ scripts = scripts_hardcoded + [
         (party_get_template_id, ":party_template", ":party_no"),
 
         ##they have their own AI for minor faction raiders
-        (neq, ":party_template", "pt_gaetuli"),
-        (neq, ":party_template", "pt_garamantes"),
+        (neq, ":party_template", "pt_baquates"),
+        (neq, ":party_template", "pt_nasamones"),
         (neq, ":party_template", "pt_nabatean"),
         (neq, ":party_template", "pt_nubian"),
         (neq, ":party_template", "pt_sakas"),
@@ -71179,8 +71565,139 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
-("init_pants_long",
-[   (store_trigger_param_1, ":agent"),
+("init_desert_tunic",[
+    (store_trigger_param_1, ":agent"),
+    (store_trigger_param_2, ":troop"),
+
+    (assign, ":is_in_character_screen", 0),
+    (try_begin),
+        (eq, ":agent", -1),
+        (eq, ":troop", 0),
+        (eq, "$character_sheet_is_active", 2),
+        (eq, "$tableau_active", 2),
+        (assign, ":is_in_character_screen", 1),
+        (assign, "$character_sheet_is_active", 0),
+    (try_end),
+    (try_begin),
+        (eq, "$character_sheet_is_active", 1),
+        (assign, "$character_sheet_is_active", 2),
+    (try_end),
+
+    (try_begin),
+        (this_or_next|agent_is_active, ":agent"),
+        (this_or_next|eq, "$tableau_active", 1),(eq, ":is_in_character_screen", 1),
+        (assign, "$tableau_active", 2),
+
+        (try_begin),
+            (agent_is_active, ":agent"),
+            (str_store_agent_face_keys, s70, ":agent"),
+        (else_try),
+            (str_store_troop_face_keys, s70, ":troop"),
+        (try_end),
+        (face_keys_get_face_texture, reg35,s70), (troop_get_type, ":race", ":troop"),
+        #(neg|is_presentation_active, "prsnt_item_selection"),
+
+        (try_begin),
+            (agent_is_active, ":agent"),
+            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+        (else_try),
+            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+        (try_end),
+        (try_begin),
+            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+            (try_begin),
+                (this_or_next|eq, reg35, 12),
+                (this_or_next|eq, reg35, 13),
+                (eq, reg35, 14),
+                (cur_item_add_mesh, "str_body_upper_desert_tunic_african"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_african"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                (try_end),
+            (else_try),
+                (this_or_next|eq, reg35, 8),
+                (this_or_next|eq, reg35, 9),
+                (this_or_next|eq, reg35, 10),
+                (eq, reg35, 11),
+                (cur_item_add_mesh, "str_body_upper_desert_tunic_black3"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_black3"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                (try_end),
+            (else_try),
+                (cur_item_add_mesh, "str_body_upper_desert_tunic"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots"),
+                (try_end),
+            (try_end),
+        (else_try),
+            (try_begin),
+                (this_or_next|eq, ":race", tf_male_black),(eq, reg35, 7),
+                (cur_item_add_mesh, "str_body_upper_desert_tunic_african"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_african"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                (try_end),
+            (else_try),
+                (this_or_next|eq, ":race", tf_male_eastern),
+                (this_or_next|eq, reg35, 13),
+                (this_or_next|eq, reg35, 12),
+                (this_or_next|eq, reg35, 11),
+                (this_or_next|eq, reg35, 10),
+                (eq, reg35, 6),
+                (cur_item_add_mesh, "str_body_upper_desert_tunic_rugged"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_rugged"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_rugged"),
+                (try_end),
+            (else_try),
+                (this_or_next|eq, reg35, 20),
+                (this_or_next|eq, reg35, 21),
+                (this_or_next|eq, reg35, 26),
+                (this_or_next|eq, reg35, 14),(this_or_next|eq, ":race", tf_male_north_african),
+                (this_or_next|eq, reg35, 15),
+                (eq, reg35, 16),
+                (cur_item_add_mesh, "str_body_upper_desert_tunic_black3"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_black3"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                (try_end),
+            (else_try),
+                (eq, reg35, 5),
+                (cur_item_add_mesh, "str_body_upper_desert_tunic_miadage2"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_midage2"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_midage2"),
+                (try_end),
+            (else_try),
+                (cur_item_add_mesh, "str_body_upper_desert_tunic"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots"),
+                (try_end),
+            (try_end),
+        (try_end),
+    (try_end),
+]),
+("init_pants_long",[
+    (store_trigger_param_1, ":agent"),
     (store_trigger_param_2, ":troop"),
 
     (assign, ":is_in_character_screen", 0),
@@ -71752,6 +72269,136 @@ scripts = scripts_hardcoded + [
                 (try_end),
             (else_try),
                 (cur_item_add_mesh, "str_arms_bare"),
+                 (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots"),
+                (try_end),
+            (try_end),
+        (try_end),
+    (try_end),
+]),
+("init_nubian_light",
+[
+    (store_trigger_param_1, ":agent"),
+    (store_trigger_param_2, ":troop"),
+    (assign, ":is_in_character_screen", 0),
+    (try_begin),
+        (eq, ":agent", -1),
+        (eq, ":troop", 0),
+        (eq, "$character_sheet_is_active", 2),
+        (eq, "$tableau_active", 2),
+        (assign, ":is_in_character_screen", 1),
+        (assign, "$character_sheet_is_active", 0),
+    (try_end),
+    (try_begin),
+        (eq, "$character_sheet_is_active", 1),
+        (assign, "$character_sheet_is_active", 2),
+    (try_end),
+
+    (try_begin),
+        (this_or_next|agent_is_active, ":agent"),
+        (this_or_next|eq, "$tableau_active", 1),(eq, ":is_in_character_screen", 1),
+        (assign, "$tableau_active", 2),
+        (try_begin),
+            (agent_is_active, ":agent"),
+            (str_store_agent_face_keys, s70, ":agent"),
+        (else_try),
+            (str_store_troop_face_keys, s70, ":troop"),
+        (try_end),
+        (face_keys_get_face_texture, reg35,s70), (troop_get_type, ":race", ":troop"),
+        #(neg|is_presentation_active, "prsnt_item_selection"),
+
+        (try_begin),
+            (agent_is_active, ":agent"),
+            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+        (else_try),
+            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+        (try_end),
+        (try_begin),
+            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+            (try_begin),
+                (this_or_next|eq, reg35, 12),
+                (this_or_next|eq, reg35, 13),
+                (eq, reg35, 14),
+                (cur_item_add_mesh, "str_nubian_armor_body_1_african"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_african"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                (try_end),
+            (else_try),
+                (this_or_next|eq, reg35, 8),
+                (this_or_next|eq, reg35, 9),
+                (this_or_next|eq, reg35, 10),
+                (eq, reg35, 11),
+                (cur_item_add_mesh, "str_nubian_armor_body_1_black3"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_black3"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                (try_end),
+            (else_try),
+                (cur_item_add_mesh, "str_nubian_armor_body_1"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots"),
+                (try_end),
+            (try_end),
+        (else_try),
+            (try_begin),
+                (this_or_next|eq, ":race", tf_male_black),(eq, reg35, 7),
+                (cur_item_add_mesh, "str_nubian_armor_body_1_african"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_african"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                (try_end),
+            (else_try),
+                (this_or_next|eq, ":race", tf_male_eastern),
+                (this_or_next|eq, reg35, 13),
+                (this_or_next|eq, reg35, 12),
+                (this_or_next|eq, reg35, 11),
+                (this_or_next|eq, reg35, 10),
+                (eq, reg35, 6),
+                (cur_item_add_mesh, "str_nubian_armor_body_1_black3"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_rugged"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_rugged"),
+                (try_end),
+            (else_try),
+                (this_or_next|eq, reg35, 20),
+                (this_or_next|eq, reg35, 21),
+                (this_or_next|eq, reg35, 26),
+                (this_or_next|eq, reg35, 14),(this_or_next|eq, ":race", tf_male_north_african),
+                (this_or_next|eq, reg35, 15),
+                (eq, reg35, 16),
+                (cur_item_add_mesh, "str_nubian_armor_body_1_rugged"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_black3"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                (try_end),
+            (else_try),
+                (eq, reg35, 5),
+                (cur_item_add_mesh, "str_nubian_armor_body_1_midage2"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_bar_midage2"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots_midage2"),
+                (try_end),
+            (else_try),
+                (cur_item_add_mesh, "str_nubian_armor_body_1"),
                  (try_begin),
                     (gt, ":has_foot", -1),
                     (cur_item_add_mesh, "str_boots_bar"),
@@ -73275,6 +73922,8 @@ scripts = scripts_hardcoded + [
     (this_or_next|eq, ":troop", "trp_parthian_standard_bearer"),
     (this_or_next|eq, ":troop", "trp_syrian_standard_bearer"),
     (this_or_next|eq, ":troop", "trp_egyptian_standard_bearer"),
+    (this_or_next|eq, ":troop", "trp_garamantian_standard_bearer"),
+    (this_or_next|eq, ":troop", "trp_gaetulian_standard_bearer"),
     (this_or_next|eq, ":troop", "trp_custom_standard_bearer"),
     (this_or_next|eq, ":troop", "trp_custom_standard_bearer_cav"),
     (this_or_next|eq, ":troop", "trp_custom_standard_bearer_skirmisher"),
@@ -73345,6 +73994,10 @@ scripts = scripts_hardcoded + [
     (this_or_next|is_between, ":troop", "trp_aquilifer_xxii", "trp_aux_cav"),#roman officers
     (this_or_next|is_between, ":troop", "trp_custom_centurio", "trp_custom_aux_cav"),#roman officers
     (this_or_next|is_between, ":troop", "trp_bosporan_standard_bearer", "trp_judean_light_clubman"),#roman officers
+    (this_or_next|eq, ":troop", "trp_garamantian_noble_spearman"),
+    (this_or_next|eq, ":troop", "trp_gaetulian_noble_spearman"),
+    (this_or_next|eq, ":troop", "trp_garamantian_noble_cav"),
+    (this_or_next|eq, ":troop", "trp_gaetulian_noble_cav"),
     (this_or_next|eq, ":troop", "trp_armenian_elite_infantry"),
     (this_or_next|eq, ":troop", "trp_armenian_cataphract"),
     (this_or_next|eq, ":troop", "trp_armenian_medium_horseman"),
@@ -73883,7 +74536,7 @@ scripts = scripts_hardcoded + [
             (try_end),
         (else_try),
             (call_script, "script_change_player_relation_with_troop", "$g_talk_troop", -1),
-            (str_store_string, s68, "@I've heard of this legendary armor before. Forgive me, but I can't help thinking you paid a blacksmith to forge it for you—how else could you have acquired it?"),
+            (str_store_string, s68, "@I've heard of this legendary armor before. Forgive me, but I can't help thinking you paid a blacksmith to forge it for you-how else could you have acquired it?"),
         (try_end),
 
         (item_set_slot, ":body", ":slot", 1),
@@ -74301,12 +74954,20 @@ scripts = scripts_hardcoded + [
     #kaiserlich, insel provinzen
     (troop_set_slot, "trp_province_array", p_ins_oc, "trp_statthalter_11_1"),
     (troop_set_slot, "trp_province_array", p_ins_or, "trp_statthalter_11_2"),
-    (troop_set_slot, "trp_province_array", p_afrc_maur, "trp_statthalter_11_3"),
 
     (party_set_slot, "p_castle_61", slot_center_province, p_ins_oc),
     (party_set_slot, "p_castle_62", slot_center_province, p_ins_or),
     (party_set_slot, "p_castle_63", slot_center_province, p_ins_or),
-    (party_set_slot, "p_castle_64", slot_center_province, p_afrc_maur),
+
+    # mauritania and mauritania tingitana
+    (troop_set_slot, "trp_province_array", p_afrc_maur_ting, "trp_statthalter_11_3"),
+    (party_set_slot, "p_town_53", slot_center_province, p_afrc_maur_ting),
+    (party_set_slot, "p_castle_64", slot_center_province, p_afrc_maur_ting),
+    (party_set_slot, "p_castle_81", slot_center_province, p_afrc_maur),
+
+    # garamantia
+    (party_set_slot, "p_castle_82", slot_center_province, p_afrc_garam),
+    (party_set_slot, "p_town_54", slot_center_province, p_afrc_garam),
 
     #kaiserliche provinz terraconensis: p_castle_3, p_town_32, p_castle_1
     (troop_set_slot, "trp_province_array", p_hisp_tarraco, "trp_statthalter_1"),
@@ -74974,6 +75635,8 @@ scripts = scripts_hardcoded + [
         (eq, ":province", p_afrc_egyp),
         (assign, ":easy_to_rule", 1),
     (else_try),
+        (this_or_next|eq, ":province", p_afrc_maur_ting),
+        (this_or_next|eq, ":province", p_afrc_garam),
         (this_or_next|eq, ":province", p_hisp_tarraco),
         (this_or_next|eq, ":province", p_hisp_baetica),
         (this_or_next|eq, ":province", p_hisp_lusit),
@@ -75449,8 +76112,8 @@ scripts = scripts_hardcoded + [
         (overlay_set_position, "$list_lords", pos1),
     (else_try),
         (gt, "$list_lords", -1),
-        (position_set_x, pos1, 750),
-        (position_set_y, pos1, 260),
+        (position_set_x, pos1, 790),
+        (position_set_y, pos1, 450),
         (overlay_set_position, "$list_lords", pos1),
     (try_end),
     (try_begin),
@@ -75544,6 +76207,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_manor_dacian"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_manor_african"),
         (try_end),
     (else_try),
         (eq, ":improvement_no", slot_center_has_guard),
@@ -75571,6 +76238,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_sewers_barbarian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_sewers_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_sewers"),
@@ -75597,6 +76268,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_industry_grain"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_industry_african"),
         (else_try),##fallback
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -75625,6 +76300,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_loom_dacian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_loom_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_loom"),
@@ -75651,6 +76330,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_smithy_generic"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_smithy_african"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -75682,6 +76365,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_roads_dacian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_roads_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_roads"),
@@ -75708,6 +76395,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_hospital_dacian"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_hospital_african"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -75736,6 +76427,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_port_barbarian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_port_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_port"),
@@ -75762,6 +76457,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_farms_dacian"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_farms_african"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -75817,6 +76516,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_trader_dacian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_trader_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_trader"),
@@ -75862,6 +76565,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_fire_dacian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_fire_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_fire"),
@@ -75891,6 +76598,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_school_dacian"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_school_african"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -75928,6 +76639,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_forum_dacian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_forum_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_forum"),
@@ -75954,6 +76669,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_temple_barbarian"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_temple_african"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             (eq, ":culture", "fac_culture_roman"),#roman
@@ -75982,6 +76701,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_theatre_dacian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_theatre_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_theatre"),
@@ -76008,6 +76731,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_water_dacian"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_water_african"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76036,6 +76763,10 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_triumph_dacian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_triumph_african"),
+        (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
             (assign, reg0, "str_pic_settlement_triumph"),
@@ -76062,6 +76793,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_barracks_dacian"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_barracks_african"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76090,6 +76825,10 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture", "fac_culture_dacian"),#Dacian
             (assign, reg0, "str_pic_settlement_changeculture"),
+        (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_berber"),#african
+            (eq, ":culture", "fac_culture_garamantian"),#african
+            (assign, reg0, "str_pic_settlement_changeculture_african"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76941,6 +77680,30 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_arab_noble_tunic_2"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_eastern_shoe_b"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
+    (else_try),# Massinissa
+        (eq, ":king", "trp_kingdom_28_lord"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_roman_spatha"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_african_round_shield"),
+        (troop_set_inventory_slot, "trp_player", ek_head, "itm_lion_head_helm"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_berber_breastplate_1"),
+        (troop_set_inventory_slot, "trp_player", ek_foot, "itm_centurio_east_graves"),
+        (troop_set_inventory_slot, "trp_player", ek_horse, "itm_numidian_horse_3"),
+        ## civilian
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_berber_noble_tunic_4"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_caligea"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
+    (else_try),# Akhamuk
+        (eq, ":king", "trp_kingdom_29_lord"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_garamantian_spear_2"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_african_round_shield"),
+        (troop_set_inventory_slot, "trp_player", ek_head, "itm_a_lybian_feathers_3"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_lybian_breastplate_1"),
+        (troop_set_inventory_slot, "trp_player", ek_foot, "itm_centurio_east_graves"),
+        (troop_set_inventory_slot, "trp_player", ek_horse, "itm_numidian_horse_1"),
+        ## civilian
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_garamantian_armor_2"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_caligea"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
     (else_try), # Otho
         (eq, ":king", "trp_statthalter_9"),
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_roman_spatha_rich_3"),
@@ -77174,6 +77937,14 @@ scripts = scripts_hardcoded + [
             (troop_set_slot, "trp_npc42", slot_troop_met, 1),
             (call_script, "script_recruit_troop_as_companion", "trp_npc42"),
         (else_try),
+            (faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_berber"),#berber
+            (troop_set_slot, "trp_npc43", slot_troop_met, 1),
+            (call_script, "script_recruit_troop_as_companion", "trp_npc43"),
+        (else_try),
+            (faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_syrian"),#syrian
+            (troop_set_slot, "trp_npc44", slot_troop_met, 1),
+            (call_script, "script_recruit_troop_as_companion", "trp_npc44"),
+        (else_try),
             (faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_celtic"),#celtic
             (troop_set_slot, "trp_npc6", slot_troop_met, 1),
             (call_script, "script_recruit_troop_as_companion", "trp_npc6"),
@@ -77252,7 +78023,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (set_visitor,8,"trp_diplomat_eastern"),
     (try_begin),
-        (store_relation, ":faction_relation", "fac_garamantes", "fac_player_supporters_faction"),
+        (store_relation, ":faction_relation", "fac_nasamones", "fac_player_supporters_faction"),
         (ge, ":faction_relation", 0),
         (set_visitor,9,"trp_diplomat_africa"),
     (try_end),
@@ -77373,11 +78144,11 @@ scripts = scripts_hardcoded + [
         (assign, ":begin_loop", s_nabatean_parties_begin),
         (assign, ":end_loop", s_nabatean_parties_end),
     (else_try),
-        (eq, ":party_template", "pt_gaetuli"),
+        (eq, ":party_template", "pt_baquates"),
         (assign, ":begin_loop", s_gaetuli_parties_begin),
         (assign, ":end_loop", s_gaetuli_parties_end),
     (else_try),
-        (eq, ":party_template", "pt_garamantes"),
+        (eq, ":party_template", "pt_nasamones"),
         (assign, ":begin_loop", s_garamantes_parties_begin),
         (assign, ":end_loop", s_garamantes_parties_end),
     (else_try),
@@ -78744,11 +79515,11 @@ scripts = scripts_hardcoded + [
             (eq, ":cohort", "pt_mercenary_celtic"),
             (assign, ":c", 1),
         (else_try),
-            (eq, ":center_faction", "fac_garamantes"),
+            (eq, ":center_faction", "fac_nasamones"),
             (eq, ":cohort", "pt_mercenary_garamantian"),
             (assign, ":c", 1),
         (else_try),
-            (eq, ":center_faction", "fac_gaetuli"),
+            (eq, ":center_faction", "fac_baquates"),
             (eq, ":cohort", "pt_mercenary_gaetulian"),
             (assign, ":c", 1),
         (else_try),
@@ -78809,9 +79580,16 @@ scripts = scripts_hardcoded + [
         (eq, ":cohort", "pt_mercenary_egyptian"),
         (assign, ":c", 1),
     (else_try),
+        (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_afrc_maur_ting),
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_afrc_maur),
         (party_slot_eq, ":center_no", slot_center_province, p_afrc_afrc),
-        (this_or_next|eq, ":cohort", "pt_mercenary_gaetulian"),
+        (eq, ":cohort", "pt_mercenary_gaetulian"),
+        (assign, ":c", 1),
+    (else_try),
+        (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_afrc_maur_ting),
+        (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_afrc_cyre),
+        (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_afrc_garam),
+        (party_slot_eq, ":center_no", slot_center_province, p_afrc_afrc),
         (eq, ":cohort", "pt_mercenary_garamantian"),
         (assign, ":c", 1),
     (else_try),
@@ -79267,10 +80045,10 @@ scripts = scripts_hardcoded + [
         (assign, ":troop_no", "trp_indian_archer"),
     (else_try),
         (eq,":party_template", "pt_mercenary_garamantian"),
-        (assign, ":troop_no", "trp_garamantian_horseman"),
+        (assign, ":troop_no", "trp_garamantian_horseman_merc"),
     (else_try),
         (eq,":party_template", "pt_mercenary_gaetulian"),
-        (assign, ":troop_no", "trp_gaetuli_horseman"),
+        (assign, ":troop_no", "trp_gaetuli_horseman_merc"),
     (else_try),
         (eq,":party_template", "pt_mercenary_moreo"),
         (assign, ":troop_no", "trp_meroe_archers"),
@@ -79333,10 +80111,10 @@ scripts = scripts_hardcoded + [
         (assign, ":troop_no", "trp_desert_bandit"),
     (else_try),
         (eq,":party_template", "pt_culture_11_town_watch"),
-        (assign, ":troop_no", "trp_gaetuli_horseman"),
+        (assign, ":troop_no", "trp_gaetuli_horseman_merc"),
     (else_try),
         (eq,":party_template", "pt_culture_12_town_watch"),
-        (assign, ":troop_no", "trp_garamantian_horseman"),
+        (assign, ":troop_no", "trp_garamantian_horseman_merc"),
     (else_try),
         (eq,":party_template", "pt_culture_13_town_watch"),
         (assign, ":troop_no", "trp_meroe_infantry"),
@@ -79469,6 +80247,24 @@ scripts = scripts_hardcoded + [
     (else_try),
         (eq,":party_template", "pt_kingdom_23_reinforcements_c"),
         (assign, ":troop_no", "trp_syrian_heavy_cav"),
+    (else_try),
+        (eq,":party_template", "pt_kingdom_10_reinforcements_a"),
+        (assign, ":troop_no", "trp_gaetulian_skirmisher"),
+    (else_try),
+        (eq,":party_template", "pt_kingdom_10_reinforcements_b"),
+        (assign, ":troop_no", "trp_gaetulian_noble_spearman"),
+    (else_try),
+        (eq,":party_template", "pt_kingdom_10_reinforcements_c"),
+        (assign, ":troop_no", "trp_gaetulian_noble_cav"),
+    (else_try),
+        (eq,":party_template", "pt_kingdom_11_reinforcements_a"),
+        (assign, ":troop_no", "trp_garamantian_skirmisher"),
+    (else_try),
+        (eq,":party_template", "pt_kingdom_11_reinforcements_b"),
+        (assign, ":troop_no", "trp_garamantian_noble_spearman"),
+    (else_try),
+        (eq,":party_template", "pt_kingdom_11_reinforcements_c"),
+        (assign, ":troop_no", "trp_garamantian_noble_cav"),
     (else_try),
         (eq,":party_template", "pt_cohors_aux"),
         (assign, ":troop_no", "trp_aux_vigiles_centurio"),
@@ -80421,7 +81217,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (eq, ":continue", 1),
 ]),
-
+# script_spawn_companion
 ("spawn_companion",[
     (store_script_param, ":town", 1),
     (store_script_param, ":location", 2),
@@ -80576,8 +81372,13 @@ scripts = scripts_hardcoded + [
         (assign, ":companion", "trp_npc5"),
     (else_try),
         (eq, ":town", "p_town_40"),#Dura Europos
-        (eq, ":location", location_center),
-        (assign, ":companion", "trp_npc20"),
+        (try_begin),
+            (eq, ":location", location_tavern),
+            (assign, ":companion", "trp_npc44"),
+        (else_try),
+            (eq, ":location", location_center),
+            (assign, ":companion", "trp_npc20"),
+        (try_end),
     (else_try),
         (eq, ":town", "p_town_41"),#Torik
     (else_try),
@@ -80612,9 +81413,15 @@ scripts = scripts_hardcoded + [
         (eq, ":location", location_tavern),
         (assign, ":companion", "trp_npc26"),
     (else_try),
-        (eq, ":town", "p_town_51"),#Mtskheta
+        (eq, ":town", "p_town_51"),#
     (else_try),
-        (eq, ":town", "p_town_52"),#Mtskheta
+        (eq, ":town", "p_town_52"),#
+    (else_try),
+        (eq, ":town", "p_town_53"),#Larbas
+        (eq, ":location", location_center),
+        (assign, ":companion", "trp_npc43"),
+    (else_try),
+        (eq, ":town", "p_town_54"),#
     (else_try),
         (eq, ":town", "p_castle_44"),#Masada
         (eq, ":location", location_center),
@@ -80806,7 +81613,7 @@ scripts = scripts_hardcoded + [
 
     (try_begin),
         (str_is_empty, s1),
-        (str_store_string, s1, "@None"),
+        (str_store_string, s1, "str_dplmc_none_upper"),
     (try_end),
 ]),
 
@@ -81302,7 +82109,7 @@ scripts = scripts_hardcoded + [
 
         (faction_get_slot, reg2, "$players_kingdom", ":slot"),
         (val_add, ":total_tax", reg2),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0x00AA00),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -81327,7 +82134,7 @@ scripts = scripts_hardcoded + [
         (val_abs, ":emperors_boecket"),
         (val_add, ":total_income", ":emperors_boecket"),
         (assign, reg2, ":emperors_boecket"),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0x00AA00),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -81376,7 +82183,7 @@ scripts = scripts_hardcoded + [
 
     (val_add, ":total_income", ":total_tax"),
     (assign, reg2, ":total_income"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (overlay_set_color, reg1, 0x00AA00),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
@@ -81458,7 +82265,7 @@ scripts = scripts_hardcoded + [
         (faction_get_slot, reg2, "$players_kingdom", ":slot"),
         (val_add, ":total_spending", reg2),
         (val_mul, reg2, -1),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0xFF0000),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -81481,7 +82288,7 @@ scripts = scripts_hardcoded + [
         (overlay_set_position, reg1, pos1),
 
         (assign, reg2, ":emperors_boecket"),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0xFF0000),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -81510,7 +82317,7 @@ scripts = scripts_hardcoded + [
         (val_div, ":interests", 100),
         (assign, reg2, ":interests"),
         (val_mul, reg2, -1),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0xFF0000),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -81539,7 +82346,7 @@ scripts = scripts_hardcoded + [
         (val_div, ":corruption_loss", 100),
         (assign, reg2, ":corruption_loss"),
         (val_mul, reg2, -1),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0xFF0000),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -81590,7 +82397,7 @@ scripts = scripts_hardcoded + [
 
     (val_add, ":total_loss", ":total_spending"),
     (assign, reg2, ":total_spending"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (overlay_set_color, reg1, 0xFF0000),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
@@ -81612,7 +82419,7 @@ scripts = scripts_hardcoded + [
 
     (store_sub, ":total_netto_income", ":total_income", ":total_loss"),
     (assign, reg2, ":total_netto_income"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, ":total_netto_income", 0),
         (overlay_set_color, reg1, 0x00AA00),
@@ -81636,7 +82443,7 @@ scripts = scripts_hardcoded + [
 
     (faction_get_slot, ":treasury", "$players_kingdom", slot_faction_treasury),
     (assign, reg2, ":treasury"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, ":treasury", 0),
         (overlay_set_color, reg1, 0x00AA00),
@@ -81659,7 +82466,7 @@ scripts = scripts_hardcoded + [
     (overlay_set_position, reg1, pos1),
 
     (assign, reg2, ":debts"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, ":debts", 0),
         (overlay_set_color, reg1, 0xFF0000),
@@ -81684,7 +82491,7 @@ scripts = scripts_hardcoded + [
 
     (store_add, reg2, ":treasury", ":total_netto_income"),
     (val_max, reg2, 0),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, reg2, 0),
         (overlay_set_color, reg1, 0x00AA00),
@@ -81710,7 +82517,7 @@ scripts = scripts_hardcoded + [
     (val_mul, reg2, -1),
     (val_max, reg2, 0),
     (val_add, reg2, ":debts"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (ge, reg2, 0),
         (overlay_set_color, reg1, 0xFF0000),
@@ -82704,7 +83511,7 @@ scripts = scripts_hardcoded + [
         (assign, ":skill_trade", 1),
         (assign, ":horse", -1),#can get horse
     (else_try),
-        (eq, "$background_answer_4", "fac_culture_garmantian"), # Garamantian
+        (eq, "$background_answer_4", "fac_culture_garamantian"), # Garamantian
         (val_add, ":prof_polearm", 15),
         (val_add, ":prof_onehand", 10),
         (val_add, ":prof_throwing", 5),
@@ -82727,40 +83534,40 @@ scripts = scripts_hardcoded + [
     (try_begin),
         # Update the player's strength
         (store_add, reg5, ":strength", 4),
-        (overlay_set_text, "$g_presentation_obj_strength", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_strength", "str_reg5"),
         # Update the player's agility
         (store_add, reg5, ":agility", 4),
-        (overlay_set_text, "$g_presentation_obj_agility", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_agility", "str_reg5"),
         # Update the player's intelligence
         (store_add, reg5, ":intelligence", 4),
-        (overlay_set_text, "$g_presentation_obj_intel", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_intel", "str_reg5"),
         # Update the player's charisma
         (store_add, reg5, ":charisma", 4),
-        (overlay_set_text, "$g_presentation_obj_charisma", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_charisma", "str_reg5"),
         # Update the player's gold
         (store_add, reg5, ":gold", 0),
-        (overlay_set_text, "$g_presentation_obj_gold", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_gold", "str_reg5"),
         # Update the player's renown
         (store_add, reg5, ":renown", 0),
-        (overlay_set_text, "$g_presentation_obj_renown", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_renown", "str_reg5"),
         # Update the player's one handed proficiency
         (store_add, reg5, ":prof_onehand", 15),
-        (overlay_set_text, "$g_presentation_obj_onehand", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_onehand", "str_reg5"),
         # Update the player's two handed proficiency
         (store_add, reg5, ":prof_twohand", 15),
-        (overlay_set_text, "$g_presentation_obj_twohand", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_twohand", "str_reg5"),
         # Update the player's polearm proficiency
         (store_add, reg5, ":prof_polearm", 15),
-        (overlay_set_text, "$g_presentation_obj_polearm", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_polearm", "str_reg5"),
         # Update the player's archery proficiency
         (store_add, reg5, ":prof_archery", 15),
-        (overlay_set_text, "$g_presentation_obj_bow", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_bow", "str_reg5"),
         # Update the player's crossbow proficiency
         (store_add, reg5, ":prof_crossbow", 15),
-        (overlay_set_text, "$g_presentation_obj_xbow", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_xbow", "str_reg5"),
         # Update the player's throwing proficiency
         (store_add, reg5, ":prof_throwing", 15),
-        (overlay_set_text, "$g_presentation_obj_throw", "@{reg5}"),
+        (overlay_set_text, "$g_presentation_obj_throw", "str_reg5"),
         ###### UPDATE SKILLS ######
         (assign, ":line_count", 0),
       # Ironflesh
@@ -83173,10 +83980,10 @@ scripts = scripts_hardcoded + [
             (call_script, "script_set_player_relation_with_faction", "fac_nabataea", 5),
         (else_try),
             (eq, "$background_answer_4", "fac_culture_berber"),
-            (call_script, "script_set_player_relation_with_faction", "fac_gaetuli", 5),
+            (call_script, "script_set_player_relation_with_faction", "fac_baquates", 5),
         (else_try),
-            (eq, "$background_answer_4", "fac_culture_garmantian"),
-            (call_script, "script_set_player_relation_with_faction", "fac_garamantes", 5),
+            (eq, "$background_answer_4", "fac_culture_garamantian"),
+            (call_script, "script_set_player_relation_with_faction", "fac_nasamones", 5),
         (else_try),
             (eq, "$background_answer_4", "fac_culture_nubian"),
             (call_script, "script_set_player_relation_with_faction", "fac_kush", 5),
@@ -83384,6 +84191,8 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":province", p_hisp_tarraco),
             (this_or_next|eq, ":province", p_hisp_baetica),
             (this_or_next|eq, ":province", p_afrc_maur),
+            (this_or_next|eq, ":province", p_afrc_maur_ting),
+            (this_or_next|eq, ":province", p_afrc_garam),
             (this_or_next|eq, ":province", p_afrc_afrc),
             (this_or_next|eq, ":province", p_ins_oc),
             (eq, ":province", p_hisp_lusit),
@@ -84269,9 +85078,11 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_parthian"),
             (store_random_in_range, ":name", female_persian_names_begin, female_persian_names_end),
         (else_try),
-            (this_or_next|eq, ":culture", "fac_culture_berber"),
-            (eq, ":culture", "fac_culture_garmantian"),
-            (store_random_in_range, ":name", female_north_african_names_begin, female_north_african_names_end),
+            (eq, ":culture", "fac_culture_berber"),
+            (store_random_in_range, ":name", female_berber_names_begin, female_berber_names_end),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),
+            (store_random_in_range, ":name", female_garamantian_names_begin, female_garamantian_names_end),
         (else_try),
             (eq, ":culture", "fac_culture_nubian"),
             (store_random_in_range, ":name", female_nubian_names_begin, female_nubian_names_end),
@@ -84323,9 +85134,11 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_parthian"),
             (store_random_in_range, ":name", male_persian_names_begin, male_persian_names_end),
         (else_try),
-            (this_or_next|eq, ":culture", "fac_culture_berber"),
-            (eq, ":culture", "fac_culture_garmantian"),
-            (store_random_in_range, ":name", male_north_african_names_begin, male_north_african_names_end),
+            (eq, ":culture", "fac_culture_berber"),
+            (store_random_in_range, ":name", male_berber_names_begin, male_berber_names_end),
+        (else_try),
+            (eq, ":culture", "fac_culture_garamantian"),
+            (store_random_in_range, ":name", male_garamantian_names_begin, male_garamantian_names_end),
         (else_try),
             (eq, ":culture", "fac_culture_nubian"),
             (store_random_in_range, ":name", male_nubian_names_begin, male_nubian_names_end),
@@ -84399,7 +85212,7 @@ scripts = scripts_hardcoded + [
 
     # add unrest
     (val_add, "$g_unrest", 15),##add unrest
-    (display_message, "@Stability of the Empire decreases", color_bad_news),
+    (display_message, "str_stability_message_negative", color_bad_news),
 
     # get variables
     (faction_get_slot, ":cur_leader", ":faction", slot_faction_leader),
@@ -85410,7 +86223,7 @@ scripts = scripts_hardcoded + [
             (store_add, ":string", ":legion", "str_legion_names_begin"),
             (str_store_string, s20, ":string"),
         (try_end),
-        (party_set_extra_text, ":troop_party", "@{s20}"),
+        (party_set_extra_text, ":troop_party", "str_s20"),
     (else_try),
         (troop_slot_ge, ":troop_no", slot_troop_aux, "pt_cohors_aux"),
         (troop_get_slot, ":aux", ":troop_no", slot_troop_aux),
@@ -87231,8 +88044,11 @@ scripts = scripts_hardcoded + [
             (eq, ":party_template", "pt_forest_bandits"),
             (assign, reg0, "mesh_pic_forest_bandits"),
         (else_try),
-            (this_or_next|eq, ":party_template", "pt_garamantes"),
-            (eq, ":party_template", "pt_gaetuli"),
+            (this_or_next|faction_slot_eq, ":faction", slot_faction_culture, "fac_culture_berber"),
+            (this_or_next|faction_slot_eq, ":faction", slot_faction_culture, "fac_culture_garamantian"),
+            (this_or_next|eq, ":party_template", "pt_nasamones"),
+            (this_or_next|eq, ":party_template", "pt_autololes"),
+            (eq, ":party_template", "pt_baquates"),
             (assign, reg0, "mesh_pic_numider"),
         (else_try),
             (eq, ":party_template", "pt_nubian"),
@@ -88131,7 +88947,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_berber"),
             (assign, ":compatibility", 2),
         (else_try),
-            (eq, ":culture", "fac_culture_garmantian"),
+            (eq, ":culture", "fac_culture_garamantian"),
             (assign, ":compatibility", 1),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_judean"),
@@ -88143,7 +88959,7 @@ scripts = scripts_hardcoded + [
         (eq, ":diety", worships_ammon),
         (try_begin),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"),
-            (eq, ":culture", "fac_culture_garmantian"),
+            (eq, ":culture", "fac_culture_garamantian"),
             (assign, ":compatibility", 2),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_syrian"),
@@ -88163,7 +88979,7 @@ scripts = scripts_hardcoded + [
             (assign, ":compatibility", 2),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"),
-            (this_or_next|eq, ":culture", "fac_culture_garmantian"),
+            (this_or_next|eq, ":culture", "fac_culture_garamantian"),
             (this_or_next|eq, ":culture", "fac_culture_greek"),
             (eq, ":culture", "fac_culture_roman"),
             (assign, ":compatibility", 1),
@@ -89187,6 +90003,12 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture_no", "fac_culture_bosporan"),
             (assign, ":icon", "icon_town_greek"),
+        (else_try),
+            (eq, ":culture_no", "fac_culture_garamantian"),
+            (assign, ":icon", "icon_garamantian_town"),
+        (else_try),
+            (eq, ":culture_no", "fac_culture_berber"),
+            (assign, ":icon", "icon_berber_town"),
         (try_end),
     (else_try),
         (party_slot_eq, ":center_no", slot_party_type, spt_castle),
@@ -89221,8 +90043,14 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture_no", "fac_culture_bosporan"),
             (assign, ":icon", "icon_fort_greek"),
+        (else_try),
+            (this_or_next|eq, ":culture_no", "fac_culture_berber"),
+            (this_or_next|eq, ":culture_no", "fac_culture_arabian"),
+            (this_or_next|eq, ":culture_no", "fac_culture_nubian"),
+            (eq, ":culture_no", "fac_culture_garamantian"),
+            (assign, ":icon", "icon_desert_fortress"),
         (try_end),
-    (try_end),
+    (try_end),#
 
     (try_begin),
         (gt, ":icon", -1),
@@ -89592,6 +90420,9 @@ scripts = scripts_hardcoded + [
         (eq, ":province_id", p_afrc_maur),
         (assign, reg0, "str_subculture_african_mauretanian"),
     (else_try),
+        (eq, ":province_id", p_afrc_maur_ting),
+        (assign, reg0, "str_subculture_african_mauretanian_tingitanian"),
+    (else_try),
         (eq, ":province_id", p_afrc_afrc),
         (assign, reg0, "str_subculture_african_proconsular"),
     (else_try),
@@ -89745,7 +90576,7 @@ scripts = scripts_hardcoded + [
         (eq, ":province_id", p_afrc_nubia),
         (assign, reg0, "str_subculture_nubian"),
     (else_try),
-        (eq, ":province_id", p_afrc_garamantia),
+        (eq, ":province_id", p_afrc_garam),
         (assign, reg0, "str_subculture_garamantian"),
     (else_try),
         (eq, ":province_id", p_asia_chor),
@@ -89856,13 +90687,14 @@ scripts = scripts_hardcoded + [
     (else_try),
         # berber main culture
         (eq, ":main_culture_id", "fac_culture_berber"),
+        (this_or_next|eq, ":subculture_string_id", "str_subculture_african_mauretanian_tingitanian"),
         (this_or_next|eq, ":subculture_string_id", "str_subculture_african_mauretanian"),
         (eq, ":subculture_string_id", "str_subculture_african_proconsular"),
 
         (str_store_faction_name, s1, ":main_culture_id"),
     (else_try),
         # garamantian main culture
-        (eq, ":main_culture_id", "fac_culture_garmantian"),
+        (eq, ":main_culture_id", "fac_culture_garamantian"),
         (this_or_next|eq, ":subculture_string_id", "str_subculture_african_cyrenaican"),
         (eq, ":subculture_string_id", "str_subculture_garamantian"),
         (str_store_faction_name, s1, ":main_culture_id"),
@@ -90138,7 +90970,7 @@ scripts = scripts_hardcoded + [
             (try_end),
         (else_try),
             (this_or_next|eq, ":faction", "fac_culture_berber"), # Berber
-            (eq, ":faction", "fac_gaetuli"), # Gaetulian troops use this faction
+            (eq, ":faction", "fac_baquates"), # Gaetulian troops use this faction
             (try_begin),
                 (eq, ":is_female", 1),
                 (assign, ":slave_troop", "trp_slave_female_berber"),
@@ -90146,13 +90978,13 @@ scripts = scripts_hardcoded + [
                 (assign, ":slave_troop", "trp_slave_berber"),
             (try_end),
         (else_try),
-            (this_or_next|eq, ":faction", "fac_culture_garmantian"), # Garamantian
-            (eq, ":faction", "fac_garamantes"), # Garamantian troops use this faction
+            (this_or_next|eq, ":faction", "fac_culture_garamantian"), # Garamantian
+            (eq, ":faction", "fac_nasamones"), # Garamantian troops use this faction
             (try_begin),
                 (eq, ":is_female", 1),
-                (assign, ":slave_troop", "trp_slave_female_garmantian"),
+                (assign, ":slave_troop", "trp_slave_female_garamantian"),
             (else_try),
-                (assign, ":slave_troop", "trp_slave_garmantian"),
+                (assign, ":slave_troop", "trp_slave_garamantian"),
             (try_end),
         (else_try),
             (this_or_next|eq, ":faction", "fac_culture_nubian"), # Nubian/Kushite
@@ -90406,6 +91238,51 @@ scripts = scripts_hardcoded + [
             (try_end),
         (try_end),
     (else_try),
+        (eq, ":subculture", "str_subculture_african_mauretanian_tingitanian"),
+        (try_begin),
+            (eq, ":unit_type", walker_bandit),
+            (assign, reg0, "trp_berber_bandit"),
+        (else_try),
+            (eq, ":unit_type", party_template_villagers),
+            (assign, reg0, "pt_village_berber"),
+        (else_try),
+            (eq, ":unit_type", party_template_looters),
+            (assign, reg0, "pt_berber_looter"),
+        (else_try),
+            (eq, ":is_female", 1), # Male
+            (try_begin),
+                (eq, ":unit_type", walker_noble),
+                (assign, reg0, "trp_berber_town_walker"),
+            (else_try),
+                (eq, ":unit_type", walker_slave),
+                (assign, reg0, "trp_slave_berber"),
+            (else_try),
+                (eq, ":unit_type", walker_peasant_warrior),
+                (assign, reg0, "trp_berber_peasant"),
+            (else_try),
+                (eq, ":unit_type", walker_follower),
+                (assign, reg0, -1),
+            (else_try),
+                (assign, reg0, "trp_berber_village_walker"),
+            (try_end),
+        (else_try), # Female
+            (try_begin),
+                (eq, ":unit_type", walker_noble),
+                (assign, reg0, "trp_berber_town_walker_female"),
+            (else_try),
+                (eq, ":unit_type", walker_slave),
+                (assign, reg0, "trp_slave_female_berber"),
+            (else_try),
+                (eq, ":unit_type", walker_peasant_warrior),
+                (assign, reg0, -1),
+            (else_try),
+                (eq, ":unit_type", walker_follower),
+                (assign, reg0, "trp_berber_follower_woman"),
+            (else_try),
+                (assign, reg0, "trp_berber_village_walker_female"),
+            (try_end),
+        (try_end),
+    (else_try),
         (eq, ":subculture", "str_subculture_african_mauretanian"),
         (try_begin),
             (eq, ":unit_type", walker_bandit),
@@ -90502,7 +91379,7 @@ scripts = scripts_hardcoded + [
             (assign, reg0, "trp_garamantian_bandit"),
         (else_try),
             (eq, ":unit_type", party_template_villagers),
-            (assign, reg0, "pt_village_garmantian"),
+            (assign, reg0, "pt_village_garamantian"),
         (else_try),
             (eq, ":unit_type", party_template_looters),
             (assign, reg0, "pt_garamantian_looter"),
@@ -90513,7 +91390,7 @@ scripts = scripts_hardcoded + [
                 (assign, reg0, "trp_garamantian_town_walker"),
             (else_try),
                 (eq, ":unit_type", walker_slave),
-                (assign, reg0, "trp_slave_garmantian"),
+                (assign, reg0, "trp_slave_garamantian"),
             (else_try),
                 (eq, ":unit_type", walker_peasant_warrior),
                 (assign, reg0, "trp_garamantian_peasant"),
@@ -90529,7 +91406,7 @@ scripts = scripts_hardcoded + [
                 (assign, reg0, "trp_garamantian_town_walker_female"),
             (else_try),
                 (eq, ":unit_type", walker_slave),
-                (assign, reg0, "trp_slave_female_garmantian"),
+                (assign, reg0, "trp_slave_female_garamantian"),
             (else_try),
                 (eq, ":unit_type", walker_peasant_warrior),
                 (assign, reg0, -1),
@@ -92710,7 +93587,7 @@ scripts = scripts_hardcoded + [
             (assign, reg0, "trp_garamantian_bandit"),
         (else_try),
             (eq, ":unit_type", party_template_villagers),
-            (assign, reg0, "pt_village_garmantian"),
+            (assign, reg0, "pt_village_garamantian"),
         (else_try),
             (eq, ":unit_type", party_template_looters),
             (assign, reg0, "pt_garamantian_looter"),
@@ -92721,7 +93598,7 @@ scripts = scripts_hardcoded + [
                 (assign, reg0, "trp_garamantian_town_walker"),
             (else_try),
                 (eq, ":unit_type", walker_slave),
-                (assign, reg0, "trp_slave_garmantian"),
+                (assign, reg0, "trp_slave_garamantian"),
             (else_try),
                 (eq, ":unit_type", walker_peasant_warrior),
                 (assign, reg0, "trp_garamantian_peasant"),
@@ -92737,7 +93614,7 @@ scripts = scripts_hardcoded + [
                 (assign, reg0, "trp_garamantian_town_walker_female"),
             (else_try),
                 (eq, ":unit_type", walker_slave),
-                (assign, reg0, "trp_slave_female_garmantian"),
+                (assign, reg0, "trp_slave_female_garamantian"),
             (else_try),
                 (eq, ":unit_type", walker_peasant_warrior),
                 (assign, reg0, -1),
@@ -92890,7 +93767,7 @@ scripts = scripts_hardcoded + [
         (party_slot_eq, ":center_no", slot_center_culture, "fac_culture_berber"),
         (assign, ":volunteer_troop", "trp_berber_peasant"),
     (else_try),
-        (party_slot_eq, ":center_no", slot_center_culture, "fac_culture_garmantian"),
+        (party_slot_eq, ":center_no", slot_center_culture, "fac_culture_garamantian"),
         (assign, ":volunteer_troop", "trp_garamantian_peasant"),
     (else_try),
         (party_slot_eq, ":center_no", slot_center_culture, "fac_culture_nubian"),
@@ -92937,11 +93814,14 @@ scripts = scripts_hardcoded + [
         (eq, ":template", "pt_nubian_lair"),
         (assign, reg0, "trp_slave_trader_nubian"),
     (else_try),
-        (eq, ":template", "pt_numidian_bandit_lair"),
+        (eq, ":template", "pt_nasamones_bandit_lair"),
         (assign, reg0, "trp_slave_trader_garamantian"),
     (else_try),
-        (eq, ":template", "pt_gaetuli_bandit_lair"),
+        (eq, ":template", "pt_baquates_bandit_lair"),
         (assign, reg0, "trp_slave_trader_gaetulian"),
+    (else_try),
+        (eq, ":template", "pt_autololes_bandit_lair"),
+        (assign, reg0, "trp_slave_trader_autololes"),
     (else_try),
         (eq, ":template", "pt_forest_bandit_lair"),
         (assign, reg0, "trp_slave_trader_hispanic"),
@@ -92967,7 +93847,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, "trp_slave_trader_gaetulian"),
     (else_try),
         (party_get_slot, ":culture", ":party", slot_center_culture),
-        (eq, ":culture", "fac_culture_garmantian"),#Garmantian
+        (eq, ":culture", "fac_culture_garamantian"),#Garmantian
         (assign, reg0, "trp_slave_trader_garamantian"),
     (else_try),
         (party_get_slot, ":culture", ":party", slot_center_culture),
@@ -93894,7 +94774,7 @@ scripts = scripts_hardcoded + [
         (troop_set_slot, ":slave_trader", slot_troop_slave_berber, 10),
         (troop_set_slot, ":slave_trader", slot_troop_slave_garamantian, 15),
     (else_try),
-        (eq, ":culture", "fac_culture_garmantian"), # Garamantian
+        (eq, ":culture", "fac_culture_garamantian"), # Garamantian
         (troop_set_slot, ":slave_trader", slot_troop_slave_roman, 2),
         (troop_set_slot, ":slave_trader", slot_troop_slave_berber, 15),
         (troop_set_slot, ":slave_trader", slot_troop_slave_garamantian, 10),
@@ -94821,7 +95701,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|eq, ":other_culture", "fac_culture_sarmatian"),
         (this_or_next|eq, ":other_culture", "fac_culture_saka"),
         (this_or_next|eq, ":other_culture", "fac_culture_berber"),
-        (this_or_next|eq, ":other_culture", "fac_culture_garmantian"),
+        (this_or_next|eq, ":other_culture", "fac_culture_garamantian"),
         (eq, ":other_culture", "fac_culture_nubian"), # Barbarian/Nomad List
         (assign, ":antipathy_penalty", 45),
     (else_try),
@@ -94835,7 +95715,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|eq, ":culture", "fac_culture_sarmatian"),
         (this_or_next|eq, ":culture", "fac_culture_saka"),
         (this_or_next|eq, ":culture", "fac_culture_berber"),
-        (this_or_next|eq, ":culture", "fac_culture_garmantian"),
+        (this_or_next|eq, ":culture", "fac_culture_garamantian"),
         (eq, ":culture", "fac_culture_nubian"), # Barbarian/Nomad List
         (assign, ":antipathy_penalty", 45),
 
@@ -94859,8 +95739,8 @@ scripts = scripts_hardcoded + [
         # Berber vs Garamantian: Rival desert federations.
         (this_or_next|eq, ":culture", "fac_culture_berber"),
         (eq, ":other_culture", "fac_culture_berber"),
-        (this_or_next|eq, ":culture", "fac_culture_garmantian"),
-        (eq, ":other_culture", "fac_culture_garmantian"),
+        (this_or_next|eq, ":culture", "fac_culture_garamantian"),
+        (eq, ":other_culture", "fac_culture_garamantian"),
         (assign, ":antipathy_penalty", 30),
 
     (else_try),
@@ -95020,7 +95900,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_begin", "str_rumor_greek_begin"),
             (assign, ":string_end", "str_rumor_greek_end"),
         (else_try),
-            (this_or_next|eq, ":culture", "fac_culture_garmantian"),
+            (this_or_next|eq, ":culture", "fac_culture_garamantian"),
             (eq, ":culture", "fac_culture_berber"),
             (assign, ":string_begin", "str_rumor_berber_begin"),
             (assign, ":string_end", "str_rumor_berber_end"),
@@ -95214,6 +96094,211 @@ scripts = scripts_hardcoded + [
       (assign, ":c", 0),
     (try_end),
     (assign, reg0, ":c"),
+]),
+
+# script_get_bandit_lair_reinforcement_troop
+# Returns reg0 = reinforcement troop for a given lair template (used in mt_bandit_lair)
+# param1 = template ID
+("get_bandit_lair_reinforcement_troop", [
+    (store_script_param, ":template", 1),
+    (assign, reg0, "trp_looter"),
+    (try_begin),
+      (eq, ":template", "pt_black_sea_pirates_lair"),
+      (assign, reg0, "trp_black_sea_pirate"),
+    (else_try),
+      (eq, ":template", "pt_sea_raider_lair"),
+      (assign, reg0, "trp_sea_raider"),
+    (else_try),
+      (eq, ":template", "pt_forest_bandit_lair"),
+      (assign, reg0, "trp_hispanic_rebell"),
+    (else_try),
+      (this_or_next|eq, ":template", "pt_baquates_bandit_lair"),
+      (eq, ":template", "pt_autololes_bandit_lair"),
+      (assign, reg0, "trp_gaetuli_horseman_merc"),
+    (else_try),
+      (eq, ":template", "pt_nasamones_bandit_lair"),
+      (assign, reg0, "trp_garamantian_horseman_merc"),
+    (else_try),
+      (eq, ":template", "pt_nubian_lair"),
+      (assign, reg0, "trp_meroe_archers"),
+    (else_try),
+      (eq, ":template", "pt_desert_bandit_lair"),
+      (assign, reg0, "trp_desert_bandit"),
+    (else_try),
+      (eq, ":template", "pt_nabatean_lair"),
+      (assign, reg0, "trp_arab_noble_archers"),
+    (else_try),
+      (eq, ":template", "pt_mountain_bandit_lair"),
+      (assign, reg0, "trp_judean_rebel"),
+    (else_try),
+      (eq, ":template", "pt_taiga_bandit_lair"),
+      (assign, reg0, "trp_illyrian_rebell"),
+    (else_try),
+      (eq, ":template", "pt_steppe_bandit_lair"),
+      (assign, reg0, "trp_alannic_raider"),
+    (else_try),
+      (eq, ":template", "pt_saka_camp"),
+      (assign, reg0, "trp_saka_heavy_cavalry"),
+    (else_try),
+      (eq, ":template", "pt_egyptian_bandit_lair"),
+      (store_random_in_range, reg0, "trp_egyptian_archers", "trp_arab_noble_archers"),
+    (try_end),
+    # default (pt_looter_lair and others): trp_looter set above
+]),
+# script_get_bandit_lair_scene
+# Returns reg0 = scene for a given lair template
+# param1 = template ID
+("get_bandit_lair_scene", [
+    (store_script_param, ":template", 1),
+    (assign, reg0, "scn_lair_forest_bandits"),
+    (try_begin),
+      (eq, ":template", "pt_black_sea_pirates_lair"),
+      (assign, reg0, "scn_lair_pirates"),
+    (else_try),
+      (eq, ":template", "pt_sea_raider_lair"),
+      (assign, reg0, "scn_lair_sea_raiders"),
+    (else_try),
+      (eq, ":template", "pt_forest_bandit_lair"),
+      (assign, reg0, "scn_lair_forest_bandits"),
+    (else_try),
+      (eq, ":template", "pt_egyptian_bandit_lair"),
+      (assign, reg0, "scn_lair_egypt_bandits"),
+    (else_try),
+      (eq, ":template", "pt_nabatean_lair"),
+      (assign, reg0, "scn_lair_arabian"),
+    (else_try),
+      (eq, ":template", "pt_desert_bandit_lair"),
+      (assign, reg0, "scn_lair_desert_bandits"),
+    (else_try),
+      (eq, ":template", "pt_nasamones_bandit_lair"),
+      (assign, reg0, "scn_lair_african"),
+    (else_try),
+      (eq, ":template", "pt_autololes_bandit_lair"),
+      (assign, reg0, "scn_lair_african_3"),
+    (else_try),
+      (eq, ":template", "pt_nubian_lair"),
+      (assign, reg0, "scn_lair_african_2"),
+    (else_try),
+      (eq, ":template", "pt_baquates_bandit_lair"),
+      (assign, reg0, "scn_lair_african"),
+    (else_try),
+      (eq, ":template", "pt_mountain_bandit_lair"),
+      (assign, reg0, "scn_lair_mountain_bandits"),
+    (else_try),
+      (eq, ":template", "pt_taiga_bandit_lair"),
+      (assign, reg0, "scn_lair_taiga_bandits"),
+    (else_try),
+      (eq, ":template", "pt_steppe_bandit_lair"),
+      (assign, reg0, "scn_lair_steppe_bandits"),
+    (else_try),
+      (eq, ":template", "pt_saka_camp"),
+      (assign, reg0, "scn_lair_saka"),
+    (try_end),
+    # default (pt_looter_lair): scn_lair_forest_bandits set above
+]),
+
+# script_get_bandit_lair_troop
+# Returns reg0 = troop for a given lair template
+# param1 = template ID
+("get_bandit_lair_troop", [
+    (store_script_param, ":template", 1),
+    (assign, reg0, -1),
+    (try_begin),
+        (eq, ":template", "pt_black_sea_pirates_lair"),
+        (assign, reg0, "trp_black_sea_pirate"),
+    (else_try),
+        (eq, ":template", "pt_sea_raider_lair"),
+        (assign, reg0, "trp_sea_raider"),
+    (else_try),
+        (eq, ":template", "pt_forest_bandit_lair"),
+        (assign, reg0, "trp_hispanic_rebell"),
+    (else_try),
+        (this_or_next|eq, ":template", "pt_nabatean_lair"),
+        (eq, ":template", "pt_desert_bandit_lair"),
+        (assign, reg0, "trp_desert_bandit"),
+    (else_try),
+        (eq, ":template", "pt_egyptian_bandit_lair"),
+        (assign, reg0, "trp_egyptian_infantry_light"),
+    (else_try),
+        (eq, ":template", "pt_nasamones_bandit_lair"),
+        (assign, reg0, "trp_garamantian_horseman_merc"),
+    (else_try),
+        (eq, ":template", "pt_nubian_lair"),
+        (assign, reg0, "trp_meroe_archers"),
+    (else_try),
+        (this_or_next|eq, ":template", "pt_autololes_bandit_lair"),
+        (eq, ":template", "pt_baquates_bandit_lair"),
+        (assign, reg0, "trp_gaetuli_horseman_merc"),
+    (else_try),
+        (eq, ":template", "pt_mountain_bandit_lair"),
+        (assign, reg0, "trp_judean_rebel"),
+    (else_try),
+        (eq, ":template", "pt_taiga_bandit_lair"),
+        (assign, reg0, "trp_illyrian_rebell"),
+    (else_try),
+        (eq, ":template", "pt_saka_camp"),
+        (assign, reg0, "trp_saka_horse_archer"),
+    (else_try),
+        (eq, ":template", "pt_steppe_bandit_lair"),
+        (assign, reg0, "trp_alannic_raider"),
+    (else_try),
+        (assign, reg0, "trp_looter"),
+    (try_end),
+]),
+
+# script_setup_bandit_lair_common_visitors
+# Sets up visitor slots for lair visit missions: player (0), bandits (2-12), autololes specials (13-14)
+# Caller must set slot 5 (slave trader) after this script returns
+# param1 = scene ID, param2 = bandit troop
+("setup_bandit_lair_common_visitors", [
+    (store_script_param, ":scene", 1),
+    (store_script_param, ":bandit_troop", 2),
+
+
+    (set_jump_mission,"mt_visit_bandit_lair"),
+    (modify_visitors_at_site, ":scene"),
+    (reset_visitors),
+
+    (display_message, "@You disguise yourself before entering the lair...", message_alert),
+    (mission_tpl_entry_set_override_flags, "mt_visit_bandit_lair", 0, af_override_head|af_override_body|af_override_foot|af_override_horse),
+    (mission_tpl_entry_add_override_item, "mt_visit_bandit_lair", 0, "itm_generic_poor1"),
+    (mission_tpl_entry_add_override_item, "mt_visit_bandit_lair", 0, "itm_simple_hood_1"),
+    (mission_tpl_entry_add_override_item, "mt_visit_bandit_lair", 0, "itm_leather_boots"),
+    (set_visitor, 0, "trp_player"),
+
+    (try_for_range, ":entry", 2, 12),
+        (set_visitor, ":entry", ":bandit_troop", 1),
+    (try_end),
+    (party_get_template_id, ":template", "$g_encountered_party"),
+    (try_begin),
+        (eq, ":template", "pt_autololes_bandit_lair"),
+        (try_begin),
+            (neg|quest_slot_ge, "qst_blossom_in_the_desert", slot_quest_current_state, 2),
+            (set_visitor, 13, "trp_baquates_princess"),
+        (else_try),
+            (check_quest_active, "qst_blossom_in_the_desert"),
+            (set_visitor, 13, "trp_nurse_african"),
+        (try_end),
+    (try_end),
+    (try_begin),
+        (call_script, "script_get_bandit_leader", ":template"),
+        (gt, reg0, -1),
+        (set_visitor, 14, reg0),
+    (try_end),
+]),
+("get_bandit_leader",[
+    (store_script_param, ":template", 1),
+    (assign, reg0, -1),
+    (try_begin),
+        (eq, ":template", "pt_autololes_bandit_lair"),
+        (neg|troop_slot_ge, "trp_bandit_autololes_leader", slot_troop_occupation, dplmc_slto_exile),
+        (assign, reg0, "trp_bandit_autololes_leader"),
+        (try_begin),
+            (check_quest_active, "qst_blossom_in_the_desert"),
+            (quest_slot_ge, "qst_blossom_in_the_desert", slot_quest_object_state, 1),
+            (assign, reg0, -1),
+        (try_end),
+    (try_end),
 ]),
 # script_count_number_military_units
 # counts number of legions or aux units per faction

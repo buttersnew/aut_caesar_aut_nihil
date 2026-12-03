@@ -159,40 +159,45 @@ This mod utilizes various Open Source Projects and assets from the community:
 
 ## For Developers
 
-This section provides guidance for developers and contributors working on the repository. The mod is built using [W.R.E.C.K version 1.14](https://forums.taleworlds.com/index.php?threads/warband-refined-enhanced-compiler-kit-v1-0-0-mar-01-2015.325102/post-9791153), a Python-based enhancement of the native module system.
+This section provides guidance for developers and contributors working on the repository. The mod is built using [W.R.E.C.K. version 1.1.4](https://forums.taleworlds.com/index.php?threads/warband-refined-enhanced-compiler-kit-v1-0-0-mar-01-2015.325102/post-9791153), a Python-based enhancement of the native module system.
 
 ### Repository Structure
 
 The repository is organized into several key directories:
--   `Aut_Caesar_Aut_Nihil/`: Contains the compiled module data and game assets (text files, textures, shaders, music, etc.). This is the output folder for the compiler.
+-   `Aut_Caesar_Aut_Nihil/`: Contains the compiled module data and game assets (text files, textures, shaders, music, etc.). The compiler does not write here directly: it exports to the Warband `Modules` folder set as `export_dir` in `module_system/module_info.py`, and the result is copied here (see `copy_folders_to_github`).
 -   `module_system/`: The heart of the mod's development. It contains the Python 3-compatible compiler scripts (`compile.py`, `compiler.py`), data definitions (`module_*.py`), and constants (`header_*.py`).
 -   `handbook/`: Source for the official handbook PDF.
 -   `data_sourcefiles/`: Definitions for flora and skyboxes.
 -   `website/`: Source code for the official mod website.
+-   `aux_functions`: python auxiliary functions, like generating companion visualizations for the website.
 
 ### Build Process
 
 **Environment Requirements:**
 *   **Python 3.x:** The module system is compatible with Python 3. A modern version (3.8+) is recommended.
-*   **fxc.exe:** On Windows, the DirectX HLSL compiler (`fxc.exe`) is required for compiling shaders. It is part of the Windows SDK. Ensure it is available in your system's PATH.
+*   **fxc.exe:** On Windows, the DirectX HLSL compiler (`fxc.exe`) is required for compiling shaders. A copy is included in `Aut_Caesar_Aut_Nihil/`.
 
 **Compiling the mod**
-*   **Compile Module:** To compile the module system, run the following batch script from the repository root:
+*   **Export folder:** Set `export_dir` in `module_system/module_info.py` to your own Warband `Modules` folder. It is chosen by git branch: `main` exports to the release module, every other branch to the dev module.
+*   **Compile Module:** Run the compiler from `module_system/`:
     ```sh
-    module_system\compile.bat
+    cd module_system
+    python compile.py tag nested_loops
     ```
-*   **Compile Shaders:** To compile shaders, navigate to the module directory and run the script:
+    Compile twice after adding, removing, or reordering entries, because some constants use the IDs of the previous compile. `compile.bat` (run from the same folder) is an interactive wrapper that recompiles on every key press.
+*   **Compile Shaders:** Run the shader compiler from the mod folder:
     ```sh
     cd Aut_Caesar_Aut_Nihil
-    compile_fx.bat
+    .\fxc.exe /nologo /D PS_2_X=ps_2_b /Tfx_2_0 /Fomb.fx mb_src.fx
     ```
+    `compile_fx.bat` is the interactive wrapper for this.
 
 ### Typical Edit Cycle
 
 1.  **Edit Data:** Modify the Python files in `module_system/` (e.g., `module_items.py`, `module_dialogs.py`).
-2.  **Compile Module:** Run `module_system\compile.bat` to export your changes into the text files in `Aut_Caesar_Aut_Nihil/`.
-3.  **Fix Errors:** Address any errors reported by the compiler. The output often provides helpful hints about file names and line numbers for issues like missing commas or parentheses.
-4.  **Compile Shaders (if needed):** If you've edited `mb_src.fx`, run `Aut_Caesar_Aut_Nihil\compile_fx.bat`.
+2.  **Compile Module:** Run the module compiler to export your changes as text files to `export_dir`.
+3.  **Fix Errors:** Address any errors reported by the compiler, even if it also prints `COMPILATION SUCCESSFUL`. The output often provides helpful hints about file names and line numbers for issues like missing commas or parentheses.
+4.  **Compile Shaders (if needed):** If you've edited `mb_src.fx`, run the shader compiler.
 5.  **Test:** Launch the mod in Warband to test your changes.
 
 ### Deployment (GitHub Actions)

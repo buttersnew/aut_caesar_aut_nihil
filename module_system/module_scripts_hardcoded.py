@@ -706,6 +706,17 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_252", "p_town_52"),
     (call_script, "script_give_village_to_center", "p_village_251", "p_town_52"),
 
+    (call_script, "script_give_village_to_center", "p_village_258", "p_town_53"),
+    (call_script, "script_give_village_to_center", "p_village_259", "p_town_53"),
+    (call_script, "script_give_village_to_center", "p_village_260", "p_town_53"),
+
+    (call_script, "script_give_village_to_center", "p_village_261", "p_castle_81"),
+
+    (call_script, "script_give_village_to_center", "p_village_263", "p_town_54"),
+    (call_script, "script_give_village_to_center", "p_village_264", "p_town_54"),
+
+    (call_script, "script_give_village_to_center", "p_village_262", "p_castle_82"),
+
     (call_script, "script_give_village_to_center", "p_village_255", "p_castle_79"),
     (call_script, "script_give_village_to_center", "p_village_256", "p_castle_80"),
 
@@ -924,6 +935,10 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_town_51", "fac_kingdom_6"),
     (call_script, "script_give_center_to_faction_aux", "p_town_52", "fac_kingdom_6"),
 
+    (call_script, "script_give_center_to_faction_aux", "p_town_53", "fac_kingdom_28"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_54", "fac_kingdom_29"),
+
+
     (call_script, "script_give_center_to_faction_aux", "p_castle_1", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_2", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_3", "fac_kingdom_7"),
@@ -1015,6 +1030,9 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_castle_79", "fac_kingdom_6"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_80", "fac_kingdom_6"),
 
+    (call_script, "script_give_center_to_faction_aux", "p_castle_81", "fac_kingdom_28"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_82", "fac_kingdom_29"),
+
     #set original factions
     (try_for_range, ":center_no", centers_begin, centers_end),
         (store_faction_of_party, ":original_faction", ":center_no"),
@@ -1097,11 +1115,11 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_132", slot_center_culture, "fac_culture_berber"),
     (party_set_slot, "p_village_228", slot_center_culture, "fac_culture_berber"),
 
-    (party_set_slot, "p_village_134", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_village_135", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_village_137", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_village_108", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_village_102", slot_center_culture, "fac_culture_garmantian"),
+    (party_set_slot, "p_village_134", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_village_135", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_village_137", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_village_108", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_village_102", slot_center_culture, "fac_culture_garamantian"),
 
     #arbela, king of Adiabene, arabs as vassals of parthia
     (party_set_slot, "p_castle_30", slot_center_culture, "fac_culture_syrian"),
@@ -1163,6 +1181,9 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_lord2", "p_town_24", "trp_kingdom_2_lord", 0),
     (call_script, "script_give_center_to_lord2", "p_town_7", "trp_kingdom_3_lord", 0),
 
+    (call_script, "script_give_center_to_lord2", "p_town_53", "trp_kingdom_28_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_54", "trp_kingdom_29_lord", 0),
+
     (party_set_slot, "p_town_6", slot_center_has_slave_market, 1),
     (party_set_slot, "p_town_13", slot_center_has_slave_market, 1),
     (party_set_slot, "p_town_20", slot_center_has_slave_market, 1),
@@ -1183,6 +1204,8 @@ scripts_hardcoded = [
     (troop_set_slot, "trp_kingdom_8_lord", slot_troop_home, "p_town_43"),
     (troop_set_slot, "trp_kingdom_2_lord", slot_troop_home, "p_town_24"),
     (troop_set_slot, "trp_kingdom_3_lord", slot_troop_home, "p_town_7"),
+    (troop_set_slot, "trp_kingdom_28_lord", slot_troop_home, "p_town_53"),
+    (troop_set_slot, "trp_kingdom_29_lord", slot_troop_home, "p_town_54"),
 
     (call_script, "script_assign_lords_to_empty_centers"),
 
@@ -1314,6 +1337,9 @@ scripts_hardcoded = [
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_3", "fac_kingdom_7", 0),
 
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_1", "fac_kingdom_7", 0), # make peace between Rome and Dacians
+
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_28", "fac_kingdom_7", 0), # gaetulians
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_29", "fac_kingdom_7", 0), # garamantians
 
     # (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_8", "fac_kingdom_7", 0),
     # (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_9", "fac_kingdom_7", 0),
@@ -1667,6 +1693,8 @@ scripts_hardcoded = [
     (faction_set_slot, "fac_kingdom_25", slot_faction_adjective, "str_kingdom_25_adjective"),
     (faction_set_slot, "fac_kingdom_26", slot_faction_adjective, "str_kingdom_26_adjective"),
     (faction_set_slot, "fac_kingdom_27", slot_faction_adjective, "str_kingdom_27_adjective"),
+    (faction_set_slot, "fac_kingdom_28", slot_faction_adjective, "str_kingdom_28_adjective"),
+    (faction_set_slot, "fac_kingdom_29", slot_faction_adjective, "str_kingdom_29_adjective"),
 
     (call_script, "script_get_player_party_morale_values"),
     (party_set_morale, "p_main_party", reg0),
@@ -1987,8 +2015,9 @@ scripts_hardcoded = [
     (party_template_set_slot, "pt_egyptian_rebels", slot_party_template_lair_type, "pt_egyptian_bandit_lair"),
     (party_template_set_slot, "pt_nubian", slot_party_template_lair_type, "pt_nubian_lair"),
     (party_template_set_slot, "pt_nabatean", slot_party_template_lair_type, "pt_nabatean_lair"),
-    (party_template_set_slot, "pt_garamantes", slot_party_template_lair_type, "pt_numidian_bandit_lair"),
-    (party_template_set_slot, "pt_gaetuli", slot_party_template_lair_type, "pt_gaetuli_bandit_lair"),
+    (party_template_set_slot, "pt_nasamones", slot_party_template_lair_type, "pt_nasamones_bandit_lair"),
+    (party_template_set_slot, "pt_baquates", slot_party_template_lair_type, "pt_baquates_bandit_lair"),
+    (party_template_set_slot, "pt_autololes", slot_party_template_lair_type, "pt_autololes_bandit_lair"),
 
     (party_template_set_slot, "pt_sakas", slot_party_template_lair_spawnpoint, "p_saka_spawn"),
     (party_template_set_slot, "pt_steppe_bandits", slot_party_template_lair_spawnpoint, "p_steppe_bandit_spawn_point"), #the stepp
@@ -1997,9 +2026,10 @@ scripts_hardcoded = [
     (party_template_set_slot, "pt_forest_bandits", slot_party_template_lair_spawnpoint, "p_forest_bandit_spawn_point"), #hispania
     (party_template_set_slot, "pt_sea_raiders", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_1"), # the coast
     (party_template_set_slot, "pt_black_sea_pirates", slot_party_template_lair_spawnpoint, "p_black_sea_pirates_spawn_1"), # the coast
-    (party_template_set_slot, "pt_garamantes", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_23"), # africa
+    (party_template_set_slot, "pt_nasamones", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_23"), # africa
     (party_template_set_slot, "pt_nubian", slot_party_template_lair_spawnpoint, "p_desert_bandit_spawn_point3"), # africa
-    (party_template_set_slot, "pt_gaetuli", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_2"), # mauretania
+    (party_template_set_slot, "pt_baquates", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_2"), # mauretania^
+    (party_template_set_slot, "pt_autololes", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_24"), # mauretania
     (party_template_set_slot, "pt_desert_bandits", slot_party_template_lair_spawnpoint, "p_desert_bandit_spawn_point2"), #arabia
     (party_template_set_slot, "pt_nabatean", slot_party_template_lair_spawnpoint, "p_mountain_bandit_spawn_point"), #nabatea
     (party_template_set_slot, "pt_egyptian_rebels", slot_party_template_lair_spawnpoint, "p_egyptian_spawn"), #egypt
@@ -2318,6 +2348,24 @@ scripts_hardcoded = [
         (party_set_slot,":town_no", slot_town_tavern, "scn_town_2_tavern"),
         (party_set_slot,":town_no", slot_town_store, "scn_town_2_store"),
         (party_set_slot,":town_no", slot_town_arena, "scn_town_2_arena"),
+    (else_try),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_berber"),
+        (party_set_slot,":town_no", slot_town_center, "scn_town_berber_center"),
+        (party_set_slot,":town_no", slot_town_castle, "scn_town_berber_castle"),
+        (party_set_slot,":town_no", slot_town_prison, "scn_town_berber_prison"),
+        (party_set_slot,":town_no", slot_town_walls, "scn_town_berber_walls"),
+        (party_set_slot,":town_no", slot_town_tavern, "scn_town_berber_tavern"),
+        (party_set_slot,":town_no", slot_town_store, "scn_town_berber_store"),
+        (party_set_slot,":town_no", slot_town_arena, "scn_town_berber_arena"),
+    (else_try),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_garamantian"),
+        (party_set_slot,":town_no", slot_town_center, "scn_town_garamantian_center"),
+        (party_set_slot,":town_no", slot_town_castle, "scn_town_garamantian_castle"),
+        (party_set_slot,":town_no", slot_town_prison, "scn_town_garamantian_prison"),
+        (party_set_slot,":town_no", slot_town_walls, "scn_town_garamantian_walls"),
+        (party_set_slot,":town_no", slot_town_tavern, "scn_town_garamantian_tavern"),
+        (party_set_slot,":town_no", slot_town_store, "scn_town_garamantian_store"),
+        (party_set_slot,":town_no", slot_town_arena, "scn_town_garamantian_arena"),
     (try_end),
     #special towns
     (party_set_slot,"p_town_43", slot_town_center, "scn_town_26_center"),
@@ -2605,6 +2653,7 @@ scripts_hardcoded = [
     (party_set_slot,"p_town_12", slot_town_prison, "scn_lugdunum_prison"),
     (party_set_slot,"p_town_12", slot_town_store, "scn_lugdunum_store"),
     (party_set_slot,"p_town_12", slot_town_arena, "scn_lugdunum_arena"),
+
     #carthago: p_town_28,
     # athen p_town_37
     # alexandria p_town_20
@@ -2654,7 +2703,17 @@ scripts_hardcoded = [
         (party_set_slot,":castle_no", slot_town_center, "scn_castle_6_exterior"),
         (party_set_slot,":castle_no", slot_town_castle, "scn_castle_6_interior"),
         (party_set_slot,":castle_no", slot_town_prison, "scn_castle_6_prison"),
- 	  (try_end),
+    (else_try),
+        (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_berber"),
+        (party_set_slot,":castle_no", slot_town_center, "scn_castle_berber_exterior"),
+        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_berber_interior"),
+        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_berber_prison"),
+    (else_try),
+        (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_garamantian"),
+        (party_set_slot,":castle_no", slot_town_center, "scn_castle_garamantian_exterior"),
+        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_garamantian_interior"),
+        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_garamantian_prison"),
+    (try_end),
 
     (party_set_slot,"p_castle_41", slot_town_center, "scn_roman_african_castle_ex"),
     (party_set_slot,"p_castle_41", slot_town_castle, "scn_castle_bosporan_in"),
@@ -2885,6 +2944,9 @@ scripts_hardcoded = [
             (party_slot_eq, ":village_no", slot_village_bound_center, "p_town_48"),
             (party_set_slot,":village_no", slot_town_center, "scn_village_egypt"),
         (else_try),
+            (party_slot_eq, ":village_no", slot_village_bound_center, "p_town_54"),
+            (party_set_slot,":village_no", slot_town_center, "scn_village_garamantian_2"),
+        (else_try),
          ##special for deserts###
             (party_get_current_terrain, ":terrain", ":village_no"),
             (this_or_next|eq, ":terrain", rt_desert),
@@ -3090,6 +3152,9 @@ scripts_hardcoded = [
     (party_set_slot,"p_village_162", slot_town_center, "scn_village_patrae"),
     (party_set_slot,"p_village_166", slot_town_center, "scn_village_ephesus"),
 
+    (party_set_slot, "p_village_262", slot_town_center, "scn_village_garamantian_3"),
+    (party_set_slot, "p_village_258", slot_town_center, "scn_village_garamantian_3"),
+
     (party_set_extra_icon, "p_village_166","icon_wonder_artemis",0,0,0,0),
 
     (try_for_range, ":village_no", villages_begin, villages_end),#finally set all unassigned scenes yet
@@ -3130,6 +3195,12 @@ scripts_hardcoded = [
         (else_try),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_caucasian"),
             (party_set_slot,":village_no", slot_town_center, "scn_village_44"),
+        (else_try),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_garamantian"),
+            (party_set_slot,":village_no", slot_town_center, "scn_village_garamantian_2"),
+        (else_try),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_berber"),
+            (party_set_slot,":village_no", slot_town_center, "scn_village_berber"),
         (else_try),# use roman scene as fallback
             (store_random_in_range, ":scene", "scn_village_41", "scn_village_42"),
             (party_set_slot,":village_no", slot_town_center, ":scene"),
@@ -5806,7 +5877,7 @@ scripts_hardcoded = [
             (try_end),
             (try_begin),
                 (str_is_empty, s11),
-                (str_store_string, s11, "str_none"),
+                (str_store_string, s11, "str_dplmc_none"),
             (try_end),
             (str_store_string, s49, "@{s49} {s11}."),
         (try_end),
@@ -6144,7 +6215,7 @@ scripts_hardcoded = [
                 (try_end),
                 (try_begin),
                     (str_is_empty, s29),
-                    (str_store_string, s29, "str_none"),
+                    (str_store_string, s29, "str_dplmc_none"),
                 (try_end),
                 (str_store_string, s53, "@{s53}^{s29}"),
                 (troop_get_slot, reg18, ":troop_no", slot_troop_triumph_points),
@@ -6788,6 +6859,7 @@ scripts_hardcoded = [
         (try_end),
     (else_try),
         (is_between, ":faction_no", minor_kingdoms_begin, minor_kingdoms_end),
+
         (eq, ":note_index", 0),
 
         (faction_get_slot, ":lord", ":faction_no", slot_faction_leader),
@@ -6801,9 +6873,49 @@ scripts_hardcoded = [
         (str_store_string, s0, "@The {s48} are ruled by {s49}^^Your relation with them: {reg33}^", 0),
 
         (store_sub, ":string", ":faction_no", minor_kingdoms_begin),
-        (val_add, ":string", "str_minor_faction_description_garamantes"),
+        (val_add, ":string", "str_minor_faction_description_nasamones"),
         (str_store_string, s48, ":string"),
-        (str_store_string, s0, "@{s0}^{s48}"),
+        (str_store_string, s0, "@{s0}^{s48}^^Foreign relations:"),
+
+        (str_clear, s48),
+        (try_for_range, ":cur_faction", kingdoms_begin, kingdoms_end),
+            (faction_slot_eq, ":cur_faction", slot_faction_state, sfs_active),
+
+            (store_relation, reg33, ":cur_faction", ":faction_no"),
+            (str_store_faction_name_link, s49, ":cur_faction"),
+
+            (str_clear, s48),
+            (try_begin),
+                (eq, ":cur_faction", "fac_player_supporters_faction"),
+                (faction_slot_eq, ":faction_no", slot_faction_player_tributary, 1),
+                (try_begin),
+                    (neg|faction_slot_eq, ":cur_faction", slot_faction_leader, "trp_player"),
+                    (str_store_string, s49, "str_you"),
+                (try_end),
+                (str_store_string, s48, "@They are tributary of {s49}."),
+            (else_try),
+                (eq, ":cur_faction", "fac_player_supporters_faction"),
+                (lt, reg33, 0),
+                (str_store_string, s48, "@They are hostile towards you."),
+            (else_try),
+                (eq, ":cur_faction", "fac_player_supporters_faction"),
+                (gt, reg33, 0),
+                (str_store_string, s48, "@They are friendly towards you."),
+            (else_try),
+                (lt, reg33, 0),
+                (str_store_string, s48, "@{s49} is hostile towards them."),
+            (else_try),
+                (gt, reg33, 0),
+                (str_store_string, s48, "@{s49} is friendly towards them."),
+            (try_end),
+
+            (try_begin),
+                (neg|str_is_empty, s48),
+                (str_store_string, s0, "@{s0}^^{s48}"),
+            (try_end),
+
+        (try_end),
+
         (set_trigger_result, 1),
     (else_try),
         (this_or_next|eq, ":note_index", 0),
@@ -7057,7 +7169,7 @@ scripts_hardcoded = [
         ),
         (try_for_range, ":province", p_hisp_tarraco, p_provinces_end),
             (assign, ":count", 0),
-            (str_store_string, s9, "str_none"),
+            (str_store_string, s9, "str_dplmc_none"),
             (try_for_range, ":walled_center", walled_centers_begin, walled_centers_end),
                 (party_slot_eq, ":walled_center", slot_center_province, ":province"),
                 (str_store_party_name_link, s10, ":walled_center"),
@@ -7094,7 +7206,7 @@ scripts_hardcoded = [
                     (ge, ":num_recruitable_cohorts", 1),
                     (str_store_string, s2, "@{s2}, {s1}"),
                 (else_try),
-                    (str_store_string, s2, "@{s1}"),
+                    (str_store_string, s2, "str_s1"),
                 (try_end),
                 (val_add, ":num_recruitable_cohorts", 1),
             (try_end),
@@ -7105,7 +7217,7 @@ scripts_hardcoded = [
                     (ge, ":num_recruitable_cohorts", 1),
                     (str_store_string, s2, "@{s2}, {s1}"),
                 (else_try),
-                    (str_store_string, s2, "@{s1}"),
+                    (str_store_string, s2, "str_s1"),
                 (try_end),
                 (val_add, ":num_recruitable_cohorts", 1),
             (try_end),

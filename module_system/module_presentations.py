@@ -5223,7 +5223,7 @@ presentations = presentations_wse2 + [
             (else_try),
                 (try_begin),
                     (eq, "$g_presentation_credits_obj_2_alpha", 1),
-                    (create_text_overlay, reg1, "@None", tf_right_align|tf_single_line),
+                    (create_text_overlay, reg1, "str_dplmc_none_upper", tf_right_align|tf_single_line),
                 (try_end),
             (try_end),
 
@@ -5310,7 +5310,7 @@ presentations = presentations_wse2 + [
                 (party_slot_eq, ":center_no", slot_village_state, svs_looted),
                 (create_text_overlay, reg1, "@Looted", tf_right_align|tf_single_line),
             (else_try),
-                (create_text_overlay, reg1, "@None", tf_right_align|tf_single_line),
+                (create_text_overlay, reg1, "str_dplmc_none_upper", tf_right_align|tf_single_line),
             (try_end),
             (position_set_x, pos1, 900),
             (position_set_y, pos1, 900),
@@ -5347,7 +5347,7 @@ presentations = presentations_wse2 + [
                     (party_slot_ge, ":center_no", slot_village_infested_by_bandits, 1),
                     (create_text_overlay, reg1, "@Infested by bandits", tf_right_align|tf_single_line),
                 (else_try),
-                    (create_text_overlay, reg1, "@None", tf_right_align|tf_single_line),
+                    (create_text_overlay, reg1, "str_dplmc_none_upper", tf_right_align|tf_single_line),
                 (try_end),
                 (position_set_x, pos1, 900),
                 (position_set_y, pos1, 900),
@@ -5375,7 +5375,7 @@ presentations = presentations_wse2 + [
                     (create_text_overlay, reg1, "str_reg0", tf_right_align|tf_single_line),
                     (overlay_set_color, reg1, 0x00AA00),
                 (else_try),
-                    (create_text_overlay, reg1, "@None", tf_right_align|tf_single_line),
+                    (create_text_overlay, reg1, "str_dplmc_none_upper", tf_right_align|tf_single_line),
                 (try_end),
                 (position_set_x, pos1, 900),
                 (position_set_y, pos1, 900),
@@ -5736,7 +5736,7 @@ presentations = presentations_wse2 + [
             (create_text_overlay, reg1, "str_reg0", tf_right_align|tf_single_line),
             (overlay_set_color, reg1, 0xFF0000),
         (else_try),
-            (create_text_overlay, reg1, "@None", tf_right_align|tf_single_line),
+            (create_text_overlay, reg1, "str_dplmc_none_upper", tf_right_align|tf_single_line),
         (try_end),
 
         (try_begin),
@@ -6968,7 +6968,7 @@ presentations = presentations_wse2 + [
     (str_store_string, s1, "@Name: {s1}^Level: {reg2}^HP: {reg1}/{reg0}"),
 
 
-    (create_text_overlay, reg1, "@{s1}", tf_double_space|tf_with_outline),
+    (create_text_overlay, reg1, "str_s1", tf_double_space|tf_with_outline),
     (position_set_x, pos1, 380-200),
     (position_set_y, pos1, 625),
     (overlay_set_position, reg1, pos1),
@@ -8528,7 +8528,7 @@ presentations = presentations_wse2 + [
             (try_end),
 
             # Set relation to player numerical value (same line)
-            (create_text_overlay, reg10, "@{reg1}", tf_right_align),
+            (create_text_overlay, reg10, "str_reg1", tf_right_align),
             (overlay_set_size, reg10, ":line_size"),
             (store_add, ":line_x", ":x_poshl", 20),
             (position_set_x, pos1, ":line_x"),
@@ -8796,7 +8796,7 @@ presentations = presentations_wse2 + [
 
       (str_store_party_name, s20, ":latifundium"),
 
-      (create_text_overlay, reg0, "@{s20}", tf_left_align),
+      (create_text_overlay, reg0, "str_s20", tf_left_align),
       (position_set_x, pos1, ":x_name"),
       (position_set_y, pos1, ":y_name"),
       (overlay_set_position, reg0, pos1),
@@ -8805,9 +8805,9 @@ presentations = presentations_wse2 + [
       (val_add, ":x_name", 215),
 
 
-     # (str_store_string, s20, "@{reg1}"),
+     # (str_store_string, s20, "str_reg1"),
 
-      # (create_text_overlay, reg0, "@{s20}", tf_left_align),
+      # (create_text_overlay, reg0, "str_s20", tf_left_align),
       # (position_set_y, pos1, ":y_name"),
       # (position_set_x, pos1, ":x_name"),
       # (overlay_set_position, reg0, pos1),
@@ -8926,7 +8926,7 @@ presentations = presentations_wse2 + [
       (else_try),
         (str_store_string, s20, "@Yes"),
       (try_end),
-      (create_text_overlay, reg0, "@{s20}", tf_left_align),
+      (create_text_overlay, reg0, "str_s20", tf_left_align),
       (position_set_y, pos1, ":y_name"),
       (position_set_x, pos1, ":x_name"),
       (overlay_set_position, reg0, pos1),
@@ -8940,7 +8940,7 @@ presentations = presentations_wse2 + [
       (else_try),
         (str_store_string, s20, "@Yes"),
       (try_end),
-      (create_text_overlay, reg0, "@{s20}", tf_left_align),
+      (create_text_overlay, reg0, "str_s20", tf_left_align),
       (position_set_y, pos1, ":y_name"),
       (position_set_x, pos1, ":x_name"),
       (overlay_set_position, reg0, pos1),
@@ -9139,7 +9139,7 @@ presentations = presentations_wse2 + [
 
 #       (assign, ":x_name", 0),
 
-#       (create_text_overlay, reg0, "@{s20}", tf_left_align),
+#       (create_text_overlay, reg0, "str_s20", tf_left_align),
 #       (position_set_x, pos1, ":x_name"),
 #       (position_set_y, pos1, ":y_name"),
 #       (overlay_set_position, reg0, pos1),
@@ -9154,7 +9154,7 @@ presentations = presentations_wse2 + [
 #       (call_script, "script_troop_get_player_relation", ":npc"),
 #       (str_store_string, s20, "@{s20}^(rel: {reg0})"),
 
-#       (create_text_overlay, reg0, "@{s20}", tf_left_align),
+#       (create_text_overlay, reg0, "str_s20", tf_left_align),
 #       (position_set_y, pos1, ":y_name"),
 #       (position_set_x, pos1, ":x_name"),
 #       (overlay_set_position, reg0, pos1),
@@ -9210,7 +9210,7 @@ presentations = presentations_wse2 + [
 
 #       (str_store_string, s20, "@{reg16} denarii"),
 
-#       (create_text_overlay, reg0, "@{s20}", tf_left_align),
+#       (create_text_overlay, reg0, "str_s20", tf_left_align),
 #       (position_set_y, pos1, ":y_name"),
 #       (position_set_x, pos1, ":x_name"),
 #       (overlay_set_position, reg0, pos1),
@@ -9255,9 +9255,9 @@ presentations = presentations_wse2 + [
 #         (str_store_party_name, s20, ":largest_town"),
 #         (str_store_string, s20, "@{s20},^(garrison {reg40})"),
 #       (else_try),
-#         (str_store_string, s20, "str_none"),
+#         (str_store_string, s20, "str_dplmc_none"),
 #       (try_end),
-#       (create_text_overlay, reg0, "@{s20}", tf_left_align),
+#       (create_text_overlay, reg0, "str_s20", tf_left_align),
 #       (position_set_y, pos1, ":y_name"),
 #       (position_set_x, pos1, ":x_name"),
 #       (overlay_set_position, reg0, pos1),
@@ -9636,10 +9636,10 @@ presentations = presentations_wse2 + [
     (val_add, ":number_of_scars", reg4),
     (try_begin),
         (le, ":number_of_scars", 0),
-        (str_store_string, s10, "str_none"),
+        (str_store_string, s10, "str_dplmc_none"),
     (else_try),
         (assign, reg1, ":number_of_scars"),
-        (str_store_string, s10, "@{reg1}"),
+        (str_store_string, s10, "str_reg1"),
     (try_end),
     (create_text_overlay, reg0, "@{!}{s10}", 0),
     (overlay_set_size, reg0, pos2),
@@ -9668,10 +9668,10 @@ presentations = presentations_wse2 + [
     (val_add, ":number_of_wounds", reg4),
     (try_begin),
         (le, ":number_of_wounds", 0),
-        (str_store_string, s11, "str_none"),
+        (str_store_string, s11, "str_dplmc_none"),
     (else_try),
         (assign, reg1, ":number_of_wounds"),
-        (str_store_string, s11, "@{reg1}"),
+        (str_store_string, s11, "str_reg1"),
     (try_end),
     (create_text_overlay, reg0, "@{!}{s11}", 0),
     (overlay_set_size, reg0, pos2),
@@ -9849,7 +9849,7 @@ presentations = presentations_wse2 + [
         (is_between, "$g_player_affiliated_troop", lords_begin, kingdom_ladies_end),
         (str_store_troop_name, s5, "$g_player_affiliated_troop"),
         (str_store_string, s1, "@Affiliated to {s5}"),
-        (create_text_overlay, reg0, "@{s1}", 0),
+        (create_text_overlay, reg0, "str_s1", 0),
         (position_set_y, pos1, ":cur_y"),
         (overlay_set_position, reg0, pos1),
         (overlay_set_size, reg0, pos2),
@@ -9874,7 +9874,7 @@ presentations = presentations_wse2 + [
             (assign, reg1, salary_legate),
             (str_store_string, s1, "@Military rank: Legatus legionis (salary: {reg1} denarii)"),
         (try_end),
-        (create_text_overlay, reg0, "@{s1}", 0),
+        (create_text_overlay, reg0, "str_s1", 0),
         (position_set_y, pos1, ":cur_y"),
         (overlay_set_position, reg0, pos1),
         (overlay_set_size, reg0, pos2),
@@ -9888,7 +9888,7 @@ presentations = presentations_wse2 + [
         (str_store_string, s2, ":title"),
         (str_store_string, s1, "@You have the honorary title of {s2}."),
 
-        (create_text_overlay, reg0, "@{s1}", 0),
+        (create_text_overlay, reg0, "str_s1", 0),
         (position_set_y, pos1, ":cur_y"),
         (overlay_set_position, reg0, pos1),
         (overlay_set_size, reg0, pos2),
@@ -9916,7 +9916,7 @@ presentations = presentations_wse2 + [
         (gt, "$g_next_pay_time", 0),
         (str_store_date, s1, "$g_next_pay_time"),
         (str_store_string, s1, "@Next pay day: {s1}"),
-        (create_text_overlay, reg0, "@{s1}", 0),
+        (create_text_overlay, reg0, "str_s1", 0),
         (position_set_y, pos1, ":cur_y"),
         (overlay_set_position, reg0, pos1),
         (overlay_set_size, reg0, pos2),
@@ -10286,7 +10286,7 @@ presentations = presentations_wse2 + [
     (else_try),
         (str_store_string, s1, "@None. (At least 40 men needed)"),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (try_begin),
         (neq, "$foragers_a", 1),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10326,11 +10326,11 @@ presentations = presentations_wse2 + [
     (store_party_size_wo_prisoners, reg1, "p_follower_party"),
     (try_begin),
         (ge, reg1, 1),
-        (str_store_string, s1, "@{reg1}"),
+        (str_store_string, s1, "str_reg1"),
     (else_try),
         (str_store_string, s1, "@None. (At least 60 men needed)"),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (overlay_set_size, reg0, pos2),
     (position_set_x, pos1, 200),
     (position_set_y, pos1, ":cur_y"),
@@ -10366,11 +10366,11 @@ presentations = presentations_wse2 + [
     (try_end),
     (try_begin),
         (ge, reg1, 1),
-        (str_store_string, s1, "@{reg1}"),
+        (str_store_string, s1, "str_reg1"),
     (else_try),
         (str_store_string, s1, "@None."),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (try_begin),
         (le, reg1, 0),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10413,11 +10413,11 @@ presentations = presentations_wse2 + [
     (try_end),
     (try_begin),
         (ge, reg1, 1),
-        (str_store_string, s1, "@{reg1}"),
+        (str_store_string, s1, "str_reg1"),
     (else_try),
         (str_store_string, s1, "@None."),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (try_begin),
         (le, reg1, 0),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10493,11 +10493,11 @@ presentations = presentations_wse2 + [
     (assign, reg1, ":total_valor"),
     (try_begin),
         (ge, reg1, 1),
-        (str_store_string, s1, "@{reg1}"),
+        (str_store_string, s1, "str_reg1"),
     (else_try),
         (str_store_string, s1, "@None."),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (try_begin),
         (ge, reg1, 1),
         (overlay_set_color, reg0, 0x228B22),
@@ -10519,11 +10519,11 @@ presentations = presentations_wse2 + [
     (assign, reg1, ":size_threshold"),
     (try_begin),
         (ge, reg1, 1),
-        (str_store_string, s1, "@{reg1}"),
+        (str_store_string, s1, "str_reg1"),
     (else_try),
         (str_store_string, s1, "@None."),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (try_begin),
         (ge, reg1, 1),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10555,7 +10555,7 @@ presentations = presentations_wse2 + [
     (else_try),
         (str_store_string, s1, "@None (Sufficient)"),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (try_begin),
         (lt, reg1, 0),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10581,7 +10581,7 @@ presentations = presentations_wse2 + [
     (else_try),
         (str_store_string, s1, "@This includes all kinds of Standard Bearer."),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (overlay_set_size, reg0, pos2),
     (position_set_x, pos1, 0),
     (position_set_y, pos1, ":cur_y"),
@@ -10618,11 +10618,11 @@ presentations = presentations_wse2 + [
     (try_end),
     (try_begin),
         (ge, reg1, 1),
-        (str_store_string, s1, "@{reg1}"),
+        (str_store_string, s1, "str_reg1"),
     (else_try),
         (str_store_string, s1, "@None."),
     (try_end),
-    (create_text_overlay, reg0, "@{s1}", 0),
+    (create_text_overlay, reg0, "str_s1", 0),
     (try_begin),
         (le, reg1, 0),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10663,7 +10663,7 @@ presentations = presentations_wse2 + [
 
     # (call_script, "script_game_get_party_companion_limit", "p_main_party"),
     # (assign, reg1, reg0),
-    # (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    # (create_text_overlay, reg0, "str_reg1", 0),
     # (overlay_set_size, reg0, pos2),
     # (position_set_x, pos3, 200),
     # (position_set_y, pos3, ":cur_y"),
@@ -10698,7 +10698,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg0, pos1),
     (overlay_set_size, reg0, pos2),
 
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (try_begin),
         (lt, reg1, 0),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10717,7 +10717,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg0, pos1),
     (overlay_set_size, reg0, pos2),
 
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (try_begin),
         (gt, reg1, 0),
         (overlay_set_color, reg0, 0x228B22),
@@ -10738,7 +10738,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg0, pos1),
     (overlay_set_size, reg0, pos2),
 
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (try_begin),
         (lt, reg1, 0),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10761,7 +10761,7 @@ presentations = presentations_wse2 + [
         (overlay_set_position, reg0, pos1),
         (overlay_set_size, reg0, pos2),
 
-        (create_text_overlay, reg0, "@{!}{reg1}", 0),
+        (create_text_overlay, reg0, "str_reg1", 0),
         (overlay_set_color, reg0, 0xFF0000),
         (overlay_set_size, reg0, pos2),
         (position_set_x, pos3, 100),
@@ -10778,7 +10778,7 @@ presentations = presentations_wse2 + [
         (overlay_set_position, reg0, pos1),
         (overlay_set_size, reg0, pos2),
 
-        (create_text_overlay, reg0, "@{!}{reg1}", 0),
+        (create_text_overlay, reg0, "str_reg1", 0),
         (try_begin),
             (gt, reg1, 0),
             (overlay_set_color, reg0, 0x228B22),
@@ -10799,7 +10799,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg0, pos1),
     (overlay_set_size, reg0, pos2),
 
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (try_begin),
         (lt, reg1, 0),
         (overlay_set_color, reg0, 0xFF0000),
@@ -10818,7 +10818,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg0, pos1),
     (overlay_set_size, reg0, pos2),
 
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (try_begin),
         (gt, reg1, 0),
         (overlay_set_color, reg0, 0x228B22),
@@ -10912,7 +10912,7 @@ presentations = presentations_wse2 + [
     (call_script, "script_get_cohort_limit", "p_main_party"),
     (store_sub, reg1, reg0, slot_cohort_1),
 
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (overlay_set_color, reg0, 0xb86b14),
     (overlay_set_size, reg0, pos2),
     (position_set_x, pos3, 100),
@@ -10930,7 +10930,7 @@ presentations = presentations_wse2 + [
     (overlay_set_size, reg0, pos2),
 
     (assign, reg1, "$g_player_party_size_modifier_base"),
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (overlay_set_color, reg0, 0x228B22),
     (overlay_set_size, reg0, pos2),
     (position_set_x, pos3, 100),
@@ -10948,7 +10948,7 @@ presentations = presentations_wse2 + [
     (overlay_set_size, reg0, pos2),
 
     (assign, reg1, "$g_player_party_size_modifier_leadership"),
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (try_begin),
         (gt, reg1, 0),
         (overlay_set_color, reg0, 0x228B22),
@@ -10968,7 +10968,7 @@ presentations = presentations_wse2 + [
     (overlay_set_size, reg0, pos2),
 
     (assign, reg1, "$g_player_party_size_modifier_charisma"),
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (try_begin),
         (gt, reg1, 0),
         (overlay_set_color, reg0, 0x228B22),
@@ -10996,7 +10996,7 @@ presentations = presentations_wse2 + [
     (overlay_set_size, reg0, pos2),
 
     (assign, reg1, ":total_companion_limit"),
-    (create_text_overlay, reg0, "@{!}{reg1}", 0),
+    (create_text_overlay, reg0, "str_reg1", 0),
     (overlay_set_size, reg0, pos2),
     (position_set_x, pos3, 100),
     (position_set_y, pos3, ":cur_y"),
@@ -11336,7 +11336,7 @@ presentations = presentations_wse2 + [
     (party_get_num_prisoners, reg6, "$g_encountered_party"),
     (try_begin),
         (eq, reg6, 0),
-        (str_store_string, s2, "str_none"),
+        (str_store_string, s2, "str_dplmc_none"),
     (else_try),
         (str_store_string, s2, "@{reg6} men"),
     (try_end),
@@ -13063,7 +13063,7 @@ presentations = presentations_wse2 + [
           (position_set_y, pos1, ":text_pos_y"),
           (store_add, ":out_string", "str_dplmc_hero_wpn_slot_horse", ":cur_type"),#<- dplmc+ added "dplmc" prefix
           (str_store_string, s1, ":out_string"),
-          (create_text_overlay, reg1, "@{s1}", tf_center_justify|tf_vertical_align_center),
+          (create_text_overlay, reg1, "str_s1", tf_center_justify|tf_vertical_align_center),
           (overlay_set_position, reg1, pos1),
           # checkbox
           (store_add, ":checkbox_pos_x", ":pos_x", 0),
@@ -14502,7 +14502,7 @@ presentations = presentations_wse2 + [
       (overlay_set_size, reg0, pos10),
 
       (store_attribute_level, reg1, "$temp_troop", ":attribute"),
-      (create_text_overlay, reg0, "@{reg1}", tf_double_space),
+      (create_text_overlay, reg0, "str_reg1", tf_double_space),
       (val_add, ":cur_x", 40),
       (position_set_x, pos1, ":cur_x"),
       (position_set_y, pos1, ":cur_y"),
@@ -14536,7 +14536,7 @@ presentations = presentations_wse2 + [
       (overlay_set_size, reg0, pos10),
 
       (store_proficiency_level, reg1, "$temp_troop", ":prof"),
-      (create_text_overlay, reg0, "@{reg1}", tf_double_space),
+      (create_text_overlay, reg0, "str_reg1", tf_double_space),
       (val_add, ":cur_x", 135),
       (position_set_x, pos1, ":cur_x"),
       (position_set_y, pos1, ":cur_y"),
@@ -14589,7 +14589,7 @@ presentations = presentations_wse2 + [
       (overlay_set_size, reg0, pos10),
 
       (store_skill_level, reg1, ":skill", "$temp_troop"),
-      (create_text_overlay, reg0, "@{reg1}", tf_double_space),
+      (create_text_overlay, reg0, "str_reg1", tf_double_space),
       (val_add, ":cur_x", 140),
       (position_set_x, pos1, ":cur_x"),
       (position_set_y, pos1, ":cur_y"),
@@ -17077,7 +17077,7 @@ presentations = presentations_wse2 + [
         (gt, ":cur_time", 4000), # was 6000 = 6 sec, now 4 sec,
         (lt, "$g_presentation_obj_2", 0), #then second string
         (str_store_party_name, s33, "$current_town"),
-        (str_store_string, s2, "@{s33}"),
+        (str_store_string, s2, "str_s33"),
         (create_text_overlay, "$g_presentation_obj_2", s2, tf_center_justify|tf_double_space|tf_vertical_align_center),
         (overlay_set_color, "$g_presentation_obj_2", 0xFF0000),
         (overlay_set_alpha, "$g_presentation_obj_2", 0),
@@ -18268,7 +18268,7 @@ presentations = presentations_wse2 + [
     (position_set_y, pos1, 700),
     (overlay_set_size, reg0, pos1),
 
-    (create_text_overlay, reg0, "@{s29}", tf_double_space|tf_scrollable|tf_center_justify),
+    (create_text_overlay, reg0, "str_s29", tf_double_space|tf_scrollable|tf_center_justify),
     (overlay_set_color, reg0, 0xFFFFFF),
     (position_set_x, pos1, 190),
     (position_set_y, pos1, 290),
@@ -19301,7 +19301,7 @@ presentations = presentations_wse2 + [
     (try_for_range, ":class", -1, 9),
       (try_begin),
         (eq, ":class", -1),
-        (overlay_add_item, reg2, "str_none"),
+        (overlay_add_item, reg2, "str_dplmc_none"),
       (else_try),
         (str_store_class_name, s7, ":class"),
         (overlay_add_item, reg2, s7),
@@ -23625,7 +23625,7 @@ presentations = presentations_wse2 + [
         (presentation_set_duration, 999999),
         (set_fixed_point_multiplier, 1000),
 
-        (call_script, "script_prsnt_upgrade_tree_ready", "fac_culture_garmantian"),
+        (call_script, "script_prsnt_upgrade_tree_ready", "fac_culture_garamantian"),
 
         # clear the string globals that we'll use
         (str_clear, s0),
@@ -23736,7 +23736,7 @@ presentations = presentations_wse2 + [
     (ti_on_presentation_event_state_change,
       [
         (store_trigger_param_1, ":object"),
-        (call_script, "script_prsnt_upgrade_tree_switch", ":object", "fac_culture_garmantian"),
+        (call_script, "script_prsnt_upgrade_tree_switch", ":object", "fac_culture_garamantian"),
       ]),
   ]),
 
@@ -23874,11 +23874,11 @@ presentations = presentations_wse2 + [
       (call_script, "script_prsnt_upgrade_tree_troop_and_name", 9, "trp_slave_rebel_2", 710, 810),
       (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 615, 910), #upgrade slave rebel to slave rebel 2
 
-      (call_script, "script_prsnt_upgrade_tree_troop_and_name", 8, "trp_garamantian_horseman", 60, 610),
-      (call_script, "script_prsnt_upgrade_tree_troop_and_name", 7, "trp_garamantian_noble_horseman", 210, 610),
+      (call_script, "script_prsnt_upgrade_tree_troop_and_name", 8, "trp_garamantian_horseman_merc", 60, 610),
+      (call_script, "script_prsnt_upgrade_tree_troop_and_name", 7, "trp_garamantian_noble_horseman_merc", 210, 610),
 
-      (call_script, "script_prsnt_upgrade_tree_troop_and_name", 6, "trp_gaetuli_horseman", 560, 610),
-      (call_script, "script_prsnt_upgrade_tree_troop_and_name", 5, "trp_gaetuli_noble_horseman", 710, 610),
+      (call_script, "script_prsnt_upgrade_tree_troop_and_name", 6, "trp_gaetuli_horseman_merc", 560, 610),
+      (call_script, "script_prsnt_upgrade_tree_troop_and_name", 5, "trp_gaetuli_noble_horseman_merc", 710, 610),
 
       (call_script, "script_prsnt_upgrade_tree_troop_and_name", 4, "trp_judean_rebel", 255, 200),#850
 
@@ -24171,6 +24171,212 @@ presentations = presentations_wse2 + [
   (ti_on_presentation_event_state_change,[
     (store_trigger_param_1, ":object"),
     (call_script, "script_prsnt_upgrade_tree_switch", ":object", "fac_culture_syrian"),
+  ]),
+]),
+("upgrade_tree_15", 0, mesh_load_window,[
+  (ti_on_presentation_load,[
+    (presentation_set_duration, 999999),
+    (set_fixed_point_multiplier, 1000),
+
+    (call_script, "script_prsnt_upgrade_tree_ready", "fac_culture_egyptian"),
+
+    # clear the string globals that we'll use
+    (str_clear, s0),
+
+    # Scrollable area (all the next overlay will be contained in this, s0 sets the scrollbar)
+    (create_text_overlay, reg43, s0, tf_scrollable_style_2),
+    (position_set_x, pos1, 50),
+    (position_set_y, pos1, 70),
+    (overlay_set_position, reg43, pos1),
+    (position_set_x, pos1, 970),
+    (position_set_y, pos1, 527),
+    (overlay_set_area_size, reg43, pos1),
+
+    (set_container_overlay, reg43),#start scroll
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 16, "trp_garamantian_standard_bearer", 60, 510),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 17, "trp_garamantian_hornman", 210, 510),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 1, "trp_garamantian_skirmisher", 560, 510),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 2, "trp_garamantian_skirmisher_exp", 710, 510),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 3, "trp_garamantian_skirmisher_vet", 860, 510),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 4, "trp_garamantian_archer", 60, 310),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 5, "trp_garamantian_archer_exp", 210, 310),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 6, "trp_garamantian_archer_vet", 360, 310),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 7, "trp_garamantian_noble_spearman", 560, 310),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 8, "trp_garamantian_noble_spearman_exp", 710, 310),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 9, "trp_garamantian_noble_spearman_vet", 860, 310),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 10, "trp_garamantian_noble_cav", 60, 110),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 11, "trp_garamantian_noble_cav_exp", 210, 110),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 12, "trp_garamantian_noble_cav_vet", 360, 110),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 13, "trp_garamantian_skirmisher_cav", 560, 110),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 14, "trp_garamantian_skirmisher_cav_exp", 710, 110),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 15, "trp_garamantian_skirmisher_cav_vet", 860, 110),
+
+    ##lines
+    # (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 115, 610),##45 space for x
+    # (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 260, 610),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 615, 610),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 760, 610),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 115, 410),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 260, 410),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 615, 410),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 760, 410),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 115, 210),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 260, 210),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 615, 210),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 760, 210),
+
+
+    (set_container_overlay, -1),#end scroll
+  ]),
+
+  (ti_on_presentation_run, [
+    (try_begin),
+      (key_clicked, key_escape),
+      (presentation_set_duration, 0),
+    (else_try),
+      (key_clicked, key_space),
+      (set_fixed_point_multiplier, 1000),
+      (mouse_get_position, pos31),
+
+      (position_get_x, reg31, pos31),
+      (position_get_y, reg32, pos31),
+
+      (display_message, "@X: {reg31} | Y: {reg32}"),
+    (try_end),
+  ]),
+
+  (ti_on_presentation_mouse_enter_leave,[
+    (store_trigger_param_1, ":object"),
+    (store_trigger_param_2, ":enter_leave"),
+
+    (try_begin),
+      (this_or_next|eq, ":object", "$g_presentation_obj_1"),
+      (eq, ":object", "$g_presentation_obj_3"),
+      (overlay_set_display, "$g_presentation_obj_3", ":enter_leave"),
+    (else_try),
+      (this_or_next|eq, ":object", "$g_presentation_obj_2"),
+      (eq, ":object", "$g_presentation_obj_4"),
+      (overlay_set_display, "$g_presentation_obj_4", ":enter_leave"),
+    (try_end),
+  ]),
+
+  (ti_on_presentation_event_state_change,[
+    (store_trigger_param_1, ":object"),
+    (call_script, "script_prsnt_upgrade_tree_switch", ":object", "fac_culture_egyptian"),
+  ]),
+]),
+("upgrade_tree_16", 0, mesh_load_window,[
+  (ti_on_presentation_load,[
+    (presentation_set_duration, 999999),
+    (set_fixed_point_multiplier, 1000),
+
+    (call_script, "script_prsnt_upgrade_tree_ready", "fac_culture_greek"),
+
+    # clear the string globals that we'll use
+    (str_clear, s0),
+
+    # Scrollable area (all the next overlay will be contained in this, s0 sets the scrollbar)
+    (create_text_overlay, reg43, s0, tf_scrollable_style_2),
+    (position_set_x, pos1, 50),
+    (position_set_y, pos1, 70),
+    (overlay_set_position, reg43, pos1),
+    (position_set_x, pos1, 970),
+    (position_set_y, pos1, 527),
+    (overlay_set_area_size, reg43, pos1),
+
+    (set_container_overlay, reg43),#start scroll
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 16, "trp_gaetulian_standard_bearer", 60, 510),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 17, "trp_gaetulian_hornman", 210, 510),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 1, "trp_gaetulian_skirmisher", 560, 510),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 2, "trp_gaetulian_skirmisher_exp", 710, 510),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 3, "trp_gaetulian_skirmisher_vet", 860, 510),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 4, "trp_gaetulian_archer", 60, 310),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 5, "trp_gaetulian_archer_exp", 210, 310),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 6, "trp_gaetulian_archer_vet", 360, 310),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 7, "trp_gaetulian_noble_spearman", 560, 310),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 8, "trp_gaetulian_noble_spearman_exp", 710, 310),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 9, "trp_gaetulian_noble_spearman_vet", 860, 310),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 10, "trp_gaetulian_noble_cav", 60, 110),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 11, "trp_gaetulian_noble_cav_exp", 210, 110),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 12, "trp_gaetulian_noble_cav_vet", 360, 110),
+
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 13, "trp_gaetulian_skirmisher_cav", 560, 110),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 14, "trp_gaetulian_skirmisher_cav_exp", 710, 110),
+    (call_script, "script_prsnt_upgrade_tree_troop_and_name", 15, "trp_gaetulian_skirmisher_cav_vet", 860, 110),
+
+    ##lines
+    # (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 115, 610),##45 space for x
+    # (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 260, 610),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 615, 610),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 760, 610),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 115, 410),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 260, 410),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 615, 410),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 760, 410),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 115, 210),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 260, 210),
+
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 615, 210),##45 space for x
+    (call_script, "script_prsnt_upgrade_tree_lines", 25, 4, 760, 210),
+
+
+    (set_container_overlay, -1),#end scroll
+  ]),
+
+  (ti_on_presentation_run, [
+    (try_begin),
+      (key_clicked, key_escape),
+      (presentation_set_duration, 0),
+    (else_try),
+      (key_clicked, key_space),
+      (set_fixed_point_multiplier, 1000),
+      (mouse_get_position, pos31),
+
+      (position_get_x, reg31, pos31),
+      (position_get_y, reg32, pos31),
+
+      (display_message, "@X: {reg31} | Y: {reg32}"),
+    (try_end),
+  ]),
+
+  (ti_on_presentation_mouse_enter_leave,[
+    (store_trigger_param_1, ":object"),
+    (store_trigger_param_2, ":enter_leave"),
+
+    (try_begin),
+      (this_or_next|eq, ":object", "$g_presentation_obj_1"),
+      (eq, ":object", "$g_presentation_obj_3"),
+      (overlay_set_display, "$g_presentation_obj_3", ":enter_leave"),
+    (else_try),
+      (this_or_next|eq, ":object", "$g_presentation_obj_2"),
+      (eq, ":object", "$g_presentation_obj_4"),
+      (overlay_set_display, "$g_presentation_obj_4", ":enter_leave"),
+    (try_end),
+  ]),
+
+  (ti_on_presentation_event_state_change,[
+    (store_trigger_param_1, ":object"),
+    (call_script, "script_prsnt_upgrade_tree_switch", ":object", "fac_culture_greek"),
   ]),
 ]),
 ##########TROOP TREE END
@@ -24559,7 +24765,7 @@ presentations = presentations_wse2 + [
 
       #name
       (str_store_party_name, s20, ":center"),
-      (create_text_overlay, reg0, "@{s20}", tf_left_align),
+      (create_text_overlay, reg0, "str_s20", tf_left_align),
       (position_set_x, pos1, ":x_name"),
       (position_set_y, pos1, ":y_name"),
       (overlay_set_position, reg0, pos1),
@@ -24578,7 +24784,7 @@ presentations = presentations_wse2 + [
       (val_add, ":x_name", 150),
 
       (party_get_num_prisoners, reg1, ":center"),
-      (create_text_overlay, reg0, "@{reg1}", tf_left_align),
+      (create_text_overlay, reg0, "str_reg1", tf_left_align),
       (position_set_y, pos1, ":y_name"),
       (position_set_x, pos1, ":x_name"),
       (overlay_set_position, reg0, pos1),
@@ -24777,7 +24983,7 @@ presentations = presentations_wse2 + [
     (position_set_y, pos1, 1002),
     (overlay_set_size, reg0, pos1),
 
-    (str_store_string, s20, "str_none"),
+    (str_store_string, s20, "str_dplmc_none"),
     (try_begin),
         (is_between, "$temp1", "pt_cohors_aux", "pt_ala_preat"),
         (store_sub, ":string", "$temp1", "pt_cohors_aux"),
@@ -24900,7 +25106,7 @@ presentations = presentations_wse2 + [
         (store_sub, ":slot_commander", ":slot", "pt_cohors_aux"),
         (val_add, ":slot_commander", slot_aux_commander_begin),
         (troop_get_slot, ":commannder", "trp_province_array", ":slot_commander"),
-        (str_store_string, s6, "str_none"),
+        (str_store_string, s6, "str_dplmc_none"),
         (assign, ":com_fac", -1),
         (try_begin),
           (gt, ":commannder", -1),
@@ -25140,7 +25346,7 @@ presentations = presentations_wse2 + [
     (position_set_y, pos1, 1002),
     (overlay_set_size, reg0, pos1),
 
-    (str_store_string, s20, "str_none"),
+    (str_store_string, s20, "str_dplmc_none"),
     (try_begin),
         (is_between, "$temp1", 1, 12),
         (store_add, ":string", "str_legio_1", "$temp1"),
@@ -25263,7 +25469,7 @@ presentations = presentations_wse2 + [
 
         (store_add, ":slot", slot_legion_commanders_begin, ":legion"),
         (troop_get_slot, ":commannder", "trp_province_array", ":slot"),
-        (str_store_string, s21, "str_none"),
+        (str_store_string, s21, "str_dplmc_none"),
         (assign, ":com_fac", -1),
         (try_begin),
           (gt, ":commannder", -1),
@@ -26694,7 +26900,7 @@ presentations = presentations_wse2 + [
             (str_store_string, s20, ":string"),
         (try_end),
 
-        (create_text_overlay, reg0, "@{s20}", tf_left_align),
+        (create_text_overlay, reg0, "str_s20", tf_left_align),
         (position_set_x, pos1, ":x_name"),
         (position_set_y, pos1, ":y_name"),
         (overlay_set_position, reg0, pos1),
@@ -26713,7 +26919,7 @@ presentations = presentations_wse2 + [
             (str_store_string, s20, "str_dplmc_none"),
         (try_end),
 
-        (create_text_overlay, reg0, "@{s20}", tf_left_align),
+        (create_text_overlay, reg0, "str_s20", tf_left_align),
         (position_set_y, pos1, ":y_name"),
         (position_set_x, pos1, ":x_name"),
         (overlay_set_position, reg0, pos1),
@@ -26934,7 +27140,7 @@ presentations = presentations_wse2 + [
                 (str_store_string, s20, "str_dplmc_none"),
             (try_end),
 
-            (create_text_overlay, reg0, "@{s20}", tf_left_align),
+            (create_text_overlay, reg0, "str_s20", tf_left_align),
             (position_set_y, pos1, ":y_name"),
             (position_set_x, pos1, ":x_name"),
             (overlay_set_position, reg0, pos1),
@@ -27792,7 +27998,7 @@ presentations = presentations_wse2 + [
               (gt, "$g_player_chancellor", 0),
               (store_add, ":string", ":personality", "str_personality_archetypes"),
               (str_store_string, s13, ":string"),
-              (str_store_string, s22, "@Personality: {s13}"),
+              (str_store_string, s22, "str_personality_description"),
             (else_try),
               (str_store_string, s22, "str_censor_needed_to_show_personality"),
             (try_end),
@@ -29292,7 +29498,7 @@ presentations = presentations_wse2 + [
         #name
         (store_add, ":string", ":province", "str_province_begin"),
         (str_store_string, s20, ":string"),
-        (create_text_overlay, reg0, "@{s20}", tf_left_align),
+        (create_text_overlay, reg0, "str_s20", tf_left_align),
         (position_set_x, pos1, ":x_name"),
         (position_set_y, pos1, ":y_name"),
         (overlay_set_position, reg0, pos1),
@@ -29308,7 +29514,7 @@ presentations = presentations_wse2 + [
             (str_store_string, s20, "str_dplmc_none"),
         (try_end),
 
-        (create_text_overlay, reg0, "@{s20}", tf_left_align),
+        (create_text_overlay, reg0, "str_s20", tf_left_align),
         (position_set_y, pos1, ":y_name"),
         (position_set_x, pos1, ":x_name"),
         (overlay_set_position, reg0, pos1),
@@ -29615,7 +29821,7 @@ presentations = presentations_wse2 + [
         #name
         (store_add, ":string", ":province", "str_province_begin"),
         (str_store_string, s20, ":string"),
-        (create_text_overlay, reg0, "@{s20}", tf_left_align),
+        (create_text_overlay, reg0, "str_s20", tf_left_align),
         (position_set_x, pos1, ":x_name"),
         (position_set_y, pos1, ":y_name"),
         (overlay_set_position, reg0, pos1),
@@ -29638,7 +29844,7 @@ presentations = presentations_wse2 + [
             (str_store_string, s20, "str_dplmc_none"),
         (try_end),
 
-        (create_text_overlay, reg0, "@{s20}", tf_left_align),
+        (create_text_overlay, reg0, "str_s20", tf_left_align),
         (position_set_y, pos1, ":y_name"),
         (position_set_x, pos1, ":x_name"),
         (overlay_set_position, reg0, pos1),
@@ -29948,7 +30154,7 @@ presentations = presentations_wse2 + [
         #name
         (store_add, ":string", ":province", "str_province_begin"),
         (str_store_string, s20, ":string"),
-        (create_text_overlay, reg0, "@{s20}", tf_left_align),
+        (create_text_overlay, reg0, "str_s20", tf_left_align),
         (position_set_x, pos1, ":x_name"),
         (position_set_y, pos1, ":y_name"),
         (overlay_set_position, reg0, pos1),
@@ -29968,7 +30174,7 @@ presentations = presentations_wse2 + [
             (str_store_string, s20, "str_dplmc_none"),
         (try_end),
 
-        (create_text_overlay, reg0, "@{s20}", tf_left_align),
+        (create_text_overlay, reg0, "str_s20", tf_left_align),
         (position_set_y, pos1, ":y_name"),
         (position_set_x, pos1, ":x_name"),
         (overlay_set_position, reg0, pos1),
@@ -30419,7 +30625,7 @@ presentations = presentations_wse2 + [
               (troop_get_slot, ":personality", ":active_npc", slot_lord_reputation_type),
               (store_add, ":string", ":personality", "str_personality_archetypes"),
               (str_store_string, s13, ":string"),
-              (str_store_string, s22, "@Personality: {s13}"),
+              (str_store_string, s22, "str_personality_description"),
             (else_try),
               (str_store_string, s22, "str_censor_needed_to_show_personality"),
             (try_end),
@@ -30524,7 +30730,7 @@ presentations = presentations_wse2 + [
           (troop_get_slot, ":personality", "$temp_troop", slot_lord_reputation_type),
           (store_add, ":string", ":personality", "str_personality_archetypes"),
           (str_store_string, s13, ":string"),
-          (str_store_string, s22, "@Personality: {s13}"),
+          (str_store_string, s22, "str_personality_description"),
         (else_try),
           (str_store_string, s22, "str_censor_needed_to_show_personality"),
         (try_end),
@@ -30574,7 +30780,7 @@ presentations = presentations_wse2 + [
       (troop_get_slot, ":personality", "$temp2", slot_lord_reputation_type),
       (store_add, ":string", ":personality", "str_personality_archetypes"),
       (str_store_string, s13, ":string"),
-      (str_store_string, s22, "@Personality: {s13}"),
+      (str_store_string, s22, "str_personality_description"),
     (else_try),
       (str_store_string, s22, "str_censor_needed_to_show_personality"),
     (try_end),
@@ -30812,7 +31018,7 @@ presentations = presentations_wse2 + [
           (troop_get_slot, ":personality", "$temp_troop", slot_lord_reputation_type),
           (store_add, ":string", ":personality", "str_personality_archetypes"),
           (str_store_string, s13, ":string"),
-          (str_store_string, s22, "@Personality: {s13}"),
+          (str_store_string, s22, "str_personality_description"),
         (else_try),
           (str_store_string, s22, "str_censor_needed_to_show_personality"),
         (try_end),
@@ -30965,7 +31171,7 @@ presentations = presentations_wse2 + [
           (troop_get_slot, ":personality", "$temp_troop", slot_lord_reputation_type),
           (store_add, ":string", ":personality", "str_personality_archetypes"),
           (str_store_string, s13, ":string"),
-          (str_store_string, s22, "@Personality: {s13}"),
+          (str_store_string, s22, "str_personality_description"),
         (else_try),
           (str_store_string, s22, "str_censor_needed_to_show_personality"),
         (try_end),
@@ -31179,7 +31385,7 @@ presentations = presentations_wse2 + [
       (troop_get_slot, ":personality", "$g_notification_menu_var1", slot_lord_reputation_type),
       (store_add, ":string", ":personality", "str_personality_archetypes"),
       (str_store_string, s13, ":string"),
-      (str_store_string, s22, "@Personality: {s13}"),
+      (str_store_string, s22, "str_personality_description"),
     (else_try),
       (str_store_string, s22, "str_censor_needed_to_show_personality"),
     (try_end),
@@ -31299,7 +31505,7 @@ presentations = presentations_wse2 + [
               (troop_get_slot, ":personality", ":active_npc", slot_lord_reputation_type),
               (store_add, ":string", ":personality", "str_personality_archetypes"),
               (str_store_string, s13, ":string"),
-              (str_store_string, s22, "@Personality: {s13}"),
+              (str_store_string, s22, "str_personality_description"),
             (else_try),
               (str_store_string, s22, "str_censor_needed_to_show_personality"),
             (try_end),
@@ -31545,7 +31751,7 @@ presentations = presentations_wse2 + [
       (troop_get_slot, ":personality", "$g_notification_menu_var1", slot_lord_reputation_type),
       (store_add, ":string", ":personality", "str_personality_archetypes"),
       (str_store_string, s13, ":string"),
-      (str_store_string, s22, "@Personality: {s13}"),
+      (str_store_string, s22, "str_personality_description"),
     (else_try),
       (str_store_string, s22, "str_censor_needed_to_show_personality"),
     (try_end),
@@ -31695,7 +31901,7 @@ presentations = presentations_wse2 + [
               (troop_get_slot, ":personality", ":active_npc", slot_lord_reputation_type),
               (store_add, ":string", ":personality", "str_personality_archetypes"),
               (str_store_string, s13, ":string"),
-              (str_store_string, s22, "@Personality: {s13}"),
+              (str_store_string, s22, "str_personality_description"),
             (else_try),
               (str_store_string, s22, "str_censor_needed_to_show_personality"),
             (try_end),
@@ -31949,7 +32155,7 @@ presentations = presentations_wse2 + [
         (troop_get_slot, ":personality", "$g_notification_menu_var1", slot_lord_reputation_type),
         (store_add, ":string", ":personality", "str_personality_archetypes"),
         (str_store_string, s13, ":string"),
-        (str_store_string, s22, "@Personality: {s13}"),
+        (str_store_string, s22, "str_personality_description"),
       (else_try),
         (str_store_string, s22, "str_censor_needed_to_show_personality"),
       (try_end),
@@ -32072,7 +32278,7 @@ presentations = presentations_wse2 + [
               (troop_get_slot, ":personality", ":active_npc", slot_lord_reputation_type),
               (store_add, ":string", ":personality", "str_personality_archetypes"),
               (str_store_string, s13, ":string"),
-              (str_store_string, s22, "@Personality: {s13}"),
+              (str_store_string, s22, "str_personality_description"),
             (else_try),
               (str_store_string, s22, "str_censor_needed_to_show_personality"),
             (try_end),
@@ -32574,11 +32780,16 @@ presentations = presentations_wse2 + [
 
       # owner name label
       (party_get_slot, ":lord", ":center_no", slot_town_lord),
+      (str_clear, s1),
       (try_begin),
-        (gt, ":lord", -1),
-        (str_store_troop_name, s1, ":lord"),
-      (else_try),
-        (str_store_string, s1, "@Unassigned"),
+        (this_or_next|eq, ":lord", "trp_player"),
+        (ge, "$g_player_chancellor", 1),
+        (try_begin),
+          (gt, ":lord", -1),
+          (str_store_troop_name, s1, ":lord"),
+        (else_try),
+          (str_store_string, s1, "@Unassigned"),
+        (try_end),
       (try_end),
       (create_text_overlay, reg1, s1, tf_center_justify|tf_with_outline),
       (store_add, ":text_x", ":center_x", 0),
@@ -32667,7 +32878,6 @@ presentations = presentations_wse2 + [
 
     (try_begin),
         (ge, "$g_player_chancellor", 1),
-
         #lords
         (try_for_range, ":id_npc", active_npcs_begin, active_npcs_end),
             (this_or_next|troop_slot_eq, ":id_npc", slot_troop_occupation, slto_kingdom_hero),
@@ -32691,11 +32901,15 @@ presentations = presentations_wse2 + [
     (set_container_overlay, -1),
 
     #Show all toggle
-    (create_game_button_overlay, "$g_btn_show_toggle", "@Show All/None"),
-    (position_set_x, pos1, 915),
-    (position_set_y, pos1, 705),
-    (overlay_set_position, "$g_btn_show_toggle", pos1),
-    (assign, "$show_toggle", 1),
+    (assign, "$g_btn_show_toggle", -1),
+    (try_begin),
+        (ge, "$g_player_chancellor", 1),
+        (create_game_button_overlay, "$g_btn_show_toggle", "@Show All/None"),
+        (position_set_x, pos1, 915),
+        (position_set_y, pos1, 705),
+        (overlay_set_position, "$g_btn_show_toggle", pos1),
+        (assign, "$show_toggle", 1),
+    (try_end),
 
     #Checkbox show all unassigned
     (create_check_box_overlay, "$chk_unassigned", "mesh_checkbox_off", "mesh_checkbox_on"),
@@ -32753,7 +32967,7 @@ presentations = presentations_wse2 + [
         (try_for_range, ":faction", kingdoms_begin, kingdoms_end),
             (faction_slot_eq, ":faction", slot_faction_state, sfs_active),
             (str_store_faction_name, s1, ":faction"),
-            (overlay_add_item, "$factions", "@{s1}"),
+            (overlay_add_item, "$factions", "str_s1"),
         (try_end),
         (position_set_x, pos1, 150),
         (position_set_y, pos1, 125),
@@ -32810,7 +33024,7 @@ presentations = presentations_wse2 + [
     (str_store_troop_name, s0, 0),
     (overlay_add_item, "$cbo_grant", "@{s0} (You)"),
     (val_add, ":i", 1),
-    (overlay_add_item, "$cbo_grant", "@None"),
+    (overlay_add_item, "$cbo_grant", "str_dplmc_none_upper"),
     (overlay_set_val, "$cbo_grant", ":i"),
     (assign, "$last_indx_cbogrant", ":i"),
 
@@ -32887,16 +33101,20 @@ presentations = presentations_wse2 + [
     (str_clear, s3),
     (str_clear, s4),
     (str_store_party_name, s1, ":center"),
-    (str_store_string,s2,"@{s1}"),
+    (str_store_string,s2,"str_s1"),
 
-    (party_get_slot, ":lord", ":center", slot_town_lord),
     (try_begin),
-        (gt, ":lord", -1),
-        (str_store_troop_name_plural, s4, ":lord"),
-    (else_try),
-        (str_store_string, s4, "@Unassigned"),
+      (party_get_slot, ":lord", ":center", slot_town_lord),
+      (this_or_next|eq, ":lord", 0),
+      (ge, "$g_player_chancellor", 1),
+      (try_begin),
+          (gt, ":lord", -1),
+          (str_store_troop_name_plural, s4, ":lord"),
+      (else_try),
+          (str_store_string, s4, "@Unassigned"),
+      (try_end),
+      (str_store_string,s3,"@{s4}"),
     (try_end),
-    (str_store_string,s3,"@{s4}"),
 
     (try_begin),
         (gt, "$g_player_chamberlain", 1),
@@ -34716,7 +34934,7 @@ presentations = presentations_wse2 + [
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Heavy"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Spirited"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Champion"),
-                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
                 # (try_begin),
                   # (eq, ":imod", imod_heavy),
                   # (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -34733,7 +34951,7 @@ presentations = presentations_wse2 + [
                 # (eq, ":type", itp_type_shield),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Thick"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Reinforced"),
-                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
                 # (try_begin),
                   # (eq, ":imod", imod_thick),
                   # (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -34751,7 +34969,7 @@ presentations = presentations_wse2 + [
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Hardened"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Reinforced"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Lordly"),
-                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
                 # (try_begin),
                   # (eq, ":imod", imod_sturdy),
                   # (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -34783,7 +35001,7 @@ presentations = presentations_wse2 + [
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Balanced"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Tempered"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Masterwork"),
-                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
                 # (try_begin),
                   # (eq, ":imod", imod_heavy),
                   # (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -34810,7 +35028,7 @@ presentations = presentations_wse2 + [
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Large Bag"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Heavy"),
                 # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Balanced"),
-                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+                # (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
                 # (try_begin),
                   # (eq, ":imod", imod_large_bag),
                   # (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -35607,7 +35825,7 @@ presentations = presentations_wse2 + [
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Heavy"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Spirited"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Champion"),
-            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
             (try_begin),
               (eq, ":imod", imod_heavy),
               (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -35624,7 +35842,7 @@ presentations = presentations_wse2 + [
             (eq, ":type", itp_type_shield),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Thick"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Reinforced"),
-            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
             (try_begin),
               (eq, ":imod", imod_thick),
               (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -35642,7 +35860,7 @@ presentations = presentations_wse2 + [
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Hardened"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Reinforced"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Lordly"),
-            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
             (try_begin),
               (eq, ":imod", imod_sturdy),
               (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -35674,7 +35892,7 @@ presentations = presentations_wse2 + [
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Balanced"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Tempered"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Masterwork"),
-            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
             (try_begin),
               (eq, ":imod", imod_heavy),
               (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -35701,7 +35919,7 @@ presentations = presentations_wse2 + [
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Large Bag"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Heavy"),
             (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Balanced"),
-            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+            (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
             (try_begin),
               (eq, ":imod", imod_large_bag),
               (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -36452,7 +36670,7 @@ presentations = presentations_wse2 + [
         #     (this_or_next|troop_slot_eq, "trp_player", slot_troop_culture, "fac_culture_egyptian"),
         #     (this_or_next|troop_slot_eq, "trp_player", slot_troop_culture, "fac_culture_nubian"),
         #     (this_or_next|troop_slot_eq, "trp_player", slot_troop_culture, "fac_culture_berber"),
-        #     (troop_slot_eq, "trp_player", slot_troop_culture, "fac_culture_garmantian"),
+        #     (troop_slot_eq, "trp_player", slot_troop_culture, "fac_culture_garamantian"),
         #     (this_or_next|is_between, ":item", camels_begin, camels_end),
         #     (this_or_next|is_between, ":item", roman_horses_begin, roman_horses_end),
         #     (this_or_next|is_between, ":item", generic_horses_begin, generic_horses_end),
@@ -36741,7 +36959,7 @@ presentations = presentations_wse2 + [
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Heavy"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Spirited"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Champion"),
-        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
         (try_begin),
           (eq, ":imod", imod_heavy),
           (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -36758,7 +36976,7 @@ presentations = presentations_wse2 + [
         (eq, "$temp1", itp_type_shield),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Thick"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Reinforced"),
-        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
         (try_begin),
           (eq, ":imod", imod_thick),
           (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -36776,7 +36994,7 @@ presentations = presentations_wse2 + [
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Hardened"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Reinforced"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Lordly"),
-        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
         (try_begin),
           (eq, ":imod", imod_sturdy),
           (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -36808,7 +37026,7 @@ presentations = presentations_wse2 + [
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Balanced"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Tempered"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Masterwork"),
-        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
         (try_begin),
           (eq, ":imod", imod_heavy),
           (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -36835,7 +37053,7 @@ presentations = presentations_wse2 + [
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Large Bag"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Heavy"),
         (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@Balanced"),
-        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
         (try_begin),
           (eq, ":imod", imod_large_bag),
           (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
@@ -36850,7 +37068,7 @@ presentations = presentations_wse2 + [
         (try_end),
     (else_try),
         (eq, "$temp1", -1),
-        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "@None"),
+        (overlay_add_item, "$g_presentation_obj_admin_panel_6", "str_dplmc_none_upper"),
         (overlay_set_val, "$g_presentation_obj_admin_panel_6", 0),
     (try_end),
     # (try_end),
@@ -38860,7 +39078,7 @@ presentations = presentations_wse2 + [
         (overlay_set_position, reg1, pos1),
 
         (val_add, ":total_wealth", reg2),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
         (overlay_set_size, reg1, pos1),
@@ -38874,7 +39092,7 @@ presentations = presentations_wse2 + [
         (val_mul, reg2, ":taxrate"),
         (val_div, reg2, 100),
         (val_add, ":total_expected_tax", reg2),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0x00AA00),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -38920,7 +39138,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg1, pos1),
 
     (assign, reg2, ":total_wealth"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
     (overlay_set_size, reg1, pos1),
@@ -38930,7 +39148,7 @@ presentations = presentations_wse2 + [
 
     (val_add, ":total_expected_income", ":total_expected_tax"),
     (assign, reg2, ":total_expected_tax"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
     (overlay_set_size, reg1, pos1),
@@ -39041,7 +39259,7 @@ presentations = presentations_wse2 + [
             (val_add, ":total_party_size", reg2),
         (try_end),
 
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
         (overlay_set_size, reg1, pos1),
@@ -39101,7 +39319,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg1, pos1),
 
     (assign, reg2, ":total_party_size"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
     (overlay_set_size, reg1, pos1),
@@ -39111,7 +39329,7 @@ presentations = presentations_wse2 + [
 
     (val_add, ":total_expected_loss", ":total_expected_wages"),
     (assign, reg2, ":total_expected_wages"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (overlay_set_color, reg1, 0xFF0000),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
@@ -39194,7 +39412,7 @@ presentations = presentations_wse2 + [
 
         (store_party_size_wo_prisoners, reg2, ":towns"),
         (val_add, ":total_garrisons", reg2),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
         (overlay_set_size, reg1, pos1),
@@ -39257,7 +39475,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg1, pos1),
 
     (assign, reg2, ":total_garrisons"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
     (overlay_set_size, reg1, pos1),
@@ -39267,7 +39485,7 @@ presentations = presentations_wse2 + [
 
     (val_add, ":total_expected_loss", ":total_expected_garrison_wages"),
     (assign, reg2, ":total_expected_garrison_wages"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (overlay_set_color, reg1, 0xFF0000),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
@@ -39341,7 +39559,7 @@ presentations = presentations_wse2 + [
 
         (faction_get_slot, reg2, "fac_kingdom_7", ":slot"),
         (val_add, ":total_tax", reg2),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0x00AA00),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -39366,7 +39584,7 @@ presentations = presentations_wse2 + [
         (val_abs, ":emperors_boecket"),
         (val_add, ":total_tax", ":emperors_boecket"),
         (assign, reg2, ":emperors_boecket"),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0x00AA00),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -39416,7 +39634,7 @@ presentations = presentations_wse2 + [
 
     (val_add, ":total_income", ":total_tax"),
     (assign, reg2, ":total_tax"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (overlay_set_color, reg1, 0x00AA00),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
@@ -39486,7 +39704,7 @@ presentations = presentations_wse2 + [
 
         (faction_get_slot, reg2, "fac_kingdom_7", ":slot"),
         (val_add, ":total_spending", reg2),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0xFF0000),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -39511,7 +39729,7 @@ presentations = presentations_wse2 + [
         (val_abs, ":emperors_boecket"),
         (val_add, ":total_spending", ":emperors_boecket"),
         (assign, reg2, ":emperors_boecket"),
-        (create_text_overlay, reg1, "@{reg2}", 0),
+        (create_text_overlay, reg1, "str_reg2", 0),
         (overlay_set_color, reg1, 0xFF0000),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -39561,7 +39779,7 @@ presentations = presentations_wse2 + [
 
     (val_add, ":total_loss", ":total_spending"),
     (assign, reg2, ":total_spending"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (overlay_set_color, reg1, 0xFF0000),
     (position_set_x, pos1, 900),
     (position_set_y, pos1, 900),
@@ -39583,7 +39801,7 @@ presentations = presentations_wse2 + [
 
     (store_sub, ":total_netto_expected_income", ":total_expected_income", ":total_expected_loss"),
     (assign, reg2, ":total_netto_expected_income"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, ":total_netto_expected_income", 0),
         (overlay_set_color, reg1, 0x00AA00),
@@ -39607,7 +39825,7 @@ presentations = presentations_wse2 + [
 
     (store_sub, ":total_netto_income", ":total_income", ":total_loss"),
     (assign, reg2, ":total_netto_income"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, ":total_netto_income", 0),
         (overlay_set_color, reg1, 0x00AA00),
@@ -39631,7 +39849,7 @@ presentations = presentations_wse2 + [
 
     (faction_get_slot, ":treasury", "fac_kingdom_7", slot_faction_treasury),
     (assign, reg2, ":treasury"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, ":treasury", 0),
         (overlay_set_color, reg1, 0x00AA00),
@@ -39655,7 +39873,7 @@ presentations = presentations_wse2 + [
 
     (faction_get_slot, ":debts", "fac_kingdom_7", slot_faction_debts),
     (assign, reg2, ":debts"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, ":debts", 0),
         (overlay_set_color, reg1, 0xFF0000),
@@ -39680,7 +39898,7 @@ presentations = presentations_wse2 + [
 
     (store_add, reg2, ":treasury", ":total_netto_income"),
     (val_max, reg2, 0),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, reg2, 0),
         (overlay_set_color, reg1, 0x00AA00),
@@ -39706,7 +39924,7 @@ presentations = presentations_wse2 + [
     (val_mul, reg2, -1),
     (val_max, reg2, 0),
     (val_add, reg2, ":debts"),
-    (create_text_overlay, reg1, "@{reg2}", 0),
+    (create_text_overlay, reg1, "str_reg2", 0),
     (try_begin),
         (gt, reg2, 0),
         (overlay_set_color, reg1, 0xFF0000),
@@ -40254,7 +40472,7 @@ presentations = presentations_wse2 + [
     (overlay_set_size, "$g_presentation_obj_region", pos1),
     (try_for_range, ":culture", cultures_begin, cultures_end),
         (str_store_faction_name, s1, ":culture"),
-        (overlay_add_item, "$g_presentation_obj_region", "@{s1}"),
+        (overlay_add_item, "$g_presentation_obj_region", "str_s1"),
     (try_end),
     (store_sub, ":value", "$background_answer_4", "fac_culture_dacian"),
     (overlay_set_val, "$g_presentation_obj_region", ":value"),
@@ -40360,7 +40578,7 @@ presentations = presentations_wse2 + [
     (overlay_set_position, reg1, pos1),
 
     (call_script, "script_mcc_get_character_background_text"),
-    (create_text_overlay, "$g_presentation_obj_story", "@{s1}", tf_double_space|tf_scrollable),
+    (create_text_overlay, "$g_presentation_obj_story", "str_s1", tf_double_space|tf_scrollable),
     (position_set_x, pos1, 320),
     (position_set_y, pos1, 90),
     (overlay_set_position, "$g_presentation_obj_story", pos1),
@@ -42201,7 +42419,7 @@ presentations = presentations_wse2 + [
         (else_try),
           (str_store_string, s20, "@Request an audience with someone..."),
         (try_end),
-        (create_text_overlay, reg1, "@{s20}", tf_center_justify),
+        (create_text_overlay, reg1, "str_s20", tf_center_justify),
         (position_set_x, pos1, 500), # Higher, means more toward the right
         (position_set_y, pos1, 710), # Higher, means more toward the top
         (overlay_set_position, reg1, pos1),
@@ -42447,7 +42665,7 @@ presentations = presentations_wse2 + [
         (else_try),
           (str_store_string, s20, "@Travel to ports in the Pontos Euxeinos"),
         (try_end),
-        (create_text_overlay, reg1, "@{s20}", tf_center_justify),
+        (create_text_overlay, reg1, "str_s20", tf_center_justify),
         (position_set_x, pos1, 500), # Higher, means more toward the right
         (position_set_y, pos1, 710), # Higher, means more toward the top
         (overlay_set_position, reg1, pos1),
@@ -42745,7 +42963,7 @@ presentations = presentations_wse2 + [
 
         (try_begin),
           (str_is_empty, s39),
-          (str_store_string, s39, "str_none"),
+          (str_store_string, s39, "str_dplmc_none"),
         (try_end),
 
         (str_store_string, s0,
@@ -42855,7 +43073,7 @@ presentations = presentations_wse2 + [
                 (str_clear,s29),
                 (str_store_string,s29,"@The number of buildings was reported correctly. The accusations turned out to be wrong. However the Princeps noticed that you haven't build anything yet and wrote the following letter:"
                 +" 'For the glory of Rome, develop your town! To punish you for not properly fullfilling your task as governor you have to pay 5,000 denarii.'"),
-                (display_message, "@{s29}"),
+                (display_message, "str_s29"),
                 (jump_to_menu, "mnu_random_juice_events"),
                 (try_begin),
                   (assign, ":cur_gold", 0),
@@ -42875,12 +43093,12 @@ presentations = presentations_wse2 + [
             (else_try),
                 (eq, ":number_buildings", reg11),
                 (str_store_string,s29,"@The number of buildings was reported correctly. The accusations turned out to be wrong."),
-                (display_message, "@{s29}"),
+                (display_message, "str_s29"),
                 (jump_to_menu, "mnu_random_juice_events"),
             (else_try),
                 (assign, reg12, ":number_buildings"),
                 (str_store_string,s29,"@The number of buildings was reported wrong! In fact, procurators report that there are {reg12} buildings. You will have to travel to Rome and explain the situation to the Princeps!"),
-                (display_message, "@{s29}"),
+                (display_message, "str_s29"),
                 (jump_to_menu, "mnu_random_juice_events"),
                 (faction_get_slot, ":leader", "$players_kingdom", slot_faction_leader),
                 (setup_quest_text,  "qst_trial"),
@@ -42899,7 +43117,7 @@ presentations = presentations_wse2 + [
                 (eq, reg12, 0),
                 (str_clear,s29),
                 (str_store_string,s29,"@The amount of funds taken by you was reported correctly. The accusations turned out to be wrong. The Princeps is very happy to hear you haven't taken any money at all!"),
-                (display_message, "@{s29}"),
+                (display_message, "str_s29"),
                 (jump_to_menu, "mnu_random_juice_events"),
             (else_try),
                 (eq, reg12, reg11),
@@ -42907,11 +43125,11 @@ presentations = presentations_wse2 + [
                  "@You submit a meticulously crafted report, detailing all funds taken and their stated purposes. While these purposes are entirely fabricated (a deception unknown to anyone), the crucial overall sum you reported matches the official records precisely."
                 +"Consequently, as the total amount aligns with expectations, your report is accepted without further scrutiny of the specific expenditures. The intricacies of your falsified claims go unexamined."
                 +"The accusations against you are therefore dismissed as unfounded."),
-                (display_message, "@{s29}"),
+                (display_message, "str_s29"),
                 (jump_to_menu, "mnu_random_juice_events"),
             (else_try),
                 (str_store_string,s29,"@Your declared sum of funds taken was false! In truth, Caesar's own freed slaves, who are responsible for the imperial treasury, report that you have actually taken {reg12} denarii. You are hereby summoned to Rome to answer for this discrepancy before the Princeps himself!"),
-                (display_message, "@{s29}"),
+                (display_message, "str_s29"),
                 (jump_to_menu, "mnu_random_juice_events"),
 
                 (faction_get_slot, ":leader", "$players_kingdom", slot_faction_leader),
@@ -42929,11 +43147,11 @@ presentations = presentations_wse2 + [
             (try_begin),
                 (eq, reg12, reg11),
                 (str_store_string, s29, "@The procurator departs shortly thereafter. A review of your accounts has found no irregularities. You are cleared of any suspicion."),
-                (display_message, "@{s29}"),
+                (display_message, "str_s29"),
                 (jump_to_menu, "mnu_random_juice_events"),
             (else_try),
                 (str_store_string,s29, "@Soon after the procurator's departure, an official dispatch arrives from Rome. It carries grave news: you stand accused of corruption and attempting to bribe an Imperial official. It seems the procurator was not merely an auditor, but a delator, an informant, sent to test your integrity!"),
-                (display_message, "@{s29}"),
+                (display_message, "str_s29"),
 
                 (call_script, "script_dplmc_remove_gold_from_lord_and_holdings", reg11, "trp_player"),
 

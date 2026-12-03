@@ -1562,7 +1562,7 @@ slot_troop_slave_female_judean         = 137
 slot_troop_slave_female_bosporan       = 138
 slot_troop_slave_female_arabian        = 139
 slot_troop_slave_female_berber         = 140
-slot_troop_slave_female_garmantian     = 141
+slot_troop_slave_female_garamantian     = 141
 slot_troop_slave_female_nubian         = 142
 slot_troop_slave_female_saka           = 143
 slot_troop_slave_female_greek          = 144
@@ -2305,7 +2305,7 @@ cultures_end   = "fac_player_faction"
 kingdoms_begin = "fac_player_supporters_faction"
 kingdoms_end = "fac_kingdoms_end"
 
-minor_kingdoms_begin = "fac_garamantes"
+minor_kingdoms_begin = "fac_nasamones"
 minor_kingdoms_end = "fac_minor_kingdoms_end"
 
 npc_kingdoms_begin = "fac_kingdom_1"
@@ -2331,8 +2331,11 @@ lords_end = "trp_knight_1_1_wife"
 kings_begin = "trp_kingdom_1_lord"
 kings_end = lords_begin
 
+bandit_leaders_begin = "trp_bandit_autololes_leader"
+bandit_leaders_end = "trp_senator_trump"
+
 minor_kings_begin = "trp_slavic_king"
-minor_kings_end = "trp_gaetulian_queen"
+minor_kings_end = "trp_baquates_queen"
 
 minor_queens_begin = minor_kings_end
 minor_queens_end   = "trp_arabian_richmerchant"
@@ -2699,9 +2702,9 @@ gloves_end = "itm_aquilifer_legion_squamata_1"
 
 # body armour
 roman_armour_begin = "itm_aquilifer_legion_squamata_1"
-roman_armour_end   = "itm_garmantian_armor_1"
+roman_armour_end   = "itm_garamantian_armor_1"
 
-north_african_armoury_begin = "itm_garmantian_armor_1"
+north_african_armoury_begin = "itm_garamantian_armor_1"
 north_african_armoury_end   = "itm_indian_pants"
 
 indian_armoury_begin = "itm_indian_pants"
@@ -3884,7 +3887,7 @@ slot_expedition_start_time_1 = 19
 
 kingmarshal_gold_bon = 3000#bonus income for king and marshal
 
-minor_towns_begin = "p_gaetulian_town_1"
+minor_towns_begin = "p_baquates_town_1"
 minor_towns_end   = "p_hanging_gardens"
 
 
@@ -4123,13 +4126,15 @@ p_asia_media = 52
 
 p_afrc_nubia = 53
 
-p_afrc_garamantia = 54
+p_afrc_garam = 54
 
 p_asia_chor = 55
 
 p_asia_osreon = 56
 
 p_adiabene = 57
+
+p_afrc_maur_ting = 58
 
 p_provinces_end = p_adiabene + 1
 
@@ -4328,8 +4333,11 @@ male_egyptian_names_end   = "str_egyptian_name_end"
 male_hebrew_names_begin = "str_hebrew_name_01"
 male_hebrew_names_end   = "str_hebrew_name_end"
 
-male_north_african_names_begin = "str_north_african_name_01"
-male_north_african_names_end   = "str_north_african_name_end"
+male_berber_names_begin = "str_berber_name_01"
+male_berber_names_end   = "str_berber_name_end"
+
+male_garamantian_names_begin = "str_garamantian_name_01"
+male_garamantian_names_end   = "str_garamantian_name_end"
 
 male_nubian_names_begin = "str_nubian_name_01"
 male_nubian_names_end   = "str_nubian_name_end"
@@ -4375,8 +4383,11 @@ female_greek_names_begin = "str_greek_female_name_01"
 female_greek_names_end   = "str_greek_female_name_end"
 
 
-female_north_african_names_begin = "str_north_african_female_name_01"
-female_north_african_names_end   = "str_north_african_female_name_end"
+female_berber_names_begin = "str_berber_female_name_01"
+female_berber_names_end   = "str_berber_female_name_end"
+
+female_garamantian_names_begin = "str_garamantian_female_name_01"
+female_garamantian_names_end   = "str_garamantian_female_name_end"
 
 female_nubian_names_begin = "str_nubian_female_name_01"
 female_nubian_names_end   = "str_nubian_female_name_end"

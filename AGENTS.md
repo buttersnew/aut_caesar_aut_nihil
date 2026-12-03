@@ -1,0 +1,94 @@
+# Aut Caesar Aut Nihil — Agent Instructions
+
+Mod for **Mount & Blade: Warband**. This is the single source of rules for AI agents working in this repository. Task-specific detail lives in the skills listed below.
+
+**Setting:** c. 50–70 AD. Names, titles, equipment, and images should fit this period.
+
+## Repository Layout
+| Path | Content |
+|------|---------|
+| `module_system/` | Module system source (`module_*.py`, `header_*.py`) and the compiler |
+| `Aut_Caesar_Aut_Nihil/` | Mod folder: assets, exported data, and shaders (`mb_src.fx`, `postFX.fx`, `fx_configuration.h`) |
+| `aux_functions/` | Python helper and check scripts |
+| `companion_dialogues_input/` | Companion dialog string drafts |
+| `data_sourcefiles/` | Flora and skybox definitions |
+| `docs/` | Documentation, e.g. `companions.md` |
+| `handbook/` | Mod handbook (`.odt` and `.pdf`) |
+| `lib/` | JavaScript libraries written by `pyvis` (companion graph); do not edit |
+| `quest_summaries/` | Summaries of quests, equipment types, and troop types |
+| `website/` | Official website |
+| `.claude/skills/` | Agent skills |
+
+## Skills
+Load the matching skill before starting the task.
+
+| Skill | Use for |
+|-------|---------|
+| `warband-core` | Module system code, compile errors, script errors, crashes |
+| `warband-shaders` | `mb_src.fx`, `postFX.fx`, shader compilation |
+| `warband-companions` | Creating, changing, or balancing companions |
+| `ancient-linguist` | Names and titles in 1st century AD languages |
+| `mod-website` | The website and its deployment |
+| `historical-image-prompts` | Historically accurate image generation prompts |
+
+Each skill is at `.claude/skills/<name>/SKILL.md`.
+
+## Module System Rules
+This is a **Warband Module System**, not a standard Python application. The `module_*.py` files define Python lists and tuples that the compiler turns into Warband `.txt` files.
+
+1. **Never write runtime Python** inside script, trigger, menu, or dialog blocks (no `class`, no helper `def` called as a game script, no Python `if`/`for` inside operation lists, no `try/except`).
+2. **Never guess opcodes, flags, or argument order.** Inspect the relevant `header_*.py` file (`header_operations.py`, `header_triggers.py`, `header_common.py`, etc.) before writing or editing operations.
+3. **Only use operations present in `header_operations.py`, and guard WSE2.** New operations below the `### WSE2 specific operations` marker, and the extra parameters it adds to redefined vanilla operations, do not work in vanilla Warband (`is_vanilla_warband` itself does). Use them only where `(neg|is_vanilla_warband)` has succeeded, and provide a vanilla fallback where the feature is needed.
+4. **Never hand-edit generated or compiler files** (`IDs/ID_*.py`, exported `.txt` files, `compile.py`, `compiler.py`, `Process/`) unless explicitly asked to modify the compiler.
+5. **Preserve slot ranges and engine callbacks.** Check `module_constants.py` before adding slots, and never alter the parameter or return conventions of engine-called `game_*` scripts.
+6. **Avoid editing `header_*.py`** unless a new constant is required; it affects the whole build.
+
+## Conventions
+- Follow the naming and layout of surrounding entries: lowercase identifiers with underscores.
+- Add new entries at the end of the relevant list unless the list has ID ranges that require a specific position (check `module_constants.py`).
+- Prefix scripts that can fail with `cf_`.
+- When only improving text, change the string content and leave the code structure alone.
+- Run Python tools with Python 3.
+
+## Build & Verification
+The compiler is `Warband Refined & Enhanced Compiler Kit (W.R.E.C.K.) v1.1.4`.
+
+**Compiling writes outside the repository.** `module_info.py` sets `export_dir` to the Warband `Modules` folder (in Dropbox), chosen by git branch: `main` exports to the release module, every other branch to the `dev` module. Check it before compiling. Compiling also regenerates `module_system/IDs/`.
+
+After editing module files, run this from `module_system/` and resolve all errors and warnings:
+
+```powershell
+python compile.py tag nested_loops
+```
+
+- The exit code is 0 even when compilation fails. A clean build needs **both** `COMPILATION SUCCESSFUL` **and** no `The following errors were generated during compilation:` section: some errors are listed while the build still reports success.
+- **Compile twice** after adding, removing, or reordering entries. Constants computed from `IDs/` (e.g. `number_of_companions`) use the numbers from the previous compile, so the first export can contain stale values.
+- `nested_loops` turns **off** the "Nested performance heavy loops" warning. Omit it to check new loops for performance problems.
+- Do not run `compile.bat`: it is an interactive wrapper that loops forever.
+- Do not use `build_module.bat`: it is deprecated.
+
+## Shader Rules
+Shaders are in `Aut_Caesar_Aut_Nihil/`.
+
+1. **DirectX 9 HLSL (`fx_2_0`) only.** No DirectX 10+ syntax (`Texture2D`, `.Sample()`, `cbuffer`, `SV_Target`, `SV_Position`), GLSL, or Unity/Unreal shader syntax.
+2. **Never edit `fx_configuration.h`.** It holds engine-bound sampler registers and defines. Inspect it and the top of `mb_src.fx` before editing.
+3. **Compile with `fxc.exe` before testing in-game.** Never write uncompiled HLSL into the runtime `mb.fx`; a syntax error can crash Warband on `Ctrl+F` live reload.
+4. **Do not invent uniform variables or samplers.** The engine binds only predefined matrices, lighting arrays, and material texture slots.
+5. **Remember BRF registration.** A new `technique` does nothing in-game until a shader entry in a loaded `.brf` file points to its exact name.
+
+Do not run `compile_fx.bat`: it loops forever. Run its compiler call once from `Aut_Caesar_Aut_Nihil/` (this overwrites `mb.fx`):
+
+```powershell
+.\fxc.exe /nologo /D PS_2_X=ps_2_b /Tfx_2_0 /Fomb.fx mb_src.fx
+```
+
+`postFX.fx` is compiled by the engine, which supplies the `postfx*` macros. Check it with placeholder values; this writes no file:
+
+```powershell
+.\fxc.exe /nologo /D "postfxTonemapOp=0" /D "postfxParams1=float4(1,1,1,1)" /D "postfxParams2=float4(1,1,1,1)" /D "postfxParams3=float4(1,1,1,1)" /Tfx_2_0 /FoNUL postFX.fx
+```
+
+## Releases & Website
+- Pushing a change to `version.txt` **publishes a release**: a pre-release from `develop` (`create-pre-release.yml`), a stable release from `main` (`create-release.yml`). Change it only when asked.
+- Both zip `Aut_Caesar_Aut_Nihil/` and attach the handbook PDF.
+- `static.yml` deploys `website/` to GitHub Pages on pushes to `develop` or `main` that touch it, after a release workflow, or manually.

@@ -2975,7 +2975,7 @@ scripts_dplmc = [
             (try_begin),
                 (eq, ":faction_leader", "trp_player"),
                 ##nested diplomacy start+ "str_you" exists, so we might as well use it
-                #(str_store_string, s59, "@you"),
+                #(str_store_string, s59, "str_you"),
                 (str_store_string, s59, "str_you"),
                 ##diplomacy end+
             (else_try),
@@ -3372,8 +3372,8 @@ scripts_dplmc = [
         (troop_set_inventory_slot, "trp_dplmc_chamberlain", ek_foot, "itm_caligea"),
         (troop_set_face_keys, "trp_dplmc_chamberlain", "@00000007950c735036d44ed861cdd4e400000000001d48dd0000000000000000"),
     (else_try),
-        (eq, ":culture", "fac_culture_garmantian"),
-        (troop_set_inventory_slot, "trp_dplmc_chamberlain", ek_body, "itm_garmantian_armor_4"),
+        (eq, ":culture", "fac_culture_garamantian"),
+        (troop_set_inventory_slot, "trp_dplmc_chamberlain", ek_body, "itm_garamantian_armor_4"),
         (troop_set_inventory_slot, "trp_dplmc_chamberlain", ek_foot, "itm_caligea"),
         (troop_set_face_keys, "trp_dplmc_chamberlain", "@000000078211450a58dd30cd2156e645000000000005556b0000000000000000"),
     (else_try),
@@ -3481,8 +3481,8 @@ scripts_dplmc = [
         (troop_set_inventory_slot, "trp_dplmc_chancellor", ek_foot, "itm_caligea"),
         (troop_set_face_keys, "trp_dplmc_chancellor", "@00000007a409554a291b4db2b38e546300000000001cbce20000000000000000"),
     (else_try),
-        (eq, ":culture", "fac_culture_garmantian"),
-        (troop_set_inventory_slot, "trp_dplmc_chancellor", ek_body, "itm_garmantian_armor_4"),
+        (eq, ":culture", "fac_culture_garamantian"),
+        (troop_set_inventory_slot, "trp_dplmc_chancellor", ek_body, "itm_garamantian_armor_4"),
         (troop_set_inventory_slot, "trp_dplmc_chancellor", ek_foot, "itm_caligea"),
         (troop_set_face_keys, "trp_dplmc_chancellor", "@00000007a411a1c036d245a76431b71a00000000001de4f00000000000000000"),
     (else_try),
@@ -3580,8 +3580,8 @@ scripts_dplmc = [
         (troop_set_inventory_slot, "trp_dplmc_constable", ek_foot, "itm_caligea"),
         (troop_set_face_keys, "trp_dplmc_constable", "@0000000078409404829ac2e48ed9254ee00000000001a398d0000000000000000"),
     (else_try),
-        (eq, ":culture", "fac_culture_garmantian"),
-        (troop_set_inventory_slot, "trp_dplmc_constable", ek_body, "itm_garmantian_armor_4"),
+        (eq, ":culture", "fac_culture_garamantian"),
+        (troop_set_inventory_slot, "trp_dplmc_constable", ek_body, "itm_garamantian_armor_4"),
         (troop_set_inventory_slot, "trp_dplmc_constable", ek_foot, "itm_caligea"),
         (troop_set_face_keys, "trp_dplmc_constable", "@000000007b20d53501475b944e429cc6500000000000db6a30000000000000000"),
     (else_try),
@@ -8272,7 +8272,7 @@ scripts_dplmc = [
     #     (assign, ":setting", "str_off"),
     # (try_end),
     # (str_store_string, s1, ":setting"),
-    # (add_info_page_note_from_sreg, ip_dplmc_gold_changes, 1, "@{s1}", 0),
+    # (add_info_page_note_from_sreg, ip_dplmc_gold_changes, 1, "str_s1", 0),
 
     # (try_begin),
     #     (eq, "$g_dplmc_ai_changes", DPLMC_AI_CHANGES_LOW),
@@ -8287,7 +8287,7 @@ scripts_dplmc = [
     #     (assign, ":setting", "str_off"),
     # (try_end),
     # (str_store_string, s1, ":setting"),
-    # (add_info_page_note_from_sreg, ip_dplmc_ai_changes, 1, "@{s1}", 0),
+    # (add_info_page_note_from_sreg, ip_dplmc_ai_changes, 1, "str_s1", 0),
 
     (try_begin),
         (assign, "$g_autoloot_active", 1),
@@ -8295,7 +8295,7 @@ scripts_dplmc = [
     (else_try),
         (str_store_string, s1, "@Disabled"),
     (try_end),
-    (add_info_page_note_from_sreg, ip_dplmc_autoloot, 1, "@{s1}", 0),
+    (add_info_page_note_from_sreg, ip_dplmc_autoloot, 1, "str_s1", 0),
 ]),
 
 ("dplmc_remove_disguise",[

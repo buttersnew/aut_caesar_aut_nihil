@@ -8,10 +8,10 @@ from strings_character_names.module_names_dacian import *
 from strings_character_names.module_names_nubian import *
 from strings_character_names.module_names_roman import *
 from strings_character_names.module_names_caucasian import *
-from strings_character_names.module_names_north_african import *
+from strings_character_names.module_names_berber import *
+from strings_character_names.module_names_garamantian import *
 from strings_character_names.module_names_arabian import *
 from strings_character_names.module_names_egyptian import *
-from strings_character_names.module_names_north_african import *
 from strings_character_names.module_names_persian import *
 from strings_character_names.module_names_sarmatian import *
 from strings_character_names.module_names_hebrew import *
@@ -32,9 +32,7 @@ strings = [
 # Strings before this point are hardwired.
   ("blank_string", " "),
   ("error_string", "{!}ERROR!!!ERROR!!!!ERROR!!!ERROR!!!ERROR!!!ERROR!!!!ERROR!!!ERROR!!!!ERROR!!!ERROR!!!!ERROR!!!ERROR!!!!ERROR!!!ERROR!!!!ERROR!!!ERROR!!!!!"),
-##  ("none", "none"),
   ("noone", "no one"),
-##  ("nothing", "nothing"),
   ("s0", "{!}{s0}"),
   ("blank_s1", "{!} {s1}"),
   ("reg1", "{!}{reg1}"),
@@ -43,6 +41,14 @@ strings = [
   ("s52_comma_s51", "{!}{s52}, {s51}"),
   ("s52_and_s51", "{s52} and {s51}"),
   ("s5_s_party", "{s5}'s Party"),
+
+  ("s1", "{!}{s1}"),
+  ("s20", "{!}{s20}"),
+  ("s29", "{!}{s29}"),
+  ("s33", "{!}{s33}"),
+
+  ("reg2", "{!}{reg2}"),
+  ("reg5", "{!}{reg5}"),
 
   ("given_by_s1_at_s2", "Given by {s1} at {s2}"),
   ("given_by_s1_in_wilderness", "Given by {s1} whilst in the field"),
@@ -712,8 +718,8 @@ strings = [
   ("rob_caravan", "rob a merchant caravan"), # possibly remove
   ("sell_slavery", "sell people into slavery"),
 
-  ("flog_slave", "senselessly flogging and torturing slaves"),
-  ("kill_slave", "senselessly murdering slaves"),
+  ("flog_slave", "flog and torture slaves senselessly"),
+  ("kill_slave", "murder slaves senselessly"),
 
 # egalitarian
   ("men_hungry", "run out of food"), ##Done - simple triggers
@@ -809,6 +815,8 @@ strings = [
   ("npc40_intro", "Hey my friend. Are you by chance hiring men? I am looking for work."),
   ("npc41_intro", "{!}"),
   ("npc42_intro", "Aye, stranger. How can I help you?"),
+  ("npc43_intro", "Salaam, traveller. You look like someone who has seen many roads. So have I."),
+  ("npc44_intro", "Greeting, traveler. They have taken my city, and they have bound my hands, but they cannot chain my mind. Will you sit and converse with a man who seeks only wisdom?"),
 
   ("npc1_intro_response_1", "Perhaps. What's the urgency?"),
   ("npc2_intro_response_1", "Your last five denarii? What happened to you?"),
@@ -852,6 +860,8 @@ strings = [
   ("npc40_intro_response_1", "Perhaps. What's your skills?"),
   ("npc41_intro_response_1", "{!}"),
   ("npc42_intro_response_1", "I noticed your ringsword. You are Sarmatian?"),
+  ("npc43_intro_response_1", "I am always looking for warriors. What is your name, and where are you from?"),
+  ("npc44_intro_response_1", "You speak like a philosopher. What is your name, and what brings you here?"),
 
   ("npc1_intro_response_2", "Step back, sir, and keep your hand away from my purse."),
   ("npc2_intro_response_2", "I have better things to do."),
@@ -895,6 +905,8 @@ strings = [
   ("npc40_intro_response_2", "I don't want any business with Egyptian scum."),
   ("npc41_intro_response_2", "{!}"),
   ("npc42_intro_response_2", "I don't want to waste my time with Sarmatian scums."),
+  ("npc43_intro_response_2", "I have no need for a wandering Berber today. Be on your way."),
+  ("npc44_intro_response_2", "I have no time for prison-cell philosophy. Find someone else to talk to."),
 
 #backstory intro
   ("npc1_backstory_a", "Well, {sir/madame}, it's a long story..."),
@@ -922,19 +934,19 @@ strings = [
 	+" And you can't cut costs, either, unless you want your new edifice coming down underneath you, as someone around here has just found out."),
   ("npc16_backstory_a", "Well, as long as I can remember I've had a weakness for pretty things, and it's gotten me into trouble, you see."),
   ("npc17_backstory_a", "Pfft! Am I a sailor?! You go to Pontus, Dominus, and you ask anyone who Anicetus is! Go, right now, ask the dumbest swabbie you can find!"),
-  ("npc18_backstory_a", "Very good and I am looking for a job."),
-  ("npc19_backstory_a", "Very good and I am looking for a job."),
-  ("npc20_backstory_a", "Very good and I am looking for a job."),
-  ("npc21_backstory_a", "Very good and I am looking for a job."),
+  ("npc18_backstory_a", "I am looking for work since I left Egypt, and a fresh start somewhere new."),
+  ("npc19_backstory_a", "The god Iupiter Dolichenus himself calls me back to war. I have no choice."),
+  ("npc20_backstory_a", "Looking for work, and trying to get as far from Hispania as possible."),
+  ("npc21_backstory_a", "I am looking for a commander to serve. The cities... the cities have nothing for me anymore."),
   ("npc22_backstory_a", "Fair enough. You want to know what I am worth. I was born in chains, on a latifundium near Carthago Nova..."),
   ("npc23_backstory_a", "By Juppiter! mentula! Keep your voice down unless you want me to cut your tongue! Ah, futoe ... Very well, since you got me to start, let me tell you who I am. The name I was given is Lucius Varrus Drusus. But I mostly call myself Vagus and so do others. I am restless and nervous all the time."),
-  ("npc24_backstory_a", "Very good and I am looking for a job."),
-  ("npc25_backstory_a", "Very good and I am looking for a job."),
-  ("npc26_backstory_a", "Very good and I am looking for a job."),
+  ("npc24_backstory_a", "I am available, yes. Though truth be told, I had hoped to find an old comrade of mine here - Sollius Modestus. We served together in the East for many years, but we were parted after our discharge. I have not found him yet."),
+  ("npc25_backstory_a", "I am looking for work. And I confess I am also looking for a man - Sidonius Apollinaris, my old comrade from the Eastern legions. We served together twenty years and were only parted after our discharge. If you have seen him on your travels, I would be grateful."),
+  ("npc26_backstory_a", "I am in need of work and rather urgently, I confess."),
   ("npc27_backstory_a", "Do not think of me as a mere mercenary. My name is Lucullus Caepio. Former optio of Legio VII Claudia, Second Cohort.  I made my living from training the lads along the Danubian frontier against those Dacian barbarians, and since my shoulder injury from an arrow, I have been moving around the empire looking for work. If you've got the coin then i'll gladly join your ranks and perceive you as a fellow brother and commander."),
-  ("npc28_backstory_a", "Very good and I am looking for a job."),
-  ("npc29_backstory_a", "Very good and I am looking for a job."),
-  ("npc30_backstory_a", "Very good and I am looking for a job."),
+  ("npc28_backstory_a", "I am looking for employment. I have certain skills that may prove useful."),
+  ("npc29_backstory_a", "Yes indeed. A soldier without a unit is not a soldier at all."),
+  ("npc30_backstory_a", "Yes! And I could drink to a new job too. Have you met that woman Pulchra in your service? By the gods, she is something."),
   ("npc31_backstory_a", "{!}."),#special
   ("npc32_backstory_a", "I'm almost finished with my studies. I've been taught to thrust a sword, to read terrain on the march, and I've memorized all the great battles from Alexander to now. I've studied all of their tactics. I can be a good commander, I just need practice.."),
   ("npc33_backstory_a", "I'm almost finished with my studies. I've been taught to thrust a sword, to read terrain on the march, and I've memorized all the great battles from Alexander to now. I've studied all of their tactics. I can be a good commander, I just need practice. That's why I want to join the party of a good commander. I want to perfect the art of war."),
@@ -949,6 +961,8 @@ strings = [
   ("npc40_backstory_a", "Good, {Dominus/Domina}, I am a skilled at almost everything! For instance, let me think, I am good at cooking food. In particular high protein food which is healthy for warriors! What else I can do? Let me think ... I am also a great warrior. I killed a thief who stole my purse last day. Some claim it was just a street urchin, but that is not true. I am not a child-murderer. It was an eight foot giant!"),
   ("npc41_backstory_a", "I grew up learning the bow before I could walk properly, learning to ride before I could run. My people...they were everything to me. The only constant in a world that felt like it was always on the edge of chaos. And yet, chaos came for us anyway. The Han attacked. We were outnumbered, outmatched. They didn't care that we were just trying to survive. Many died, others...were taken. I escaped with a few others, but our tribe was shattered. Gone. Just like that. After that, I had no home. No tribe. I wandered for years, working as a scout, a guide, anything that kept me moving. I found my way to Kasrsha, that dusty outpost on the edge of the world. It was there I met Lei Li. He taught me languages, showed me how to think beyond just the next day. In a way, he saved me from the emptiness. When you came along, with your talk of distant lands and new journeys...I thought maybe this was my chance to start over. To leave behind the ghosts of my past and write a new story."),
   ("npc42_backstory_a", "Chief, that is correct. I am a proud warrior, skilled in using the kontos and the ringsword. I come from a lineage of great warriors, who were all serving the Sarmatian kings as captains of the guard. But unfortunately my family got banned. My father was betrayed by his friend, who was envious on his fame and position. My father was slain and my family banned!"),
+  ("npc43_backstory_a", "I am Sabalus, a Berber warrior from Mauretania, far in the west of Africa. I was once a tribal chief among my people, and a loyal supporter of king Ptolemy of Mauretania. But Rome took everything from us."),
+  ("npc44_backstory_a", "My name is Mara, son of Serapion. I am a Syriac of Samosata, a city that was once free and prosperous under our own kings. But the iron heel of Rome marched in, and they dragged us off in chains because we dared to love our homeland."),
 
 #backstory main body
   ("npc1_backstory_b", "I had a bit of a misunderstanding {s19}in {s20} about a horse that I found tied up outside the inn."
@@ -1018,19 +1032,19 @@ strings = [
 	+" type perhaps better left unsaid. Needless to say, I found a number of opportunities to avail myself of trinkets that had formerly"
 	+" belonged to my lord's enemies. So I was able to buy myself out of bondage, and find hire as a free agent. My last job was {s19}in {s20}."),
   ("npc17_backstory_b", "And they will all tell you, Anicetus was King Polemon II's top admiral, commander of the Royal Fleet, the biggest shark of the Black Sea, and a real swell guy on top of that!"),
-  ("npc18_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
-  ("npc19_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
-  ("npc20_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
-  ("npc21_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
+  ("npc18_backstory_b", "I am a retired legionary who was living in Thebae, in Egypt. I had estates there, earned by the sweat and blood of thirty years in service. But I was exiled. I was watching women celebrating the birthday of the sungod Tithoes on the fourteenth of Thot. They danced with their bellies bare - not naked, mind you, their breasts and lower bodies were covered - but men are forbidden from witnessing this rite. I lost my estates and was expelled from the city."),
+  ("npc19_backstory_b", "I served twenty years in the legions and was honourably discharged. But Iupiter Dolichenus spoke to me in a vision three nights after my retirement. He told me to take up my sword again, that there are wars yet to be fought in his name. I have made him several offerings on the road. And I paint his sacred phallus on walls wherever I camp, so that his blessing follows the army."),
+  ("npc20_backstory_b", "I tried the merchant's life after leaving the legions. I was travelling through Hispania with a load of goods when I stopped at an inn at mile XC on the road from Emerita. The innkeeper charged an outrageous price for a thin soup and sour wine. I refused to pay. His hired men beat me, took everything I had, and threw me in the ditch. I lost the fight. But I am a soldier, not a merchant, and it is time I remembered that."),
+  ("npc21_backstory_b", "I am a veteran, and I thought retirement in the city would suit me. But I was robbed at the baths. Then I went again - robbed again. The third time, I waited near the exit, ready - and was still robbed. Three times! I am sick of city life and those pickpocketing filth. Give me open road and honest enemies I can see in front of me."),
   ("npc22_backstory_b", "I earned my freedom the hard way. Not through coin, but through blood in the arena. I fought as a gladiator for five years. I survived. I won my wooden sword, my Rudis, and walked out a free man. But freedom in Rome is expensive. I find myself needing coin to maintain my... independence."),
   ("npc23_backstory_b", "I was born near Capua to a tenant farmer couple. Life was decent, my father was a evocatus. He served under Germanicus and he learned many things while on a campaign, including survival. This is a cruel world, if you cannot use a gladius you won't live long. Legion fed him but also owned him. We are all slaves of Rome. No ... not right to say that, Yes it is! no ... ahh. Well anyway. I left home when I became a man and wanted to enlist as my father had given me the best picture he could have about life in the service of the eagle. So, I did. By the time Nero took over, I had crossed the Euphrates, faced Parthian arrows and seen then blacken the sky and been surrounded by corpses in a campaign in Armenia."),
-  ("npc24_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
-  ("npc25_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
-  ("npc26_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
+  ("npc24_backstory_b", "I served in the Legio IV Scythica, posted to Syria. It was there I met Sollius Modestus, during the retreat from a disastrous ambush near the Euphrates. I was wounded and he carried me two miles through the dark to the camp. Twenty years we marched together after that - until our discharge, when circumstances pulled us apart. He is the best man I know, and I intend to find him."),
+  ("npc25_backstory_b", "I served alongside Sidonius Apollinaris in the East. We marched together for twenty years, fought side by side in a dozen battles. When he was wounded in an ambush near the Euphrates, I carried him two miles through the dark to the camp. After our discharge, a fool's errand took me west while Sidonius went north, and somewhere along the way we lost each other. He is more to me than any brother of blood - and I will not rest until I find him again."),
+  ("npc26_backstory_b", "I left the legions and thought I could make my fortune in olive oil. I bought a warehouse in Brundisium, a fleet of mules, and a contract with a producer in Baetica. All very promising. Then the harvest failed two years running, the contract fell through, and the mules died of fever. I owe five thousand denarii to a very unpleasant man in Brundisium. I need work badly."),
   ("npc27_backstory_b", "This shoulder injury is a good story which I want to tell you. It was a normal day and I stood guard in the marching camp. The legion was patrolling an area, in which Dacians where spotted. Well, as I said, I stood guard."),
-  ("npc28_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
-  ("npc29_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
-  ("npc30_backstory_b", "I am citizen of Rome and I have served the Roman Army for many years. Years after my retirement I miss the strains of war."),
+  ("npc28_backstory_b", "I was a centurion in the Legio XII Fulminata, and a profitable position it was - until my commanding legate took an interest in the same supply contracts I had arranged for myself. He had friends in Rome. I did not. I was stripped of my rank on charges of misappropriation and given an honourable discharge to avoid the scandal spreading further. I still say I provided excellent service for the money."),
+  ("npc29_backstory_b", "I am a retired optio of the Legio X Fretensis, served my full twenty-five years without blemish. I do not know what to do with peace. I miss the routine of the camp, the discipline, and above all the comrades. Not all friendships can be found in a civilian town. I am ready to serve a worthy commander again."),
+  ("npc30_backstory_b", "I served in the Classis Misenensis out of Neapolis for fifteen years. Sea life is hard - no proper beds, the food is terrible, and the sailors are the worst company imaginable. I came ashore looking for a place in the ground forces, but nobody wanted a sailor who could barely stay sober. So I drink. But I am a good fighter! And I noticed you have a woman named Pulchra in your company - by all the gods, what a woman."),
   ("npc31_backstory_b", "{!}."),#special
   ("npc32_backstory_b", "I know you can't give me command right away. Just let me be with you and watch you do it. I learn fast, and you won't find a more loyal Roman."),#special
   ("npc33_backstory_b", "I know you can't give me command right away. Just let me be with you and watch you do it. I learn fast, and I will always be loyal to your case."),
@@ -1043,6 +1057,8 @@ strings = [
   ("npc40_backstory_b", "In particular, I learned a lot from my father. I learned reading, writing and calculating numbers. That helped me a lot in my life so far. I worked at the library of {s20} for one year. Then I worked at a small shop and helped with accounting. I worked at the port of {s20} too, again for accounting. And I also worked for a rich landowner, managing his slaves. My father also the art of peotry."),
   ("npc41_backstory_b", "{!}"),
   ("npc42_backstory_b", "My mother, my two sisters and me left our tribe and went South. We finally reached {s20} and she decided to stay. My sisters were both eight, and I was just fourteen. Me and my mother tried our best to earn money, but the Dacians are fucking cunts! They hate us Sarmatians. None of them wanted to give us honest work. Thus I was forced to fight in the arena, and earn money by betting. My father taught me fighting and thus I won all fights so far. But I am getting sick of this. For six years now I am earning my money as arena fighter!"),
+  ("npc43_backstory_b", "When the mad Emperor Caligula murdered our king Ptolemy, a former slave of the king, Aedemon, raised the whole kingdom in revolt against Rome. I joined the revolt as one of the chief rebels. We fought hard for four years in the desert. The Berbers know the Sahara as a mother knows her child, and the Romans struggled greatly. But their general Geta was cunning and resourceful. He pursued me into the deep desert twice, and twice his water ran dry... yet he still came. In the end, a strange thing happened. A local Berber told Geta to perform a rain ritual, and the heavens opened. I watched the rain fall from a cloudless sky. I... thought perhaps the gods were with him. I surrendered."),
+  ("npc44_backstory_b", "I wrote to my son Serapion from my prison cell, telling him that wisdom is the only true wealth, for it cannot be taken by conquerors. I told him of Socrates, of Pythagoras, and of the wise king of the Jews—all murdered by those who feared their truth. And look what became of their persecutors! Samosata is ruined, Samos is covered in sand, and Athens was consumed by famine. The gods do not forget the blood of the righteous."),
 
   #backstory recruit pitch
   ("npc1_backstory_c", "But if I was with a larger group who could vouch for me, they might let it pass. I'd be very grateful to you."),
@@ -1074,21 +1090,21 @@ strings = [
   ("npc16_backstory_c", "Unfortunately, my last employer's wife had a lovely amulet, of a kind I simply could not resist."
 	+" She doesn't know it's missing, yet, but she might soon. So tell me, are you looking for helpers?"),
   ("npc17_backstory_c", "Now, let's not dwell on how I got stuck here in {s20}. Let's just say if someone with his loyal mates were to, um, borrow... a couple of the king's ships for a fun, long cruise, and they were to grab weakling merchants everywhere between Lusitania to Taurica, and sell them to slavers and take their wares... Well, that would be a grave offense and would get the entire crew crucified in a place like {s20}, wouldn't it? Of course, I'd never do such a thing, you know. I just happen to be here now, without ships or crew, which is great luck for someone like you, in need of a good admiral."),
-  ("npc18_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
-  ("npc19_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
-  ("npc20_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
-  ("npc21_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
+  ("npc18_backstory_c", "Now I am in {s20}, trying to rebuild. I have my sword arm and my knowledge of the legions. That is enough to start over."),
+  ("npc19_backstory_c", "I travel the roads doing the god's work - and my own. Any commander who takes me on will find I fight with a fervour that comes from divine calling."),
+  ("npc20_backstory_c", "Now I walk with nothing but my armour and my pride. I need a purpose and an employer who values a fighting man over a trader's balance sheet."),
+  ("npc21_backstory_c", "I want open sky above me, a shield in my hand, and enemies I can actually fight back against. If you are heading into trouble, I am your man."),
 
   ("npc22_backstory_c", "I am not a common mercenary. I fight with discipline and I know how to hold a line. If you treat me with respect, I will fight for you as if you were my own brother."),
 
   ("npc23_backstory_c", "I did things, bloody things but nothing compared to my patrician, Verecondus ... stulta ... that imbecile of a commander named Gaius Cassius. Hated provincials, hoarded pay, treated the men like we were dogs. Then came that day, Parthian hamlet had surrendered, we had already marched past it, but our glorious leader wanted to go back and burn the huts. I saw this young girl lying on the ground, wounded, I did not understood her, but I could guess she begged me to not burn their homes. I refused, it was enough. Gaius then took the torch and was about to burn that one house but I ran him through with my gladius, straight to the throat, ran away ... as the men started chasing me ... didn't catch me ... too fast for them. After that I have been running and fleeing from place to place."),
-  ("npc24_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
-  ("npc25_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
-  ("npc26_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
+  ("npc24_backstory_c", "I have been asking in every tavern from Antiochia to Brundisium. If Sollius is still on the road, someone will have seen him. In the meantime, I need to eat - and your offer sounds like honest work."),
+  ("npc25_backstory_c", "Until I find Sidonius, I will serve any commander who proves worthy of it. I think you will find me worth the cost - and if Sidonius crosses your path, give him my regards and tell him where I am."),
+  ("npc26_backstory_c", "I confess I am not proud of my situation. But I know how to fight, how to manage a supply line, and how to talk a merchant down on his prices. I am useful. Just do not send me back to Brundisium."),
   ("npc27_backstory_c", "Suddenly, out of nowhere, an arrow hits me. Some seconds later I see a Dacian horde storming towards the camp. Of course I gave alarm, although I had this arrow stuck in my shoulder. I fought in the battle and defeated many enemies. We won the battle of course. But my wound was worse than I thought. After the wound was cured I couldn't use my arm as good as before. The centurio told me I am now useless and I was dismissed from service. Such a shame."),
-  ("npc28_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
-  ("npc29_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
-  ("npc30_backstory_c", "Now I am travelling around and looking for a capable commander to serve him."),
+  ("npc28_backstory_c", "I still have all my skills and connections. A capable commander who appreciates flexible logistics will find me very valuable indeed."),
+  ("npc29_backstory_c", "The roads are no place for an old soldier alone. I hope you will have me."),
+  ("npc30_backstory_c", "So what do you say? I need the work, and you will not find a better fighter who is also half-drunk half the time. That is almost a special skill in itself."),
   ("npc31_backstory_c", "{!}."),#special
   ("npc32_backstory_c", "My family, the Lemonia, are an ancient line. We go so far back, that nobody even knows if we were here when Rome was founded. We were definitely in the area. One of the sixteen rural Servian Tribes bears our name. We were the founders of the original Republic! We may not be as rich and powerful now as the Claudia, Julia or Flavia, but we are every bit as hounorable and dignified, unlike some lowlifes of Modia family."),
   ("npc33_backstory_c", "My family, the Modia, are an ancient line. I carry this coin with me as a reminder of my ancestors. It is over three centuries old, minted by the great Gaius Modius during his magistracy. We may not be as rich and powerful as the Claudia, Julia or Flavia today, but we are every bit as hounorable and dignified as ever, unlike some lowlifes of Lemonia family."),
@@ -1101,6 +1117,8 @@ strings = [
   ("npc40_backstory_c", "Thus, I am a famous poet too and composed various songs. You may want to hear one? Maybe later ... what else I can do? I am a fast runner and I know how to ride. I can be useful as messenger. I am famous for those skills in {s20}. I would be a great addition for you, {Dominus/Domina}."),
   ("npc41_backstory_c", "{!}"),
   ("npc42_backstory_c", "Chief, I want to leave {s20} and earn my money in a honest way: By looting the death bodies of enemy warriors. You may be looking for warriors, chief?"),
+  ("npc43_backstory_c", "The Romans put me in chains, but chains do not hold a desert warrior for long. I escaped and have been wandering ever since, an exile with no tribe and no king to serve. I ended up here in {s20}. I have my spear, my horse, and my pride as a Berber warrior. If you are looking for men, I would rather fight alongside someone worthy than waste away in a Roman prison."),
+  ("npc44_backstory_c", "Though they let me out of my cell, they left me with nothing but my cloak and my scroll. I wander these lands looking for a leader who values justice and wisdom, not merely plunder and the slaughter of innocents."),
 
   ### use these if there is a short period of time between the last meeting
   ("npc1_backstory_later", "I've been here and about, you know, doing my best to keep out of trouble. I'm desperately in need of work, however."),
@@ -1134,19 +1152,19 @@ strings = [
 	+" begging for change, and I realize that here's one job not to take. So if you hear of anything, let me know."),
   ("npc16_backstory_later", "I do the odd job from time to time. But there's naught like steady employment, and a regular run of corpses to loot."),
   ("npc17_backstory_later", "Ho, there! It's you again. How's the sea been treating you? If you need a good skipper, I'm still available."),
-  ("npc18_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
-  ("npc19_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
-  ("npc20_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
-  ("npc21_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
+  ("npc18_backstory_later", "Still here in {s20}. Every month without a posting costs me silver I don't have. If you need a man who knows the Eastern legions inside out, I am your man."),
+  ("npc19_backstory_later", "Iupiter Dolichenus has not yet revealed the commander I am to follow. But his signs grow clearer. Tell me - are you the one he has chosen?"),
+  ("npc20_backstory_later", "Still here. I keep telling myself the next man through the door will have a decent offer. You walked in. Let's see if my luck has improved."),
+  ("npc21_backstory_later", "Still here. Three retirements, three robberies - peace is clearly not for me. If you have open road and visible enemies, I am interested."),
   ("npc22_backstory_later", "Still free, still hungry. The arena calls to me sometimes, but I'd rather fight under the open sky. Are you hiring?"),
   ("npc23_backstory_later", "Lingering about, still?"),
-  ("npc24_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
-  ("npc25_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
-  ("npc26_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
+  ("npc24_backstory_later", "Still no word of Sollius. I have asked at every tavern from here to the coast. Your column keeps moving, and moving means asking more people. Still looking for work?"),
+  ("npc25_backstory_later", "No sign of Sidonius yet. I have been through a dozen towns asking after him. Your company keeps you moving - that means ears in more places. Still willing to take me on?"),
+  ("npc26_backstory_later", "Still here, still desperately in need of work. My creditor in Brundisium is not a patient man. If you need a soldier, name your pay and I will say yes before you finish the sentence."),
   ("npc27_backstory_later", "I have been traveling from town to town but still couldn't find any job satisfying me."),
-  ("npc28_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
-  ("npc29_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
-  ("npc30_backstory_later", "I have gone from land to land, but I have not yet found a commander who is to my liking."),
+  ("npc28_backstory_later", "Still available. The men who stripped my rank believed that rank was everything. They were wrong. When you are ready to make use of a well-connected former centurion, come find me."),
+  ("npc29_backstory_later", "Still here. I have tried the farm, the forum, a neighbour's hospitality. None of it suits a man who spent twenty-five years under the eagle. Is there still room in your company?"),
+  ("npc30_backstory_later", "Still here. Still drinking. Ground-pounders don't want a sailor and the fleet won't take me back. Your offer is starting to look better with every cup."),
   ("npc31_backstory_later", "{!}."),#special
   ("npc32_backstory_later", "Dominus! I'm glad to see you again. I have been studying very hard, like you said, and I'm getting better every day, but I really need practice. I think I'm ready! Would you consider signing me on now?"),
   ("npc33_backstory_later", "Dominus! I'm glad to see you again. I have been studying very hard, like you said, and I'm getting better every day, but I really need practice. I think I'm ready! Would you consider signing me on now?"),
@@ -1159,6 +1177,8 @@ strings = [
   ("npc40_backstory_later", "I've been at {s20} and trying too find work. I got a job, but now .... you know I got fired again..."),
   ("npc41_backstory_later", "{!}"),
   ("npc42_backstory_later", "Chief, I've been at {s20} since my family was banned from the Sarmatian royal court."),
+  ("npc43_backstory_later", "I am still here in {s20}, an exile with no tribe and no king. The Roman soldiers ask too many questions. If you have need of a Berber warrior, I am ready."),
+  ("npc44_backstory_later", "I am still here, traveler, seeking a path. The mind remains free, but the stomach demands bread. Have you reconsidered my company?"),
 
   ("npc1_backstory_response_1", "Perhaps. But how do I know that there won't be a 'misunderstanding' about one of my horses?"),
   ("npc2_backstory_response_1", "Well, perhaps I could offer you work. Can you fight?"),
@@ -1177,19 +1197,19 @@ strings = [
   ("npc15_backstory_response_1", "Where do you need to go?"),
   ("npc16_backstory_response_1", "I might be. What can you do?"),
   ("npc17_backstory_response_1", "Good. You can be useful to us."),
-  ("npc18_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
-  ("npc19_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
-  ("npc20_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
-  ("npc21_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
+  ("npc18_backstory_response_1", "A veteran legionary is exactly what I need. What are your terms?"),
+  ("npc19_backstory_response_1", "A man who fights with divine conviction is not one to turn away. Come work for me."),
+  ("npc20_backstory_response_1", "A soldier who learned from a bad trade sounds exactly like what I need. Come with me."),
+  ("npc21_backstory_response_1", "A man who wants clear enemies is a man I can use. Come with me."),
   ("npc22_backstory_response_1", "A gladiator's discipline could be useful. I'm interested."),
   ("npc23_backstory_response_1", "A trained soldier I might find use for...maybe."),
-  ("npc24_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
-  ("npc25_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
-  ("npc26_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
+  ("npc24_backstory_response_1", "A man with twenty years in the East is not easy to find. You are hired if you want the work."),
+  ("npc25_backstory_response_1", "A man who marched twenty years in the East is exactly what I need. Come with me."),
+  ("npc26_backstory_response_1", "A former legionary with honest desperation makes a loyal soldier. Come work for me."),
   ("npc27_backstory_response_1", "I could certainly do with a iron-hearted veteran like yourself in my ranks"),
-  ("npc28_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
-  ("npc29_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
-  ("npc30_backstory_response_1", "If you're looking for work, I can use experienced soldiers."),
+  ("npc28_backstory_response_1", "A man with your connections and experience could be very valuable. I would like to discuss terms."),
+  ("npc29_backstory_response_1", "Twenty-five years as an optio? I will take that without hesitation. Name your terms."),
+  ("npc30_backstory_response_1", "A naval veteran is not something I come across often. Come work for me."),
   ("npc31_backstory_response_1", "{!}."),#special
   ("npc32_backstory_response_1", "Very well. You can apprentice under me."),
   ("npc33_backstory_response_1", "You can join my force, if you want."),
@@ -1202,6 +1222,8 @@ strings = [
   ("npc40_backstory_response_1", "Why are you looking for work at all? Why you left your previous jobs?"),
   ("npc41_backstory_response_1", "{!}"),
   ("npc42_backstory_response_1", "I am always looking for skilled warriors!"),
+  ("npc43_backstory_response_1", "I could use a warrior who knows the desert and how to fight in it."),
+  ("npc44_backstory_response_1", "A man of such wisdom would be a great asset. Join my company."),
 
   ("npc1_backstory_response_2", "I'll do no such thing. I have better things to do then to help thieves avoid justice."),
   ("npc2_backstory_response_2", "Hard luck, friend. Good day to you."),
@@ -1220,19 +1242,19 @@ strings = [
   ("npc15_backstory_response_2", "Sorry. I've got all the men that I can manage right now."),
   ("npc16_backstory_response_2", "Sorry, lass. You sound like you might be trouble."),
   ("npc17_backstory_response_2", "I'd prefer not to take the risk. Good bye."),
-  ("npc18_backstory_response_2", "Actually I don't need more men."),
-  ("npc19_backstory_response_2", "Actually I don't need more men."),
-  ("npc20_backstory_response_2", "Actually I don't need more men."),
-  ("npc21_backstory_response_2", "Actually I don't need more men."),
+  ("npc18_backstory_response_2", "I have a full company. Good luck to you."),
+  ("npc19_backstory_response_2", "I have enough men. May the gods guide your path."),
+  ("npc20_backstory_response_2", "My roster is full. Take care of yourself."),
+  ("npc21_backstory_response_2", "Not today. Safe travels."),
   ("npc22_backstory_response_2", "I prefer soldiers, not arena performers."),
   ("npc23_backstory_response_2", "You would betray me like you did your commander, viator! Away from my sight!"),
-  ("npc24_backstory_response_2", "Actually I don't need more men."),
-  ("npc25_backstory_response_2", "Actually I don't need more men."),
-  ("npc26_backstory_response_2", "Actually I don't need more men."),
+  ("npc24_backstory_response_2", "My company is full. Safe travels - and I hope you find your friend."),
+  ("npc25_backstory_response_2", "I have enough men. Good fortune in your search."),
+  ("npc26_backstory_response_2", "I have a full company. I am sorry."),
   ("npc27_backstory_response_2", "I have no need for an old cripple."),
-  ("npc28_backstory_response_2", "Actually I don't need more men."),
-  ("npc29_backstory_response_2", "Actually I don't need more men."),
-  ("npc30_backstory_response_2", "Actually I don't need more men."),
+  ("npc28_backstory_response_2", "I have no vacancy at the moment."),
+  ("npc29_backstory_response_2", "I have a full company for now. I hope you find your feet."),
+  ("npc30_backstory_response_2", "I have enough men. Keep at it."),
   ("npc31_backstory_response_2", "{!}."),#special
   ("npc32_backstory_response_2", "I don't think you are ready."),
   ("npc33_backstory_response_2", "I don't think you are ready."),
@@ -1245,6 +1267,8 @@ strings = [
   ("npc40_backstory_response_2", "That sounds too fishy for my taste. Farewell."),
   ("npc41_backstory_response_2", "{!}"),
   ("npc42_backstory_response_2", "I don't need more men right now."),
+  ("npc43_backstory_response_2", "Then farewell, traveller. Perhaps we will meet again on the road."),
+  ("npc44_backstory_response_2", "Your words are dangerous. Nero's watchmen would hang me just for listening to you. Farewell."),
 
   ("npc1_signup", "Master, I'm offended that you would even think such a thing. I'd be most indebted to you,"
 	+" and you'll see that I show my gratitude."),
@@ -1269,19 +1293,19 @@ strings = [
   ("npc16_signup", "Well, friend, let me tell you. I may not know how to read and write,"
 	+" but I know the quickest way to a man's heart is between his fourth and fifth rib, if you understand me. "),
   ("npc17_signup", "Hehe, that's what I wanted to hear. Now listen friend, I will serve you well and I will lead your fleet to glory if necessary."),
-  ("npc18_signup", "Very good. I am sure I can serve you well."),
-  ("npc19_signup", "Very good. I am sure I can serve you well."),
-  ("npc20_signup", "Very good. I am sure I can serve you well."),
-  ("npc21_signup", "Very good. I am sure I can serve you well."),
+  ("npc18_signup", "Good. Idleness in exile is worse than any campaign. I am ready to march."),
+  ("npc19_signup", "Iupiter Dolichenus be praised. I will serve under your standard and ensure the god's blessing follows us into battle."),
+  ("npc20_signup", "Finally. Back to honest work where the men who rob you at least do it to your face."),
+  ("npc21_signup", "Good. An enemy you can see is an enemy you can hit. That is all I ask of any campaign."),
   ("npc22_signup", "You have a good eye. You won't regret it. I fight for my own reasons now, and your cause seems... profitable."),
   ("npc23_signup", "I WILL NO LONGER BE USED!! I left that life - the life of a soldier. I realized that my father may have lied to me too, who knows what horrors he committed and didn't told me ... I seek a better life, better way. Something that does not require me to kill innocents. I know what makes an innocent is not so simply determined ... but I will not kill defenseless peasants for anyone's amusement. Rome wants me to wage war and subjugate her enemies but I'm done with that. But I do not want to waste my money here on wine and pleasures of the meretrix. I need to do something... something bigger"),
-  ("npc24_signup", "Very good. I am sure I can serve you well."),
-  ("npc25_signup", "Very good. I am sure I can serve you well."),
-  ("npc26_signup", "Very good. I am sure I can serve you well."),
+  ("npc24_signup", "Agreed. You will not regret it - and if Sollius Modestus crosses your path, tell him Sidonius is looking."),
+  ("npc25_signup", "Good. Every day's march puts me closer to finding Sidonius. I will serve you well in the meantime."),
+  ("npc26_signup", "Thank the gods. Honest soldier's pay is worth more to me right now than any olive grove."),
   ("npc27_signup", "If you give me enough enemies to fight and poor plebians to train then we shall both surely be content!"),
-  ("npc28_signup", "Very good. I am sure I can serve you well."),
-  ("npc29_signup", "Very good. I am sure I can serve you well."),
-  ("npc30_signup", "Very good. I am sure I can serve you well."),
+  ("npc28_signup", "A sound decision. You are acquiring not just a soldier - but a network that took twenty years to construct."),
+  ("npc29_signup", "Gratitude, commander. Retirement was killing me more slowly than any enemy ever managed."),
+  ("npc30_signup", "About time. Another week in this place and I would have drunk myself below the waterline."),
   ("npc31_signup", "{!}."),#special
   ("npc32_signup", "Thank you, Dominus! I promise, you won't regret taking me on."),
   ("npc33_signup", "Sure, sure, I would be stupid if I didn't use this opportunity. Thank you very much, Dominus! I promise, you won't regret taking me on."),
@@ -1294,6 +1318,8 @@ strings = [
   ("npc40_signup", "Good question... Firstly, I am looking for work because I have no work at all. My last job was at a shop, but the shop keepers husband somehow hated me... She is pretty and I guess she liked me more than she should have..."),
   ("npc41_signup", "{!}"),
   ("npc42_signup", "That is perfect! I would be a great addition to your guard. I can use the kontos like a true master. And I know can kill any men in a duel. Though I am not sure if I should leave my mother and sisters alone. But I would send them all the money I earn from looting. Being a warrior is honest work."),
+  ("npc43_signup", "Good. A Berber warrior is worth ten Roman legionaries in the desert. I know how to track, how to ride fast, how to use a spear from horseback. My people have fought in these lands for generations. I know the rocks and the sands, the hidden waterholes, the passes where an army can be ambushed. I will be loyal to you as I was loyal to my king."),
+  ("npc44_signup", "If you seek to govern with justice and treat your men as men, not as beasts of burden, then my counsel and my spear are yours."),
 
   ("npc1_signup_2", "I've ridden over a fair amount of rough country in my time, more often than not in a hurry."
 	+" I'm a good tracker and I've got a good eye for terrain. So what do you say?"),
@@ -1333,19 +1359,19 @@ strings = [
   ("npc16_signup_2", "I can throw knives, in addition to stabbing with them, and I'm slippery as quicksilver."
 	+" You'll find me useful in a fight, I'll warrant."),
   ("npc17_signup_2", "And the best think: I'll join you for free, due to ... several reasons. It doesn't matter at all. But I expect at least a good share of the loot."),
-  ("npc18_signup_2", "I will defend you with my life and I will help you to manage your army."),
-  ("npc19_signup_2", "I will defend you with my life and I will help you to manage your army."),
-  ("npc20_signup_2", "I will defend you with my life and I will help you to manage your army."),
-  ("npc21_signup_2", "I will defend you with my life and I will help you to manage your army."),
+  ("npc18_signup_2", "Twenty years in the East and every one of them spent in the field. You will not find a steadier soldier than a legionary with nowhere else to be."),
+  ("npc19_signup_2", "I ask one thing only: do not interfere with my devotional practices. The offerings I make to Iupiter Dolichenus are why your men will survive."),
+  ("npc20_signup_2", "I know the road, I know how to handle men, and I know better than to argue about the wine at an inn in Hispania. You could do a good deal worse."),
+  ("npc21_signup_2", "Fifty years of living has taught me one lesson: a sword does not rob you. I intend to keep mine sharp and put it to use."),
   ("npc22_signup_2", "I am proficient with the gladius and shield, and I can train your raw recruits so they don't die in their first skirmish. What is your answer?"),
   ("npc23_signup_2", "I can kill, I can hurt ... I can torture ... NO ... Not that ... no or maybe yes? What am I saying?...Agh... what I mean is that I am fully capable of doing the deeds soldiers do, but you better if you want to hire me, order me to only attack those wo deserve it, latro for example. But I won't be hired for free, I need to eat too..."),
-  ("npc24_signup_2", "I will defend you with my life and I will help you to manage your army."),
-  ("npc25_signup_2", "I will defend you with my life and I will help you to manage your army."),
-  ("npc26_signup_2", "I will defend you with my life and I will help you to manage your army."),
+  ("npc24_signup_2", "Legio IV Scythica made me what I am. Twenty years of that experience is yours. I will not waste a day of it."),
+  ("npc25_signup_2", "Twenty years beside the best soldiers in the Eastern legions. I carry all of that with me. Put it to use."),
+  ("npc26_signup_2", "The oil trade ruined my purse, not my spine. I can still fight, still march, still keep order. You will find that out soon enough."),
   ("npc27_signup_2", "Although my injury, I am still able to defeat a smelly Dacian warrior in a fight. And you won't find anyone who is better at training soldiers than me!"),
-  ("npc28_signup_2", "I will defend you with my life and I will help you to manage your army."),
-  ("npc29_signup_2", "I will defend you with my life and I will help you to manage your army."),
-  ("npc30_signup_2", "I will defend you with my life and I will help you to manage your army."),
+  ("npc28_signup_2", "My former legate thought stripping my rank would end my usefulness. He was mistaken. You will be the beneficiary of that error."),
+  ("npc29_signup_2", "An optio does not forget his drills. Your men will be fed, posted, accounted for, and exercised properly. You have my word on that."),
+  ("npc30_signup_2", "Fifteen years in the Classis Misenensis. I know logistics, I know how to keep men moving, and I know how to fight. I just need solid ground under my feet."),
   ("npc31_signup_2", "{!}."),#special
   ("npc32_signup_2", "Lemonia are the best soldiers!"),
   ("npc33_signup_2", "Modia are the best soldiers! Soon you will discover with your own eyes how I will defeat even the most feared barbarians on the battlefield."),
@@ -1358,6 +1384,8 @@ strings = [
   ("npc40_signup_2", "And that is basically the reason why I get constantly fired. Either people start to hate me say I am weird because .... you know ... or something happens with some woman, you know ...."),
   ("npc41_signup_2", "{!}"),
   ("npc42_signup_2", "Maybe I find a good match for my sisters. I don't think that any of the noble Dacians want to marry them. Only some poor folk showed interest so far, but they are of noble blood! I need to ensure they marry a proper warrior and not some shop-worker."),
+  ("npc43_signup_2", "I ask for only one thing: do not make me fight against my own people, the Berbers of Mauretania and Gaetuli. I will fight any other enemy with full heart. But I will not raise my spear against my kin."),
+  ("npc44_signup_2", "I am no soldier by trade, but I have learned that even a philosopher must sometimes hold the line to protect what is good. Do not expect me to cheer for mindless slaughter, but expect me to stand firm when the test comes."),
 
   ("npc1_signup_response_1", "Good. You can be useful to us."),
   ("npc2_signup_response_1", "That will do."),
@@ -1376,19 +1404,19 @@ strings = [
   ("npc15_signup_response_1", "That works for me. I will be pleased to hire you."),
   ("npc16_signup_response_1", "It sounds like you can do the job. I will hire you."),
   ("npc17_signup_response_1", "Excellent, that works fine for me."),
-  ("npc18_signup_response_1", "I will hire you."),
-  ("npc19_signup_response_1", "I will hire you."),
-  ("npc20_signup_response_1", "I will hire you."),
-  ("npc21_signup_response_1", "I will hire you."),
+  ("npc18_signup_response_1", "Welcome back to service. You are hired."),
+  ("npc19_signup_response_1", "You are hired. Just keep the sacred paintings confined to your own tent."),
+  ("npc20_signup_response_1", "Good. Welcome to the company, Secundus."),
+  ("npc21_signup_response_1", "You are hired. Welcome to the march."),
   ("npc22_signup_response_1", "Welcome aboard, Tiro."),
   ("npc23_signup_response_1", "A soldier with clear morals can be more of a boon than a mercenary. It is a deal!"),
-  ("npc24_signup_response_1", "I will hire you."),
-  ("npc25_signup_response_1", "I will hire you."),
-  ("npc26_signup_response_1", "I will hire you."),
+  ("npc24_signup_response_1", "You are hired. I will keep an eye out for your Sollius."),
+  ("npc25_signup_response_1", "You are hired. I hope we find your friend before long."),
+  ("npc26_signup_response_1", "Done. Welcome back to soldiering, Albinus."),
   ("npc27_signup_response_1", "Sounds perfect. You are hired."),
-  ("npc28_signup_response_1", "I will hire you."),
-  ("npc29_signup_response_1", "I will hire you."),
-  ("npc30_signup_response_1", "I will hire you."),
+  ("npc28_signup_response_1", "Good. I believe this arrangement will suit us both."),
+  ("npc29_signup_response_1", "You are hired. Welcome back to the march, Fabianus."),
+  ("npc30_signup_response_1", "Good. Welcome ashore, Rombus - officially this time."),
   ("npc31_signup_response_1", "{!}."),#special
   ("npc32_signup_response_1", "Get ready, we will be marching soon."),
   ("npc33_signup_response_1", "Get your gear ready, we will be marching soon."),
@@ -1401,6 +1429,8 @@ strings = [
   ("npc40_signup_response_1", "Very well. I can use you."),
   ("npc41_signup_response_1", "{!}"),
   ("npc42_signup_response_1", "I can offer you plenty of loot!"),
+  ("npc43_signup_response_1", "I respect your loyalty to your people. Welcome to my company, Sabalus."),
+  ("npc44_signup_response_1", "Welcome, Mara. Let us seek wisdom and victory together."),
 #11
   ("npc1_signup_response_2", "I'd prefer not to take the risk. Good day, sir."),
   ("npc2_signup_response_2", "I'm afraid I'm only looking for men with some experience. Good day to you."),
@@ -1419,19 +1449,19 @@ strings = [
   ("npc15_signup_response_2", "Actually, I need a different kind of expertise. My apologies."),
   ("npc16_signup_response_2", "To be honest, I'd prefer someone who was a little less tempted to larceny."),
   ("npc17_signup_response_2", "That sounds too risky for me. Sorry."),
-  ("npc18_signup_response_2", "Actually I don't need more men."),
-  ("npc19_signup_response_2", "Actually I don't need more men."),
-  ("npc20_signup_response_2", "Actually I don't need more men."),
-  ("npc21_signup_response_2", "Actually I don't need more men."),
+  ("npc18_signup_response_2", "I have changed my mind. My company is full."),
+  ("npc19_signup_response_2", "I have changed my mind. May the gods direct you elsewhere."),
+  ("npc20_signup_response_2", "My roster is full after all. Farewell."),
+  ("npc21_signup_response_2", "I have changed my mind. Good luck."),
   ("npc22_signup_response_2", "I've changed my mind. Farewell."),
   ("npc23_signup_response_2", "So, you can't follow an order. You are useless to me, consider becoming a scortum. All you are good for."),
-  ("npc24_signup_response_2", "Actually I don't need more men."),
-  ("npc25_signup_response_2", "Actually I don't need more men."),
-  ("npc26_signup_response_2", "Actually I don't need more men."),
+  ("npc24_signup_response_2", "I have changed my mind. Good travels - and I hope Sollius finds you."),
+  ("npc25_signup_response_2", "I have changed my mind. Good luck in finding Sidonius."),
+  ("npc26_signup_response_2", "I have changed my mind. I am sorry - good luck with the creditor."),
   ("npc27_signup_response_2", "I am not sure if you can fight with your injury."),
-  ("npc28_signup_response_2", "Actually I don't need more men."),
-  ("npc29_signup_response_2", "Actually I don't need more men."),
-  ("npc30_signup_response_2", "Actually I don't need more men."),
+  ("npc28_signup_response_2", "I have changed my mind. Perhaps another time."),
+  ("npc29_signup_response_2", "I have changed my mind. I hope you find your footing."),
+  ("npc30_signup_response_2", "My roster is full. Get back to your drink, Rombus."),
   ("npc31_signup_response_2", "{!}."),#special
   ("npc32_signup_response_2", "I've changed my mind. I want you to finish your studies first."),
   ("npc33_signup_response_2", "I've changed my mind. I want you to finish your studies first."),
@@ -1444,6 +1474,8 @@ strings = [
   ("npc40_signup_response_2", "Hm, that's too much risk for me. Farewell."),
   ("npc41_signup_response_2", "{!}"),
   ("npc42_signup_response_2", "You should better take care of your family instead of joining my warband."),
+  ("npc43_signup_response_2", "Then I wish you well on your path, but I will not join a company that treats its men as animals."),
+  ("npc44_signup_response_2", "I need bloodthirsty killers, not moralizing philosophers. Farewell."),
 
   ("npc1_payment", "I will be very useful to you, master, you can bet on that. Just one more thing before we leave,"
 	+" would you mind lending me {reg3} denarii? I am ashamed to say it, but I have made myself a bit of debt here,"
@@ -1479,19 +1511,19 @@ strings = [
   ("npc16_payment", "Now, that's good news, captain. So, how about paying me a little something to seal off our agreement?"
 	+" A mere {reg3} would be enough. Please don't take this the wrong way, but I've had some bad luck with employers in the past. "),
   ("npc17_payment", "{!}"),
-  ("npc18_payment", "But before I join I need a payement of {reg3} denarii."),
-  ("npc19_payment", "But before I join I need a payement of {reg3} denarii."),
-  ("npc20_payment", "But before I join I need a payement of {reg3} denarii."),
-  ("npc21_payment", "But before I join I need a payement of {reg3} denarii."),
+  ("npc18_payment", "Before I join, I need {reg3} denarii. There are men in this city I owe silver to - and I intend to leave {s20} without trouble."),
+  ("npc19_payment", "The god requires proper preparation. I need {reg3} denarii to equip myself and make the appropriate offerings before we march."),
+  ("npc20_payment", "I will need {reg3} denarii up front. The last man who told me to collect later turned out to be the innkeeper in Hispania - and we both know how that story ended."),
+  ("npc21_payment", "Before I join, I want {reg3} denarii. Upfront. I do not trust delayed payments - not since the bath-house in Capua."),
   ("npc22_payment", "I require a signing fee of {reg3} denarii. A man must eat, and I have debts to settle from my days celebrating my freedom."),
   ("npc23_payment", "A moment... I would need {reg3} denarii up front... I made some debts in this tavern..."),
-  ("npc24_payment", "But before I join I need a payement of {reg3} denarii."),
-  ("npc25_payment", "But before I join I need a payement of {reg3} denarii."),
-  ("npc26_payment", "But before I join I need a payement of {reg3} denarii."),
+  ("npc24_payment", "I need {reg3} denarii before I join. A veteran without funds on the road is a dead man waiting - and I still have Sollius to find."),
+  ("npc25_payment", "I will need {reg3} denarii. The road to Sidonius is a long one, and I intend to travel it prepared."),
+  ("npc26_payment", "I need {reg3} denarii before I join. My creditor in Brundisium expects silver - the sooner I pay him, the less I have to look over my shoulder on the march."),
   ("npc27_payment", "Very good. But before I join I need a payement of {reg3} denarii. I have made a lot of debts with ... eih certain peoples. I must repay my debts first."),
-  ("npc28_payment", "But before I join I need a payement of {reg3} denarii."),
-  ("npc29_payment", "But before I join I need a payement of {reg3} denarii."),
-  ("npc30_payment", "But before I join I need a payement of {reg3} denarii. You understand?"),
+  ("npc28_payment", "I require {reg3} denarii before I join. Consider it a modest investment - my knowledge of supply routes in Syria alone is worth considerably more."),
+  ("npc29_payment", "I ask {reg3} denarii before I join - call it a modest advance on twenty-five years of unblemished service."),
+  ("npc30_payment", "I will need {reg3} denarii. A sailor without a ship still has expenses. Don't look at me like that."),
   ("npc31_payment", "{!}"),#special
   ("npc32_payment", "{!}"),
   ("npc33_payment", "{!}"),
@@ -1504,6 +1536,8 @@ strings = [
   ("npc40_payment", "Just one more thing before we leave, would you mind lending me {reg3} denarii? I am ashamed, but I have made myself a bit of debt in {s20} as I was workless for half a year.... But I still had to pay all the bills and buy food. So I had to take a loan ..."),
   ("npc41_payment", "{!}"),
   ("npc42_payment", "Just one moment. I am ashamed to mention it, but I have debts in {s20}... Some unpaid bills. I ask you for {reg3} denarii. I know it's much, but I don't want to leave my mother and sisters with debts."),
+  ("npc43_payment", "One more thing before we ride. I have {reg3} denarii of debt here in {s20} from my time as a fugitive. I borrowed from a merchant to eat and stable my horse. I swear on my honour as a chief that I will repay every coin from my share of the loot. But I must settle it before we leave."),
+  ("npc44_payment", "I ask for nothing for my own luxury, for a Stoic needs little. But I have some debts here for the parchment and ink I used to write to my son, and the tavernkeeper is impatient. {reg3} denarii would satisfy him."),
 
   ("npc1_payment_response", "Very well, here's {reg3} denarii. Now, fall in with the rest."),
   ("npc2_payment_response", "{!}."),
@@ -1547,6 +1581,8 @@ strings = [
   ("npc40_payment_response", "Here's {reg3} denarii. Now, fall in with the rest."),
   ("npc41_payment_response", "{!}"),
   ("npc42_payment_response", "Well. {reg3} denarii for you. I am sure you are worth it."),
+  ("npc43_payment_response", "Here are {reg3} denarii. Settle your debts and join us when you are ready."),
+  ("npc44_payment_response", "Here is {reg3} denarii. Settle your debts and let us march."),
 
   ("npc1_morality_speech", "Oy -- master. Please don't take this the wrong way, but it's a hard life and it's a bit much that we {s21}."
 	+" Take a little more care in the future, captain, if you don't mind my saying."),
@@ -1594,17 +1630,19 @@ strings = [
   ("npc29_morality_speech", "Ave commander. I only want to note that any commander with sense will not let his company {s21}."),
   ("npc30_morality_speech", "Ave commander. I only want to note that any commander with sense will not let his company {s21}."),
   ("npc31_morality_speech", "Commander, I must say I am not happy that we {s21}. I'm a warrior with honor and it is important to keep your word. You have given your word. When a warrior gives his word, he is bonded to it."),
-  ("npc32_morality_speech", "{!}."),
-  ("npc33_morality_speech", "{!}."),
+  ("npc32_morality_speech", "Dominus, forgive me, but I have studied every great battle since Alexander, and no great commander chose to {s21}. I came to you to learn how Romans win glory."),
+  ("npc33_morality_speech", "Dominus, forgive me if I speak out of turn, but I do not wish to {s21}. How shall I bring glory to my family name this way?"),
   ("npc34_morality_speech", "{Dominus/Domina}, I am not really happy that you {s21}. They may be our enemies but it is not good to harm innocent people."),
   ("npc35_morality_speech", "{!}"),
-  ("npc36_morality_speech", "{Dominus/Domina}, I am not really happy that you {s21}. Poor souls there hadn't been given a chance to redeem their sins yet when we slaughtered them like animals."),
-  ("npc37_morality_speech", "Commander I hope you do not get offended by what I will say but please refrain from running from battles, if you do then what would I write about?"),
+  ("npc36_morality_speech", "{Dominus/Domina}, I am not really happy that you {s21}. Those poor souls deserved mercy and a chance to redeem their sins."),
+  ("npc37_morality_speech", "Commander, I hope you do not get offended by what I will say, but please let us not {s21}. If we do, then what would I write about?"),
   ("npc38_morality_speech", "To win is always an objective but to lose so many men pursuing it is a waste of resources, try to not repeat the mistakes of the late Pyrrhus. Dominus, remember what he said: if he won in that fashion one more time, he would be ruined."),
   ("npc39_morality_speech", "{playername}, it's a bit tough for me to picture us {s21}. Maybe we could show a bit more mercy now and then - it would definitely help me sleep better."),
   ("npc40_morality_speech", "{Dominus/Domina}, I have to criticize your last decision. It's just dishounorable to {s21}. That should not happen again!"),
   ("npc41_morality_speech", "{Dominus/Domina}, I think it is terrible that you {s21}. A good chief should take care for his warband!"),
   ("npc42_morality_speech", "Chief, a warrior should never {s21}. That should not happen again! I am a proud and hounorable noble and warrior. I can't serve a chief who gives such orders!"),
+  ("npc43_morality_speech", "{Dominus/Domina}, it is wrong that we {s21}. A chief who does not care for free people will soon find himself alone in the desert. My people have always fought for their freedom, and they would not follow such a chief."),
+  ("npc44_morality_speech", "Commander, I must speak. To {s21} is the act of a tyrant, not a leader. When Samosata was annexed, the Romans behaved like wolves among sheep. Do not let us become like them. A wise ruler builds; a tyrant only destroys."),
 
   ("npc1_2ary_morality_speech", "Master -- just so you know, I've got no problem if we {s21}."
 	+" Living to fight another day makes good sense to me."),
@@ -1654,11 +1692,13 @@ strings = [
   ("npc35_2ary_morality_speech", "{!}"),
   ("npc36_2ary_morality_speech", "{Dominus/Domina} I am glad that you {s21}. Christus rewards pious souls in heaven and good deeds are those who help determine who is pious and who isn't."),
   ("npc37_2ary_morality_speech", "Commander -- just so you know, to run from battle is not how a conqueror like you should behave."),
-  ("npc38_2ary_morality_speech", "I fled from my father in order to be free, it would be hypocrite for me to criticize you."),
+  ("npc38_2ary_morality_speech", "Others may blame you that you {s21}, Dominus. But I fled from my father in order to be free, so it would be hypocritical of me to criticize you."),
   ("npc39_2ary_morality_speech", "{!}"),
   ("npc40_2ary_morality_speech", "{Dominus/Domina}, I am happy to serve you. But you should take care that we don't {s21}. That's really all I wanted to say. It really bothers me."),
   ("npc41_2ary_morality_speech", "{!}"),
   ("npc42_2ary_morality_speech", "Chief, it's an honor to serve you. I know, {s21} is a dishounorable action for some people, but I believe this is not the case. War is harsh, and sometimes it's necessary to {s21}."),
+  ("npc43_2ary_morality_speech", "{Dominus/Domina}, in the desert we have a saying: a warrior who only fights by the rules of his enemy will lose every battle. I have no great objection to what we did when we {s21}. My people survived for generations in a harsh land by being resourceful."),
+  ("npc44_2ary_morality_speech", "To {s21} is to break the bonds of trust. A man's word is his only true shield. If we abandon our honor, we have already lost, no matter what the battlefield says."),
 
   ("npc1_personalityclash_speech", "Master -- no offense, but I'm a bit tired of {s11}, who puts on airs like she's something better than"
 	+" me."),
@@ -1692,20 +1732,20 @@ strings = [
 	+" that girl {s11} is a danger to the party. She's a feral brat, disrespectful of authority and the basic principles of the military art."),
   ("npc16_personalityclash_speech", "Oy, captain. Just so you know -- there's something funny about {s11}."
 	+" He makes strange scrawlings in the dirt, and mutters to himself."),
-  ("npc17_personalityclash_speech", "{!}."),
+  ("npc17_personalityclash_speech", "Dominus, I need to speak about {s11}. This one, he carries himself like a general, but he has never commanded a ship in his life. There is more to war than marching in formation on dry land."),
   ("npc18_personalityclash_speech", "Ave commander. I have to say I dislike {s11}. One cannot trust him, he is a useless scribe and worshiping this cursed god."),
-  ("npc19_personalityclash_speech", "Ave commander. I want to let you know that I don't like {s11}."),
-  ("npc20_personalityclash_speech", "Ave commander. I want to let you know that I don't like {s11}."),
+  ("npc19_personalityclash_speech", "Commander, I must speak about {s11}. He is a Blues man - I have seen his tokens, I have heard his boasting. Iupiter Dolichenus blesses the Greens. The Blues are without divine favour."),
+  ("npc20_personalityclash_speech", "Commander, I want to raise the matter of {s11}. He owes five thousand denarii in Brundisium and still bets on the Blues at the circus. He plays the equestrian while begging for coin."),
   ("npc21_personalityclash_speech", "Ave commander. I want to let you know that I don't like {s11}."),
   ("npc22_personalityclash_speech", "Captain, I must speak about {s11}. The man has the eyes of a mad dog."),
-  ("npc23_personalityclash_speech", "{!}"),
+  ("npc23_personalityclash_speech", "Dominus, I cannot remain silent about {s11}. He speaks of battle as if it were sport, as if the men we kill are just targets on a range. I have seen what that attitude leads to. I have done things because I followed orders from men like him."),
   ("npc24_personalityclash_speech", "{Dominus/Domina}, {s11} is a cowardly horse fucker."),
-  ("npc25_personalityclash_speech", "Ave commander. I want to let you know that I don't like {s11}."),
-  ("npc26_personalityclash_speech", "Ave commander. I want to let you know that I don't like {s11}."),
+  ("npc25_personalityclash_speech", "Ave commander. I have a problem with {s11}."),
+  ("npc26_personalityclash_speech", "Ave commander. I must speak to you about {s11}."),
   ("npc27_personalityclash_speech", "Dominus, I just wanted to tell you that I find {s11} very suspicious. After battles, he always perform those strange rituals and he doesn't seem to have any respect for the aquila. I just wanted to say you: If I were you I would dismiss this monkey."),
   ("npc28_personalityclash_speech", "{Dominus/Domina}, {s11} is weird ..."),
-  ("npc29_personalityclash_speech", "Ave commander. I want to let you know that I don't like {s11}."),
-  ("npc30_personalityclash_speech", "Ave commander. I want to let you know that I don't like {s11}."),
+  ("npc29_personalityclash_speech", "Ave commander. I have a concern about {s11}."),
+  ("npc30_personalityclash_speech", "Commander, a word about {s11}."),
   ("npc31_personalityclash_speech", "Chief, I must say {s11} is a suspicious man. He always talks about the sea, fish and sailing. He is not a good warrior, he is just a simple fisher."),
   ("npc32_personalityclash_speech", "Dominus, you are a great Roman, but why do you insist on sheltering this snake {s11}? The Lemonia would really like to nail him and every other Modius to a cross and send it floating down the river. The Modia have been traitors for generations, seeking to harm good Romans and damage the Empire! Their family has attacked us in court, set fire to our businesses, murdered us for over a century, all because they are dishounorable scum!"),
   ("npc33_personalityclash_speech", "Dominus, forgive me if I speak out of turn, but I'm sure you don't know what vile snakes the Lemonia are, to have one of them in your employ. They have been traitors for generations, seeking to harm good Romans and damage the Empire! Their family has attacked us in court, set fire to our businesses, murdered us for over a century, all because they are dishounorable scum!"),
@@ -1718,6 +1758,8 @@ strings = [
   ("npc40_personalityclash_speech", "{Dominus/Domina}, I'm tired of {s11}. He is spreading false rumors about me."),
   ("npc41_personalityclash_speech", "{!}"),
   ("npc42_personalityclash_speech", "{Dominus/Domina}, I'm tired of {s11}. He is constantly saying we Sarmatians are cowards, because we are riding and fighting from horseback and not on foot."),
+  ("npc43_personalityclash_speech", "{Dominus/Domina}, I must speak to you about {s11}. He looks down on me because I am Berber. He calls me a barbarian and a rebel, as if my people do not have honour and history that long predate Rome. This is not something I can ignore forever."),
+  ("npc44_personalityclash_speech", "Commander, I find the company of Titus highly distasteful. He speaks of soldiers as if they are nothing but cattle to be whipped, and boasts of how the lash is the only way to govern men."),
 
   ("npc1_personalityclash_speech_b", "She's a common bandit, just like myself, and she has no right to tell me to keep my distance from her,"
 	+" as she did just now."),
@@ -1752,23 +1794,23 @@ strings = [
   ("npc16_personalityclash_speech_b", "Fearing witchcraft, I asked him about it, and he told me that a chit"
 	+" of a girl like myself should mind her own business. So I had a look in his baggage, and found strange plans and diagrams."
 	+" I think he's a sorceror, Captain, and if I catch him trying to hex me he'll have a knife in his throat."),
-  ("npc17_personalityclash_speech_b", "{!}."),
+  ("npc17_personalityclash_speech_b", "On the sea, glory comes to those who adapt, not those who cling to old ways. {s11} would have all of us die in neat rows before showing flexibility. I have lived too long by being adaptable."),
   ("npc18_personalityclash_speech_b", "During battle he even dared to give me commands! He is just a scribe and I am a veteran of many battles. Next time he does it I will break his nose."),
-  ("npc19_personalityclash_speech_b", "I don't think that it is good for a woman to fight. According to the Roman traditions women should only cook, treat wounds and ... 'play' with us real soldiers."),
-  ("npc20_personalityclash_speech_b", "I don't think that it is good for a woman to fight. According to the Roman traditions women should only cook, treat wounds and ... 'play' with us real soldiers."),
+  ("npc19_personalityclash_speech_b", "I have painted the sacred symbol of Iupiter Dolichenus at every camp from the Rhine to the Euphrates. A man who cheers for the Blues cheers against the gods. I cannot march comfortably beside such a man."),
+  ("npc20_personalityclash_speech_b", "I was robbed at an inn in Hispania - one bad day. Albinus has been bankrupt for years and yet lectures me on sound judgement. A Greens man does not need advice from a Blues gambler who cannot settle his own debts."),
   ("npc21_personalityclash_speech_b", "I don't think that it is good for a woman to fight. According to the Roman traditions women should only cook, treat wounds and ... 'play' with us real soldiers."),
   ("npc22_personalityclash_speech_b", "He boasts of killing his own centurion. A man who murders his officer is a traitor to discipline and a danger to us all. I do not trust him at my back."),
-  ("npc23_personalityclash_speech_b", "{!}"),
+  ("npc23_personalityclash_speech_b", "I left the Roman Army because I would not burn a village. {s11} would not have hesitated. Men who see no faces in the enemy frighten me more than any barbarian horde."),
   ("npc24_personalityclash_speech_b", "During battle, I watched how he rode with our cavalry, but right before the cavalry clashed into the enemy formation he steered to the right. After the battle, I discovered that his pants were wet, but not from blood! I'm sure he peed his pants in fear. And that scum claims to be a proud and noble warrior!"),
-  ("npc25_personalityclash_speech_b", "I don't think that it is good for a woman to fight. According to the Roman traditions women should only cook, treat wounds and ... 'play' with us real soldiers."),
-  ("npc26_personalityclash_speech_b", "I don't think that it is good for a woman to fight. According to the Roman traditions women should only cook, treat wounds and ... 'play' with us real soldiers."),
+  ("npc25_personalityclash_speech_b", "He writes everything down - every order, every blunder, every private word spoken in camp. A soldier's life is not for scribes and historians. I do not trust a man who profits from other men's failures. In the legions, we would have found something useful for him to carry - heavy things."),
+  ("npc26_personalityclash_speech_b", "A pirate! He is a pirate, and now we march alongside him as though he were a soldier. I have lost good friends to pirates on the sea lanes. They are criminals and murderers, not fighting men. I find it very difficult to take orders that come through a chain that includes that man."),
   ("npc27_personalityclash_speech_b", "I will try to get along with this monkey, but Dominus, as I said, you should consider to dismiss him. Rome doesn't need such a creature under his ranks."),
   ("npc28_personalityclash_speech_b", "To be honest, I believe he is a pervert. I noticed that he is always starring at women while they are pooping. It's even worse... last day, after a follower woman finished her poopy business, he walked towards the poop and touched it, put some of it on his hands and held it in front of his nose! I just want to warn you. Men who do such things are retarded!"),
-  ("npc29_personalityclash_speech_b", "I don't think that it is good for a woman to fight. According to the Roman traditions women should only cook, treat wounds and ... 'play' with us real soldiers."),
-  ("npc30_personalityclash_speech_b", "I don't think that it is good for a woman to fight. According to the Roman traditions women should only cook, treat wounds and ... 'play' with us real soldiers."),
+  ("npc29_personalityclash_speech_b", "He is a barbarian, and I do not mean that as an insult against his people - I mean he does not understand the discipline of a Roman formation. In the last skirmish he broke ranks twice to pursue enemies on his own. One day he will get someone killed by that habit, and it may well be me."),
+  ("npc30_personalityclash_speech_b", "The man refuses to fight properly! He hesitates before every engagement and then complains about the necessity of it afterward. I have served fifteen years at sea - I know that when violence is required, you do not stand about having philosophical doubts about it. He makes us all weaker with his hand-wringing."),
   ("npc31_personalityclash_speech_b", "I only want to tell you, that he is not a good soldier. A great Chief like you shouldn't have fishermen in his warband, but good warriors and fighters who know how to use the spear and the shield."),
   ("npc32_personalityclash_speech_b", "I will try to get along with {s11} for you if you find him useful, but don't ask me to be nice to that waste of space."),
-  ("npc33_personalityclash_speech_b", "Dominus, you have taught me so much, and I am forever grateful for giving me a chance! I think I have learned enough now. I need to build my own career in service of the Empire and bring glory to my family name. If you ever need my support, Dominus, you know you have it!"),
+  ("npc33_personalityclash_speech_b", "The Lemonia think they are better than everyone, but their 'noble' ancestor sold grain to Hannibal when he was at the gates of Rome. My ancestor Gaius Modius was the one who stopped him! We are the true nobility, not these merchants in disguise."),
   ("npc34_personalityclash_speech_b", "Dominus that man {s11} did well in refusing the Roman false gods but he refuses to leave the old law. Nothing of that makes sense anymore, we are under the faith of Christus. He refuses to acknowledge the savior that has come to the world and instead prefer to dwell in old books written by even older men."),
   ("npc35_personalityclash_speech_b", "He is constantly staring at Ligia and also writing weird poems about her ..."),
   ("npc36_personalityclash_speech_b", "You see Dominus, this man is like all the others like him, they are stubborn, can't face the fact they are not the privileged anymore. They rejected the son of God and refuse to amend their ways."),
@@ -1778,6 +1820,8 @@ strings = [
   ("npc40_personalityclash_speech_b", "He constantly claims I would stare at the follower women while they are pooping. But that is not true! I don't star at pooping women! Why would I care about someone pooping? That's not my kink. He is the one starring at them constantly! It's his kink! I stare at their poops, but only sometimes... But they are follower women, right? Aren't they not here for our pleasure?"),
   ("npc41_personalityclash_speech_b", "{!}"),
   ("npc42_personalityclash_speech_b", "That is just nonsense! And actually, also Rome adopted cavalry and uses it in great extend in it's auxiliary forces. He should stop this nonsensical buggering. Such talk is unworthy for a warrior."),
+  ("npc43_personalityclash_speech_b", "The Berbers built great cities and served as allies of Rome long before it became an empire. My own king Ptolemy was raised in Rome and spoke perfect Latin. We are not barbarians. I will try to tolerate {s11} for the sake of the company, but he should keep his ignorant tongue in check."),
+  ("npc44_personalityclash_speech_b", "I reminded him that the great empires of the past fell precisely because they ruled with cruelty rather than justice. He merely laughed and told me a provincial scribbler should keep his mouth shut lest he feel the lash himself. I will not tolerate his ignorant Roman arrogance forever."),
 
 ### set off by behavior after victorious battle
   ("npc1_personalityclash2_speech", "Oy -- master, I don't fancy myself a sensitive soul, but I don't particularly like how {s11} went about"
@@ -1813,21 +1857,21 @@ strings = [
   ("npc16_personalityclash2_speech", "Beg your pardon, oh Captain. {s11} might have been a very good thief,"
 	+" but he's not got the stomach to be a warrior, if you ask me."),
   ("npc17_personalityclash2_speech", "{!}."),
-  ("npc18_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
-  ("npc19_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
-  ("npc20_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
-  ("npc21_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
+  ("npc18_personalityclash2_speech", "Commander, I must raise the matter of {s11}. He is a Blues man - has been since his days in Neapolis. I grew up Greens, and among Blues men and pirates in this company, it creates friction."),
+  ("npc19_personalityclash2_speech", "Commander, I must speak of {s11}."),
+  ("npc20_personalityclash2_speech", "Commander, I want to raise an issue about {s11}."),
+  ("npc21_personalityclash2_speech", "Commander, I must speak about {s11}. The Greens have always attracted the fanatical kind, but he takes it to an extraordinary level."),
   ("npc22_personalityclash2_speech", "Captain, {s11} speaks to me as if I am still a slave. 'Fetch this, Tiro,' 'Clean that, Tiro.'"),
   ("npc23_personalityclash2_speech", "{!}"),
-  ("npc24_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
-  ("npc25_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
-  ("npc26_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
-  ("npc27_personalityclash2_speech", "Dominus, this guy {s11} is a useless rart!"),
-  ("npc28_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
-  ("npc29_personalityclash2_speech", "Ave commander. I think {s11} is a lazy bitch."),
-  ("npc30_personalityclash2_speech", "Ave commander. I think {s11} is a lazy whore."),
+  ("npc24_personalityclash2_speech", "{Dominus/Domina}, a word about {s11}. He is a freedman - born a slave, freed by some merchant in Carthago Nova. I do not question his right to serve, but he lectures veterans of the Eastern legions as if rank and years count for nothing."),
+  ("npc25_personalityclash2_speech", "Commander, I must raise the matter of {s11}. He is a difficult man to share a fire with."),
+  ("npc26_personalityclash2_speech", "Commander, I have to say something about {s11}. He painted his sacred nonsense on the side of my tent last night."),
+  ("npc27_personalityclash2_speech", "Dominus, I must mention {s11}. He is the most insufferable Greens man I have encountered in thirty years of soldiering."),
+  ("npc28_personalityclash2_speech", "Commander, a word about {s11}."),
+  ("npc29_personalityclash2_speech", "Ave commander. I have a concern about {s11}."),
+  ("npc30_personalityclash2_speech", "Commander, can I have a word about {s11}?"),
   ("npc31_personalityclash2_speech", "{!}."),
-  ("npc32_personalityclash2_speech", "{!}."),
+  ("npc32_personalityclash2_speech", "Dominus, I must speak my mind about {s11}. This Berber was a rebel against Rome, a known enemy who took up arms against the Empire. A man like that cannot be trusted. Today he fights beside us, but who is to say he will not betray us the moment it suits him? Rome does not forget its enemies."),
   ("npc33_personalityclash2_speech", "{!}."),
   ("npc34_personalityclash2_speech", "{Dominus/Domina}, {s11} is ... Christus forgive me, a pervert!"),
   ("npc35_personalityclash2_speech", "{!}."),
@@ -1838,6 +1882,8 @@ strings = [
   ("npc40_personalityclash2_speech", "{Dominus/Domina}, {s11} is constantly overreacting. She does not tolerate the old gods and her new god is weird..."),
   ("npc41_personalityclash2_speech", "{!}."),
   ("npc42_personalityclash2_speech", "{!}."),
+  ("npc43_personalityclash2_speech", "{!}."),
+  ("npc44_personalityclash2_speech", "Commander, I must speak to you regarding Lucullus Caepio. He looks upon every non-Roman in this company as if we are subhuman beasts, fit only to serve his precious Empire."),
 
   ("npc1_personalityclash2_speech_b", "The way she whistles cheerfully as she does it"
 	+" -- it puts a chill down my spine, it does."),#Pravare Ytarim - Titocuna
@@ -1884,21 +1930,21 @@ strings = [
 	+" gold, as a girl who counts her pennies ought. He gagged and muttered that I was an 'animal.' I'll inspect his innards"
 	+" for contraband if he doesn't keep a civil tongue in his head."),
   ("npc17_personalityclash2_speech_b", "{!}."),
-  ("npc18_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
-  ("npc19_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
-  ("npc20_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
-  ("npc21_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
+  ("npc18_personalityclash2_speech_b", "The Greens are the people's faction - loyal since the days of Augustus. The Blues are for merchants and hangers-on. A legionary ought to know which side the gods favour. Drusus does not, and that tells me something about his judgment."),
+  ("npc19_personalityclash2_speech_b", "He is a pirate and a lawbreaker. Iupiter Dolichenus demands order and discipline - this man represents everything the god abhors. How can I pray for our victory with such a creature in the camp? The sacred phallus I painted on the wall last night was clearly a message from the god about the presence of this man."),
+  ("npc20_personalityclash2_speech_b", "He is always questioning whether we should be fighting at all. I tried the peaceful life - I was a trader! I know where that leads. Some problems can only be solved with a sword, and I do not need some brooding deserter telling me otherwise every morning over breakfast."),
+  ("npc21_personalityclash2_speech_b", "He paints obscenities on walls and calls it devotion. He picks fights in camp over which chariot colour the gods favour. I am Blues and I am proud of it, and I will not pretend that a Greens zealot who insults every non-Greens soldier is a welcome presence in our ranks."),
   ("npc22_personalityclash2_speech_b", "I did not win my freedom to be ordered about by some puffed-up aristocrat who has never tasted his own blood."),
   ("npc23_personalityclash2_speech_b", "{!}"),
-  ("npc24_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
-  ("npc25_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
-  ("npc26_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
-  ("npc27_personalityclash2_speech_b", "Other than writing he does nothing, literally nothing. He just eats our food and most importantly he wastes our wine for his useless rituals."),
-  ("npc28_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
-  ("npc29_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
-  ("npc30_personalityclash2_speech_b", "As I told her to cook something for me, she said I should do it myself. And then last night, I wanted to play a little bit with her, but she said I am a pig."),
+  ("npc24_personalityclash2_speech_b", "Twenty years in Legio IV Scythica, and now I must endure a man who still carries the manners of the slave market telling me how a camp ought to be run. There is a natural order. Libertus Tiro has not yet grasped it."),
+  ("npc25_personalityclash2_speech_b", "He drinks without stopping, he speaks of women in terms that would make a dockworker blush, and his fixation on Pulchra is frankly alarming. Sidonius has already had to separate them twice. I understand that sailors are not monks, but this particular sailor is a camp hazard."),
+  ("npc26_personalityclash2_speech_b", "I am bankrupt, yes, but I am not a fool who scrawls blasphemous pictures in the dark because a vision told him to. This is a camp, not a temple. If he touches my tent again I will be forced to express my objection in the most direct way possible."),
+  ("npc27_personalityclash2_speech_b", "The Greens have not produced a notable champion in a generation, and he still carries their colours as if Jupiter himself issued an edict. A Blues man built Rome's discipline - everyone who knows the circus knows that. Arminius does not, and he argues about it every night."),
+  ("npc28_personalityclash2_speech_b", "He is writing everything down. I have had experience of men who take notes in camp and then use those notes to ruin careers. Mine was already ruined once by exactly this method. I do not intend to let it happen a second time. Keep him away from anything sensitive."),
+  ("npc29_personalityclash2_speech_b", "A pirate in our ranks is not something I am comfortable with. I served the Emperor honestly for twenty-five years, and now I am expected to share a camp with a man who has probably plundered Roman merchant ships. There is no honour in that history. He should answer to the law, not march with us."),
+  ("npc30_personalityclash2_speech_b", "She told me I drink too much and that I should stay away from Pulchra. Listen, I was at sea for fifteen years - I have earned the right to drink. And as for Pulchra, I am just being friendly! Women at sea would have appreciated my company. She called me a pig. I am not a pig. I am a sailor."),
   ("npc31_personalityclash2_speech_b", "{!}."),
-  ("npc32_personalityclash2_speech_b", "{!}."),
+  ("npc32_personalityclash2_speech_b", "I will tolerate {s11} if you insist, but I will keep my eye on him. A former rebel against Rome is never fully trustworthy in my experience. If he shows any sign of treachery, do not say I did not warn you."),
   ("npc33_personalityclash2_speech_b", "{!}."),
   ("npc34_personalityclash2_speech_b", "Yesterday I was cutting vegetables for the meal when he appeared, recited a very embarrassing and disgusting poem he wrote! Thank god, Ursus was near and helped me ... But not only that, sometimes, when I relieve myself he is staring at me ..."),
   ("npc35_personalityclash2_speech_b", "{!}."),
@@ -1909,6 +1955,8 @@ strings = [
   ("npc40_personalityclash2_speech_b", "Yesterday I was preparing a meal. I occasionally looked at her direction. Just to capture a brief glance of her beautiful breasts. But she went completely wild, screaming that I would bring shame on her and that I would violet the laws of her god Chrestos. Her friend Ursus appeared and nearly killed me! That guy is completely insane. He never talks, but if you dare to look at Ligia for a second he immediately appears and wants to beat the fuck out of you!"),
   ("npc41_personalityclash2_speech_b", "{!}"),
   ("npc42_personalityclash2_speech_b", "{!}"),
+  ("npc43_personalityclash2_speech_b", "{!}"),
+  ("npc44_personalityclash2_speech_b", "He openly insults the legacy of Samosata, calling my people 'soft Easterners' and bragging about the slaughter of Dacians as if it were sport. Rome's military might has made him blind to the virtues of other nations. He is a fool who confuses violence with greatness."),
 
   ("npc1_personalitymatch_speech", "Master. {s11} back there didn't do badly in that last fight at all. He's a good man, too."),
   ("npc2_personalitymatch_speech", "{Dominus/Domina}. I just wanted to tell you that {s11} may be a rough sort, and I'll venture"
@@ -1936,23 +1984,23 @@ strings = [
 	+" the man has got a good head on his shoulders."),
   ("npc16_personalitymatch_speech", "Oy -- captain. I was just having a chat with {s11}, as we picked through the"
 	+" bodies after our last little scrap."),
-  ("npc17_personalitymatch_speech", "{!}."),
-  ("npc18_personalitymatch_speech", "Ave commander. I just want to say that I think {s11} is capable men."),
+  ("npc17_personalitymatch_speech", "Dominus, your man {s11} - he is my kind of man. Resourceful, flexible, not afraid to bend the rules when needed. A man after my own heart."),
+  ("npc18_personalitymatch_speech", "Commander, I speak well of {s11}. He is a zealous man - sometimes too zealous - but his heart is right. And he is a Greens man. Among Blues men and pirates in this company, that matters."),
   ("npc19_personalitymatch_speech", "{Domins/Domina}, {s11} is a good soldier."),
   ("npc20_personalitymatch_speech", "{Domins/Domina}, {s11} is a good soldier and a good addition to our cohort."),
   ("npc21_personalitymatch_speech", "Ave commander. I just want to say that I think {s11} is capable men."),
   ("npc22_personalitymatch_speech", "Captain, Titocuna is a wild one, isn't she? A thief, yes, but she has a fire in her."),
-  ("npc23_personalitymatch_speech", "{!}"),
-  ("npc24_personalitymatch_speech", "Ave commander. I just want to say that I think {s11} is capable men."),
-  ("npc25_personalitymatch_speech", "Ave commander. I just want to say that I think {s11} is capable men."),
+  ("npc23_personalitymatch_speech", "Dominus, I find {s11} to be a good man. He understands that the people we fight are still people. He does not revel in violence."),
+  ("npc24_personalitymatch_speech", "Ave commander. I must commend {s11} to you."),
+  ("npc25_personalitymatch_speech", "Ave commander. I must commend {s11} to you."),
   ("npc26_personalitymatch_speech", "Ave commander. I just want to say that I think {s11} is capable men."),
   ("npc27_personalitymatch_speech", "Dominus, I just wanted to laud you for hiring {s11}. He is a true Roman, who honours the old values of the Republic. This is something I really admire. In general I find the Modius family admirable. They represent what made the city-state Rome into an Empire."),
   ("npc28_personalitymatch_speech", "Ave commander. I just want to say that I think {s11} is capable men."),
-  ("npc29_personalitymatch_speech", "Ave commander. I just want to say that I think {s11} is capable men."),
-  ("npc30_personalitymatch_speech", "Ave commander. I must say that I really like {s11}."),
-  ("npc31_personalitymatch_speech", "{!}."),
-  ("npc32_personalitymatch_speech", "{!}."),
-  ("npc33_personalitymatch_speech", "{!}."),
+  ("npc29_personalitymatch_speech", "Commander, let me put in a good word for our finest man, {s11}."),
+  ("npc30_personalitymatch_speech", "Commander, I want to put in a good word for {s11}."),
+  ("npc31_personalitymatch_speech", "Chief, I have to say that {s11} is a good warrior and a good companion. He fights with the spirit of the old African kings. In battle he is fierce, in camp he is honourable. I am glad to have a fellow African fighting beside me."),
+  ("npc32_personalitymatch_speech", "Dominus... I have noticed {s11} in our company. She is... well... she is remarkable. I find myself unable to speak properly when she is nearby."),
+  ("npc33_personalitymatch_speech", "Dominus, I must commend {s11} to you. He is a veteran of Legio VII Claudia - he knows how to build a cohort from uncertain men. And he is Blues, as I am. One of the few in this company."),
   ("npc34_personalitymatch_speech", "{Dominus/Domina}, I am glad that you let Marcus join our company. He, indeed, changed as person. He is a pious Christ now, like me and an honourable person as well. I... feel that my love and hope to him were fulfilled!"),
   ("npc35_personalitymatch_speech", "{!}"),
   ("npc36_personalitymatch_speech", "{Dominus/Domina}, I am glad you helped me meet Ligia again. I feel... relieved and swore to never again treat her or other people badly."),
@@ -1962,6 +2010,8 @@ strings = [
   ("npc40_personalitymatch_speech", "{Domins/Domina}, {s11} is a good fellow."),
   ("npc41_personalitymatch_speech", "{!}"),
   ("npc42_personalitymatch_speech", "Chief, {s11} is an excellent warrior."),
+  ("npc43_personalitymatch_speech", "{Dominus/Domina}, I want to speak about {s11}. He is a fellow African and a true warrior. In battle I trust his spear at my side. There is an old Berber saying: 'a man who fights beside you in the desert is worth a thousand who know you only in peace.' He is that man."),
+  ("npc44_personalitymatch_speech", "Commander, Yosef back there is a man of true intellect and character. It is a rare pleasure to find a companion who understands the weight of history."),
 
   ("npc1_personalitymatch_speech_b", "Without good honest souls like him to bring silver into the Empire, scoundrels"
 	+" like me would have a hard time in life, I'll warrant. I'm glad to have him with us."),
@@ -2000,23 +2050,23 @@ strings = [
   ("npc16_personalitymatch_speech_b", "Have you heard her story? Can you believe the wrongs done to her? I tell you,"
 	+" it makes my blood boil. I want to cut off all the little bits of those bastards who mistreated her -- and I'll do it, too,"
 	+" if we ever run into them in our travels."),
-  ("npc17_personalitymatch_speech_b", "{!}."),
-  ("npc18_personalitymatch_speech_b", "He is a true Roman who honours duty and the mos maiorum. If I where you I would only hire such men from Italia."),
+  ("npc17_personalitymatch_speech_b", "You know, men like {s11} are rare. Most people are too rigid, too caught up in 'proper conduct'. But adaptability is what keeps you alive. I should know."),
+  ("npc18_personalitymatch_speech_b", "We argue about the gods and the proper way to mark camp walls, but on the faction that truly matters in Rome, we are in complete agreement. A man who serves from the Rhine to the Euphrates and still keeps faith with the Greens is a man of conviction."),
   ("npc19_personalitymatch_speech_b", "He told me he had worked mainly as scribe at the library and port administration, but despite his background is useful and a good solider. He knows how to cook, he helps with searching for firewood, he helps setting up the camp and he never complains! A nice addition to the cohort."),
   ("npc20_personalitymatch_speech_b", "At first I thought he would be a coward, but during the last battle he even saved my life! I was cut of from our main force and I was surround by twelve enemies, almost impossible to win this alone. But he appeared on horse, slain two of them, then I was able to jump on his horse and he brought me back to our main force."),
   ("npc21_personalitymatch_speech_b", "He is a true Roman who honours duty and the mos maiorum. If I where you I would only hire such men from Italia."),
   ("npc22_personalitymatch_speech_b", "She lives by her own rules, takes what she wants. I admire that. There is an honesty in her rebellion that I find... compelling."),
-  ("npc23_personalitymatch_speech_b", "{!}"),
-  ("npc24_personalitymatch_speech_b", "He is a true Roman who honours duty and the mos maiorum. If I where you I would only hire such men from Italia."),
-  ("npc25_personalitymatch_speech_b", "He is a true Roman who honours duty and the mos maiorum. If I where you I would only hire such men from Italia."),
+  ("npc23_personalitymatch_speech_b", "There are not many in this business who remember that the enemy bleeds the same as we do. {s11} is one of the few. I am glad to serve alongside him."),
+  ("npc24_personalitymatch_speech_b", "There is no finer man in this company. We served together in the East for twenty years - I was wounded in an ambush near the Euphrates and he carried me through the dark to the camp. I would follow him into any battle and I would trust him with my life. I already have."),
+  ("npc25_personalitymatch_speech_b", "There is no better man in this company. We marched together for twenty years, fought side by side in a dozen battles. When he was wounded, I carried him myself. We were parted after our discharge - and finding him in your company was the best fortune I have had in a long while. He is more to me than any brother of blood."),
   ("npc26_personalitymatch_speech_b", "He is a true Roman who honours duty and the mos maiorum. If I where you I would only hire such men from Italia."),
   ("npc27_personalitymatch_speech_b", "I just want to tell you Dominus: Hire more such true Romans and you will be able to conquer the whole world."),
   ("npc28_personalitymatch_speech_b", "He is a true Roman who honours duty and the mos maiorum. If I where you I would only hire such men from Italia."),
-  ("npc29_personalitymatch_speech_b", "He is a true Roman who honours duty and the mos maiorum. If I where you I would only hire such men from Italia."),
-  ("npc30_personalitymatch_speech_b", "She is such a beautiful girl. After the last fight she undressed to bath and I saw her naked ... then we 'played' a little bit. ^^-- He smiles. --"),
-  ("npc31_personalitymatch_speech_b", "{!}."),
-  ("npc32_personalitymatch_speech_b", "{!}."),
-  ("npc33_personalitymatch_speech_b", "{!}."),
+  ("npc29_personalitymatch_speech_b", "He is a good man and a patient one. He sits with me when I drink and does not lecture me about it. A man who can let another man be is worth his weight in silver. And he is a fine soldier when it matters - do not let the cup fool you."),
+  ("npc30_personalitymatch_speech_b", "He has lived harder than most of us, twenty-five years in the legions without a complaint. Some would call him old-fashioned, but I see a man who knows his worth. He fights well when it counts, and off the field he makes the evenings more bearable. He does not mind my drinking, which matters more than you might think."),
+  ("npc31_personalitymatch_speech_b", "He is a true son of Africa. In battle, he fights with the fury of the desert wind and the steadiness of the mountains. A warrior that any chief should be proud to have."),
+  ("npc32_personalitymatch_speech_b", "I know a man of my family standing should not... but I cannot help myself. Whenever I see her, I forget all my training. Do you think she has noticed me at all?"),
+  ("npc33_personalitymatch_speech_b", "In Tarentum, the Blues are everything. My first memory of the circus is cheering beside my father for the Blue charioteer. Caepio grew up in Augusta Emerita cheering the same colours. That is no small thing when half this company roots for the Greens."),
   ("npc34_personalitymatch_speech_b", "Marcus certainly brought warmth to this company and I hope we will marry soon. Maybe in the future we would retire and live in peace in Sicily then?"),
   ("npc35_personalitymatch_speech_b", "{!}"),
   ("npc36_personalitymatch_speech_b", "Hopefully, we will marry some day in the future. We could retire and live in peace in Sicily..."),
@@ -2026,6 +2076,8 @@ strings = [
   ("npc40_personalitymatch_speech_b", "He is not even helpful when making meals for our troops, but he also knows what is good about women... the boobs of course. Really a nice lad and a good choice as companion."),
   ("npc41_personalitymatch_speech_b", "{!}"),
   ("npc42_personalitymatch_speech_b", "During the last battle we fought side by side, helping each other! That's team spirit. We slain many enemies together, covered each other and ensured that non of us gets surrounded. Was a good battle with plenty of loot."),
+  ("npc43_personalitymatch_speech_b", "He fights like a warrior of the old African kingdoms. I am glad to ride beside him. Together we guard each other's backs in battle as brothers of the same soil."),
+  ("npc44_personalitymatch_speech_b", "We spent the evening discussing the fate of the kingdoms of the East and the teachings of the wise. In a camp filled with the din of arms, his conversation is like a cool spring in the desert. I am glad he is with us."),
 
   ("npc1_retirement_speech", "I'm a bit tired of marching up and down the land, shedding my blood for someone else's cause."
 	+" The loot is good, but I think I've got enough of that, now. I'm going to head back to my village, take a wife, settle down,"
@@ -2093,6 +2145,8 @@ strings = [
   ("npc40_retirement_speech", "I good tired of marching up and down the land ... The loot and salary is good, but I had enough battles for now. I'm going to head back to my town and maybe try my luck again as scribe at the library... maybe I will also find a wife."),
   ("npc41_retirement_speech", "{!}"),
   ("npc42_retirement_speech", "Chief, I will leave your warband. Things are not developing as I thought they would and I want to go back to my mother and sisters to check if they are doing well."),
+  ("npc43_retirement_speech", "{Dominus/Domina}, the time has come for me to leave your company. I have learned much from fighting at your side, and I bear no ill will. But the desert calls me home, and there are matters among my people that need attention. I will wander on my own path for a while. May your battles be victorious."),
+  ("npc44_retirement_speech", "The noise of this camp and the constant march of armies is wearing on my soul. A Stoic must seek tranquility, and I fear I cannot find it in a company that lives by the sword. I must return to my studies and write to my son in peace. May wisdom guide your path."),
 
   ("npc1_rehire_speech", "Master -- it's good to see you again. I know we had our differences in the past, but to tell you the truth,"
 	+" those were some of the best days I've known. And, to tell you the truth, I've had a bit of difficulty finding work."
@@ -2186,6 +2240,8 @@ strings = [
   ("npc40_rehire_speech", "{Domins/Domina}, I am happy to see you again. It turned out that I am looking for work again... working as scribe was too boring after I enjoyed all those nice battles with you ... maybe you are hiring again?"),
   ("npc41_rehire_speech", "{!}"),
   ("npc42_rehire_speech", "Chief, I am glad to see you again. Are you looking for warriors again? I am again working as arena fighter, my sisters are still not married and we need money..."),
+  ("npc43_rehire_speech", "{Dominus/Domina}, it is good to see you again. The road alone has been long and dangerous. A Berber warrior without a warband is like a spear without a shaft. If you will have me again, I will serve you as I did before, with full loyalty."),
+  ("npc44_rehire_speech", "Commander, it is good to see you. I tried to live in quiet contemplation, but the world is too loud, and the hand of Rome reaches everywhere. I have realized that to protect the wise, one must sometimes march with the strong. If you will have me, I am ready to offer my counsel once more."),
 
 #local color strings
   ("npc1_home_intro", "Master -- did you know that I was born around here, in the high steppes of Cimmeria? This is where I got my eye for horseflesh,"
@@ -2240,6 +2296,8 @@ strings = [
   ("npc40_home_intro", "{Domins/Domina}, we are close to the delta. I can feel its fresh air!"),
   ("npc41_home_intro", "{!}"),
   ("npc42_home_intro", "Chief! Can you smell the fresh air and see the endless plains! This is Sarmatia!"),
+  ("npc43_home_intro", "{Dominus/Domina}, we are near Larbas - a Gaetulian town. This is my homeland, the land of my people. I spent my childhood in these hills before I rode to war for king Ptolemy. The desert begins just to the south, and these rocky slopes are where my tribe has always lived. I know every pass and every waterhole between here and the Sahara."),
+  ("npc44_home_intro", "Ah, we are approaching Samosata. My heart aches to see the walls of my home, though they are now guarded by the legionaries of Rome instead of our own kings."),
 
   ("npc1_home_description", "Well, Scythians have not always lived  here. It is said that the wandering Scythians once dwelt in Asia,"
 	+" and there warred with the Massagetae, but with ill success;"
@@ -2325,6 +2383,8 @@ strings = [
   ("npc40_home_description", "The Nile Delta, nestled in our vibrant homeland, is a breathtaking tapestry of winding waterways and lush greenery. It's our lifeblood, a sanctuary where nature's rhythm orchestrates a dance of diverse wildlife. The delta mirrors our spirit, resilient and interconnected, embodying the heart and soul of our cherished community."),
   ("npc41_home_description", "{!}"),
   ("npc42_home_description", "Under the endless skies, a sea of golden grasses stretches as far as the eye can see, undulating like waves beneath the caress of the wind. This is where we Sarmatians graze our cattle and horse herds. Occasionally, round huts appear on the horizon,  testaments to the resilient spirit of the Sarmatian people who have called these steppes home for generations. "),
+  ("npc43_home_description", "Mauretania is a land of great beauty and harsh spirit. To the north the sea shines like hammered bronze, and to the south the great desert begins, stretching without end. My people, the Gaetuli, are a free people. We do not build great cities like the Romans or the Carthaginians. We live as warriors and shepherds in the mountains and the edges of the desert, riding where we will. The Romans call us barbarians, but we have lived in this land since before the memory of men."),
+  ("npc44_home_description", "Samosata was once the crown of Commagene, a land of ancient lineage lying between the Roman and Parthian empires. Our kings ruled with wisdom and kept the peace, serving as a bridge between East and West. But Rome, in its insatiable greed for land and tribute, annexed us and reduced our proud city to a provincial outpost."),
 
   ("npc1_home_description_2", "The war didn't last long, the Scythian horde was defeated and they retreated back into the steppe."
 	+" It is an old tradition that Scythians loot and pillage their neighbours. Thus Scythia is often target of punitive expeditions."
@@ -2397,6 +2457,8 @@ strings = [
   ("npc40_home_description_2", "I was born in a small hamlet, not far from Alexandria, directly in the delta! It was beautiful! How I miss my youth .... things were much easier back then ..."),
   ("npc41_home_description_2", "{!}"),
   ("npc42_home_description_2", "The sky god and the goddess of Earth are protecting our people. They guard us from evil. When time has come, we back our belongings and move through the endless plains to a new grazing ground. The endless plains are a place of endless freedom"),
+  ("npc43_home_description_2", "My king Ptolemy was cousin of the mad Caligula and had ruled Mauretania well. He was admired even in Rome for his fine purple robes. And then one day the Emperor summoned him and had him killed for... reasons that no man of sense can explain. When Aedemon rose in revolt, I was the first chief to join him. Not for gold, not for land. For the memory of our king. For the honour of Mauretania. We were not defeated. We were only... outnumbered. The gods were not with us that day."),
+  ("npc44_home_description_2", "When they took our city, they took our leaders and bound us in chains. But as I wrote to my son, they cannot take our wisdom. The physical city may be occupied, but the spiritual Samosata remains free. And the gods will surely punish Rome for its hubris, just as they punished the killers of Socrates."),
 
   ("npc1_home_recap", "I'm from the high steppes of Cimmeria, near {s21}."),
   ("npc2_home_recap", "I was born in Hispania, my father was a Roman merchant, my mother a hispanic woman."
@@ -2445,6 +2507,8 @@ strings = [
   ("npc40_home_recap", "I am from a small hamlet near {s21}."),
   ("npc41_home_recap", "{!}"),
   ("npc42_home_recap", "I am from {s21}."),
+  ("npc43_home_recap", "I am from Mauretania, in North Africa. My people, the Gaetuli, make their home around {s21}."),
+  ("npc44_home_recap", "I am from Samosata, in Commagene, a place where wisdom was once cherished before the legions arrived."),
 
   ("npc1_honorific", "Master"), #Pravare Ytarim
   ("npc2_honorific", "{Dominus/Domina}"), #Marius Gaius
@@ -2488,6 +2552,8 @@ strings = [
   ("npc40_honorific", "{Dominus/Domina}"),
   ("npc41_honorific", "Chief"),
   ("npc42_honorific", "Chief"),
+  ("npc43_honorific", "{Dominus/Domina}"),
+  ("npc44_honorific", "Commander"),
 
   ("npc1_kingsupport_1", "That's a great idea, Master. All these kings and landed nobles who rule now, with their prisons and"
 	+" gibbets and scaffolds, the whippings, brandings, hangings and the crucifixions, for any man who might be driven by the crying"
@@ -2529,7 +2595,7 @@ strings = [
   ("npc19_kingsupport_1", "Very good, commander. The Emperors in the past have done nothing for the Empire. I am sure you would finally bring the Pax Romana from Augustian times back."),
   ("npc20_kingsupport_1", "Very good, commander. The Emperors in the past have done nothing for the Empire. I am sure you would finally bring the Pax Romana from Augustian times back."),
   ("npc21_kingsupport_1", "Very good, commander. The Emperors in the past have done nothing for the Empire. I am sure you would finally bring the Pax Romana from Augustian times back."),
-  ("npc22_kingsupport_1", "Captain, the Empire is built on the backs of men like me—slaves and freedmen. But we are treated with scorn. You could change that."),
+  ("npc22_kingsupport_1", "Captain, the Empire is built on the backs of men like me-slaves and freedmen. But we are treated with scorn. You could change that."),
   ("npc23_kingsupport_1", "I do not consider kingly matters, but you got my support. Don't expect me to kneel."),
   ("npc24_kingsupport_1", "Very good, commander. The Emperors in the past have done nothing for the Empire. I am sure you would finally bring the Pax Romana from Augustian times back."),
   ("npc25_kingsupport_1", "Very good, commander. The Emperors in the past have done nothing for the Empire. I am sure you would finally bring the Pax Romana from Augustian times back."),
@@ -2550,6 +2616,8 @@ strings = [
   ("npc40_kingsupport_1", "Excellent idea, {Dominus/Domina}. The world and the people deserve something better! And you would be the best they can get!"),
   ("npc41_kingsupport_1", "{!}"),
   ("npc42_kingsupport_1", "Excellent idea, Chief. I know you are a good warrior, commander and chief. Thus you would be also a perfect leader and king."),
+  ("npc43_kingsupport_1", "You have fought well, {Dominus/Domina}, and those who fight well deserve to rule. Among my people, a chief earns his place through victory and through protecting his tribe. You have shown both. I would support your claim to power."),
+  ("npc44_kingsupport_1", "To claim the throne is a grave burden, Commander. If you seek to wear the purple, it must not be for your own glory, but to bring justice to an Empire that has forgotten the meaning of the word."),
 
   ("npc1_kingsupport_2", "Sure would, Master. But let me tell you what might bring others to your cause --"
 	+" particularly us poor folk. If you would, as new Princeps, who took the throne, issue a great amnesty"
@@ -2633,6 +2701,8 @@ strings = [
   ("npc40_kingsupport_2", "Of course I would, {Dominus/Domina}. I could help gain support among the common folk. I know what they want, as I am part of them! Hahaha! If the common people would rally under your banner, you could become the most powerful man in the world! There are rumors in the East that a new king has come, send by the gods."),
   ("npc41_kingsupport_2", "{!}"),
   ("npc42_kingsupport_2", "I would support you, Chief. I can try to gain support among the Sarmatians people. If the kings and chieftains of Sarmatia would accept you as ruler, it would become easier for you to forge an alliance with them."),
+  ("npc43_kingsupport_2", "I would support you, {Dominus/Domina}. Among the Berber and Gaetulian tribes I still have contacts from my days as a chief. If the tribal leaders of Mauretania see that you are a strong and victorious commander, they may offer support or alliance. It will take some persuasion, but a warrior of your reputation has a chance."),
+  ("npc44_kingsupport_2", "The people of the provinces are tired of Roman governors who squeeze them for every drachma to pay for the Emperor's theater games. If you want my support, you must promise to rule with a philosopher's restraint—reducing the heavy tributes and letting the cities govern themselves according to their own ancient laws."),
 
   ("npc1_kingsupport_2a", "Please go on..."), #Pravare Ytarim
   ("npc2_kingsupport_2a", "Please continue..."), #Marius Gaius
@@ -2676,6 +2746,8 @@ strings = [
   ("npc40_kingsupport_2a", "Please continue..."),
   ("npc41_kingsupport_2a", "{!}"),
   ("npc42_kingsupport_2a", "I listen."),
+  ("npc43_kingsupport_2a", "Tell me more."),
+  ("npc44_kingsupport_2a", "An admirable goal. Go on."),
 
   ("npc1_kingsupport_2b", "Well. We saw how that turned out..."), #Pravare Ytarim
   ("npc2_kingsupport_2b", "I do not ask for their support, as they would no doubt wish to make a profit on the transaction."), #Marius Gaius
@@ -2719,6 +2791,8 @@ strings = [
   ("npc40_kingsupport_2b", "Enough!"),
   ("npc41_kingsupport_2b", "{!}"),
   ("npc42_kingsupport_2b", "I don't need barbarian support!"),
+  ("npc43_kingsupport_2b", "Let me think about it."),
+  ("npc44_kingsupport_2b", "The Empire requires strength, not philosophical experiments. Let us speak of other things."),
 
   ("npc1_kingsupport_3", "If I could go about this land for a few weeks, telling the common folk that you were going to amnesty their"
 	+" kinfolk -- well, they would start talking of you as a Caesar, and that would pave your way to the throne. Shall I do that, Master?"), #Pravare Ytarim
@@ -2801,6 +2875,8 @@ strings = [
   ("npc40_kingsupport_3", "If I could go about this land for a few weeks, telling the people that you were this king, coming from the East to help them and to rule them. Then that you would help you gain right to rule among the people. I am sure."),
   ("npc41_kingsupport_3", "{!}"),
   ("npc42_kingsupport_3", "If I could travel home to Sarmatia for a week I could try to gather support among the nobles and chieftains. It would be involved with some risks, as my family was banned, but I would still give it a try... also because I want to see my home again. I miss the steppes a lot. And if the people of Sarmatia support you, you could forge and alliance which would help you defeating your eneimes."),
+  ("npc43_kingsupport_3", "If you will permit me a few weeks, I can travel through the African provinces and visit the Berber chiefs I know. Not all will come, but if even a handful of the Gaetulian riders join your cause, it will show that the peoples of Africa stand behind you. That carries weight even in Rome."),
+  ("npc44_kingsupport_3", "Let me go to the cities of Syria and Mesopotamia. I will speak to the elders, the philosophers, and the learned men, telling them that in you, they will find a Caesar who respects the intellect and the local laws, not a tyrant who rules by fear. They will listen to me."),
 
   ("npc1_kingsupport_objection", "Master -- you've given leave to Aturius Spurus to go tell the nobles that they will have rights over pasture,"
 	+" market, and forest? I can't say I like that. Give him his way, and he'll set up gibbets in every village in the land, where there"
@@ -2886,6 +2962,8 @@ strings = [
   ("npc40_kingsupport_objection", "Why you told Ligia to run around and raise support for those Chrestos fanatics? They hate us and our life style. Don't you see how she treats me? I never did anything against her, but she is constantly telling her lover Ursus to beat me ... I tell you, {playername}, you can't trust her. She may looks beautiful, with nicely round breasts and a nice petite belly ... but she is just a snake!"),
   ("npc41_kingsupport_objection", "{!}"),
   ("npc42_kingsupport_objection", "Why you told this pirate Anicetius to run around and raise support among the pirates! This are dishounorable bandits. Chief, you can't trust them. It gives you no advantage and will only cause trouble!"),
+  ("npc43_kingsupport_objection", "{Dominus/Domina}, I must object. Sending {s11} to gather support among those people is a mistake. They are not warriors of honour. You will get nothing from them but empty promises and perhaps a knife in the back when it suits them."),
+  ("npc44_kingsupport_objection", "Commander, I hear you have sent Caepio to spread rumors of your divine ancestry. This is a vulgar deception. A true ruler's authority comes from his virtue and justice, not from fairy tales designed to fool the gullible. You diminish your own name by resorting to such tricks."),
 
   ("npc1_intel_mission", "Well, Master, as it happens, I have a few cousins over in {s17}, and unlike some in my family,"
 	+" they can still stand the sight of me. They deal in horses --- I've even been able to supply them with stock from time to time --"
@@ -2970,6 +3048,8 @@ strings = [
   ("npc40_intel_mission", "I have some friends in {s17}. They may know something about the latest rumors in Egypt, which is part of {s18} as you know. I could go over there for a few days and tell you what I find out."),
   ("npc41_intel_mission", "{!}"),
   ("npc42_intel_mission", "I have some friends in {s17}, were I spend most of my childhood. I haven't seen them for ages, but I could try my luck, travel there and ask them about the latest rumors."),
+  ("npc43_intel_mission", "I still have contacts among the Berber traders who travel the roads of Africa and further into the interior. If you want to know what is happening in {s17} and among the {s18}, give me a few days. The desert network carries news faster than Roman roads."),
+  ("npc44_intel_mission", "I have several colleagues and former pupils in {s17}. Stoics have a network that stretches across the cities of the East, and we share our findings and letters. If you permit, I can visit them and learn what the rulers of {s18} are planning."),
 
   ("npc1_fief_acceptance", "You'd make me lord of {s17}, Master? Well, that would be the kindest thing that anyone has ever"
 	+" done for me in a long time. Heh. I'll make the most of it -- you can count on that. I have to say, though -- I'm not sure how the other"
@@ -3037,6 +3117,8 @@ strings = [
   ("npc40_fief_acceptance", "You'd make me governor of {s17} and grant me nobility! Well, that would be the kindest thing that anyone has ever done for me in a long time! I would be a perfect choice, as I am literate and know how to deal with numbers!"),
   ("npc41_fief_acceptance", "{!}"),
   ("npc42_fief_acceptance", "You'd make me lord of {s17}! It is an honor to serve you, Chief! I will not disappoint you, will treat the people well and ensure the taxes are paid and the men are trained for war."),
+  ("npc43_fief_acceptance", "You would give me {s17}? A Berber exile given a lord's estate... this is not something I had imagined when I escaped from Roman prison. I swear upon the memory of my king Ptolemy that I will govern well and fairly, and that the warriors of this place will ride hard for your cause."),
+  ("npc44_fief_acceptance", "You trust me with the governance of {s17}? I am honored, Commander. I will govern not with the whip of a Roman overseer, but with the scales of justice. The people of this place will know that a philosopher rules them, and they will sleep in peace."),
 
   ("npc1_woman_to_woman", "{!}."), #Pravare Ytarim
   ("npc2_woman_to_woman", "{!}."), #Marius Gaius
@@ -3082,6 +3164,8 @@ strings = [
   ("npc40_woman_to_woman", "{!}."),
   ("npc41_woman_to_woman", "{!}."),
   ("npc42_woman_to_woman", "{!}."),
+  ("npc43_woman_to_woman", "{!}."),
+  ("npc44_woman_to_woman", "My lady, you have shown a strength of mind and a courage of action that exceeds that of many Roman senators. Yet they deny you your rightful place because of your gender. A mind dedicated to virtue has no gender, and I admire your resolve in a world so blind to truth."),
 
   ("npc1_turn_against", "I'm sorry that we meet like this, Master. There's no question that I owe my rise in life to you."
 	+" You doubtless think me ungrateful. However, one has to follow one's destiny -- isn't that correct?"), #Pravare Ytarim
@@ -3147,6 +3231,8 @@ strings = [
   ("npc40_turn_against", "I am sorry to find you as opponent on the field of battle ... But fate must go as it does."),
   ("npc41_turn_against", "{!}"),
   ("npc42_turn_against", "My old Chief. It's terrible that we see each other now on opposing sides... But I know that you are great warrior. It is an honor to fight you."),
+  ("npc43_turn_against", "We shared the same road, {Dominus/Domina}, and I am sorry it ends here. You were a worthy commander. A Berber warrior does not dishonour his past enemies. Let us settle this with honour."),
+  ("npc44_turn_against", "We find ourselves on opposing sides today, Commander. It is a tragic demonstration of how the world's chaos divides even those who respect each other. I bear you no hatred, but my duty to my people compels me to stand against you. Let us see whose philosophy is stronger."),
  #NPC companion changes end
 
 #Troop Commentaries begin
@@ -3953,6 +4039,8 @@ strings = [
   ("kingdom_25_adjective","Vespasian Roman"),
   ("kingdom_26_adjective","Vitellian Roman"),
   ("kingdom_27_adjective","Galban Roman"),
+  ("kingdom_28_adjective","Berber"),
+  ("kingdom_29_adjective","Garamantian"),
 
 
   ("credits_1", "Mount&Blade: Warband Copyright 2008-2015 Taleworlds Entertainment"),
@@ -5710,7 +5798,7 @@ strings = [
   ("culture_9_title_male", "Strategos {s0}"),
   ("culture_10_title_male", "Rabb {s0}"),
   ("culture_11_title_male", "Mass {s0}"),
-  ("culture_12_title_male", "Mass {s0}"),
+  ("culture_12_title_male", "Ciyama {s0}"),
   ("culture_13_title_male", "Peseto {s0}"),
   ("culture_14_title_male", "Kshatrapa {s0}"),
   ("culture_15_title_male", "Morat {s0}"),
@@ -5729,7 +5817,7 @@ strings = [
   ("culture_9_title_male_leader", "Basileus {s0}"),
   ("culture_10_title_male_leader", "Malik {s0}"),
   ("culture_11_title_male_leader", "Agellid {s0}"),
-  ("culture_12_title_male_leader", "Agellid {s0}"),
+  ("culture_12_title_male_leader", "Kacalla {s0}"),
   ("culture_13_title_male_leader", "Qore {s0}"),
   ("culture_14_title_male_leader", "Shah {s0}"),
   ("culture_15_title_male_leader", "Malka {s0}"),
@@ -5754,7 +5842,7 @@ strings = [
   ("culture_9_title_female", "Kyria {s0}"),
   ("culture_10_title_female", "Rabbah {s0}"),
   ("culture_11_title_female", "Tamasst {s0}"),
-  ("culture_12_title_female", "Tamasst {s0}"),
+  ("culture_12_title_female", "Gamsu {s0}"),
   ("culture_13_title_female", "{s0}"),
   ("culture_14_title_female", "Banuka {s0}"),
   ("culture_15_title_female", "Marto {s0}"),
@@ -5773,7 +5861,7 @@ strings = [
   ("culture_9_title_female_leader", "Sebaste {s0}"),
   ("culture_10_title_female_leader", "Malikah {s0}"),
   ("culture_11_title_female_leader", "Tagellidt {s0}"),
-  ("culture_12_title_female_leader", "Tagellidt {s0}"),
+  ("culture_12_title_female_leader", "Gamsu {s0}"),
   ("culture_13_title_female_leader", "Kandake {s0}"),
   ("culture_14_title_female_leader", "Banuka {s0}"),
   ("culture_15_title_female_leader", "Malka {s0}"),
@@ -6146,6 +6234,8 @@ strings = [
 ###################################################################################
 # Autoloot
 ###################################################################################
+  ("dplmc_none_upper", "None"),
+
 	("dplmc_none", "none"),
 
 	("dplmc_item_pool_no_items", "There are currently no items in the item pool."),
@@ -7275,6 +7365,7 @@ strings = [
   ("chorasmia", "Chorasmia"),
   ("osreon", "Osreon"),
   ("adiabene", "Adiabene"),
+  ("mauritania_tingitana", "Mauretania Tingitana"),
 
   ("simple_names_begin","No region"),
   ("hispania_simple","HS"),
@@ -7885,6 +7976,12 @@ strings = [
 ("persian_tunic_1_skin_midage2",  "persian_tunic_1_skin_midage2"),
 ("persian_tunic_1_skin",  "persian_tunic_1_skin"),
 
+("nubian_armor_body_1_african", "nubian_armor_body_1_african"),
+("nubian_armor_body_1_black3", "nubian_armor_body_1_black3"),
+("nubian_armor_body_1_rugged", "nubian_armor_body_1_rugged"),
+("nubian_armor_body_1_midage2", "nubian_armor_body_1_midage2"),
+("nubian_armor_body_1", "nubian_armor_body_1"),
+
 ("arms_tunic","arms_tunic"),
 
 ("woman_dress_arms","woman_dress_arms"),
@@ -7971,6 +8068,12 @@ strings = [
 ("body_upper_miadage2", "body_upper_miadage2"),
 ("body_upper", "body_upper"),
 
+("body_upper_desert_tunic_african", "body_upper_desert_tunic_african"),
+("body_upper_desert_tunic_rugged", "body_upper_desert_tunic_rugged"),
+("body_upper_desert_tunic_black3", "body_upper_desert_tunic_black3"),
+("body_upper_desert_tunic_miadage2", "body_upper_desert_tunic_miadage2"),
+("body_upper_desert_tunic", "body_upper_desert_tunic"),
+
 ("leg_no_boots", "leg_no_boots"),
 ("leg_no_boots_african", "leg_no_boots_african"),
 ("leg_no_boots_black3", "leg_no_boots_black3"),
@@ -8032,6 +8135,7 @@ strings = [
 ("pic_settlement_manor_dacian",  "pic_settlement_manor_dacian"),
 ("pic_settlement_manor_eastern",  "pic_settlement_manor_eastern"),
 ("pic_settlement_manor_nomadic",  "pic_settlement_manor_nomadic"),
+("pic_settlement_manor_african",  "pic_settlement_manor_african"),
 
 ("pic_settlement_mill",  "pic_settlement_mill"),
 ("pic_settlement_watchtower",  "pic_settlement_watchtower"),
@@ -8042,6 +8146,7 @@ strings = [
 ("pic_settlement_school_germanic",  "pic_settlement_school_germanic"),
 ("pic_settlement_school_celtic",  "pic_settlement_school_celtic"),
 ("pic_settlement_school_nomadic",  "pic_settlement_school_nomadic"),
+("pic_settlement_school_african",  "pic_settlement_school_african"),
 
 ("pic_settlement_ironmine",  "pic_settlement_ironmine"),
 
@@ -8051,12 +8156,14 @@ strings = [
 ("pic_settlement_changeculture_armenian",  "pic_settlement_changeculture_armenian"),
 ("pic_settlement_changeculture_dacian",  "pic_settlement_changeculture_dacian"),
 ("pic_settlement_changeculture_nomadic",  "pic_settlement_changeculture_nomadic"),
+("pic_settlement_changeculture_african",  "pic_settlement_changeculture_african"),
 
 ("pic_settlement_farms",  "pic_settlement_farms"),
 ("pic_settlement_farms_eastern",  "pic_settlement_farms_eastern"),
 ("pic_settlement_farms_celtic",  "pic_settlement_farms_celtic"),
 ("pic_settlement_farms_germanic",  "pic_settlement_farms_germanic"),
 ("pic_settlement_farms_dacian",  "pic_settlement_farms_dacian"),
+("pic_settlement_farms_african",  "pic_settlement_farms_african"),
 
 ("pic_settlement_cattle",  "pic_settlement_cattle"),
 
@@ -8066,6 +8173,7 @@ strings = [
 ("pic_settlement_trader_nomadic",  "pic_settlement_trader_nomadic"),
 ("pic_settlement_trader_celtic",  "pic_settlement_trader_celtic"),
 ("pic_settlement_trader_dacian",  "pic_settlement_trader_dacian"),
+("pic_settlement_trader_african",  "pic_settlement_trader_african"),
 
 ("pic_settlement_quarry",  "pic_settlement_quarry"),
 ("pic_settlement_irigation",  "pic_settlement_irigation"),
@@ -8079,6 +8187,7 @@ strings = [
 ("pic_settlement_roads_celtic",  "pic_settlement_roads_celtic"),
 ("pic_settlement_roads_dacian",  "pic_settlement_roads_dacian"),
 ("pic_settlement_roads_nomadic",  "pic_settlement_roads_nomadic"),
+("pic_settlement_roads_african",  "pic_settlement_roads_african"),
 
 ("pic_settlement_hospital",  "pic_settlement_hospital"),
 ("pic_settlement_hospital_eastern",  "pic_settlement_hospital_eastern"),
@@ -8086,6 +8195,7 @@ strings = [
 ("pic_settlement_hospital_celtic",  "pic_settlement_hospital_celtic"),
 ("pic_settlement_hospital_dacian",  "pic_settlement_hospital_dacian"),
 ("pic_settlement_hospital_nomadic",  "pic_settlement_hospital_nomadic"),
+("pic_settlement_hospital_african",  "pic_settlement_hospital_african"),
 
 ("pic_settlement_prison",  "pic_settlement_prison"),
 
@@ -8095,6 +8205,7 @@ strings = [
 ("pic_settlement_fire_nomadic",  "pic_settlement_fire_nomadic"),
 ("pic_settlement_fire_celtic",  "pic_settlement_fire_celtic"),
 ("pic_settlement_fire_dacian",  "pic_settlement_fire_dacian"),
+("pic_settlement_fire_african",  "pic_settlement_fire_african"),
 
 ("pic_settlement_training",  "pic_settlement_training"),
 ("pic_settlement_slavemarket",  "pic_settlement_slavemarket"),
@@ -8105,32 +8216,38 @@ strings = [
 ("pic_settlement_barracks_germanic",  "pic_settlement_barracks_germanic"),
 ("pic_settlement_barracks_dacian",  "pic_settlement_barracks_dacian"),
 ("pic_settlement_barracks_nomadic",  "pic_settlement_barracks_nomadic"),
+("pic_settlement_barracks_african",  "pic_settlement_barracks_african"),
 
 ("pic_settlement_sewers",  "pic_settlement_sewers"),
 ("pic_settlement_sewers_eastern",  "pic_settlement_sewers_eastern"),
 ("pic_settlement_sewers_nomadic",  "pic_settlement_sewers_nomadic"),
 ("pic_settlement_sewers_germanic",  "pic_settlement_sewers_germanic"),
 ("pic_settlement_sewers_barbarian",  "pic_settlement_sewers_barbarian"),
+("pic_settlement_sewers_african",  "pic_settlement_sewers_african"),
 
 ("pic_settlement_industry",  "pic_settlement_industry"),
 ("pic_settlement_industry_eastern",  "pic_settlement_industry_eastern"),
 ("pic_settlement_industry_barbarian",  "pic_settlement_industry_barbarian"),
 ("pic_settlement_industry_grain",  "pic_settlement_industry_grain"),
+("pic_settlement_industry_african",  "pic_settlement_industry_african"),
 
 ("pic_settlement_loom",  "pic_settlement_loom"),
 ("pic_settlement_loom_eastern",  "pic_settlement_loom_eastern"),
 ("pic_settlement_loom_germanic",  "pic_settlement_loom_germanic"),
 ("pic_settlement_loom_celtic",  "pic_settlement_loom_celtic"),
 ("pic_settlement_loom_dacian",  "pic_settlement_loom_dacian"),
+("pic_settlement_loom_african",  "pic_settlement_loom_african"),
 
 ("pic_settlement_smithy",  "pic_settlement_smithy"),
 ("pic_settlement_smithy_generic",  "pic_settlement_smithy_generic"),
 ("pic_settlement_smithy_barbarian",  "pic_settlement_smithy_barbarian"),
+("pic_settlement_smithy_african",  "pic_settlement_smithy_african"),
 
 
 ("pic_settlement_port",  "pic_settlement_port"),
 ("pic_settlement_port_eastern",  "pic_settlement_port_eastern"),
 ("pic_settlement_port_barbarian",  "pic_settlement_port_barbarian"),
+("pic_settlement_port_african",  "pic_settlement_port_african"),
 
 ("pic_settlement_forum",  "pic_settlement_forum"),
 ("pic_settlement_forum_celtic",  "pic_settlement_forum_celtic"),
@@ -8138,6 +8255,7 @@ strings = [
 ("pic_settlement_forum_dacian",  "pic_settlement_forum_dacian"),
 ("pic_settlement_forum_nomadic",  "pic_settlement_forum_nomadic"),
 ("pic_settlement_forum_germanic",  "pic_settlement_forum_germanic"),
+("pic_settlement_forum_african",  "pic_settlement_forum_african"),
 
 ("pic_settlement_theatre",  "pic_settlement_theatre"),
 ("pic_settlement_theatre_eastern",  "pic_settlement_theatre_eastern"),
@@ -8145,6 +8263,7 @@ strings = [
 ("pic_settlement_theatre_germanic",  "pic_settlement_theatre_germanic"),
 ("pic_settlement_theatre_dacian",  "pic_settlement_theatre_dacian"),
 ("pic_settlement_theatre_nomadic",  "pic_settlement_theatre_nomadic"),
+("pic_settlement_theatre_african",  "pic_settlement_theatre_african"),
 
 ("pic_settlement_triumph",  "pic_settlement_triumph"),
 ("pic_settlement_triumph_germanic",  "pic_settlement_triumph_germanic"),
@@ -8152,6 +8271,7 @@ strings = [
 ("pic_settlement_triumph_celtic",  "pic_settlement_triumph_celtic"),
 ("pic_settlement_triumph_dacian",  "pic_settlement_triumph_dacian"),
 ("pic_settlement_triumph_nomadic",  "pic_settlement_triumph_nomadic"),
+("pic_settlement_triumph_african",  "pic_settlement_triumph_african"),
 
 ("pic_settlement_water",  "pic_settlement_water"),
 ("pic_settlement_water_eastern",  "pic_settlement_water_eastern"),
@@ -8159,10 +8279,12 @@ strings = [
 ("pic_settlement_water_celtic",  "pic_settlement_water_celtic"),
 ("pic_settlement_water_dacian",  "pic_settlement_water_dacian"),
 ("pic_settlement_water_nomadic",  "pic_settlement_water_nomadic"),
+("pic_settlement_water_african",  "pic_settlement_water_african"),
 
 ("pic_settlement_temple",  "pic_settlement_temple"),
 ("pic_settlement_temple_barbarian",  "pic_settlement_temple_barbarian"),
 ("pic_settlement_temple_eastern",  "pic_settlement_temple_eastern"),
+("pic_settlement_temple_african",  "pic_settlement_temple_african"),
 
 ("pic_settlement_amphitheatre", "pic_settlement_amphitheatre"),
 
@@ -8256,6 +8378,10 @@ strings = [
 ("sewers_description_dacian", "A quiet place with trees in the middle of the city will improve the health of the population and decrease probability of diseases."),
 ("sewers_name_nomadic", "Camp of Vitality"),
 ("sewers_description_nomadic", "A quiet place where the people can rest will improve the health of the population and decrease probability of diseases."),
+("sewers_name_berber", "Seguia"),
+("sewers_description_berber", "A seguia is a channel that directs water through the settlement. Keeping the water supply clean will improve the health of the population and decrease probability of diseases."),
+("sewers_name_garamantian", "Foggara"),
+("sewers_description_garamantian", "Foggaras are the underground water tunnels for which the Garamantes are famed. Supplying the settlement with fresh water will improve the health of the population and decrease probability of diseases."),
 
 ("mills_name_rome", "Industrial Mills"),
 ("mills_description_rome", "An industrial mill will increase production of bread and other goods and thus increase wealth and rents."),
@@ -8269,6 +8395,10 @@ strings = [
 ("mills_description_dacian", "Additional mills and a place to store the grain will increase production of bread and other goods and thus increase wealth and rents."),
 ("mills_name_nomadic", "Tribal Granary"),
 ("mills_description_nomadic", "A granary to store grain will increase production of bread and other goods and thus increase wealth and rents."),
+("mills_name_berber", "Amazigh Mills"),
+("mills_description_berber", "Building mills and granaries will increase production of bread and other goods and thus increase wealth and rents."),
+("mills_name_garamantian", "Desert Granary"),
+("mills_description_garamantian", "Building a desert granary will increase production of grain and other goods and thus increase wealth and rents."),
 
 ("looms_name_rome", "Industrial Looms"),
 ("looms_description_rome", "Industrial looms will increase production of linen and wool cloths and thus increase wealth and rents."),
@@ -8282,6 +8412,10 @@ strings = [
 ("looms_description_dacian", "Investing into loom workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
 ("looms_name_nomadic", "Weavery Camp"),
 ("looms_description_nomadic", "Weaveries will increase production of linen and wool cloths and thus increase wealth and rents."),
+("looms_name_berber", "Berber Weavers"),
+("looms_description_berber", "The Berber people are renowned weavers. Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
+("looms_name_garamantian", "Desert Weavers"),
+("looms_description_garamantian", "Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
 
 ("smithies_name_rome", "Industrial Smithies"),
 ("smithies_description_rome", "Industrial smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
@@ -8295,6 +8429,10 @@ strings = [
 ("smithies_description_dacian", "Investing into iron smelt works will increase the production of iron and other metal goods and thus increase wealth and rents."),
 ("smithies_name_nomadic", "Tribal Smithies"),
 ("smithies_description_nomadic", "Smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
+("smithies_name_berber", "Tribal Smithies"),
+("smithies_description_berber", "Smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
+("smithies_name_garamantian", "Desert Smithies"),
+("smithies_description_garamantian", "Smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
 
 ("fishing_name_rome", "Fishing Port"),
 ("fishing_description_rome", "Building an own port for a fishing fleet will increase the production of fish and thus increase rents. It will also generate 500 denarii which are added to the rents (tolls)."),
@@ -8312,6 +8450,10 @@ strings = [
 
 ("roads_name_nomadic", "Marketplace"),
 ("roads_description_nomadic", "A marketplace will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
+("roads_name_berber", "Desert Track"),
+("roads_description_berber", "Establishing reliable desert tracks and caravan routes will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
+("roads_name_garamantian", "Caravan Route"),
+("roads_description_garamantian", "Establishing reliable trans-Saharan caravan routes will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
 
 ("hospital_name_rome", "Hospital"),
 ("hospital_description_rome", "A hospital will improve the health of the population and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
@@ -8325,6 +8467,10 @@ strings = [
 ("hospital_description_dacian", "Gaining the blessing of Derzelas will increase the health of the population and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
 ("hospital_name_nomadic", "Shaman's Hut"),
 ("hospital_description_nomadic", "A shaman will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
+("hospital_name_berber", "Marabout Healer"),
+("hospital_description_berber", "A marabout healer will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
+("hospital_name_garamantian", "Oasis Healer"),
+("hospital_description_garamantian", "A healer at the oasis will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
 
 ("habour_name_rome", "Great Harbour"),
 ("habour_description_rome", "Enlarging the port will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
@@ -8338,6 +8484,10 @@ strings = [
 ("habour_description_dacian", "Enlarging the port will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
 ("habour_name_nomadic", "Basic Port"),
 ("habour_description_nomadic", "Building a basic port will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
+("habour_name_berber", "Coastal Port"),
+("habour_description_berber", "Enlarging the coastal port will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
+("habour_name_garamantian", "Oasis Trading Post"),
+("habour_description_garamantian", "Expanding the oasis trading post will increase trade revenue and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
 
 
 ("farming_name_rome", "Provincial Farming"),
@@ -8352,6 +8502,10 @@ strings = [
 ("farming_description_dacian", "Give lands to local aristocracy to harvest grain and other goods will increase rents."),
 ("farming_name_nomadic", "Tributary Farms"),
 ("farming_description_nomadic", "More farmers who pay tributes will mean an increase of rents."),
+("farming_name_berber", "Amazigh Farmsteads"),
+("farming_description_berber", "Investing into new farmsteads and irrigation will increase the production of grain and other goods and thus increase rents."),
+("farming_name_garamantian", "Oasis Farms"),
+("farming_description_garamantian", "Investing into oasis farms and irrigation will increase the production of grain, dates and other goods and thus increase rents."),
 
 
 ("pasture_name_rome", "Provincial pastureland"),
@@ -8366,6 +8520,10 @@ strings = [
 ("pasture_description_dacian", "Giving pastureland to local aristocracy will allow them to grow more cattle, sheep and horses, which will generate more rents over time."),
 ("pasture_name_nomadic", "Tribal Herds"),
 ("pasture_description_nomadic", "Enlarge the herds of the tribe with more cattle, sheep and horses, which will generate more rents over time."),
+("pasture_name_berber", "Berber Pasturelands"),
+("pasture_description_berber", "Increasing the pastureland will allow more cattle, sheep and horses to graze, which will generate more rents over time."),
+("pasture_name_garamantian", "Desert Herds"),
+("pasture_description_garamantian", "Increasing the desert herds of camels, goats and horses will generate more rents over time."),
 
 
 ("trader_name_rome", "Provincial Trader"),
@@ -8380,6 +8538,10 @@ strings = [
 ("trader_description_dacian", "Investment into regional trade will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
 ("trader_name_nomadic", "Trading Post"),
 ("trader_description_nomadic", "A trading post will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
+("trader_name_berber", "Suq"),
+("trader_description_berber", "A suq will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
+("trader_name_garamantian", "Oasis Bazaar"),
+("trader_description_garamantian", "An oasis bazaar will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
 
 
 ("ironmine_name_rome", "Iron mine"),
@@ -8410,6 +8572,10 @@ strings = [
 ("firefighters_description_dacian", "Make waster disposal more efficient to decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 ("firefighters_name_nomadic", "Altar"),
 ("firefighters_description_nomadic", "Build an altar to honor the gods. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("firefighters_name_berber", "Sanctuary of Anzar"),
+("firefighters_description_berber", "Build a sanctuary for Anzar, the Berber god of rain, to honour him. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("firefighters_name_garamantian", "Sanctuary of Gurzil"),
+("firefighters_description_garamantian", "Build a sanctuary to honor Gurzil, the Garamantian war deity. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 
 ("watchtower_name_rome", "Watch Tower"),
 ("watchtower_description_rome", "A watch tower lets the villagers raise alarm earlier. The time it takes for enemies to loot the village increases by 50%."),
@@ -8426,6 +8592,10 @@ strings = [
 ("school_description_dacian", "A school to teach the local aristocracy will increases the loyality by +1 every month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 ("school_name_nomadic", "Learning Grove"),
 ("school_description_nomadic", "A learning grove increases the loyality of the villagers to you by +1 every month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("school_name_berber", "Assembly of Elders"),
+("school_description_berber", "Building a hall where the elders can gather will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("school_name_garamantian", "Council of Elders"),
+("school_description_garamantian", "Building a place where the elders can gather will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 
 ("messenger_post_name_rome", "Messenger Post"),
 ("messenger_post_description_rome", "A messenger post lets the inhabitants send you a message whenever enemies are nearby, even if you are far away from here. It will cost 250 denarii a month to maintain (costs will be paid from rents)."),
@@ -8447,6 +8617,10 @@ strings = [
 ("forum_description_dacian", "Building a great temple for Zalmoxis is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be increased due to pilgrims coming into the town."),
 ("forum_name_nomadic", "Sanctuary of Api"),
 ("forum_description_nomadic", "Hounor the great goddess Api. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the tariffs income will be increased due to pilgrims entering town."),
+("forum_name_berber", "Agellid's Court"),
+("forum_description_berber", "Building a grand court for the agellid is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
+("forum_name_garamantian", "Royal Court of the Garamantes"),
+("forum_description_garamantian", "Building a grand royal court is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
 
 ("temple_name_rome", "Temple of {s38}"),
 ("temple_description_rome", "Your own temple to honor {s38} will allow you to make sacrifices at the town. It will for sure please {s38}."),
@@ -8463,6 +8637,10 @@ strings = [
 ("theatre_description_dacian", "Hosting various different types of games on a regular gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 ("theatre_name_nomadic", "Great Horce Racing Games"),
 ("theatre_description_nomadic", "Horse races give the people another possibility to enjoy. Holding such games regularly is a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("theatre_name_berber", "Tribal Gathering"),
+("theatre_description_berber", "Hosting great tribal gatherings gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("theatre_name_garamantian", "Chariot Games"),
+("theatre_description_garamantian", "Hosting great four-horse chariot races, for which the Garamantes are feared, gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 
 ("public_baths_name_rome", "Public Baths"),
 ("public_baths_description_rome", "Baths are a place for people to enjoy. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
@@ -8476,6 +8654,10 @@ strings = [
 ("public_baths_description_dacian", "A great sanctuary to honor Kotys. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 ("public_baths_name_nomadic", "House of the Ancestors"),
 ("public_baths_description_nomadic", "A holy place to honor the dead and drink to their memory. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("public_baths_name_berber", "Sacred Spring"),
+("public_baths_description_berber", "A sacred spring is a place of reverence and enjoyment. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("public_baths_name_garamantian", "Sacred Oasis"),
+("public_baths_description_garamantian", "A sacred oasis dedicated to the gods is a place of reverence and enjoyment. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 
 ("triumphal_arch_name_rome", "Triumphal Arch"),
 ("triumphal_arch_description_rome", "A triumphal arch show your most famous victories over your enemies. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
@@ -8489,6 +8671,10 @@ strings = [
 ("triumphal_arch_description_dacian", "Build a scriptorium to spread your fame. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
 ("triumphal_arch_name_nomadic", "Kurgan Field"),
 ("triumphal_arch_description_nomadic", "Create a place to burry great nobles. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
+("triumphal_arch_name_berber", "Victory Stele"),
+("triumphal_arch_description_berber", "A stele to commemorate your most famous victories over your enemies. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
+("triumphal_arch_name_garamantian", "Victory Stele of the Garamantes"),
+("triumphal_arch_description_garamantian", "A great stele to commemorate your most famous victories. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
 
 
 ("barracks_name_rome", "Barracks"),
@@ -8503,6 +8689,10 @@ strings = [
 ("barracks_description_dacian", "Build a great hall to encourage warriors of your people to settle here. It will allow you to recruit troops of your kingdom."),
 ("barracks_name_nomadic", "Warrior Camp"),
 ("barracks_description_nomadic", "Build a camp to give warriors of your people a place to life. It will allow you to recruit troops of your kingdom."),
+("barracks_name_berber", "Warrior Encampment"),
+("barracks_description_berber", "Build a warrior encampment to encourage warriors of your people to settle here. It will allow you to recruit troops of your kingdom."),
+("barracks_name_garamantian", "Charioteer's Camp"),
+("barracks_description_garamantian", "Build a charioteer's camp to give warriors and charioteers of your people a place to train. It will allow you to recruit troops of your kingdom."),
 
 ("culture_name_rome", "Romanize the population"),
 ("culture_description_rome", "By introducing your traditions, laws and rituals to the local population, you can change the culture of the settlement in a peaceful way."),
@@ -8516,6 +8706,10 @@ strings = [
 ("culture_description_dacian", "By settling warriors and people of your culture you can change the culture of the settlement in a peaceful way."),
 ("culture_name_nomadic", "Settle people of your culture"),
 ("culture_description_nomadic", "By settling warriors and people of your culture you can change the culture of the settlement in a peaceful way."),
+("culture_name_berber", "Settle Berber People"),
+("culture_description_berber", "By settling Berber warriors and people you can change the culture of the settlement in a peaceful way."),
+("culture_name_garamantian", "Settle Garamantian People"),
+("culture_description_garamantian", "By settling Garamantian warriors and people you can change the culture of the settlement in a peaceful way."),
 
 ("event_mild_winter_name", "mild winter"),
 ("event_mild_winter_description", "The current winter is mild."),
@@ -8805,6 +8999,14 @@ strings = [
 ("kingdom_23_reinforcements_b","Syrian Lordly Retinue"),
 ("kingdom_23_reinforcements_c","Syrian Royal Retinue"),
 
+("kingdom_10_reinforcements_a","Berber Levies"),
+("kingdom_10_reinforcements_b","Berber Retinue"),
+("kingdom_10_reinforcements_c","Berber Guard"),
+
+("kingdom_11_reinforcements_a","Garamantian Levies"),
+("kingdom_11_reinforcements_b","Garamantian Retinue"),
+("kingdom_11_reinforcements_c","Garamantian Guard"),
+
 ("hair_1","hair_1"),
 # ("hair_2","hair_2"),
 # ("hair_3","hair_3"),
@@ -8829,30 +9031,31 @@ strings = [
 
 ("diplo_casus_expired_reparations_accepted","In order to avoid war they decide to accept the demand. A sum of {reg40} denarii has been paid as tribute."),
 ("diplo_casus_expired_reparations_refused_war","They refuse the demand and declare war!"),
-
-("minor_faction_description_garamantes",
-  "The Garamantes were an ancient civilization based in the southern region of Libya. They were descended from Berber tribes and Saharan pastoralists, and their civilization emerged around 1000 BC, "
-  +"lasting until the late 7th century AD. The Garamantes were known for their innovative agricultural practices, particularly their extensive qanat irrigation system. Their kingdom covered a vast area in "
-  +"the Fezzan region of southern Libya, and they established the first urban society in a major desert not centered on a river system. "
-  +"^^Historical references to the Garamantes date back to the 5th century BC, with Herodotus describing them as a significant nation involved in cattle herding and date farming. Roman writers had mixed "
-  +"perceptions of the Garamantes, with some describing them as having diverse racial types. The Garamantes were known for bearing ritual scars and tattoos, and they engaged in conflicts with Roman forces. "
-  +"The decline of their culture may have been due to worsening climatic conditions and the overuse of water resources. "
-  +"^^The Garamantes built an extensive network of tunnels and shafts to extract fossil water, known as foggaras. This allowed agriculture to thrive in the desert, and slave labor was used to maintain these "
-  +"systems. The Tichitt culture may have contributed to Garamantian culture in areas such as domestic architecture and ceramics. "
-  +"^^There is speculation regarding the Garamantes involvement in slave raiding, as Herodotus mentioned them hunting Troglodyte Ethiopians on chariots, potentially for purposes of enslavement "
-  +"or trade in ancient times. "
+("minor_faction_description_nasamones",
+  "The Nasamones were a powerful ancient Berber confederation based in the coastal region of Syrtica and the inland oases of modern-day Libya. "
+  +"A semi-nomadic people, they dominated the dangerous shores of the Gulf of Sirte and controlled highly lucrative trans-Saharan trade routes. "
+  +"^^Historical references to the Nasamones date back to the 5th century BC, with Herodotus describing them as a numerous and fierce nomadic nation. "
+  +"During the summer, they would leave their cattle on the coast and journey inland to the Awjila oasis to harvest dates. They were also renowned "
+  +"for launching daring exploratory expeditions deep into the unforgiving Sahara desert.^^"
+  +"The Nasamones had a fearsome reputation among the Greeks and Romans, known for preying on the many merchant ships that wrecked along their treacherous coastline. "
+  +"They fiercely resisted Roman expansion and taxation. In the late 1st century AD, they launched a massive revolt, completely defeating a Roman governor's army. "
+  +"However, they were ambushed and massacred after drinking themselves to sleep on plundered Roman wine, prompting Emperor Domitian to falsely boast he had 'forbidden them to exist.'^^"
+  +"Economically, they controlled crucial trade hubs and derived wealth from both commerce and raiding. In Greco-Roman mythology, their lineage was traced "
+  +"back to a founding king named Nasamon, who was said to be the grandson of the god Apollo."
 ),
-("minor_faction_description_gaetuli",
-  "The Gaetuli were an ancient Berber tribe in North Africa. They originally inhabited a region that covered the desert area south of the Atlas Mountains and the Sahara, "
-  +"but there is evidence they also lived along the Mediterranean coasts of what is now Algeria and Tunisia. During Roman times, the Autololes Gaetuli established themselves "
-  +"in modern-day Morocco. They were known for their skills in horse rearing and the production of purple dye from shellfish.^^ "
-  +"Roman perceptions of the Gaetuli varied, with some early accounts portraying them as uncivilized, while later accounts acknowledged ethnic diversity among Berber tribes. "
-  +"Roman records show that the Gaetuli played a role in the Jugurthine War and the Bellum Octavianum, and they later engaged in the Gaetulian War. They also provided "
-  +"the Roman Empire with exotic animals and purple dye through trade.^^ "
-  +"The Gaetuli had a diverse lifestyle due to the region's varying climates. They lived in huts in mountainous areas but some were also nomads in the deserts. "
-  +"They were known for their warlike tendencies and frequent invasions, targeting both Roman territories and other Numidian tribes. The Gaetuli often intermarried with other tribes.^^ "
-  +"Economically self-sufficient due to their nomadic nature, the Gaetuli relied on hunting and farming for sustenance. They traded with Roman colonies for goods such as murex for purple dye and "
-  +"exotic animals like lions, gazelles, and tigers.^^Religiously, Iarbas, a figure from Roman mythology, was said to be the first king of the Gaetuli "
+("minor_faction_description_baquates",
+  "The Baquates were a prominent ancient Moorish-Berber tribe located in the province of Mauretania Tingitana, in modern-day Morocco. "
+  +"They primarily inhabited the rugged Middle Atlas mountains and the surrounding inland valleys, situated directly on the frontier "
+  +"of the major Roman city of Volubilis.^^"
+  +"Living a largely semi-nomadic and transhumant lifestyle, the Baquates moved their herds down into the fertile Roman plains during the winter "
+  +"and retreated to their mountain strongholds in the summer. Rather than existing merely as disorganized raiders, they were a highly structured political entity "
+  +"that engaged in complex, shifting diplomacy with the Roman Empire.^^"
+  +"The Baquates are famous in the historical record for their peace treaties. Archaeologists have discovered numerous inscribed stone altars at Volubilis, "
+  +"documenting formal agreements between Roman governors and the ruling chieftains, or 'principes', of the tribe. Depending on the political climate, "
+  +"they vacillated between being sworn allies and dangerous enemies of Rome.^^"
+  +"When the Roman military presence weakened, the Baquates frequently forged massive tribal confederations with neighboring groups like the Macenites. "
+  +"These alliances posed such a severe military threat to the settled agricultural plains that they eventually forced the Romans to construct heavy defensive "
+  +"walls around Volubilis to protect the city from being sacked."
 ),
 ("minor_faction_description_nabataea",
   "The Nabataeans were an ancient Arab people who inhabited northern Arabia and the southern Levant. They emerged as a distinct civilization between the 4th and 2nd centuries BCE, "
@@ -8977,6 +9180,8 @@ strings = [
 ("kingdom_25_description", "How does one describe the man? Born in a village close to Rome in 9AD, Vespasianus, a man from an equestrian background, rose through the ranks of the political and military order, becoming a Praetor and then gaining membership in the senate. A man known for his military success and to be more honourable and less avaricious than his fellow Roman aristocrats, he might seem like a standard Roman equestrian, but make no mistake, his popularity in the legion, coupled with the increasing unpopularity of the current emperor Nero has brought ideas into his head. Far too long has the Imperial diadem been worn by unworthy men, who shame the legacies of Caesar and Augustus, will Vespasianus be the one to topple Nero and become Emperor? Only time will tell."),
 ("kingdom_26_description", "Born in 15 AD in Nocera Superiore, Vitellius is typically known as fat and loves nothing more than to party. But underneath all that fat, lies years of hard work and connections: He befriended two emperors, rose through the ranks, achieved governorship of Africa and popularity with the troops, Nero may jape about Vitellius, they all may, but this is an age of uncertainty, an age of treachery and deceit and if Nero and the rest aren't careful, they may find themselves begging for mercy from a man who loves not to be humiliated, for Vitellius has not only appetite for food and wine, but also for power, for should he succeed, they will choke on their laughter."),
 ("kingdom_27_description", "Born in 3 BC near Terracina, Galba is from a distinguished noble family, even claiming to be directly descendant from Jupiter, he is not a man to be trifled with. Brother of a murdered sibling, he rose through the ranks to become Praetor, followed by governor of Aquitania and finally a Consul. As commander of the legions of Upper Germany, Galba gained a reputation as a disciplinarian. He has one enemy however: Time. He retired after serving Caligula and those before him loyally, yet has seen how the empire is slowly being ruled by unworthy emperors, who prioritise pleasure over rule and duty. His recalling to serve as governor of Hispania per the request of Nero, but is now growing more ambitious and restless as he's getting older. Will he die having served incompetent emperors all his life? Or will he use the remaining years he has to finally cleanse Rome from all the filth which besmirches her? Only time will tell. Men may wake one day and see Nero on a cross and Galba their new emperor."),
+("kingdom_28_description", "The Gaetuli are a fierce confederation of Berber tribes roaming the arid steppes and mountains south of the Roman province of Africa. Proud and unbowed, they have resisted every attempt by Rome to reduce them to subjects, raiding the settled lands and vanishing into the desert wastes before legions can give chase. Their king, Massinissa, inherits his great name from a legendary ancestor who once ruled all of Numidia. At thirty-six years of age he is a hardened warrior chieftain, commanding swift horsemen and disciplined javelin-men who know every fold of the land. Yet Massinissa is more than a raider; he dreams of uniting the scattered Gaetuli clans into a kingdom powerful enough to challenge Roman dominance over North Africa. Rome presses from the north, client kings watch from the east, and the deep desert offers no mercy. Massinissa must prove himself worthy of that ancient name or see his people scattered once more.^^Difficulty: Very Hard"),
+("kingdom_29_description", "Deep in the Saharan interior, beyond the reach of Roman legions, the Garamantes have carved a kingdom from the desert itself. Masters of the hidden foggara waterways that carry life-giving water beneath the dunes, they sustain cities and farmland where none should exist, and their four-horse war chariots once terrorised all who dared enter the Fezzan. Their king, Akhamuk, is a man of sixty years whose weathered face bears witness to a lifetime of desert campaigns and cunning diplomacy. He has kept the Romans at arm's length through a mixture of trade, tribute and carefully timed shows of strength, but the balance grows precarious. Rome's appetite for gold, slaves and exotic goods has turned admiring eyes toward the Garamantian heartland, and the desert highways that once brought the Garamantes wealth now threaten to bring invasion. Akhamuk knows his years are numbered; whether his legacy is a kingdom standing proud or one crushed beneath the Roman heel depends entirely on the choices he makes now.^^Difficulty: Hard"),
 
 ("culture_dacian", "As a member of Dacian culture, you are part of a fierce and skilled warrior society. Your people have a deep respect for the natural world, and the gods and goddesses are deeply ingrained in your daily life. You practice various rituals and sacrifices to honor them.^^You are also known for your advanced metalworking skills and your intricate crafts are highly valued and sought after. Your society is organized into small tribes, each led by a king or chief. Agriculture and mining also play a significant role in your economy.^^You have a strong sense of community and loyalty to your tribe, and your warriors are highly trained and respected. You may seem different from other cultures, but you have a deep sense of honor and pride in who you are and your heritage. Your fierce spirit and independence make you a formidable force to be reckoned with."),
 ("culture_celtic", "As a Celt, you are part of a proud and independent society, with a deep connection to the natural world. Your gods and goddesses are revered, and you practice rituals and ceremonies to honor them. Your society is divided into tribes, each led by a chieftain, and you have a strong tradition of poetry, story-telling, and bardic performances.^^You are a fierce and skilled warrior people, and your warriors are highly respected and trained. You also have a strong tradition of metalworking and crafting skills, which are highly valued and sought after.^^You have a strong sense of community and loyalty to your tribe, and your people are fiercely independent. You may seem different from other cultures, but you have a deep sense of honor and pride in who you are and your heritage. Your fierce spirit and independence make you a formidable force to be reckoned with, and your courage and bravery is respected by all."),
@@ -9034,7 +9239,7 @@ strings = [
 ("female_face_culture_bosporan",  "000000003f10224f56526dceb345eeaa00000000001d3d1a0000000000000000"),
 ("female_face_culture_arabian",  "000000003710b14346b12ddce58f6b64000000000016b6d40000000000000000"),
 ("female_face_culture_berber",  "00000000390cb08749a245da5d91c4ee00000000001cc4e30000000000000000"),
-("female_face_culture_garmantian",  "000000003600b15040c34eb734b74cac00000000000a291c0000000000000000"),
+("female_face_culture_garamantian",  "000000003600b15040c34eb734b74cac00000000000a291c0000000000000000"),
 ("female_face_culture_nubian",  "000000003904d08d248dce145c9289ad00000000001e47110000000000000000"),
 ("female_face_culture_saka",  "00000001bf00208337cf9d0edbb120db00000000001c10d30000000000000000"),
 ("female_face_culture_syrian",  "00000001af0041d438aa84e4558a21b100000000001dca9c0000000000000000"),
@@ -9630,6 +9835,7 @@ strings = [
 ("subculture_hispanic_baetican", "Iberian"),
 ("subculture_hispanic_lusitanian", "Iberian"),
 ("subculture_african_mauretanian", "Berber"), # Could also be "Moorish" or "Numidian" depending on nuance
+("subculture_african_mauretanian_tingitanian", "Berber"),
 ("subculture_african_proconsular", "Berber"), # For Africa Proconsularis
 ("subculture_african_cyrenaican", "Garamantian"),
 ("subculture_african_egyptian", "Egyptian"),
@@ -10506,6 +10712,24 @@ strings = [
   ("faction_relation_detoriated_details_s13", "Your relation with {s1} has deteriorated from {reg1} to {reg2}, as they have {s13} relations with the {s2}."),
   ("good", "good"),
   ("bad", "bad"),
+
+  # Bandit leader greetings (first meeting)
+  ("bandit_leader_greet_first_honor_high",   "So you are {playername}. A man of honour comes to my camp. I have little use for such men. State your business."),
+  ("bandit_leader_greet_first_honor_mid",    "A stranger enters my camp. You have courage, I will grant that. What do you want?"),
+  ("bandit_leader_greet_first_honor_low",    "I know of you, {playername}. Your deeds precede you. What do you want from me?"),
+  ("bandit_leader_greet_first_honor_vlow",   "So you are {playername}. They speak your name in fear from Rome to the eastern sands. Perhaps we understand each other. What brings you here?"),
+
+  # Bandit leader greetings (subsequent meetings)
+  ("bandit_leader_greet_again_honor_high",   "You again. Still the righteous one, I see. What do you want now?"),
+  ("bandit_leader_greet_again_honor_mid",    "Back again, {playername}. What is it this time?"),
+  ("bandit_leader_greet_again_honor_low",    "You return. I had a feeling you would. What do you want?"),
+  ("bandit_leader_greet_again_honor_vlow",   "You come back. Good. Speak."),
+
+  ("stability_message_negative", "Stability of the Empire decreases!"),
+  ("stability_message_positive", "Stability of the Empire increases!"),
+
+  ("rumors", "Rumors"),
+  ("personality_description", "Personality: {s13}"),
 ] + [
   ("skl_"+skills[x][0], skills[x][1]) for x in range(0, len(skills))
-] + caucasian_names + nubian_names + roman_names + dacian_names + britannic_names + germanic_names + north_african_names + persian_names + sarmatian_names + arabian_names + hebrew_names + saka_names + female_white + female_brown + female_black + egyptian_names + greek_names
+] + caucasian_names + nubian_names + roman_names + dacian_names + britannic_names + germanic_names + berber_names + garamantian_names + persian_names + sarmatian_names + arabian_names + hebrew_names + saka_names + female_white + female_brown + female_black + egyptian_names + greek_names

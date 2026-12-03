@@ -190,6 +190,10 @@ pants_shirt_armor = weight(get_armor_weight(19))|abundance(120)|head_armor(0)|bo
 pants_shirt_cape_price = get_barmour_price(13,10)
 pants_shirt_cape_armor = weight(get_armor_weight(23))|abundance(120)|head_armor(0)|body_armor(13)|leg_armor(10)|difficulty(0)
 
+#pants with light armor
+pants_light_armor_price = get_barmour_price(20,9)
+pants_light_armor = weight(get_armor_weight(29))|abundance(110)|head_armor(0)|body_armor(13)|leg_armor(9)|difficulty(6)
+
 #pants with medium armor
 pants_medium_armor_price = get_barmour_price(20,9)
 pants_medium_armor_armor = weight(get_armor_weight(29))|abundance(110)|head_armor(0)|body_armor(20)|leg_armor(9)|difficulty(6)
@@ -358,6 +362,9 @@ fur_head = weight(get_head_weight(15))|abundance(50)|head_armor(10)|body_armor(5
 #legate helm
 legate_head_price = get_headgear_price(48)
 legate_head = weight(get_head_weight(48))|abundance(50)|head_armor(48)|difficulty(8)
+
+# for noble equipment add 500 denars to base price
+noble_price_addition = 500
 
 #foot armor types:
 #light/civilian
@@ -1371,21 +1378,92 @@ roman_mail_armor_price, roman_mail_armor,imodbits_armor,
 
 
 #Garamantian
-["garmantian_armor_1", "Garamantian Loincloth with Leopardskin", [("garmantian_armor_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+["garamantian_armor_1", "Garamantian Loincloth with Leopardskin", [("garamantian_armor_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
-(call_script, "script_init_pants_long"),],),], [fac_culture_garmantian] ],
-["garmantian_armor_2", "Garamantian Loincloth with Leopardskin", [("garmantian_armor_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_armor_2", "Garamantian Loincloth with Leopardskin", [("garamantian_armor_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
-(call_script, "script_init_pants_long"),],),], [fac_culture_garmantian] ],
-["garmantian_armor_3", "Garamantian Loincloth with Leathercoat", [("garmantian_armor_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_armor_3", "Garamantian Loincloth with Leathercoat", [("garamantian_armor_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
-(call_script, "script_init_pants_long"),],),], [fac_culture_garmantian] ],
-["garmantian_armor_4", "Garamantian Loincloth with Leathercoat", [("garmantian_armor_4",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_armor_4", "Garamantian Loincloth with Leathercoat", [("garamantian_armor_4",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
-(call_script, "script_init_pants_long"),]),], [fac_culture_garmantian] ],
-["garmantian_armor_5", "Garamantian Loincloth", [("garmantian_armor_5",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+(call_script, "script_init_pants_long"),]),], [fac_culture_garamantian] ],
+["garamantian_armor_5", "Garamantian Loincloth", [("garamantian_armor_5",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item,[
-(call_script, "script_init_pants_long"),]),], [fac_culture_garmantian] ],
+(call_script, "script_init_pants_long"),]),], [fac_culture_garamantian] ],
+
+["garamantian_light_amour_1", "Garamantian Loincloth with simple Breastplate", [("lybian_light_armour_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+pants_light_armor_price, pants_light_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_light_amour_2", "Garamantian Loincloth with simple Breastplate", [("lybian_light_armour_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+pants_light_armor_price, pants_light_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_light_amour_3", "Garamantian Loincloth with simple Breastplate", [("lybian_light_armour_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+pants_light_armor_price, pants_light_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_light_amour_4", "Garamantian Loincloth with simple Breastplate", [("lybian_light_armour_4",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+pants_light_armor_price, pants_light_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+
+["garamantian_noble_cloak_1", "Noble Garamantian Loincloth with Coat", [("lybian_coat_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+pants_shirt_price+noble_price_addition, pants_shirt_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_noble_cloak_2", "Noble Garamantian Loincloth with Coat", [("lybian_coat_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+pants_shirt_price+noble_price_addition, pants_shirt_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_noble_cloak_3", "Noble Garamantian Loincloth with Coat", [("lybian_coat_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+pants_shirt_price+noble_price_addition, pants_shirt_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_noble_cloak_4", "Noble Garamantian Loincloth with Coat", [("lybian_coat_4",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+pants_shirt_price+noble_price_addition, pants_shirt_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+["garamantian_cloak_5", "Garamantian Loincloth with Coat", [("lybian_coat_5",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),],),], [fac_culture_garamantian] ],
+
+["lybian_cloth_1", "Garamantian Lioncloth", [("lybian_cloth_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),]),], [fac_culture_garamantian] ],
+["lybian_cloth_2", "Garamantian Lioncloth", [("lybian_cloth_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),]),], [fac_culture_garamantian] ],
+["lybian_cloth_3", "Garamantian Lioncloth", [("lybian_cloth_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),]),], [fac_culture_garamantian] ],
+["lybian_cloth_4", "Garamantian Lioncloth", [("lybian_cloth_4",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_pants_long"),]),], [fac_culture_garamantian] ],
+
+["lybian_breastplate_1", "Lybian Breastplate with Coat", [("lybian_breastplate_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_garamantian] ],
+["lybian_breastplate_2", "Lybian Breastplate with Coat", [("lybian_breastplate_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_garamantian] ],
+["lybian_breastplate_3", "Lybian Breastplate with Coat", [("lybian_breastplate_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_garamantian] ],
+
+["berber_noble_tunic_1", "Berber Nobel Tunic", [("berber_noble_tunic_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_desert_tunic"),]),], [fac_culture_berber] ],
+["berber_noble_tunic_2", "Berber Nobel Tunic", [("berber_noble_tunic_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_desert_tunic"),]),], [fac_culture_berber] ],
+["berber_noble_tunic_3", "Berber Nobel Tunic", [("berber_noble_tunic_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_desert_tunic"),]),], [fac_culture_berber] ],
+["berber_noble_tunic_4", "Berber Nobel Tunic", [("berber_noble_tunic_4",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_desert_tunic"),]),], [fac_culture_berber] ],
+["berber_noble_tunic_5", "Berber Nobel Tunic", [("berber_noble_tunic_5",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_desert_tunic"),]),], [fac_culture_berber] ],
+["berber_noble_tunic_6", "Berber Nobel Tunic", [("berber_noble_tunic_6",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
+(call_script, "script_init_desert_tunic"),]),], [fac_culture_berber] ],
 
 ["numidian_armor_1", "Berber Tunic", [("berber_tunic_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 pants_shirt_price, pants_shirt_armor, imodbits_cloth, [(ti_on_init_item,[
@@ -1402,6 +1480,32 @@ breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_in
 ["numidian_armor_5", "Berber Tunic with Leopardskin", [("berber_tunic_5",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item,[
 (call_script, "script_init_armor_merc"),],),], [fac_culture_berber] ],
+
+["berber_mail_1", "Berber Mail Shirt", [("berber_mail_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+roman_scale_armor_price, roman_scale_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_berber,] ],
+["berber_mail_2", "Berber Mail Shirt with Bands", [("berber_mail_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+roman_scale_armor_price, roman_scale_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_berber,] ],
+["berber_mail_3", "Berber Mail Shirt with Bands", [("berber_mail_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+roman_scale_armor_price, roman_scale_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_berber,] ],
+
+["berber_breastplate_1", "Berber Breastplate", [("berber_breastplate_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_berber,] ],
+["berber_breastplate_2", "Berber Breastplate", [("berber_breastplate_2",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_berber,] ],
+["berber_breastplate_3", "Berber Breastplate", [("berber_breastplate_3",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_berber,] ],
+["berber_breastplate_4", "Berber Breastplate", [("berber_breastplate_4",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_berber,] ],
+["berber_breastplate_5", "Berber Breastplate with Leopard Skin", [("berber_breastplate_5",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_armor_merc"),],),], [fac_culture_berber,] ],
 
 ["nubian_tunic", "Nubian Tunic", [("nubian_tunic",0)], itp_unique|itp_type_body_armor|itp_civilian|itp_covers_legs,0,
 tunic_armor_price, pants_armor,imodbits_cloth, [(ti_on_init_item,[
@@ -1443,6 +1547,29 @@ breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_in
 ["numidian_armor_mail_4", "Nubian Scale Armour", [("nubian_armor_4",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item,[
 (call_script, "script_init_roman_simple"),],),], [fac_culture_nubian,fac_culture_egyptian] ],
+
+["light_nubian_armor_01_normal", "Light Nubian Scale Armour", [("light_nubian_armor_01_normal",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+bandit_armor_price, bandit_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_nubian_light"),],),], [fac_culture_nubian,fac_culture_egyptian] ],
+
+["light_nubian_armor_02_normal", "Nubian Clothing", [("light_nubian_armor_02_normal",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_nubian_light"),],),], [fac_culture_nubian,fac_culture_egyptian] ],
+
+["light_nubian_armor_03_normal", "Light Nubian Scale Armour", [("light_nubian_armor_03_normal",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+bandit_armor_price, bandit_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_nubian_light"),],),], [fac_culture_nubian,fac_culture_egyptian] ],
+
+["light_nubian_armor_04_normal", "Nubian Clothing", [("light_nubian_armor_04_normal",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_nubian_light"),],),], [fac_culture_nubian,fac_culture_egyptian] ],
+
+["light_nubian_armor_05_normal", "Light Nubian Scale Armour", [("light_nubian_armor_05_normal",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+bandit_armor_price, bandit_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_nubian_light"),],),], [fac_culture_nubian,fac_culture_egyptian] ],
+["light_nubian_armor_06_normal", "Light Nubian Scale Armour", [("light_nubian_armor_06_normal",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+bandit_armor_price, bandit_armor, imodbits_armor, [(ti_on_init_item,[
+(call_script, "script_init_nubian_light"),],),], [fac_culture_nubian,fac_culture_egyptian] ],
 
 ["nubian_padded_armour_1", "Nubian Padded Armour", [("nubian_padded_armour_1",0)], itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 tunic_light_armor_price, tunic_light_armor_armor, imodbits_cloth, [(ti_on_init_item,[
@@ -1627,7 +1754,7 @@ pants_shirt_price, pants_shirt_armor,imodbits_cloth, [(ti_on_init_item,[(call_sc
 pants_shirt_price, pants_shirt_armor,imodbits_cloth, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 
 ["celtic_light_noble_1", "Celtic Noble Shirt with Cape", [("ad_longsleeveshirt_celtic_11",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
-pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item,[
+pants_shirt_cape_price+noble_price_addition, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item,[
     (store_trigger_param_2, ":troop"),
     (try_begin),
         (this_or_next|eq, ":troop", "trp_player"),
@@ -1640,7 +1767,7 @@ pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item
     (try_end),
 (call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 ["celtic_light_noble_2", "Celtic Noble Shirt with Cape", [("ad_longsleeveshirt_celtic_09",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
-pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item,[
+pants_shirt_cape_price+noble_price_addition, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item,[
     (store_trigger_param_2, ":troop"),
     (try_begin),
         (this_or_next|eq, ":troop", "trp_player"),
@@ -1653,7 +1780,7 @@ pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item
     (try_end),
 (call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 ["celtic_light_noble_3", "Celtic Noble Shirt with Cape", [("ad_longsleeveshirt_celtic_08",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
-pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item,[
+pants_shirt_cape_price+noble_price_addition, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item,[
     (store_trigger_param_2, ":troop"),
     (try_begin),
         (this_or_next|eq, ":troop", "trp_player"),
@@ -1666,7 +1793,7 @@ pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item
     (try_end),
 (call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 ["celtic_light_noble_4", "Celtic Noble Shirt with Cape", [("ad_longsleeveshirt_celtic_12",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
-pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item,[
+pants_shirt_cape_price+noble_price_addition, pants_shirt_cape_armor,imodbits_cloth, [(ti_on_init_item,[
     (store_trigger_param_2, ":troop"),
     (try_begin),
         (this_or_next|eq, ":troop", "trp_player"),
@@ -1689,13 +1816,13 @@ roman_mail_heavy_armor_price, roman_mail_heavy_armor,imodbits_armor, [(ti_on_ini
 ["celtic_heavy4", "Celtic Hamata", [("celtic_mail_ws_04",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
 roman_mail_heavy_armor_price, roman_mail_heavy_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 ["celtic_noble_1", "Celtic Noble Hamata", [("celtic_noble_mail_1",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 ["celtic_noble_2", "Celtic Noble Hamata", [("celtic_noble_mail_2",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 ["celtic_noble_3", "Celtic Noble Hamata", [("celtic_noble_mail_3",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 ["celtic_noble_4", "Celtic Noble Hamata", [("celtic_noble_mail_4",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_celtic,fac_culture_caledonian] ],
 
 #celts painted
 ["celts_painted1", "Painted Body", [("war_paint_two",0)],itp_unique|itp_type_body_armor  |itp_covers_legs ,0,
@@ -1954,17 +2081,17 @@ pants_with_mail_price,pants_with_mail_armor,imodbits_armor, [(ti_on_init_item,[(
 
 #dacian heavy
 ["dacian_heavy1", "Dacian Noble Squamata", [("dcchain1",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
 ["dacian_heavy2", "Dacian Noble Squamata", [("dcchain2",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
 ["dacian_heavy3", "Dacian Noble Hamata", [("dcchain3",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
 ["dacian_heavy4", "Dacian Noble Hamata", [("dcchain4",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
 ["dacian_heavy5", "Dacian Noble Squamata", [("dcchain5",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
 ["dacian_heavy6", "Dacian Noble Squamata", [("dcchain6",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
-noble_mail_price, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
+noble_mail_price+noble_price_addition, noble_mail_armor,imodbits_armor, [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_dacian] ],
 
 
 ["germanic_completenaked1", "Germanic Pants with Bearskin", [("germloincloth1",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
@@ -2013,7 +2140,7 @@ pants_price, pants_armor,imodbits_cloth,
 
 #germanic light
 ["germanic_noble_tunic_1", "Germanic Noble Tunic with Cape", [("germanic_noble_tunic_1",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
-pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [
+pants_shirt_cape_price+noble_price_addition, pants_shirt_cape_armor,imodbits_cloth, [
     (ti_on_init_item,[
     (store_trigger_param_2, ":troop"),
     (try_begin),
@@ -2028,7 +2155,7 @@ pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [
     (call_script, "script_init_eastern_troop"),]),
 ], [fac_culture_germanic] ],
 ["germanic_noble_tunic_2", "Germanic Noble Tunic with Cape", [("germanic_noble_tunic_2",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
-pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [
+pants_shirt_cape_price+noble_price_addition, pants_shirt_cape_armor,imodbits_cloth, [
     (ti_on_init_item,[
     (store_trigger_param_2, ":troop"),
     (try_begin),
@@ -2043,7 +2170,7 @@ pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [
     (call_script, "script_init_eastern_troop"),]),
 ], [fac_culture_germanic] ],
 ["germanic_noble_tunic_3", "Germanic Noble Tunic with Cape", [("germanic_noble_tunic_3",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
-pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [
+pants_shirt_cape_price+noble_price_addition, pants_shirt_cape_armor,imodbits_cloth, [
     (ti_on_init_item,[
     (store_trigger_param_2, ":troop"),
     (try_begin),
@@ -2058,7 +2185,7 @@ pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [
     (call_script, "script_init_eastern_troop"),]),
 ], [fac_culture_germanic] ],
 ["germanic_noble_tunic_4", "Germanic Noble Tunic with Cape", [("germanic_noble_tunic_4",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
-pants_shirt_cape_price, pants_shirt_cape_armor,imodbits_cloth, [
+pants_shirt_cape_price+noble_price_addition, pants_shirt_cape_armor,imodbits_cloth, [
     (ti_on_init_item,[
     (store_trigger_param_2, ":troop"),
     (try_begin),
@@ -2671,6 +2798,22 @@ tunic_light_armor_price, tunic_light_armor_armor,imodbits_cloth,
 [(ti_on_init_item,[(call_script, "script_init_roman_poor"),]),], [fac_culture_roman,fac_culture_greek]  ],
 
 #arabian
+["arab_simple_cloth_1", "Arabian Simple Cloth", [("arab_simple_cloth_1",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_pants_long"),]),], [fac_culture_roman,fac_culture_greek,fac_culture_syrian,fac_culture_egyptian,fac_culture_parthian,fac_culture_judean] ],
+
+["arab_simple_cloth_2", "Arabian Simple Cloth", [("arab_simple_cloth_2",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_pants_long"),]),], [fac_culture_roman,fac_culture_greek,fac_culture_syrian,fac_culture_egyptian,fac_culture_parthian,fac_culture_judean] ],
+
+["arab_simple_cloth_3", "Arabian Simple Cloth", [("arab_simple_cloth_3",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_pants_long"),]),], [fac_culture_roman,fac_culture_greek,fac_culture_syrian,fac_culture_egyptian,fac_culture_parthian,fac_culture_judean] ],
+
+["arab_simple_cloth_4", "Arabian Simple Cloth", [("arab_simple_cloth_4",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
+tunic_armor_price, tunic_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_pants_long"),]),], [fac_culture_roman,fac_culture_greek,fac_culture_syrian,fac_culture_egyptian,fac_culture_parthian,fac_culture_judean] ],
+
 ["arabian_tunic_1", "Arabian Tunic", [("arabian_cloth_1",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian,0,
 tunic_armor_price, tunic_armor_armor,imodbits_cloth,
 [(ti_on_init_item,[(call_script, "script_init_eastern_troop_2"),]),], [fac_culture_roman,fac_culture_greek,fac_culture_syrian,fac_culture_egyptian,fac_culture_parthian,fac_culture_judean] ],
@@ -2687,6 +2830,16 @@ toga_a_noble_armor_price, toga_a_noble_armor,imodbits_none,
 ["arab_noble_tunic_2", "Noble Robe", [("arabian_noble_cloth_2",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
 toga_a_noble_armor_price, toga_a_noble_armor,imodbits_none,
 [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_roman,fac_culture_greek, fac_culture_syrian,fac_culture_egyptian, fac_culture_parthian,fac_culture_judean]  ],
+
+["arabian_lamellar_armor_1", "Arabian Lamellar Armour", [("arabian_lamellar_armor_1",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
+pants_with_mail_price, pants_with_mail_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop_2"),]),], [fac_culture_parthian, fac_culture_syrian,fac_culture_egyptian,fac_culture_roman,fac_culture_greek]  ],
+["arabian_lamellar_armor_2", "Arabian Lamellar Armour", [("arabian_lamellar_armor_2",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
+pants_with_mail_price, pants_with_mail_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop_2"),]),], [fac_culture_parthian, fac_culture_syrian,fac_culture_egyptian,fac_culture_roman,fac_culture_greek]  ],
+["arabian_lamellar_armor_3", "Arabian Lamellar Armour", [("arabian_lamellar_armor_3",0)], itp_merchandise|itp_type_body_armor|itp_covers_legs,0,
+pants_with_mail_price, pants_with_mail_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop_2"),]),], [fac_culture_parthian, fac_culture_syrian,fac_culture_egyptian,fac_culture_roman,fac_culture_greek]  ],
 
 ["arabian_armor_b", "Arabian Lamellar Armour", [("arabian_armor_b",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs ,0,
 pants_linothorax_price,pants_linothorax_armor,imodbits_armor,
@@ -3211,6 +3364,43 @@ dress_armor_price,dress_armor,imodbits_none,
 [(ti_on_init_item,[  (call_script, "script_init_dress_no_arms"),]), ], [fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]],
 
 #more generic eastern armoury
+["desert_tunic_1", "White Long Tunic", [("desert_tunic_robe_1",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean,fac_culture_roman,fac_culture_greek] ],
+["desert_tunic_2", "Yellow Long Tunic", [("desert_tunic_robe_10",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean,fac_culture_roman,fac_culture_greek]  ],
+["desert_tunic_3", "Green Long Tunic", [("desert_tunic_robe_11",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean,fac_culture_roman,fac_culture_greek]  ],
+["desert_tunic_4", "Blue Long Tunic", [("desert_tunic_robe_12",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean,fac_culture_roman,fac_culture_greek]  ],
+["desert_tunic_5", "White Long Tunic", [("desert_tunic_robe_13",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
+["desert_tunic_6", "Noble Long Tunic", [("desert_tunic_robe_14",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price+noble_price_addition,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
+["desert_tunic_7", "Noble Long Tunic", [("desert_tunic_robe_15",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price+noble_price_addition,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
+["desert_tunic_8", "Noble Long Tunic", [("desert_tunic_robe_16",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price+noble_price_addition,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
+["desert_tunic_9", "Noble Long Tunic", [("desert_tunic_robe_17",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price+noble_price_addition,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
+["desert_tunic_10", "Noble Long Tunic", [("desert_tunic_robe_18",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price+noble_price_addition,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
+["desert_tunic_11", "Noble Long Tunic", [("desert_tunic_robe_19",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price+noble_price_addition,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
+["desert_tunic_12", "Noble Long Tunic", [("desert_tunic_robe_20",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
+robe_armor_price+noble_price_addition,robe_armor_armor,imodbits_cloth,
+[(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_syrian, fac_culture_egyptian,fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
+
 ["sarranid_cloth_robe", "Worn Robe", [("sar_robe",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
 robe_armor_price,robe_armor_armor,imodbits_cloth,
 [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),] ],
@@ -3224,15 +3414,15 @@ robe_armor_price,robe_armor_armor,imodbits_cloth,
 [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),] ],
 
 ["sarranid_cloth_robe_fancy_1", "Noble Robe", [("easterncoat4",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
-toga_a_noble_armor_price, toga_a_noble_armor,imodbits_none,
+toga_a_noble_armor_price+noble_price_addition, toga_a_noble_armor,imodbits_none,
 [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
 
 ["sarranid_cloth_robe_fancy_2", "Noble Robe", [("easterncoat1",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
-toga_a_noble_armor_price, toga_a_noble_armor,imodbits_none,
+toga_a_noble_armor_price+noble_price_addition, toga_a_noble_armor,imodbits_none,
 [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
 
 ["sarranid_cloth_robe_fancy_3", "Noble Robe", [("easterncoat2",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian ,0,
-toga_a_noble_armor_price, toga_a_noble_armor,imodbits_none,
+toga_a_noble_armor_price+noble_price_addition, toga_a_noble_armor,imodbits_none,
 [(ti_on_init_item,[(call_script, "script_init_eastern_troop"),]),], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean]  ],
 
 ["skirmisher_armor", "Eastern Leather Armour", [("skirmisher_armor",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs ,0,
@@ -3412,9 +3602,40 @@ heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_bosporan,fac_cultur
 light_super_head_price,light_super_head,imodbits_cloth, [], [fac_culture_sarmatian] ],
 
 ["african_feather_band", "Bandana with Feathers", [("african_feather_band",0)], itp_merchandise|itp_type_head_armor|itp_doesnt_cover_hair ,0,
-light_super_head_price,light_super_head,imodbits_cloth, [], [fac_culture_garmantian,fac_culture_nubian] ],
+light_super_head_price,light_super_head,imodbits_cloth, [], [fac_culture_garamantian,fac_culture_nubian] ],
 ["african_feather_band_2", "Bandana with Feathers", [("african_feather_band_2",0)], itp_merchandise|itp_type_head_armor|itp_doesnt_cover_hair ,0,
-light_super_head_price,light_super_head,imodbits_cloth, [], [fac_culture_garmantian,fac_culture_nubian] ],
+light_super_head_price,light_super_head,imodbits_cloth, [], [fac_culture_garamantian,fac_culture_nubian] ],
+
+["lion_head", "Lion Head", [("a_lion_head",0)], itp_type_head_armor|itp_fit_to_head|itp_attach_armature,0,
+light_head_price,light_head,imodbits_plate, [], [fac_culture_garamantian,fac_culture_nubian,fac_culture_berber] ],
+["lion_head_helm", "Galea with Lion Head", [("a_lion_head_helm",0)], itp_type_head_armor|itp_fit_to_head|itp_attach_armature,0,
+signifer_head_price,signifer_head,imodbits_plate, [], [fac_culture_garamantian,fac_culture_nubian,fac_culture_berber] ],
+
+["a_old_numidian_helm", "Old Numidian Galea with Plume", [("a_old_numidian_helm",0)],  itp_merchandise|itp_type_head_armor|itp_fit_to_head|itp_attach_armature,0,
+signifer_head_price,signifer_head,imodbits_armor, [], [fac_culture_roman,fac_culture_greek,fac_culture_egyptian,fac_culture_berber] ],
+["a_old_numidian_helm_2", "Old Numidian Galea", [("a_old_numidian_helm_2",0)],  itp_merchandise|itp_type_head_armor|itp_fit_to_head|itp_attach_armature,0,
+signifer_head_price,signifer_head,imodbits_armor, [], [fac_culture_roman,fac_culture_greek,fac_culture_egyptian,fac_culture_berber] ],
+["a_old_numidian_helm_3", "Old Numidian Galea with Plume", [("a_old_numidian_helm_3",0)],  itp_merchandise|itp_type_head_armor|itp_fit_to_head|itp_attach_armature,0,
+signifer_head_price,signifer_head,imodbits_armor, [], [fac_culture_roman,fac_culture_greek,fac_culture_egyptian,fac_culture_berber] ],
+["a_old_numidian_helm_4", "Old Numidian Galea", [("a_old_numidian_helm_4",0)],  itp_merchandise|itp_type_head_armor|itp_fit_to_head|itp_attach_armature,0,
+signifer_head_price,signifer_head,imodbits_armor, [], [fac_culture_roman,fac_culture_greek,fac_culture_egyptian,fac_culture_berber] ],
+
+["pilos_old", "Old Pilos", [("pilos_old",0)], itp_unique|itp_type_head_armor |itp_covers_beard ,0,
+medium_head_price,medium_head,imodbits_plate, [], [] ],
+
+["pilos_iron", "Iron Pilos with Cloth", [("pilos_iron",0)], itp_unique|itp_type_head_armor |itp_covers_beard ,0,
+medium_head_price,medium_head,imodbits_plate, [], [] ],
+
+["pilos_brass", "Brass Pilos with Cloth", [("pilos_brass",0)], itp_unique|itp_type_head_armor |itp_covers_beard ,0,
+medium_head_price,medium_head,imodbits_plate, [], [] ],
+
+
+["a_lybian_feathers_1", "Lybian Feathers", [("a_lybian_feathers_1",0)], itp_merchandise|itp_type_head_armor|itp_doesnt_cover_hair ,0,
+light_super_head_price,light_super_head,imodbits_cloth, [], [fac_culture_garamantian] ],
+["a_lybian_feathers_2", "Lybian Feathers", [("a_lybian_feathers_2",0)], itp_merchandise|itp_type_head_armor|itp_doesnt_cover_hair ,0,
+light_super_head_price,light_super_head,imodbits_cloth, [], [fac_culture_garamantian] ],
+["a_lybian_feathers_3", "Lybian Feathers", [("a_lybian_feathers_3",0)], itp_merchandise|itp_type_head_armor|itp_doesnt_cover_hair ,0,
+light_super_head_price,light_super_head,imodbits_cloth, [], [fac_culture_garamantian] ],
 
 ["numidian_helm", "Nubian Earings", [("nubian_helmet",0)], itp_merchandise|itp_type_head_armor|itp_civilian,0,
 100, weight(0.1)|head_armor(2)|body_armor(0)|leg_armor(0)|difficulty(7) ,imodbits_plate, [], [fac_culture_nubian]  ],
@@ -3962,40 +4183,68 @@ light_head_price,light_head,imodbits_plate ],
 
 #eastern/desert
 ["turban", "Desert Turban", [("tuareg_open",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["turban_2", "Desert Turban", [("tuareg_open_green",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["desert_turban", "Desert Turban", [("tuareg",0)], itp_merchandise| itp_type_head_armor | itp_covers_beard ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["desert_turban_2", "Desert Turban", [("tuareg_blue",0)], itp_merchandise| itp_type_head_armor | itp_covers_beard ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["tuareg_new_1_green", "Desert Turban", [("tuareg_new_1_green",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["tuareg_new_1_blue", "Desert Turban", [("tuareg_new_1_blue",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["tuareg_new_1_red", "Desert Turban", [("tuareg_new_1_red",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["tuareg_new_1_white", "Desert Turban", [("tuareg_new_1_white",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["tuareg_new_2_green", "Desert Turban", [("tuareg_new_2_green",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["tuareg_new_2_blue", "Desert Turban", [("tuareg_new_2_blue",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["tuareg_new_2_red", "Desert Turban", [("tuareg_new_2_red",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["tuareg_new_2_white", "Desert Turban", [("tuareg_new_2_white",0)], itp_merchandise| itp_type_head_armor   ,0,
-phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+phrygian_head_price,phrygian_head,imodbits_cloth, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 
 ["desert_padded_hat_a", "Padded Cap", [("padded_hat_a",0)], itp_merchandise| itp_type_head_armor | itp_covers_beard  ,0,
-light_head_price,light_head,imodbits_plate, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+light_head_price,light_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["sarranid_warrior_cap", "Warrior Cap", [("tuareg_helmet",0)], itp_merchandise| itp_type_head_armor | itp_covers_beard  ,0,
-light_head_price,light_head,imodbits_plate, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+light_head_price,light_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["garamantian_horseman_helmet", "Horseman Helmet", [("sar_helmet2",0)], itp_merchandise| itp_type_head_armor   ,0,
-medium_head_price,medium_head,imodbits_plate, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+medium_head_price,medium_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["sarranid_helmet1", "Keffiyeh Helmet", [("sar_helmet1",0)], itp_merchandise| itp_type_head_armor   ,0,
-light_head_price,light_head,imodbits_plate, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+light_head_price,light_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 ["sarranid_mail_coif", "Mail Coif", [("tuareg_helmet2",0)], itp_merchandise| itp_type_head_armor ,0,
-medium_head_price,medium_head,imodbits_plate, [], [fac_culture_roman,fac_culture_greek, fac_culture_caucasian, fac_culture_parthian,fac_culture_judean] ],
+medium_head_price,medium_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+
+["pilos_with_turban_white", "Helm with Turban", [("pilos_with_turban_white",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+["pilos_with_turban_yellow", "Helm with Yellow Turban", [("pilos_with_turban_yellow",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+["pilos_with_turban_green", "Helm with Green Turban", [("pilos_with_turban_green",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+["pilos_with_turban_red", "Helm with Red Turban", [("pilos_with_turban_red",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+["pilos_with_turban_blue", "Helm with Blue Turban", [("pilos_with_turban_blue",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+["pilos_brass_with_turban_yellow", "Brass Helm with Yellow Turban", [("pilos_brass_with_turban_yellow",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+["pilos_brass_with_turban_green", "Brass Helm with Green Turban", [("pilos_brass_with_turban_green",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+["pilos_brass_with_turban_red", "Brass Helm with Red Turban", [("pilos_brass_with_turban_red",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
+
+["pilos_brass_with_turban_blue", "Brass Helm with Blue Turban", [("pilos_brass_with_turban_blue",0)], itp_merchandise| itp_type_head_armor ,0,
+heavy_head_price,heavy_head,imodbits_plate, [], [fac_culture_roman,fac_culture_egyptian, fac_culture_arabian, fac_culture_parthian,fac_culture_judean] ],
 
 #female headclothing start
 ["flower_crown", "Flower crown", [("flower_crown",0)],  itp_merchandise|itp_type_head_armor | itp_doesnt_cover_hair |itp_civilian |itp_attach_armature|itp_fit_to_head,0,
@@ -4580,10 +4829,20 @@ weight(get_w_weight(126))|difficulty(7)|spd_rtng(get_polew_speed(126)) | weapon_
 
 ["numidian_spear_2",         "Numidian War Spear", [("numidian_spear_2",0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
 get_polarm_price(167,get_w_weight(167),get_polew_speed(167),17,30),
-weight(get_w_weight(167))|difficulty(7)|spd_rtng(get_polew_speed(167)) | weapon_length(167)|swing_damage(30 , pierce) | thrust_damage(30 ,  pierce),imodbits_polearm, [], [fac_culture_berber, fac_culture_garmantian] ],
+weight(get_w_weight(167))|difficulty(7)|spd_rtng(get_polew_speed(167)) | weapon_length(167)|swing_damage(30 , pierce) | thrust_damage(30 ,  pierce),imodbits_polearm, [], [fac_culture_berber, fac_culture_garamantian] ],
 ["numidian_spear_1",         "Numidian Spear", [("numidian_spear_1",0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
 get_polarm_price(142,get_w_weight(142),get_polew_speed(142),17,28),
-weight(get_w_weight(142))|difficulty(7)|spd_rtng(get_polew_speed(142)) | weapon_length(142)|swing_damage(28 , pierce) | thrust_damage(28 ,  pierce),imodbits_polearm, [], [fac_culture_berber, fac_culture_garmantian] ],
+weight(get_w_weight(142))|difficulty(7)|spd_rtng(get_polew_speed(142)) | weapon_length(142)|swing_damage(28 , pierce) | thrust_damage(28 ,  pierce),imodbits_polearm, [], [fac_culture_berber, fac_culture_garamantian] ],
+["berber_spear_1",         "Numidian War Spear", [("berber_spear_1",0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+get_polarm_price(169,get_w_weight(169),get_polew_speed(169),17,29),
+weight(get_w_weight(169))|difficulty(7)|spd_rtng(get_polew_speed(169)) | weapon_length(169)|swing_damage(29 , pierce) | thrust_damage(29 ,  pierce),imodbits_polearm, [], [fac_culture_berber, fac_culture_garamantian] ],
+
+["garamantian_spear_2",         "Garamantian War Spear", [("garamantian_spear_2",0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+get_polarm_price(167,get_w_weight(167),get_polew_speed(167),17,30),
+weight(get_w_weight(167))|difficulty(7)|spd_rtng(get_polew_speed(167)) | weapon_length(167)|swing_damage(30 , pierce) | thrust_damage(30 ,  pierce),imodbits_polearm, [], [fac_culture_berber, fac_culture_garamantian] ],
+["garamantian_spear_1",         "Garamantian Spear", [("garamantian_spear_1",0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+get_polarm_price(173,get_w_weight(173),get_polew_speed(173),17,28),
+weight(get_w_weight(173))|difficulty(7)|spd_rtng(get_polew_speed(173)) | weapon_length(173)|swing_damage(28 , pierce) | thrust_damage(28 ,  pierce),imodbits_polearm, [], [fac_culture_berber, fac_culture_garamantian] ],
 #End nubian
 
 #Caucasian
@@ -5024,50 +5283,85 @@ weight(get_shield_weight(shield_armor_t2,38,91))|hit_points(shield_hitpoints_t2)
 get_shield_price(shield_armor_t2, 40, 85),
 weight(get_shield_weight(shield_armor_t2,40,85))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(85),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian]  ],
 
-["african_round_shield",         "African Round Shield", [("african_round_shield",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+["african_round_shield",         "Hide Round Shield", [("african_round_shield",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
 get_shield_price(shield_armor_t1, 49, 0),
-weight(get_shield_weight(shield_armor_t1,49,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(49),imodbits_shield, [], [] ],
+weight(get_shield_weight(shield_armor_t1,49,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(49),imodbits_shield, [], [
+fac_culture_egyptian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian
+] ],
+["african_round_shield_1",         "Hide Round Shield", [("african_round_shield_1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t1, 49, 0),
+weight(get_shield_weight(shield_armor_t1,49,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(49),imodbits_shield, [], [
+fac_culture_egyptian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian
+] ],
+["african_round_shield_2",         "Hide Round Shield", [("african_round_shield_2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t1, 49, 0),
+weight(get_shield_weight(shield_armor_t1,49,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(49),imodbits_shield, [], [
+fac_culture_egyptian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian
+] ],
+["african_round_shield_3",         "Hide Round Shield", [("african_round_shield_3",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t1, 49, 0),
+weight(get_shield_weight(shield_armor_t1,49,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(49),imodbits_shield, [], [
+fac_culture_egyptian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian
+] ],
+["african_round_shield_4",         "Hide Round Shield", [("african_round_shield_4",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t1, 49, 0),
+weight(get_shield_weight(shield_armor_t1,49,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(49),imodbits_shield, [], [
+fac_culture_egyptian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian
+] ],
 
 #nubian
 ["nubian_kite_shield_1",         "Nubian Heater Shield", [("nubian_kite_shield_1",0)], itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 90),
 weight(get_shield_weight(shield_armor_t2,40,90))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(92)|shield_width(30)|shield_height(40)|abundance(10),imodbits_shield, [],
-[]  ],
+[fac_culture_egyptian,fac_culture_nubian]  ],
 ["nubian_kite_shield_2",         "Nubian Heater Shield", [("nubian_kite_shield_2",0)], itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 90),
 weight(get_shield_weight(shield_armor_t2,40,90))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(92)|shield_width(30)|shield_height(40)|abundance(10),imodbits_shield, [],
-[]  ],
+[fac_culture_egyptian,fac_culture_nubian]  ],
 ["nubian_kite_shield_3",         "Nubian Heater Shield", [("nubian_kite_shield_3",0)], itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 90),
 weight(get_shield_weight(shield_armor_t2,40,90))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(92)|shield_width(30)|shield_height(40)|abundance(10),imodbits_shield, [],
-[]  ],
+[fac_culture_egyptian,fac_culture_nubian]  ],
 ["nubian_kite_shield_4",         "Nubian Heater Shield", [("nubian_kite_shield_4",0)], itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 90),
 weight(get_shield_weight(shield_armor_t2,40,90))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(92)|shield_width(30)|shield_height(40)|abundance(10),imodbits_shield, [],
-[]  ],
+[fac_culture_egyptian,fac_culture_nubian]  ],
 ["nubian_kite_shield_5",         "Nubian Heater Shield", [("nubian_kite_shield_5",0)], itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 90),
 weight(get_shield_weight(shield_armor_t2,40,90))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(92)|shield_width(30)|shield_height(40)|abundance(10),imodbits_shield, [],
-[]  ],
+[fac_culture_egyptian,fac_culture_nubian]  ],
 
 # eastern shields
-["eastern_shield_inf_light1",         "Light Eastern Shield", [("eovalspineless1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+["african_shield_inf_light1",         "Light Hide Shield", [("eovalspineless_new_1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 83),
-weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian]  ],
-["eastern_shield_inf_light2",         "Light Eastern Shield", [("eovalspineless2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_berber,fac_culture_garamantian,fac_culture_nubian]  ],
+["african_shield_inf_light2",         "Light Hide Shield", [("eovalspineless_new_2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 83),
-weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian]  ],
-["eastern_shield_inf_light3",         "Light Eastern Shield", [("eovalspineless3",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_berber,fac_culture_garamantian,fac_culture_nubian]  ],
+["african_shield_inf_light3",         "Light Hide Shield", [("eovalspineless_new_3",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 83),
-weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian]  ],
-["eastern_shield_inf_light4",         "Light Eastern Shield", [("eovalspineless4",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_berber,fac_culture_garamantian,fac_culture_nubian]  ],
+["african_shield_inf_light4",         "Light Hide Shield", [("eovalspineless_new_4",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t2, 40, 83),
-weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian]  ],
+weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_berber,fac_culture_garamantian,fac_culture_nubian]  ],
 
-["heavy_wicker_1",         "Eastern Shield", [("heavy_wicker_1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_board_shield,
+["eastern_shield_inf_light1",         "Light Wicker Shield", [("eovalspineless1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+get_shield_price(shield_armor_t2, 40, 83),
+weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian]  ],
+["eastern_shield_inf_light2",         "Light Wicker Shield", [("eovalspineless2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+get_shield_price(shield_armor_t2, 40, 83),
+weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian]  ],
+["eastern_shield_inf_light3",         "Light Wicker Shield", [("eovalspineless3",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+get_shield_price(shield_armor_t2, 40, 83),
+weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian]  ],
+["eastern_shield_inf_light4",         "Light Wicker Shield", [("eovalspineless4",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+get_shield_price(shield_armor_t2, 40, 83),
+weight(get_shield_weight(shield_armor_t2,40,83))|hit_points(shield_hitpoints_t2)|body_armor(shield_armor_t2)|spd_rtng(95)|shield_width(40)|shield_height(83)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian,fac_culture_berber,fac_culture_garamantian,fac_culture_nubian]  ],
+
+["heavy_wicker_1",         "Large Eastern Shield", [("heavy_wicker_1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_board_shield,
 get_shield_price(shield_armor_t3, 55, 130),
 weight(get_shield_weight(shield_armor_t3,55,130))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(90)|shield_width(55)|shield_height(130)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian]  ],
-["heavy_wicker_2",         "Eastern Shield", [("heavy_wicker_2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_board_shield,
+["heavy_wicker_2",         "Large Eastern Shield", [("heavy_wicker_2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_board_shield,
 get_shield_price(shield_armor_t3, 55, 130),
 weight(get_shield_weight(shield_armor_t3,55,130))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(90)|shield_width(55)|shield_height(130)|abundance(70),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian]  ],
 
@@ -5126,6 +5420,22 @@ weight(get_shield_weight(shield_armor_t3,50,100))|hit_points(shield_hitpoints_t3
 ["eastern_shield_inf_heavy8",         "Eastern Shield", [("efoval8",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t3,50,100),
 weight(get_shield_weight(shield_armor_t3,50,100))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(90)|shield_width(50)|shield_height(100)|abundance(80),imodbits_shield, [], [fac_culture_parthian,fac_culture_judean, fac_culture_caucasian]  ],
+
+["berber_shield_inf_heavy9",         "Eastern Shield", [("efoval_new_9",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+get_shield_price(shield_armor_t3,50,100),
+weight(get_shield_weight(shield_armor_t3,50,100))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(90)|shield_width(50)|shield_height(100)|abundance(80),imodbits_shield, [], [fac_culture_berber]  ],
+
+["berber_shield_inf_heavy10",         "Eastern Shield", [("efoval_new_a",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+get_shield_price(shield_armor_t3,50,100),
+weight(get_shield_weight(shield_armor_t3,50,100))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(90)|shield_width(50)|shield_height(100)|abundance(80),imodbits_shield, [], [fac_culture_berber]  ],
+
+["berber_shield_inf_heavy11",         "Eastern Shield", [("efoval_new_b",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+get_shield_price(shield_armor_t3,50,100),
+weight(get_shield_weight(shield_armor_t3,50,100))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(90)|shield_width(50)|shield_height(100)|abundance(80),imodbits_shield, [], [fac_culture_berber]  ],
+
+["berber_shield_inf_heavy12",         "Eastern Shield", [("efoval_new_c",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
+get_shield_price(shield_armor_t3,50,100),
+weight(get_shield_weight(shield_armor_t3,50,100))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(90)|shield_width(50)|shield_height(100)|abundance(80),imodbits_shield, [], [fac_culture_berber]  ],
 
 ["eastern_shield_inf_heavy9",         "Eastern Shield", [("efoval9",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_kite_shield,
 get_shield_price(shield_armor_t3,50,100),
@@ -5629,16 +5939,16 @@ weight(get_shield_weight(shield_armor_t3,45,87))|hit_points(shield_hitpoints_t3)
 # generic scutum
 ["old_scutum", "Old Scutum",   [("old_roman_scutum" ,0)], itp_merchandise|itp_type_shield|itp_cant_use_on_horseback|itp_wooden_parry, itcf_carry_board_shield,
 get_shield_price(shield_armor_t3,55,108),
-weight(get_shield_weight(shield_armor_t3,55,108))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(85)|shield_width(55)|shield_height(108)|abundance(20),imodbits_shield, [],[fac_culture_roman,fac_culture_greek]],
+weight(get_shield_weight(shield_armor_t3,55,108))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(85)|shield_width(55)|shield_height(108)|abundance(20),imodbits_shield, [],[fac_culture_roman,fac_culture_greek,fac_culture_egyptian,fac_culture_syrian]],
 ["old_scutum_2", "Old Scutum",   [("old_roman_scutum_2" ,0)], itp_merchandise|itp_type_shield|itp_cant_use_on_horseback|itp_wooden_parry, itcf_carry_board_shield,
 get_shield_price(shield_armor_t3,55,108),
-weight(get_shield_weight(shield_armor_t3,55,108))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(85)|shield_width(55)|shield_height(108)|abundance(20),imodbits_shield, [],[fac_culture_roman,fac_culture_greek]],
+weight(get_shield_weight(shield_armor_t3,55,108))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(85)|shield_width(55)|shield_height(108)|abundance(20),imodbits_shield, [],[fac_culture_roman,fac_culture_greek,fac_culture_egyptian,fac_culture_syrian]],
 ["old_scutum_3", "Old Scutum",   [("old_roman_scutum_3" ,0)], itp_merchandise|itp_type_shield|itp_cant_use_on_horseback|itp_wooden_parry, itcf_carry_board_shield,
 get_shield_price(shield_armor_t3,55,108),
-weight(get_shield_weight(shield_armor_t3,55,108))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(85)|shield_width(55)|shield_height(108)|abundance(20),imodbits_shield, [],[fac_culture_roman,fac_culture_greek]],
+weight(get_shield_weight(shield_armor_t3,55,108))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(85)|shield_width(55)|shield_height(108)|abundance(20),imodbits_shield, [],[fac_culture_roman,fac_culture_greek,fac_culture_egyptian,fac_culture_syrian]],
 ["old_scutum_4", "Old Scutum",   [("old_roman_scutum_4" ,0)], itp_merchandise|itp_type_shield|itp_cant_use_on_horseback|itp_wooden_parry, itcf_carry_board_shield,
 get_shield_price(shield_armor_t3,55,108),
-weight(get_shield_weight(shield_armor_t3,55,108))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(85)|shield_width(55)|shield_height(108)|abundance(20),imodbits_shield, [],[fac_culture_roman,fac_culture_greek]],
+weight(get_shield_weight(shield_armor_t3,55,108))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(85)|shield_width(55)|shield_height(108)|abundance(20),imodbits_shield, [],[fac_culture_roman,fac_culture_greek,fac_culture_egyptian,fac_culture_syrian]],
 
 # OLD ROMAN ROUND SHIELDS
 ["old_round_shield_5", "Small Old Roman Round Shield", [("old_round_shield_5",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
@@ -5657,23 +5967,40 @@ weight(get_shield_weight(shield_armor_t3,24,0))|hit_points(shield_hitpoints_t3)|
 get_shield_price(shield_armor_t3,24,0),
 weight(get_shield_weight(shield_armor_t3,24,0))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(97)|shield_width(24),imodbits_shield ],
 
+["big_old_round_shield_5", "Old Roman Round Shield", [("big_old_round_shield_5",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t3,32,0),
+weight(get_shield_weight(shield_armor_t3,32,0))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(97)|shield_width(32),imodbits_shield ],
+["big_old_round_shield_4", "Old Roman Round Shield", [("big_old_round_shield_4",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t3,32,0),
+weight(get_shield_weight(shield_armor_t3,32,0))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(97)|shield_width(32),imodbits_shield ],
+["big_old_round_shield_3", "Old Roman Round Shield", [("big_old_round_shield_3",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t3,32,0),
+weight(get_shield_weight(shield_armor_t3,32,0))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(97)|shield_width(32),imodbits_shield ],
+["big_old_round_shield_2", "Old Roman Round Shield", [("big_old_round_shield_2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t3,32,0),
+weight(get_shield_weight(shield_armor_t3,32,0))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(97)|shield_width(32),imodbits_shield ],
+["big_old_round_shield_1", "Old Roman Round Shield", [("big_old_round_shield_1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+get_shield_price(shield_armor_t3,32,0),
+weight(get_shield_weight(shield_armor_t3,32,0))|hit_points(shield_hitpoints_t3)|body_armor(shield_armor_t3)|spd_rtng(97)|shield_width(32),imodbits_shield ],
+
+
 # ROMAN round shields
-["roman_shield_1",         "Round Shield", [("roman_shield_1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+["roman_shield_1",         "Roman Round Shield", [("roman_shield_1",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
 get_shield_price(shield_armor_t1, 46, 0),
 weight(get_shield_weight(shield_armor_t1,46,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(46),imodbits_shield, [], [fac_culture_roman,fac_culture_greek] ],
-["roman_shield_2",         "Round Shield", [("roman_shield_2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+["roman_shield_2",         "Roman Round Shield", [("roman_shield_2",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
 get_shield_price(shield_armor_t1, 46, 0),
 weight(get_shield_weight(shield_armor_t1,46,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(46),imodbits_shield, [], [fac_culture_roman,fac_culture_greek] ],
-["roman_shield_3",         "Round Shield", [("roman_shield_3",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+["roman_shield_3",         "Roman Round Shield", [("roman_shield_3",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
 get_shield_price(shield_armor_t1, 46, 0),
 weight(get_shield_weight(shield_armor_t1,46,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(46),imodbits_shield, [], [fac_culture_roman,fac_culture_greek] ],
-["roman_shield_4",         "Round Shield", [("roman_shield_4",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+["roman_shield_4",         "Roman Round Shield", [("roman_shield_4",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
 get_shield_price(shield_armor_t1, 46, 0),
 weight(get_shield_weight(shield_armor_t1,46,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(46),imodbits_shield, [], [fac_culture_roman,fac_culture_greek] ],
-["roman_shield_5",         "Round Shield", [("roman_shield_5",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+["roman_shield_5",         "Roman Round Shield", [("roman_shield_5",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
 get_shield_price(shield_armor_t1, 46, 0),
 weight(get_shield_weight(shield_armor_t1,46,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(46),imodbits_shield, [], [fac_culture_roman,fac_culture_greek] ],
-["roman_shield_6",         "Round Shield", [("roman_shield_6",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
+["roman_shield_6",         "Roman Round Shield", [("roman_shield_6",0)], itp_merchandise|itp_type_shield|itp_wooden_parry, itcf_carry_round_shield,
 get_shield_price(shield_armor_t1, 46, 0),
 weight(get_shield_weight(shield_armor_t1,46,0))|hit_points(shield_hitpoints_t1)|body_armor(shield_armor_t1)|spd_rtng(95)|shield_width(46),imodbits_shield, [], [fac_culture_roman,fac_culture_greek] ],
 
@@ -6174,7 +6501,7 @@ weight(get_shield_weight(shield_armor_t2,30,0))|hit_points(shield_hitpoints_t2)|
 425 , abundance(80)|weight(2)|difficulty(2)|spd_rtng(85)|shoot_speed(25) | thrust_damage(28 ,  pierce)|max_ammo(3)|weapon_length(85)|accuracy(90),imodbits_thrown ], #cambiado chief
 
 #african
-["javelin_berber",         "Berber Javelins", [("javelin_x",0),("javelin_x_carry", ixmesh_carry)], itp_type_thrown|itp_primary|itp_secondary ,itcf_throw_javelin|itcf_carry_quiver_back|itcf_show_holster_when_drawn,
+["javelin_berber",         "Light Javelins", [("javelin_x",0),("javelin_x_carry", ixmesh_carry)], itp_type_thrown|itp_primary|itp_secondary ,itcf_throw_javelin|itcf_carry_quiver_back|itcf_show_holster_when_drawn,
 310, abundance(90)|weight(4)|difficulty(1)|spd_rtng(91) | shoot_speed(27) | thrust_damage(27 ,  pierce)|max_ammo(5)|weapon_length(65)|accuracy(90),imodbits_thrown ],
 
 #eastern

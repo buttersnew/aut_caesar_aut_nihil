@@ -1,2 +1,3 @@
 copy_folders_to_github
 *.pyc
+.claude/settings.local.json

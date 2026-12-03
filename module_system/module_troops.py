@@ -370,6 +370,8 @@ caucasian_standards = [itm_battle_standard]
 dacian_standards = [itm_battle_standard]
 syrian_standards = [itm_battle_standard]
 egyptian_standards = [itm_battle_standard]
+garamantian_standards = [itm_battle_standard]
+berber_standards = [itm_battle_standard]
 
 bosporan_horns = [itm_horn]
 judean_horns = [itm_trumpet_eastern]
@@ -381,6 +383,8 @@ caucasian_horns = [itm_trumpet_eastern]
 dacian_horns = [itm_horn]
 syrian_horns = [itm_trumpet_eastern]
 egyptian_horns = [itm_trumpet_eastern]
+garamantian_horns = [itm_horn]
+berber_horns = [itm_horn]
 
 jew_shields_simple = [itm_eastern_shield_inf_light5,itm_eastern_shield_inf_light6,itm_eastern_shield_inf_light1,itm_eastern_shield_inf_light2,itm_eastern_shield_inf_light3,itm_eastern_shield_inf_light4]
 jew_shields_large = [itm_judean_shield_large_1,itm_judean_shield_large_2,itm_judean_shield_large_3,itm_judean_shield_large_4]
@@ -457,6 +461,7 @@ jew_mail_2= [itm_judean_mail_1, itm_judean_mail_2, itm_judean_mail_3]
 jew_scale = [itm_judean_scale_1,itm_judean_scale_2]
 
 old_roman_roundshields = [itm_old_round_shield_1,itm_old_round_shield_2,itm_old_round_shield_3,itm_old_round_shield_4,itm_old_round_shield_5]
+big_old_roman_roundshields = [itm_big_old_round_shield_1,itm_big_old_round_shield_2,itm_big_old_round_shield_3,itm_big_old_round_shield_4,itm_big_old_round_shield_5]
 
 roman_eastern_scale = [itm_auxilia_squamata_east_1,itm_auxilia_squamata_east_3]
 
@@ -560,8 +565,8 @@ sarmatian_armor_mail_2 = [itm_sarmatian_mail_1,itm_sarmatian_mail_2]
 
 sarmatian_helm_pointed = [itm_bosporan_pointed_helm,itm_bosporan_pointed_helm_2,itm_bosporan_pointed_helm_3,itm_bosporan_pointed_helm_4]
 sarmatian_helm_spangen = [itm_bosporan_spangenhelm_1,itm_bosporan_spangenhelm_2,itm_bosporan_spangenhelm_3]
-sarmatian_helm_nobel_1 = [itm_sarmatian_heavy_helm1,itm_sarmatian_heavy_helm2,itm_sarmatian_heavy_helm3,itm_sarmatian_heavy_helm4]
-sarmatian_helm_nobel_2 = [itm_sarmatian_heavy_helm5,itm_sarmatian_heavy_helm6,itm_sarmatian_heavy_helm7,itm_sarmatian_heavy_helm8]
+sarmatian_helm_noble_1 = [itm_sarmatian_heavy_helm1,itm_sarmatian_heavy_helm2,itm_sarmatian_heavy_helm3,itm_sarmatian_heavy_helm4]
+sarmatian_helm_noble_2 = [itm_sarmatian_heavy_helm5,itm_sarmatian_heavy_helm6,itm_sarmatian_heavy_helm7,itm_sarmatian_heavy_helm8]
 
 sarmatian_helm_cap_1 = [itm_sarmatian_cap_1,itm_sarmatian_cap_2]
 sarmatian_helm_cap_2 = [itm_sarmatian_cap_3,itm_sarmatian_cap_4]
@@ -637,7 +642,7 @@ desert_turbans_open = [itm_tuareg_new_1_green,itm_tuareg_new_1_blue,itm_tuareg_n
 
 talits = [itm_tallit_red, itm_tallit_blue, itm_tallit_grey]
 
-desert_turbans_2 = [itm_turban,itm_turban_2,itm_desert_turban,itm_desert_turban_2]
+desert_turbans_2 = [itm_turban,itm_turban_2,itm_tuareg_new_1_blue,itm_tuareg_new_1_white]
 
 syrian_bow = [itm_syrian_barbed_arrows,itm_arabian_bow_1,itm_arabian_bow_2]
 syrian_shield_round = [itm_old_round_shield_2,itm_old_round_shield_4]+jew_shields_poor
@@ -657,15 +662,167 @@ syrian_swords = [itm_eastern_sword2,itm_eastern_sword3,itm_palmyran_gladius,itm_
 
 roman_tunic = [itm_roman_tunic_1,itm_roman_tunic_2,itm_roman_tunic_3,itm_roman_poor1,itm_roman_poor4,itm_roman_poor5,itm_roman_poor6,itm_roman_poor7,itm_roman_poor2,itm_roman_poor3]
 berber_tunic = [itm_numidian_armor_1,itm_numidian_armor_2,itm_numidian_armor_3,itm_numidian_armor_5]
-garamantian_tunic = [itm_garmantian_armor_3,itm_garmantian_armor_4,itm_garmantian_armor_5]
+garamantian_tunic = [itm_garamantian_armor_3,itm_garamantian_armor_4,itm_garamantian_armor_5,itm_lybian_cloth_1,itm_lybian_cloth_2,itm_lybian_cloth_3,itm_lybian_cloth_4]
 eastern_roman_tunic = [itm_judean_tunic_1,itm_judean_tunic_2,itm_judean_tunic_3,itm_judean_tunic_4,itm_judean_tunic_5,itm_judean_tunic_6]
 germanic_tunic = [itm_germanic_light1,itm_germanic_light2,itm_germanic_light3,itm_germanic_light4,itm_germanic_light5,itm_germanic_light6,
 itm_germanic_light7,itm_germanic_light8,itm_germanic_light9,itm_germanic_light10,itm_germanic_light11]
 dacian_tunic = [itm_dacian_light1,itm_dacian_light2,itm_dacian_light3,itm_dacian_light4,itm_dacian_light5,itm_dacian_light6,itm_dacian_light7,
 itm_dacian_light8,itm_dacian_light9,itm_dacian_light10,itm_dacian_light11,itm_dacian_light12]
 
-desert_tunic = [itm_sarranid_cloth_robe,itm_sarranid_cloth_robe_b,itm_sarranid_cloth_robe_c,
-itm_arabian_tunic_1,itm_arabian_tunic_2,itm_arabian_tunic_3]
+berber_light_noble = [
+  itm_berber_noble_tunic_1,itm_berber_noble_tunic_2,itm_berber_noble_tunic_3,itm_berber_noble_tunic_4,itm_berber_noble_tunic_5,itm_berber_noble_tunic_6,
+  itm_numidian_armor_5
+]
+berber_light_armour = [
+  itm_numidian_armor_1,itm_numidian_armor_2,itm_numidian_armor_3
+]
+berber_mail = [
+  itm_berber_mail_1,itm_berber_mail_2,itm_berber_mail_3,itm_numidian_armor_4
+]
+berber_breastplate = [
+  itm_berber_breastplate_1,itm_berber_breastplate_2,itm_berber_breastplate_3,itm_berber_breastplate_4,itm_berber_breastplate_5
+]
+berber_foot_light = [
+  itm_caligea
+]
+berber_foot_noble = [
+  itm_centurio_east_graves,
+  itm_centurio_west_graves
+]
+berber_light_spears = [
+  itm_numidian_spear_1
+]
+berber_spears = [
+  itm_berber_spear_1,itm_numidian_spear_2
+]
+berber_swords = [
+  itm_roman_spatha,itm_roman_spatha_2,itm_roman_spatha_3
+]
+berber_javelins = [
+  itm_javelin_berber,itm_javelin_berber
+]
+berber_helm_light = [
+  itm_lion_head
+]
+berber_helm = [
+  itm_lion_head_helm
+]
+berber_helm_old = [
+  itm_a_old_numidian_helm,
+  itm_a_old_numidian_helm_2
+]
+berber_helm_old_noble = [
+  itm_a_old_numidian_helm_3,
+  itm_a_old_numidian_helm_4
+]
+berber_round_shield_light = [
+  itm_african_round_shield_1,itm_african_round_shield_2,itm_african_round_shield_3,itm_african_round_shield_4
+]
+berber_round_shield_bigger = [
+  itm_big_old_round_shield_1,itm_big_old_round_shield_2,itm_big_old_round_shield_3,itm_big_old_round_shield_4,itm_big_old_round_shield_5
+]
+berber_shields_inf_light = [
+  itm_african_shield_inf_light1,itm_african_shield_inf_light2,itm_african_shield_inf_light3,itm_african_shield_inf_light4
+]
+berber_shields_inf = [
+  itm_berber_shield_inf_heavy9,itm_berber_shield_inf_heavy10,itm_berber_shield_inf_heavy11,
+  itm_berber_shield_inf_heavy12
+]
+
+garamantian_verylight_armour = [
+  itm_garamantian_armor_5,itm_lybian_cloth_1,itm_lybian_cloth_2,itm_lybian_cloth_3,itm_lybian_cloth_4
+]
+garamantian_light_armour = [
+  itm_garamantian_armor_3,itm_garamantian_armor_4,itm_garamantian_cloak_5,
+  itm_garamantian_light_amour_1,itm_garamantian_light_amour_2,itm_garamantian_light_amour_3,itm_garamantian_light_amour_4
+]
+garamantian_light_armour_noble = [
+  itm_garamantian_armor_1,itm_garamantian_armor_2,
+  itm_garamantian_noble_cloak_1,itm_garamantian_noble_cloak_2,
+  itm_garamantian_noble_cloak_3,itm_garamantian_noble_cloak_4
+]
+garamantian_heavy_armour = [
+  itm_lybian_breastplate_1, itm_lybian_breastplate_2, itm_lybian_breastplate_3
+]
+garamantian_shield_round_light = [
+  itm_african_round_shield,itm_hide_covered_round_shield,
+  itm_ad_mixed_round_shields_14,itm_ad_mixed_round_shields_15,
+  itm_african_round_shield_1,itm_african_round_shield_2,itm_african_round_shield_3,itm_african_round_shield_4
+]
+garamantian_shield_light = [
+  itm_african_shield_inf_light1,itm_african_shield_inf_light2,itm_african_shield_inf_light3,itm_african_shield_inf_light4,
+  itm_african_shield_2,itm_african_shield_1,itm_african_shield_3,
+  itm_eastern_shield_inf_light1,itm_eastern_shield_inf_light2,
+  itm_eastern_shield_inf_light3,itm_eastern_shield_inf_light4
+]
+garamantian_feathers = [
+  itm_african_feather_band,itm_african_feather_band_2,
+  itm_a_lybian_feathers_1,itm_a_lybian_feathers_2,itm_a_lybian_feathers_3
+]
+garamantian_helm_light = [
+  itm_sarranid_felt_hat,itm_headcloth
+]
+garamantian_helm_medium = [
+  itm_pilos_old
+]
+garamantian_foot_light = [
+  itm_caligea
+]
+garamantian_foot_noble = [
+  itm_centurio_east_graves
+]
+garamantian_light_spears = [
+  itm_garamantian_spear_1
+]
+garamantian_spears = [
+  itm_garamantian_spear_2
+]
+garamantian_javelins = [
+  itm_javelin_berber
+]
+
+desert_tunic = [
+  itm_sarranid_cloth_robe,itm_sarranid_cloth_robe_b,itm_sarranid_cloth_robe_c,itm_desert_tunic_1,itm_desert_tunic_5,
+  itm_arabian_tunic_1,itm_arabian_tunic_2,itm_arabian_tunic_3
+]
+arab_simple_tunic = [
+  itm_desert_tunic_1,itm_desert_tunic_2,itm_desert_tunic_3,itm_desert_tunic_4,itm_desert_tunic_5,itm_arab_simple_cloth_1,itm_arab_simple_cloth_2,itm_arab_simple_cloth_3,itm_arab_simple_cloth_4
+]
+arab_noble_tunic = [
+  itm_desert_tunic_6,itm_desert_tunic_7,itm_desert_tunic_8,itm_desert_tunic_9,itm_desert_tunic_10,itm_desert_tunic_11,itm_desert_tunic_12
+]
+arab_armour = [
+  itm_arabian_lamellar_armor_1,itm_arabian_lamellar_armor_2,
+  itm_arabian_lamellar_armor_3,itm_arabian_armor_b,itm_sarranid_mail_shirt
+]
+
+# southern semitic:
+# south_semitic_skirmisher,Saydan,Sayd,Ancient South Arabian,Hunter / Skirmisher
+# south_semitic_slinger,Ragal Maqtatel,Ragalim Maqtatelin,South Semitic (Ge'ez/ASA),Foot Fighter / Slinger
+# south_semitic_medium_bowman,Haziy,Hazyan,Ancient South Arabian,Bowman / Archer
+# south_semitic_levy_axeman,Aggaar,Aggaaraan,South Semitic (Ge'ez),Levy Foot Soldier
+# south_semitic_heavy_spearman,Ahmas Haff,Ahmasim Haffin,Ancient South Arabian,Brave Guard / Heavy Spearman
+# south_semitic_camel_archer,Rakib Bakrt Haziy,Rakabat Bakrt Hazyan,Ancient South Arabian,Camel Bow Rider
+# south_semitic_skirmisher_cavalry,Mastasan Dallal,Masa'an Dallalin,South Semitic (Ge'ez/ASA),Scout Rider / Skirmisher Cavalry
+# south_semitic_noble_cavalry,Rakib Qayl,Rakabat Qaylam,Ancient South Arabian,Noble Cavalry / Prince's Rider
+
+# # arabs:
+# arab_archer,Qannot,Qannotan,South Semitic (Ge'ez),Archer
+# arab_slinger,Saydan,Saydanin,Ancient South Arabian,Slinger / Hunter
+# arab_bedouin_spearman,Ragal Bakri,Ragalim Bakrin,Ancient South Arabian,Nomad Foot Soldier
+# arab_levy_spearman,Ragal,Ragalim,Ancient South Arabian,Commoner Infantry
+# arab_peltast,Mastaqatel,Mastaqatelan,South Semitic (Ge'ez),Light Fighter / Skirmisher
+# arab_heavy_infantry,Ahmas Sharah,Ahmasim Sharahin,Ancient South Arabian,Armored Warrior / Heavy Infantry
+# arab_camel_rider,Rakib Bakr,Rakabat Bakr,Ancient South Arabian,Camel Rider
+# arab_skirmisher_cavalry,Rakib Dallal,Rakabat Dallalin,Ancient South Arabian,Scout Horseman / Skirmisher Cavalry
+
+# southern semitic:
+# south_semitic_standard_bearer,Hamil Alam,Hamalat Alam,Ancient South Arabian,Standard-bearer
+# south_semitic_hornman,Nafikh Qarn,Nafikhin Qarn,Ancient South Arabian,Horn-blower / Musician
+
+# # arabs:
+# arab_standard_bearer,Hamil Liwa,Hamalat Liwa,Old North Arabian / Arabic,Standard-bearer
+# arab_hornman,Nafikh Qarn,Nufakh Qarn,Old North Arabian / Arabic,Horn-blower / Musician
 
 iberian_tunic = [itm_iberian_light6,itm_iberian_light5,itm_iberian_light3,itm_iberian_light4]
 
@@ -691,8 +848,10 @@ eastern_cives = [itm_sarranid_cloth_robe_fancy_1,itm_sarranid_cloth_robe_fancy_2
 nomadic_cives = [itm_sarmatian_light1,itm_sarmatian_light2,itm_scythian_light4,itm_scythian_light5]
 bosporan_cives = bosporan_tunic+nomadic_cives
 caucasian_cives = caucasian_tunic
-berber_cives = [itm_numidian_armor_5]
-garamantian_cives = [itm_garmantian_armor_2,itm_garmantian_armor_1]
+
+berber_cives = [itm_numidian_armor_5,itm_berber_noble_tunic_1,itm_berber_noble_tunic_2,itm_berber_noble_tunic_3,itm_berber_noble_tunic_4,itm_berber_noble_tunic_5,itm_berber_noble_tunic_6]
+garamantian_cives = [itm_garamantian_armor_2,itm_garamantian_armor_1,itm_garamantian_noble_cloak_1,itm_garamantian_noble_cloak_2,itm_garamantian_noble_cloak_3,itm_garamantian_noble_cloak_4]
+
 syrian_cives = [itm_arab_noble_tunic_1,itm_arab_noble_tunic_2,itm_sarranid_cloth_robe_fancy_1,itm_sarranid_cloth_robe_fancy_2,itm_sarranid_cloth_robe_fancy_3]
 
 weapons_peasant_generic = [itm_shepherds_crook,itm_scythe,itm_pitch_fork,itm_sickle,itm_knife,itm_knife_2,itm_butchering_knife,itm_butchering_knife_2]
@@ -787,7 +946,10 @@ celtic_head_peasant = [itm_black_hood,itm_simple_hood_1,itm_simple_hood_2]
 bosphoran_head_peasant = [itm_black_hood,itm_simple_hood_1,itm_simple_hood_2]
 desert_head_peasant = desert_turbans_1
 berber_head_peasant = desert_turbans_2
-garamantian_head_peasant = desert_turbans_2 + [itm_african_feather_band,itm_african_feather_band_2]
+garamantian_head_peasant = desert_turbans_2 + [
+  itm_african_feather_band,itm_african_feather_band_2,
+  itm_a_lybian_feathers_1,itm_a_lybian_feathers_2,itm_a_lybian_feathers_3
+]
 syrian_head_peasant = [itm_tuareg_new_1_blue,itm_tuareg_new_1_red,itm_tuareg_new_1_white,itm_tuareg_new_2_blue,itm_tuareg_new_2_red,itm_tuareg_new_2_white,itm_phrygian_cap_red,itm_phrygian_cap_blue,itm_phrygian_cap_white]
 
 gladiator_armors = [itm_arena_armor_yellow,itm_arena_armor_red,itm_arena_armor_blue,itm_arena_armor_green]
@@ -904,7 +1066,7 @@ attrib_level_6, wp(100), knows_level_6, eastern_man_face_young_1, eastern_man_fa
 [itm_sling,itm_sling_rock1]+berber_foot_peasant+berber_tunic+berber_head_peasant+berber_weapons_peasant,
 attrib_level_6, wp(100), knows_level_6, north_african_man_face_middle_1, north_african_man_face_older_2 ],
 
-["garamantian_peasant", "Garamans Tribulis", "Garamantes Tribules",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, no_scene, reserved, fac_culture_garmantian,
+["garamantian_peasant", "Garamans Tribulis", "Garamantes Tribules",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, no_scene, reserved, fac_culture_garamantian,
 [itm_sling,itm_sling_rock1]+garamantian_foot_peasant+garamantian_tunic+garamantian_head_peasant+garamantian_weapons_peasant,
 attrib_level_6, wp(100), knows_level_6, north_african_man_face_middle_1, north_african_man_face_older_2 ],
 
@@ -949,7 +1111,7 @@ attrib_level_6, wp(60), knows_level_6, north_african_man_face_younger_1, north_a
 [itm_sling_rock1,itm_sling,itm_sword_akinakes,itm_roman_poor1,itm_roman_poor2,itm_roman_poor4,itm_roman_poor5,itm_caligea],
 attrib_level_12, wp(110), knows_level_12, white_face_11, white_face_12 ],
 ["caravan_guard", "Custos", "Custodes", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_commoners,
-[itm_caligea,itm_armenian_tunic_1,itm_bosporan_light1,itm_bosporan_light2,itm_germanic_light7]+items_roman_horses+jew_helm_light+jew_spears+jew_swords+old_roman_roundshields,
+[itm_caligea,itm_armenian_tunic_1,itm_bosporan_light1,itm_bosporan_light2,itm_germanic_light7]+items_roman_horses+jew_helm_light+jew_spears+jew_swords+big_old_roman_roundshields,
 attrib_level_18, wp(115), knows_level_18|knows_riding_4, white_face_11, white_face_12 ],
 ["mercenary_swordsman", "Mercenarius Hastatus", "Mercenarii Hastati", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_shield, no_scene, reserved, fac_commoners,
 [itm_war_spear,itm_spear,itm_cavalry_spear,itm_caligea,itm_armenian_tunic_3,itm_bosporan_light3,itm_dacian_light7,itm_dacian_light8]+old_roman_roundshields+jew_helm_light,
@@ -1200,21 +1362,21 @@ itm_greek_spear_1,itm_indian_shield_1,itm_indian_shield_2,itm_indian_shield_3,it
 attrib_level_23_warrior, wp(170), knows_level_23_warrior, eastern_man_face_middle_2, eastern_man_face_old_2 ],
 
 ##new african mercenaries	avaible in: p_town_21	p_town_28	p_town_29
-["garamantian_horseman","Amhadi Garamanti", "Imhaditen Garamantin", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_horse|tf_mounted, no_scene, reserved, fac_culture_garmantian,
-[itm_caligea,itm_numidian_spear_1,itm_javelin_berber,itm_headcloth,itm_garmantian_armor_3,itm_garmantian_armor_4,itm_garmantian_armor_5,itm_african_round_shield,itm_african_shield_2,itm_sarranid_felt_hat,itm_african_feather_band,itm_african_feather_band_2]+horse_numidian+desert_turbans_2,
+["garamantian_horseman_merc","Amhadi Garamanti", "Imhaditen Garamantin", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_horse|tf_mounted, no_scene, reserved, fac_culture_garamantian,
+[itm_caligea,itm_numidian_spear_1,itm_javelin_berber,itm_headcloth,itm_garamantian_armor_3,itm_garamantian_armor_4,itm_garamantian_armor_5,itm_african_round_shield,itm_african_shield_2,itm_sarranid_felt_hat,itm_african_feather_band,itm_african_feather_band_2]+horse_numidian+desert_turbans_2,
 attrib_level_18_warrior, wp_melee(165), knows_level_18_warrior|knows_riding_5, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
 
-["garamantian_noble_horseman","Aballun Garamanti", "Iballunen Garamantin",tf_male_north_african|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_horse|tf_mounted, no_scene, reserved, fac_culture_garmantian,
-[itm_centurio_east_graves,itm_caligea,itm_garmantian_armor_1,itm_garmantian_armor_2,itm_garmantian_armor_3,itm_garmantian_armor_4,itm_sarranid_felt_hat,itm_headcloth,itm_african_shield_1,itm_african_shield_2,itm_african_feather_band,itm_african_feather_band_2,
+["garamantian_noble_horseman_merc","Aballun Garamanti", "Iballunen Garamantin",tf_male_north_african|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_horse|tf_mounted, no_scene, reserved, fac_culture_garamantian,
+[itm_centurio_east_graves,itm_caligea,itm_garamantian_armor_1,itm_garamantian_armor_2,itm_garamantian_armor_3,itm_garamantian_armor_4,itm_sarranid_felt_hat,itm_headcloth,itm_african_shield_1,itm_african_shield_2,itm_african_feather_band,itm_african_feather_band_2,
 itm_numidian_spear_2,itm_javelin_berber,itm_eastern_helm1,itm_eastern_helm2,itm_eastern_helm3,itm_eastern_helm4]+horse_numidian+desert_turbans_2,
 attrib_level_23_warrior, wp_melee(185), knows_level_23_warrior|knows_riding_7, north_african_man_face_young_1, north_african_man_face_old_2 ],
 
-["gaetuli_horseman","Amenay Amawri", "Imnayen Imawriyen", tf_male_north_african|tf_mounted|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_berber,
+["gaetuli_horseman_merc","Amenay Amawri", "Imnayen Imawriyen", tf_male_north_african|tf_mounted|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_berber,
 [itm_caligea,itm_numidian_spear_1,itm_javelin_berber,itm_numidian_armor_1,itm_numidian_armor_2,itm_numidian_armor_3,itm_leather_covered_round_shield,itm_african_round_shield,
 itm_sarranid_cloth_robe_b,itm_ad_mixed_round_shields_07,itm_ad_mixed_round_shields_08,itm_sarranid_felt_hat]+horse_numidian+desert_turbans_2,
 attrib_level_18_warrior, wp_melee(165), knows_level_18_warrior|knows_riding_6, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
 
-["gaetuli_noble_horseman","Amhadi n Thugga", "Imḥaditen n Thugga", tf_male_north_african|tf_mounted|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield, no_scene, reserved, fac_culture_berber,
+["gaetuli_noble_horseman_merc","Amhadi n Thugga", "Imḥaditen n Thugga", tf_male_north_african|tf_mounted|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield, no_scene, reserved, fac_culture_berber,
 [itm_centurio_east_graves,itm_numidian_spear_2,itm_javelin_berber,itm_numidian_armor_1,itm_numidian_armor_3,itm_numidian_armor_4,itm_numidian_armor_5,itm_caligea,itm_eastern_helm1,itm_eastern_helm2,itm_eastern_helm3,itm_eastern_helm4,
 itm_sarranid_felt_hat,itm_ad_mixed_round_shields_13,itm_ad_mixed_round_shields_14,itm_african_round_shield,itm_ad_mixed_round_shields_07,itm_ad_mixed_round_shields_08]+horse_numidian+desert_turbans_2,
 attrib_level_23_warrior, wp(185), knows_level_23_warrior|knows_riding_8, north_african_man_face_young_1, north_african_man_face_old_2 ],
@@ -1373,14 +1535,19 @@ attrib_level_26, wp_melee(180), knows_level_26, north_african_man_face_middle_2,
 [itm_legio_armored_caligea,itm_roman_gladius,itm_roman_gladius_2,itm_roman_gladius_3,itm_oriental_squamata_1,itm_oriental_squamata_2,itm_oriental_squamata_3,itm_oriental_squamata_4,itm_roman_aux_helm_8]+egyptian_horns,
 attrib_level_26, wp_melee(180), knows_level_26, north_african_man_face_middle_1, north_african_man_face_old_1 ],
 
-# ["hornman", "Xenikos Moysikos", "Xenikoi Moysikoi", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet, no_scene, reserved, fac_commoners,
-# [itm_leather_boots,itm_one_handed_war_axe_a,itm_bosporan_mail_2,itm_horn],
-# attrib_level_18|level(40), wp_melee(130), knows_level_18, white_face_11, white_face_12],
+["garamantian_standard_bearer", "Amazzal Asennay", "Imazzalen Isennayen", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_garamantian,
+[]+garamantian_foot_noble+garamantian_heavy_armour+garamantian_light_armour_noble+garamantian_feathers+garamantian_helm_medium+garamantian_standards,
+attrib_level_26, wp_melee(200), knows_level_26, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_hornman", "Amazzal Imzad", "Imazzalen Imzad", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_garamantian,
+[]+garamantian_foot_noble+garamantian_heavy_armour+garamantian_light_armour_noble+garamantian_feathers+garamantian_helm_medium+garamantian_spears+garamantian_horns,
+attrib_level_26, wp_melee(200), knows_level_26, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
 
-# ##jewish troop
-# ["judean_hornman", "Antolikos Moysikos", "Antolikoi Moysikoi", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet, no_scene, reserved, fac_culture_judean,
-# [itm_horn]+jew_scale+jew_boots_simple+jew_helm_heavy+jew_swords,
-# attrib_level_18|level(40), wp_melee(130), knows_level_18, eastern_man_face_younger_1, eastern_man_face_old_2 ],
+["gaetulian_standard_bearer", "Awedday Asennay", "Iweddayen Isennayen", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_garamantian,
+[]+berber_foot_noble+berber_breastplate+berber_mail+berber_helm+berber_helm_old_noble+berber_helm_old+berber_standards,
+attrib_level_26, wp_melee(200), knows_level_26, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_hornman", "Awedday Imzad", "Iweddayen Imzad", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_garamantian,
+[]+berber_foot_noble+berber_breastplate+berber_mail+berber_helm+berber_helm_old_noble+berber_helm_old+berber_swords+berber_horns,
+attrib_level_26, wp_melee(200), knows_level_26, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
 
 ["judean_light_clubman", "Judaios Thureophores", "Judaioi Thureophoroi", tf_male_eastern|tf_guarantee_polearm|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_judean,
 [itm_throwing_spears_roman,itm_throwing_spears_roman]+jew_boots_simple+jew_tunics_2+jew_helm_light+jew_swords_old+jew_shields_simple, attrib_level_18, wp_melee(120), knows_level_18, eastern_man_face_younger_1, eastern_man_face_middle_2 ],
@@ -1438,13 +1605,13 @@ attrib_level_29, wp_melee(180), knows_level_29, eastern_man_face_younger_1, east
 attrib_level_31, wp_melee(210), knows_level_31, eastern_man_face_younger_1, eastern_man_face_old_2 ],
 
 ["judean_cav", "Judaios Hippakontistes", "Ioudaioi Hippakontistai",tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_mounted|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm|tf_guarantee_ranged, no_scene, reserved, fac_culture_judean,
-[itm_javelin]+horse_parth+jew_boots_simple+jew_mail_2+jew_mail_1+jew_helm_light+jew_helm_heavy+jew_spears+old_roman_roundshields,
+[itm_javelin]+horse_parth+jew_boots_simple+jew_mail_2+jew_mail_1+jew_helm_light+jew_helm_heavy+jew_spears+big_old_roman_roundshields,
 attrib_level_23, wp_melee(130), knows_level_26, eastern_man_face_younger_1, eastern_man_face_middle_2 ],
 ["judean_cav_exp", "Judaios Hippakontistes (exp)", "Ioudaioi Hippakontistai (exp)",tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_mounted|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm|tf_guarantee_ranged, no_scene, reserved, fac_culture_judean,
-[itm_javelin]+horse_parth+jew_boots_heavy+jew_mail_2+jew_mail_1+jew_helm_heavy+jew_spears+old_roman_roundshields,
+[itm_javelin]+horse_parth+jew_boots_heavy+jew_mail_2+jew_mail_1+jew_helm_heavy+jew_spears+big_old_roman_roundshields,
 attrib_level_26, wp_melee(150), knows_level_29, eastern_man_face_younger_1, eastern_man_face_old_2 ],
 ["judean_cav_vet", "Judaios Hippakontistes (vet)", "Ioudaioi Hippakontistai (vet)",tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_mounted|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm|tf_guarantee_ranged, no_scene, reserved, fac_culture_judean,
-[itm_javelin]+horse_parth+jew_boots_heavy+jew_mail_1+jew_scale+jew_helm_heavy+jew_spears+old_roman_roundshields,
+[itm_javelin]+horse_parth+jew_boots_heavy+jew_mail_1+jew_scale+jew_helm_heavy+jew_spears+big_old_roman_roundshields,
 attrib_level_29, wp_melee(170), knows_level_31, eastern_man_face_younger_1, eastern_man_face_old_2 ],
 
 ["judean_guard","Sebastenos Peltastes","Sebastenoi Peltastai",tf_guarantee_soldier,0,0,fac_culture_judean,
@@ -1548,6 +1715,110 @@ attrib_level_26, wp_melee(150), knows_level_29, scythian_face_11, scythian_face_
 ["bosporan_cav_vet", "Sauromatikos Kataphraktos (vet)", "Sauromatikoi Kataphraktoi (vet)", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_mounted|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_bosporan,
 []+horse_steppe_cataphract+sarmatian_ringswords_long+sarmatian_helm_pointed+sarmatian_armor_scale+bosphoran_armor_scale+sarmatian_boots+kontos_long,
 attrib_level_29, wp_melee(170), knows_level_31, scythian_face_11, scythian_face_12 ],
+
+#garamantian troops
+["garamantian_skirmisher","Ameggar", "Imeggaren", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+garamantian_javelins+garamantian_spears+garamantian_verylight_armour+garamantian_shield_round_light+garamantian_foot_light+garamantian_feathers,
+attrib_level_18_warrior, wp(150), knows_level_18_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_skirmisher_exp","Ameggar (exp)", "Imeggaren (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+garamantian_javelins+garamantian_spears+garamantian_verylight_armour+garamantian_shield_round_light+garamantian_shield_light+garamantian_foot_light+garamantian_feathers,
+attrib_level_23_warrior, wp(170), knows_level_23_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_skirmisher_vet","Ameggar (vet)", "Imeggaren (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+garamantian_javelins+garamantian_spears+garamantian_light_armour+garamantian_shield_light+garamantian_foot_light+garamantian_feathers+garamantian_helm_light,
+attrib_level_26_warrior, wp(190), knows_level_26_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+["garamantian_archer","Bu Tagust", "At Bu Tagust", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_short_bow,itm_arrows]+garamantian_spears+garamantian_verylight_armour+garamantian_shield_round_light+garamantian_foot_light+garamantian_feathers,
+attrib_level_18_warrior, wpe(120,150,150,150), knows_archer_basic, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_archer_exp","Bu Tagust (exp)", "At Bu Tagust (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_short_bow,itm_bodkin_arrows,itm_arrows]+garamantian_spears+garamantian_verylight_armour+garamantian_shield_round_light+garamantian_foot_light+garamantian_feathers,
+attrib_level_23_warrior, wpe(140,170,170,170), knows_archer_exp, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_archer_vet","Bu Tagust (vet)", "At Bu Tagust (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_short_bow,itm_bodkin_arrows]+garamantian_spears+garamantian_light_armour+garamantian_shield_light+garamantian_foot_light+garamantian_feathers+garamantian_helm_light,
+attrib_level_26_warrior, wpe(160,190,190,190), knows_archer_elit, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+["garamantian_noble_spearman","Amallagh Amghar", "Imallaghen Imgharen", tf_male_north_african|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_culture_garamantian,
+[]+garamantian_foot_noble+garamantian_foot_light+garamantian_spears+garamantian_light_spears+garamantian_feathers+garamantian_light_armour_noble+garamantian_heavy_armour+garamantian_shield_light+garamantian_helm_medium,
+attrib_level_23_warrior, wp(160), knows_level_23_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_noble_spearman_exp","Amallagh Amghar (exp)", "Imallaghen Imgharen (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_culture_garamantian,
+[]+garamantian_foot_noble+garamantian_spears+garamantian_feathers+garamantian_light_armour_noble+garamantian_heavy_armour+garamantian_shield_light+garamantian_helm_medium,
+attrib_level_26_warrior, wp(175), knows_level_26_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_noble_spearman_vet","Amallagh Amghar (vet)", "Imallaghen Imgharen (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_culture_garamantian,
+[]+garamantian_foot_noble+garamantian_foot_light+garamantian_spears+garamantian_light_spears+garamantian_feathers+garamantian_heavy_armour+garamantian_shield_light+garamantian_helm_medium,
+attrib_level_29_warrior, wp(190), knows_level_29_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+["garamantian_noble_cav","Amanay Amghar", "Imanayan Imgharen", tf_male_north_african|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_helmet|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+garamantian_foot_noble+garamantian_foot_light+garamantian_spears+garamantian_light_spears+garamantian_feathers+garamantian_light_armour_noble+garamantian_heavy_armour+garamantian_shield_round_light+garamantian_helm_medium,
+attrib_level_23_warrior, wp(160), knows_level_23_warrior|knows_riding_6, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_noble_cav_exp","Amanay Amghar (exp)", "Imanayan Imgharen (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_helmet|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+garamantian_foot_noble+garamantian_spears+garamantian_feathers+garamantian_light_armour_noble+garamantian_heavy_armour+garamantian_shield_round_light+garamantian_helm_medium,
+attrib_level_26_warrior, wp(175), knows_level_26_warrior|knows_riding_8, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_noble_cav_vet","Amanay Amghar (vet)", "Imanayan Imgharen (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_helmet|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+garamantian_foot_noble+garamantian_spears+garamantian_feathers+garamantian_light_armour_noble+garamantian_heavy_armour    +garamantian_shield_round_light+garamantian_helm_medium,
+attrib_level_29_warrior, wp(190), knows_level_29_warrior|knows_riding_10, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+["garamantian_skirmisher_cav","Amanay Ameggar", "Imanayan Imeggaren", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+garamantian_foot_light+garamantian_helm_light+desert_turbans_2+garamantian_shield_round_light+garamantian_light_armour+garamantian_verylight_armour+garamantian_light_spears,
+attrib_level_20_warrior, wp(150), knows_level_20_warrior|knows_riding_6, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_skirmisher_cav_exp","Amanay Ameggar (exp)", "Imanayan Imeggaren (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+garamantian_foot_light+garamantian_helm_light+desert_turbans_2+garamantian_shield_round_light+garamantian_light_armour+garamantian_verylight_armour+garamantian_light_spears,
+attrib_level_23_warrior, wp(165), knows_level_23_warrior|knows_riding_8, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["garamantian_skirmisher_cav_vet","Amanay Ameggar (vet)", "Imanayan Imeggaren (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+garamantian_foot_light+garamantian_foot_noble+garamantian_helm_light+desert_turbans_2+garamantian_shield_round_light+garamantian_light_armour+garamantian_verylight_armour+garamantian_light_spears,
+attrib_level_26_warrior, wp(190), knows_level_26_warrior|knows_riding_10, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+#gaetulian troops
+["gaetulian_skirmisher","Awedday", "Iweddayen", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+berber_javelins+berber_helm+berber_round_shield_light+berber_light_spears+berber_light_armour+berber_foot_light,
+attrib_level_18_warrior, wp(150), knows_level_18_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_skirmisher_exp","Awedday (exp)", "Iweddayen (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+berber_javelins+berber_helm+berber_round_shield_light+berber_light_spears+berber_spears+berber_light_armour+berber_foot_light,
+attrib_level_23_warrior, wp(170), knows_level_23_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_skirmisher_vet","Awedday (vet)", "Iweddayen (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+berber_javelins+berber_helm+berber_shields_inf_light+berber_spears+berber_light_armour+berber_foot_light,
+attrib_level_26_warrior, wp(190), knows_level_26_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+["gaetulian_archer","Ameznay", "Imeznayen", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_short_bow,itm_arrows,itm_arrows]+desert_turbans_2+berber_helm_light+berber_round_shield_light+berber_light_spears+berber_light_armour+berber_foot_light,
+attrib_level_18_warrior, wpe(120,150,150,150), knows_archer_basic, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_archer_exp","Ameznay (exp)", "Imeznayen (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_short_bow,itm_arrows,itm_bodkin_arrows]+desert_turbans_2+berber_helm_light+berber_round_shield_light+berber_light_spears+berber_light_armour+berber_foot_light,
+attrib_level_23_warrior, wpe(140,170,170,170), knows_archer_exp, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_archer_vet","Ameznay (vet)", "Imeznayen (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_short_bow,itm_bodkin_arrows,itm_bodkin_arrows]+desert_turbans_2+berber_helm_light+berber_round_shield_light+berber_light_spears+berber_light_armour+berber_foot_light,
+attrib_level_26_warrior, wpe(160,190,190,190), knows_archer_elit, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+["gaetulian_noble_spearman","Amenagh Ameqqran", "Imenaghen Imeqqranen", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+berber_breastplate+berber_mail+berber_foot_light+berber_foot_noble+berber_spears+berber_helm+berber_helm_old_noble+berber_helm_old+berber_shields_inf,
+attrib_level_23_warrior, wp(160), knows_level_23_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_noble_spearman_exp","Amenagh Ameqqran (exp)", "Imenaghen Imeqqranen (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+berber_breastplate+berber_mail+berber_foot_noble+berber_spears+berber_helm+berber_helm_old_noble+berber_helm_old+berber_shields_inf,
+attrib_level_26_warrior, wp(175), knows_level_26_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_noble_spearman_vet","Amenagh Ameqqran (vet)", "Imenaghen Imeqqranen (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+berber_breastplate+berber_mail+berber_foot_noble+berber_spears+berber_helm+berber_helm_old_noble+berber_helm_old+berber_shields_inf,
+attrib_level_29_warrior, wp(190), knows_level_29_warrior, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+["gaetulian_noble_cav","Amanay Ameqqran", "Imanayan Imeqqranen", tf_male_north_african|tf_guarantee_armor|tf_guarantee_horse|tf_mounted|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_javelin_berber]+berber_light_noble+berber_breastplate+berber_swords+berber_spears+berber_round_shield_bigger+horse_numidian+berber_foot_light,
+attrib_level_23_warrior, wp(160), knows_level_23_warrior|knows_riding_6, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_noble_cav_exp","Amanay Ameqqran (exp)", "Imanayan Imeqqranen (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_horse|tf_mounted|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_javelin_berber]+berber_mail+berber_breastplate+berber_swords+berber_spears+berber_round_shield_bigger+horse_numidian+berber_foot_light+berber_helm+berber_helm_old+berber_helm_old_noble,
+attrib_level_26_warrior, wp(175), knows_level_26_warrior|knows_riding_8, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_noble_cav_vet","Amanay Ameqqran (vet)", "Imanayan Imeqqranen (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_horse|tf_mounted|tf_guarantee_shield|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[itm_javelin_berber]+berber_mail+berber_breastplate+berber_swords+berber_spears+berber_round_shield_bigger+horse_numidian+berber_foot_light+berber_helm+berber_helm_old+berber_helm_old_noble,
+attrib_level_29_warrior, wp(190), knows_level_29_warrior|knows_riding_10, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+["gaetulian_skirmisher_cav","Amanay Awedday", "Imanayan Iweddayen", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_horse|tf_mounted|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+berber_light_armour+berber_foot_light+berber_round_shield_light+berber_spears+berber_javelins,
+attrib_level_20_warrior, wp(160), knows_level_20_warrior|knows_riding_6, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_skirmisher_cav_exp","Amanay Awedday (exp)", "Imanayan Iweddayen (exp)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_horse|tf_mounted|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+berber_light_armour+berber_foot_light+berber_helm_light+desert_turbans_2+berber_round_shield_light+berber_spears+berber_javelins,
+attrib_level_23_warrior, wp(180), knows_level_23_warrior|knows_riding_8, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+["gaetulian_skirmisher_cav_vet","Amanay Awedday (vet)", "Imanayan Iweddayen (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_horse|tf_mounted|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
+[]+horse_numidian+berber_light_armour+berber_foot_light+berber_helm_light+desert_turbans_2+berber_round_shield_bigger+berber_spears+berber_javelins,
+attrib_level_26_warrior, wp(200), knows_level_26_warrior|knows_riding_10, north_african_man_face_younger_1, north_african_man_face_middle_2 ],
+
+
 
 #germanic troops
 ["germanic_light_clubman", "Slagandz", "Slagandiz",tf_male_barbarian|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield, no_scene, reserved, fac_culture_germanic,
@@ -2066,13 +2337,13 @@ itm_saka_armour_1,itm_saka_armour_2,itm_saka_armour_3,itm_saka_armour_4,
 ],
 attrib_level_31, wp(180), knows_level_31, saka_face_1, saka_face_2 ],
 
-["garamantian_prison_guard", "Prison Guard", "Prison Guard", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_garmantian,
-[itm_centurio_east_graves,itm_caligea,itm_garmantian_armor_1,itm_garmantian_armor_2,itm_garmantian_armor_3,itm_garmantian_armor_4,itm_sarranid_felt_hat,itm_headcloth,itm_african_shield_1,itm_african_shield_2,itm_african_feather_band,itm_african_feather_band_2,
-itm_numidian_spear_2,itm_javelin_berber,itm_eastern_helm1,itm_eastern_helm2,itm_eastern_helm3,itm_eastern_helm4]+horse_numidian+desert_turbans_2,
+["garamantian_prison_guard", "Prison Guard", "Prison Guard", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_garamantian,
+[itm_centurio_east_graves,itm_caligea,itm_garamantian_armor_1,itm_garamantian_armor_2,itm_garamantian_armor_3,itm_garamantian_armor_4,itm_sarranid_felt_hat,itm_headcloth,itm_african_shield_1,itm_african_shield_2,itm_african_feather_band,itm_african_feather_band_2,
+itm_numidian_spear_2,itm_javelin_berber,itm_eastern_helm1,itm_eastern_helm2,itm_eastern_helm3,itm_eastern_helm4]+desert_turbans_2,
 attrib_level_31, wp(180), knows_level_31, north_african_man_face_middle_1, north_african_man_face_old_1 ],
-["garamantian_castle_guard", "Castle Guard", "Castle Guard", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_garmantian,
-[itm_centurio_east_graves,itm_caligea,itm_garmantian_armor_1,itm_garmantian_armor_2,itm_garmantian_armor_3,itm_garmantian_armor_4,itm_sarranid_felt_hat,itm_headcloth,itm_african_shield_1,itm_african_shield_2,itm_african_feather_band,itm_african_feather_band_2,
-itm_numidian_spear_2,itm_javelin_berber,itm_eastern_helm1,itm_eastern_helm2,itm_eastern_helm3,itm_eastern_helm4]+horse_numidian+desert_turbans_2,
+["garamantian_castle_guard", "Castle Guard", "Castle Guard", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_garamantian,
+[itm_centurio_east_graves,itm_caligea,itm_garamantian_armor_1,itm_garamantian_armor_2,itm_garamantian_armor_3,itm_garamantian_armor_4,itm_sarranid_felt_hat,itm_headcloth,itm_african_shield_1,itm_african_shield_2,itm_african_feather_band,itm_african_feather_band_2,
+itm_numidian_spear_2,itm_javelin_berber,itm_eastern_helm1,itm_eastern_helm2,itm_eastern_helm3,itm_eastern_helm4]+desert_turbans_2,
 attrib_level_31, wp(180), knows_level_31, north_african_man_face_middle_2, north_african_man_face_old_2 ],
 ##end
 
@@ -2112,15 +2383,15 @@ attrib_level_23_warrior, wpe(155,200,200,200), knows_archer_elit_eastern|knows_r
 
 ["sarmatian_heavy_horsearcher", "Sauromates Fat Aexsdzhyn", "Sauromatae Fat Aexsdzhytae", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_polearm|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_ranged, no_scene, reserved, fac_culture_sarmatian,
 [itm_sarmatian_bow,itm_sarmatian_arrows_1,itm_sarmatian_arrows_2,
-]+horse_steppe+kontos_long+sarmatian_ringswords_long+sarmatian_boots+sarmatian_armor_mail_2+sarmatian_armor_mail_and_scale_1+sarmatian_helm_nobel_1,
+]+horse_steppe+kontos_long+sarmatian_ringswords_long+sarmatian_boots+sarmatian_armor_mail_2+sarmatian_armor_mail_and_scale_1+sarmatian_helm_noble_1,
 attrib_level_23_warrior, wpe(130,150,150,150), knows_horse_archer_basic_eastern|knows_riding_7, scythian_face_11, scythian_face_12 ],
 ["sarmatian_heavy_horsearcher_exp", "Sauromates Fat Aexsdzhyn (exp)", "Sauromatae Fat Aexsdzhytae (exp)", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_ranged, no_scene, reserved, fac_culture_sarmatian,
 [itm_sarmatian_bow,itm_sarmatian_arrows_1,itm_sarmatian_arrows_2,
-]+horse_parth_half_cataphract+horse_steppe+kontos_long+sarmatian_ringswords_long+sarmatian_boots+sarmatian_armor_mail_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_nobel_2,
+]+horse_parth_half_cataphract+horse_steppe+kontos_long+sarmatian_ringswords_long+sarmatian_boots+sarmatian_armor_mail_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_noble_2,
 attrib_level_26_warrior, wpe(150,165,165,165), knows_horse_archer_exp_eastern|knows_riding_8, scythian_face_11, scythian_face_12 ],
 ["sarmatian_heavy_horsearcher_vet", "Sauromates Fat Aexsdzhyn (vet)", "Sauromatae Fat Aexsdzhytae (vet)", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_ranged, no_scene, reserved, fac_culture_sarmatian,
 [itm_sarmatian_bow,itm_sarmatian_arrows_1,itm_sarmatian_arrows_2,
-]+horse_parth_half_cataphract+horse_steppe+kontos_long+sarmatian_ringswords_long+sarmatian_boots+sarmatian_armor_mail_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_nobel_2,
+]+horse_parth_half_cataphract+horse_steppe+kontos_long+sarmatian_ringswords_long+sarmatian_boots+sarmatian_armor_mail_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_noble_2,
 attrib_level_29_warrior, wpe(170,180,180,180), knows_horse_archer_elit_eastern|knows_riding_9, scythian_face_11, scythian_face_12 ],
 
 ["sarmatian_light_horseman", "Aeldaro Aemhalto", "Aeldary Aemhaltae", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_polearm|tf_guarantee_horse|tf_guarantee_helmet, no_scene, reserved, fac_culture_sarmatian,
@@ -2144,13 +2415,13 @@ attrib_level_26_warrior, wpe(165,170,170,170), knows_level_26_warrior|knows_ridi
 attrib_level_29_warrior, wpe(180,185,185,185), knows_level_29_warrior|knows_riding_10, scythian_face_21, scythian_face_22 ],
 
 ["sarmatian_noble_horseman", "Sahiyo Hadabaro", "Sahiya Hadabara", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm|tf_guarantee_horse|tf_guarantee_gloves, no_scene, reserved, fac_culture_sarmatian,
-[itm_leather_gloves]+horse_steppe_cataphract+kontos_long+sarmatian_ringswords_long+sarmatian_armor_scale+sarmatian_armor_mail_and_scale_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_nobel_1+sarmatian_helm_nobel_2+sarmatian_helm_pointed+sarmatian_boots,
+[itm_leather_gloves]+horse_steppe_cataphract+kontos_long+sarmatian_ringswords_long+sarmatian_armor_scale+sarmatian_armor_mail_and_scale_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_noble_1+sarmatian_helm_noble_2+sarmatian_helm_pointed+sarmatian_boots,
 attrib_level_26_warrior, wpe(165,170,170,170), knows_level_26_warrior|knows_riding_8, scythian_face_11, scythian_face_12 ],
 ["sarmatian_noble_horseman_exp", "Sahiyo Hadabaro (exp)", "Sahiya Hadabara (exp)", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm|tf_guarantee_horse|tf_guarantee_gloves, no_scene, reserved, fac_culture_sarmatian,
-[itm_leather_gloves]+horse_steppe_cataphract+kontos_long+sarmatian_ringswords_long+sarmatian_armor_scale+sarmatian_armor_mail_and_scale_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_nobel_1+sarmatian_helm_nobel_2+sarmatian_helm_pointed+sarmatian_boots,
+[itm_leather_gloves]+horse_steppe_cataphract+kontos_long+sarmatian_ringswords_long+sarmatian_armor_scale+sarmatian_armor_mail_and_scale_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_noble_1+sarmatian_helm_noble_2+sarmatian_helm_pointed+sarmatian_boots,
 attrib_level_29_warrior, wpe(180,175,175,175), knows_level_29_warrior|knows_riding_9, scythian_face_11, scythian_face_12 ],
 ["sarmatian_noble_horseman_vet", "Sahiyo Hadabaro (vet)", "Sahiya Hadabara (vet)", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm|tf_guarantee_horse|tf_guarantee_gloves, no_scene, reserved, fac_culture_sarmatian,
-[itm_leather_gloves]+horse_steppe_cataphract+kontos_long+sarmatian_ringswords_long+sarmatian_armor_scale+sarmatian_armor_mail_and_scale_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_nobel_1+sarmatian_helm_nobel_2+sarmatian_helm_pointed+sarmatian_boots,
+[itm_leather_gloves]+horse_steppe_cataphract+kontos_long+sarmatian_ringswords_long+sarmatian_armor_scale+sarmatian_armor_mail_and_scale_1+sarmatian_armor_mail_and_scale_2+sarmatian_helm_noble_1+sarmatian_helm_noble_2+sarmatian_helm_pointed+sarmatian_boots,
 attrib_level_31_warrior, wpe(195,180,180,180), knows_level_31_warrior|knows_riding_10, scythian_face_11, scythian_face_12 ],
 
 #Eastern troops
@@ -3039,7 +3310,7 @@ attrib_level_6, wp(100), knows_level_6, eastern_man_face_young_1, eastern_man_fa
 [itm_sling,itm_sling_rock1]+berber_foot_peasant+berber_tunic+berber_head_peasant+berber_weapons_peasant+generic_bandit_armour+generic_clubs+generic_poor_head_cloths,
 attrib_level_6, wp(100), knows_level_6, north_african_man_face_middle_1, north_african_man_face_older_2 ],
 
-["garamantian_looter", "Garamans Latro", "Garamantes Latrones",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, no_scene, reserved, fac_culture_garmantian,
+["garamantian_looter", "Garamans Latro", "Garamantes Latrones",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, no_scene, reserved, fac_culture_garamantian,
 [itm_sling,itm_sling_rock1]+garamantian_foot_peasant+garamantian_tunic+garamantian_head_peasant+garamantian_weapons_peasant+generic_bandit_armour+generic_clubs+generic_poor_head_cloths,
 attrib_level_6, wp(100), knows_level_6, north_african_man_face_middle_1, north_african_man_face_older_2 ],
 
@@ -3162,7 +3433,7 @@ attrib_level_12, wp(150), knows_level_12, eastern_man_face_young_1, eastern_man_
 ]+berber_foot_peasant+berber_tunic+berber_head_peasant+generic_bandit_armour+generic_clubs+generic_poor_head_cloths+eastern_shields_wicker_smallround,
 attrib_level_12, wp(150), knows_level_12, north_african_man_face_middle_1, north_african_man_face_older_2 ],
 
-["garamantian_bandit", "Garamans Leistes", "Garamantes Leistai",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, no_scene, reserved, fac_culture_garmantian,
+["garamantian_bandit", "Garamans Leistes", "Garamantes Leistai",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, no_scene, reserved, fac_culture_garamantian,
 [
     itm_numidian_spear_1,itm_javelin_berber
 ]+garamantian_foot_peasant+garamantian_tunic+garamantian_head_peasant+eastern_shields_wicker_smallround+generic_bandit_armour+generic_clubs+generic_poor_head_cloths,
@@ -3370,7 +3641,7 @@ attrib_level_6, wp(60), knows_level_6, arab_face_female, arab_face_female2 ],
 ["berber_follower_woman", "Berbera Focaria", "Berberae Focariae", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_berber,
 [itm_arrows, itm_short_bow, itm_spear,itm_head_wrappings,itm_sarranid_felt_head_cloth,itm_sarranid_felt_head_cloth_b]+berber_foot_peasant+berber_dress_peasant+berber_weapons_peasant,
 attrib_level_6, wp(60), knows_level_6, arab_face_female, arab_face_female2 ],
-["garamantian_follower_woman", "Garamantica Focaria", "Garamanticae Focariae", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garmantian,
+["garamantian_follower_woman", "Garamantica Focaria", "Garamanticae Focariae", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garamantian,
 [itm_arrows, itm_short_bow, itm_spear,itm_head_wrappings,itm_sarranid_felt_head_cloth,itm_sarranid_felt_head_cloth_b]+garamantian_foot_peasant+garamantian_dress_peasant+garamantian_weapons_peasant,
 attrib_level_6, wp(60), knows_level_6, arab_face_female, arab_face_female2 ],
 
@@ -3448,7 +3719,7 @@ attrib_level_12, wp(120), knows_level_12, arab_face_female, arab_face_female2 ],
 ["berber_soldier_wife", "Berbera Coniunx", "Berberae Coniuges", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_berber,
 [itm_arrows, itm_short_bow, itm_spear,itm_head_wrappings,itm_sarranid_felt_head_cloth,itm_sarranid_felt_head_cloth_b]+berber_foot_peasant+berber_dress_peasant+berber_weapons_peasant,
 attrib_level_12, wp(120), knows_level_12, arab_face_female, arab_face_female2 ],
-["garamantian_soldier_wife", "Garamantica Coniunx", "Garamanticae Coniuges", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garmantian,
+["garamantian_soldier_wife", "Garamantica Coniunx", "Garamanticae Coniuges", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garamantian,
 [itm_arrows, itm_short_bow, itm_spear,itm_head_wrappings,itm_sarranid_felt_head_cloth,itm_sarranid_felt_head_cloth_b]+garamantian_foot_peasant+garamantian_dress_peasant+garamantian_weapons_peasant,
 attrib_level_12, wp(120), knows_level_12, arab_face_female, arab_face_female2 ],
 
@@ -3626,10 +3897,10 @@ attrib_level_6, wp(60), knows_level_6, north_african_man_face_middle_1, north_af
 [itm_dagger,itm_numidian_spear_1,itm_sarranid_head_cloth,itm_sarranid_head_cloth_b,itm_sarranid_head_cloth_c,itm_sarranid_head_cloth_d]+berber_foot_cives+berber_dress_cives,
 attrib_level_6, wp(60), knows_level_6, arab_face_female, arab_face_female2 ],
 
-["garamantian_town_walker", "Garamanticus Nobilis", "Garamantici Nobiles",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garmantian,
+["garamantian_town_walker", "Garamanticus Nobilis", "Garamantici Nobiles",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garamantian,
 [itm_dagger,itm_numidian_spear_1]+garamantian_foot_cives+garamantian_cives+garamantian_head_peasant,
 attrib_level_6, wp(60), knows_level_6, north_african_man_face_middle_1, north_african_man_face_older_2 ],
-["garamantian_town_walker_female", "Garamantica Nobilis Mulier", "Garamanticae Nobiles Mulieres", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garmantian,
+["garamantian_town_walker_female", "Garamantica Nobilis Mulier", "Garamanticae Nobiles Mulieres", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garamantian,
 [itm_dagger,itm_numidian_spear_1,itm_sarranid_head_cloth,itm_sarranid_head_cloth_b,itm_sarranid_head_cloth_c,itm_sarranid_head_cloth_d]+garamantian_foot_cives+garamantian_dress_cives,
 attrib_level_6, wp(60), knows_level_6, arab_face_female, arab_face_female2 ],
 
@@ -3801,10 +4072,10 @@ attrib_level_6, wp(60), knows_level_6, north_african_man_face_middle_1, north_af
 [itm_head_wrappings,itm_sarranid_felt_head_cloth,itm_sarranid_felt_head_cloth_b]+berber_foot_peasant+berber_dress_peasant+berber_weapons_peasant,
 attrib_level_6, wp(60), knows_level_6, arab_face_female, arab_face_female2 ],
 
-["garamantian_village_walker", "Garamanticus Tribulis", "Garamantici Tribules",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garmantian,
+["garamantian_village_walker", "Garamanticus Tribulis", "Garamantici Tribules",tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garamantian,
 []+garamantian_foot_peasant+garamantian_tunic+garamantian_head_peasant+garamantian_weapons_peasant,
 attrib_level_6, wp(60), knows_level_6, north_african_man_face_middle_1, north_african_man_face_older_2 ],
-["garamantian_village_walker_female", "Garamantica Tribulis Mulier", "Garamanticae Tribules Mulieres", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garmantian,
+["garamantian_village_walker_female", "Garamantica Tribulis Mulier", "Garamanticae Tribules Mulieres", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_culture_garamantian,
 [itm_head_wrappings,itm_sarranid_felt_head_cloth,itm_sarranid_felt_head_cloth_b]+garamantian_foot_peasant+garamantian_dress_peasant+garamantian_weapons_peasant,
 attrib_level_6, wp(60), knows_level_6, arab_face_female, arab_face_female2 ],
 
@@ -3994,7 +4265,7 @@ knows_warrior_npc|knows_weapon_master_2|knows_power_strike_3|knows_riding_2|know
 str_12|agi_12|int_12|cha_7|level(5),wp(90),
 knows_warrior_npc|knows_riding_4|knows_horse_archery_4|knows_power_draw_4|knows_leadership_2|knows_weapon_master_1,0x00000000bf10b18b5c6f972328324a6200000000001cd3310000000000000000],
 
-["npc6", "Firentrix", "Firentix", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
+["npc6", "Firentrix", "Firentrix", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
 [itm_iberian_light5,itm_caligea,itm_kopis,itm_wooden_shield],
 str_12|agi_12|int_10|cha_5|level(6), wp(105),
 knows_warrior_npc|knows_riding_2|knows_weapon_master_2|knows_power_strike_2|knows_athletics_3|knows_trainer_1|knows_leadership_1, 0x00000001660122c336d8951edbc7f7ff00000000001d32090000000000000000 ],
@@ -4128,13 +4399,21 @@ attrib_common_lady,wp(100),knows_common_lady,0x000000018000405a0b9b6ca6db4ab6dd0
 [itm_graves_simple_2,itm_roman_hammer,itm_judean_tunic_6],
 str_14|agi_14|int_10|cha_12|level(8), wp(125), knows_warrior_npc|knows_riding_3, 0x000000003f00c1806dcb3503dd492ea500000000001f27180000000000000000 ],
 
-["turakina","Eamane Turakina","Emane Turakina",tf_female|tf_hero,0,0,fac_commoners,
+["turakina","Eamane Turakina","Eamane Turakina",tf_female|tf_hero,0,0,fac_commoners,
 [itm_leather_boots, itm_alan_light_1, itm_war_spear,itm_sarmatian_bow, itm_sarmatian_arrows_2],
 attrib_level_16_warrior,wp(150),knows_level_16_warrior,0x00000001bf00b09a37cf9d0edb5120db00000000001c10d30000000000000000],
 
 ["npc42", "Chaditox", "Chaditox", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
 [itm_sarmatian_bow,itm_sarmatian_arrows_1,itm_light_lance,itm_sarmatian_ringsword_1,itm_sarmatian_cap_3,itm_sarmatian_light5,itm_sarmatian_shoes,itm_steppe_horse_2],
 str_16|agi_16|int_15|cha_15|level(25), wp(160),knows_archer_elit_eastern,  0x0000000fee01128148a39ec87d6c349b00000000001e48f80000000000000000],
+
+["npc43", "Sabalus", "Sabalus", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
+[itm_numidian_armor_5,itm_berber_spear_1,itm_african_round_shield_1,itm_numidian_horse_2,itm_caligea,itm_javelin_berber,itm_lion_head],
+str_16|agi_14|int_11|cha_12|level(14), wp(140), knows_warrior_npc|knows_riding_4|knows_power_throw_3|knows_tracking_2, 0x00000000280501ca2e1a7db79caf169200000000001e2ccb0000000000000000],
+
+["npc44", "Mara bar Serapion", "Mara bar Serapion", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
+[itm_arab_noble_tunic_2, itm_caligea, itm_palmyran_gladius],
+str_9|agi_11|int_16|cha_15|level(14), wp(120), knows_merchant_npc|knows_riding_2|knows_trade_6|knows_persuasion_8|knows_engineer_5, 0x0000000ec00cb34935554c9edf99dad400000000001da89e0000000000000000],
 
 #NPC system changes end
 
@@ -4233,6 +4512,14 @@ itm_leather_gloves,itm_palmyran_gladius_rich,itm_lance,itm_cataphract_horse_part
 itm_arab_noble_tunic_2,itm_ring_2],
 knight_attrib_1, wp(270), knight_skills_1, 0x000000091805318d251b89d69d71d96c00000000001da8d30000000000000000, ],
 
+["kingdom_28_lord", "Massinissa", "Massinissa", tf_hero, no_scene, reserved, fac_kingdom_28,
+[itm_berber_breastplate_1,itm_centurio_east_graves,itm_berber_spear_1,itm_african_round_shield,itm_caligea,itm_ring_2,itm_numidian_horse_3,itm_roman_spatha,itm_berber_noble_tunic_4,itm_lion_head_helm],
+knight_attrib_5, wp(320), knight_skills_5|knows_trainer_5, 0x000000002811a14408d889b5949234d900000000001115a40000000000000000 ],
+
+["kingdom_29_lord", "Akhamuk", "Akhamuk", tf_hero, no_scene, reserved, fac_kingdom_29,
+[itm_garamantian_armor_2,itm_lybian_breastplate_1,itm_centurio_east_graves,itm_garamantian_spear_2,itm_african_round_shield,itm_caligea,itm_ring_1,itm_numidian_horse_1,itm_a_lybian_feathers_3],
+knight_attrib_4, wp(270), knight_skills_4|knows_trainer_5, 0x000000000a110407586588b6d5b0b6da00000000000a985c0000000000000000 ],
+
 ["knight_1_1", "Dacian Lord", "Avizina", tf_hero, no_scene, reserved, fac_kingdom_1,
 [itm_horse_1,itm_dacian_heavy1,itm_dacian_shield_large4,itm_dacian_heavy_helm_noble_1,itm_dacian_sword,itm_celtic_boots,itm_dacian_noble1],
 knight_attrib_5, wp(230), knight_skills_5|knows_trainer_1|knows_trainer_3, 0x0000000c3e08601414ab4dc6e39296b200000000001e231b0000000000000000 ],
@@ -4299,7 +4586,7 @@ knight_attrib_3,wp(210),knight_skills_1, 0x0000000c150045c6365d8565932a8d6400000
 [itm_celtic_heavy4,itm_celtic_light_noble_2,itm_celtic_boots,itm_celtic_round_shild3,itm_celtic_sword2,itm_britton_helm_noble_crest_2,itm_horse_2],knight_attrib_2,wp(160),knight_skills_2, 0x0000000aff0005ce49918b46a98e176400000000001d95a40000000000000000],
 ["knight_2_3", "Celtic Lord", "Bellicianus", tf_hero, 0, reserved,fac_kingdom_2,
 [itm_celtic_heavy4,itm_celtic_light_noble_3,itm_celtic_boots,itm_celtic_round_shild3,itm_celtic_sword2,itm_britton_helm_noble_2,itm_horse_1], knight_attrib_3,wp(190),knight_skills_3, 0x00000007bf1131c546a388a320b4c86000000000001d48d30000000000000000],
-["knight_2_4", "Celtic Lord", "Cunobelinus", tf_hero, 0, reserved,fac_kingdom_2,
+["knight_2_4", "Celtic Lord", "Cunobleinus", tf_hero, 0, reserved,fac_kingdom_2,
 [itm_celtic_heavy4,itm_celtic_light_noble_4,itm_celtic_boots,itm_celtic_round_shild3,itm_celtic_sword2,itm_britton_helm_noble,itm_horse_2],knight_attrib_4,wp(220),knight_skills_4, 0x000000003f0805c748c272540d8ab65900000000001d34e60000000000000000],
 ["knight_2_5", "Celtic Lord", "Venutius", tf_hero, 0, reserved,fac_kingdom_2,
 [itm_celtic_heavy4,itm_celtic_light_noble_1,itm_celtic_boots,itm_celtic_round_shild3,itm_celtic_sword2,itm_britton_helm_noble_2,itm_horse_1], knight_attrib_5,wp(250),knight_skills_5, 0x00000004a201300836db6db6db4c031400000000001d46cc0000000000000000],
@@ -4562,6 +4849,22 @@ itm_arab_noble_tunic_1,itm_ring_2], knight_attrib_2,wp(150),knight_skills_2, 0x0
 [itm_cav_decurio_helm_2,itm_roman_spatha,itm_horse_2,itm_musculata_legatus_2,itm_legio_armored_caligea,itm_officer_shield_2,itm_calceus_3,itm_roman_toga],knight_attrib_5,wp(300),knight_skills_5, 0x000000000701724b329571b71b6da72a00000000001e33630000000000000000, ],
 ["knight_19_3", "Batava Lord", "Julius Classicus", tf_hero, 0, reserved,fac_kingdom_19,
 [itm_cav_decurio_helm_3,itm_roman_spatha,itm_horse_1,itm_musculata_legatus_5,itm_legio_armored_caligea,itm_officer_shield_3,itm_calceus_3,itm_roman_toga],knight_attrib_5,wp(300),knight_skills_5, 0x000000000a0193cd329571b71b6da72a00000000001e33630000000000000000, ],
+
+#Gaetuli lords
+["knight_28_1", "Gaetulian Lord", "Zilalsan", tf_hero, no_scene, reserved, fac_kingdom_28,
+[itm_berber_mail_1,itm_centurio_east_graves,itm_numidian_spear_2,itm_african_round_shield_1,itm_caligea,itm_numidian_horse_1,itm_berber_noble_tunic_2,itm_a_old_numidian_helm_3],
+knight_attrib_4, wp(230), knight_skills_4|knows_trainer_3, 0x000000002011a1ce3aa14754936a335400000000000db7610000000000000000 ],
+["knight_28_2", "Gaetulian Lord", "Takfarin", tf_hero, 0, reserved, fac_kingdom_28,
+[itm_berber_mail_2,itm_centurio_east_graves,itm_numidian_spear_2,itm_african_round_shield_2,itm_caligea,itm_numidian_horse_2,itm_berber_noble_tunic_3,itm_a_old_numidian_helm_4],
+knight_attrib_3, wp(200), knight_skills_3, 0x000000001a115487351a2a571b65e0e400000000001cfae40000000000000000 ],
+
+#Garamantes lords
+["knight_29_1", "Garamantian Lord", "Ouksem", tf_hero, no_scene, reserved, fac_kingdom_29,
+[itm_lybian_breastplate_2,itm_garamantian_noble_cloak_3,itm_centurio_east_graves,itm_garamantian_spear_2,itm_african_round_shield_3,itm_caligea,itm_numidian_horse_3,itm_a_lybian_feathers_2],
+knight_attrib_4, wp(230), knight_skills_4|knows_trainer_3, 0x000000003a10f0d27d1291bcf42e3b0c00000000000c352c0000000000000000 ],
+["knight_29_2", "Garamantian Lord", "Kabaon", tf_hero, 0, reserved, fac_kingdom_29,
+[itm_lybian_breastplate_3,itm_garamantian_noble_cloak_4,itm_centurio_east_graves,itm_garamantian_spear_2,itm_african_round_shield_4,itm_caligea,itm_numidian_horse_1,itm_a_lybian_feathers_1],
+knight_attrib_3, wp(200), knight_skills_3, 0x000000002d11a40f434d4536736966a4000000000015371e0000000000000000 ],
 
 ###legatus legionis
 ["legatus_1", "Legatus Lucius Calpurnius Licinianus", "Lucius Calpurnius Licinianus", tf_hero, no_scene, reserved, fac_kingdom_7,
@@ -4991,6 +5294,14 @@ attrib_common_lady,wp(50),knows_common_lady,0x00000000100c004536e9a720567644b200
 
 ["kingdom_19_lady_1","GermanicLady","Veleda",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_19,[itm_celtic_boots], attrib_common_lady,wp(50),knows_common_lady,0x000000018804611b3a1b71d8db57346e00000000001f1b120000000000000000],
 
+#Gaetuli ladies
+["kingdom_28_lady_1","Gaetulian Lady","Tiziri",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_28, [itm_caligea], attrib_common_lady,wp(50),knows_common_lady,0x000000019500b317190b7c36db6db6db00000000001c68c20000000000000000],
+["kingdom_28_lady_2","Gaetulian Lady","Kahina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_28, [itm_caligea], attrib_common_lady,wp(50),knows_common_lady,0x00000001b000b09b665cadd495d52294000000000014c7130000000000000000],
+
+#Garamantes ladies
+["kingdom_29_lady_1","Garamantian Lady","Dihya",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_29, [itm_caligea], attrib_common_lady,wp(50),knows_common_lady,0x000000018700a194245b90d4ac9097630000000000053b4d0000000000000000],
+["kingdom_29_lady_2","Garamantian Lady","Tamurt",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_29, [itm_caligea], attrib_common_lady,wp(50),knows_common_lady,0x00000001830080c55aab4e3adace6974000000000005d8e60000000000000000],
+
 ##special ladies
 ["gwenhwyfar", "Gwenhwyfar", "Gwenhwyfar", tf_female|tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
 [itm_celtic_boots,itm_dagger,itm_female_4_celt], str_10|agi_8|int_18|cha_20|level(10),
@@ -5008,187 +5319,187 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["heroes_end", "{!}heroes end", "{!}heroes end", tf_hero, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000008318101f390c515555594],
 
 #slave traders
-["town_1_slave_trader", "Slave Trader", "{!}Town 1 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_2_slave_trader", "Slave Trader", "{!}Town 2 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_3_slave_trader", "Slave Trader", "{!}Town 3 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_4_slave_trader", "Slave Trader", "{!}Town 4 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_5_slave_trader", "Slave Trader", "{!}Town 5 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_6_slave_trader", "Slave Trader", "{!}Town 6 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_7_slave_trader", "Slave Trader", "{!}Town 7 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_8_slave_trader", "Slave Trader", "{!}Town 8 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_9_slave_trader", "Slave Trader", "{!}Town 9 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_10_slave_trader", "Slave Trader", "{!}Town 10 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_11_slave_trader", "Slave Trader", "{!}Town 11 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_12_slave_trader", "Slave Trader", "{!}Town 12 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_13_slave_trader", "Slave Trader", "{!}Town 13 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_14_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_15_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_16_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_17_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_18_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_19_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_20_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_21_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_22_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_23_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_24_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_25_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_26_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_27_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_28_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_29_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_30_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_31_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_32_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_33_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_34_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_35_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_36_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_37_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_38_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_39_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_40_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_41_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_42_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_43_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_44_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_45_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_46_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_47_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_48_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_49_slave_trader", "Slave Trader", "{!}Town 14 Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_1_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_2_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_3_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_4_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_5_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_6_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_7_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_8_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_9_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_10_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_11_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_12_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_13_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_14_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_15_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_16_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_17_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_18_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_19_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_20_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_21_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_22_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_23_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_24_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_25_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_26_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_27_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_28_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_29_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_30_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_31_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_32_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_33_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_34_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_35_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_36_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_37_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_38_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_39_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_40_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_41_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_42_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_43_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_44_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_45_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_46_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_47_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_48_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_49_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea], def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
 
 #Seneschals
-["town_1_seneschal", "Praefectus", "{!}Town 1 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_2_seneschal", "Praefectus", "{!}Town 2 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_3_seneschal", "Praefectus", "{!}Town 3 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_4_seneschal", "Praefectus", "{!}Town 4 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_5_seneschal", "Praefectus", "{!}Town 5 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_6_seneschal", "Praefectus Romulus", "{!}Town 6 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
-["town_7_seneschal", "Praefectus", "{!}Town7 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_8_seneschal", "Praefectus", "{!}Town 8 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_9_seneschal", "Praefectus", "{!}Town 9 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_10_seneschal", "Praefectus", "{!}Town 10 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_11_seneschal", "Praefectus", "{!}Town 11 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_12_seneschal", "Praefectus", "{!}Town 12 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_13_seneschal", "Praefectus", "{!}Town 13 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_14_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_15_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_16_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_17_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_18_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_19_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_20_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_21_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_22_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_23_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_24_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_25_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_26_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_27_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_28_seneschal", "Praefectus Scipio", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, 0x00000009a501200071b17dcb398c0f6800000000001e35330000000000000000],
-["town_29_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_30_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_31_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_32_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_33_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_34_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_35_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_36_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_37_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_38_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_39_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_40_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_41_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_42_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_43_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_44_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_45_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_46_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_47_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_48_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["town_49_seneschal", "Praefectus", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_1_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_2_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_3_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_4_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_5_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_6_seneschal", "Praefectus Romulus", "{!}Praefectus Romulus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, 0x00000000380120085cfb5e96fb6d57fb00000000001e35700000000000000000],
+["town_7_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_8_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_9_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_10_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_11_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_12_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_13_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_14_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_15_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_16_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_17_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_18_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_19_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_20_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_21_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_22_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_23_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_24_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_25_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_26_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_27_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_28_seneschal", "Praefectus Scipio", "{!}Praefectus Scipio", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, 0x00000009a501200071b17dcb398c0f6800000000001e35330000000000000000],
+["town_29_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_30_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_31_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_32_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_33_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_34_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_35_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_36_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_37_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_38_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_39_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_40_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_41_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_42_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_43_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_44_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_45_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_46_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_47_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_48_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["town_49_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_toga], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
 
-["castle_1_seneschal", "Praefectus Castrorum", "{!}Castle 1 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_2_seneschal", "Praefectus Castrorum", "{!}Castle 2 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_3_seneschal", "Praefectus Castrorum", "{!}Castle 3 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_4_seneschal", "Praefectus Castrorum", "{!}Castle 4 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_5_seneschal", "Praefectus Castrorum", "{!}Castle 5 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_6_seneschal", "Praefectus Castrorum", "{!}Castle 6 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_7_seneschal", "Praefectus Castrorum", "{!}Castle 7 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_8_seneschal", "Praefectus Castrorum", "{!}Castle 8 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_9_seneschal", "Praefectus Castrorum", "{!}Castle 9 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_10_seneschal", "Praefectus Castrorum", "{!}Castle 10 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_11_seneschal", "Praefectus Castrorum", "{!}Castle 11 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_12_seneschal", "Praefectus Castrorum", "{!}Castle 2 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_13_seneschal", "Praefectus Castrorum", "{!}Castle 3 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_14_seneschal", "Praefectus Castrorum", "{!}Castle 4 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_15_seneschal", "Praefectus Castrorum", "{!}Castle 5 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_16_seneschal", "Praefectus Castrorum", "{!}Castle 6 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_17_seneschal", "Praefectus Castrorum", "{!}Castle 7 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_18_seneschal", "Praefectus Castrorum", "{!}Castle 8 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_19_seneschal", "Praefectus Castrorum", "{!}Castle 9 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_20_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_21_seneschal", "Praefectus Castrorum", "{!}Castle 11 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_22_seneschal", "Praefectus Castrorum", "{!}Castle 2 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_23_seneschal", "Praefectus Castrorum", "{!}Castle 3 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_24_seneschal", "Praefectus Castrorum", "{!}Castle 4 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_25_seneschal", "Praefectus Castrorum", "{!}Castle 5 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_26_seneschal", "Praefectus Castrorum", "{!}Castle 6 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_27_seneschal", "Praefectus Castrorum", "{!}Castle 7 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_28_seneschal", "Praefectus Castrorum", "{!}Castle 8 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_29_seneschal", "Praefectus Castrorum", "{!}Castle 9 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_30_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_31_seneschal", "Praefectus Castrorum", "{!}Castle 11 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_32_seneschal", "Praefectus Castrorum", "{!}Castle 2 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_33_seneschal", "Praefectus Castrorum", "{!}Castle 3 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_34_seneschal", "Praefectus Castrorum", "{!}Castle 4 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_35_seneschal", "Praefectus Castrorum", "{!}Castle 5 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_36_seneschal", "Praefectus Castrorum", "{!}Castle 6 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_37_seneschal", "Praefectus Castrorum", "{!}Castle 7 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_38_seneschal", "Praefectus Castrorum", "{!}Castle 8 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_39_seneschal", "Praefectus Castrorum", "{!}Castle 9 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_40_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_41_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_42_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_43_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_44_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_45_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_46_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_47_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_48_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_49_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_50_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_51_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_52_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_53_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_54_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_55_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_56_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_57_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_58_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_59_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_60_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_61_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_62_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_63_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_64_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_65_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_66_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_67_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_68_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_69_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_70_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_71_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor6],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_72_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor7],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_73_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor7],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_74_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor6],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_75_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_76_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_77_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_78_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_79_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
-["castle_80_seneschal", "Praefectus Castrorum", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_1_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_2_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_3_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_4_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_5_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_6_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_7_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_8_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_9_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_10_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_11_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_12_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_13_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_14_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_15_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_16_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_17_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_18_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_19_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_20_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_21_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_22_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_23_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_24_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_25_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_26_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_27_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_28_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_29_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_30_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_31_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_32_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_33_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_34_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_35_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_36_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_37_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_38_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_39_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor5], def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_40_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_41_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_42_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_43_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_44_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_45_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_46_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_47_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_48_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_49_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_50_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_51_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_52_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_53_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_54_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_55_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_56_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_57_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_58_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_59_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_60_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_61_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_62_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_63_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_64_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_65_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_66_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor1],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_67_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor2],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_68_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_69_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_70_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_71_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor6],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_72_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor7],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_73_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor7],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_74_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor6],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_75_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_76_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor5],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_77_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor4],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_78_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_79_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
+["castle_80_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0,reserved,fac_neutral,[	 itm_caligea, itm_roman_poor3],def_attrib|level(2),wp(20),knows_common, roman_face1, roman_face2],
 
 #Arena Masters
 ["town_1_arena_master", "Auctor","{!}Auctor",tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x0000000d1b08130b3753a6ace28eb76300000000001e59330000000000000000],
@@ -5245,6 +5556,8 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_50_arena_master","Auctor","{!}Auctor",tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x0000000ff60d75ce422173661bad2f0a00000000001d47930000000000000000],
 ["town_51_arena_master","Auctor","{!}Auctor",tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x00000000000cb54537238e36fa98b8a2000000000011a29b0000000000000000],
 ["town_52_arena_master","Auctor","{!}Auctor",tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x000000000600408d3c966e3d1aadacdc00000000001674ab0000000000000000],
+["town_53_arena_master","Auctor","{!}Auctor",tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x000000002310e3814374c56463ae48a500000000000da7650000000000000000],
+["town_54_arena_master","Auctor","{!}Auctor",tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x000000000f10e30938b256d96b692b1400000000000ebaff0000000000000000],
 
 # Armor Merchants
 #arena_masters_end = zendar_armorer
@@ -5301,6 +5614,8 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_50_armorer","Armorer", "{!}Armorer",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x00000008ed05358d472d76e98b2a98dd00000000001e36610000000000000000],
 ["town_51_armorer","Armorer", "{!}Armorer",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000001b0cb58d47233632d915c87500000000000e3ae30000000000000000],
 ["town_52_armorer","Armorer", "{!}Armorer",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000000c08b2c5052352b74e55b70b00000000000c96d80000000000000000],
+["town_53_armorer","Armorer", "{!}Armorer",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000000f10e1835b1411acde2a468b00000000001dc9150000000000000000],
+["town_54_armorer","Armorer", "{!}Armorer",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000001a11a18432e95a8914b6d8f700000000001dc6b50000000000000000],
 
 # Weapon merchants
 ["town_1_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_female|tf_is_merchant, 0, 0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x000000009501619a16d3294b6a32c56b00000000001c3ade0000000000000000],
@@ -5355,6 +5670,8 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_50_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero| tf_is_merchant, 0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x0000000fc400244658a5464693b8ef13000000000009d72b0000000000000000],
 ["town_51_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero| tf_is_merchant, 0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000000508f289491c8dcbdd71395a000000000016c3150000000000000000],
 ["town_52_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero| tf_is_merchant, 0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000003f0d204d2ccd3714ac69b7ac00000000001db3570000000000000000],
+["town_53_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero| tf_is_merchant, 0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000000b1145c64f5c6cc95b61396900000000000a25980000000000000000],
+["town_54_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero| tf_is_merchant, 0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000001310e44414d6b248b295ad2a00000000000e3ccd0000000000000000],
 
 #Tavern keepers entry 9
 
@@ -5410,6 +5727,8 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_50_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero,0,0,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x00000000320132c6125c696ba449cb2400000000001da6610000000000000000],
 ["town_51_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero,0,0,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x0000000d7f00e1d14a9c9ac89ba2366200000000001dc74c0000000000000000],
 ["town_52_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero,0,0,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x0000000d6b0550862ca3ab25b495bcdd00000000001d4a630000000000000000],
+["town_53_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero,0,0,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x000000000f10b54c2522b2d8929136e400000000001da6ec0000000000000000],
+["town_54_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero,0,0,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x000000002c10e10e16e285393190a4e60000000000017d620000000000000000],
 
 #Goods Merchants # entry 9
 
@@ -5418,7 +5737,7 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_3_merchant", "Merchant","{!}Merchant",tf_female|tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x00000002530012d526a88ec4a2d02d110000000000093c9a0000000000000000],
 ["town_4_merchant", "Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d860041913b6446455daca29f00000000001de4930000000000000000],
 ["town_5_merchant", "Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x00000006ef10300a5d7472a6e28f297500000000001e25130000000000000000],
-["town_6_merchant", "Mamertinus Crachus from Roma","Mamertinus Crachus",tf_hero|tf_is_merchant, 0,0, fac_commoners,[itm_roman_rich2,itm_caligea],def_attrib|level(2),wp(20),knows_inventory_management_10, 0x00000000100c40096759cab76bc757ac00000000001ec55d0000000000000000],
+["town_6_merchant", "Mamertinus Crachus from Roma","Mamertinus Crachus from Roma",tf_hero|tf_is_merchant, 0,0, fac_commoners,[itm_roman_rich2,itm_caligea],def_attrib|level(2),wp(20),knows_inventory_management_10, 0x00000000100c40096759cab76bc757ac00000000001ec55d0000000000000000],
 ["town_7_merchant", "Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x000000088d0833455522accb1bad16d600000000000a58950000000000000000],
 ["town_8_merchant", "Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000a8a10125156a3ad58a34ec62300000000001e27630000000000000000],
 ["town_9_merchant", "Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000c8905228e4959a9b7ab8ecc9400000000001e26dc0000000000000000],
@@ -5465,6 +5784,8 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_50_merchant","Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x000000002e11124e52e329d51991a69500000000001eb95a0000000000000000],
 ["town_51_merchant","Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d6d00628449abae354b319ba2000000000009b9620000000000000000],
 ["town_52_merchant","Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d4c08b349251a56272679b7b100000000001e57320000000000000000],
+["town_53_merchant","Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x000000002810f48446d1b3385b99c6e400000000001d455c0000000000000000],
+["town_54_merchant","Merchant","{!}Merchant", tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x000000003b11404330ed6d5b5c93455100000000000e38e30000000000000000],
 
 # Horse Merchants
 ["town_1_horse_merchant","Horse Merchant","{!}Horse Merchant",tf_hero|tf_is_merchant|tf_female,0, 0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000b400021182a8d69cadb85db2c00000000001eb8e20000000000000000],
@@ -5520,6 +5841,8 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_50_horse_merchant","Horse Merchant","{!}Horse Merchant",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x00000000100434424b1a2cbd1392552a00000000001d15240000000000000000],
 ["town_51_horse_merchant","Horse Merchant","{!}Horse Merchant",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x0000000d4700600e4ae1c9ebec92c6f900000000000dd3220000000000000000],
 ["town_52_horse_merchant","Horse Merchant","{!}Horse Merchant",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x0000000d7208f5d146526c84dbd6c68b0000000000093b100000000000000000],
+["town_53_horse_merchant","Horse Merchant","{!}Horse Merchant",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000000810d1c1535569a91bb23aec00000000001dab1b0000000000000000],
+["town_54_horse_merchant","Horse Merchant","{!}Horse Merchant",tf_hero|tf_is_merchant,0, 0, fac_commoners,[],def_attrib|level(5),wp(20),knows_inventory_management_10,0x000000002311a00a56ea96e4e36da89c00000000001d47530000000000000000],
 
 #Town Mayors#itm_linen_tunic itm_linen_tunic itm_linen_tunic itm_linen_tunic itm_linen_tunic itm_rich_outfit
 ["town_1_mayor", "Magister Civium", "{!}Magister Civium", tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x00000008e300030136939222d592a95c00000000001dbb250000000000000000],
@@ -5574,6 +5897,8 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_50_mayor", "Magister Civium", "{!}Magister Civium", tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x000000002108334e5cdd3e389a21270c00000000001244d30000000000000000],
 ["town_51_mayor", "Magister Civium", "{!}Magister Civium", tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x0000000d7f0c200d22968ea8deb12ada00000000001d26630000000000000000],
 ["town_52_mayor", "Magister Civium", "{!}Magister Civium", tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x0000000d710cb58e54e49a271b4ab96b00000000001e2cdb0000000000000000],
+["town_53_mayor", "Magister Civium", "{!}Magister Civium", tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x00000009e310e10468aed1dc5371669400000000001e37350000000000000000],
+["town_54_mayor", "Magister Civium", "{!}Magister Civium", tf_hero, 0,reserved,fac_commoners,[],def_attrib|level(2),wp(20),knows_common,0x0000000cb711508736cb6ca9539ab6c900000000001f37620000000000000000],
 #Village elders
 ["village_1_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000f4e092302568b7748ed72c8d200000000001d326e0000000000000000],
 ["village_2_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000e1304b14139626a685a59d92a00000000001b39640000000000000000],
@@ -5832,6 +6157,13 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["village_255_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d690cb142429b2ddb196a56ad00000000001f46e10000000000000000],
 ["village_256_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d660931c1446dee38db915b1a00000000001dece60000000000000000],
 ["village_257_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x00000000311104861af54f4f55d1b6dc000000000012209e0000000000000000],
+["village_258_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d4b10e40c26a530d91d16b85b000000000019cb230000000000000000],
+["village_259_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d6310a185346a8e4722bec79b00000000000ec51a0000000000000000],
+["village_260_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d6811054615b13419234dc71100000000001357220000000000000000],
+["village_261_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d6611a5c945315286ed6ed756000000000011b5e10000000000000000],
+["village_262_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d5210804c15294a1d55092ae5000000000006c8a40000000000000000],
+["village_263_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d57115340430b723b9364a69c00000000001dc6940000000000000000],
+["village_264_elder", "Local_Leader", "{!}Local_Leader",tf_hero|tf_is_merchant, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0x0000000d78110151752dc934ed52c6ac00000000001d48a60000000000000000],
 
 # Place extra merchants before this point
 ["merchants_end","merchants_end","merchants_end",tf_hero, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0],
@@ -5850,45 +6182,45 @@ attrib_level_12,wp(100),knows_level_12,0x0000000abe0052ce32c17d332ac2b6be0000000
 ["town_11_master_craftsman", "{!}Town 11 Craftsman", "{!}Town 11 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000009e205344e54e1c4168835b2e400000000001ed5520000000000000000],
 ["town_12_master_craftsman", "{!}Town 12 Craftsman", "{!}Town 12 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000009c80c120b08ac6ab364b156e200000000001eb85c0000000000000000],
 ["town_13_master_craftsman", "{!}Town 13 Craftsman", "{!}Town 13 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000009ee04125244ed2f1d244956d200000000000ad31d0000000000000000],
-["town_14_master_craftsman", "{!}Town 14 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000007590c3206155c8b475a4e439a00000000001f489a0000000000000000],
-["town_15_master_craftsman", "{!}Town 15 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000007430c01d244e28aa72252131900000000001f571b0000000000000000],
-["town_16_master_craftsman", "{!}Town 16 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000771011152695a4daa9caea68b00000000000de11b0000000000000000],
-["town_17_master_craftsman", "{!}Town 17 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000007601062c424f253bcdb75d75d00000000001148cc0000000000000000],
-["town_18_master_craftsman", "{!}Town 18 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000e4b00b2c25b5d92bbb4b618f300000000000ddaa50000000000000000],
-["town_19_master_craftsman", "{!}Town 19 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002408314852a432e88aaa42e100000000001e284e0000000000000000],
-["town_20_master_craftsman", "{!}Town 20 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001104449136e44cbd1c9352bc000000000005e8d10000000000000000],
-["town_21_master_craftsman", "{!}Town 21 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002911034d36f2c894d295897400000000000d386a0000000000000000],
-["town_22_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000200c658a5723b1a3148dc455000000000015ab920000000000000000],
-["town_23_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000a08d44b47555618e452970b0000000000125ad30000000000000000],
-["town_24_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000311231038f169caadc9d35b00000000001d3acc0000000000000000],
-["town_25_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000150914472ba369ea9c64376300000000001e48a30000000000000000],
-["town_26_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003c0832433712972354496d9300000000001e44dc0000000000000000],
-["town_27_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003f10134c570b75595382e56c00000000001f34b50000000000000000],
-["town_28_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000e10550c4ba2b1bad349b75c00000000001d95010000000000000000],
-["town_29_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000300f5c169b2ca34dcb2b71b00000000001d345c0000000000000000],
-["town_30_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000180c71c0573e6e66e49add6b00000000001e31a20000000000000000],
-["town_31_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000030cb14336e3645d128f5a2100000000001e48ab0000000000000000],
-["town_32_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001a08d44632e3565899aa56ea00000000001d59230000000000000000],
-["town_33_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002609154b372cba194b556af200000000001cb4e90000000000000000],
-["town_34_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000038051003395cae28dcaa96e600000000001d365b0000000000000000],
-["town_35_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000009100589334d94b49d56bcb100000000001197560000000000000000],
-["town_36_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000030c614456d34de8da5b38a400000000001ec7630000000000000000],
-["town_37_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003b0515826aaf29cb5a6dcf6d00000000001d36db0000000000000000],
-["town_38_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003208644134a472d6934ab4dc00000000001e95690000000000000000],
-["town_39_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002401058528e643675d5538db00000000001f28e20000000000000000],
-["town_40_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001c10424436d5f13c14273d1400000000001cf68c0000000000000000],
-["town_41_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003f0d329239146dc8e3aedc9b00000000001e68ec0000000000000000],
-["town_42_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002c04118747756617528d6a7c00000000001d868c0000000000000000],
-["town_43_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001309130d4b1e75293e6d969200000000001ee9150000000000000000],
-["town_44_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000015011288391caf490bd2371300000000001dc8b30000000000000000],
-["town_45_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000000100341481b6e2893b1c66a00000000001d6b130000000000000000],
-["town_46_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003d0d2008669c25b5559246c200000000001f55120000000000000000],
-["town_47_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000200cb18a5723b1a3148dc45500000000001dab920000000000000000],
-["town_48_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000d08e14b47a36aa46333366200000000001d34d90000000000000000],
-["town_49_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000d051290543149e66d3226ad00000000001d329b0000000000000000],
-["town_50_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002f10b341396b4a6c9b53445900000000001e26c90000000000000000],
-["town_51_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001f1083883704a9a4a2ba24a400000000001d231b0000000000000000],
-["town_52_master_craftsman", "{!}Town 22 Craftsman", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001204d344659ab1a712ae5b1600000000001de3360000000000000000],
+["town_14_master_craftsman", "{!}Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000007590c3206155c8b475a4e439a00000000001f489a0000000000000000],
+["town_15_master_craftsman", "{!}Town 15 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000007430c01d244e28aa72252131900000000001f571b0000000000000000],
+["town_16_master_craftsman", "{!}Town 16 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000771011152695a4daa9caea68b00000000000de11b0000000000000000],
+["town_17_master_craftsman", "{!}Town 17 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000007601062c424f253bcdb75d75d00000000001148cc0000000000000000],
+["town_18_master_craftsman", "{!}Town 18 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000e4b00b2c25b5d92bbb4b618f300000000000ddaa50000000000000000],
+["town_19_master_craftsman", "{!}Town 19 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002408314852a432e88aaa42e100000000001e284e0000000000000000],
+["town_20_master_craftsman", "{!}Town 20 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001104449136e44cbd1c9352bc000000000005e8d10000000000000000],
+["town_21_master_craftsman", "{!}Town 21 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002911034d36f2c894d295897400000000000d386a0000000000000000],
+["town_22_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000200c658a5723b1a3148dc455000000000015ab920000000000000000],
+["town_23_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000a08d44b47555618e452970b0000000000125ad30000000000000000],
+["town_24_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000311231038f169caadc9d35b00000000001d3acc0000000000000000],
+["town_25_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000150914472ba369ea9c64376300000000001e48a30000000000000000],
+["town_26_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003c0832433712972354496d9300000000001e44dc0000000000000000],
+["town_27_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003f10134c570b75595382e56c00000000001f34b50000000000000000],
+["town_28_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000e10550c4ba2b1bad349b75c00000000001d95010000000000000000],
+["town_29_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000300f5c169b2ca34dcb2b71b00000000001d345c0000000000000000],
+["town_30_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000180c71c0573e6e66e49add6b00000000001e31a20000000000000000],
+["town_31_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000030cb14336e3645d128f5a2100000000001e48ab0000000000000000],
+["town_32_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001a08d44632e3565899aa56ea00000000001d59230000000000000000],
+["town_33_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002609154b372cba194b556af200000000001cb4e90000000000000000],
+["town_34_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000038051003395cae28dcaa96e600000000001d365b0000000000000000],
+["town_35_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000009100589334d94b49d56bcb100000000001197560000000000000000],
+["town_36_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000030c614456d34de8da5b38a400000000001ec7630000000000000000],
+["town_37_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003b0515826aaf29cb5a6dcf6d00000000001d36db0000000000000000],
+["town_38_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003208644134a472d6934ab4dc00000000001e95690000000000000000],
+["town_39_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002401058528e643675d5538db00000000001f28e20000000000000000],
+["town_40_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001c10424436d5f13c14273d1400000000001cf68c0000000000000000],
+["town_41_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003f0d329239146dc8e3aedc9b00000000001e68ec0000000000000000],
+["town_42_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002c04118747756617528d6a7c00000000001d868c0000000000000000],
+["town_43_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001309130d4b1e75293e6d969200000000001ee9150000000000000000],
+["town_44_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000015011288391caf490bd2371300000000001dc8b30000000000000000],
+["town_45_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x0000000000100341481b6e2893b1c66a00000000001d6b130000000000000000],
+["town_46_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000003d0d2008669c25b5559246c200000000001f55120000000000000000],
+["town_47_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x00000000200cb18a5723b1a3148dc45500000000001dab920000000000000000],
+["town_48_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000d08e14b47a36aa46333366200000000001d34d90000000000000000],
+["town_49_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000000d051290543149e66d3226ad00000000001d329b0000000000000000],
+["town_50_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000002f10b341396b4a6c9b53445900000000001e26c90000000000000000],
+["town_51_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001f1083883704a9a4a2ba24a400000000001d231b0000000000000000],
+["town_52_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0,reserved,fac_neutral,[],def_attrib|level(2),wp(20),knows_common, 0x000000001204d344659ab1a712ae5b1600000000001de3360000000000000000],
 
 # Chests
 ["zendar_chest","{!}Zendar Chest","{!}Zendar Chest",tf_hero|tf_inactive, 0,reserved,fac_neutral,[itm_jewelry,itm_jewelry,itm_arminius_spatha,itm_arminius_mask],hero_attrib|level(18),wp(60),knows_hero,0],
@@ -6113,7 +6445,7 @@ arab_face_young, arab_face_old ],
 knows_looting_2|knows_trade_4|knows_engineer_1|knows_power_strike_4|knows_athletics_7,
 african_face_younger, african_face_older ],
 
-["slave_garmantian", "Servus Garamanticus", "Servi Garamantici", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_commoners,
+["slave_garamantian", "Servus Garamanticus", "Servi Garamantici", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_commoners,
 [itm_roman_poor1,itm_roman_poor3,itm_roman_poor2,itm_caligea,itm_knife,itm_butchering_knife], def_attrib|level(16), wp(30), # 2+3+1+2+8 = 16
 knows_looting_2|knows_trade_3|knows_engineer_1|knows_power_strike_2|knows_athletics_8,
 african_face_younger, african_face_older ],
@@ -6248,7 +6580,7 @@ arab_face_female, arab_face_female2 ],
 knows_looting_2|knows_trade_4|knows_engineer_1|knows_power_strike_4|knows_athletics_7|knows_inventory_management_3,
 arab_face_female, arab_face_female2 ],
 
-["slave_female_garmantian", "Serva Garamantica", "Servae Garamanticae", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_commoners,
+["slave_female_garamantian", "Serva Garamantica", "Servae Garamanticae", tf_female|tf_guarantee_boots|tf_guarantee_armor, no_scene, reserved, fac_commoners,
 [itm_female_1_barb,itm_female_2_barb,itm_female_3_barb,itm_female_1,itm_female_2,itm_female_3,itm_caligea,itm_knife,itm_butchering_knife], def_attrib|level(16), wp(30), # 2+3+1+2+8 = 16
 knows_looting_2|knows_trade_3|knows_engineer_1|knows_power_strike_2|knows_athletics_8|knows_inventory_management_3,
 arab_face_female, arab_face_female2 ],
@@ -6441,8 +6773,8 @@ itm_leather_covered_round_shield,itm_ad_mixed_round_shields_14,itm_ad_mixed_roun
 [itm_caligea,itm_numidian_spear_1,itm_javelin_berber,itm_numidian_armor_1,itm_numidian_armor_2,itm_numidian_armor_3,itm_leather_covered_round_shield,itm_african_round_shield,
 itm_sarranid_cloth_robe_b,itm_ad_mixed_round_shields_07,itm_ad_mixed_round_shields_08,itm_sarranid_felt_hat]+horse_numidian+desert_turbans_2, attrib_level_23, wp_melee(160), knows_level_23, north_african_man_face_young_1, north_african_man_face_middle_1 ],
 
-["garamantian_deserter", "Desertor Garamans", "Desertores Garamantes", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_garmantian,
-[itm_caligea,itm_numidian_spear_1,itm_javelin_berber,itm_headcloth,itm_garmantian_armor_3,itm_garmantian_armor_4,itm_garmantian_armor_5,itm_african_round_shield,itm_african_shield_2,itm_sarranid_felt_hat,itm_african_feather_band,itm_african_feather_band_2]+horse_numidian+desert_turbans_2, attrib_level_23, wp_melee(160), knows_level_23, north_african_man_face_young_2, north_african_man_face_middle_2 ],
+["garamantian_deserter", "Desertor Garamans", "Desertores Garamantes", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_garamantian,
+[itm_caligea,itm_numidian_spear_1,itm_javelin_berber,itm_headcloth,itm_garamantian_armor_3,itm_garamantian_armor_4,itm_garamantian_armor_5,itm_african_round_shield,itm_african_shield_2,itm_sarranid_felt_hat,itm_african_feather_band,itm_african_feather_band_2]+horse_numidian+desert_turbans_2, attrib_level_23, wp_melee(160), knows_level_23, north_african_man_face_young_2, north_african_man_face_middle_2 ],
 
 ["nubian_deserter", "Desertor Nubianus", "Desertores Nubiani", tf_male_black|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_nubian,
 [itm_nubian_kilt,itm_nubian_tunic,itm_numidian_wig,itm_numidian_helm,itm_kilt_a,itm_kilt_b,itm_kilt_c,itm_kilt_d,
@@ -6481,7 +6813,7 @@ itm_old_scutum,itm_old_scutum_2,itm_old_scutum_3,itm_old_scutum_4], attrib_level
 [itm_caligea,itm_roman_rich1,itm_roman_rich2,itm_roman_toga], def_attrib|level(4), wp(60), knows_common, 0x000000074000c21137547356db6db6db00000000001db0db0000000000000000],
 ["diplomat_eastern", "Kashta", "Diplomats", tf_hero, no_scene, reserved, fac_neutral,
 [itm_caligea,itm_roman_rich1,itm_roman_rich2,itm_roman_toga], def_attrib|level(4), wp(60), knows_common, 0x000000003f0070005cdc7407dfefe6db00000000001e0edc0000000000000000],
-["diplomat_africa", "Gar Daram Senur", "Diplomats", tf_hero, no_scene, reserved, fac_garamantes,
+["diplomat_africa", "Gar Daram Senur", "Diplomats", tf_hero, no_scene, reserved, fac_nasamones,
 [itm_caligea,itm_roman_rich1,itm_roman_rich2,itm_roman_toga], def_attrib|level(4), wp(60), knows_common, 0x00000003bf0070005adb6d9396aff6db00000000001db6d30000000000000000],
 ["diplomat_india", "Kanishka", "Diplomats", tf_hero, no_scene, reserved, fac_commoners,
 [itm_caligea,itm_roman_rich1,itm_roman_rich2,itm_roman_toga], def_attrib|level(4), wp(60), knows_common,0x000000003f00b08e36db6db6db6db6db00000000001db6db0000000000000000],
@@ -6595,10 +6927,10 @@ attrib_level_31_warrior, wp(250), knows_level_31_warrior, 0x000000087f08e3154a11
 ["arabian_king", "Malik Malichus", "Malik Malichus", tf_hero|tf_randomize_face, no_scene, reserved, fac_nabataea,
 [itm_camel,itm_centurio_east_graves,itm_sarranid_cavalry_robe,itm_sarranid_cavalry_sword,itm_eastern_helm6,itm_arrows,itm_arabian_bow_2],
 attrib_level_31_warrior, wp(250), knows_level_31_warrior, arab_face_young, arab_face_old ],
-["garamantian_king", "Gadarat", "Gadarat", tf_hero|tf_randomize_face, no_scene, reserved, fac_garamantes,
-[itm_centurio_east_graves,itm_garmantian_armor_1,itm_headcloth,itm_kopis,itm_african_round_shield],
+["nasamones_king", "Kacalla Pishamelki", "Pishamelki", tf_hero|tf_randomize_face, no_scene, reserved, fac_nasamones,
+[itm_centurio_east_graves,itm_garamantian_armor_1,itm_headcloth,itm_kopis,itm_african_round_shield],
 attrib_level_31_warrior, wp(250), knows_level_31_warrior, african_face_younger, african_face_older ],
-["gaetulian_king", "Takfarin", "Takfarin", tf_hero|tf_randomize_face, no_scene, reserved, fac_gaetuli,
+["baquates_king", "Agellid Susus Yuba", "Susus Yuba", tf_hero|tf_randomize_face, no_scene, reserved, fac_baquates,
 [itm_numidian_horse_2,itm_centurio_east_graves, itm_numidian_armor_4,itm_sarranid_felt_hat,itm_sarranid_mace_1,itm_ad_mixed_round_shields_14],
 attrib_level_31_warrior, wp(250), knows_level_31_warrior, african_face_younger, african_face_older ],
 ["georgian_king", "Khachik", "Khachik", tf_hero, no_scene, reserved, fac_georgians,
@@ -6609,13 +6941,13 @@ attrib_level_31_warrior, wp(250), knows_level_31_warrior, 0x000000003f0513053b84
 [itm_eastern_shoe_r,itm_saka_armour_2,itm_saka_helmet_2,itm_lance, itm_alan_long_sword_ring, itm_cataphract_horse_steppe_2],
 attrib_level_31_warrior, wp(250), knows_level_31_warrior, 0x000000064000939036eb723ad38ddcdc00000000001dd6db0000000000000000, arab_face_old],
 
-["gaetulian_queen", "Farina", "Farina", tf_hero|tf_female, no_scene, reserved, fac_gaetuli,
+["baquates_queen", "Farina", "Farina", tf_hero|tf_female, no_scene, reserved, fac_baquates,
 [itm_eastern_shoe_r,itm_sarranid_lady_dress],
 def_attrib|level(4), wp(60), knows_common, 0x0000000c7404c29447036d4cebae386300000000001cc6ec0000000000000000],
 ["arabian_queen", "Sheikha Shaqilath", "Sheikha Shaqilath", tf_hero|tf_female, no_scene, reserved, fac_nabataea,
 [itm_eastern_shoe_b,itm_sarranid_lady_dress_b],
 def_attrib|level(4), wp(60), knows_common, 0x000000079100a19b3f137236e394da6300000000001d9aeb0000000000000000],
-["garamantian_queen", "Darta", "Darta", tf_hero|tf_female, no_scene, reserved, fac_garamantes,
+["baquates_princess", "Darta", "Darta", tf_hero|tf_female, no_scene, reserved, fac_nasamones,
 [itm_eastern_shoe_y,itm_sarranid_lady_dress_b],
 def_attrib|level(4), wp(60), knows_common, 0x00000003ff00b1961c90b4c262b1689900000000001f34dc0000000000000000 ],
 
@@ -6628,7 +6960,7 @@ def_attrib|level(18),wp(60),knows_inventory_management_10,arab_face_young, arab_
 
 
 ["african_richmerchant","Merchant","Merchants", tf_hero|tf_randomize_face|tf_is_merchant,0,reserved,fac_commoners,
-[itm_leather_boots,itm_garmantian_armor_1],
+[itm_leather_boots,itm_garamantian_armor_1],
 def_attrib|level(18),wp(60),knows_inventory_management_10,african_face_younger, african_face_older],
 ["african_poormerchant","Merchant","Merchants", tf_hero|tf_randomize_face|tf_is_merchant,0,reserved,fac_commoners,
 [itm_numidian_armor_2,itm_caligea],
@@ -6718,7 +7050,7 @@ def_attrib|level(18),wp(60),knows_common,arab_face_young, arab_face_old], # Arab
 def_attrib|level(18),wp(60),knows_common,north_african_man_face_middle_1, north_african_man_face_old_1], # Egyptian Slave Trader
 
 ["slave_trader_nubian","Aithiops Doulemporos","Aithiopes Doulemporoi", tf_male_black|tf_hero|tf_randomize_face|tf_is_merchant,0,reserved,fac_commoners,[
-  itm_caligea,itm_headcloth,itm_garmantian_armor_2], # Consider more Nubian-specific items if available
+  itm_caligea,itm_headcloth,itm_garamantian_armor_2], # Consider more Nubian-specific items if available
 def_attrib|level(18),wp(60),knows_common,nubian_man_face_middle_1, nubian_man_face_old_1], # Nubian/Aethiopian Slave Trader
 
 ["slave_trader_nabatean","Nabataios Doulemporos","Nabataioi Doulemporoi", tf_male_eastern|tf_hero|tf_randomize_face|tf_is_merchant,0,reserved,fac_commoners,[
@@ -6726,12 +7058,15 @@ def_attrib|level(18),wp(60),knows_common,nubian_man_face_middle_1, nubian_man_fa
 def_attrib|level(18),wp(60),knows_common,arab_face_young, arab_face_old], # Nabatean Slave Trader
 
 ["slave_trader_garamantian","Garamas Doulemporos","Garamantes Doulemporoi", tf_male_north_african|tf_hero|tf_randomize_face|tf_is_merchant,0,reserved,fac_commoners,[
-  itm_caligea,itm_garmantian_armor_3],
+  itm_caligea,itm_garamantian_armor_3],
 def_attrib|level(18),wp(60),knows_common,north_african_man_face_middle_1, north_african_man_face_old_1], # Garamantian Slave Trader
 
 ["slave_trader_gaetulian","Gaitoulos Doulemporos","Gaitouloi Doulemporoi", tf_male_north_african|tf_hero|tf_randomize_face|tf_is_merchant,0,reserved,fac_commoners,[
   itm_caligea,itm_numidian_armor_2],
 def_attrib|level(18),wp(60),knows_common,north_african_man_face_middle_1, north_african_man_face_old_1], # Gaetulian Slave Trader
+["slave_trader_autololes","Autololos Doulemporos","Autololos Doulemporoi", tf_male_north_african|tf_hero|tf_randomize_face|tf_is_merchant,0,reserved,fac_commoners,[
+  itm_caligea,itm_numidian_armor_2],
+def_attrib|level(18),wp(60),knows_common,north_african_man_face_middle_1, north_african_man_face_old_1], # Autololes Slave Trader
 
 ["slave_trader_bandit","Lestes Doulemporos","Lestai Doulemporoi", tf_hero|tf_randomize_face|tf_is_merchant,0,reserved,fac_commoners,[itm_caligea,itm_roman_poor1],
 def_attrib|level(18),wp(60),knows_common,bandit_face1, bandit_face2], # Bandit Slave Trader
@@ -7195,7 +7530,7 @@ knight_attrib_5, wp(300), knight_skills_5,0x000000003f00159236db6db6db6db6db0000
 [itm_celtic_boots,itm_celtic_heavy3,itm_britton_helm2,itm_celtic_long_shild3,itm_celtic_sword3],
 knight_attrib_5, wp(300), knight_skills_5,0x0000000cee11214556dc6dc9256ecae300000000001da8db0000000000000000],
 
-["yaaba", "Yaaba", "Yaaba", tf_hero|tf_female|tf_is_merchant, no_scene, reserved, fac_gaetuli,
+["yaaba", "Yaaba", "Yaaba", tf_hero|tf_female|tf_is_merchant, no_scene, reserved, fac_baquates,
 [itm_caligea, itm_nubian_noble_dress_2],
 def_attrib|level(4), wp(60), knows_common, 0x00000001a000e043489149aba26926d300000000001d50d10000000000000000],
 
@@ -7630,7 +7965,7 @@ itm_eastern_shield_inf_heavy10, itm_parthian_helm_inf_heavy_3, itm_parthian_scal
 ],hero_attrib|level(50), wp(600), knows_hero, 0x0000000e1708c18b371c96152d8e372400000000001e69630000000000000000],
 
 ["african_myth_hero_1", "Amasus", "Amasus", tf_hero, no_scene, reserved, fac_commoners,[
-itm_caligea, itm_garmantian_armor_3, itm_headcloth, itm_african_shield_1,
+itm_caligea, itm_garamantian_armor_3, itm_headcloth, itm_african_shield_1,
 itm_numidian_spear_1, itm_javelin_berber, itm_javelin_berber
 ],hero_attrib|level(50), wp(200), knows_hero, 0x000000001b0da501149b77c69965d69e00000000001e3f330000000000000000],
 
@@ -7693,6 +8028,10 @@ tf_hero|tf_inactive, 0,reserved,fac_neutral,[],def_attrib|level(18),wp(60),knows
 
 ["household_end", "end of household", "end of household", 0, no_scene, reserved, fac_neutral, [], def_attrib, wp(0),
 knows_common,0x00000000000c311b712cf5b6db6db6db00000000001db6d80000000000000000],
+
+["bandit_autololes_leader","Garat","Garat",tf_male_north_african|tf_hero|tf_randomize_face,no_scene,reserved,fac_autololes,
+[itm_caligea,itm_centurio_east_graves,itm_berber_breastplate_5,itm_lion_head_helm,itm_berber_spear_1,itm_african_round_shield_4,itm_roman_spatha_3,itm_numidian_horse_3],
+attrib_level_31_warrior, wp_melee(250), knows_level_31_warrior, north_african_man_face_young_1, north_african_man_face_middle_2],
 
 ["senator_trump","Aurantius Licinius Rumpus","Aurantius Licinius Rumpus",tf_hero,0,0,fac_neutral,
 [itm_caligea,itm_calceus,itm_calceus_4,itm_calceus_3,itm_calceus_2,itm_roman_toga,itm_dagger],
@@ -7881,7 +8220,7 @@ upgrade(troops,"slave_female_caucasian", "armenian_follower_woman")
 upgrade(troops,"slave_female_arabian", "arab_follower_woman")
 upgrade(troops,"slave_female_egyptian", "egyptian_follower_woman")
 upgrade(troops,"slave_female_berber", "berber_follower_woman")
-upgrade(troops,"slave_female_garmantian", "garamantian_follower_woman")
+upgrade(troops,"slave_female_garamantian", "garamantian_follower_woman")
 
 upgrade(troops,"slave","slave_warrior")
 upgrade(troops,"slave_roman","slave_warrior")
@@ -7897,7 +8236,7 @@ upgrade(troops,"slave_judean","slave_warrior")
 upgrade(troops,"slave_bosporan","slave_warrior")
 upgrade(troops,"slave_arabian","slave_warrior")
 upgrade(troops,"slave_berber","slave_warrior")
-upgrade(troops,"slave_garmantian","slave_warrior")
+upgrade(troops,"slave_garamantian","slave_warrior")
 upgrade(troops,"slave_nubian","slave_warrior")
 upgrade(troops,"slave_saka","slave_warrior")
 upgrade(troops,"slave_greek","slave_warrior")
@@ -8066,6 +8405,28 @@ upgrade(troops,"custom_skirmisher_cav","custom_skirmisher_cav_vet")
 
 upgrade(troops,"custom_skirmisher","custom_skirmisher_vet")
 upgrade(troops,"custom_archer","custom_archer_vet")
+
+upgrade(troops,"garamantian_skirmisher","garamantian_skirmisher_exp")
+upgrade(troops,"garamantian_skirmisher_exp","garamantian_skirmisher_vet")
+upgrade(troops,"garamantian_archer","garamantian_archer_exp")
+upgrade(troops,"garamantian_archer_exp","garamantian_archer_vet")
+upgrade(troops,"garamantian_noble_spearman","garamantian_noble_spearman_exp")
+upgrade(troops,"garamantian_noble_spearman_exp","garamantian_noble_spearman_vet")
+upgrade(troops,"garamantian_noble_cav","garamantian_noble_cav_exp")
+upgrade(troops,"garamantian_noble_cav_exp","garamantian_noble_cav_vet")
+upgrade(troops,"garamantian_skirmisher_cav","garamantian_skirmisher_cav_exp")
+upgrade(troops,"garamantian_skirmisher_cav_exp","garamantian_skirmisher_cav_vet")
+
+upgrade(troops,"gaetulian_skirmisher","gaetulian_skirmisher_exp")
+upgrade(troops,"gaetulian_skirmisher_exp","gaetulian_skirmisher_vet")
+upgrade(troops,"gaetulian_archer","gaetulian_archer_exp")
+upgrade(troops,"gaetulian_archer_exp","gaetulian_archer_vet")
+upgrade(troops,"gaetulian_noble_spearman","gaetulian_noble_spearman_exp")
+upgrade(troops,"gaetulian_noble_spearman_exp","gaetulian_noble_spearman_vet")
+upgrade(troops,"gaetulian_noble_cav","gaetulian_noble_cav_exp")
+upgrade(troops,"gaetulian_noble_cav_exp","gaetulian_noble_cav_vet")
+upgrade(troops,"gaetulian_skirmisher_cav","gaetulian_skirmisher_cav_exp")
+upgrade(troops,"gaetulian_skirmisher_cav_exp","gaetulian_skirmisher_cav_vet")
 
 upgrade(troops,"looter","bandit")
 upgrade(troops,"roman_looter","roman_bandit")
