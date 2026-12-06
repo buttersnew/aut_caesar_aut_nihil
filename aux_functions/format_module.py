@@ -204,6 +204,18 @@ def format_file(path):
     return old, new, bom, eol
 
 
+def first_difference(path):
+    """None if the file is formatted, else (first line that would change, number of lines that would change).
+    Quick: one formatting run, no verification (used by tests/check.py)."""
+    _, _, old = read(path)
+    new = format_text(old)
+    if new == old:
+        return None
+    pairs = [(n, a != b) for n, (a, b) in enumerate(zip(old.split("\n"), new.split("\n")), 1)]
+    changed = [n for n, differs in pairs if differs]
+    return changed[0], len(changed)
+
+
 def module_files(names):
     if names:
         return [Path(n) for n in names]

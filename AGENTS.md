@@ -9,7 +9,7 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 |------|---------|
 | `module_system/` | Module system source (`module_*.py`, `header_*.py`) and the compiler |
 | `Aut_Caesar_Aut_Nihil/` | Mod folder: assets, exported data, and shaders (`mb_src.fx`, `postFX.fx`, `fx_configuration.h`) |
-| `aux_functions/` | Python helper and check scripts |
+| `aux_functions/` | Python helper and check scripts, including the module formatter (`format_module.py`) and the build comparison (`compare_build.py`) |
 | `companion_dialogues_input/` | Companion dialog string drafts |
 | `data_sourcefiles/` | Flora and skybox definitions |
 | `docs/` | Documentation, e.g. `companions.md` |
@@ -45,6 +45,22 @@ This is a **Warband Module System**, not a standard Python application. The `mod
 5. **Preserve slot ranges and engine callbacks.** Check `module_constants.py` before adding slots, and never alter the parameter or return conventions of engine-called `game_*` scripts.
 6. **Avoid editing `header_*.py`** unless a new constant is required; it affects the whole build.
 
+## Code Style
+All `module_system/module_*.py` files are formatted by `aux_functions/format_module.py`. It changes whitespace only and verifies that the code stays identical, so it is always safe to run.
+
+- **4 spaces, no tabs, no trailing whitespace.** CRLF line endings and UTF-8 without BOM stay as they are.
+- **Top-level list entries start in column 0**, and so does the closing `]` of the list.
+- **Compact entry opener:** `("name", [` and `[anyone, "state", [`, not the bracket on its own line.
+- **Inside any bracket**, lines are indented 4 more than the line that opened it. The closing bracket returns to the indent of that line.
+- **Try blocks:** the operations after `try_begin` / `try_for_*` are indented one level; `else_try` and `try_end` are at the level of their `try_begin`.
+- **One operation per line** in operation blocks (not enforced by the formatter).
+- **Spacing:** `, ` after commas, no space before commas or inside brackets, one space before a trailing comment.
+- **Comments:** commented-out code keeps its text and is indented like the surrounding code.
+
+After editing module files, run `python aux_functions/format_module.py --write` (optionally with file names). `python tests/check.py` reports unformatted files as errors. Patterns for every entry type are in `.claude/skills/warband-core/references/dsl-syntax.md`.
+
+To prove that a change left the build untouched (formatting, refactoring), run `python aux_functions/compare_build.py [git-ref]`. It compiles a commit and the working tree in sandboxes and compares every exported file byte for byte.
+
 ## Conventions
 - Follow the naming and layout of surrounding entries: lowercase identifiers with underscores.
 - Add new entries at the end of the relevant list unless the list has ID ranges that require a specific position (check `module_constants.py`).
@@ -55,7 +71,7 @@ This is a **Warband Module System**, not a standard Python application. The `mod
 ## Build & Verification
 The compiler is `Warband Refined & Enhanced Compiler Kit (W.R.E.C.K.) v1.1.4`.
 
-After editing module files, run this from the repository root and fix every new error it reports:
+After editing module files, run the formatter (see Code Style), then run this from the repository root and fix every new error it reports:
 
 ```powershell
 python tests/check.py

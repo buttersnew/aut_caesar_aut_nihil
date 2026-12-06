@@ -1,0 +1,12 @@
+# Whitespace-only formatting commits (aux_functions/format_module.py). Hide them in blame with:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# GitHub and VS Code (GitLens) pick this file up automatically.
+
+# Format small module files (whitespace only): factions, skills, info, icons, meshes, music, parties, quests, sounds, skins, scenes, particles
+567b7e2f1b36d69186b32854ef3762dccfd8fe84
+# Format medium module files (whitespace only): items, troops, scene props, strings, triggers, constants, animations
+2ca707200b6f78a460422732b58a29374d564c97
+# Format large module files (whitespace only): scripts, dialogs, game menus, mission templates, presentations
+1aed0c36ee9b819fad3f46c5d67316cc00fa92c5
+# Format imported Diplomacy and hardcoded scripts (whitespace only)
+7e8e311d900641c0656936e7d8ff424301a68a05

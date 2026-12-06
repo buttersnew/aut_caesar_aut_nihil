@@ -69,7 +69,8 @@ Always quote entity references with their engine prefix (except integer constant
 2. **Edit conservatively:**
    - Keep changes minimal and modular (add new helper scripts rather than bloating `game_start` or existing dialogs unnecessarily).
    - Never rename or alter the contract of engine-invoked `game_*` scripts.
-3. **Verify:**
+3. **Format:** run `python aux_functions/format_module.py --write` (or with file names). Code style is in the "Code Style" section of `AGENTS.md` and section 0 of [references/dsl-syntax.md](references/dsl-syntax.md): 4 spaces, entries in column 0, compact `("name", [` openers, one level of indent per `try_begin`. Write new code in that style; the formatter only changes whitespace.
+4. **Verify:**
    - Run `python tests/check.py` from the repository root (skill `warband-testing`). It compiles a sandbox copy, compiles twice when IDs change, reports compiler errors with file and line, and finds what the compiler does not: conditions that can never or always hold, dead branches, missing operands, wrong parameter counts, unguarded WSE2 operations, globals that are never set. Fix every new error; exit code 1 means there are some.
    - For runtime behaviour (script errors, performance, how often conditions hold in play) use `python tests/check.py engine campaign` or `engine battle`.
    - Compile for real only when the user wants to play the result: follow "Build & Verification" in `AGENTS.md`. Do not run `compile.bat` (it loops forever) or the deprecated `build_module.bat`.

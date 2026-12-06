@@ -109,6 +109,21 @@ def _sort(items):
 
 # -- check ------------------------------------------------------------------------------------------------------
 
+def _unformatted_files():
+    """Module files that aux_functions/format_module.py would change: [(file name, (first line, lines))]."""
+    sys.path.insert(0, str(paths.REPO / "aux_functions"))
+    try:
+        import format_module
+    finally:
+        sys.path.pop(0)
+    out = []
+    for path in sorted(paths.MODULE_SYSTEM.glob("module_*.py")):
+        difference = format_module.first_difference(path)
+        if difference:
+            out.append((path.name, difference))
+    return out
+
+
 def cmd_check(args):
     from . import runner
     started = time.time()
@@ -136,6 +151,15 @@ def cmd_check(args):
             failing = message["level"] == "error"
             ok = ok and not failing
             lines.append("  new %-7s %s  %s" % (message["level"], _where(message), message["text"][:300]))
+    unformatted = _unformatted_files()
+    if unformatted:
+        ok = False
+        lines.append("Format: %d module file(s) are not formatted. Fix with: python aux_functions/format_module.py --write"
+                     % len(unformatted))
+        for name, (line, count) in unformatted[:args.limit]:
+            lines.append("  error   %s:%d  %d line(s) with wrong indentation or spacing" % (name, line, count))
+    else:
+        lines.append("Format: OK")
     if head.get("analysis_error"):
         ok = False
         lines.append("Checks: the analysis crashed:\n%s" % str(head["analysis_error"])[-2000:])
