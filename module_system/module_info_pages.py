@@ -201,24 +201,24 @@ which the enemy has laid. Additionally, on the battlefield you will encounter bu
  ^The Roman Army offers other ways to improve moral through disciplinary action, talk to your officers to get access to them.^Resting at towns and forts regularly also improves moral. If you don't rest regularly your party will accumulate a moral penalty. (this feature can be disabled in options)"),
 
 ("follower_party", "Follower party",
-    "For creating a follower party you need to have at least 60 men in your main party, have 10 non-wounded women and 2,500 denarii for hiring a physician and mules."
-    +" Once created, the follower party will automatically disband if you either get defeated or your party size goes below 40 men.^^"
-    +" You can manage the follower party over the camp menu. There you can add more women to the party, store items on the mules or use the physician to treat major wounds. But the troops in the follower party wont fight during battles. You can also manually disband the follower party.^^"
-    +" Other advantages of the follower party:^"
-    +"^-) Food items stored on the mules will be consumed by your party, saving space in your inventory."
-    +"^-) If you enable to automatically buy food after leaving a town, the food will be added to your follower party, if you have one (saving your own inventory space)."
-    +"^-) Having soldier wives in your follower party improves your surgery skill (up to 3)"
-    +"^-) Having camp followers, hunter women, camp defender or soldier wives in your follower party improves your wound treatment skill (up to 3)"
-    +"^-) For women in your follower party you gain a moral bonus."
-    +"^-) Women in your follower party won't fight on the battlefield and you don't have to pay wages for them."
-    +"^^As a disadvantage, a follower party will significantly slow down your army."
+"For creating a follower party you need to have at least 60 men in your main party, have 10 non-wounded women and 2,500 denarii for hiring a physician and mules."
++" Once created, the follower party will automatically disband if you either get defeated or your party size goes below 40 men.^^"
++" You can manage the follower party over the camp menu. There you can add more women to the party, store items on the mules or use the physician to treat major wounds. But the troops in the follower party wont fight during battles. You can also manually disband the follower party.^^"
++" Other advantages of the follower party:^"
++"^-) Food items stored on the mules will be consumed by your party, saving space in your inventory."
++"^-) If you enable to automatically buy food after leaving a town, the food will be added to your follower party, if you have one (saving your own inventory space)."
++"^-) Having soldier wives in your follower party improves your surgery skill (up to 3)"
++"^-) Having camp followers, hunter women, camp defender or soldier wives in your follower party improves your wound treatment skill (up to 3)"
++"^-) For women in your follower party you gain a moral bonus."
++"^-) Women in your follower party won't fight on the battlefield and you don't have to pay wages for them."
++"^^As a disadvantage, a follower party will significantly slow down your army."
 ),
 
 ("sea_travell", "Sea Travell",
-    "Ships can be bought in the harbour of any port town for 40,000 denarii. After buying one, go to that harbour and choose 'Set sail from port'. You need at least 15 men in your party before you can sail.^^"
-    +"Each sailor in the party increases party speed on water by 1% up to a maximum of 40%. Sea raiders also improve speed on water, and sailors in the follower party count as well. Wind and weather change over time, from calm to storm, and will also affect how fast you travel.^^"
-    +"Sea travel has risks. With a party of 30 men or more, random sea events may happen while sailing. These can reduce morale incure costs if a ship gets damaged.^^"
-    +"To land your boat, either sail into a friendly port or, while on water and close to shore, right click your party on the world map and choose 'Find landing point'. This option cannot be used too close to a port. After disembarking, your ships remain on the coast and can be used to embark again. Enemy ports cannot be entered."
+"Ships can be bought in the harbour of any port town for 40,000 denarii. After buying one, go to that harbour and choose 'Set sail from port'. You need at least 15 men in your party before you can sail.^^"
++"Each sailor in the party increases party speed on water by 1% up to a maximum of 40%. Sea raiders also improve speed on water, and sailors in the follower party count as well. Wind and weather change over time, from calm to storm, and will also affect how fast you travel.^^"
++"Sea travel has risks. With a party of 30 men or more, random sea events may happen while sailing. These can reduce morale incure costs if a ship gets damaged.^^"
++"To land your boat, either sail into a friendly port or, while on water and close to shore, right click your party on the world map and choose 'Find landing point'. This option cannot be used too close to a port. After disembarking, your ships remain on the coast and can be used to embark again. Enemy ports cannot be entered."
 ),
 
 ("aor", "AOR Recruitment", "All Auxiliary cohorts are listed here:^^\
@@ -260,17 +260,17 @@ An ordered item will take some time till it is crafted and you will have to pay 
 The merchant will send the finished item to you if you haven't collected it by yourself. Though this takes much longer than collecting it yourself (by talking with the respective merchant).^^\
 Similarly you can import horses from any horse merchant or your latifundia breeder."),
 
-("legio_1", "- Legio XXII Primigenia", "This legion has been disbanded."),#
-("legio_2", "- Legio III Augusta", "This legion has been disbanded."),#
-("legio_3", "- Legio V Alaudae", "This legion has been disbanded."),#
-("legio_4", "- Legio XXI Rapax", "This legion has been disbanded."),#
-("legio_5", "- Legio XX Valeria Victrix", "This legion has been disbanded."),#
-("legio_6", "- Legio VI Victrix", "This legion has been disbanded."),#
-("legio_7", "- Legio XI Claudia", "This legion has been disbanded."),#
-("legio_8", "- Legio XIII Gemina", "This legion has been disbanded."),#
-("legio_9", "- Legio V Macedonica", "This legion has been disbanded."),#
-("legio_10", "- Legio VI Ferrata", "This legion has been disbanded."),#
-("legio_11", "- Legio X Fretensis", "This legion has been disbanded."),#
+("legio_1", "- Legio XXII Primigenia", "This legion has been disbanded."), #
+("legio_2", "- Legio III Augusta", "This legion has been disbanded."), #
+("legio_3", "- Legio V Alaudae", "This legion has been disbanded."), #
+("legio_4", "- Legio XXI Rapax", "This legion has been disbanded."), #
+("legio_5", "- Legio XX Valeria Victrix", "This legion has been disbanded."), #
+("legio_6", "- Legio VI Victrix", "This legion has been disbanded."), #
+("legio_7", "- Legio XI Claudia", "This legion has been disbanded."), #
+("legio_8", "- Legio XIII Gemina", "This legion has been disbanded."), #
+("legio_9", "- Legio V Macedonica", "This legion has been disbanded."), #
+("legio_10", "- Legio VI Ferrata", "This legion has been disbanded."), #
+("legio_11", "- Legio X Fretensis", "This legion has been disbanded."), #
 ("legio_12", "- Cohortes Praetoriae", "This legion has been disbanded."),
 
-]#end of file
+] #end of file

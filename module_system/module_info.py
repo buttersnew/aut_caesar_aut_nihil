@@ -29,7 +29,7 @@ sync_target = _settings.target
 # ONLY DO THIS WHEN YOU HAVE COMPLETELY REMOVED ID_* FILE DEPENDENCIES IN MODULE SYSTEM!
 # Default value: "ID_%s.py"
 
-write_id_files = "IDs/ID_%s.py"    # default vanilla-compatible option
+write_id_files = "IDs/ID_%s.py" # default vanilla-compatible option
 #write_id_files = "ID/ID_%s.py" # will put ID_* files in ID/ subfolder of module system's folder
 #write_id_files = None          # will suppress generation of ID_*.py files
 
