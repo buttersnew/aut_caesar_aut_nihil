@@ -57,9 +57,9 @@ All `module_system/module_*.py` files are formatted by `aux_functions/format_mod
 - **Spacing:** `, ` after commas, no space before commas or inside brackets, one space before a trailing comment.
 - **Comments:** commented-out code keeps its text and is indented like the surrounding code.
 
-After editing module files, run `python aux_functions/format_module.py --write` (optionally with file names). `python tests/check.py` reports unformatted files as errors.
+After editing module files, run `python aux_functions/format_module.py --write` (optionally with file names). `python tests/check.py` reports unformatted files as errors. Patterns for every entry type are in `.claude/skills/warband-core/references/dsl-syntax.md`.
 
-A pre-commit hook (`.githooks/pre-commit`) checks the staged module files. If any is not formatted, it formats the file in the working tree and blocks the commit; review, `git add` and commit again. Enable it once per clone with `git config core.hooksPath .githooks`. Do not bypass it with `--no-verify` unless the user asks. Patterns for every entry type are in `.claude/skills/warband-core/references/dsl-syntax.md`.
+A pre-commit hook (`.githooks/pre-commit`) checks the staged module files. If any is not formatted, it formats the file in the working tree and blocks the commit; review, `git add` and commit again. Enable it once per clone with `git config core.hooksPath .githooks`. Do not bypass it with `--no-verify` unless the user asks.
 
 To prove that a change left the build untouched (formatting, refactoring), run `python aux_functions/compare_build.py [git-ref]`. It compiles a commit and the working tree in sandboxes and compares every exported file byte for byte.
 
