@@ -8,6 +8,7 @@ formatting the result again changes nothing).
   python aux_functions/format_module.py --write              format all module_*.py files in place
   python aux_functions/format_module.py --write FILE ...     format only these files
   python aux_functions/format_module.py --diff FILE          show what would change
+  python aux_functions/format_module.py --staged             pre-commit hook (.githooks/pre-commit)
 
 Style (see AGENTS.md):
   * 4 spaces per level, no tabs, no trailing whitespace. CRLF line endings and the encoding (UTF-8, no BOM)
@@ -22,6 +23,7 @@ Style (see AGENTS.md):
 import argparse
 import difflib
 import io
+import subprocess
 import sys
 import tokenize
 from pathlib import Path
@@ -171,7 +173,10 @@ def signature(text):
 
 
 def read(path):
-    raw = Path(path).read_bytes()
+    return decode(Path(path).read_bytes())
+
+
+def decode(raw):
     bom = raw.startswith(b"\xef\xbb\xbf")
     text = raw[3:].decode("utf-8") if bom else raw.decode("utf-8")
     eol = "\r\n" if "\r\n" in text else "\n"
@@ -216,6 +221,50 @@ def first_difference(path):
     return changed[0], len(changed)
 
 
+def git(*args):
+    proc = subprocess.run(["git", *args], cwd=REPO, capture_output=True)
+    if proc.returncode != 0:
+        raise RuntimeError("git %s failed: %s" % (" ".join(args), proc.stderr.decode("utf-8", "replace").strip()))
+    return proc.stdout
+
+
+def staged():
+    """Pre-commit hook: check the staged version of every staged module file. If some are not formatted,
+    format those files in the working tree and block the commit, so the result can be reviewed and staged.
+    (Staging automatically would also stage changes that were deliberately left unstaged.)"""
+    names = [n for n in git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z", "--",
+                            "module_system/module_*.py").decode("utf-8").split("\0") if n]
+    unformatted = []
+    for name in names:
+        _, _, text = decode(git("show", ":" + name))
+        try:
+            if format_text(text) != text:
+                unformatted.append(name)
+        except (tokenize.TokenError, SyntaxError) as error:
+            print("pre-commit: %s cannot be read as Python (%s)" % (name, error))
+            return 1
+    if not unformatted:
+        return 0
+    print("pre-commit: commit blocked, %d staged module file(s) were not formatted:" % len(unformatted))
+    failed = False
+    for name in unformatted:
+        path = REPO / name
+        try:
+            _, new, bom, eol = format_file(path)
+        except (VerificationError, tokenize.TokenError, SyntaxError) as error:
+            print("  FAILED     %s: %s" % (name, error))
+            failed = True
+            continue
+        raw = render(bom, eol, new)
+        if path.read_bytes() != raw:
+            path.write_bytes(raw)
+        print("  formatted  %s" % name)
+    if failed:
+        print("Fix the files listed as FAILED by hand.")
+    print("Review the changes, stage them (git add) and commit again. Skip the check once with: git commit --no-verify")
+    return 1
+
+
 def module_files(names):
     if names:
         return [Path(n) for n in names]
@@ -228,8 +277,11 @@ def main(argv):
     mode.add_argument("--check", action="store_true", help="report files that need formatting")
     mode.add_argument("--write", action="store_true", help="format files in place")
     mode.add_argument("--diff", action="store_true", help="print a unified diff")
+    mode.add_argument("--staged", action="store_true", help="pre-commit hook: check staged files, format and block")
     parser.add_argument("files", nargs="*", help="default: module_system/module_*.py")
     args = parser.parse_args(argv)
+    if args.staged:
+        return staged()
 
     changed, failed = 0, 0
     for path in module_files(args.files):
