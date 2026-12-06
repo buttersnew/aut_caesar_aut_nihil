@@ -16,6 +16,7 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 | `handbook/` | Mod handbook (`.odt` and `.pdf`) |
 | `lib/` | JavaScript libraries written by `pyvis` (companion graph); do not edit |
 | `quest_summaries/` | Summaries of quests, equipment types, and troop types |
+| `tests/` | Test framework for module changes (`tests/check.py`) and its own tests |
 | `website/` | Official website |
 | `.claude/skills/` | Agent skills |
 
@@ -25,6 +26,7 @@ Load the matching skill before starting the task.
 | Skill | Use for |
 |-------|---------|
 | `warband-core` | Module system code, compile errors, script errors, crashes |
+| `warband-testing` | Testing changes: `tests/check.py`, condition checks and chances, performance, engine runs |
 | `warband-shaders` | `mb_src.fx`, `postFX.fx`, shader compilation |
 | `warband-companions` | Creating, changing, or balancing companions |
 | `ancient-linguist` | Names and titles in 1st century AD languages |
@@ -53,9 +55,15 @@ This is a **Warband Module System**, not a standard Python application. The `mod
 ## Build & Verification
 The compiler is `Warband Refined & Enhanced Compiler Kit (W.R.E.C.K.) v1.1.4`.
 
-**Compiling writes outside the repository.** `module_info.py` sets `export_dir` to the Warband `Modules` folder (in Dropbox), chosen by git branch: `main` exports to the release module, every other branch to the `dev` module. Check it before compiling. Compiling also regenerates `module_system/IDs/`.
+After editing module files, run this from the repository root and fix every new error it reports:
 
-After editing module files, run this from `module_system/` and resolve all errors and warnings:
+```powershell
+python tests/check.py
+```
+
+It compiles a sandbox copy (the live module and `module_system/IDs/` are not touched), checks every code block for conditions that can never or always hold, missing operands and similar bugs, and compares the result with the last commit. Exit code 0 and `RESULT: OK` mean no new errors. Load the `warband-testing` skill for the details, for chances of conditions, and for performance measurements and script error checks in the real engine.
+
+**Compiling for real writes outside the repository.** Only do it when the user wants to play the result. `module_system/compile_config.ini` selects the export folder: `profile = auto` follows the git branch (`main` exports to the release module, every other branch to the `dev` module), or force `main`/`dev`. With `sync = true` the compiler also mirrors the whole export folder to the Steam installation after a successful export; a failed sync only prints a warning and never fails the build. Check the config before compiling. Compiling also regenerates `module_system/IDs/`. Run from `module_system/`:
 
 ```powershell
 python compile.py tag nested_loops

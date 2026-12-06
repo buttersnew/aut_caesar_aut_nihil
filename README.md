@@ -164,7 +164,7 @@ This section provides guidance for developers and contributors working on the re
 ### Repository Structure
 
 The repository is organized into several key directories:
--   `Aut_Caesar_Aut_Nihil/`: Contains the compiled module data and game assets (text files, textures, shaders, music, etc.). The compiler does not write here directly: it exports to the Warband `Modules` folder set as `export_dir` in `module_system/module_info.py`, and the result is copied here (see `copy_folders_to_github`).
+-   `Aut_Caesar_Aut_Nihil/`: Contains the compiled module data and game assets (text files, textures, shaders, music, etc.). The compiler does not write here directly: it exports to the Warband `Modules` folder set in `module_system/compile_config.ini`, and the result is copied here (see `copy_folders_to_github`).
 -   `module_system/`: The heart of the mod's development. It contains the Python 3-compatible compiler scripts (`compile.py`, `compiler.py`), data definitions (`module_*.py`), and constants (`header_*.py`).
 -   `handbook/`: Source for the official handbook PDF.
 -   `data_sourcefiles/`: Definitions for flora and skyboxes.
@@ -178,7 +178,7 @@ The repository is organized into several key directories:
 *   **fxc.exe:** On Windows, the DirectX HLSL compiler (`fxc.exe`) is required for compiling shaders. A copy is included in `Aut_Caesar_Aut_Nihil/`.
 
 **Compiling the mod**
-*   **Export folder:** Set `export_dir` in `module_system/module_info.py` to your own Warband `Modules` folder. It is chosen by git branch: `main` exports to the release module, every other branch to the dev module.
+*   **Export folder:** Set the `[main]` and `[dev]` paths in `module_system/compile_config.ini` to your own Warband `Modules` folders. `profile = auto` follows the git branch: `main` exports to the release module, every other branch to the dev module; set `profile` to `main` or `dev` to force one. With `sync = true`, a successful compile also mirrors the whole export folder to the Steam installation configured in `sync_target`. A failed sync only prints a warning and the compilation still succeeds.
 *   **Compile Module:** Run the compiler from `module_system/`:
     ```sh
     cd module_system
@@ -195,7 +195,7 @@ The repository is organized into several key directories:
 ### Typical Edit Cycle
 
 1.  **Edit Data:** Modify the Python files in `module_system/` (e.g., `module_items.py`, `module_dialogs.py`).
-2.  **Compile Module:** Run the module compiler to export your changes as text files to `export_dir`.
+2.  **Compile Module:** Run the module compiler to export your changes as text files to the folder selected in `compile_config.ini` (and, with `sync = true`, mirror them to the Steam module folder).
 3.  **Fix Errors:** Address any errors reported by the compiler, even if it also prints `COMPILATION SUCCESSFUL`. The output often provides helpful hints about file names and line numbers for issues like missing commas or parentheses.
 4.  **Compile Shaders (if needed):** If you've edited `mb_src.fx`, run the shader compiler.
 5.  **Test:** Launch the mod in Warband to test your changes.

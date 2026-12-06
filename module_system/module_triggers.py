@@ -147,14 +147,8 @@ triggers = [
 
     (faction_slot_eq, "fac_kingdom_7", slot_faction_state, sfs_active),
 
-    ##block for main story
-    (assign, ":block", 0),
-    (try_begin),
-        (eq, "$g_campaign_type", g_campaign_story_rome),
-        (neg|check_quest_active, "qst_gain_renown"),
-        (assign, ":block", 1),
-    (try_end),
-    (eq, ":block", 0),
+    ##not in the main story campaign
+    (neq, "$g_campaign_type", g_campaign_story_rome),
 ],[
     (call_script, "script_add_notification_menu", "mnu_player_raises_to_nobility",0,0),
 ]),

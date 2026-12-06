@@ -864,8 +864,8 @@ event_poor_harvest        =   214#
 event_mild_winter_timer  =   216#
 event_mild_winter        =   219#
 
-event_harsh_winter_timer  =   211#
-event_harsh_winter        =   214#
+event_harsh_winter_timer  =   221#was 211, the same as poor harvest
+event_harsh_winter        =   224#was 214
 
 # slots continue
 slot_center_current_improvement_builder = 326

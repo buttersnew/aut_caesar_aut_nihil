@@ -2438,7 +2438,7 @@ scripts_dplmc = [
         (party_detach, ":attached_party"),
         (party_get_slot, ":attached_party_type", ":attached_party", slot_party_type),
         (eq, ":attached_party_type", spt_kingdom_hero_party),
-        (neq, ":attached_party_type", "p_main_party"),
+        (neq, ":attached_party", "p_main_party"),
         (store_faction_of_party, ":attached_party_faction", ":attached_party"),
         (call_script, "script_get_closest_walled_center_of_faction", ":attached_party", ":attached_party_faction"),
         (try_begin),
@@ -3154,8 +3154,7 @@ scripts_dplmc = [
         (try_begin),
             (this_or_next|faction_slot_eq, ":kingdom", slot_faction_culture, "fac_culture_roman"),
             (this_or_next|faction_slot_eq, ":kingdom", slot_faction_culture, "fac_culture_greek"),
-            (this_or_next|faction_slot_eq, ":kingdom", slot_faction_culture, "fac_culture_bosporan"),
-            (faction_slot_eq, ":kingdom", slot_faction_culture, "fac_culture_judean"),
+            (faction_slot_eq, ":kingdom", slot_faction_culture, "fac_culture_bosporan"),
             (faction_set_slot, ":kingdom", dplmc_slot_faction_centralization, 3),
             (faction_set_slot, ":kingdom", dplmc_slot_faction_aristocracy, -1),
             (faction_set_slot, ":kingdom", dplmc_slot_faction_quality, 1),
@@ -3861,9 +3860,9 @@ scripts_dplmc = [
             (eq, ":active_npc_faction", "fac_player_supporters_faction"),
             (troop_slot_eq, ":active_npc", slot_troop_occupation, slto_inactive),
             (neg|troop_slot_ge, ":active_npc", slot_troop_prisoner_of_party, 0), #if he/she is not prisoner in any center.
-            (neg|troop_slot_ge, ":active_npc", slot_troop_prisoner_of_party, 0), #if he/she does not have a party
+            (neg|troop_slot_ge, ":active_npc", slot_troop_leaded_party, 1), #if he/she does not have a party
             (neq, ":active_npc", "$g_player_minister"),
-            (party_add_members, ":party_no_to_collect_heroes", ":active_npc"),
+            (party_add_members, ":party_no_to_collect_heroes", ":active_npc", 1),
             # (set_visitor, ":cur_pos", ":active_npc"),
             # (val_add,":cur_pos", 1),
         (try_end),
@@ -4107,7 +4106,7 @@ scripts_dplmc = [
 			(try_begin), #new-begin
 				(neq, ":faction_no", "fac_player_supporters_faction"),
 				(this_or_next|troop_slot_eq, ":troop_no", slot_troop_occupation, slto_inactive),
-                (troop_slot_eq, ":troop_no", slot_troop_occupation, slto_retirement),
+                (this_or_next|troop_slot_eq, ":troop_no", slot_troop_occupation, slto_retirement),
                 (troop_slot_eq, ":troop_no", slot_troop_occupation, dplmc_slto_exile), #SB : revoke exile
 				(troop_set_slot, ":troop_no", slot_troop_occupation, slto_kingdom_hero),
 		    (try_end), #new-end
@@ -5139,6 +5138,7 @@ scripts_dplmc = [
                     (ge, reg0, 1),#must be a valid item
                     (item_get_type, reg1, reg0),#check if the item is a horse
                     (eq, reg1, itp_type_horse),
+                    (assign, ":hero_horse", reg0),
                     (assign, ":inv_cap", ":inv_slot"),#break loop
                 (try_end),
             #If no horse found, set to zero
@@ -5146,14 +5146,15 @@ scripts_dplmc = [
                 (assign, ":hero_horse", 0),
             (try_end),
             (assign, ":stack_strength_multiplier", 100),#<-- percent multiplier
-            (try_begin),#Mounted troops
+            (try_begin),#horse archer (before mounted troops, which would include them)
+                (troop_is_guarantee_ranged, ":stack_troop"),
+                (this_or_next|ge, ":hero_horse", 1),
+                (troop_is_guarantee_horse, ":stack_troop"),
+                (store_add, ":stack_strength_multiplier", ":guaranteed_horse_percent", 10),
+            (else_try),#Mounted troops
                 (this_or_next|ge, ":hero_horse", 1),
                 (troop_is_guarantee_horse, ":stack_troop"),
                 (assign, ":stack_strength_multiplier", ":guaranteed_horse_percent"),
-            (else_try),#horse archer
-                (troop_is_guarantee_ranged, ":stack_troop"),
-                (troop_is_guarantee_horse, ":stack_troop"),
-                (store_add, ":stack_strength_multiplier", ":guaranteed_horse_percent", 10),
             (else_try),#Ranged troops
                 (troop_is_guarantee_ranged, ":stack_troop"),
                 (assign, ":stack_strength_multiplier", ":guaranteed_ranged_percent"),
@@ -5976,10 +5977,10 @@ scripts_dplmc = [
         (item_slot_eq, ":type", dplmc_slot_item_type_not_for_sell, 0),
         #dplmc+ begin added constraints
         (is_between, ":item", ":valid_items_begin", ":valid_items_end"),
-        (neg|is_between, ":type", books_begin, books_end),
-        (this_or_next|neg|is_between, ":type", food_begin, food_end),
+        (neg|is_between, ":item", books_begin, books_end),
+        (this_or_next|neg|is_between, ":item", food_begin, food_end),
         (eq, ":imod", imod_rotten),
-        (neg|is_between, ":type", trade_goods_begin, trade_goods_end),
+        (neg|is_between, ":item", trade_goods_begin, trade_goods_end),
         (neq, ":imod", imod_lordly),#dplmc+: never sell "lordly" items
         #dplmc+ end added constraints
 
@@ -6543,32 +6544,103 @@ scripts_dplmc = [
         (try_begin),
             (lt, ":speaker", 1),
         (else_try),
+            #Bandits: use the culture of the troop (they belong to the generic outlaw faction)
+            (try_begin),
+                (this_or_next|eq, ":speaker", "trp_sarmatian_looter"),
+                (this_or_next|eq, ":speaker", "trp_sarmatian_bandit"),
+                (eq, ":speaker", "trp_alannic_raider"),
+                (assign, ":culture", "fac_culture_sarmatian"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_bosporan_looter"),
+                (this_or_next|eq, ":speaker", "trp_bosporan_bandit"),
+                (eq, ":speaker", "trp_black_sea_pirate"),
+                (assign, ":culture", "fac_culture_bosporan"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_judean_looter"),
+                (this_or_next|eq, ":speaker", "trp_judean_bandit"),
+                (this_or_next|eq, ":speaker", "trp_judean_sicarius"),
+                (eq, ":speaker", "trp_judean_rebel"),
+                (assign, ":culture", "fac_culture_judean"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_parthian_looter"),
+                (this_or_next|eq, ":speaker", "trp_parthian_bandit"),
+                (this_or_next|eq, ":speaker", "trp_persian_looter"),
+                (eq, ":speaker", "trp_persian_bandit"),
+                (assign, ":culture", "fac_culture_parthian"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_roman_looter"),
+                (eq, ":speaker", "trp_roman_bandit"),
+                (assign, ":culture", "fac_culture_roman"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_celtic_looter"),
+                (this_or_next|eq, ":speaker", "trp_celtic_bandit"),
+                (this_or_next|eq, ":speaker", "trp_gaulish_looter"),
+                (this_or_next|eq, ":speaker", "trp_gaulish_bandit"),
+                (this_or_next|eq, ":speaker", "trp_galatian_looter"),
+                (this_or_next|eq, ":speaker", "trp_galatian_bandit"),
+                (this_or_next|eq, ":speaker", "trp_hispanic_looter"),
+                (this_or_next|eq, ":speaker", "trp_hispanic_bandit"),
+                (eq, ":speaker", "trp_hispanic_rebell"),
+                (assign, ":culture", "fac_culture_celtic"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_germanic_looter"),
+                (eq, ":speaker", "trp_germanic_bandit"),
+                (assign, ":culture", "fac_culture_germanic"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_dacian_looter"),
+                (this_or_next|eq, ":speaker", "trp_dacian_bandit"),
+                (this_or_next|eq, ":speaker", "trp_thracian_looter"),
+                (this_or_next|eq, ":speaker", "trp_thracian_bandit"),
+                (this_or_next|eq, ":speaker", "trp_illyrian_looter"),
+                (this_or_next|eq, ":speaker", "trp_illyrian_bandit"),
+                (eq, ":speaker", "trp_illyrian_rebell"),
+                (assign, ":culture", "fac_culture_dacian"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_arabian_looter"),
+                (this_or_next|eq, ":speaker", "trp_arabian_bandit"),
+                (eq, ":speaker", "trp_desert_bandit"),
+                (assign, ":culture", "fac_culture_arabian"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_syrian_looter"),
+                (this_or_next|eq, ":speaker", "trp_syrian_bandit"),
+                (this_or_next|eq, ":speaker", "trp_eastern_looter"),
+                (eq, ":speaker", "trp_eastern_bandit"),
+                (assign, ":culture", "fac_culture_syrian"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_berber_looter"),
+                (eq, ":speaker", "trp_berber_bandit"),
+                (assign, ":culture", "fac_culture_berber"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_garamantian_looter"),
+                (eq, ":speaker", "trp_garamantian_bandit"),
+                (assign, ":culture", "fac_culture_garamantian"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_caucasian_looter"),
+                (eq, ":speaker", "trp_caucasian_bandit"),
+                (assign, ":culture", "fac_culture_caucasian"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_greek_looter"),
+                (this_or_next|eq, ":speaker", "trp_greek_bandit"),
+                (eq, ":speaker", "trp_sea_raider"),
+                (assign, ":culture", "fac_culture_greek"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_nubian_looter"),
+                (eq, ":speaker", "trp_nubian_bandit"),
+                (assign, ":culture", "fac_culture_nubian"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_saka_looter"),
+                (eq, ":speaker", "trp_saka_bandit"),
+                (assign, ":culture", "fac_culture_saka"),
+            (else_try),
+                (this_or_next|eq, ":speaker", "trp_egyptian_looter"),
+                (eq, ":speaker", "trp_egyptian_bandit"),
+                (assign, ":culture", "fac_culture_egyptian"),
+            (try_end),
+            (is_between, ":culture", cultures_begin, cultures_end),
+        (else_try),
             ##Only continue if the current faction isn't associated with a distinctive culture
             (lt, ":speaker_faction", dplmc_non_generic_factions_begin),
             ##This will work unless the order of the first factions gets changed
-        (else_try),
-            #Translate raiders into the equivalent kingdoms
-            (is_between, ":speaker", bandits_begin, bandits_end),
-            (try_begin),
-                (eq, ":speaker", "trp_judean_rebel"),#Mountain bandits
-                (assign, ":speaker_faction", "fac_kingdom_5"),#Rhodoks
-            (else_try),
-                (eq, ":speaker", "trp_hispanic_rebell"),#Forest bandits
-                (assign, ":speaker_faction", "fac_kingdom_1"),#Swadian
-            (else_try),
-                (eq, ":speaker", "trp_sea_raider"),#Sea raiders
-                (assign, ":speaker_faction", "fac_kingdom_4"),#Nords
-            (else_try),
-                (eq, ":speaker", "trp_alannic_raider"),#Steppe bandits
-                (assign, ":speaker_faction", "fac_kingdom_3"),#Khergits
-            (else_try),
-                (eq, ":speaker", "trp_illyrian_rebell"),#Taiga bandits
-                (assign, ":speaker_faction", "fac_kingdom_2"),#Vaegir
-            (else_try),
-                (eq, ":speaker", "trp_desert_bandit"),#Desert bandits
-                (assign, ":speaker_faction", "fac_kingdom_6"),#Sarranid
-            (try_end),
-            (ge, ":speaker_faction", dplmc_non_generic_factions_begin),
         (else_try),
             #For companions without default initial cultures, infer one from their home.
             #(Actually, don't limit this to companions, since there's a chance that others
@@ -6602,7 +6674,10 @@ scripts_dplmc = [
                 (party_get_slot, ":speaker_faction", ":home_center", slot_center_original_faction),
             (try_end),
         (try_end),
-        (faction_get_slot, ":culture", ":speaker_faction", slot_faction_culture),
+        (try_begin),#bandits already have their culture
+            (eq, ":culture", -1),
+            (faction_get_slot, ":culture", ":speaker_faction", slot_faction_culture),
+        (try_end),
     (try_end),
     (try_begin),
         (neg|is_between, ":culture", cultures_begin, cultures_end),
@@ -8290,7 +8365,7 @@ scripts_dplmc = [
     # (add_info_page_note_from_sreg, ip_dplmc_ai_changes, 1, "str_s1", 0),
 
     (try_begin),
-        (assign, "$g_autoloot_active", 1),
+        (eq, "$g_autoloot_active", 1),
         (str_store_string, s1, "@Enabled"),
     (else_try),
         (str_store_string, s1, "@Disabled"),

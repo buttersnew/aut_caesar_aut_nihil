@@ -6128,7 +6128,7 @@ dialogs =[
     (str_store_string, s22, "@joined my party as I saved her life."),
   (try_end),
   (try_begin),
-    (quest_set_slot, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 12),
+    (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 12),
     (str_store_string, s24, "@ordered to raze their settlement, killing Ekkebert while Egino became Mancinellus' companion."),
   (else_try),
     (str_store_string, s24, "@demanded a high tribute, installed Ekkebert as king, and Egino joined Mancinellus."),
@@ -12445,7 +12445,7 @@ dialogs =[
       (agent_get_troop_id, ":troop_no", ":agent_no"),
       (this_or_next|eq, ":troop_no", "trp_roman_town_walker"),
       (this_or_next|eq, ":troop_no", "trp_guest"),
-      (this_or_next|eq, ":troop_no", "trp_guest"),
+      (this_or_next|eq, ":troop_no", "trp_guest_female"),
       (this_or_next|eq, ":troop_no", "trp_bandit"),
       (eq, ":troop_no", "trp_roman_bandit"),
       (agent_set_team, ":agent_no", 1),
@@ -12464,7 +12464,7 @@ dialogs =[
       (agent_get_troop_id, ":troop_no", ":agent_no"),
       (this_or_next|eq, ":troop_no", "trp_roman_town_walker"),
       (this_or_next|eq, ":troop_no", "trp_guest"),
-      (this_or_next|eq, ":troop_no", "trp_guest"),
+      (this_or_next|eq, ":troop_no", "trp_guest_female"),
       (this_or_next|eq, ":troop_no", "trp_bandit"),
       (eq, ":troop_no", "trp_roman_bandit"),
       (agent_set_team, ":agent_no", 1),
@@ -20292,9 +20292,14 @@ dialogs =[
   (set_show_messages, 1),
   (display_message, "str_quest_updated", message_alert),
 
-  (troop_remove_items, "trp_fortuna"),
+  #remove all items, including the equipped ones
+  (troop_get_inventory_capacity, ":inv_cap", "trp_fortuna"),
+  (try_for_range, ":i_slot", 0, ":inv_cap"),
+    (troop_set_inventory_slot, "trp_fortuna", ":i_slot", -1),
+  (try_end),
   (troop_add_item, "trp_fortuna", "itm_new_dress_1", 0),
   (troop_add_item, "trp_fortuna", "itm_female_caligea_gold", 0),
+  (troop_equip_items, "trp_fortuna"),
 
   (mission_cam_animate_to_screen_color, 0xFF000000, 3000),
   (finish_mission,4),
@@ -35950,6 +35955,7 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
       (troop_slot_ge, "$g_talk_troop", slot_troop_legion, 1),
       (assign, reg1, 1),
   (else_try),
+      (neg|faction_slot_eq, "$g_talk_troop_faction", slot_faction_government_type, gov_imperial),#imperial lords need a legion or auxilia
       (assign, reg1, 1),
   (try_end),
   (eq, reg1, 1),
@@ -37055,7 +37061,7 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
 (try_end),
 (neq, ":has_fief", walled_centers_end),
 
-(neq, ":cur_residence", slot_troop_cur_center, -1),
+(neq, ":cur_residence", -1),
 ],
 "I want to move our residence.", "dplmc_spouse_move_residence_select_ask",[]],
 
@@ -40077,7 +40083,7 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
 		(assign, reg0, 0),
 	(try_end),
 (try_end),
-(ge, reg0, 0),
+(ge, reg0, 1),
 #(str_store_string, s11, ":relation_string_index"),
 #(str_store_troop_name, s4, ":troop_no"),
 (call_script, "script_dplmc_cap_troop_describes_troop_to_troop_s1", 1, "trp_player", ":troop_no", "$g_talk_troop"),
@@ -40975,6 +40981,7 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
 		#Exclude quarrelsome and debauched.  They are not inclined to mince words when they're discontent.
 		(neq, ":personality", lrep_quarrelsome),
 		(neq, ":personality", lrep_debauched),
+		(neq, ":personality", lrep_custodian),#custodians are decided by intelligence below
 		(assign, ":formal_response", 1),
 	(else_try),
 		#"Well-educated commoners" includes some custodians but not others.
@@ -43364,11 +43371,11 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (val_add, ":days_with_food", reg3),
   (try_end),
   (try_begin),
-    (ge, "$g_days_spent_starving", 5),
-    (val_div, ":surrender_ratio_10", 2),
-  (else_try),
     (ge, "$g_days_spent_starving", 10),
     (val_div, ":surrender_ratio_10", 3),
+  (else_try),
+    (ge, "$g_days_spent_starving", 5),
+    (val_div, ":surrender_ratio_10", 2),
   (try_end),
 
 	#Certain lords consider certain locations "native" and will not easily surrender their homes.
@@ -43622,28 +43629,26 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (gt, ":center_relation", 0),
     (val_add, ":conditions", ":center_relation"),
   (try_end),
-  #personality factor
-  (try_begin),
-    #don't like retreat
-    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_martial), #warrior
-    (troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_selfrighteous), #pride
-    (val_add, ":conditions", 20),
-  (else_try),
-    #variables
-    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_quarrelsome), #
-    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_upstanding), #
+  #personality factor: how willing the lord is to buy off the siege (higher = more willing)
+  (try_begin), #honour, pride or spite: would rather fight
+    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_martial),
+    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_selfrighteous),
+    (troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_quarrelsome),
+    (val_add, ":conditions", 10),
+  (else_try), #amoral or pleasure-seeking: pays to save his own skin and comfort
+    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_debauched),
     (troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_roguish),
     (val_add, ":conditions", 30),
-  (else_try), #coldlood
-    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_custodian), #
-    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_cunning), #
-    (troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_selfrighteous),
+  (else_try), #pragmatic: a siege costs the fief more than the tribute
+    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_custodian),
+    (troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_upstanding),
     (val_add, ":conditions", 40),
-  (else_try), #too good
-    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_goodnatured), #
+  (else_try), #cold calculation, or sparing the people
+    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_cunning),
+    (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_goodnatured),
     (troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_benefactor),
     (val_add, ":conditions", 50),
-  (else_try),
+  (else_try), #no personality (e.g. commanders who are not lords)
     (val_add, ":conditions", 10),
   (try_end),
   ###goods relations help
@@ -49893,7 +49898,7 @@ I want you to go to {s13}, {s14} and {s15} and report back whatever you find.", 
   (try_begin),
     (faction_slot_eq, "$g_talk_troop_faction", slot_faction_government_type, gov_imperial),
     (neg|troop_slot_ge, "trp_player", slot_troop_legion, 1),
-    (neg|troop_slot_ge, "trp_player", slot_troop_legion, 1),
+    (neg|troop_slot_ge, "trp_player", slot_troop_aux, 1),
     (assign, ":c", 0),
   (try_end),
   (eq, ":c", 1),
@@ -51121,7 +51126,7 @@ I want you to go to {s13}, {s14} and {s15} and report back whatever you find.", 
 #Asymmetrical spouse check
 (this_or_next|is_between, "$g_talk_troop", heroes_begin, kingdom_ladies_end),
    (troop_slot_eq, "trp_player", slot_troop_spouse, "$g_talk_troop"),
-(this_or_next|troop_slot_eq, "$g_talk_troop", slot_troop_spouse, "trp_player"),
+(this_or_next|troop_slot_eq, "trp_player", slot_troop_spouse, "$g_talk_troop"),
    (troop_slot_eq, "$g_talk_troop", slot_troop_spouse, "trp_player"),
 (neq, "$players_kingdom", "fac_player_supporters_faction"),
 (call_script, "script_dplmc_store_troop_is_female", "$g_talk_troop"),
@@ -52687,7 +52692,7 @@ I want you to go to {s13}, {s14} and {s15} and report back whatever you find.", 
 (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_upstanding),
 (this_or_next|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_goodnatured),
 (troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_martial),
-(store_random_in_range, ":random", 3),
+(store_random_in_range, ":random", 0, 3),
 (eq, ":random", 0),
 
 (quest_get_slot, ":giver_troop", "qst_offer_gift", slot_quest_giver_troop),
@@ -52713,7 +52718,7 @@ I want you to go to {s13}, {s14} and {s15} and report back whatever you find.", 
 (quest_slot_eq, "qst_offer_gift", slot_quest_target_troop, "$g_talk_troop"),
 (quest_slot_eq, "qst_offer_gift", slot_quest_current_state, 2),
 
-(store_random_in_range, ":random", 3),
+(store_random_in_range, ":random", 0, 3),
 (neq, ":random", 0),
 
 (quest_get_slot, ":giver_troop", "qst_offer_gift", slot_quest_giver_troop),
@@ -54600,7 +54605,7 @@ What you ask for makes even less sense now than it did before. Don't waste my ti
 "nero_ask_marshal",[]],
 
 [anyone,"nero_ask_marshal",[
-  (neg|faction_slot_eq, "$g_talk_troop_faction", slot_faction_government_type),
+  (neg|faction_slot_eq, "$g_talk_troop_faction", slot_faction_government_type, gov_feudal),
   (eq, "$g_rank", 0),
 ],
 "First of all, you need to secure a proper military rank, don't you? I mean, how can you expect to command respect when you don't even hold authority over a single military unit? A leader without soldiers isn't much of a leader at all.",
@@ -55996,7 +56001,7 @@ What you ask for makes even less sense now than it did before. Don't waste my ti
 #get the money
 [anyone|plyr, "lord_ask_calculated_ransom",
 [], "For sure.","lord_lend_ransom_accept",[
-  (call_script, "script_lend_money_for_ransom", "$g_talk_troop"),
+  (call_script, "script_lend_money_for_ransom", "$g_talk_troop", 0),#0: use the ransom stored in slot_troop_player_debt
 ]],
 
 #reset calculated amount
@@ -58051,7 +58056,7 @@ What you ask for makes even less sense now than it did before. Don't waste my ti
 
 (assign, "$g_other_quest", 0),
 (try_begin),
-(store_partner_quest, ":other_quest", "$g_talk_troop"),
+(store_partner_quest, ":other_quest"),
  (gt, ":other_quest", 0),
 (assign, "$g_other_quest", ":other_quest"),
 (try_end),
@@ -59523,7 +59528,7 @@ Hand over my {reg19} denarii, if you please, and end our business together.", "l
    "{!}CHEAT: Hate me.", "lord_pretalk",[(call_script,"script_change_player_relation_with_troop","$g_talk_troop",-10)]],
 
 [anyone,"lord_suggest_lift_siege",[],
-   "{!}As you wish, {playername}.", "close_window",[(call_script, "script_party_set_ai_state", "$g_talk_troop_party", spai_undefined),
+   "{!}As you wish, {playername}.", "close_window",[(call_script, "script_party_set_ai_state", "$g_talk_troop_party", spai_undefined, -1),
                (party_leave_cur_battle, "$g_talk_troop_party"),
                (assign, "$g_leave_encounter", 1)]],
 
@@ -59781,7 +59786,7 @@ and most of all you shall attack the enemies of our realm wherever you might fin
 [
     (neg|troop_slot_ge, "trp_player", slot_troop_banner_scene_prop, 1),
 #custom_banner begin
-  (eq, "trp_player", slot_troop_custom_banner_flag_type, -1),
+  (troop_slot_eq, "trp_player", slot_troop_custom_banner_flag_type, -1),
 #custom_banner end
 ], "Can I fly my own banner?", "lord_mercenary_elaborate_banner",[]],
 [anyone|plyr,"lord_mercenary_elaborate_1",[], "How much will you pay me for my service?", "lord_mercenary_elaborate_pay",[]],
@@ -63281,9 +63286,6 @@ I suppose there are plenty of bounty hunters around to get the job done . . .", 
 				(party_slot_eq, ":center", slot_town_lord, "$g_talk_troop"),
 			(assign, ":feast_venue", ":center"),
 		(try_end),
-	(else_try),
-		(is_between, "$g_encountered_party", walled_centers_begin, walled_centers_end),
-		(assign, ":feast_venue", "$g_encountered_party"),
   (try_end),
 	(str_store_party_name_link, s9, ":feast_venue"), #SB : link
 	(setup_quest_text, "qst_organize_feast"),
@@ -67266,13 +67268,6 @@ But the peope here are either drunk or busy with other things, you know. Tell me
 			(gt, ":last_lady_noted", 0),
 			(call_script, "script_add_rumor_string_to_troop_notes", ":last_lady_noted", ":last_suitor_noted", s12),
 		(try_end),
-	(else_try),
-		(eq, "$lady_selected", -1),
-		(str_store_string, s12, "str_there_is_not_much_to_tell_but_it_is_still_early_in_the_season"),
-	(else_try),
-		(assign, reg4, "$lady_selected"),
-		(str_store_troop_name, s9, "$lady_selected"),
-		(str_store_string, s12, "str_error_lady_selected_=_s9"),
 	(try_end),
 ],"{s12}.",
 "lady_pretalk",[]],
@@ -67753,7 +67748,7 @@ But the peope here are either drunk or busy with other things, you know. Tell me
 	(try_for_range, ":possible_rival", lords_begin, lords_end),
 		(this_or_next|troop_slot_eq, ":possible_rival", slot_troop_love_interest_1, "$g_talk_troop"),
 		(this_or_next|troop_slot_eq, ":possible_rival", slot_troop_love_interest_2, "$g_talk_troop"),
-    (troop_slot_eq, ":possible_rival", slot_troop_love_interest_2, "$g_talk_troop"),
+    (troop_slot_eq, ":possible_rival", slot_troop_love_interest_3, "$g_talk_troop"),
 
     (call_script, "script_block_dead_suitors", ":possible_rival"),
     (eq, reg0, 1),
@@ -70049,6 +70044,7 @@ But the peope here are either drunk or busy with other things, you know. Tell me
     (party_prisoner_stack_get_troop_id, ":troop_id", "p_main_party", ":i_stack"),
     (neg|troop_is_hero, ":troop_id"),
     (store_faction_of_troop, ":troop_faction", ":troop_id"),
+    (this_or_next|eq, ":troop_faction", "fac_roman_rebells"),#rebels are outside the kingdom range
     (is_between, ":troop_faction", "fac_culture_dacian", kingdoms_end),
     (store_relation, ":relation", ":troop_faction", ":faction"),
     (this_or_next|lt, ":relation", 0),
@@ -70069,6 +70065,7 @@ But the peope here are either drunk or busy with other things, you know. Tell me
     (party_prisoner_stack_get_troop_id, ":troop_id", "p_main_party", ":i_stack"),
     (neg|troop_is_hero, ":troop_id"),
     (store_faction_of_troop, ":troop_faction", ":troop_id"),
+    (this_or_next|eq, ":troop_faction", "fac_roman_rebells"),#rebels are outside the kingdom range
     (is_between, ":troop_faction", kingdoms_begin, kingdoms_end),
     (store_relation, ":relation", ":troop_faction", ":faction"),
     (this_or_next|lt, ":relation", 0),
@@ -70090,6 +70087,7 @@ But the peope here are either drunk or busy with other things, you know. Tell me
     (party_prisoner_stack_get_troop_id, ":troop_id", "p_main_party", ":i_stack"),
     (neg|troop_is_hero, ":troop_id"),
     (store_faction_of_troop, ":troop_faction", ":troop_id"),
+    (this_or_next|eq, ":troop_faction", "fac_roman_rebells"),#rebels are outside the kingdom range
     (is_between, ":troop_faction", kingdoms_begin, kingdoms_end),
     (store_relation, ":relation", ":troop_faction", ":faction"),
     (this_or_next|lt, ":relation", 0),
@@ -71428,7 +71426,7 @@ But the peope here are either drunk or busy with other things, you know. Tell me
 
 [party_tpl|pt_runaway_serfs,"start",[
   (party_slot_eq, "$g_encountered_party", slot_town_castle, 0),
-  (get_party_ai_object, ":cur_ai_object"),
+  (get_party_ai_object, ":cur_ai_object", "$g_encountered_party"),
   (quest_get_slot, ":home_center", "qst_bring_back_runaway_serfs", slot_quest_object_center),
   (neq, ":home_center", ":cur_ai_object"),
   (str_store_party_name, s5, ":home_center"),
@@ -84080,7 +84078,7 @@ I will need 500 denarii.", "bardo_sing2",[]],
   (call_script, "script_diplomacy_start_peace_between_kingdoms", "$g_talk_troop_faction", "$players_kingdom", 1),
   (call_script, "script_remove_troop_from_prison", "$g_talk_troop"),
   (party_remove_prisoners, "p_main_party", "$g_talk_troop", 1),
-  (store_random_in_range, ":r", -5, -15),
+  (store_random_in_range, ":r", -15, -5),
   (call_script, "script_change_player_relation_with_troop", "$g_talk_troop", ":r"),
  ], "You are not free yet. So do not offend me like a child! Now let us sign the peace treaty. Then you are free.", "close_window",[]],
 
@@ -86373,7 +86371,7 @@ I will need 500 denarii.", "bardo_sing2",[]],
     (try_end),
 
     (try_begin),
-      (ge, "$number_of_civilian_loses", 1),
+      (ge, "$number_of_civilian_loses", 2),
       (assign, reg0, "$number_of_civilian_loses"),
       (str_store_string, s2, "str_unfortunately_reg0_civilians_wounded_during_fight_more"),
     (else_try),

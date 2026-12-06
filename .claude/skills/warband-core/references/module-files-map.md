@@ -1,7 +1,8 @@
 # Warband Module System — File Map
 
 ## User-Edited Source Files (`module_*.py`)
-- `module_info.py`: Output `export_dir` path for compiled `.txt` files.
+- `compile_config.ini`: Local build settings: export profile (`auto`/`main`/`dev`), optional post-compile mirror sync, and the export/target folders.
+- `module_info.py`: Applies `compile_config.ini` and exposes `export_dir` for the compiler.
 - `module_constants.py`: Integer constants, slot indices, and shared ranges. **Always check before adding new slots.**
 - `module_variables.py`: Reserved/initial global variable names (rarely needs manual edits; globals are normally auto-collected).
 - `module_scripts.py`: Named reusable scripts (`script_*`). Builds the final list from itself plus the files below, so search all of them for a script:
@@ -33,4 +34,5 @@
 - `IDs/ID_*.py`: Overwritten at the end of every compile with numeric indices for `module_*.py` entries. Imported by `module_constants.py` and others, so computed constants lag one compile behind.
 - `systems/`: W.R.E.C.K. plugin folder; every `.py` file in it is loaded automatically (imported at the end of `module_info.py`).
 - `compile.py` & `compiler.py`: The W.R.E.C.K. compiler, which writes `.txt` files to `export_dir`. `compile.bat` is its interactive wrapper.
+- `compile_config.py`: Reads `compile_config.ini` and mirrors the exported module folder to the game installation after a successful compile.
 - `Process/process_*.py` & `build_module.bat`: Deprecated vanilla build path.

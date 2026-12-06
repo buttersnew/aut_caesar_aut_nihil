@@ -69,12 +69,10 @@ Always quote entity references with their engine prefix (except integer constant
 2. **Edit conservatively:**
    - Keep changes minimal and modular (add new helper scripts rather than bloating `game_start` or existing dialogs unnecessarily).
    - Never rename or alter the contract of engine-invoked `game_*` scripts.
-3. **Verify compilation:**
-   - Follow "Build & Verification" in `AGENTS.md`. Do not run `compile.bat` (it loops forever) or the deprecated `build_module.bat`.
-   - Run `python compile.py tag nested_loops` from `module_system/`. The exit code is 0 even on failure.
-   - A clean build needs **both** `COMPILATION SUCCESSFUL` **and** no `The following errors were generated during compilation:` section. Unassigned locals, unmatched `try_end`, and unclosed `this_or_next` are listed as errors while the build still reports success.
-   - **Compile twice** if you added, removed, or reordered entries: constants computed from `IDs/` use the previous compile's numbers (see the compiler error guide).
-   - Review the warnings and notifications sections too. Unassigned global variables are **not** reported, so check those by hand.
+3. **Verify:**
+   - Run `python tests/check.py` from the repository root (skill `warband-testing`). It compiles a sandbox copy, compiles twice when IDs change, reports compiler errors with file and line, and finds what the compiler does not: conditions that can never or always hold, dead branches, missing operands, wrong parameter counts, unguarded WSE2 operations, globals that are never set. Fix every new error; exit code 1 means there are some.
+   - For runtime behaviour (script errors, performance, how often conditions hold in play) use `python tests/check.py engine campaign` or `engine battle`.
+   - Compile for real only when the user wants to play the result: follow "Build & Verification" in `AGENTS.md`. Do not run `compile.bat` (it loops forever) or the deprecated `build_module.bat`.
 
 ## Additional References
 Load these only when needed:
