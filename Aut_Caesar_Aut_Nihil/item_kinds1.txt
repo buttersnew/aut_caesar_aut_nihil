@@ -1,5 +1,5 @@
 itemsfile version 3
-1985
+1996
  itm_no_item INVALID_ITEM INVALID_ITEM 1  invalid_item 0  12582914 9223388529554358287 3 0 1.500000 100 0 0 0 0 0 103 0 90 0 522 528
  0
 0
@@ -1694,25 +1694,25 @@ itemsfile version 3
 1
 -50.000000  1 1 1 936748722493063925 
 
- itm_garamantian_noble_cloak_1 Noble_Garamantian_Loincloth_with_Coat Noble_Garamantian_Loincloth_with_Coat 1  lybian_coat_1 0  553648141 0 120 123731968 3.500000 120 0 10 9 0 0 0 0 0 0 0 0
+ itm_garamantian_noble_cloak_1 Noble_Garamantian_Loincloth_with_Coat Noble_Garamantian_Loincloth_with_Coat 1  lybian_coat_1 0  553648141 0 620 123731968 3.500000 120 0 10 9 0 0 0 0 0 0 0 0
  1
  18
 1
 -50.000000  1 1 1 936748722493063925 
 
- itm_garamantian_noble_cloak_2 Noble_Garamantian_Loincloth_with_Coat Noble_Garamantian_Loincloth_with_Coat 1  lybian_coat_2 0  553648141 0 120 123731968 3.500000 120 0 10 9 0 0 0 0 0 0 0 0
+ itm_garamantian_noble_cloak_2 Noble_Garamantian_Loincloth_with_Coat Noble_Garamantian_Loincloth_with_Coat 1  lybian_coat_2 0  553648141 0 620 123731968 3.500000 120 0 10 9 0 0 0 0 0 0 0 0
  1
  18
 1
 -50.000000  1 1 1 936748722493063925 
 
- itm_garamantian_noble_cloak_3 Noble_Garamantian_Loincloth_with_Coat Noble_Garamantian_Loincloth_with_Coat 1  lybian_coat_3 0  553648141 0 120 123731968 3.500000 120 0 10 9 0 0 0 0 0 0 0 0
+ itm_garamantian_noble_cloak_3 Noble_Garamantian_Loincloth_with_Coat Noble_Garamantian_Loincloth_with_Coat 1  lybian_coat_3 0  553648141 0 620 123731968 3.500000 120 0 10 9 0 0 0 0 0 0 0 0
  1
  18
 1
 -50.000000  1 1 1 936748722493063925 
 
- itm_garamantian_noble_cloak_4 Noble_Garamantian_Loincloth_with_Coat Noble_Garamantian_Loincloth_with_Coat 1  lybian_coat_4 0  553648141 0 120 123731968 3.500000 120 0 10 9 0 0 0 0 0 0 0 0
+ itm_garamantian_noble_cloak_4 Noble_Garamantian_Loincloth_with_Coat Noble_Garamantian_Loincloth_with_Coat 1  lybian_coat_4 0  553648141 0 620 123731968 3.500000 120 0 10 9 0 0 0 0 0 0 0 0
  1
  18
 1
@@ -2185,25 +2185,25 @@ itemsfile version 3
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_celtic_light_noble_1 Celtic_Noble_Shirt_with_Cape Celtic_Noble_Shirt_with_Cape 1  ad_longsleeveshirt_celtic_11 0  553713677 0 176 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
+ itm_celtic_light_noble_1 Celtic_Noble_Shirt_with_Cape Celtic_Noble_Shirt_with_Cape 1  ad_longsleeveshirt_celtic_11 0  553713677 0 676 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
  2
  7 8
 1
 -50.000000  11 2072 1 1224979098644774912 4 0 1073741855 2 1224979098644774912 360287970189639680 1507 1 1224979098644774912 1964 1 216172782113789451 5 0 2136 3 1224979098644774913 216172782113789451 216172782113789455 2320 2 2 1224979098644774913 1964 1 2 3 0 1 1 936748722493063927 
 
- itm_celtic_light_noble_2 Celtic_Noble_Shirt_with_Cape Celtic_Noble_Shirt_with_Cape 1  ad_longsleeveshirt_celtic_09 0  553713677 0 176 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
+ itm_celtic_light_noble_2 Celtic_Noble_Shirt_with_Cape Celtic_Noble_Shirt_with_Cape 1  ad_longsleeveshirt_celtic_09 0  553713677 0 676 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
  2
  7 8
 1
 -50.000000  11 2072 1 1224979098644774912 4 0 1073741855 2 1224979098644774912 360287970189639680 1507 1 1224979098644774912 1964 1 216172782113789452 5 0 2136 3 1224979098644774913 216172782113789451 216172782113789455 2320 2 2 1224979098644774913 1964 1 2 3 0 1 1 936748722493063927 
 
- itm_celtic_light_noble_3 Celtic_Noble_Shirt_with_Cape Celtic_Noble_Shirt_with_Cape 1  ad_longsleeveshirt_celtic_08 0  553713677 0 176 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
+ itm_celtic_light_noble_3 Celtic_Noble_Shirt_with_Cape Celtic_Noble_Shirt_with_Cape 1  ad_longsleeveshirt_celtic_08 0  553713677 0 676 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
  2
  7 8
 1
 -50.000000  11 2072 1 1224979098644774912 4 0 1073741855 2 1224979098644774912 360287970189639680 1507 1 1224979098644774912 1964 1 216172782113789453 5 0 2136 3 1224979098644774913 216172782113789451 216172782113789455 2320 2 2 1224979098644774913 1964 1 2 3 0 1 1 936748722493063927 
 
- itm_celtic_light_noble_4 Celtic_Noble_Shirt_with_Cape Celtic_Noble_Shirt_with_Cape 1  ad_longsleeveshirt_celtic_12 0  553713677 0 176 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
+ itm_celtic_light_noble_4 Celtic_Noble_Shirt_with_Cape Celtic_Noble_Shirt_with_Cape 1  ad_longsleeveshirt_celtic_12 0  553713677 0 676 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
  2
  7 8
 1
@@ -2233,25 +2233,25 @@ itemsfile version 3
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_celtic_noble_1 Celtic_Noble_Hamata Celtic_Noble_Hamata 1  celtic_noble_mail_1 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_celtic_noble_1 Celtic_Noble_Hamata Celtic_Noble_Hamata 1  celtic_noble_mail_1 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  2
  7 8
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_celtic_noble_2 Celtic_Noble_Hamata Celtic_Noble_Hamata 1  celtic_noble_mail_2 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_celtic_noble_2 Celtic_Noble_Hamata Celtic_Noble_Hamata 1  celtic_noble_mail_2 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  2
  7 8
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_celtic_noble_3 Celtic_Noble_Hamata Celtic_Noble_Hamata 1  celtic_noble_mail_3 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_celtic_noble_3 Celtic_Noble_Hamata Celtic_Noble_Hamata 1  celtic_noble_mail_3 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  2
  7 8
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_celtic_noble_4 Celtic_Noble_Hamata Celtic_Noble_Hamata 1  celtic_noble_mail_4 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_celtic_noble_4 Celtic_Noble_Hamata Celtic_Noble_Hamata 1  celtic_noble_mail_4 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  2
  7 8
 1
@@ -2516,37 +2516,37 @@ itemsfile version 3
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_dacian_heavy1 Dacian_Noble_Squamata Dacian_Noble_Squamata 1  dcchain1 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_dacian_heavy1 Dacian_Noble_Squamata Dacian_Noble_Squamata 1  dcchain1 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  1
  6
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_dacian_heavy2 Dacian_Noble_Squamata Dacian_Noble_Squamata 1  dcchain2 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_dacian_heavy2 Dacian_Noble_Squamata Dacian_Noble_Squamata 1  dcchain2 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  1
  6
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_dacian_heavy3 Dacian_Noble_Hamata Dacian_Noble_Hamata 1  dcchain3 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_dacian_heavy3 Dacian_Noble_Hamata Dacian_Noble_Hamata 1  dcchain3 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  1
  6
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_dacian_heavy4 Dacian_Noble_Hamata Dacian_Noble_Hamata 1  dcchain4 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_dacian_heavy4 Dacian_Noble_Hamata Dacian_Noble_Hamata 1  dcchain4 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  1
  6
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_dacian_heavy5 Dacian_Noble_Squamata Dacian_Noble_Squamata 1  dcchain5 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_dacian_heavy5 Dacian_Noble_Squamata Dacian_Noble_Squamata 1  dcchain5 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  1
  6
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_dacian_heavy6 Dacian_Noble_Squamata Dacian_Noble_Squamata 1  dcchain6 0  16842765 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ itm_dacian_heavy6 Dacian_Noble_Squamata Dacian_Noble_Squamata 1  dcchain6 0  16842765 0 5900 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  1
  6
 1
@@ -2649,25 +2649,25 @@ itemsfile version 3
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_germanic_noble_tunic_1 Germanic_Noble_Tunic_with_Cape Germanic_Noble_Tunic_with_Cape 1  germanic_noble_tunic_1 0  553713677 0 176 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
+ itm_germanic_noble_tunic_1 Germanic_Noble_Tunic_with_Cape Germanic_Noble_Tunic_with_Cape 1  germanic_noble_tunic_1 0  553713677 0 676 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
  1
  10
 1
 -50.000000  11 2072 1 1224979098644774912 4 0 1073741855 2 1224979098644774912 360287970189639680 1507 1 1224979098644774912 1964 1 216172782113789454 5 0 2136 3 1224979098644774913 216172782113789451 216172782113789455 2320 2 2 1224979098644774913 1964 1 2 3 0 1 1 936748722493063927 
 
- itm_germanic_noble_tunic_2 Germanic_Noble_Tunic_with_Cape Germanic_Noble_Tunic_with_Cape 1  germanic_noble_tunic_2 0  553713677 0 176 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
+ itm_germanic_noble_tunic_2 Germanic_Noble_Tunic_with_Cape Germanic_Noble_Tunic_with_Cape 1  germanic_noble_tunic_2 0  553713677 0 676 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
  1
  10
 1
 -50.000000  11 2072 1 1224979098644774912 4 0 1073741855 2 1224979098644774912 360287970189639680 1507 1 1224979098644774912 1964 1 216172782113789453 5 0 2136 3 1224979098644774913 216172782113789451 216172782113789455 2320 2 2 1224979098644774913 1964 1 2 3 0 1 1 936748722493063927 
 
- itm_germanic_noble_tunic_3 Germanic_Noble_Tunic_with_Cape Germanic_Noble_Tunic_with_Cape 1  germanic_noble_tunic_3 0  553713677 0 176 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
+ itm_germanic_noble_tunic_3 Germanic_Noble_Tunic_with_Cape Germanic_Noble_Tunic_with_Cape 1  germanic_noble_tunic_3 0  553713677 0 676 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
  1
  10
 1
 -50.000000  11 2072 1 1224979098644774912 4 0 1073741855 2 1224979098644774912 360287970189639680 1507 1 1224979098644774912 1964 1 216172782113789452 5 0 2136 3 1224979098644774913 216172782113789451 216172782113789455 2320 2 2 1224979098644774913 1964 1 2 3 0 1 1 936748722493063927 
 
- itm_germanic_noble_tunic_4 Germanic_Noble_Tunic_with_Cape Germanic_Noble_Tunic_with_Cape 1  germanic_noble_tunic_4 0  553713677 0 176 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
+ itm_germanic_noble_tunic_4 Germanic_Noble_Tunic_with_Cape Germanic_Noble_Tunic_with_Cape 1  germanic_noble_tunic_4 0  553713677 0 676 123731968 5.250000 120 0 13 10 0 0 0 0 0 0 0 0
  1
  10
 1
@@ -4139,8 +4139,75 @@ itemsfile version 3
 1
 -50.000000  1 1 1 936748722493063940 
 
- itm_desert_tunic_1 Long_Tunic Long_Tunic 1  desert_tunic_robe_1 0  553713677 0 85 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
- 0
+ itm_desert_tunic_1 White_Long_Tunic White_Long_Tunic 1  desert_tunic_robe_1 0  553713677 0 85 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 7
+ 21 22 11 12 14 13 23
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_2 Yellow_Long_Tunic Yellow_Long_Tunic 1  desert_tunic_robe_10 0  553713677 0 85 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 7
+ 21 22 11 12 14 13 23
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_3 Green_Long_Tunic Green_Long_Tunic 1  desert_tunic_robe_11 0  553713677 0 85 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 7
+ 21 22 11 12 14 13 23
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_4 Blue_Long_Tunic Blue_Long_Tunic 1  desert_tunic_robe_12 0  553713677 0 85 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 7
+ 21 22 11 12 14 13 23
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_5 White_Long_Tunic White_Long_Tunic 1  desert_tunic_robe_13 0  553713677 0 85 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 5
+ 21 22 11 12 14
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_6 Noble_Long_Tunic Noble_Long_Tunic 1  desert_tunic_robe_14 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 5
+ 21 22 11 12 14
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_7 Noble_Long_Tunic Noble_Long_Tunic 1  desert_tunic_robe_15 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 5
+ 21 22 11 12 14
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_8 Noble_Long_Tunic Noble_Long_Tunic 1  desert_tunic_robe_16 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 5
+ 21 22 11 12 14
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_9 Noble_Long_Tunic Noble_Long_Tunic 1  desert_tunic_robe_17 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 5
+ 21 22 11 12 14
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_10 Noble_Long_Tunic Noble_Long_Tunic 1  desert_tunic_robe_18 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 5
+ 21 22 11 12 14
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_11 Noble_Long_Tunic Noble_Long_Tunic 1  desert_tunic_robe_19 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 5
+ 21 22 11 12 14
+1
+-50.000000  1 1 1 936748722493063927 
+
+ itm_desert_tunic_12 Noble_Long_Tunic Noble_Long_Tunic 1  desert_tunic_robe_20 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 5
+ 21 22 11 12 14
 1
 -50.000000  1 1 1 936748722493063927 
 
@@ -4159,19 +4226,19 @@ itemsfile version 3
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_sarranid_cloth_robe_fancy_1 Noble_Robe Noble_Robe 1  easterncoat4 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
+ itm_sarranid_cloth_robe_fancy_1 Noble_Robe Noble_Robe 1  easterncoat4 0  553713677 0 1033 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
  5
  13 23 11 12 14
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_sarranid_cloth_robe_fancy_2 Noble_Robe Noble_Robe 1  easterncoat1 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
+ itm_sarranid_cloth_robe_fancy_2 Noble_Robe Noble_Robe 1  easterncoat1 0  553713677 0 1033 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
  5
  13 23 11 12 14
 1
 -50.000000  1 1 1 936748722493063927 
 
- itm_sarranid_cloth_robe_fancy_3 Noble_Robe Noble_Robe 1  easterncoat2 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
+ itm_sarranid_cloth_robe_fancy_3 Noble_Robe Noble_Robe 1  easterncoat2 0  553713677 0 1033 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
  5
  13 23 11 12 14
 1

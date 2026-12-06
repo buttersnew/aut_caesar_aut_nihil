@@ -1,4 +1,4 @@
-6152
+6163
 qstr_Recieved_damage_from Recieved_damage_from_fire!
 qstr_{s1}_has_thrown_his_ {s1}_has_thrown_his_spear_{reg19}_units_far.
 qstr_You_rescued_Mathildi You_rescued_Mathildiz!
@@ -6151,3 +6151,14 @@ qstr_Impressive_{playername Impressive,_{playername}._Your_devotion_has_clearly_
 qstr_{playername}_I_see_the {playername},_I_see_the_gods_favor_you,_perhaps_more_than_most._Such_favor_is_no_small_thing,_though_I_hope_you'll_use_it_wisely_to_strengthen_your_position.
 qstr_{s10}_refused:_{reg1 {s10}_refused:_{reg10}
 qstr_You_unequip_your_shi You_unequip_your_shield_as_too_large_to_use_with_a_bow
+qstr_At_the_party_The_Li At_the_party,_The_Libyan_told_you_about_his_desire_to_establish_trade_relations_with_silk_merchants_from_China,_as_he_loves_working_with_silk._He_presented_to_the_group_a_new_member_to_join,_an_Arab_caravan_guard_named_Ali,_who_will_also_serve_as_guide_on_your_way_to_Bactria._Travell_to_{s22}_and_meet_one_of_The_Lybian's_associates_in_a_local_tavern.
+qstr_Kills:_{reg3}_knock Kills:_{reg3},_knocked_out:_{reg4}
+qstr_Renown:_{reg3} Renown:_{reg3}
+qstr_Honour:_{reg3} Honour:_{reg3}
+qstr_Right_to_rule:_{reg3 Right_to_rule:_{reg3}
+qstr_Relation:_{reg3} Relation:_{reg3}
+qstr_Fiefs:_{s0} Fiefs:_{s0}
+qstr_You_have_{reg22}_{reg You_have_{reg22}_{reg0?cohorts:cohort}_in_your_party.
+qstr_There_are_{reg22}_{re There_are_{reg22}_{reg0?cohorts:cohort}_stationed_in_town.
+qstr_The_task__{s0}__in_{ The_task_'{s0}'_in_{s4}_has_been_completed.
+qstr_Construction_of_{s0} Construction_of_{s0}_in_{s4}_has_been_completed.
