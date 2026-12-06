@@ -10,7 +10,8 @@ formatting the result again changes nothing).
   python aux_functions/format_module.py --diff FILE          show what would change
 
 Style (see AGENTS.md):
-  * 4 spaces per level, no tabs, no trailing whitespace, CRLF line endings, UTF-8 with BOM stay as they are.
+  * 4 spaces per level, no tabs, no trailing whitespace. CRLF line endings and the encoding (UTF-8, no BOM)
+    stay as they are.
   * Entries of a top-level list start in column 0, the closing bracket of the list is in column 0.
   * Inside any bracket, lines are indented 4 more than the line with the opening bracket and the closing
     bracket is back at the indent of that line, whether or not elements follow the opening bracket.
