@@ -10,3 +10,6 @@
 1aed0c36ee9b819fad3f46c5d67316cc00fa92c5
 # Format imported Diplomacy and hardcoded scripts (whitespace only)
 7e8e311d900641c0656936e7d8ff424301a68a05
+
+# Format module files: indented entry continuation lines, blank lines between entries
+ba8715eb0ed6b814bd462dcd24ee42553224db7c

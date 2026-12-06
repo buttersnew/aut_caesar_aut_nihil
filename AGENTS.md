@@ -49,7 +49,8 @@ This is a **Warband Module System**, not a standard Python application. The `mod
 All `module_system/module_*.py` files are formatted by `aux_functions/format_module.py`. It changes whitespace only and verifies that the code stays identical, so it is always safe to run.
 
 - **4 spaces, no tabs, no trailing whitespace.** CRLF line endings and UTF-8 without BOM stay as they are.
-- **Top-level list entries start in column 0**, and so does the closing `]` of the list.
+- **Top-level list entries start in column 0**, and so does the closing `]` of the list. Continuation lines of an entry are indented one level (animations, items, troops, menus). Exception: when a block opened on the entry's first line closes at the start of a line (dialogs `], "text",`, triggers `], [`), the rest of that entry stays in column 0.
+- **Blank line between entries** in scripts, game menus and presentations (inserted by the formatter).
 - **Compact entry opener:** `("name", [` and `[anyone, "state", [`, not the bracket on its own line.
 - **Inside any bracket**, lines are indented 4 more than the line that opened it. The closing bracket returns to the indent of that line.
 - **Try blocks:** the operations after `try_begin` / `try_for_*` are indented one level; `else_try` and `try_end` are at the level of their `try_begin`.

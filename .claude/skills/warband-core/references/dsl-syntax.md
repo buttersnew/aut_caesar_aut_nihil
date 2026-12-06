@@ -9,6 +9,10 @@ of the top-level list start in column 0. Everything else is indented 4 spaces pe
 
 - **4 spaces, never tabs.** No trailing whitespace. Line endings stay CRLF, files stay UTF-8 without BOM.
 - **Top-level list:** `scripts = [` and its entries start in column 0, the closing `]` is in column 0.
+  Continuation lines of an entry are indented 4 (see the game menu example). Exception: when a block opened on
+  the entry's first line closes at the start of a line (dialogs `], "text",`, triggers `], [`), the rest of the
+  entry stays in column 0.
+- **Blank line between entries** in scripts, game menus and presentations (the formatter inserts it).
 - **Compact entry opener:** the entry and its first block open on the same line, `("name", [` (scripts, triggers,
   menus) or `[anyone, "state", [` (dialogs). The block content is indented 4, the closing `]` is back at the indent
   of the line that opened it.
@@ -106,17 +110,17 @@ Standard 6-element tuple:
 ## 7. Game Menu (`module_game_menus.py`)
 ```python
 ("example_menu", 0,
-"Choose an action.",
-"none", [], [
-    ("option_do_thing", [
-        (ge, "$example_unlocked", 1),
-    ], "Proceed.", [
-        (jump_to_menu, "mnu_example_menu"),
+    "Choose an action.",
+    "none", [], [
+        ("option_do_thing", [
+            (ge, "$example_unlocked", 1),
+        ], "Proceed.", [
+            (jump_to_menu, "mnu_example_menu"),
+        ]),
+        ("option_leave", [], "Leave.", [
+            (change_screen_return),
+        ]),
     ]),
-    ("option_leave", [], "Leave.", [
-        (change_screen_return),
-    ]),
-]),
 ```
 
 ## 8. Mission Template Trigger (`module_mission_templates.py`)
