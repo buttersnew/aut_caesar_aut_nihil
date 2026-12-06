@@ -49,6 +49,26 @@ class Layout(unittest.TestCase):
         self.assertEqual(fmt(source), (
             'd = [\n[anyone, "a", [\n    (eq, 1, 1),\n], "Hi.",\n"b", [\n    (assign, ":x", 1),\n]],\n]\n'))
 
+    def test_entry_continuation_lines_are_indented(self):
+        source = 'a = [\n["walk", 0, 0,\n[1.0, "man_walk"],\n],\n]\n'
+        self.assertEqual(fmt(source), 'a = [\n["walk", 0, 0,\n    [1.0, "man_walk"],\n],\n]\n')
+
+    def test_menu_entry_nests(self):
+        source = 'm = [\n("camp", 0,\n"Text",\n"none", [\n(assign, ":x", 1),\n], [\n("leave", [], "Leave.", [\n(change_screen_return),\n]),\n]),\n]\n'
+        self.assertEqual(fmt(source), (
+            'm = [\n("camp", 0,\n    "Text",\n    "none", [\n        (assign, ":x", 1),\n    ], [\n'
+            '        ("leave", [], "Leave.", [\n            (change_screen_return),\n        ]),\n    ]),\n]\n'))
+
+    def test_blank_line_between_entries(self):
+        source = 's = [\n("a", [\n(assign, ":x", 1),\n]),\n# script_b\n("b", []),\n\n("c", []),\n]\n'
+        expected = 's = [\n("a", [\n    (assign, ":x", 1),\n]),\n\n# script_b\n("b", []),\n\n("c", []),\n]\n'
+        self.assertEqual(fm.format_text(source, separate=True), expected)
+        self.assertEqual(fm.format_text(expected, separate=True), expected)
+        self.assertNotIn("\n\n#", fmt(source))
+        self.assertTrue(fm.separate_entries("module_scripts_dplmc.py"))
+        self.assertTrue(fm.separate_entries("module_game_menus.py"))
+        self.assertFalse(fm.separate_entries("module_dialogs.py"))
+
     def test_continuation_inside_a_call(self):
         source = 'x = [\n("a", [\n(call_script, "script_x", 1,\n2),\n]),\n]\n'
         self.assertEqual(fmt(source), 'x = [\n("a", [\n    (call_script, "script_x", 1,\n        2),\n]),\n]\n')

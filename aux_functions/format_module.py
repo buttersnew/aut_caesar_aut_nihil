@@ -1,8 +1,8 @@
 """Formatter for the module system sources (module_system/module_*.py).
 
-It only changes whitespace: indentation and the gaps between tokens. Strings, comment text, token order and
-line breaks are never touched, and every file is verified before it is written (same tokens, same comments,
-formatting the result again changes nothing).
+It only changes whitespace: indentation, the gaps between tokens and blank lines between top-level entries.
+Strings, comment text, token order and line breaks inside code are never touched, and every file is verified
+before it is written (same tokens, same comments, no lines joined or split, formatting again changes nothing).
 
   python aux_functions/format_module.py --check              list files that are not formatted (exit 1 if any)
   python aux_functions/format_module.py --write              format all module_*.py files in place
@@ -14,6 +14,10 @@ Style (see AGENTS.md):
   * 4 spaces per level, no tabs, no trailing whitespace. CRLF line endings and the encoding (UTF-8, no BOM)
     stay as they are.
   * Entries of a top-level list start in column 0, the closing bracket of the list is in column 0.
+    Continuation lines of an entry are indented one step. Exception: when a block opened on the entry's
+    first line closes at the start of a line (dialogs "], "text",", triggers "], ["), the rest of the
+    entry stays in column 0.
+  * Scripts, game menus and presentations get a blank line between top-level entries.
   * Inside any bracket, lines are indented 4 more than the line with the opening bracket and the closing
     bracket is back at the indent of that line, whether or not elements follow the opening bracket.
   * try_begin / try_for_* open one more level, else_try and try_end sit at the level of their try_begin.
@@ -44,16 +48,23 @@ def is_try_open(name):
 
 class Frame:
     """One open bracket."""
-    __slots__ = ("kind", "anchor", "top", "entry", "depth", "opener")
+    __slots__ = ("kind", "anchor", "top", "entry", "depth", "opener", "block")
 
     def __init__(self, kind, anchor, top, entry, opener):
         self.kind, self.anchor, self.top, self.entry, self.opener = kind, anchor, top, entry, opener
         self.depth = 0  # open try blocks directly inside this bracket
+        # entry only: a block opened on the entry's first line closed at the start of a line
+        # (dialogs "], "text",", triggers "], ["). The rest of such an entry stays in column 0.
+        self.block = False
 
     def child_indent(self):
-        """Lines inside the bracket: one step in from the line that opened it. The top-level list and its
-        entries stay in column 0."""
-        return 0 if self.top or self.entry else self.anchor + STEP
+        """Lines inside the bracket: one step in from the line that opened it. Entries of the top-level list
+        start in column 0, their continuation lines are indented one step (unless in block layout)."""
+        if self.top:
+            return 0
+        if self.entry:
+            return 0 if self.block else STEP
+        return self.anchor + STEP
 
     def closer_indent(self):
         return 0 if self.top or self.entry else self.anchor
@@ -77,8 +88,14 @@ def gap_between(prev, tok, gap):
     return gap
 
 
-def format_text(text):
-    """text uses \\n line ends. Returns the formatted text."""
+def separate_entries(path):
+    """Files whose top-level entries get a blank line between them."""
+    name = Path(path).name
+    return name.startswith(("module_scripts", "module_presentations")) or name == "module_game_menus.py"
+
+
+def format_text(text, separate=False):
+    """text uses \\n line ends. Returns the formatted text. separate: blank line between top-level entries."""
     lines = text.split("\n")
     starts = [0]
     for line in lines:
@@ -90,6 +107,7 @@ def format_text(text):
     stack = []
     prev = None  # previous emitted token
     row_start = True
+    entry_ended = False  # a top-level entry ended on this line
 
     def emit(piece):
         nonlocal col
@@ -113,6 +131,8 @@ def format_text(text):
                 leading = leading.replace("\t", " " * STEP)
             elif tok.type == tokenize.OP and tok.string in CLOSE:
                 indent = stack[-1].closer_indent()
+                if len(stack) >= 2 and stack[-2].entry and stack[-1].anchor == 0:
+                    stack[-2].block = True
             else:
                 frame = stack[-1]
                 depth = frame.depth if frame.kind == "[" else 0
@@ -138,6 +158,14 @@ def format_text(text):
             else:
                 emit(gap_between(prev, tok, gap))
         emit(string)
+        if separate and tok.type == tokenize.OP and tok.string == "," and len(stack) == 1 and stack[0].top:
+            entry_ended = True
+        if entry_ended and tok.type in (tokenize.NL, tokenize.NEWLINE):
+            entry_ended = False
+            following = next((t for t in toks[i + 1:] if t.type not in NO_TEXT), None)
+            if following is not None and following.type != tokenize.NL and not (
+                    following.type == tokenize.OP and following.string in CLOSE):
+                emit("\n")
         if tok.type == tokenize.OP:
             if tok.string in OPEN:
                 parent = stack[-1] if stack else None
@@ -194,7 +222,8 @@ class VerificationError(Exception):
 def format_file(path):
     """Returns (old_text, new_text, bom, eol). Raises VerificationError if the result is not safe."""
     bom, eol, old = read(path)
-    new = format_text(old)
+    separate = separate_entries(path)
+    new = format_text(old, separate)
     old_sig, new_sig = signature(old), signature(new)
     if old_sig[0] != new_sig[0]:
         at = next((n for n, (a, b) in enumerate(zip(old_sig[0], new_sig[0])) if a != b), min(len(old_sig[0]), len(new_sig[0])))
@@ -202,23 +231,36 @@ def format_file(path):
             Path(path).name, at, old_sig[0][at:at + 1], new_sig[0][at:at + 1]))
     if old_sig[1] != new_sig[1]:
         raise VerificationError("%s: comments differ" % Path(path).name)
-    if old.count("\n") != new.count("\n"):
-        raise VerificationError("%s: number of lines changed" % Path(path).name)
-    if format_text(new) != new:
+    if non_blank_lines(old) != non_blank_lines(new):
+        raise VerificationError("%s: lines were joined or split" % Path(path).name)
+    if format_text(new, separate) != new:
         raise VerificationError("%s: formatting is not stable (second run changes the result)" % Path(path).name)
     return old, new, bom, eol
+
+
+def non_blank_lines(text):
+    return sum(1 for line in text.split("\n") if line.strip())
+
+
+def changed_lines(old, new):
+    """(first line of old that changes, number of changed lines)."""
+    first, count = None, 0
+    matcher = difflib.SequenceMatcher(None, old.split("\n"), new.split("\n"), autojunk=False)
+    for tag, a1, a2, b1, b2 in matcher.get_opcodes():
+        if tag != "equal":
+            first = a1 + 1 if first is None else first
+            count += max(a2 - a1, b2 - b1)
+    return first, count
 
 
 def first_difference(path):
     """None if the file is formatted, else (first line that would change, number of lines that would change).
     Quick: one formatting run, no verification (used by tests/check.py)."""
     _, _, old = read(path)
-    new = format_text(old)
+    new = format_text(old, separate_entries(path))
     if new == old:
         return None
-    pairs = [(n, a != b) for n, (a, b) in enumerate(zip(old.split("\n"), new.split("\n")), 1)]
-    changed = [n for n, differs in pairs if differs]
-    return changed[0], len(changed)
+    return changed_lines(old, new)
 
 
 def git(*args):
@@ -238,7 +280,7 @@ def staged():
     for name in names:
         _, _, text = decode(git("show", ":" + name))
         try:
-            if format_text(text) != text:
+            if format_text(text, separate_entries(name)) != text:
                 unformatted.append(name)
         except (tokenize.TokenError, SyntaxError) as error:
             print("pre-commit: %s cannot be read as Python (%s)" % (name, error))
@@ -297,7 +339,7 @@ def main(argv):
             print("ok      %s" % Path(path).name)
             continue
         changed += 1
-        differing = sum(1 for a, b in zip(old.split("\n"), new.split("\n")) if a != b)
+        differing = changed_lines(old, new)[1]
         print("%s %s (%d lines)" % ("wrote  " if args.write else "changes", Path(path).name, differing))
         if args.write:
             Path(path).write_bytes(raw_new)
