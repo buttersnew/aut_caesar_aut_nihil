@@ -44,7 +44,7 @@ slot_item_positions_begin          = 23 #reserve around 5 slots after this
 
 slot_item_multiplayer_faction_price_multipliers_begin = 30 #reserve around 10 slots after this
 
-slot_item_primary_raw_material    		= 50
+slot_item_primary_raw_material = 50
 slot_item_is_raw_material_only_for      = 51
 slot_item_input_number                  = 52 #ie, how many items of inputs consumed per run
 slot_item_base_price                    = 53 #taken from module_items
@@ -95,7 +95,7 @@ slot_agent_inside_formation         = 10
 slot_agent_nearest_enemy_agent      = 11
 slot_agent_new_division             = 12
 slot_agent_positioned               = 13
-slot_agent_rank_closeness		    = 14
+slot_agent_rank_closeness = 14
 
 #tournament slots
 slot_agent_tournament_point       = 15 # only used for tournaments, not used in normal battles
@@ -112,7 +112,7 @@ slot_agent_already_begg           = 20
 slot_agent_fatiga                 = 21
 slot_possessed                    = 22
 slot_real_troop                   = 23
-slot_horse_sprinting              = 24#only during horse race in olympics
+slot_horse_sprinting              = 24 #only during horse race in olympics
 slot_agent_race_state             = 25
 
 #slots for retreat calculation
@@ -146,7 +146,7 @@ slot_faction_temp_slot                  = 11
 slot_faction_banner                     = 12
 
 ##diplomacy start+
-slot_faction_number_of_parties    = 13#Deprecated, use slot_faction_num_parties instead
+slot_faction_number_of_parties    = 13 #Deprecated, use slot_faction_num_parties instead
 slot_faction_num_parties          = slot_faction_number_of_parties
 ##diplomacy end+
 slot_faction_state                = 14
@@ -154,9 +154,9 @@ slot_faction_state                = 14
 slot_faction_adjective            = 15
 
 
-slot_faction_player_alarm         		= 16
-slot_faction_last_mercenary_offer_time 	= 17
-slot_faction_recognized_player    		= 18
+slot_faction_player_alarm = 16
+slot_faction_last_mercenary_offer_time = 17
+slot_faction_recognized_player = 18
 
 #overriding troop info for factions in quick start mode.
 slot_faction_quick_battle_tier_1_infantry      = 19
@@ -224,30 +224,30 @@ slot_faction_rebelling_against       = 57 # stores if a faction has active rebel
 slot_faction_last_feast_concluded       = 60 #Set when a feast starts -- this needs to be deprecated
 slot_faction_last_feast_start_time      = 61 #this is a bit confusing
 
-slot_faction_ai_last_offensive_time 	= 62 #Set when an offensive concludes
-slot_faction_last_offensive_concluded 	= 63 #Set when an offensive concludes
+slot_faction_ai_last_offensive_time = 62 #Set when an offensive concludes
+slot_faction_last_offensive_concluded = 63 #Set when an offensive concludes
 
-slot_faction_ai_last_rest_time      	= 64 #the last time that the faction has had default or feast AI -- this determines lords' dissatisfaction with the campaign. Set during faction_ai script
+slot_faction_ai_last_rest_time = 64 #the last time that the faction has had default or feast AI -- this determines lords' dissatisfaction with the campaign. Set during faction_ai script
 slot_faction_ai_current_state_started   = 65 #
 
 slot_faction_ai_last_decisive_event     = 66 #capture a fortress or declaration of war
 
 slot_faction_morale_of_player_troops      = 67
-slot_faction_tributary_of	              = 68
+slot_faction_tributary_of = 68
 
 slot_faction_parthian_expedition            = 69
 
 #diplomacy
-slot_faction_truce_days_with_factions_begin 			= 70 #we have 23 factions + player so at least 18
-slot_faction_provocation_days_with_factions_begin 		= 100
-slot_faction_war_damage_inflicted_on_factions_begin 	= 130
-slot_faction_sum_advice_about_factions_begin 			= 160
-slot_faction_neighbors_begin	                        = 190
+slot_faction_truce_days_with_factions_begin = 70 #we have 23 factions + player so at least 18
+slot_faction_provocation_days_with_factions_begin = 100
+slot_faction_war_damage_inflicted_on_factions_begin = 130
+slot_faction_sum_advice_about_factions_begin = 160
+slot_faction_neighbors_begin = 190
 ##diplomacy start+ end-points for the ranges for iteration and range checks
-slot_faction_truce_days_with_factions_end 			= slot_faction_provocation_days_with_factions_begin
-slot_faction_provocation_days_with_factions_end 		= slot_faction_war_damage_inflicted_on_factions_begin
-slot_faction_war_damage_inflicted_on_factions_end 	= slot_faction_sum_advice_about_factions_begin
-slot_faction_sum_advice_about_factions_end			= slot_faction_neighbors_begin
+slot_faction_truce_days_with_factions_end = slot_faction_provocation_days_with_factions_begin
+slot_faction_provocation_days_with_factions_end = slot_faction_war_damage_inflicted_on_factions_begin
+slot_faction_war_damage_inflicted_on_factions_end = slot_faction_sum_advice_about_factions_begin
+slot_faction_sum_advice_about_factions_end = slot_faction_neighbors_begin
 ##diplomacy end+
 
 
@@ -299,14 +299,14 @@ slot_faction_tax_rate_buisness  = 277
 #revolts -- notes for self
 #type 1 -- minor revolt, aimed at negotiating change without changing the ruler
 #type 2 -- alternate ruler revolt (ie, pretender, chinese dynastic revolt -- keep the same polity but switch the ruler)
-	#subtype -- pretender (keeps the same dynasty)
-	#"mandate of heaven" -- same basic rules, but a different dynasty
-	#alternate/religious
-	#alternate/political
+    #subtype -- pretender (keeps the same dynasty)
+    #"mandate of heaven" -- same basic rules, but a different dynasty
+    #alternate/religious
+    #alternate/political
 #type 3 -- separatist revolt
-	# reGonalist/dynastic (based around an alternate ruling house
-	# regionalist/republican
-	# messianic (ie, Canudos)
+    # reGonalist/dynastic (based around an alternate ruling house
+    # regionalist/republican
+    # messianic (ie, Canudos)
 
 ##diplomacy start+
 #Treaty lengths.  Use these constants instead of "magic numbers" to make it
@@ -344,7 +344,7 @@ dplmc_treaty_alliance_days_half_done = (dplmc_treaty_alliance_days_initial + dpl
 ########################################################
 ##  PARTY SLOTS            #############################
 ########################################################
-slot_party_type                = 0  #spt_caravan, spt_town, spt_castle
+slot_party_type                = 0 #spt_caravan, spt_town, spt_castle
 
 slot_party_retreat_flag        = 2
 slot_party_ignore_player_until = 3
@@ -431,9 +431,9 @@ slot_center_last_visited_by_lord        = 37
 slot_center_last_player_alarm_hour      = 38
 
 ## Seatrade
-slot_party_on_water                  	= 39
+slot_party_on_water = 39
 slot_party_port_party                   = 40
-slot_town_port 					        = 41
+slot_town_port = 41
 
 slot_village_player_can_not_steal_cattle = 42
 
@@ -502,12 +502,12 @@ argument_rivalries    = 6 #new - needs to be added
 
 ###maybe I will add something like this for traveling, lets see
 #(or a more detailed province system)
-slot_center_province		      = 68
-slot_center_statues 		      = 69
+slot_center_province = 68
+slot_center_statues = 69
 
-slot_center_statues_days 		  = 70
-slot_party_time_service 		  = 71
-slot_party_looted_left_days		  = 72
+slot_center_statues_days = 70
+slot_party_time_service = 71
+slot_party_looted_left_days = 72
 
 slot_town_arena_melee_mission_tpl = 73
 slot_town_arena_torny_mission_tpl = 74
@@ -603,8 +603,8 @@ slot_center_walker_7_type                    = 147
 slot_center_walker_8_type                    = 148
 slot_center_walker_9_type                    = 149
 
-slot_village_give_goldcoin			          = 150
-slot_center_inventory						  = 151
+slot_village_give_goldcoin = 150
+slot_center_inventory = 151
 
 
 #These affect production but in some cases also demand, so it is perhaps easier to itemize them than to have separate
@@ -613,47 +613,47 @@ slot_center_volunteer_noble_troop_amount = 152
 
 slot_center_head_cattle             = 153 #dried meat, cheese, hides, butter
 slot_village_number_of_cattle       = slot_center_head_cattle
-slot_center_head_sheep		    	= 154 #sausages, wool
-slot_center_head_horses		    	= 155 #horses can be a trade item used in tracking but which are never offered for sale
+slot_center_head_sheep = 154 #sausages, wool
+slot_center_head_horses = 155 #horses can be a trade item used in tracking but which are never offered for sale
 
 slot_center_acres_pasture           = 156 #pasture area for grazing of cattles and sheeps, if this value is high then number of cattles and sheeps increase faster
-slot_center_acres_grain		    	= 157 #grain
+slot_center_acres_grain = 157 #grain
 slot_center_acres_olives            = 158 #olives
-slot_center_acres_vineyard		    = 159 #fruit
+slot_center_acres_vineyard = 159 #fruit
 slot_center_acres_flax              = 160 #flax
-slot_center_acres_dates			    = 161 #dates
+slot_center_acres_dates = 161 #dates
 
-slot_center_fishing_fleet		    = 162 #smoked fish
-slot_center_salt_pans		        = 163 #salt
+slot_center_fishing_fleet = 162 #smoked fish
+slot_center_salt_pans = 163 #salt
 
-slot_center_apiaries       		    = 164 #honey
-slot_center_silk_farms			    = 165 #silk
-slot_center_kirmiz_farms		    = 166 #dyes
+slot_center_apiaries = 164 #honey
+slot_center_silk_farms = 165 #silk
+slot_center_kirmiz_farms = 166 #dyes
 
 slot_center_iron_deposits           = 167 #iron
-slot_center_fur_traps			    = 168 #furs
+slot_center_fur_traps = 168 #furs
 
 ##new stuff
-slot_center_soapstone_depositis	        = 169 #soapstone
+slot_center_soapstone_depositis = 169 #soapstone
 slot_center_frankincense                = 170
-slot_center_amber_deposits		        = 171 #amber
-slot_center_walrus_fleet		        = 172 #ivory
+slot_center_amber_deposits = 171 #amber
+slot_center_walrus_fleet = 172 #ivory
 slot_center_silver_deposits             = 173 #silver
-slot_center_forest     			        = 174 #silver
+slot_center_forest = 174 #silver
 
-slot_center_mills				    = 175 #bread
-slot_center_breweries		  	    = 176 #ale
-slot_center_wine_presses		    = 177 #wine
-slot_center_olive_presses		    = 178 #oil
+slot_center_mills = 175 #bread
+slot_center_breweries = 176 #ale
+slot_center_wine_presses = 177 #wine
+slot_center_olive_presses = 178 #oil
 
-slot_center_linen_looms			    = 179 #linen
+slot_center_linen_looms = 179 #linen
 slot_center_silk_looms              = 180 #velvet
 slot_center_wool_looms              = 181 #wool cloth
 
-slot_center_pottery_kilns		    = 182 #pottery
-slot_center_smithies			    = 183 #tools
-slot_center_tanneries			    = 184 #leatherwork
-slot_center_shipyards			    = 185 #naval stores - uses timber, pitch, and linen
+slot_center_pottery_kilns = 182 #pottery
+slot_center_smithies = 183 #tools
+slot_center_tanneries = 184 #leatherwork
+slot_center_shipyards = 185 #naval stores - uses timber, pitch, and linen
 
 slot_center_household_gardens       = 186 #cabbages
 
@@ -672,16 +672,16 @@ slot_town_last_nearby_fire_time         = 188
 
 #slot_town_trade_good_prices_begin            = slot_town_trade_good_productions_begin + num_trade_goods + 1
 slot_party_following_orders_of_troop        = 189
-slot_party_orders_type				        = 190
-slot_party_orders_object				    = 191
-slot_party_orders_time				    	= 192
+slot_party_orders_type = 190
+slot_party_orders_object = 191
+slot_party_orders_time = 192
 
-slot_party_temp_slot_1			            = 193 #right now used only within a single script, merchant_road_info_to_s42, to denote closed roads. Now also used in comparative scripts
-slot_party_under_player_suggestion		    = 194 #move this up a bit
+slot_party_temp_slot_1 = 193 #right now used only within a single script, merchant_road_info_to_s42, to denote closed roads. Now also used in comparative scripts
+slot_party_under_player_suggestion = 194 #move this up a bit
 
-slot_party_unrested_morale_penalty          = 195    #motomataru chief morale addition
+slot_party_unrested_morale_penalty          = 195 #motomataru chief morale addition
 
-slot_town_trade_good_prices_begin 			= 196#we have 50 goods so 196 - 246 are slots for prices
+slot_town_trade_good_prices_begin = 196 #we have 50 goods so 196 - 246 are slots for prices
 ##196 - 246 are slots for prices
 ##trade good prices go to 302 !!!!
 
@@ -696,8 +696,8 @@ dplmc_slot_center_last_attacked_time          = 252 #Last attempted raid or sieg
 dplmc_slot_center_last_attacker               = 253 #Last lord who attempted to raid or siege
 
 slot_center_ongoing_rebellion               = 254
-slot_center_auxilia 	                    = 255
-slot_center_has_recently_rebelled 	        = 256
+slot_center_auxilia = 255
+slot_center_has_recently_rebelled = 256
 
 # 257 is free and 262
 
@@ -705,21 +705,21 @@ slot_center_can_rebell                  = 258
 slot_rebellion_target                   = 259
 
 slot_crucified_slave_icon               = 260
-slot_center_pursue		                = 261
+slot_center_pursue = 261
 
 # slot_center_old_lord_rebell		        = 262
 
 slot_center_has_latifundium             = 263 ##player latifundium
 
 ##decrees for towns and castles
-slot_center_decree_curfew	     		    = 264
-slot_center_decree_control	     		    = 265
-slot_center_decree_garbage_collection	    = 266
-slot_center_decree_housing	     		    = 267
-slot_center_decree_law_enforcement		    = 268
-slot_center_decree_beggingban	   		    = 269
+slot_center_decree_curfew = 264
+slot_center_decree_control = 265
+slot_center_decree_garbage_collection = 266
+slot_center_decree_housing = 267
+slot_center_decree_law_enforcement = 268
+slot_center_decree_beggingban = 269
 
-decree_cost	= 2000
+decree_cost = 2000
 ####price slots go to 302
 
 ##extort options:
@@ -737,12 +737,12 @@ slot_center_has_fish_pond            = 273 #village
 slot_center_has_watch_tower          = 274 #village
 slot_center_has_school               = 275 #village
 slot_center_has_iron_mine            = 276 #village
-slot_center_change_culture_village   = 277  #village
-slot_center_has_farms                = 278  #village
-slot_center_has_cattle               = 279  #village
-slot_center_has_trader               = 280  #village
-slot_center_has_quarry               = 281  #village
-slot_center_has_irigation            = 282  #village
+slot_center_change_culture_village   = 277 #village
+slot_center_has_farms                = 278 #village
+slot_center_has_cattle               = 279 #village
+slot_center_has_trader               = 280 #village
+slot_center_has_quarry               = 281 #village
+slot_center_has_irigation            = 282 #village
 
 slot_center_has_messenger_post       = 283 #town, castle, village
 slot_center_has_guard                = 284 #town, castle, village
@@ -754,7 +754,7 @@ slot_center_change_culture_town      = 288 #town, castle
 slot_center_has_prisoner_tower       = 289 #town, castle
 slot_center_has_fire_fighter         = 290 #town, castle
 slot_center_has_training_grounds     = 291 #town, castle
-slot_center_has_slave_market 	     = 292 #town, castle
+slot_center_has_slave_market = 292 #town, castle
 slot_center_has_barracks             = 293 #town, castle
 slot_center_has_sewers               = 294 #town, castle
 slot_center_has_industry             = 295 #town, castle
@@ -762,10 +762,10 @@ slot_center_has_loom                 = 296 #town, castle
 slot_center_has_smith                = 297 #town, castle
 slot_center_has_port                 = 298 #town, castle
 ##this are player only buildinga
-slot_center_has_forum   		     = 299 #town, castle
-slot_center_has_theatre   		     = 300 #town, castle
-slot_center_has_triumph   		     = 301 #town, castle
-slot_center_has_water   		     = 302 #town, castle
+slot_center_has_forum = 299 #town, castle
+slot_center_has_theatre = 300 #town, castle
+slot_center_has_triumph = 301 #town, castle
+slot_center_has_water = 302 #town, castle
 slot_center_has_temple               = 303 #town, castle
 slot_center_rome_rebuild             = 304 #rome only
 slot_center_has_temple_god           = 305 #town, castle
@@ -778,10 +778,10 @@ slot_center_current_improvement_2   = 306
 slot_center_improvement_2_end_hour  = 307
 #slot_center_has_blacksmith     = 351 #town, castle
 
-village_improvements_begin 					 = slot_center_has_silver_mine
-village_improvements_end         			 = slot_center_change_culture_town
+village_improvements_begin = slot_center_has_silver_mine
+village_improvements_end = slot_center_change_culture_town
 
-walled_center_improvements_begin 			 = slot_center_has_messenger_post
+walled_center_improvements_begin = slot_center_has_messenger_post
 walled_center_improvements_end               = slot_center_has_temple_god
 
 number_of_buildings_town =    walled_center_improvements_end - walled_center_improvements_begin
@@ -803,10 +803,10 @@ slot_party_messenger_time         = 317 #used for but a single value; global sho
 slot_donate_party                 = 318
 
 # reused slots for fixing VC-1537 without breaking save games
-slot_party_ai_state_backup 		= 319
-slot_party_ai_object_backup 	= 320
+slot_party_ai_state_backup = 319
+slot_party_ai_object_backup = 320
 slot_party_ai_behavior_backup   = 321
-slot_party_ai_embarking_port 	= 322
+slot_party_ai_embarking_port = 322
 slot_party_spawn_point          = 323
 
 
@@ -852,20 +852,20 @@ event_insects             =   130
 event_conquered_timer     =   138
 event_conquered           =   140
 
-event_fire_of_rome_timer  =   165#
-event_fire_of_rome        =   191#182 days, more than 2 years, 26 weeks in-game
+event_fire_of_rome_timer  =   165 #
+event_fire_of_rome        =   191 #182 days, more than 2 years, 26 weeks in-game
 
-event_good_harvest_timer  =   206#
-event_good_harvest        =   209#
+event_good_harvest_timer  =   206 #
+event_good_harvest        =   209 #
 
-event_poor_harvest_timer  =   211#
-event_poor_harvest        =   214#
+event_poor_harvest_timer  =   211 #
+event_poor_harvest        =   214 #
 
-event_mild_winter_timer  =   216#
-event_mild_winter        =   219#
+event_mild_winter_timer  =   216 #
+event_mild_winter        =   219 #
 
-event_harsh_winter_timer  =   221#was 211, the same as poor harvest
-event_harsh_winter        =   224#was 214
+event_harsh_winter_timer  =   221 #was 211, the same as poor harvest
+event_harsh_winter        =   224 #was 214
 
 # slots continue
 slot_center_current_improvement_builder = 326
@@ -995,7 +995,7 @@ spt_kingdom_caravan         = 8
 dplmc_spt_recruiter         = 9
 spt_kingdom_hero_party      = 10
 
-spt_merchant_caravan        = 11     #Seatrader
+spt_merchant_caravan        = 11 #Seatrader
 spt_village_farmer          = 12
 spt_ship                    = 13
 spt_cattle_herd             = 14
@@ -1004,7 +1004,7 @@ spt_bandit_lair             = 15
 dplmc_spt_gift_caravan      = 16
 spt_player_camp             = 17 #
 spt_latifundium             = 18
-spt_companion_raider	    = 19
+spt_companion_raider = 19
 spt_prisoner_train          = 20
 spt_rebellion               = 21
 spt_paganholyside           = 22
@@ -1021,13 +1021,13 @@ sfs_inactive_rebellion         = 3
 sfs_beginning_rebellion        = 4
 
 #slot_faction_ai_state values
-sfai_default                   		 = 0 #also defending
-sfai_gathering_army            		 = 1
-sfai_attacking_center          		 = 2
-sfai_raiding_village           		 = 3
-sfai_attacking_enemy_army      		 = 4
+sfai_default = 0 #also defending
+sfai_gathering_army = 1
+sfai_attacking_center = 2
+sfai_raiding_village = 3
+sfai_attacking_enemy_army = 4
 sfai_attacking_enemies_around_center = 5
-sfai_feast             		 		 = 6 #can be feast, wedding, or major tournament
+sfai_feast = 6 #can be feast, wedding, or major tournament
 #Social events are a generic aristocratic gathering. Tournaments take place if they are in a town, and hunts take place if they are at a castle.
 #Weddings will take place at social events between betrothed couples if they have been engaged for at least a month, if the lady's guardian is the town lord, and if both bride and groom are present
 
@@ -1117,7 +1117,7 @@ slot_scene_visited              = 0
 ########################################################
 #slot_troop_role         = 0  # 10=Kingdom Lord
 
-slot_troop_occupation          = 2  # 0 = free, 1 = merchant
+slot_troop_occupation          = 2 # 0 = free, 1 = merchant
 #slot_troop_duty               = 3  # Kingdom duty, 0 = free
 #slot_troop_homage_type         = 45
 #homage_mercenary =             = 1 #Player is on a temporary contract
@@ -1132,13 +1132,13 @@ slot_troop_courtship_state     = 5 #2 professed admiration, 3 agreed to seek a m
 
 slot_troop_influence = 6
 
-slot_troop_party_template      = 6#Nero: seems to be unused
+slot_troop_party_template      = 6 #Nero: seems to be unused
 #slot_troop_kingdom_rank        = 7
 
 slot_troop_renown              = 7
 
 ##slot_troop_is_prisoner         = 8  # important for heroes only
-slot_troop_prisoner_of_party   = 8  # important for heroes only
+slot_troop_prisoner_of_party   = 8 # important for heroes only
 #slot_troop_is_player_companion = 9  # important for heroes only:::USE  slot_troop_occupation = slto_player_companion
 
 slot_troop_present_at_event    = 9
@@ -1196,24 +1196,24 @@ slot_troop_religion            = 23
 #troop_player order state are all deprecated in favor of party_order_state. This has two reasons -- 1) to reset AI if the party is eliminated, and 2) to allow the player at a later date to give orders to leaderless parties, if we want that
 #Gods of war:
 worships_baduhenna = 1
-worships_mars 	= 2
+worships_mars = 2
 #Gods of crafting:
-worships_dunraz	= 3
+worships_dunraz = 3
 #Gods of prodection:
-worships_frijo	= 4
-worships_vest	= 5
+worships_frijo = 4
+worships_vest = 5
 #Gods of agriculture:
-worships_saturn	= 6
+worships_saturn = 6
 #Gods of Beauty
-worships_aphrodite	    = 7
+worships_aphrodite = 7
 #King of the gods
-worships_jupiter	    = 8
+worships_jupiter = 8
 #god of navigation:
-worships_castor_pollux	= 9
+worships_castor_pollux = 9
 ##christus:
-worships_christus 		= 10
+worships_christus = 10
 ##judea
-worships_yhwhe 		    = 11
+worships_yhwhe = 11
 ##alcis
 worships_alcis          = 12
 #mithras
@@ -1295,20 +1295,20 @@ slot_troop_betrothed           = 34 #Obviously superseded once slot_troop_spouse
 #slot_troop_daughter            = 33
 #slot_troop_son                 = 34
 #slot_troop_sibling             = 35
-	##diplomacy start+
-	#NOTE TO MODDERS: There is code that depends on these slots appearing in the correct order and being continuous.
+    ##diplomacy start+
+    #NOTE TO MODDERS: There is code that depends on these slots appearing in the correct order and being continuous.
 dplmc_slot_troop_relatives_begin = slot_troop_spouse
 dplmc_slot_troop_relatives_end   = slot_troop_betrothed
 dplmc_slot_troop_relatives_including_betrothed_end = slot_troop_betrothed + 1
-	##diplomacy end+
+    ##diplomacy end+
 slot_troop_love_interest_1     = 35 #each unmarried lord has three love interests
 slot_troop_love_interest_2     = 36
 slot_troop_love_interest_3     = 37
 slot_troop_love_interests_end  = 38
 #ways to court -- discuss a book, commission/compose a poem, present a gift, recount your exploits, fulfil a specific quest, appear at a tournament
 #preferences for women - (conventional - father's friends)
-slot_lady_no_messages          				= 37
-slot_lady_last_suitor          				= 38#has to be the same as slot_lord_granted_courtship_permission
+slot_lady_no_messages = 37
+slot_lady_last_suitor = 38 #has to be the same as slot_lord_granted_courtship_permission
 slot_lord_granted_courtship_permission      = 38
 
 slot_troop_betrothal_time                   = 39 #used in scheduling the wedding
@@ -1323,11 +1323,11 @@ slot_troop_trainer_training_system_explained = 34
 slot_troop_trainer_opponent_troop            = 35
 slot_troop_trainer_training_difficulty       = 36
 
-slot_lady_used_tournament				     = 40
-slot_troop_lover							 = 41
-slot_troop_lover_attempt			         = 42
-slot_troop_lover_found				         = 43
-slot_troop_temp							     = 44
+slot_lady_used_tournament = 40
+slot_troop_lover = 41
+slot_troop_lover_attempt = 42
+slot_troop_lover_found = 43
+slot_troop_temp = 44
 slot_troop_current_rumor         = 45
 slot_troop_temp_slot             = 46
 slot_troop_promised_fief         = 47
@@ -1379,7 +1379,7 @@ tmt_egalitarian = 2
 tmt_humanitarian = 3
 tmt_honest = 4
 tmt_pious = 5
-tmt_casualties = 6#new: only triggered for high casualities
+tmt_casualties = 6 #new: only triggered for high casualities
 
 slot_troop_morality_value = 63
 
@@ -1416,7 +1416,7 @@ slot_lady_courtship_allegoric_recited   = 75
 slot_lady_courtship_comic_recited       = 76
 slot_lady_courtship_mystic_recited      = 77
 slot_lady_courtship_tragic_recited      = 78
-slot_troop_refused  					= 79 # this is used in prisoner dialogue and lord/lady comment on clothing and piety and reset to 0 on daily average
+slot_troop_refused = 79 # this is used in prisoner dialogue and lord/lady comment on clothing and piety and reset to 0 on daily average
 
 #NPC history slots
 slot_troop_met_previously        = 80
@@ -1454,62 +1454,62 @@ slot_troop_custom_banner_positioning     = 98
 slot_troop_custom_banner_map_flag_type   = 99
 
 #conversation strings -- must be in this order!
-slot_troop_intro 						= 101
-slot_troop_intro_response_1 			= 102
+slot_troop_intro = 101
+slot_troop_intro_response_1 = 102
 
 slot_player_embezzeled_founds           = 102 #use this instead of a global
 slot_troop_recently_bribed              = 102
 slot_player_takes_money_from_treasury   = 103
 
 # for companions
-slot_troop_intro_response_2 			= 103
-slot_troop_backstory_a 					= 104
-slot_troop_backstory_b 				  	= 105
-slot_troop_backstory_c 				  	= 106
-slot_troop_backstory_delayed 		    = 107
-slot_troop_backstory_response_1 		= 108
-slot_troop_backstory_response_2 		= 109
-slot_troop_signup   					= 110
-slot_troop_signup_2 					= 111
-slot_troop_signup_response_1 			= 112
-slot_troop_signup_response_2 			= 113
-slot_troop_mentions_payment 			= 114 #Not actually used
-slot_troop_payment_response 			= 115 #Not actually used
-slot_troop_morality_speech   			= 116
-slot_troop_2ary_morality_speech 		= 117
-slot_troop_personalityclash_speech 		= 118
+slot_troop_intro_response_2 = 103
+slot_troop_backstory_a = 104
+slot_troop_backstory_b = 105
+slot_troop_backstory_c = 106
+slot_troop_backstory_delayed = 107
+slot_troop_backstory_response_1 = 108
+slot_troop_backstory_response_2 = 109
+slot_troop_signup = 110
+slot_troop_signup_2 = 111
+slot_troop_signup_response_1 = 112
+slot_troop_signup_response_2 = 113
+slot_troop_mentions_payment = 114 #Not actually used
+slot_troop_payment_response = 115 #Not actually used
+slot_troop_morality_speech = 116
+slot_troop_2ary_morality_speech = 117
+slot_troop_personalityclash_speech = 118
 slot_troop_personalityclash_speech_b    = 119
 slot_troop_personalityclash2_speech     = 120
-slot_troop_personalityclash2_speech_b 	= 121
-slot_troop_personalitymatch_speech 		= 122
-slot_troop_personalitymatch_speech_b 	= 123
-slot_troop_retirement_speech 		    = 124
-slot_troop_rehire_speech 			    = 125
-slot_troop_home_intro           		= 126
-slot_troop_home_description    			= 127
-slot_troop_home_description_2 			= 128
-slot_troop_home_recap         			= 129
-slot_troop_honorific   					= 130
-slot_troop_kingsupport_string_1			= 131
-slot_troop_kingsupport_string_2			= 132
-slot_troop_kingsupport_string_2a		= 133
-slot_troop_kingsupport_string_2b		= 134
-slot_troop_kingsupport_string_3			= 135
-slot_troop_kingsupport_objection_string	= 136
-slot_troop_intel_gathering_string	      = 137
-slot_troop_fief_acceptance_string	      = 138
-slot_troop_woman_to_woman_string	      = 139
-slot_troop_turn_against_string	          = 140
+slot_troop_personalityclash2_speech_b = 121
+slot_troop_personalitymatch_speech = 122
+slot_troop_personalitymatch_speech_b = 123
+slot_troop_retirement_speech = 124
+slot_troop_rehire_speech = 125
+slot_troop_home_intro = 126
+slot_troop_home_description = 127
+slot_troop_home_description_2 = 128
+slot_troop_home_recap = 129
+slot_troop_honorific = 130
+slot_troop_kingsupport_string_1 = 131
+slot_troop_kingsupport_string_2 = 132
+slot_troop_kingsupport_string_2a = 133
+slot_troop_kingsupport_string_2b = 134
+slot_troop_kingsupport_string_3 = 135
+slot_troop_kingsupport_objection_string = 136
+slot_troop_intel_gathering_string = 137
+slot_troop_fief_acceptance_string = 138
+slot_troop_woman_to_woman_string = 139
+slot_troop_turn_against_string = 140
 
-slot_troop_strings_end 					  = 141
+slot_troop_strings_end = 141
 
-slot_troop_payment_request 				  = 141
+slot_troop_payment_request = 141
 
 #141, support base removed, slot now available
 
-slot_troop_kingsupport_state			  = 142
-slot_troop_kingsupport_argument			= 143
-slot_troop_kingsupport_opponent			= 144
+slot_troop_kingsupport_state = 142
+slot_troop_kingsupport_argument = 143
+slot_troop_kingsupport_opponent = 144
 slot_troop_kingsupport_objection_state  = 145 #0, default, 1, needs to voice, 2, has voiced
 
 #Number of routed agents after battle ends.
@@ -1585,8 +1585,8 @@ mp_prison_break_stand_back              = 3
 mp_prison_break_escaped                 = 4
 mp_prison_break_caught                  = 5
 
-slot_troop_days_on_mission		            = 150
-slot_troop_current_mission			        = 151
+slot_troop_days_on_mission = 150
+slot_troop_current_mission = 151
 slot_troop_mission_object                   = 152
 
 ###################################################################################
@@ -1631,7 +1631,7 @@ dplmc_wpn_setting_1                 = 1
 dplmc_wpn_setting_2                 = 2
 dplmc_armor_setting                 = 3
 dplmc_horse_setting                 = 4
-dplmc_loot_string = 30  #SB : string register to start recording loot changes
+dplmc_loot_string = 30 #SB : string register to start recording loot changes
 ###################################################################################
 # End Autoloot
 ###################################################################################
@@ -1664,7 +1664,7 @@ triumph_threshold = 750
 #It is a key political concept because it provides incentive for much of the political activity. For example, Lord Red Senior is worried that his rival, Lord Blue Senior, is going to get a fied which Lord Red wants. So, Lord Red turns to his protege, Lord Orange Junior, to attack Lord Blue in public. The fief goes to Lord Red instead of Lord Blue, and Lord Red helps Lord Orange at a later date.
 #Below are some constants to expand the political system a bit. The idea is to make quarrels less random, but instead make them serve a rational purpose -- as a disincentive to lords to seek
 slot_troop_controversy                     = 166 #Determines whether or not a troop is likely to receive fief or marshalship
-slot_troop_recent_offense_type 	           = 167 #failure to join army, failure to support colleague
+slot_troop_recent_offense_type = 167 #failure to join army, failure to support colleague
 slot_troop_recent_offense_object           = 168 #to whom it happened
 slot_troop_recent_offense_time             = 169
 slot_troop_stance_on_faction_issue         = 170 #when it happened
@@ -1673,10 +1673,10 @@ tro_failed_to_join_army                    = 1
 tro_failed_to_support_colleague            = 2
 
 ##npc missions
-slot_troop_mission_target				        = 171
-slot_troop_mission_amount				        = 172
+slot_troop_mission_target = 171
+slot_troop_mission_amount = 172
 ##all mission types
-npc_mission_kingsupport					        = 1
+npc_mission_kingsupport = 1
 npc_mission_gather_intel                = 2
 npc_mission_peace_request               = 3
 npc_mission_pledge_vassal               = 4
@@ -1696,28 +1696,28 @@ dplmc_npc_mission_trade_request               = 17
 dplmc_npc_mission_nonaggression_request       = 18
 dplmc_npc_mission_persuasion                  = 19
 dplmc_npc_mission_rescue_prisoner             = 20 #SB : added for quest, using slot_troop_town_with_contacts
-npc_mission_deliver_message_secede				        = 21
-npc_mission_deliver_message_leave_faction		        = 22
-npc_mission_deliver_message_send_troops			        = 23
-npc_mission_deliver_message_improve_relation	        = 24
-npc_mission_improve_relations         			        = 25
-npc_mission_beat_someone_up          		            = 26
-npc_mission_foederati_request					        = 27
-npc_mission_spy_on_spouse					        	= 28
-npc_mission_on_patrol						            = 29
-npc_mission_bring_money							        = 30
-npc_mission_stage_border							    = 31
-npc_mission_stage_revolt							    = 32
-npc_mission_resupply 							        = 33
-npc_mission_followers 							        = 34
-npc_mission_mercs 							            = 35
-npc_mission_tributary 							        = 36
+npc_mission_deliver_message_secede = 21
+npc_mission_deliver_message_leave_faction = 22
+npc_mission_deliver_message_send_troops = 23
+npc_mission_deliver_message_improve_relation = 24
+npc_mission_improve_relations = 25
+npc_mission_beat_someone_up = 26
+npc_mission_foederati_request = 27
+npc_mission_spy_on_spouse = 28
+npc_mission_on_patrol = 29
+npc_mission_bring_money = 30
+npc_mission_stage_border = 31
+npc_mission_stage_revolt = 32
+npc_mission_resupply = 33
+npc_mission_followers = 34
+npc_mission_mercs = 35
+npc_mission_tributary = 36
 npc_mission_improve_influence                           = 37
 
-slot_troop_flirted_with           	        = 173
-slot_troop_tortured 					    = 174
+slot_troop_flirted_with = 173
+slot_troop_tortured = 174
 
-slot_troop_assassin_attempt				    = 175
+slot_troop_assassin_attempt = 175
 # slot_troop_player_knows					    = 176
 
 ##these slots are used for romans only
@@ -1730,15 +1730,15 @@ slot_troop_traits                   = 180
 
 trait_triumphator = 1
 
-slot_troop_tortured_by 					= 181
+slot_troop_tortured_by = 181
 
-slot_troop_recently_blamed				= 182
-slot_troop_culture						= 183
-slot_troop_bachus						= 184
+slot_troop_recently_blamed = 182
+slot_troop_culture = 183
+slot_troop_bachus = 184
 
-slot_troop_loses						= 185
-slot_troop_loses_wife					= 186
-slot_troop_loses_lover				    = 187
+slot_troop_loses = 185
+slot_troop_loses_wife = 186
+slot_troop_loses_lover = 187
 slot_troop_paid_taxes             = 188
 slot_troop_honorary_title         = 189
 slot_troop_money_to_center        = 190
@@ -1752,7 +1752,7 @@ ht_aedil      = 2
 ht_quaestor   = 1
 
 #troop_slots_reserved_for_relations_start        = 165 #this is based on id_troops, and might change
-slot_troop_relations_begin				= -150
+slot_troop_relations_begin = -150
 
 #this creates an array for relations between troops
 #it starts with the id of trp_npc1, which is currently and run to where lords end
@@ -1901,7 +1901,7 @@ slot_quest_dont_give_again_period   = 24
 slot_quest_dont_give_again_remaining_days = 25
 
 slot_quest_failure_consequence      = 26
-slot_quest_temp_slot      			= 27
+slot_quest_temp_slot = 27
 
 slot_quest_timer                    = 28
 
@@ -1916,31 +1916,31 @@ slot_quest_main_poppaea_timer       = slot_quest_object_faction
 slot_quest_main_antonia_or_poppaea  = slot_quest_giver_center
 
 # Phaiak begin
-slot_quest_menu_1					= 31
-slot_quest_menu_2					= 32
-slot_quest_menu_3					= 33
-slot_quest_menu_4					= 34
-slot_quest_menu_5					= 35
-slot_quest_menu_6					= 36
-slot_quest_menu_7					= 37
-slot_quest_menu_8					= 38
-slot_quest_menu_9					= 39
-slot_quest_menu_10					= 40
-slot_quest_menu_11					= 41
-slot_quest_menu_12					= 42
-slot_quest_menu_13					= 43
-slot_quest_menu_14					= 44
-slot_quest_menu_15					= 45
-slot_quest_menu_16					= 46
-slot_quest_menu_17					= 47
-slot_quest_menu_18					= 48
-slot_quest_menu_19					= 49
-slot_quest_menu_20					= 50
-slot_quest_menu_21					= 51
-slot_quest_menu_22					= 52
-slot_quest_menu_23					= 53
-slot_quest_menu_24					= 54
-slot_quest_menu_25					= 55
+slot_quest_menu_1 = 31
+slot_quest_menu_2 = 32
+slot_quest_menu_3 = 33
+slot_quest_menu_4 = 34
+slot_quest_menu_5 = 35
+slot_quest_menu_6 = 36
+slot_quest_menu_7 = 37
+slot_quest_menu_8 = 38
+slot_quest_menu_9 = 39
+slot_quest_menu_10 = 40
+slot_quest_menu_11 = 41
+slot_quest_menu_12 = 42
+slot_quest_menu_13 = 43
+slot_quest_menu_14 = 44
+slot_quest_menu_15 = 45
+slot_quest_menu_16 = 46
+slot_quest_menu_17 = 47
+slot_quest_menu_18 = 48
+slot_quest_menu_19 = 49
+slot_quest_menu_20 = 50
+slot_quest_menu_21 = 51
+slot_quest_menu_22 = 52
+slot_quest_menu_23 = 53
+slot_quest_menu_24 = 54
+slot_quest_menu_25 = 55
 
 # wound system
 slot_quest_int_penalty_left_days = slot_quest_menu_1
@@ -1970,8 +1970,8 @@ slot_quest_end_penalty_perma_points = slot_quest_menu_25
 # Ryan BEGIN
 slot_party_template_num_killed   = 1
 
-slot_party_template_lair_type    	 	= 3
-slot_party_template_lair_party    		= 4
+slot_party_template_lair_type = 3
+slot_party_template_lair_party = 4
 slot_party_template_lair_spawnpoint     = 5
 
 slot_party_template_lair_next_spawn = 6
@@ -2028,17 +2028,17 @@ tc_escape                     = 19
 tc_give_center_to_fief        = 20
 tc_merchants_house            = 21
 
-tc_camp_talk          		  = 22#camp scene
+tc_camp_talk = 22 #camp scene
 tc_player_defeated            = 23
-tc_permanent_camp_talk        = 24#camp scene
-tc_feast					  = 25##for feasts in your villa in neapolis
-tc_campaign_talk			  = 26##if player has other lords attached to his party
+tc_permanent_camp_talk        = 24 #camp scene
+tc_feast = 25 ##for feasts in your villa in neapolis
+tc_campaign_talk = 26 ##if player has other lords attached to his party
 
 ##used for freelancer special event dialogues
-tc_marshing_camp			        = 27
-tc_last_promotion			        = 28
-tc_promotion_optio			        = 29
-tc_camp_training			        = 30
+tc_marshing_camp = 27
+tc_last_promotion = 28
+tc_promotion_optio = 29
+tc_camp_training = 30
 tc_camp_training_2            = 31
 tc_freelancer_event_1         = 32
 tc_freelancer_event_2         = 33
@@ -2097,24 +2097,24 @@ logent_liege_grants_fief_to_vassal            = 22
 
 logent_renounced_allegiance      = 23
 
-logent_player_claims_throne_1    		               = 24
-logent_player_claims_throne_2    		               = 25
+logent_player_claims_throne_1 = 24
+logent_player_claims_throne_2 = 25
 
 
-logent_troop_feels_cheated_by_troop_over_land		   = 26
+logent_troop_feels_cheated_by_troop_over_land = 26
 logent_ruler_intervenes_in_quarrel                     = 27
 logent_lords_quarrel_over_land                         = 28
 logent_lords_quarrel_over_insult                       = 29
-logent_marshal_vs_lord_quarrel                  	   = 30
+logent_marshal_vs_lord_quarrel = 30
 logent_lords_quarrel_over_woman                        = 31
 
-logent_lord_protests_marshall_appointment			   = 32
-logent_lord_blames_defeat						   	   = 33
+logent_lord_protests_marshall_appointment = 32
+logent_lord_blames_defeat = 33
 
-logent_player_suggestion_succeeded					   = 35
-logent_player_suggestion_failed					       = 36
+logent_player_suggestion_succeeded = 35
+logent_player_suggestion_failed = 36
 
-logent_liege_promises_fief_to_vassal				   = 37
+logent_liege_promises_fief_to_vassal = 37
 
 logent_lord_insults_lord_for_cowardice                 = 38
 logent_lord_insults_lord_for_rashness                  = 39
@@ -2139,8 +2139,8 @@ logent_lady_elopes_with_lord                = 57
 logent_lady_rejected_by_suitor              = 58
 logent_lady_betrothed_to_suitor_by_pressure = 59 #mostly for gossip
 
-logent_lady_and_suitor_break_engagement		  = 60
-logent_lady_marries_suitor				          = 61
+logent_lady_and_suitor_break_engagement = 60
+logent_lady_marries_suitor = 61
 
 logent_lord_holds_lady_hostages             = 62
 logent_challenger_defeats_lord_in_duel      = 63
@@ -2230,7 +2230,7 @@ lrep_end             = 17 #end of reputation slots
 #successful vs unlucky -- basic gauge of success
 #daring vs cautious -- maybe not necessary
 #hounorable/pious/ideological vs unscrupulous -- character's adherance to an external code of conduct. Fails to capture complexity of people like Aurangzeb, maybe, but good for NPCs
-	#(visionary/altruist and orthodox/unorthodox could be a subset of the above, or the specific external code could be another tag)
+    #(visionary/altruist and orthodox/unorthodox could be a subset of the above, or the specific external code could be another tag)
 #generous/loyal vs manipulative/exploitative -- character's sense of duty to specific individuals, based on their relationship. Affects loyalty of troops, etc
 #merciful vs cruel/ruthless/sociopathic -- character's general sense of compassion. Sher Shah is example of unscrupulous and merciful (the latter to a degree).
 #dignified vs unconventional -- character's adherance to social conventions. Very important, given the times
@@ -2266,7 +2266,7 @@ walkert_default            = 0
 walkert_needs_money        = 1
 walkert_needs_money_helped = 2
 walkert_spy                = 3
-num_town_walkers 		   = 8
+num_town_walkers = 8
 town_walker_entries_start  = 32
 
 ##now only used for recruitment of centers with center wealth, see simple triggers
@@ -2606,8 +2606,8 @@ tournament_champions_end   = "trp_tutorial_trainer"
 merchants_begin = armor_merchants_begin
 merchants_end = village_elders_end
 
-dplmc_employees_begin = "trp_dplmc_chamberlain"#Individual employees (chancellor, constable, chamberlain)
-dplmc_employees_end   = "trp_dplmc_messenger"#The messenger is not included, since it's a generic figure rather than a specific person.
+dplmc_employees_begin = "trp_dplmc_chamberlain" #Individual employees (chancellor, constable, chamberlain)
+dplmc_employees_end   = "trp_dplmc_messenger" #The messenger is not included, since it's a generic figure rather than a specific person.
 ##diplomacy end+
 
 
@@ -3180,10 +3180,10 @@ cmenu_winbattle = 15
 # cmenu_wound = 18
 
 # Town center modes - resets in game menus during the options
-tcm_default 		= 0
-tcm_disguised 		= 1
-tcm_prison_break 	= 2
-tcm_escape      	= 3
+tcm_default = 0
+tcm_disguised = 1
+tcm_prison_break = 2
+tcm_escape = 3
 
 
 # Arena battle modes
@@ -3326,7 +3326,7 @@ min_morale = -1000
 
 #For $g_dplmc_terrain_advantage
 DPLMC_TERRAIN_ADVANTAGE_DISABLE     =  -1
-DPLMC_TERRAIN_ADVANTAGE_ENABLE      =  0   #So I don't have to keep track of whether it is enabled or disabled by default
+DPLMC_TERRAIN_ADVANTAGE_ENABLE      =  0 #So I don't have to keep track of whether it is enabled or disabled by default
 
 #For $g_dplmc_lord_recycling
 # 1 enabled
@@ -3411,21 +3411,21 @@ DPLMC_TERRAIN_ADVANTAGE_ENABLE      =  0   #So I don't have to keep track of whe
 #implemented in the game as troops, but nevertheless should be taken into
 #account for the purpose of script_troop_get_family_relation_to_troop
 DPLMC_VIRTUAL_RELATIVE_MULTIPLIER = -4
-DPLMC_VIRTUAL_RELATIVE_FATHER_OFFSET = -1#e.g. father for x = (DPLMC_VIRTUAL_RELATIVE_MULTIPLIER * x) + DPLMC_VIRTUAL_RELATIVE_FATHER_OFFSET
+DPLMC_VIRTUAL_RELATIVE_FATHER_OFFSET = -1 #e.g. father for x = (DPLMC_VIRTUAL_RELATIVE_MULTIPLIER * x) + DPLMC_VIRTUAL_RELATIVE_FATHER_OFFSET
 DPLMC_VIRTUAL_RELATIVE_MOTHER_OFFSET = -2
 DPLMC_VIRTUAL_RELATIVE_SPOUSE_OFFSET = -3
 
 #For cultural terms, with "script_dplmc_store_cultural_word_reg0" :
-DPLMC_CULTURAL_TERM_WEAPON = 1#sword
-DPLMC_CULTURAL_TERM_WEAPON_PLURAL = 2#"swords"
-DPLMC_CULTURAL_TERM_USE_MY_WEAPON = 3#"swing my sword", etc.
-DPLMC_CULTURAL_TERM_KING = 4#"king"
-DPLMC_CULTURAL_TERM_KING_FEMALE = 5#"queen"
-DPLMC_CULTURAL_TERM_KING_PLURAL = 6#"kings"
-DPLMC_CULTURAL_TERM_LORD = 7#"lord"
-DPLMC_CULTURAL_TERM_LORD_PLURAL = 8#"lords"
+DPLMC_CULTURAL_TERM_WEAPON = 1 #sword
+DPLMC_CULTURAL_TERM_WEAPON_PLURAL = 2 #"swords"
+DPLMC_CULTURAL_TERM_USE_MY_WEAPON = 3 #"swing my sword", etc.
+DPLMC_CULTURAL_TERM_KING = 4 #"king"
+DPLMC_CULTURAL_TERM_KING_FEMALE = 5 #"queen"
+DPLMC_CULTURAL_TERM_KING_PLURAL = 6 #"kings"
+DPLMC_CULTURAL_TERM_LORD = 7 #"lord"
+DPLMC_CULTURAL_TERM_LORD_PLURAL = 8 #"lords"
 DPLMC_CULTURAL_TERM_SWINEHERD = 9
-DPLMC_CULTURAL_TERM_TAVERNWINE = 10#"wine" (used in tavern talk)
+DPLMC_CULTURAL_TERM_TAVERNWINE = 10 #"wine" (used in tavern talk)
 DPLMC_CULTURAL_TERM_KING_PRAISE = 11
 DPLMC_CULTURAL_TERM_ARMY = 12
 DPLMC_CULTURAL_TERM_GUARD = 13
@@ -3437,13 +3437,13 @@ DPLMC_FACTION_STANDING_LEADER_SPOUSE = 50
 DPLMC_FACTION_STANDING_MARSHALL = 40
 DPLMC_FACTION_STANDING_LORD = 30
 DPLMC_FACTION_STANDING_DEPENDENT = 20
-DPLMC_FACTION_STANDING_MEMBER = 10#includes mercenaries
+DPLMC_FACTION_STANDING_MEMBER = 10 #includes mercenaries
 DPLMC_FACTION_STANDING_PETITIONER = 5
 DPLMC_FACTION_STANDING_UNAFFILIATED = 0
 
 
 #SB : bunch of constants
-slot_prisoner_agreed = 181	#Hablar prisioneros chief
+slot_prisoner_agreed = 181 #Hablar prisioneros chief
 
 #ranges
 bandit_party_templates_begin = "pt_steppe_bandits"
@@ -3454,7 +3454,7 @@ fighters_end = "trp_cattle"
 
 #threshold for lord upgrades
 #slot_troop_wealth must exceed the calculated amount for action in script_troop_does_business_in_center
-dplmc_improvement_limit = 75000#
+dplmc_improvement_limit = 75000 #
 dplmc_equipment_limit = 60000
 dplmc_command_renown_limit = 300
 
@@ -3484,7 +3484,7 @@ message_locked = 0x502020
 ###for vc compatibility
 color_great_news = 0x006400
 color_good_news = 0x006400
-color_terrible_news = 0x8B0000  #0xFF2222
+color_terrible_news = 0x8B0000 #0xFF2222
 color_bad_news = 0x8B0000
 color_neutral_news = 0x000000
 color_quest_and_faction_news = 0x00008B
@@ -3565,7 +3565,7 @@ slot_team_reinforcement_stage           = 4
 #Reset with every call of Store_Battlegroup_Data
 slot_team_size                          = 5
 slot_team_adj_size                      = 6 #cavalry double counted for AI considerations
-slot_team_num_infantry                  = 7	#class counts
+slot_team_num_infantry                  = 7 #class counts
 slot_team_num_archers                   = 8
 slot_team_num_cavalry                   = 9
 slot_team_level                         = 10
@@ -3583,13 +3583,13 @@ slot_team_d0_armor                      = 59
 slot_team_d0_weapon_length              = 68
 slot_team_d0_swung_weapon_length        = 77
 slot_team_d0_front_weapon_length        = 86
-slot_team_d0_front_agents               = 95	#for calculating slot_team_d0_front_weapon_length
+slot_team_d0_front_agents               = 95 #for calculating slot_team_d0_front_weapon_length
 slot_team_d0_is_fighting                = 104
 slot_team_d0_enemy_supporting_melee     = 113
 slot_team_d0_closest_enemy              = 122
-slot_team_d0_closest_enemy_dist         = 131	#for calculating slot_team_d0_closest_enemy
-slot_team_d0_closest_enemy_special      = 140	#tracks non-cavalry for AI infantry division, infantry for AI archer division
-slot_team_d0_closest_enemy_special_dist = 149	#for calculating slot_team_d0_closest_enemy_special
+slot_team_d0_closest_enemy_dist         = 131 #for calculating slot_team_d0_closest_enemy
+slot_team_d0_closest_enemy_special      = 140 #tracks non-cavalry for AI infantry division, infantry for AI archer division
+slot_team_d0_closest_enemy_special_dist = 149 #for calculating slot_team_d0_closest_enemy_special
 slot_team_d0_avg_x                      = 158
 slot_team_d0_avg_y                      = 167
 slot_team_d0_avg_zrot                   = 176
@@ -3623,18 +3623,18 @@ formation_3_row    = -2
 formation_4_row    = -3
 formation_5_row    = -4
 
-slot_team_d0_formation_space            = 203	#number of extra 50cm spaces currently in use
-slot_team_d0_move_order                 = 212	#now used only for player divisions
-slot_team_d0_fclock                     = 221	#now used only for player divisions
-slot_team_d0_first_member               = 230	#-1 if division not in formation
+slot_team_d0_formation_space            = 203 #number of extra 50cm spaces currently in use
+slot_team_d0_move_order                 = 212 #now used only for player divisions
+slot_team_d0_fclock                     = 221 #now used only for player divisions
+slot_team_d0_first_member               = 230 #-1 if division not in formation
 slot_team_d0_prev_first_member          = 239
 slot_team_d0_speed_limit                = 248
 slot_team_d0_percent_in_place           = 257
 slot_team_d0_destination_x              = 266
 slot_team_d0_destination_y              = 275
 slot_team_d0_destination_zrot           = 284
-slot_team_d0_target_team                = 293	#targeted battlegroup (team ID)
-slot_team_d0_target_division            = 302	#targeted battlegroup (division ID)
+slot_team_d0_target_team                = 293 #targeted battlegroup (team ID)
+slot_team_d0_target_division            = 302 #targeted battlegroup (division ID)
 slot_team_d0_formation_num_ranks        = 311
 slot_team_d0_exists                     = 320
 #NEXT                                   = 329
@@ -3643,34 +3643,34 @@ slot_team_d0_exists                     = 320
 reset_team_stats_begin = slot_team_size
 reset_team_stats_end   = slot_team_d0_type
 
-minimum_ranged_ammo = 3	#below this not considered ranged type troop
+minimum_ranged_ammo = 3 #below this not considered ranged type troop
 
 #Formation tweaks
-formation_minimum_spacing	= 75	#historical shieldwall was spaced about 47cm, the width of a man's shoulders. Here we loosen for ease of troop movement.
-formation_minimum_spacing_horse_length	= 300
-formation_minimum_spacing_horse_width	= 200
-formation_start_spread_out	    = 2	#extra 50cm spacings for ease of movement for new formations
-formation_min_foot_troops   	  = 15	#minimum to make foot formation
-formation_min_cavalry_troops	  = 5	#minimum to make cavalry wedge
+formation_minimum_spacing = 75 #historical shieldwall was spaced about 47cm, the width of a man's shoulders. Here we loosen for ease of troop movement.
+formation_minimum_spacing_horse_length = 300
+formation_minimum_spacing_horse_width = 200
+formation_start_spread_out = 2 #extra 50cm spacings for ease of movement for new formations
+formation_min_foot_troops = 15 #minimum to make foot formation
+formation_min_cavalry_troops = 5 #minimum to make cavalry wedge
 formation_native_ai_use_formation = 1
-formation_delay_for_spawn	= .4	#used for M&B 1.011 implementation
-formation_reequip	        = 1	#allow troops in formations to switch weapons
-formation_reform_interval	= 3 #seconds
-formation_rethink_for_formations_only	= 0
+formation_delay_for_spawn = .4 #used for M&B 1.011 implementation
+formation_reequip = 1 #allow troops in formations to switch weapons
+formation_reform_interval = 3 #seconds
+formation_rethink_for_formations_only = 0
 
 #Other constants (not tweaks)
 Third_Max_Weapon_Length = 400 / 3 #should be 1/3 of longest weapon, longest weapon is sarissa
 Km_Per_Hour_To_Cm = formation_reform_interval * 100000 / 3600
-Reform_Trigger_Modulus = formation_reform_interval * 2	#trigger is half-second
-Top_Speed	= 13
-Far_Away	= 1000000
+Reform_Trigger_Modulus = formation_reform_interval * 2 #trigger is half-second
+Top_Speed = 13
+Far_Away = 1000000
 
 #positions used through formations and AI triggers
-Current_Pos     = 34	#pos34
-Speed_Pos       = 36	#pos36
-Target_Pos      = 37	#pos37
-Enemy_Team_Pos  = 38	#pos38
-Temp_Pos        = 39	#pos39
+Current_Pos     = 34 #pos34
+Speed_Pos       = 36 #pos36
+Target_Pos      = 37 #pos37
+Enemy_Team_Pos  = 38 #pos38
+Temp_Pos        = 39 #pos39
 
 #keys used for old M&B
 from header_triggers import *
@@ -3687,13 +3687,13 @@ HOT_F1_held            = 2
 
 #Team Slots SEE SECTION
 
-scratch_team = 7	#Should be used just for above slots. If you use it, check for conflicts.
+scratch_team = 7 #Should be used just for above slots. If you use it, check for conflicts.
 
 WB_Implementation   = 0
 WFaS_Implementation = 1
 Native_Formations_Implementation = WB_Implementation
 
-slot_item_alternate            = 46	#table between swing/noswing versions of same weapon
+slot_item_alternate            = 46 #table between swing/noswing versions of same weapon
 
 #Battle Phases
 BP_Ready  = 0
@@ -3713,7 +3713,7 @@ Screen_Checkbox_Height_Adj = 4
 Screen_Numberbox_Width = 64
 Screen_Title_Height = Screen_Height-Screen_Border_Width-Screen_Text_Height
 Screen_Check_Box_Dimension = 20
-Screen_Undistort_Width_Num = 7  #distortion midway between 1024x768 and 1366x768 -- things will appear a little narrow on thin screens and vice versa
+Screen_Undistort_Width_Num = 7 #distortion midway between 1024x768 and 1366x768 -- things will appear a little narrow on thin screens and vice versa
 Screen_Undistort_Width_Den = 8
 
 #Bit switches for global $first_time for keeping track of what has been done at least once in a given game
@@ -3729,40 +3729,40 @@ first_time_cam_battle      = 0x100
 first_time_hold_F1         = 0x200
 first_time_formations      = 0x400
 
-Outfit_Thorax_Length = 60  #length dark ages human thorax
+Outfit_Thorax_Length = 60 #length dark ages human thorax
 Outfit_Fast_Weapon_Speed = 100
 
-mission_tpl_are_all_agents_spawned     = 1943   # (mission_tpl_are_all_agents_spawned), #agents >300 may keep spawning after ti_after_mission_start (still fires .1 second too early)
+mission_tpl_are_all_agents_spawned     = 1943 # (mission_tpl_are_all_agents_spawned), #agents >300 may keep spawning after ti_after_mission_start (still fires .1 second too early)
 
 # Formations AI v5 by Motomataru
 
 #AI variables
-AI_long_range	= 8000	#do not put over 130m if you want archers to always fire
-AI_firing_distance	= AI_long_range / 2
-AI_charge_distance	= 1500 ##nero claudius: was 2000, unit: cm
+AI_long_range = 8000 #do not put over 130m if you want archers to always fire
+AI_firing_distance = AI_long_range / 2
+AI_charge_distance = 1500 ##nero claudius: was 2000, unit: cm
 # AI_for_kingdoms_only	= 0
-Percentage_Cav_For_New_Dest	= 40
-Hold_Point	= 100	#archer hold if outnumbered
-Advance_More_Point	= 100 - Hold_Point * 100 / (Hold_Point + 100)	#advance 'cause expect other side is holding
-AI_Max_Reinforcements	= Far_Away	#maximum number of reinforcement stages in a battle
-AI_Replace_Dead_Player	= 1
-AI_Poor_Troop_Level	= 20	#average level of troops under which a division may lose discipline
+Percentage_Cav_For_New_Dest = 40
+Hold_Point = 100 #archer hold if outnumbered
+Advance_More_Point = 100 - Hold_Point * 100 / (Hold_Point + 100) #advance 'cause expect other side is holding
+AI_Max_Reinforcements = Far_Away #maximum number of reinforcement stages in a battle
+AI_Replace_Dead_Player = 1
+AI_Poor_Troop_Level = 20 #average level of troops under which a division may lose discipline
 
 #positions used in a script, named for convenience
-Nearest_Enemy_Troop_Pos	= 48	#pos48	used only by infantry AI
-Nearest_Enemy_Battlegroup_Pos	= 50	#pos50	used only by ranged AI
-Nearest_Threat_Pos	= Nearest_Enemy_Troop_Pos	#used only by cavalry AI
-Nearest_Target_Pos	= Nearest_Enemy_Battlegroup_Pos	#used only by cavalry AI
-Infantry_Pos	= 51	#pos51
-Archers_Pos	= 53	#pos53
-Cavalry_Pos	= 54	#pos54
-Team_Starting_Point	= 55	#pos55
+Nearest_Enemy_Troop_Pos = 48 #pos48	used only by infantry AI
+Nearest_Enemy_Battlegroup_Pos = 50 #pos50	used only by ranged AI
+Nearest_Threat_Pos = Nearest_Enemy_Troop_Pos #used only by cavalry AI
+Nearest_Target_Pos = Nearest_Enemy_Battlegroup_Pos #used only by cavalry AI
+Infantry_Pos = 51 #pos51
+Archers_Pos = 53 #pos53
+Cavalry_Pos = 54 #pos54
+Team_Starting_Point = 55 #pos55
 
 #positions used through battle
-Team0_Cavalry_Destination	= 56	#pos56
-Team1_Cavalry_Destination	= 57	#pos57
-Team2_Cavalry_Destination	= 58	#pos58
-Team3_Cavalry_Destination	= 59	#pos59
+Team0_Cavalry_Destination = 56 #pos56
+Team1_Cavalry_Destination = 57 #pos57
+Team2_Cavalry_Destination = 58 #pos58
+Team3_Cavalry_Destination = 59 #pos59
 
 #######For Permanent camps (talk with companions) BEGIN
 # Cost to build a camp
@@ -3885,7 +3885,7 @@ slot_expedition_event_2_shown  = 32
 slot_expedition_start_time_2 = 18
 slot_expedition_start_time_1 = 19
 
-kingmarshal_gold_bon = 3000#bonus income for king and marshal
+kingmarshal_gold_bon = 3000 #bonus income for king and marshal
 
 minor_towns_begin = "p_baquates_town_1"
 minor_towns_end   = "p_hanging_gardens"
@@ -3893,34 +3893,34 @@ minor_towns_end   = "p_hanging_gardens"
 
 ##for strategic camera
 #Camera
-camera_trigger_interval = .1  #fastest trigger rate with 1000 agents in scene on my machine is 100 milliseconds
-camera_animation_time = camera_trigger_interval * 1300  #the actual call interval is often 20% longer
+camera_trigger_interval = .1 #fastest trigger rate with 1000 agents in scene on my machine is 100 milliseconds
+camera_animation_time = camera_trigger_interval * 1300 #the actual call interval is often 20% longer
 camera_key_rotate_attenuator = 2
 camera_minimum_z = 150
 camera_minimum_pitch = 271
 camera_maximum_pitch = 450
-camera_effective_min_zoom = 35  #engine won't zoom in more than this (though the zoom "setting" will go as low as 1)
-camera_fixed_angle_h = 7  #fixed angle to targeted agents/props
+camera_effective_min_zoom = 35 #engine won't zoom in more than this (though the zoom "setting" will go as low as 1)
+camera_fixed_angle_h = 7 #fixed angle to targeted agents/props
 camera_fixed_angle_v = 6
 
 #Camera Bit Switches
 camera_manual          = 0x001
 camera_follow_terrain  = 0x002
 camera_reverse_y       = 0x004
-camera_pan_to_rotation = 0x008  #camera pans AFTER it is rotated
-camera_pan_back_forth  = 0x010  #camera command groups
+camera_pan_to_rotation = 0x008 #camera pans AFTER it is rotated
+camera_pan_back_forth  = 0x010 #camera command groups
 camera_pan_right_left  = 0x020
 camera_pan_up_down     = 0x040
 camera_rotate          = 0x080
 camera_target_agent    = 0x100
-camera_target_prop     = 0x200  #not yet implemented
+camera_target_prop     = 0x200 #not yet implemented
 # camera_game_slow       = 0x400
 
 ##new way to define global variables:
 #use slots of trp_global_variables
 #entry controll event
 
-g_is_dev = 0#for cheats
+g_is_dev = 0 #for cheats
 #famous battles
 g_alesia              = 1
 g_dova                = 2
@@ -3953,7 +3953,7 @@ g_player_visit_golgotha = 28
 g_flavor_event_1        = 29
 g_flavor_event_2        = 30
 g_flavor_event_3        = 31
-g_flavor_event_4        = 32#sussus roast
+g_flavor_event_4        = 32 #sussus roast
 g_used_cheats           = 33
 g_cythus_1                   = 34
 g_cythus_2                   = 35
@@ -4140,13 +4140,13 @@ p_provinces_end = p_adiabene + 1
 
 
 #new province system:
-slot_province_governor_begin = 0#ranges from 1 to 48 and stores the province governor
+slot_province_governor_begin = 0 #ranges from 1 to 48 and stores the province governor
 
-slot_province_senatorial_begin = 100#ranges from 50 to 47 and stores if a province is senatorial, also stores time remaining for governorship
+slot_province_senatorial_begin = 100 #ranges from 50 to 47 and stores if a province is senatorial, also stores time remaining for governorship
 
-slot_legion_home_begin  = 200#stores which center is current home of a legion
+slot_legion_home_begin  = 200 #stores which center is current home of a legion
 
-slot_legion_home_end    = 215#stores which center is current home of a legion
+slot_legion_home_end    = 215 #stores which center is current home of a legion
 
 slot_legion_commanders_begin = 215
 slot_legion_commanders_end   = 230
@@ -4253,20 +4253,20 @@ color_region_mountain_europe_romania          = 0x296850
 color_region_mountain_europe_bohemia          = 0x486660
 color_africa_green                            = 0xFFFF99
 
-color_rt_water 		        = 0x0000FF
-color_rt_mountain 		    = 0x646464
-color_rt_steppe 		    = 0x649632
-color_rt_plain 		        = 0x96C864
-color_rt_snow 		        = 0x14A81E
-color_rt_desert		        = 0xFFE97F
-color_rt_deep_water 		= 0x0026FF
-color_rt_bridge 		    = 0x0094FF
-color_rt_river  		    = 0x6465FF
-color_rt_mountain_forest   	= 0x9EA848
-color_rt_steppe_forest     	= 0x789714
-color_rt_forest            	= 0x3C6632
-color_rt_snow_forest       	= 0x00AA21
-color_rt_desert_forest     	= 0xB6FF00
+color_rt_water = 0x0000FF
+color_rt_mountain = 0x646464
+color_rt_steppe = 0x649632
+color_rt_plain = 0x96C864
+color_rt_snow = 0x14A81E
+color_rt_desert = 0xFFE97F
+color_rt_deep_water = 0x0026FF
+color_rt_bridge = 0x0094FF
+color_rt_river = 0x6465FF
+color_rt_mountain_forest = 0x9EA848
+color_rt_steppe_forest = 0x789714
+color_rt_forest = 0x3C6632
+color_rt_snow_forest = 0x00AA21
+color_rt_desert_forest = 0xB6FF00
 
 salary_legate = 6000
 salary_aux_2 = 4000
