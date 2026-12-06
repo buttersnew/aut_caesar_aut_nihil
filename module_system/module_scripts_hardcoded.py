@@ -2049,6 +2049,7 @@ scripts_hardcoded = [
         (call_script, "script_create_looter_party", ":cur_village", ":random_xp"),
     (try_end),
 ]),
+
 #script_game_get_use_string
 # This script is called from the game engine for getting using information text
 # INPUT: used_scene_prop_id
@@ -5014,6 +5015,7 @@ scripts_hardcoded = [
     (assign, reg0, ":price_factor"),
     (set_trigger_result, reg0),
 ]),
+
 #script_game_event_buy_item:
 # This script is called from the game engine when player buys an item.
 # INPUT:
@@ -5049,33 +5051,34 @@ scripts_hardcoded = [
 # INPUT:
 # param1: item_kind_id
 ("game_event_sell_item",
-[
-    (store_script_param_1, ":item_kind_id"),
-    (store_script_param_2, ":return_mode"),
-    (try_begin),
-        (is_between, ":item_kind_id", trade_goods_begin, trade_goods_end),
-        (store_sub, ":item_slot_no", ":item_kind_id", trade_goods_begin),
-        (val_add, ":item_slot_no", slot_town_trade_good_prices_begin),
-        (party_get_slot, ":multiplier", "$g_encountered_party", ":item_slot_no"),
+    [
+        (store_script_param_1, ":item_kind_id"),
+        (store_script_param_2, ":return_mode"),
         (try_begin),
-            (eq, ":return_mode", 0),
-            (val_sub, ":multiplier", 30),
-        (else_try),
-            (val_sub, ":multiplier", 20),
-        (try_end),
+            (is_between, ":item_kind_id", trade_goods_begin, trade_goods_end),
+            (store_sub, ":item_slot_no", ":item_kind_id", trade_goods_begin),
+            (val_add, ":item_slot_no", slot_town_trade_good_prices_begin),
+            (party_get_slot, ":multiplier", "$g_encountered_party", ":item_slot_no"),
+            (try_begin),
+                (eq, ":return_mode", 0),
+                (val_sub, ":multiplier", 30),
+            (else_try),
+                (val_sub, ":multiplier", 20),
+            (try_end),
 
-        (store_item_value, ":item_value", ":item_kind_id"),
-        (try_begin),
-            (ge, ":item_value", 100),
-            (store_sub, ":item_value_sub_100", ":item_value", 100),
-            (store_div, ":item_value_sub_100_div_8", ":item_value_sub_100", 8),
-            (val_sub, ":multiplier", ":item_value_sub_100_div_8"),
-        (try_end),
-        (val_max, ":multiplier", minimum_price_factor),
+            (store_item_value, ":item_value", ":item_kind_id"),
+            (try_begin),
+                (ge, ":item_value", 100),
+                (store_sub, ":item_value_sub_100", ":item_value", 100),
+                (store_div, ":item_value_sub_100_div_8", ":item_value_sub_100", 8),
+                (val_sub, ":multiplier", ":item_value_sub_100_div_8"),
+            (try_end),
+            (val_max, ":multiplier", minimum_price_factor),
 
-        (party_set_slot, "$g_encountered_party", ":item_slot_no", ":multiplier"),
-    (try_end),
-]),
+            (party_set_slot, "$g_encountered_party", ":item_slot_no", ":multiplier"),
+        (try_end),
+    ]),
+
 # script_game_get_troop_wage
 # This script is called from the game engine for calculating troop wages.
 # Input:
@@ -5284,6 +5287,7 @@ scripts_hardcoded = [
     (assign, reg0, ":total_wage"),
     (set_trigger_result, reg0),
 ]),
+
 # script_game_get_join_cost
 # This script is called from the game engine for calculating troop join cost.
 # Input:
@@ -5317,6 +5321,7 @@ scripts_hardcoded = [
     (assign, reg0, ":join_cost"),
     (set_trigger_result, reg0),
 ]),
+
 # script_game_get_upgrade_xp
 # This script is called from game engine for calculating needed troop upgrade exp
 # Input:
@@ -5358,6 +5363,7 @@ scripts_hardcoded = [
     (assign, reg0, ":x"),
     (set_trigger_result, reg0),
 ]),
+
 # script_game_get_upgrade_cost
 # This script is called from game engine for calculating needed troop upgrade exp
 # Input:
@@ -5413,6 +5419,7 @@ scripts_hardcoded = [
     (assign, reg0, ":ransom_amount"),
     (set_trigger_result, reg0),
 ]),
+
 # script_game_get_prisoner_price_buy
 # Input:
 # param1: troop_id,
@@ -5534,19 +5541,19 @@ scripts_hardcoded = [
 # INPUT:
 # param1: Party-id
 ("game_event_undetect_party",
-[
-    (store_script_param_1, ":party_id"),
-    (try_begin),
-        (party_slot_eq, ":party_id", slot_party_type, spt_kingdom_hero_party),
-        (party_stack_get_troop_id, ":leader", ":party_id", 0),
-        ##diplomacy start+ support for promoted kingdom ladies
-        #(is_between, ":leader", heroes_begin, heroes_end),
-        #(this_or_next|troop_slot_eq, ":leader", slot_troop_occupation, slto_kingdom_hero),
-        ##diplomacy end+
-        (is_between, ":leader", active_npcs_begin, active_npcs_end),
-        (call_script, "script_update_troop_location_notes", ":leader", 0),
-    (try_end),
-]),
+    [
+        (store_script_param_1, ":party_id"),
+        (try_begin),
+            (party_slot_eq, ":party_id", slot_party_type, spt_kingdom_hero_party),
+            (party_stack_get_troop_id, ":leader", ":party_id", 0),
+            ##diplomacy start+ support for promoted kingdom ladies
+            #(is_between, ":leader", heroes_begin, heroes_end),
+            #(this_or_next|troop_slot_eq, ":leader", slot_troop_occupation, slto_kingdom_hero),
+            ##diplomacy end+
+            (is_between, ":leader", active_npcs_begin, active_npcs_end),
+            (call_script, "script_update_troop_location_notes", ":leader", 0),
+        (try_end),
+    ]),
 
 #script_game_get_statistics_line:
 # This script is called from the game engine when statistics page is opened.
@@ -7387,10 +7394,12 @@ scripts_hardcoded = [
 # Input: arg1 = mission_template_id, arg2 = option_index, arg3 = option_value
 # Output: s0 = option_text
 ("game_multiplayer_server_option_for_mission_template_to_string", []),
+
 # script_game_multiplayer_event_duel_offered
 # Input: arg1 = agent_no
 # Output: none
 ("game_multiplayer_event_duel_offered", []),
+
 # script_game_get_multiplayer_game_type_enum
 # Input: none
 # Output: reg0:first type, reg1:type count
@@ -8459,6 +8468,7 @@ scripts_hardcoded = [
     (assign, reg0, ":save_reg0"),
     (set_trigger_result, ":trigger_result"),
 ]),
+
 ##diplomacy end+
 
 #script_game_get_party_speed_multiplier
@@ -8720,6 +8730,7 @@ scripts_hardcoded = [
     (val_max, ":speed_multiplier", 0),
     (set_trigger_result, ":speed_multiplier"),
 ]),
+
 ("update_prisoner_slot", [
     (store_script_param, ":party_id", 1),
     (party_get_num_prisoner_stacks, ":num_stacks", ":party_id"),

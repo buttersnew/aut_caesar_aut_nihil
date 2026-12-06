@@ -183,26 +183,26 @@ map_icons = [
 ##there is limit for map icons, however, this limit does not apply to banners
 
 ("custom_banner_01", 0, "custom_map_banner_01", banner_scale, 0,
-[
-    (ti_on_init_map_icon,
-        [
-            (cur_map_icon_set_tableau_material, "tableau_custom_banner_square", "trp_player"),
-        ]),
-]),
+    [
+        (ti_on_init_map_icon,
+            [
+                (cur_map_icon_set_tableau_material, "tableau_custom_banner_square", "trp_player"),
+            ]),
+    ]),
 ("custom_banner_02", 0, "custom_map_banner_02", banner_scale, 0,
-[
-    (ti_on_init_map_icon,
-        [
-            (cur_map_icon_set_tableau_material, "tableau_custom_banner_square", "trp_player"),
-        ]),
-]),
+    [
+        (ti_on_init_map_icon,
+            [
+                (cur_map_icon_set_tableau_material, "tableau_custom_banner_square", "trp_player"),
+            ]),
+    ]),
 ("custom_banner_03", 0, "custom_map_banner_03", banner_scale, 0,
-[
-    (ti_on_init_map_icon,
-        [
-            (cur_map_icon_set_tableau_material, "tableau_custom_banner_square", "trp_player"),
-        ]),
-]),
+    [
+        (ti_on_init_map_icon,
+            [
+                (cur_map_icon_set_tableau_material, "tableau_custom_banner_square", "trp_player"),
+            ]),
+    ]),
 
 # Banners
 ##kingdom banners

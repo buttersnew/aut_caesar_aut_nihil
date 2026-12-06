@@ -117,47 +117,47 @@ scene_props = [
         ]),
 ]),
 ("torch", 0, "torch_a", "0",
-[
-    (ti_on_init_scene_prop,
-        [
-            (set_position_delta, 0, -35, 48),
-            (particle_system_add_new, "psys_torch_fire"),
-            (particle_system_add_new, "psys_torch_smoke"),
-            (particle_system_add_new, "psys_torch_fire_sparks"),
+    [
+        (ti_on_init_scene_prop,
+            [
+                (set_position_delta, 0, -35, 48),
+                (particle_system_add_new, "psys_torch_fire"),
+                (particle_system_add_new, "psys_torch_smoke"),
+                (particle_system_add_new, "psys_torch_fire_sparks"),
 
-            # (play_sound, "snd_torch_loop", 0),
+                # (play_sound, "snd_torch_loop", 0),
 
-            (set_position_delta, 0, -35, 56),
-            (particle_system_add_new, "psys_fire_glow_1"),
-            #        (particle_system_emit, "psys_fire_glow_1",9000000),
+                (set_position_delta, 0, -35, 56),
+                (particle_system_add_new, "psys_fire_glow_1"),
+                #        (particle_system_emit, "psys_fire_glow_1",9000000),
 
-            #second method
-            (get_trigger_object_position, pos2),
-            (set_position_delta, 0, 0, 0),
-            (position_move_y, pos2, -35),
+                #second method
+                (get_trigger_object_position, pos2),
+                (set_position_delta, 0, 0, 0),
+                (position_move_y, pos2, -35),
 
-            (position_move_z, pos2, 55),
-            (particle_system_burst, "psys_fire_glow_fixed", pos2, 1),
+                (position_move_z, pos2, 55),
+                (particle_system_burst, "psys_fire_glow_fixed", pos2, 1),
 
-        ]),
-]),
+            ]),
+    ]),
 ("torch_night", 0, "torch_a", "0",
-[
-    (ti_on_init_scene_prop,
-        [
-            #        (store_time_of_day,reg(12)),
-            #        (neg|is_between,reg(12),5,20),
-            (is_currently_night),
-            (set_position_delta, 0, -35, 48),
-            (particle_system_add_new, "psys_torch_fire"),
-            (particle_system_add_new, "psys_torch_smoke"),
-            (particle_system_add_new, "psys_torch_fire_sparks"),
-            (set_position_delta, 0, -35, 56),
-            (particle_system_add_new, "psys_fire_glow_1"),
-            (particle_system_emit, "psys_fire_glow_1", 9000000),
-            # (play_sound, "snd_torch_loop", 0),
-        ]),
-]),
+    [
+        (ti_on_init_scene_prop,
+            [
+                #        (store_time_of_day,reg(12)),
+                #        (neg|is_between,reg(12),5,20),
+                (is_currently_night),
+                (set_position_delta, 0, -35, 48),
+                (particle_system_add_new, "psys_torch_fire"),
+                (particle_system_add_new, "psys_torch_smoke"),
+                (particle_system_add_new, "psys_torch_fire_sparks"),
+                (set_position_delta, 0, -35, 56),
+                (particle_system_add_new, "psys_fire_glow_1"),
+                (particle_system_emit, "psys_fire_glow_1", 9000000),
+                # (play_sound, "snd_torch_loop", 0),
+            ]),
+    ]),
 #  ("Baggage",sokf_place_at_origin|sokf_entity_body,"package","bobaggage"),
 ("barrier_20m", sokf_invisible|sokf_type_barrier, "barrier_20m", "bo_barrier_20m", []),
 
@@ -775,27 +775,27 @@ scene_props = [
 ("banner_pole", sokf_moveable, "banner_pole", "bo_banner_pole", []),
 
 ("custom_banner_01", 0, "custom_banner_01", "0",
-[
-    (ti_on_init_scene_prop,
-        [
-            (party_get_slot, ":leader_troop", "$g_encountered_party", slot_town_lord),
-            (try_begin),
-                (ge, ":leader_troop", 0),
-                (cur_scene_prop_set_tableau_material, "tableau_custom_banner_default", ":leader_troop"),
-            (try_end),
-        ]),
-]),
+    [
+        (ti_on_init_scene_prop,
+            [
+                (party_get_slot, ":leader_troop", "$g_encountered_party", slot_town_lord),
+                (try_begin),
+                    (ge, ":leader_troop", 0),
+                    (cur_scene_prop_set_tableau_material, "tableau_custom_banner_default", ":leader_troop"),
+                (try_end),
+            ]),
+    ]),
 ("custom_banner_02", 0, "custom_banner_02", "0",
-[
-    (ti_on_init_scene_prop,
-        [
-            (party_get_slot, ":leader_troop", "$g_encountered_party", slot_town_lord),
-            (try_begin),
-                (ge, ":leader_troop", 0),
-                (cur_scene_prop_set_tableau_material, "tableau_custom_banner_default", ":leader_troop"),
-            (try_end),
-        ]),
-]),
+    [
+        (ti_on_init_scene_prop,
+            [
+                (party_get_slot, ":leader_troop", "$g_encountered_party", slot_town_lord),
+                (try_begin),
+                    (ge, ":leader_troop", 0),
+                    (cur_scene_prop_set_tableau_material, "tableau_custom_banner_default", ":leader_troop"),
+                (try_end),
+            ]),
+    ]),
 
 ("banner_kingdom_1", 0, "banner_kingdom_1", "0", []),
 ("banner_kingdom_2", 0, "banner_kingdom_2", "0", []),
@@ -1574,18 +1574,18 @@ scene_props = [
 ]),
 
 ("cooking_fire", 0, "fire_floor", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (set_position_delta, 0, 0, 12),
-            (particle_system_add_new, "psys_cooking_fire_1"),
-            (particle_system_add_new, "psys_fire_sparks_1"),
-            (particle_system_add_new, "psys_cooking_smoke"),
-            (set_position_delta, 0, 0, 50),
-            (particle_system_add_new, "psys_fire_glow_1"),
-            (particle_system_emit, "psys_fire_glow_1", 9000000),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (set_position_delta, 0, 0, 12),
+                (particle_system_add_new, "psys_cooking_fire_1"),
+                (particle_system_add_new, "psys_fire_sparks_1"),
+                (particle_system_add_new, "psys_cooking_smoke"),
+                (set_position_delta, 0, 0, 50),
+                (particle_system_add_new, "psys_fire_glow_1"),
+                (particle_system_emit, "psys_fire_glow_1", 9000000),
+            ]),
+    ]),
 ("cauldron_a", 0, "cauldron_a", "bo_cauldron_a", []),
 ("fry_pan_a", 0, "fry_pan_a", "0", []),
 ("tripod_cauldron_a", 0, "tripod_cauldron_a", "bo_tripod_cauldron_a", []),
@@ -1657,110 +1657,110 @@ scene_props = [
 ("fish_roasted_a", 0, "fish_roasted_a", "0", []),
 ("chicken_roasted", 0, "chicken_roasted", "0", []),
 ("food_steam", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (set_position_delta, 0, 0, 0),
-            (particle_system_add_new, "psys_food_steam"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (set_position_delta, 0, 0, 0),
+                (particle_system_add_new, "psys_food_steam"),
+            ]),
+    ]),
 ########################
 ("city_smoke", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (store_time_of_day, reg(12)),
-            (neg|is_between, reg(12), 5, 20),
-            (set_position_delta, 0, 0, 0),
-            (particle_system_add_new, "psys_night_smoke_1"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (store_time_of_day, reg(12)),
+                (neg|is_between, reg(12), 5, 20),
+                (set_position_delta, 0, 0, 0),
+                (particle_system_add_new, "psys_night_smoke_1"),
+            ]),
+    ]),
 ("city_fire_fly_night", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (is_currently_night),
-            (set_position_delta, 0, 0, 0),
-            (particle_system_add_new, "psys_fire_fly_1"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (is_currently_night),
+                (set_position_delta, 0, 0, 0),
+                (particle_system_add_new, "psys_fire_fly_1"),
+            ]),
+    ]),
 ("city_fly_day", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_bug_fly_1"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_bug_fly_1"),
+            ]),
+    ]),
 ("flue_smoke_tall", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_flue_smoke_tall"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_flue_smoke_tall"),
+            ]),
+    ]),
 ("flue_smoke_short", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_flue_smoke_short"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_flue_smoke_short"),
+            ]),
+    ]),
 ("moon_beam", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            #  (particle_system_add_new, "psys_moon_beam_1"),
-            (particle_system_add_new, "psys_moon_beam_paricle_1"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                #  (particle_system_add_new, "psys_moon_beam_1"),
+                (particle_system_add_new, "psys_moon_beam_paricle_1"),
+            ]),
+    ]),
 ("fire_small", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_fireplace_fire_small"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_fireplace_fire_small"),
+            ]),
+    ]),
 ("fire_big", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_fireplace_fire_big"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_fireplace_fire_big"),
+            ]),
+    ]),
 ("battle_field_smoke", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_war_smoke_tall"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_war_smoke_tall"),
+            ]),
+    ]),
 ("Village_fire_big", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_village_fire_big"),
-            (set_position_delta, 0, 0, 100),
-            (particle_system_add_new, "psys_village_fire_smoke_big"),
-            (play_sound, "snd_fire", 0),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_village_fire_big"),
+                (set_position_delta, 0, 0, 100),
+                (particle_system_add_new, "psys_village_fire_smoke_big"),
+                (play_sound, "snd_fire", 0),
+            ]),
+    ]),
 #########################
 ("candle_a", 0, "candle_a", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (set_position_delta, 0, 0, 27),
-            (particle_system_add_new, "psys_candle_light"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (set_position_delta, 0, 0, 27),
+                (particle_system_add_new, "psys_candle_light"),
+            ]),
+    ]),
 ("candle_b", 0, "candle_b", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (set_position_delta, 0, 0, 25),
-            (particle_system_add_new, "psys_candle_light"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (set_position_delta, 0, 0, 25),
+                (particle_system_add_new, "psys_candle_light"),
+            ]),
+    ]),
 ("candle_c", 0, "candle_c", "0", [
     (ti_on_scene_prop_init,
         [
@@ -1792,33 +1792,33 @@ scene_props = [
 ("fried_pig", 0, "pork", "0", []),
 ("village_oven", 0, "village_oven", "bo_village_oven", []),
 ("dungeon_water_drops", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_dungeon_water_drops"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_dungeon_water_drops"),
+            ]),
+    ]),
 ("shadow_circle_1", 0, "shadow_circle_1", "0", []),
 ("shadow_circle_2", 0, "shadow_circle_2", "0", []),
 ("shadow_square_1", 0, "shadow_square_1", "0", []),
 ("shadow_square_2", 0, "shadow_square_2", "0", []),
 ("wheelbarrow", 0, "wheelbarrow", "bo_wheelbarrow", []),
 ("gourd", sokf_moveable|sokf_destructible|spr_hit_points(1), "gourd", "bo_gourd",
-[
-    (ti_on_scene_prop_destroy,
-        [
-            (store_trigger_param_1, ":instance_no"),
-            (val_add, "$g_last_destroyed_gourds", 1),
-            (prop_instance_get_position, pos1, ":instance_no"),
-            (copy_position, pos2, pos1),
-            (position_set_z, pos2, -100000),
-            (particle_system_burst, "psys_gourd_smoke", pos1, 2),
-            (particle_system_burst, "psys_gourd_piece_1", pos1, 1),
-            (particle_system_burst, "psys_gourd_piece_2", pos1, 5),
-            (prop_instance_animate_to_position, ":instance_no", pos2, 1),
-            (play_sound, "snd_gourd_destroyed"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_destroy,
+            [
+                (store_trigger_param_1, ":instance_no"),
+                (val_add, "$g_last_destroyed_gourds", 1),
+                (prop_instance_get_position, pos1, ":instance_no"),
+                (copy_position, pos2, pos1),
+                (position_set_z, pos2, -100000),
+                (particle_system_burst, "psys_gourd_smoke", pos1, 2),
+                (particle_system_burst, "psys_gourd_piece_1", pos1, 1),
+                (particle_system_burst, "psys_gourd_piece_2", pos1, 5),
+                (prop_instance_animate_to_position, ":instance_no", pos2, 1),
+                (play_sound, "snd_gourd_destroyed"),
+            ]),
+    ]),
 
 ("gourd_spike", sokf_moveable, "gourd_spike", "bo_gourd_spike", []),
 
@@ -1909,28 +1909,28 @@ scene_props = [
 ("arabian_castle_corner_b", 0, "arabian_castle_corner_b", "bo_arabian_castle_corner_b", []),
 
 ("dummy_a_undestructable", sokf_destructible, "arena_archery_target_b", "bo_arena_archery_target_b",
-[
-    (ti_on_init_scene_prop,
-        [
-            (store_trigger_param_1, ":instance_no"),
-            (scene_prop_set_hit_points, ":instance_no", 10000000),
-        ]),
-    (ti_on_scene_prop_hit,
-        [
-            (store_trigger_param_2, ":damage"),
-            (try_begin),
-                (set_fixed_point_multiplier, 1),
-                (position_get_x, ":attacker_agent_id", pos2),
-                (get_player_agent_no, ":player_agent"),
-                (eq, ":player_agent", ":attacker_agent_id"),
-                (assign, reg60, ":damage"),
-                (display_message, "str_delivered_damage"),
-            (try_end),
-            (play_sound, "snd_dummy_hit"),
-            (particle_system_burst, "psys_dummy_smoke", pos1, 3),
-            (particle_system_burst, "psys_dummy_straw", pos1, 10),
-        ]),
-]),
+    [
+        (ti_on_init_scene_prop,
+            [
+                (store_trigger_param_1, ":instance_no"),
+                (scene_prop_set_hit_points, ":instance_no", 10000000),
+            ]),
+        (ti_on_scene_prop_hit,
+            [
+                (store_trigger_param_2, ":damage"),
+                (try_begin),
+                    (set_fixed_point_multiplier, 1),
+                    (position_get_x, ":attacker_agent_id", pos2),
+                    (get_player_agent_no, ":player_agent"),
+                    (eq, ":player_agent", ":attacker_agent_id"),
+                    (assign, reg60, ":damage"),
+                    (display_message, "str_delivered_damage"),
+                (try_end),
+                (play_sound, "snd_dummy_hit"),
+                (particle_system_burst, "psys_dummy_smoke", pos1, 3),
+                (particle_system_burst, "psys_dummy_straw", pos1, 10),
+            ]),
+    ]),
 ("cave_entrance_1", 0, "cave_entrance_1", "bo_cave_entrance_1", []),
 
 ("pointer_arrow", 0, "pointer_arrow", "0", []),
@@ -2485,12 +2485,12 @@ scene_props = [
 ("tree_house_guard_b", 0, "tree_house_guard_b", "bo_tree_house_guard_b", []),
 ("tree_shelter_a", 0, "tree_shelter_a", "bo_tree_shelter_a", []),
 ("yellow_fall_leafs_a", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_fall_leafs_a"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_fall_leafs_a"),
+            ]),
+    ]),
 
 ("rock_bridge_a", 0, "rock_bridge_a", "bo_rock_bridge_a", []),
 ("suspension_bridge_a", 0, "suspension_bridge_a", "bo_suspension_bridge_a", []),
@@ -2917,25 +2917,25 @@ scene_props = [
         ]),
 ]),
 ("x_fire_ball", spr_hit_points(1)|sokf_destructible|sokf_enforce_shadows|sokf_dynamic_physics|sokf_missiles_not_attached, "straw_ball", "bo_straw_ball",
-[ # mesh not right yet
-    (ti_on_init_scene_prop, [
-        (store_trigger_param_1, ":instance_no"),
-        (scene_prop_set_hit_points, ":instance_no", 3300),
+    [ # mesh not right yet
+        (ti_on_init_scene_prop, [
+            (store_trigger_param_1, ":instance_no"),
+            (scene_prop_set_hit_points, ":instance_no", 3300),
 
-        (particle_system_add_new, "psys_ball_fire_big"),
-        (set_position_delta, 0, 0, 100),
-        (particle_system_add_new, "psys_ball_fire_smoke_big"),
-        #(play_sound, "snd_fire", 0),
-        (prop_instance_play_sound, ":instance_no", "snd_fire"),
-    ]),
+            (particle_system_add_new, "psys_ball_fire_big"),
+            (set_position_delta, 0, 0, 100),
+            (particle_system_add_new, "psys_ball_fire_smoke_big"),
+            #(play_sound, "snd_fire", 0),
+            (prop_instance_play_sound, ":instance_no", "snd_fire"),
+        ]),
 
-    (ti_on_scene_prop_destroy, [
-        (store_trigger_param_1, ":scene_prop_id"),
-        (scene_prop_set_slot, ":scene_prop_id", 100, 1),
-        (play_sound, "snd_dummy_destroyed"),
-        (scene_prop_set_visibility, ":scene_prop_id", 0),
+        (ti_on_scene_prop_destroy, [
+            (store_trigger_param_1, ":scene_prop_id"),
+            (scene_prop_set_slot, ":scene_prop_id", 100, 1),
+            (play_sound, "snd_dummy_destroyed"),
+            (scene_prop_set_visibility, ":scene_prop_id", 0),
+        ]),
     ]),
-]),
 ("x_grape_vineyard_prop", 0, "grape_vineyard", "bo_grape_vineyard", []),
 ("x_grape_vineyard_stake_prop", 0, "grape_vineyard_stake", "bo_grape_vineyard_stake", []),
 ("cow_a", 0, "cow_a", "0", []),
@@ -3039,12 +3039,12 @@ scene_props = [
 ("roman_palace_plate_1", 0, "roman_palace_plate_1", "0", []),
 ("roman_palace_plate_real", 0, "roman_palace_plate_real", "0", []),
 ("roman_palace_roses", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_wedding_rose"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_wedding_rose"),
+            ]),
+    ]),
 ("b_senate_door_open", 0, "b_senate_door_open", "bo_b_senate_door_open", []),
 ("roman_palace_ground_2", 0, "roman_palace_ground_2", "bo_roman_palace_ground_2", []),
 ("roman_palace_ground_1", 0, "roman_palace_ground_1", "bo_roman_palace_ground_1", []),
@@ -3113,12 +3113,12 @@ scene_props = [
 ("ai_limiter_4m_double", sokf_invisible|sokf_type_ai_limiter3d, "barrier_4m", "bo_barrier_4m_doubl", []),
 
 ("a_sandstorm", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (particle_system_add_new, "psys_desert_storm_prop"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (particle_system_add_new, "psys_desert_storm_prop"),
+            ]),
+    ]),
 ("temple_vesta_door", 0, "temple_vesta_door", "bo_temple_vesta_door", []),
 
 # from 'flora_rocks.brf': begin (OpenBRF)
@@ -3195,21 +3195,21 @@ scene_props = [
 ("terrain_steppe_rockpile_01", 0, "terrain_steppe_rockpile_01", "bo_terrain_rockpile_01", []),
 ("waterfall", 0, "waterfall", "bo_waterfall", []),
 ("vulcan_fire_gigantic_fire", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (set_position_delta, 0, 0, 100),
-            (particle_system_add_new, "psys_vulcan_fire_gigantic"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (set_position_delta, 0, 0, 100),
+                (particle_system_add_new, "psys_vulcan_fire_gigantic"),
+            ]),
+    ]),
 ("vulcan_fire_gigantic", 0, "0", "0",
-[
-    (ti_on_scene_prop_init,
-        [
-            (set_position_delta, 0, 0, 100),
-            (particle_system_add_new, "psys_vulcan_fire_gigantic_smoke"),
-        ]),
-]),
+    [
+        (ti_on_scene_prop_init,
+            [
+                (set_position_delta, 0, 0, 100),
+                (particle_system_add_new, "psys_vulcan_fire_gigantic_smoke"),
+            ]),
+    ]),
 ("etruscan_tomb", 0, "etruscan_tomb", "bo_etruscan_tomb", []),
 # from 'mod_additional_props.brf': begin (OpenBRF)
 ("x_amphorae_1", 0, "x_amphorae_1", "0", []),

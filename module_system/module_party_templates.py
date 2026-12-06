@@ -165,224 +165,224 @@ party_templates = [
 ("kingdom_hero_party", "War Party", icon_peasant|pf_show_faction|pf_default_behavior, 0, fac_commoners, soldier_personality, []),
 ##mercenary bands
 ("mercenary_guard", "Mercenary Guard", 0, 0, fac_commoners, 0,
-[("trp_watchman", 30, 30), ("trp_caravan_guard", 15, 15), ("trp_mercenary_bowman", 15, 15),]), #60
+    [("trp_watchman", 30, 30), ("trp_caravan_guard", 15, 15), ("trp_mercenary_bowman", 15, 15),]), #60
 ("mercenary_warband", "Mercenary Warband", 0, 0, fac_commoners, 0,
-[("trp_mercenary_swordsman", 30, 30), ("trp_hired_blade", 15, 15), ("trp_mercenary_bowman", 15, 15),]), #60
+    [("trp_mercenary_swordsman", 30, 30), ("trp_hired_blade", 15, 15), ("trp_mercenary_bowman", 15, 15),]), #60
 ("mercenary_cav", "Mercenary Cavalry", 0, 0, fac_commoners, 0,
-[("trp_mercenary_horseman", 20, 20), ("trp_mercenary_cavalry", 30, 30),]), #50
+    [("trp_mercenary_horseman", 20, 20), ("trp_mercenary_cavalry", 30, 30),]), #50
 
 ("mercenary_illyrian", "Illyrian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_illyrian_infantry", 40, 40), ("trp_illyrian_horseman", 20, 20),]), #60
+    [("trp_illyrian_infantry", 40, 40), ("trp_illyrian_horseman", 20, 20),]), #60
 ("gladiatores", "Gladiatores", 0, 0, fac_commoners, 0,
-[("trp_gladiator_murmillo", 20, 20), ("trp_gladiator_thraex", 10, 10), ("trp_gladiator_sagittarius", 15, 15), ("trp_gladiator_retiarius", 25, 25),]), #70
+    [("trp_gladiator_murmillo", 20, 20), ("trp_gladiator_thraex", 10, 10), ("trp_gladiator_sagittarius", 15, 15), ("trp_gladiator_retiarius", 25, 25),]), #70
 ("mercenary_rhodos", "Mercenaries from Rhodos", 0, 0, fac_commoners, 0,
-[("trp_slinger_rhodos", 60, 60),]), #60
+    [("trp_slinger_rhodos", 60, 60),]), #60
 ("mercenary_kreta", "Mercenaries from Kreta", 0, 0, fac_commoners, 0,
-[("trp_kreta_archer", 60, 60),]), #60
+    [("trp_kreta_archer", 60, 60),]), #60
 ("mercenary_hispanic", "Hispanic Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_hispanic_infantry", 40, 40), ("trp_hispanic_heavy_infantry", 20, 20),]), #60
+    [("trp_hispanic_infantry", 40, 40), ("trp_hispanic_heavy_infantry", 20, 20),]), #60
 ("mercenary_scythian", "Scythian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_scythian_horse_archer", 25, 25), ("trp_scythian_medium_cavalry", 15, 15), (trp_scythian_cataphract, 10, 10),]), #50
+    [("trp_scythian_horse_archer", 25, 25), ("trp_scythian_medium_cavalry", 15, 15), (trp_scythian_cataphract, 10, 10),]), #50
 ("mercenary_alan", "Alan Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_alannic_raider", 25, 25), ("trp_alan_heavy_horse_archer", 10, 10), ("trp_alan_horse_archer", 15, 15),]), #50
+    [("trp_alannic_raider", 25, 25), ("trp_alan_heavy_horse_archer", 10, 10), ("trp_alan_horse_archer", 15, 15),]), #50
 ("mercenary_celtic", "Celtic Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_celtic_freeman", 40, 40), ("trp_celtic_elite_swordsman", 20, 20),]), #60
+    [("trp_celtic_freeman", 40, 40), ("trp_celtic_elite_swordsman", 20, 20),]), #60
 ("mercenary_irish", "Irish Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_irish_skirmisher", 30, 30), ("trp_irish_vetran", 20, 20),]), #60
+    [("trp_irish_skirmisher", 30, 30), ("trp_irish_vetran", 20, 20),]), #60
 ("mercenary_germanic", "Germanic Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_germanic_hunter", 25, 25), ("trp_germanic_free_spearman", 20, 20), ("trp_germanic_free_nobleman", 15, 15),]), #60
+    [("trp_germanic_hunter", 25, 25), ("trp_germanic_free_spearman", 20, 20), ("trp_germanic_free_nobleman", 15, 15),]), #60
 ("mercenary_nightwarriors", "Night Warriors", 0, 0, fac_commoners, 0,
-[("trp_germanic_nightwarrior", 40, 40), ("trp_germanic_hunter", 20, 20),]), #60
+    [("trp_germanic_nightwarrior", 40, 40), ("trp_germanic_hunter", 20, 20),]), #60
 ("mercenary_dani", "Herulian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_danish_skirmisher", 30, 30), ("trp_danish_vetran", 20, 20),]), #60
+    [("trp_danish_skirmisher", 30, 30), ("trp_danish_vetran", 20, 20),]), #60
 ("mercenary_lombard", "Winnuli Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_lombard_skirmisher", 30, 30), ("trp_lombard_vetran", 20, 20),]), #60
+    [("trp_lombard_skirmisher", 30, 30), ("trp_lombard_vetran", 20, 20),]), #60
 ("mercenary_slavic", "Gelonian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_slavic_skirmisher", 30, 30), ("trp_slavic_vetran", 20, 20),]), #60
+    [("trp_slavic_skirmisher", 30, 30), ("trp_slavic_vetran", 20, 20),]), #60
 ("mercenary_persian", "Persian Hillmen", 0, 0, fac_commoners, 0,
-[("trp_persian_picaxe_man", 60, 60),]), #60
+    [("trp_persian_picaxe_man", 60, 60),]), #60
 ("mercenary_cataphracts", "Persian Cataphracts", 0, 0, fac_commoners, 0,
-[("trp_persian_noble_cav", 30, 30),]), #60
+    [("trp_persian_noble_cav", 30, 30),]), #60
 ("mercenary_indian", "Indian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_indian_archer", 25, 25), ("trp_indian_spearman", 35, 35),]), #60
+    [("trp_indian_archer", 25, 25), ("trp_indian_spearman", 35, 35),]), #60
 ("mercenary_garamantian", "Garamantian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_garamantian_horseman_merc", 30, 30), ("trp_garamantian_noble_horseman_merc", 20, 20),]), #50
+    [("trp_garamantian_horseman_merc", 30, 30), ("trp_garamantian_noble_horseman_merc", 20, 20),]), #50
 ("mercenary_gaetulian", "Gaetulian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_gaetuli_horseman_merc", 30, 30), ("trp_gaetuli_noble_horseman_merc", 30, 30),]), #60
+    [("trp_gaetuli_horseman_merc", 30, 30), ("trp_gaetuli_noble_horseman_merc", 30, 30),]), #60
 ("mercenary_moreo", "Nubian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_meroe_archers", 30, 30), ("trp_meroe_infantry", 15, 15), ("trp_meroe_axemen", 15, 15), ("trp_meroe_guard", 10, 10)]), #70
+    [("trp_meroe_archers", 30, 30), ("trp_meroe_infantry", 15, 15), ("trp_meroe_axemen", 15, 15), ("trp_meroe_guard", 10, 10)]), #70
 ("mercenary_egyptian", "Egyptian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_egyptian_archers", 20, 20), ("trp_egyptian_infantry_heavy", 20, 20), ("trp_egyptian_infantry_light", 20, 20), ("trp_egyptian_officer", 1, 1), ("trp_egyptian_hornman", 1, 1), ("trp_egyptian_standard_bearer", 1, 1)]), #60
+    [("trp_egyptian_archers", 20, 20), ("trp_egyptian_infantry_heavy", 20, 20), ("trp_egyptian_infantry_light", 20, 20), ("trp_egyptian_officer", 1, 1), ("trp_egyptian_hornman", 1, 1), ("trp_egyptian_standard_bearer", 1, 1)]), #60
 ("mercenary_arab", "Arabian Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_arab_noble_archers", 30, 30), ("trp_arab_spearmen", 30, 30)]), #60
+    [("trp_arab_noble_archers", 30, 30), ("trp_arab_spearmen", 30, 30)]), #60
 ("mercenary_arab_cav", "Arabian Cavalry Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_desert_bandit", 30, 30), ("trp_arab_noble_cav", 20, 20),]), #60
+    [("trp_desert_bandit", 30, 30), ("trp_arab_noble_cav", 20, 20),]), #60
 ("mercenary_palmyra", "Palmyrean Mercenaries", 0, 0, fac_commoners, 0,
-[("trp_palmyra_infantry", 40, 40), ("trp_palmyra_cataphract", 20, 20),]), #60
+    [("trp_palmyra_infantry", 40, 40), ("trp_palmyra_cataphract", 20, 20),]), #60
 ("mercenary_caucasia", "North Caucasian Raiders", icon_peasant|carries_goods(30), 0, fac_commoners, 0,
-[(trp_georgian_noble_archer, 40, 40), (trp_georgian_light_archer, 20, 20),]),
+    [(trp_georgian_noble_archer, 40, 40), (trp_georgian_light_archer, 20, 20),]),
 ("mercenary_dahae", "Saka Raiders", icon_peasant|carries_goods(30), 0, fac_commoners, 0,
-[(trp_saka_horse_archer, 35, 35), (trp_saka_heavy_cavalry, 25, 25),]),
+    [(trp_saka_horse_archer, 35, 35), (trp_saka_heavy_cavalry, 25, 25),]),
 ("mercenary_saka_amazon", "Saka Amazons", icon_peasant|carries_goods(30), 0, fac_commoners, 0,
-[(trp_saka_amazon, 50, 50)]),
+    [(trp_saka_amazon, 50, 50)]),
 
 ("custom_infantry_retinue", "Infantry retinue (custom)", icon_peasant, 0, fac_commoners, aggressiveness_0|courage_15,
-[(trp_custom_standard_bearer, 1, 1), (trp_custom_hornman, 1, 1), (trp_custom_infantry, 80, 80)]),
+    [(trp_custom_standard_bearer, 1, 1), (trp_custom_hornman, 1, 1), (trp_custom_infantry, 80, 80)]),
 ("custom_cavalry_retinue", "Cavalry retinue (custom)", icon_peasant, 0, fac_commoners, aggressiveness_0|courage_15,
-[(trp_custom_standard_bearer_cav, 1, 1), (trp_custom_skirmisher_cav, 30, 30), (trp_custom_cav_barb, 30, 30)]),
+    [(trp_custom_standard_bearer_cav, 1, 1), (trp_custom_skirmisher_cav, 30, 30), (trp_custom_cav_barb, 30, 30)]),
 ("custom_skirmisher_retinue", "Skirmisher retinue (custom)", icon_peasant, 0, fac_commoners, aggressiveness_0|courage_15,
-[(trp_custom_standard_bearer_skirmisher, 1, 1), (trp_custom_hornman_skirmisher, 1, 1), (trp_custom_skirmisher, 40, 40), (trp_custom_archer, 40, 40)]),
+    [(trp_custom_standard_bearer_skirmisher, 1, 1), (trp_custom_hornman_skirmisher, 1, 1), (trp_custom_skirmisher, 40, 40), (trp_custom_archer, 40, 40)]),
 
 ##town watch templates
 ("culture_1_town_watch", "Dacian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_dacian_light_spearman, 25, 25), (trp_dacian_light_swordman, 15, 15), (trp_dacian_skirmishers, 10, 10), (trp_dacian_archers, 25, 25)]), #75
+    [(trp_dacian_light_spearman, 25, 25), (trp_dacian_light_swordman, 15, 15), (trp_dacian_skirmishers, 10, 10), (trp_dacian_archers, 25, 25)]), #75
 ("culture_2_town_watch", "Celtic Townwatch", 0, 0, fac_commoners, 0,
-[(trp_celtic_light_clubman, 25, 25), (trp_celtic_light_spearman, 15, 15), (trp_celtic_skirmisher, 10, 10), (trp_celtic_archer, 25, 25)]), #75
+    [(trp_celtic_light_clubman, 25, 25), (trp_celtic_light_spearman, 15, 15), (trp_celtic_skirmisher, 10, 10), (trp_celtic_archer, 25, 25)]), #75
 ("culture_2_1_town_watch", "Caledonian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_caledonian_light_clubman, 15, 15), (trp_caledonian_light_spearman, 25, 25), (trp_caledonian_skirmisher, 10, 10), (trp_caledonian_archer, 25, 25)]),
+    [(trp_caledonian_light_clubman, 15, 15), (trp_caledonian_light_spearman, 25, 25), (trp_caledonian_skirmisher, 10, 10), (trp_caledonian_archer, 25, 25)]),
 ("culture_3_town_watch", "Sarmatian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_sarmatian_light_spearman, 30, 30), (trp_sarmatian_archers, 35, 35)]), #60
+    [(trp_sarmatian_light_spearman, 30, 30), (trp_sarmatian_archers, 35, 35)]), #60
 ("culture_4_town_watch", "Germanic Townwatch", 0, 0, fac_commoners, 0,
-[(trp_germanic_light_clubman, 25, 25), (trp_germanic_light_spearman, 15, 15), (trp_germanic_archer, 15, 15), (trp_germanic_skirmisher, 10, 10), (trp_germanic_slinger, 10, 10)]),
+    [(trp_germanic_light_clubman, 25, 25), (trp_germanic_light_spearman, 15, 15), (trp_germanic_archer, 15, 15), (trp_germanic_skirmisher, 10, 10), (trp_germanic_slinger, 10, 10)]),
 ("culture_5_town_watch", "Caucasian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_armenian_horsearcher, 15, 15), (trp_armenian_skrimisher, 10, 10), (trp_armenian_spear_levy, 25, 25), (trp_armenian_light_axeman, 15, 15), (trp_armenian_slinger, 10, 10)]),
+    [(trp_armenian_horsearcher, 15, 15), (trp_armenian_skrimisher, 10, 10), (trp_armenian_spear_levy, 25, 25), (trp_armenian_light_axeman, 15, 15), (trp_armenian_slinger, 10, 10)]),
 ("culture_6_town_watch", "Persian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_eastern_skrimisher, 15, 15), (trp_eastern_light_archer, 20, 20), (trp_eastern_light_axeman, 25, 25), (trp_eastern_slinger, 15, 15),]),
+    [(trp_eastern_skrimisher, 15, 15), (trp_eastern_light_archer, 20, 20), (trp_eastern_light_axeman, 25, 25), (trp_eastern_slinger, 15, 15),]),
 ("culture_7_town_watch", "Vigilia", 0, 0, fac_commoners, 0,
-[(trp_aux_vigiles_centurio, 2, 2), (trp_vigilia, 40, 40), (trp_aux_archer, 25, 25), (trp_aux_inf, 5, 5), (trp_ballistarii, 5, 5)]),
+    [(trp_aux_vigiles_centurio, 2, 2), (trp_vigilia, 40, 40), (trp_aux_archer, 25, 25), (trp_aux_inf, 5, 5), (trp_ballistarii, 5, 5)]),
 ("culture_8_town_watch", "Judean Townwatch", 0, 0, fac_commoners, 0,
-[(trp_judean_light_spearman, 25, 25), (trp_judean_light_clubman, 25, 25), (trp_judean_slinger, 15, 15), (trp_judean_archer, 10, 10),]),
+    [(trp_judean_light_spearman, 25, 25), (trp_judean_light_clubman, 25, 25), (trp_judean_slinger, 15, 15), (trp_judean_archer, 10, 10),]),
 ("culture_9_town_watch", "Bosporan Townwatch", 0, 0, fac_commoners, 0,
-[(trp_sarmatian_archers, 15, 15), (trp_bosporan_light_spearman, 45, 45), (trp_bosporan_archer, 15, 15)]),
+    [(trp_sarmatian_archers, 15, 15), (trp_bosporan_light_spearman, 45, 45), (trp_bosporan_archer, 15, 15)]),
 ("culture_10_town_watch", "Arabian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_arab_noble_cav, 20, 20), (trp_desert_bandit, 45, 45)]),
+    [(trp_arab_noble_cav, 20, 20), (trp_desert_bandit, 45, 45)]),
 ("culture_11_town_watch", "Berber Townwatch", 0, 0, fac_commoners, 0,
-[(trp_gaetuli_noble_horseman_merc, 20, 20), (trp_gaetuli_horseman_merc, 45, 45)]),
+    [(trp_gaetuli_noble_horseman_merc, 20, 20), (trp_gaetuli_horseman_merc, 45, 45)]),
 ("culture_12_town_watch", "Garamantian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_garamantian_noble_horseman_merc, 20, 20), (trp_garamantian_horseman_merc, 45, 45)]),
+    [(trp_garamantian_noble_horseman_merc, 20, 20), (trp_garamantian_horseman_merc, 45, 45)]),
 ("culture_13_town_watch", "Nubian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_meroe_archers, 20, 20), (trp_meroe_infantry, 45, 45)]),
+    [(trp_meroe_archers, 20, 20), (trp_meroe_infantry, 45, 45)]),
 ("culture_14_town_watch", "Saka Townwatch", 0, 0, fac_commoners, 0,
-[(trp_saka_heavy_cavalry, 20, 20), (trp_saka_horse_archer, 45, 45)]),
+    [(trp_saka_heavy_cavalry, 20, 20), (trp_saka_horse_archer, 45, 45)]),
 
 ("culture_15_town_watch", "Syrian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_syrian_archer, 10, 10), (trp_syrian_spearman, 40, 40), (trp_syrian_horsearcher, 20, 20)]),
+    [(trp_syrian_archer, 10, 10), (trp_syrian_spearman, 40, 40), (trp_syrian_horsearcher, 20, 20)]),
 
 ("culture_16_town_watch", "Egyptian Townwatch", 0, 0, fac_commoners, 0,
-[(trp_egyptian_archers, 25, 25), (trp_egyptian_infantry_heavy, 25, 25), (trp_egyptian_infantry_light, 30, 30), ("trp_egyptian_officer", 2, 2)]),
+    [(trp_egyptian_archers, 25, 25), (trp_egyptian_infantry_heavy, 25, 25), (trp_egyptian_infantry_light, 30, 30), ("trp_egyptian_officer", 2, 2)]),
 
 ("culture_17_town_watch", "Greek Townwatch", 0, 0, fac_commoners, 0,
-[(trp_aux_vigiles_centurio, 2, 2), (trp_vigilia, 40, 40), (trp_aux_archer, 25, 25), (trp_aux_inf, 5, 5), (trp_ballistarii, 5, 5)]),
+    [(trp_aux_vigiles_centurio, 2, 2), (trp_vigilia, 40, 40), (trp_aux_archer, 25, 25), (trp_aux_inf, 5, 5), (trp_ballistarii, 5, 5)]),
 
 #special for batavans
 ("culture_4_1_town_watch", "Batavan Townwatch", 0, 0, fac_commoners, 0,
-[(trp_germanic_light_clubman, 25, 25), (trp_germanic_light_spearman, 25, 25), (trp_aux_archer_batavorum, 25, 25)]),
+    [(trp_germanic_light_clubman, 25, 25), (trp_germanic_light_spearman, 25, 25), (trp_aux_archer_batavorum, 25, 25)]),
 
 # Reinforcements
 ("kingdom_1_reinforcements_a", "Dacian Levies", 0, 0, fac_commoners, 0,
-[(trp_dacian_light_spearman, 25, 25), (trp_dacian_light_swordman, 25, 25), (trp_dacian_skirmishers, 25, 25), (trp_dacian_hornman, 1, 1), (trp_dacian_standard_bearer, 1, 1)]), #75
+    [(trp_dacian_light_spearman, 25, 25), (trp_dacian_light_swordman, 25, 25), (trp_dacian_skirmishers, 25, 25), (trp_dacian_hornman, 1, 1), (trp_dacian_standard_bearer, 1, 1)]), #75
 ("kingdom_1_reinforcements_b", "Dacian Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_dacian_flaxman, 15, 15), (trp_dacian_flaxman_heavy, 15, 15), (trp_dacian_archers, 15, 15), (trp_dacian_heavy_inf, 15, 15), (trp_dacian_noble_inf, 15, 15), (trp_dacian_hornman, 1, 1), (trp_dacian_standard_bearer, 1, 1)]), #76
+    [(trp_dacian_flaxman, 15, 15), (trp_dacian_flaxman_heavy, 15, 15), (trp_dacian_archers, 15, 15), (trp_dacian_heavy_inf, 15, 15), (trp_dacian_noble_inf, 15, 15), (trp_dacian_hornman, 1, 1), (trp_dacian_standard_bearer, 1, 1)]), #76
 ("kingdom_1_reinforcements_c", "Dacian Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_dacian_noble_cav, 25, 25), (trp_dacian_noble_inf, 25, 25), (trp_dacian_hornman, 1, 1), (trp_dacian_standard_bearer, 1, 1)]), #51
+    [(trp_dacian_noble_cav, 25, 25), (trp_dacian_noble_inf, 25, 25), (trp_dacian_hornman, 1, 1), (trp_dacian_standard_bearer, 1, 1)]), #51
 
 ("kingdom_2_reinforcements_a", "Celtic Levies", 0, 0, fac_commoners, 0,
-[(trp_celtic_light_clubman, 25, 25), (trp_celtic_light_spearman, 25, 25), (trp_celtic_skirmisher, 25, 25), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]), #75
+    [(trp_celtic_light_clubman, 25, 25), (trp_celtic_light_spearman, 25, 25), (trp_celtic_skirmisher, 25, 25), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]), #75
 ("kingdom_2_reinforcements_b", "Celtic Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_celtic_archer, 25, 25), (trp_celtic_naked_swordman, 30, 30), (trp_celtic_noble_swords, 20, 20), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]), #76
+    [(trp_celtic_archer, 25, 25), (trp_celtic_naked_swordman, 30, 30), (trp_celtic_noble_swords, 20, 20), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]), #76
 ("kingdom_2_reinforcements_c", "Celtic Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_celtic_horseman, 25, 25), (trp_celtic_noble_swords, 25, 25), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]), #51
+    [(trp_celtic_horseman, 25, 25), (trp_celtic_noble_swords, 25, 25), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]), #51
 
 ("kingdom_2_1_reinforcements_a", "Caledonian Levies", 0, 0, fac_commoners, 0,
-[(trp_caledonian_light_clubman, 25, 25), (trp_caledonian_light_spearman, 25, 25), (trp_caledonian_skirmisher, 25, 25), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]),
+    [(trp_caledonian_light_clubman, 25, 25), (trp_caledonian_light_spearman, 25, 25), (trp_caledonian_skirmisher, 25, 25), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]),
 ("kingdom_2_1_reinforcements_b", "Caledonian Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_caledonian_archer, 25, 25), (trp_caledonian_naked_swordman, 30, 30), (trp_caledonian_noble_swords, 20, 20), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]),
+    [(trp_caledonian_archer, 25, 25), (trp_caledonian_naked_swordman, 30, 30), (trp_caledonian_noble_swords, 20, 20), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]),
 ("kingdom_2_1_reinforcements_c", "Caledonian Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_caledonian_horseman, 25, 25), (trp_caledonian_noble_swords, 25, 25), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]),
+    [(trp_caledonian_horseman, 25, 25), (trp_caledonian_noble_swords, 25, 25), (trp_celtic_hornman, 1, 1), (trp_celtic_standard_bearer, 1, 1)]),
 
 ("kingdom_3_reinforcements_a", "Sarmatian Levies", 0, 0, fac_commoners, 0,
-[(trp_sarmatian_light_spearman, 35, 35), (trp_sarmatian_archers, 30, 30)]), #60
+    [(trp_sarmatian_light_spearman, 35, 35), (trp_sarmatian_archers, 30, 30)]), #60
 ("kingdom_3_reinforcements_b", "Sarmatian Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_sarmatian_light_horsearcher, 20, 20), (trp_sarmatian_light_horseman, 20, 20), (trp_sarmatian_heavy_horsearcher, 10, 10)]), #50
+    [(trp_sarmatian_light_horsearcher, 20, 20), (trp_sarmatian_light_horseman, 20, 20), (trp_sarmatian_heavy_horsearcher, 10, 10)]), #50
 ("kingdom_3_reinforcements_c", "Sarmatian Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_sarmatian_heavy_horseman, 20, 20), (trp_sarmatian_noble_horseman, 20, 20), (trp_sarmatian_heavy_horsearcher, 5, 5)]), #45
+    [(trp_sarmatian_heavy_horseman, 20, 20), (trp_sarmatian_noble_horseman, 20, 20), (trp_sarmatian_heavy_horsearcher, 5, 5)]), #45
 
 ("kingdom_4_reinforcements_a", "Germanic Levies", 0, 0, fac_commoners, 0,
-[(trp_germanic_light_clubman, 25, 25), (trp_germanic_light_spearman, 25, 25), (trp_germanic_skirmisher, 15, 15), (trp_germanic_slinger, 10, 10), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
+    [(trp_germanic_light_clubman, 25, 25), (trp_germanic_light_spearman, 25, 25), (trp_germanic_skirmisher, 15, 15), (trp_germanic_slinger, 10, 10), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
 ("kingdom_4_reinforcements_b", "Germanic Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_germanic_berserker, 10, 10), (trp_germanic_archer, 20, 20), (trp_germanic_cavalry, 15, 15), (trp_germanic_noble_swordsman, 15, 15), (trp_germanic_noble_spearman, 15, 15), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
+    [(trp_germanic_berserker, 10, 10), (trp_germanic_archer, 20, 20), (trp_germanic_cavalry, 15, 15), (trp_germanic_noble_swordsman, 15, 15), (trp_germanic_noble_spearman, 15, 15), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
 ("kingdom_4_1_reinforcements_b", "East-Germanic Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_slavic_vetran, 15, 15), (trp_germanic_berserker, 10, 10), (trp_germanic_archer, 20, 20), (trp_slavic_skirmisher, 15, 15), (trp_germanic_noble_spearman, 15, 15), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
+    [(trp_slavic_vetran, 15, 15), (trp_germanic_berserker, 10, 10), (trp_germanic_archer, 20, 20), (trp_slavic_skirmisher, 15, 15), (trp_germanic_noble_spearman, 15, 15), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
 ("kingdom_4_reinforcements_c", "West-Germanic Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_germanic_noble_swordsman, 25, 25), (trp_germanic_noble_spearman, 25, 25), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
+    [(trp_germanic_noble_swordsman, 25, 25), (trp_germanic_noble_spearman, 25, 25), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
 
 ("kingdom_5_reinforcements_a", "Caucasian Levies", 0, 0, fac_commoners, 0,
-[(trp_armenian_skrimisher, 15, 15), (trp_armenian_spear_levy, 25, 25), (trp_armenian_light_axeman, 25, 25), (trp_armenian_slinger, 10, 10), (trp_caucasian_hornman, 1, 1), (trp_caucasian_standard_bearer, 1, 1)]),
+    [(trp_armenian_skrimisher, 15, 15), (trp_armenian_spear_levy, 25, 25), (trp_armenian_light_axeman, 25, 25), (trp_armenian_slinger, 10, 10), (trp_caucasian_hornman, 1, 1), (trp_caucasian_standard_bearer, 1, 1)]),
 ("kingdom_5_reinforcements_b", "Armenian Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_armenian_heavy_inf, 25, 25), (trp_armenian_medium_horseman, 25, 25), (trp_armenian_heavy_maceman, 25, 25), (trp_armenian_hornman, 1, 1), (trp_armenian_standard_bearer, 1, 1)]),
+    [(trp_armenian_heavy_inf, 25, 25), (trp_armenian_medium_horseman, 25, 25), (trp_armenian_heavy_maceman, 25, 25), (trp_armenian_hornman, 1, 1), (trp_armenian_standard_bearer, 1, 1)]),
 ("kingdom_5_reinforcements_c", "Armenian Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_armenian_cataphract, 15, 15), (trp_armenian_horsearcher, 15, 15), (trp_armenian_elite_infantry, 20, 20), (trp_armenian_hornman, 1, 1), (trp_armenian_standard_bearer, 1, 1)]),
+    [(trp_armenian_cataphract, 15, 15), (trp_armenian_horsearcher, 15, 15), (trp_armenian_elite_infantry, 20, 20), (trp_armenian_hornman, 1, 1), (trp_armenian_standard_bearer, 1, 1)]),
 
 ("kingdom_5_1_reinforcements_b", "Caucasian Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_caucasian_heavy_spearman, 45, 45), (trp_armenian_heavy_maceman, 30, 30), (trp_caucasian_hornman, 1, 1), (trp_caucasian_standard_bearer, 1, 1)]),
+    [(trp_caucasian_heavy_spearman, 45, 45), (trp_armenian_heavy_maceman, 30, 30), (trp_caucasian_hornman, 1, 1), (trp_caucasian_standard_bearer, 1, 1)]),
 ("kingdom_5_1_reinforcements_c", "Caucasian Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_caucasian_medium_horsearcher, 25, 25), (trp_caucasian_cataphract, 26, 26),]),
+    [(trp_caucasian_medium_horsearcher, 25, 25), (trp_caucasian_cataphract, 26, 26),]),
 
 ("kingdom_6_reinforcements_a", "Persian Levies", 0, 0, fac_commoners, 0,
-[(trp_eastern_skrimisher, 15, 15), (trp_eastern_light_archer, 20, 20), (trp_eastern_light_axeman, 25, 25), (trp_eastern_slinger, 15, 15), (trp_parthian_hornman, 1, 1), (trp_parthian_standard_bearer, 1, 1)]),
+    [(trp_eastern_skrimisher, 15, 15), (trp_eastern_light_archer, 20, 20), (trp_eastern_light_axeman, 25, 25), (trp_eastern_slinger, 15, 15), (trp_parthian_hornman, 1, 1), (trp_parthian_standard_bearer, 1, 1)]),
 ("kingdom_6_reinforcements_b", "Parthian Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_eastern_heavy_spearman, 15, 15), (trp_eastern_heavy_inf, 20, 20), (trp_eastern_horsearcher, 20, 20), (trp_parthian_hornman, 1, 1), (trp_eastern_elite_infantry, 10, 10), (trp_eastern_medium_horseman, 10, 10)]),
+    [(trp_eastern_heavy_spearman, 15, 15), (trp_eastern_heavy_inf, 20, 20), (trp_eastern_horsearcher, 20, 20), (trp_parthian_hornman, 1, 1), (trp_eastern_elite_infantry, 10, 10), (trp_eastern_medium_horseman, 10, 10)]),
 ("kingdom_6_reinforcements_c", "Parthian Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_eastern_cataphract, 26, 26), (trp_eastern_medium_horseman, 10, 10), (trp_eastern_horsearcher, 15, 15),]),
+    [(trp_eastern_cataphract, 26, 26), (trp_eastern_medium_horseman, 10, 10), (trp_eastern_horsearcher, 15, 15),]),
 
 ("kingdom_7_reinforcements_a", "Turmae Auxiliarum", 0, 0, fac_commoners, 0,
-[(trp_aux_cav_decurio, 1, 1), (trp_aux_cav, 25, 25),]),
+    [(trp_aux_cav_decurio, 1, 1), (trp_aux_cav, 25, 25),]),
 ("kingdom_7_reinforcements_b", "Cohors Vigiliarum", 0, 0, fac_commoners, 0,
-[(trp_aux_vigiles_centurio, 1, 1), (trp_aux_archer, 20, 20), (trp_vigilia, 40, 40)]),
+    [(trp_aux_vigiles_centurio, 1, 1), (trp_aux_archer, 20, 20), (trp_vigilia, 40, 40)]),
 ("kingdom_7_reinforcements_c", "Manipulus Auxiliarum", 0, 0, fac_commoners, 0,
-[(trp_aux_vigiles_centurio, 1, 1), (trp_aux_archer, 25, 25), (trp_aux_inf, 50, 50)]),
+    [(trp_aux_vigiles_centurio, 1, 1), (trp_aux_archer, 25, 25), (trp_aux_inf, 50, 50)]),
 
 ("kingdom_8_reinforcements_a", "Judean Levies", 0, 0, fac_commoners, 0,
-[(trp_judean_light_spearman, 25, 25), (trp_judean_light_clubman, 25, 25), (trp_judean_slinger, 15, 15), (trp_judean_rebel, 10, 10), (trp_judean_hornman, 1, 1), (trp_judean_standard_bearer, 1, 1)]),
+    [(trp_judean_light_spearman, 25, 25), (trp_judean_light_clubman, 25, 25), (trp_judean_slinger, 15, 15), (trp_judean_rebel, 10, 10), (trp_judean_hornman, 1, 1), (trp_judean_standard_bearer, 1, 1)]),
 ("kingdom_8_reinforcements_b", "Judean Retinue", 0, 0, fac_commoners, 0,
-[(trp_judean_elite, 35, 35), (trp_judean_archer, 20, 20), (trp_judean_skirmisher, 20, 20), (trp_judean_hornman, 1, 1), (trp_judean_standard_bearer, 1, 1)]),
+    [(trp_judean_elite, 35, 35), (trp_judean_archer, 20, 20), (trp_judean_skirmisher, 20, 20), (trp_judean_hornman, 1, 1), (trp_judean_standard_bearer, 1, 1)]),
 ("kingdom_8_reinforcements_c", "Judean Guard", 0, 0, fac_commoners, 0,
-[(trp_judean_cav, 10, 10), (trp_judean_hornman, 1, 1), (trp_judean_standard_bearer, 1, 1), (trp_judean_guard, 35, 35), (trp_judean_guard_archer, 25, 25)]),
+    [(trp_judean_cav, 10, 10), (trp_judean_hornman, 1, 1), (trp_judean_standard_bearer, 1, 1), (trp_judean_guard, 35, 35), (trp_judean_guard_archer, 25, 25)]),
 
 ("kingdom_9_reinforcements_a", "Bosphoran Levies", 0, 0, fac_commoners, 0,
-[(trp_sarmatian_light_spearman, 20, 20), (trp_bosporan_light_spearman, 40, 40), (trp_sarmatian_light_horsearcher, 15, 15), (trp_bosporan_hornman, 1, 1), (trp_bosporan_standard_bearer, 1, 1)]),
+    [(trp_sarmatian_light_spearman, 20, 20), (trp_bosporan_light_spearman, 40, 40), (trp_sarmatian_light_horsearcher, 15, 15), (trp_bosporan_hornman, 1, 1), (trp_bosporan_standard_bearer, 1, 1)]),
 ("kingdom_9_reinforcements_b", "Bosphoran Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_bosporan_light_spearman, 10, 10), (trp_bosporan_elite, 40, 40), (trp_bosporan_archer, 25, 25), (trp_bosporan_hornman, 1, 1), (trp_bosporan_standard_bearer, 1, 1)]),
+    [(trp_bosporan_light_spearman, 10, 10), (trp_bosporan_elite, 40, 40), (trp_bosporan_archer, 25, 25), (trp_bosporan_hornman, 1, 1), (trp_bosporan_standard_bearer, 1, 1)]),
 ("kingdom_9_reinforcements_c", "Bosphoran Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_sarmatian_light_horsearcher, 10, 10), (trp_sarmatian_heavy_horseman, 15, 15), (trp_bosporan_cav, 25, 25),]),
+    [(trp_sarmatian_light_horsearcher, 10, 10), (trp_sarmatian_heavy_horseman, 15, 15), (trp_bosporan_cav, 25, 25),]),
 
 ("kingdom_19_reinforcements_a", "Romano-Germanic Levies", 0, 0, fac_commoners, 0,
-[(trp_germanic_light_clubman, 25, 25), (trp_germanic_light_spearman, 25, 25), (trp_germanic_skirmisher, 25, 25), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
+    [(trp_germanic_light_clubman, 25, 25), (trp_germanic_light_spearman, 25, 25), (trp_germanic_skirmisher, 25, 25), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
 ("kingdom_19_reinforcements_b", "Romano-Germanic Cohort", 0, 0, fac_commoners, 0,
-[(trp_aux_inf_batavorum, 30, 30), (trp_germanic_archer, 10, 10), (trp_aux_archer_batavorum, 15, 15), (trp_aux_cav_batavorum, 25, 25), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
+    [(trp_aux_inf_batavorum, 30, 30), (trp_germanic_archer, 10, 10), (trp_aux_archer_batavorum, 15, 15), (trp_aux_cav_batavorum, 25, 25), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
 ("kingdom_19_reinforcements_c", "Romano-Germanic Retinue", 0, 0, fac_commoners, 0,
-[(trp_germanic_noble_spearman, 25, 25), (trp_germanic_noble_swordsman, 25, 25), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
+    [(trp_germanic_noble_spearman, 25, 25), (trp_germanic_noble_swordsman, 25, 25), (trp_germanic_hornman, 1, 1), (trp_germanic_standard_bearer, 1, 1)]),
 
 ("kingdom_23_reinforcements_a", "Syrian Levies", 0, 0, fac_commoners, 0,
-[(trp_syrian_spearman, 55, 55), (trp_syrian_archer, 30, 30), (trp_syrian_standard_bearer, 1, 1), (trp_syrian_hornman, 1, 1)]),
+    [(trp_syrian_spearman, 55, 55), (trp_syrian_archer, 30, 30), (trp_syrian_standard_bearer, 1, 1), (trp_syrian_hornman, 1, 1)]),
 ("kingdom_23_reinforcements_b", "Syrian Lordly Retinue", 0, 0, fac_commoners, 0,
-[(trp_syrian_horsearcher, 50, 50), (trp_syrian_horseman, 20, 20)]),
+    [(trp_syrian_horsearcher, 50, 50), (trp_syrian_horseman, 20, 20)]),
 ("kingdom_23_reinforcements_c", "Syrian Royal Retinue", 0, 0, fac_commoners, 0,
-[(trp_syrian_heavy_cav, 50, 50), (trp_syrian_horsearcher, 25, 25)]),
+    [(trp_syrian_heavy_cav, 50, 50), (trp_syrian_horsearcher, 25, 25)]),
 
 ("kingdom_10_reinforcements_a", "Berber Levies", 0, 0, fac_commoners, 0,
-[(trp_gaetulian_skirmisher, 25, 25), (trp_gaetulian_archer, 20, 20), (trp_gaetulian_noble_spearman, 25, 25), (trp_gaetulian_standard_bearer, 1, 1), (trp_gaetulian_hornman, 1, 1)]),
+    [(trp_gaetulian_skirmisher, 25, 25), (trp_gaetulian_archer, 20, 20), (trp_gaetulian_noble_spearman, 25, 25), (trp_gaetulian_standard_bearer, 1, 1), (trp_gaetulian_hornman, 1, 1)]),
 ("kingdom_10_reinforcements_b", "Berber Retinue", 0, 0, fac_commoners, 0,
-[(trp_gaetulian_noble_spearman, 35, 35), (trp_gaetulian_archer, 20, 20), (trp_gaetulian_skirmisher_cav, 20, 20), (trp_gaetulian_standard_bearer, 1, 1), (trp_gaetulian_hornman, 1, 1)]),
+    [(trp_gaetulian_noble_spearman, 35, 35), (trp_gaetulian_archer, 20, 20), (trp_gaetulian_skirmisher_cav, 20, 20), (trp_gaetulian_standard_bearer, 1, 1), (trp_gaetulian_hornman, 1, 1)]),
 ("kingdom_10_reinforcements_c", "Berber Guard", 0, 0, fac_commoners, 0,
-[(trp_gaetulian_noble_cav, 25, 25), (trp_gaetulian_skirmisher_cav, 35, 35)]),
+    [(trp_gaetulian_noble_cav, 25, 25), (trp_gaetulian_skirmisher_cav, 35, 35)]),
 
 ("kingdom_11_reinforcements_a", "Garamantian Levies", 0, 0, fac_commoners, 0,
-[(trp_garamantian_skirmisher, 25, 25), (trp_garamantian_archer, 20, 20), (trp_garamantian_noble_spearman, 25, 25), (trp_garamantian_standard_bearer, 1, 1), (trp_garamantian_hornman, 1, 1)]),
+    [(trp_garamantian_skirmisher, 25, 25), (trp_garamantian_archer, 20, 20), (trp_garamantian_noble_spearman, 25, 25), (trp_garamantian_standard_bearer, 1, 1), (trp_garamantian_hornman, 1, 1)]),
 ("kingdom_11_reinforcements_b", "Garamantian Retinue", 0, 0, fac_commoners, 0,
-[(trp_garamantian_noble_spearman, 35, 35), (trp_garamantian_archer, 20, 20), (trp_garamantian_skirmisher_cav, 20, 20), (trp_garamantian_standard_bearer, 1, 1), (trp_garamantian_hornman, 1, 1)]),
+    [(trp_garamantian_noble_spearman, 35, 35), (trp_garamantian_archer, 20, 20), (trp_garamantian_skirmisher_cav, 20, 20), (trp_garamantian_standard_bearer, 1, 1), (trp_garamantian_hornman, 1, 1)]),
 ("kingdom_11_reinforcements_c", "Garamantian Guard", 0, 0, fac_commoners, 0,
-[(trp_garamantian_noble_cav, 25, 25), (trp_garamantian_skirmisher_cav, 35, 35)]),
+    [(trp_garamantian_noble_cav, 25, 25), (trp_garamantian_skirmisher_cav, 35, 35)]),
 
 ("steppe_bandit_lair", "Alan Camp", icon_map_bandit_lair|carries_goods(20)|pf_is_static|pf_hide_defenders, 0, fac_alans, bandit_personality, [(trp_alannic_raider, 30, 90)]),
 ("taiga_bandit_lair", "Illyrian Lair", icon_map_bandit_lair|carries_goods(20)|pf_is_static|pf_hide_defenders, 0, fac_illyrian_bandits, bandit_personality, [(trp_illyrian_rebell, 30, 90)]),
@@ -417,130 +417,130 @@ party_templates = [
 
 #first cohort
 ("legio_xxii_primigenia_staff", "Cohors Prima Legio I Adjuterix", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xxii_primigenia, 160, 160), (trp_aquilifer_xxii, 1, 1), (trp_vexilarius_xxii, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_xxii_primigenia, 160, 160), (trp_aquilifer_xxii, 1, 1), (trp_vexilarius_xxii, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_iii_augusta_staff", "Cohors Prima Legio III Augusta ", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_iii_augusta, 160, 160), (trp_aquilifer_iii, 1, 1), (trp_vexilarius_iii, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_iii_augusta, 160, 160), (trp_aquilifer_iii, 1, 1), (trp_vexilarius_iii, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_v_alaudae_staff", "Cohors Prima Legio V Alaudae", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_v_alaudae, 160, 160), (trp_aquilifer_v_alaudae, 1, 1), (trp_vexilarius_v_alaudae, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_v_alaudae, 160, 160), (trp_aquilifer_v_alaudae, 1, 1), (trp_vexilarius_v_alaudae, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_xxi_rapax__staff", "Cohors Prima Legio XXI Rapax", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xxi_rapax, 160, 160), (trp_aquilifer_xxi, 1, 1), (trp_vexilarius_xxi, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_xxi_rapax, 160, 160), (trp_aquilifer_xxi, 1, 1), (trp_vexilarius_xxi, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_xx_valeria_victrix_staff", "Cohors Prima Legio XX Valeria Victrix", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xx_valeria_victrix, 160, 160), (trp_aquilifer_xx, 1, 1), (trp_vexilarius_vi_vict, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_xx_valeria_victrix, 160, 160), (trp_aquilifer_xx, 1, 1), (trp_vexilarius_vi_vict, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_vi_victrix_staff", "Cohors Prima Legio VI Victrix", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_vi_victrix, 160, 160), (trp_aquilifer_vi_vict, 1, 1), (trp_vexilarius_vi_vict, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_vi_victrix, 160, 160), (trp_aquilifer_vi_vict, 1, 1), (trp_vexilarius_vi_vict, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_xi_claudia_staff", "Cohors Prima Legio XI Claudia", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xi_claudia, 160, 160), (trp_aquilifer_xi, 1, 1), (trp_vexilarius_xi, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_xi_claudia, 160, 160), (trp_aquilifer_xi, 1, 1), (trp_vexilarius_xi, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_xiii_gemina_staff", "Cohors Prima Legio XIII Gemina", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xiii_gemina, 160, 160), (trp_aquilifer_xiii, 1, 1), (trp_vexilarius_xi, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_xiii_gemina, 160, 160), (trp_aquilifer_xiii, 1, 1), (trp_vexilarius_xi, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_v_macedonia_staff", "Cohors Prima Legio V Macedonica", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_v_macedonia, 160, 160), (trp_aquilifer_v_mac, 1, 1), (trp_vexilarius_v_mac, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_v_macedonia, 160, 160), (trp_aquilifer_v_mac, 1, 1), (trp_vexilarius_v_mac, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_vi_ferrata_staff", "Cohors Prima Legio VI Ferrata", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_vi_ferrata, 160, 160), (trp_aquilifer_vi_fer, 1, 1), (trp_vexilarius_vi_fer, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_vi_ferrata, 160, 160), (trp_aquilifer_vi_fer, 1, 1), (trp_vexilarius_vi_fer, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_x_fretensis_staff", "Cohors Prima Legio X Fretensis", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_x_fretensis, 160, 160), (trp_aquilifer_x, 1, 1), (trp_vexilarius_x, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_x_fretensis, 160, 160), (trp_aquilifer_x, 1, 1), (trp_vexilarius_x, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("praetoriani_staff", "Cohors Prima Praetoriani", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_praetoriani_milites, 160, 160), (trp_aquilifer_praetoriani, 1, 1), (trp_vexilarius_praetoriani, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_praetoriani_milites, 160, 160), (trp_aquilifer_praetoriani, 1, 1), (trp_vexilarius_praetoriani, 1, 1), (trp_centurio_east, 1, 1), (trp_legatus_legionis, 1, 1), (trp_signifer, 1, 1)]),
 ("player_legion_staff", "Staff", icon_peasant, 0, fac_player_faction, aggressiveness_0|courage_15,
-[(trp_custom_legionary, 160, 160), (trp_custom_aquilifer, 1, 1), (trp_custom_vexilarius, 1, 1), (trp_custom_tribunus, 1, 1), (trp_custom_primus_pilius, 1, 1), (trp_custom_signifer, 1, 1)]),
+    [(trp_custom_legionary, 160, 160), (trp_custom_aquilifer, 1, 1), (trp_custom_vexilarius, 1, 1), (trp_custom_tribunus, 1, 1), (trp_custom_primus_pilius, 1, 1), (trp_custom_signifer, 1, 1)]),
 
 #standard cohort
 ("legio_xxii_primigenia_cohors", "Cohors Legio I Adjuterix", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xxii_primigenia, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1)]), #
+    [(trp_legio_xxii_primigenia, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1)]), #
 ("legio_iii_augusta_cohors", "Cohors Legio III Augusta", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_iii_augusta, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_iii_augusta, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_v_alaudae_cohors", "Cohors Legio V Alaudae", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_v_alaudae, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_legio_v_alaudae, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("legio_xxi_rapax__cohors", "Cohors Legio XXI Rapax", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xxi_rapax, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1)]),
+    [(trp_legio_xxi_rapax, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1)]),
 ("legio_xx_valeria_victrix_cohors", "Cohors Legio XX Valeria Victrix", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xx_valeria_victrix, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_legio_xx_valeria_victrix, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("legio_vi_victrix_cohors", "Cohors Legio VI Victrix", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_vi_victrix, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_legio_vi_victrix, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("legio_xi_claudia_cohors", "Cohors Legio XI Claudia", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xi_claudia, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_legio_xi_claudia, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("legio_xiii_gemina_cohors", "Cohors Legio XIII Gemina", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_xiii_gemina, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_legio_xiii_gemina, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("legio_v_macedonia_cohors", "Cohors Legio V Macedonica", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_v_macedonia, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_legio_v_macedonia, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("legio_vi_ferrata_cohors", "Cohors Legio VI Ferrata", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_vi_ferrata, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_legio_vi_ferrata, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("legio_x_fretensis_cohors", "Cohors Legio X Fretensis", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_legio_x_fretensis, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_legio_x_fretensis, 80, 80), (trp_centurio_west, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("praetoriani_cohors", "Cohors Praetoriani", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_praetoriani_milites, 80, 80), (trp_centurio_preatoriani, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_praetoriani_milites, 80, 80), (trp_centurio_preatoriani, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("player_cohort", "cohort", icon_peasant, 0, fac_player_faction, aggressiveness_0|courage_15,
-[(trp_custom_legionary, 80, 80), (trp_custom_centurio, 1, 1), (trp_custom_signifer, 1, 1), (trp_custom_cornicen, 1, 1)]),
+    [(trp_custom_legionary, 80, 80), (trp_custom_centurio, 1, 1), (trp_custom_signifer, 1, 1), (trp_custom_cornicen, 1, 1)]),
 
 #auxilia##9 inf cohorts
 ("cohors_aux", "Cohors Auxiliarum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_signifer, 1, 1), (trp_cornicen, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf, 80, 80),]),
+    [(trp_aux_signifer, 1, 1), (trp_cornicen, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf, 80, 80),]),
 ("cohors_alp", "Cohors Alporum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_alporum, 80, 80)]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_alporum, 80, 80)]),
 ("cohors_afr", "Cohors Maurorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_maurorum, 80, 80)]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_maurorum, 80, 80)]),
 ("cohors_hisp", "Cohors Hispanorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_hispanorum, 80, 80)]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_hispanorum, 80, 80)]),
 ("cohors_tung", "Cohors Tungrorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_tungrorum, 80, 80)]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_tungrorum, 80, 80)]),
 ("cohors_gal", "Cohors Gallorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_gallorum, 80, 80)]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_gallorum, 80, 80)]),
 ("cohors_bata", "Cohors Batavorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_signifer, 1, 1), (trp_cornicen, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_batavorum, 80, 80)]),
+    [(trp_aux_signifer, 1, 1), (trp_cornicen, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_batavorum, 80, 80)]),
 ("cohors_brit", "Cohors Brittonum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_brittonum, 80, 80)]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_brittonum, 80, 80)]),
 ("cohors_thrac", "Cohors Thracum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_thracum, 80, 80)]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_thracum, 80, 80)]),
 ("cohors_jud", "Cohors Petreorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_petreorum, 80, 80)]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_inf_petreorum, 80, 80)]),
 ## 6 cav alae
 ("ala_batavorum", "Ala Batavorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav_batavorum, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
+    [(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav_batavorum, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
 ("ala_asia", "Ala Commagenorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav_commagenorum, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
+    [(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav_commagenorum, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
 ("ala_gal", "Ala Gallorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav_gallorum, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
+    [(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav_gallorum, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
 ("ala_syr", "Ala Ituraeorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav_ituraeorum, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
+    [(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav_ituraeorum, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
 ("ala_aux", "Ala Auxiliarum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav, 60, 60), (trp_aux_cav_eastern, 60, 60), (trp_aux_cav_decurio, 1, 1),]),
+    [(trp_aux_cav_vexilarius, 5, 5), (trp_aux_cav, 60, 60), (trp_aux_cav_eastern, 60, 60), (trp_aux_cav_decurio, 1, 1),]),
 ("ala_preat", "Ala Praetoriani", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_cav_vexilarius_praetorian, 5, 5), (trp_aux_cav_praetoriani, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
+    [(trp_aux_cav_vexilarius_praetorian, 5, 5), (trp_aux_cav_praetoriani, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
 ("ala_preat_2", "Ala Germani Corporis Custodes", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_cav_vexilarius_praetorian, 5, 5), (trp_aux_cav_praetoriani_2, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
+    [(trp_aux_cav_vexilarius_praetorian, 5, 5), (trp_aux_cav_praetoriani_2, 80, 80), (trp_aux_cav_decurio, 1, 1),]),
 ("player_aux_inf", "infantry", icon_peasant, 0, fac_player_faction, aggressiveness_0|courage_15,
-[(trp_custom_aux_cornicern, 1, 1), (trp_custom_aux_signifer, 1, 1), (trp_custom_aux_centurio, 1, 1), (trp_custom_aux_spear, 40, 40), (trp_custom_aux_miles, 40, 40)]),
+    [(trp_custom_aux_cornicern, 1, 1), (trp_custom_aux_signifer, 1, 1), (trp_custom_aux_centurio, 1, 1), (trp_custom_aux_spear, 40, 40), (trp_custom_aux_miles, 40, 40)]),
 ("player_aux_cav", "cavalry", icon_peasant, 0, fac_player_faction, aggressiveness_0|courage_15,
-[(trp_custom_cav_of, 1, 1), (trp_custom_cav_vex, 5, 5), (trp_custom_cav, 40, 40), (trp_custom_aux_cav, 40, 40)]),
+    [(trp_custom_cav_of, 1, 1), (trp_custom_cav_vex, 5, 5), (trp_custom_cav, 40, 40), (trp_custom_aux_cav, 40, 40)]),
 
 ("praetoriani_archer_cohors", "Cohors Sagittarii Praetoriani", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_archer_praetoriana, 80, 80), (trp_centurio_preatoriani, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
+    [(trp_aux_archer_praetoriana, 80, 80), (trp_centurio_preatoriani, 1, 1), (trp_cornicen, 1, 1), (trp_signifer, 1, 1),]),
 ("engineer_cohort", "Manipulus Ballistarium", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_ballistarii, 25, 25),]),
+    [(trp_ballistarii, 25, 25),]),
 ("engineer_cohort_custom", "Manipulus Ballistarium (custom)", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_custom_balista, 25, 25),]),
+    [(trp_custom_balista, 25, 25),]),
 
 ("cohors_aux_archer", "Cohors Auxiliarum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_signifer, 1, 1), (trp_cornicen, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer, 80, 80),]),
+    [(trp_aux_signifer, 1, 1), (trp_cornicen, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer, 80, 80),]),
 ("cohors_alp_archer", "Cohors Alporum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_alporum, 80, 80),]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_alporum, 80, 80),]),
 ("cohors_afr_archer", "Cohors Maurorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_maurorum, 80, 80),]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_maurorum, 80, 80),]),
 ("cohors_hisp_archer", "Cohors Hispanorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_slinger, 80, 80),]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_slinger, 80, 80),]),
 ("cohors_tung_archer", "Cohors Tungrorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_tungrorum, 80, 80),]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_tungrorum, 80, 80),]),
 ("cohors_gal_archer", "Cohors Gallorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_gallorum, 80, 80),]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_gallorum, 80, 80),]),
 ("cohors_bata_archer", "Cohors Batavorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_aux_signifer, 1, 1), (trp_cornicen, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_batavorum, 80, 80),]),
+    [(trp_aux_signifer, 1, 1), (trp_cornicen, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_batavorum, 80, 80),]),
 ("cohors_brit_archer", "Cohors Brittonum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_brittonum, 80, 80),]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_brittonum, 80, 80),]),
 ("cohors_thrac_archer", "Cohors Thracum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_thracum, 80, 80),]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_thracum, 80, 80),]),
 ("cohors_jud_archer", "Cohors Petreorum", icon_peasant, 0, fac_kingdom_7, soldier_personality,
-[(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_sryrorum, 80, 80),]),
+    [(trp_cornicen, 1, 1), (trp_aux_signifer, 1, 1), (trp_aux_centurio, 1, 1), (trp_aux_archer_sryrorum, 80, 80),]),
 ("player_aux_archer", "infantry", icon_peasant, 0, fac_player_faction, aggressiveness_0|courage_15,
-[(trp_custom_aux_cornicern, 1, 1), (trp_custom_aux_signifer, 1, 1), (trp_custom_aux_centurio, 1, 1), (trp_custom_sagitarius, 80, 80)]),
+    [(trp_custom_aux_cornicern, 1, 1), (trp_custom_aux_signifer, 1, 1), (trp_custom_aux_centurio, 1, 1), (trp_custom_sagitarius, 80, 80)]),
 
 ##rebells begin
 ("germans", "Germanic Revolt", icon_peasant|carries_goods(50)|pf_show_faction, 0, fac_commoners, rebel_personality, [(trp_germanic_noble_swordsman, 250, 350), (trp_germanic_light_clubman, 350, 450), (trp_germanic_light_spearman, 350, 450), (trp_germanic_berserker, 150, 250), (trp_germanic_skirmisher, 200, 300), (trp_germanic_archer, 100, 200)]),

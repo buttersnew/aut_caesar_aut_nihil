@@ -30,11 +30,11 @@ simple_triggers = [
 #1
 # This trigger is deprecated. Use "script_game_event_party_encounter" in module_scripts.py instead
 (ti_on_party_encounter,
-[]),
+    []),
 #2
 # This trigger is deprecated. Use "script_game_event_simulate_battle" in module_scripts.py instead
 (ti_simulate_battle,
-[]),
+    []),
 
 (1, [
     (call_script, "script_execude_debug_message", 3),

@@ -234,6 +234,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_get_army_size_from_slider_value
 # INPUT: arg1 = slider_value
 # OUTPUT: reg0 = army_size
@@ -402,6 +403,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_order_best_besieger_party_to_guard_center:
 # INPUT:
 # param1: defeated_center, param2: winner_faction
@@ -451,6 +453,7 @@ scripts = scripts_hardcoded + [
         (party_set_flags, ":best_party", pf_default_behavior, 1),
     (try_end),
 ]),
+
 # script_get_trade_penalty
 #
 # Input:
@@ -5084,6 +5087,7 @@ scripts = scripts_hardcoded + [
     (str_store_string, s62, "str_morale_reg1"),
     (talk_info_set_line, 1, s62),
 ]),
+
 #NPC companion changes end
 
 #script_update_party_creation_random_limits
@@ -5150,6 +5154,7 @@ scripts = scripts_hardcoded + [
         (display_message, "@{!}DEBUG -- ERROR: More than 15 trade routes are given for {s1}."),
     (try_end),
 ]),
+
 #script_set_sea_trade_route_between_centers
 ("set_sea_trade_route_between_centers", [
     (store_script_param, ":center_no_1", 1),
@@ -6439,25 +6444,25 @@ scripts = scripts_hardcoded + [
 # INPUT:
 # Returns number of player party shares in reg0
 ("calculate_main_party_shares",
-[
-    (assign, ":num_player_party_shares", player_loot_share),
-    # Add shares for player's party
-    (party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
-    (try_for_range, ":i_stack", 1, ":num_stacks"),
-        (party_stack_get_troop_id, ":stack_troop", "p_main_party", ":i_stack"),
-        (try_begin),
-            (neg|troop_is_hero, ":stack_troop"),
-            (party_stack_get_size, ":stack_size", "p_main_party", ":i_stack"),
-            (val_add, ":num_player_party_shares", ":stack_size"),
-        (else_try),
-            (val_add, ":num_player_party_shares", hero_loot_share),
+    [
+        (assign, ":num_player_party_shares", player_loot_share),
+        # Add shares for player's party
+        (party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
+        (try_for_range, ":i_stack", 1, ":num_stacks"),
+            (party_stack_get_troop_id, ":stack_troop", "p_main_party", ":i_stack"),
+            (try_begin),
+                (neg|troop_is_hero, ":stack_troop"),
+                (party_stack_get_size, ":stack_size", "p_main_party", ":i_stack"),
+                (val_add, ":num_player_party_shares", ":stack_size"),
+            (else_try),
+                (val_add, ":num_player_party_shares", hero_loot_share),
+            (try_end),
         (try_end),
-    (try_end),
 
-    (val_mul, ":num_player_party_shares", 2),
-    (val_div, ":num_player_party_shares", 3),
-    (assign, reg0, ":num_player_party_shares"),
-]),
+        (val_mul, ":num_player_party_shares", 2),
+        (val_div, ":num_player_party_shares", 3),
+        (assign, reg0, ":num_player_party_shares"),
+    ]),
 
 #script_party_give_xp_and_gold:
 # INPUT:
@@ -6772,6 +6777,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_party_remove_all_non_hero_companions
 ("party_remove_all_non_hero_companions", [
     (store_script_param_1, ":party"), #Source Party_id
@@ -6783,6 +6789,7 @@ scripts = scripts_hardcoded + [
         (party_remove_members, ":party", ":stack_troop", ":stack_size"),
     (try_end),
 ]),
+
 #script_party_remove_all_prisoners:
 # INPUT:
 # param1: Party-id from which  prisoners will be removed.
@@ -6798,6 +6805,7 @@ scripts = scripts_hardcoded + [
         (party_remove_prisoners, ":party", ":stack_troop", ":stack_size"),
     (try_end),
 ]),
+
 #script_party_add_party_companions:
 # INPUT:
 # param1: Party-id to add the second part
@@ -6817,6 +6825,7 @@ scripts = scripts_hardcoded + [
         (party_wound_members, ":target_party", ":stack_troop", ":num_wounded"),
     (try_end),
 ]),
+
 #script_party_prisoners_add_party_companions:
 # INPUT:
 # param1: Party-id to add the second part
@@ -6846,6 +6855,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_party_prisoners_add_party_prisoners:
 # INPUT:
 # param1: Party-id to add the second part
@@ -6871,6 +6881,7 @@ scripts = scripts_hardcoded + [
         # (party_add_prisoners, ":target_party", ":stack_troop", ":stack_size"),
     (try_end),
 ]),
+
 # script_party_add_party:
 # INPUT:
 # param1: Party-id to add the second part
@@ -6882,6 +6893,7 @@ scripts = scripts_hardcoded + [
     (call_script, "script_party_add_party_companions", ":target_party", ":source_party"),
     (call_script, "script_party_prisoners_add_party_prisoners", ":target_party", ":source_party"),
 ]),
+
 #script_party_copy:
 # INPUT:
 # param1: Party-id to copy the second party
@@ -6893,6 +6905,7 @@ scripts = scripts_hardcoded + [
     (party_clear, ":target_party"),
     (call_script, "script_party_add_party", ":target_party", ":source_party"),
 ]),
+
 #script_clear_party_group:
 # INPUT:
 # param1: Party-id of the root of the group.
@@ -6906,6 +6919,7 @@ scripts = scripts_hardcoded + [
         (call_script, "script_clear_party_group", ":attached_party"),
     (try_end),
 ]),
+
 #script_party_add_wounded_members_as_prisoners:
 # INPUT:
 # param1: Party-id to add the second party
@@ -6925,6 +6939,7 @@ scripts = scripts_hardcoded + [
         (party_add_prisoners, ":target_party", ":stack_troop", ":num_wounded"),
     (try_end),
 ]),
+
 #script_get_nonempty_party_in_group:
 # INPUT:
 # param1: Party-id of the root of the group.
@@ -6945,6 +6960,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_collect_prisoners_from_empty_parties:
 # INPUT:
 # param1: Party-id of the root of the group.
@@ -6970,6 +6986,7 @@ scripts = scripts_hardcoded + [
         (call_script, "script_collect_prisoners_from_empty_parties", ":attached_party", ":collection_party"),
     (try_end),
 ]),
+
 #script_change_party_morale:
 # INPUT: party_no, morale_gained
 # OUTPUT: none
@@ -6991,6 +7008,7 @@ scripts = scripts_hardcoded + [
         (store_sub, reg1, ":new_morale", ":cur_morale"),
     (try_end),
 ]),
+
 # script_change_player_party_morale
 # Input: arg1 = morale difference
 # Output: none
@@ -7565,33 +7583,33 @@ scripts = scripts_hardcoded + [
 # trp_stack_selection_amounts slots (slot 0 = number of stacks, 1 = number of men fit, 2..n = stack sizes (fit))
 # trp_stack_selection_ids slots (2..n = stack troops)
 ("remove_fit_party_member_from_stack_selection",
-[
-    (store_script_param, ":slot_index", 1),
-    (val_add, ":slot_index", 2),
-    (troop_get_slot, ":amount", "trp_stack_selection_amounts", ":slot_index"),
-    (troop_get_slot, ":troop_no", "trp_stack_selection_ids", ":slot_index"),
-    (val_sub, ":amount", 1),
-    (troop_set_slot, "trp_stack_selection_amounts", ":slot_index", ":amount"),
-    (troop_get_slot, ":total_amount", "trp_stack_selection_amounts", 1),
-    (val_sub, ":total_amount", 1),
-    (troop_set_slot, "trp_stack_selection_amounts", 1, ":total_amount"),
-    (try_begin),
-        (le, ":amount", 0),
-        (troop_get_slot, ":num_slots", "trp_stack_selection_amounts", 0),
-        (store_add, ":end_cond", ":num_slots", 2),
-        (store_add, ":begin_cond", ":slot_index", 1),
-        (try_for_range, ":index", ":begin_cond", ":end_cond"),
-            (store_sub, ":prev_index", ":index", 1),
-            (troop_get_slot, ":value", "trp_stack_selection_amounts", ":index"),
-            (troop_set_slot, "trp_stack_selection_amounts", ":prev_index", ":value"),
-            (troop_get_slot, ":value", "trp_stack_selection_ids", ":index"),
-            (troop_set_slot, "trp_stack_selection_ids", ":prev_index", ":value"),
+    [
+        (store_script_param, ":slot_index", 1),
+        (val_add, ":slot_index", 2),
+        (troop_get_slot, ":amount", "trp_stack_selection_amounts", ":slot_index"),
+        (troop_get_slot, ":troop_no", "trp_stack_selection_ids", ":slot_index"),
+        (val_sub, ":amount", 1),
+        (troop_set_slot, "trp_stack_selection_amounts", ":slot_index", ":amount"),
+        (troop_get_slot, ":total_amount", "trp_stack_selection_amounts", 1),
+        (val_sub, ":total_amount", 1),
+        (troop_set_slot, "trp_stack_selection_amounts", 1, ":total_amount"),
+        (try_begin),
+            (le, ":amount", 0),
+            (troop_get_slot, ":num_slots", "trp_stack_selection_amounts", 0),
+            (store_add, ":end_cond", ":num_slots", 2),
+            (store_add, ":begin_cond", ":slot_index", 1),
+            (try_for_range, ":index", ":begin_cond", ":end_cond"),
+                (store_sub, ":prev_index", ":index", 1),
+                (troop_get_slot, ":value", "trp_stack_selection_amounts", ":index"),
+                (troop_set_slot, "trp_stack_selection_amounts", ":prev_index", ":value"),
+                (troop_get_slot, ":value", "trp_stack_selection_ids", ":index"),
+                (troop_set_slot, "trp_stack_selection_ids", ":prev_index", ":value"),
+            (try_end),
+            (val_sub, ":num_slots", 1),
+            (troop_set_slot, "trp_stack_selection_amounts", 0, ":num_slots"),
         (try_end),
-        (val_sub, ":num_slots", 1),
-        (troop_set_slot, "trp_stack_selection_amounts", 0, ":num_slots"),
-    (try_end),
-    (assign, reg0, ":troop_no"),
-]),
+        (assign, reg0, ":troop_no"),
+    ]),
 
 #script_remove_random_fit_party_member_from_stack_selection
 # INPUT:
@@ -7726,13 +7744,13 @@ scripts = scripts_hardcoded + [
 #OUTPUT:
 # none
 ("cf_training_ground_sub_routine_1_for_melee_details",
-[
-    (store_script_param, ":value", 1),
-    (ge, "$temp_3", ":value"),
-    (val_add, ":value", 1),
-    (troop_get_slot, ":troop_id", "trp_stack_selection_ids", ":value"),
-    (str_store_troop_name, s0, ":troop_id"),
-]),
+    [
+        (store_script_param, ":value", 1),
+        (ge, "$temp_3", ":value"),
+        (val_add, ":value", 1),
+        (troop_get_slot, ":troop_id", "trp_stack_selection_ids", ":value"),
+        (str_store_troop_name, s0, ":troop_id"),
+    ]),
 
 #script_training_ground_sub_routine_2_for_melee_details
 # INPUT:
@@ -7858,280 +7876,280 @@ scripts = scripts_hardcoded + [
 #OUTPUT:
 # string register 0.
 ("print_troop_owned_centers_in_numbers_to_s0",
-[
-    (store_script_param_1, ":troop_no"),
-    (str_store_string, s0, "@nothing"),
-    (assign, ":owned_towns", 0),
-    (assign, ":owned_castles", 0),
-    (assign, ":owned_villages", 0),
-    (try_for_range_backwards, ":cur_center", centers_begin, centers_end),
-        (party_slot_eq, ":cur_center", slot_town_lord, ":troop_no"),
-        (try_begin),
-            (party_slot_eq, ":cur_center", slot_party_type, spt_town),
-            (val_add, ":owned_towns", 1),
-        (else_try),
-            (party_slot_eq, ":cur_center", slot_party_type, spt_castle),
-            (val_add, ":owned_castles", 1),
-        (else_try),
-            (val_add, ":owned_villages", 1),
+    [
+        (store_script_param_1, ":troop_no"),
+        (str_store_string, s0, "@nothing"),
+        (assign, ":owned_towns", 0),
+        (assign, ":owned_castles", 0),
+        (assign, ":owned_villages", 0),
+        (try_for_range_backwards, ":cur_center", centers_begin, centers_end),
+            (party_slot_eq, ":cur_center", slot_town_lord, ":troop_no"),
+            (try_begin),
+                (party_slot_eq, ":cur_center", slot_party_type, spt_town),
+                (val_add, ":owned_towns", 1),
+            (else_try),
+                (party_slot_eq, ":cur_center", slot_party_type, spt_castle),
+                (val_add, ":owned_castles", 1),
+            (else_try),
+                (val_add, ":owned_villages", 1),
+            (try_end),
         (try_end),
-    (try_end),
-    (assign, ":num_types", 0),
-    (try_begin),
-        (gt, ":owned_villages", 0),
-        (assign, reg0, ":owned_villages"),
-        (store_sub, reg1, reg0, 1),
-        (str_store_string, s0, "@{reg0} village{reg1?s:}"),
-        (val_add, ":num_types", 1),
-    (try_end),
-    (try_begin),
-        (gt, ":owned_castles", 0),
-        (assign, reg0, ":owned_castles"),
-        (store_sub, reg1, reg0, 1),
+        (assign, ":num_types", 0),
         (try_begin),
-            (eq, ":num_types", 0),
-            (str_store_string, s0, "@{reg0} castle{reg1?s:}"),
-        (else_try),
-            (str_store_string, s0, "@{reg0} castle{reg1?s:} and {s0}"),
+            (gt, ":owned_villages", 0),
+            (assign, reg0, ":owned_villages"),
+            (store_sub, reg1, reg0, 1),
+            (str_store_string, s0, "@{reg0} village{reg1?s:}"),
+            (val_add, ":num_types", 1),
         (try_end),
-        (val_add, ":num_types", 1),
-    (try_end),
-    (try_begin),
-        (gt, ":owned_towns", 0),
-        (assign, reg0, ":owned_towns"),
-        (store_sub, reg1, reg0, 1),
         (try_begin),
-            (eq, ":num_types", 0),
-            (str_store_string, s0, "@{reg0} town{reg1?s:}"),
-        (else_try),
-            (eq, ":num_types", 1),
-            (str_store_string, s0, "@{reg0} town{reg1?s:} and {s0}"),
-        (else_try),
-            (str_store_string, s0, "@{reg0} town{reg1?s:}, {s0}"),
+            (gt, ":owned_castles", 0),
+            (assign, reg0, ":owned_castles"),
+            (store_sub, reg1, reg0, 1),
+            (try_begin),
+                (eq, ":num_types", 0),
+                (str_store_string, s0, "@{reg0} castle{reg1?s:}"),
+            (else_try),
+                (str_store_string, s0, "@{reg0} castle{reg1?s:} and {s0}"),
+            (try_end),
+            (val_add, ":num_types", 1),
         (try_end),
-    (try_end),
-    (store_add, reg0, ":owned_villages", ":owned_castles"),
-    (val_add, reg0, ":owned_towns"),
-]),
+        (try_begin),
+            (gt, ":owned_towns", 0),
+            (assign, reg0, ":owned_towns"),
+            (store_sub, reg1, reg0, 1),
+            (try_begin),
+                (eq, ":num_types", 0),
+                (str_store_string, s0, "@{reg0} town{reg1?s:}"),
+            (else_try),
+                (eq, ":num_types", 1),
+                (str_store_string, s0, "@{reg0} town{reg1?s:} and {s0}"),
+            (else_try),
+                (str_store_string, s0, "@{reg0} town{reg1?s:}, {s0}"),
+            (try_end),
+        (try_end),
+        (store_add, reg0, ":owned_villages", ":owned_castles"),
+        (val_add, reg0, ":owned_towns"),
+    ]),
 
 #script_get_random_melee_training_weapon
 # INPUT: none
 # OUTPUT: reg0 = weapon_1, reg1 = weapon_2
 ("get_random_melee_training_weapon",
-[
-    (assign, ":weapon_1", -1),
-    (assign, ":weapon_2", -1),
-    (store_random_in_range, ":random_no", 0, 3),
-    (try_begin),
-        (eq, ":random_no", 0),
-        (assign, ":weapon_1", "itm_practice_staff"),
-    (else_try),
-        (eq, ":random_no", 1),
-        (assign, ":weapon_1", "itm_practice_sword"),
-        (assign, ":weapon_2", "itm_practice_shield"),
-    (else_try),
-        (assign, ":weapon_1", "itm_heavy_practice_sword"),
-    (try_end),
-    (assign, reg0, ":weapon_1"),
-    (assign, reg1, ":weapon_2"),
-]),
+    [
+        (assign, ":weapon_1", -1),
+        (assign, ":weapon_2", -1),
+        (store_random_in_range, ":random_no", 0, 3),
+        (try_begin),
+            (eq, ":random_no", 0),
+            (assign, ":weapon_1", "itm_practice_staff"),
+        (else_try),
+            (eq, ":random_no", 1),
+            (assign, ":weapon_1", "itm_practice_sword"),
+            (assign, ":weapon_2", "itm_practice_shield"),
+        (else_try),
+            (assign, ":weapon_1", "itm_heavy_practice_sword"),
+        (try_end),
+        (assign, reg0, ":weapon_1"),
+        (assign, reg1, ":weapon_2"),
+    ]),
 
 #script_start_training_at_training_ground
 # INPUT:
 # param1: training_weapon_type, param2: training_param
 ("start_training_at_training_ground",
-[
-    # (val_add, "$g_training_ground_training_count", 1),
-    (store_script_param, ":mission_weapon_type", 1),
-    (store_script_param, ":training_param", 2),
+    [
+        # (val_add, "$g_training_ground_training_count", 1),
+        (store_script_param, ":mission_weapon_type", 1),
+        (store_script_param, ":training_param", 2),
 
-    (set_jump_mission, "mt_training_ground_training"),
-    #SB : increment sparring count
-    (party_get_slot, ":count", "$g_encountered_party", slot_grounds_count),
-    (party_get_slot, ":trainer_troop", "$g_encountered_party", slot_grounds_trainer),
-    (val_add, ":count", 1),
-    (party_set_slot, "$g_encountered_party", slot_grounds_count, ":count"),
+        (set_jump_mission, "mt_training_ground_training"),
+        #SB : increment sparring count
+        (party_get_slot, ":count", "$g_encountered_party", slot_grounds_count),
+        (party_get_slot, ":trainer_troop", "$g_encountered_party", slot_grounds_trainer),
+        (val_add, ":count", 1),
+        (party_set_slot, "$g_encountered_party", slot_grounds_count, ":count"),
 
-    (assign, ":training_default_weapon_1", -1),
-    (assign, ":training_default_weapon_2", -1),
-    (assign, ":training_default_weapon_3", -1),
-    (assign, "$scene_num_total_gourds_destroyed", 0),
-    (try_begin),
-        (eq, ":mission_weapon_type", itp_type_bow),
-        (assign, "$g_training_ground_used_weapon_proficiency", wpt_archery),
-        (assign, ":training_default_weapon_1", "itm_practice_bow"),
-        (try_begin),
-            (eq, "$g_mt_mode", ctm_mounted),
-            (assign, ":training_default_weapon_2", "itm_practice_arrows_100_amount"),
-        (else_try),
-            (assign, ":training_default_weapon_2", "itm_practice_arrows_10_amount"),
-        (try_end),
-    (else_try),
-        (eq, ":mission_weapon_type", itp_type_thrown),
-        (assign, "$g_training_ground_used_weapon_proficiency", wpt_throwing),
-        (try_begin),
-            (eq, "$g_mt_mode", ctm_mounted),
-            (assign, ":training_default_weapon_2", "itm_practice_throwing_daggers_100_amount"),
-        (else_try),
-            (assign, ":training_default_weapon_2", "itm_practice_throwing_daggers"),
-        (try_end),
-    (else_try),
-        (eq, ":mission_weapon_type", itp_type_one_handed_wpn),
-        (assign, "$g_training_ground_used_weapon_proficiency", wpt_one_handed_weapon),
-        (assign, ":training_default_weapon_1", "itm_practice_sword"),
-    (else_try),
-        (eq, ":mission_weapon_type", itp_type_polearm),
-        (assign, "$g_training_ground_used_weapon_proficiency", wpt_polearm),
-        (assign, ":training_default_weapon_1", "itm_practice_lance"),
-    (else_try),
-        #weapon_type comes as -1 when melee training is selected
-        (assign, "$g_training_ground_used_weapon_proficiency", wpt_one_handed_weapon),
-        # (call_script, "script_get_random_melee_training_weapon"),
-        (try_begin),
-            (gt, ":trainer_troop", 0),
-            (troop_slot_ge, ":trainer_troop", slot_troop_trainer_training_difficulty, 4),
-            (call_script, "script_get_proficient_melee_training_weapon", "$g_player_troop"),
-            (try_begin), #sword and board
-                (eq, reg0, "itm_practice_sword"),
-                (assign, reg1, "itm_practice_shield"),
-            (try_end),
-        (else_try),
-            (call_script, "script_get_random_melee_training_weapon"),
-        (try_end),
-        (assign, ":training_default_weapon_1", reg0),
-        (assign, ":training_default_weapon_2", reg1),
-    (try_end),
-
-    ##     (assign, "$g_training_ground_training_troop_stack_index", ":stack_index"),
-    (try_begin),
-        (eq, "$g_mt_mode", ctm_mounted),
-        (assign, ":training_default_weapon_3", "itm_practice_horse"),
-        #SB : use slot
-        (party_get_slot, "$g_training_ground_training_scene", "$g_encountered_party", slot_grounds_track),
-    (else_try),
-        #SB : use slot
-        (party_get_slot, "$g_training_ground_training_scene", "$g_encountered_party", slot_grounds_melee),
-        # (store_add, "$g_training_ground_training_scene", "scn_training_ground_ranged_melee_1", "$g_encountered_party"),
-        # (val_sub, "$g_training_ground_training_scene", training_grounds_begin),
-    (try_end),
-
-    (modify_visitors_at_site, "$g_training_ground_training_scene"),
-    (reset_visitors),
-    (set_visitor, 0, "trp_player"),
-
-    (assign, ":selected_weapon", -1),
-    (try_for_range, ":cur_slot", ek_item_0, ek_head), #equipment slots
-        (troop_get_inventory_slot, ":cur_item", "trp_player", ":cur_slot"),
-        (ge, ":cur_item", 0),
-        (item_get_type, ":item_type", ":cur_item"),
-        (try_begin),
-            (eq, ":item_type", ":mission_weapon_type"),
-            (eq, ":selected_weapon", -1),
-            (assign, ":selected_weapon", ":cur_item"),
-        (try_end),
-    (try_end),
-    (mission_tpl_entry_clear_override_items, "mt_training_ground_training", 0),
-    #  (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, "itm_practice_boots"),
-    (try_begin),
-        (ge, ":training_default_weapon_1", 0),
-        (try_begin),
-            (ge, ":selected_weapon", 0),
-            (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, ":selected_weapon"),
-        (else_try),
-            (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, ":training_default_weapon_1"),
-        (try_end),
-    (try_end),
-    (try_begin),
-        (ge, ":training_default_weapon_2", 0),
-        (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, ":training_default_weapon_2"),
-    (try_end),
-    (try_begin),
-        (ge, ":training_default_weapon_3", 0),
-        (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, ":training_default_weapon_3"),
-    (try_end),
-
-    (assign, ":cur_visitor_point", 5),
-    (troop_get_slot, ":num_fit", "trp_stack_selection_amounts", 1),
-    (store_add, ":end_cond", 5, ":num_fit"),
-    (val_min, ":end_cond", 13),
-    (try_for_range, ":cur_visitor_point", 5, ":end_cond"),
-        (call_script, "script_remove_random_fit_party_member_from_stack_selection"),
-        (set_visitor, ":cur_visitor_point", reg0),
-        (val_add, ":cur_visitor_point", 1),
-    (try_end),
-    (try_begin),
-        (eq, "$g_mt_mode", ctm_melee),
-        (assign, ":total_difficulty", 0),
-        (assign, ":cur_entry_point", 1),
-        (try_for_range, ":i", 0, ":training_param"),
-            (troop_get_slot, ":cur_troop", "trp_temp_array_a", ":i"),
-            # (store_add, ":cur_entry_point", ":i", 1),
-            (set_visitor, ":cur_entry_point", ":cur_troop"),
-            (mission_tpl_entry_clear_override_items, "mt_training_ground_training", ":cur_entry_point"),
-            #  (mission_tpl_entry_add_override_item, "mt_training_ground_training", ":cur_entry_point", "itm_practice_boots"),
-            (call_script, "script_get_random_melee_training_weapon"),
-            (mission_tpl_entry_add_override_item, "mt_training_ground_training", ":cur_entry_point", reg0),
-            (try_begin),
-                (ge, reg1, 0),
-                (mission_tpl_entry_add_override_item, "mt_training_ground_training", ":cur_entry_point", reg1),
-            (try_end),
-            (val_add, ":cur_entry_point", 1),
-            (store_character_level, ":cur_troop_level", ":cur_troop"),
-            (val_min, ":cur_troop_level", 63),
-            (val_add, ":cur_troop_level", 10),
-            (val_mul, ":cur_troop_level", ":cur_troop_level"),
-            (val_add, ":total_difficulty", ":cur_troop_level"),
-        (try_end),
-
-        (assign, "$g_training_ground_training_num_enemies", ":training_param"),
-        (assign, "$g_training_ground_training_hardness", ":total_difficulty"),
-        (store_add, ":number_multiplier", "$g_training_ground_training_num_enemies", 4),
-        (val_mul, "$g_training_ground_training_hardness", ":number_multiplier"),
-        (val_div, "$g_training_ground_training_hardness", 2400),
-        #SB : store by count
-        # (str_store_string, s0, "@Your opponents are ready for the fight."),
-    (else_try),
-        (eq, "$g_mt_mode", ctm_mounted),
+        (assign, ":training_default_weapon_1", -1),
+        (assign, ":training_default_weapon_2", -1),
+        (assign, ":training_default_weapon_3", -1),
+        (assign, "$scene_num_total_gourds_destroyed", 0),
         (try_begin),
             (eq, ":mission_weapon_type", itp_type_bow),
-            (assign, "$g_training_ground_training_hardness", 350),
-            (assign, "$g_training_ground_training_num_gourds_to_destroy", 30),
+            (assign, "$g_training_ground_used_weapon_proficiency", wpt_archery),
+            (assign, ":training_default_weapon_1", "itm_practice_bow"),
+            (try_begin),
+                (eq, "$g_mt_mode", ctm_mounted),
+                (assign, ":training_default_weapon_2", "itm_practice_arrows_100_amount"),
+            (else_try),
+                (assign, ":training_default_weapon_2", "itm_practice_arrows_10_amount"),
+            (try_end),
         (else_try),
             (eq, ":mission_weapon_type", itp_type_thrown),
-            (assign, "$g_training_ground_training_hardness", 400),
-            (assign, "$g_training_ground_training_num_gourds_to_destroy", 30),
+            (assign, "$g_training_ground_used_weapon_proficiency", wpt_throwing),
+            (try_begin),
+                (eq, "$g_mt_mode", ctm_mounted),
+                (assign, ":training_default_weapon_2", "itm_practice_throwing_daggers_100_amount"),
+            (else_try),
+                (assign, ":training_default_weapon_2", "itm_practice_throwing_daggers"),
+            (try_end),
         (else_try),
             (eq, ":mission_weapon_type", itp_type_one_handed_wpn),
-            (assign, "$g_training_ground_training_hardness", 200),
-            (assign, "$g_training_ground_training_num_gourds_to_destroy", 45),
+            (assign, "$g_training_ground_used_weapon_proficiency", wpt_one_handed_weapon),
+            (assign, ":training_default_weapon_1", "itm_practice_sword"),
         (else_try),
             (eq, ":mission_weapon_type", itp_type_polearm),
-            (assign, "$g_training_ground_training_hardness", 280),
-            (assign, "$g_training_ground_training_num_gourds_to_destroy", 35),
-        (try_end),
-        # (str_store_string, s0, "@Try to destroy as many targets as you can. You have two and a half minutes to clear the track."),
-    (else_try),
-        (eq, "$g_mt_mode", ctm_ranged),
-        (store_mul, "$g_training_ground_ranged_distance", ":training_param", 100),
-        (assign, ":hardness_modifier", ":training_param"),
-        (val_mul, ":hardness_modifier", ":hardness_modifier"),
-        (try_begin),
-            (eq, ":mission_weapon_type", itp_type_bow),
-            (val_mul, ":hardness_modifier", 3),
-            (val_div, ":hardness_modifier", 2),
+            (assign, "$g_training_ground_used_weapon_proficiency", wpt_polearm),
+            (assign, ":training_default_weapon_1", "itm_practice_lance"),
         (else_try),
-            (eq, ":mission_weapon_type", itp_type_thrown),
-            (val_mul, ":hardness_modifier", 5),
-            (val_div, ":hardness_modifier", 2),
-            (val_mul, ":hardness_modifier", ":training_param"),
-            (val_div, ":hardness_modifier", 2),
+            #weapon_type comes as -1 when melee training is selected
+            (assign, "$g_training_ground_used_weapon_proficiency", wpt_one_handed_weapon),
+            # (call_script, "script_get_random_melee_training_weapon"),
+            (try_begin),
+                (gt, ":trainer_troop", 0),
+                (troop_slot_ge, ":trainer_troop", slot_troop_trainer_training_difficulty, 4),
+                (call_script, "script_get_proficient_melee_training_weapon", "$g_player_troop"),
+                (try_begin), #sword and board
+                    (eq, reg0, "itm_practice_sword"),
+                    (assign, reg1, "itm_practice_shield"),
+                (try_end),
+            (else_try),
+                (call_script, "script_get_random_melee_training_weapon"),
+            (try_end),
+            (assign, ":training_default_weapon_1", reg0),
+            (assign, ":training_default_weapon_2", reg1),
         (try_end),
-        (store_mul, "$g_training_ground_training_hardness", 100, ":hardness_modifier"),
-        (val_div, "$g_training_ground_training_hardness", 6000),
-        # (str_store_string, s0, "@Stay behind the line on the ground and shoot the targets. Try not to waste any shots."),
-    (try_end),
-    (jump_to_menu, "mnu_training_ground_description"),
-]),
+
+        ##     (assign, "$g_training_ground_training_troop_stack_index", ":stack_index"),
+        (try_begin),
+            (eq, "$g_mt_mode", ctm_mounted),
+            (assign, ":training_default_weapon_3", "itm_practice_horse"),
+            #SB : use slot
+            (party_get_slot, "$g_training_ground_training_scene", "$g_encountered_party", slot_grounds_track),
+        (else_try),
+            #SB : use slot
+            (party_get_slot, "$g_training_ground_training_scene", "$g_encountered_party", slot_grounds_melee),
+            # (store_add, "$g_training_ground_training_scene", "scn_training_ground_ranged_melee_1", "$g_encountered_party"),
+            # (val_sub, "$g_training_ground_training_scene", training_grounds_begin),
+        (try_end),
+
+        (modify_visitors_at_site, "$g_training_ground_training_scene"),
+        (reset_visitors),
+        (set_visitor, 0, "trp_player"),
+
+        (assign, ":selected_weapon", -1),
+        (try_for_range, ":cur_slot", ek_item_0, ek_head), #equipment slots
+            (troop_get_inventory_slot, ":cur_item", "trp_player", ":cur_slot"),
+            (ge, ":cur_item", 0),
+            (item_get_type, ":item_type", ":cur_item"),
+            (try_begin),
+                (eq, ":item_type", ":mission_weapon_type"),
+                (eq, ":selected_weapon", -1),
+                (assign, ":selected_weapon", ":cur_item"),
+            (try_end),
+        (try_end),
+        (mission_tpl_entry_clear_override_items, "mt_training_ground_training", 0),
+        #  (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, "itm_practice_boots"),
+        (try_begin),
+            (ge, ":training_default_weapon_1", 0),
+            (try_begin),
+                (ge, ":selected_weapon", 0),
+                (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, ":selected_weapon"),
+            (else_try),
+                (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, ":training_default_weapon_1"),
+            (try_end),
+        (try_end),
+        (try_begin),
+            (ge, ":training_default_weapon_2", 0),
+            (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, ":training_default_weapon_2"),
+        (try_end),
+        (try_begin),
+            (ge, ":training_default_weapon_3", 0),
+            (mission_tpl_entry_add_override_item, "mt_training_ground_training", 0, ":training_default_weapon_3"),
+        (try_end),
+
+        (assign, ":cur_visitor_point", 5),
+        (troop_get_slot, ":num_fit", "trp_stack_selection_amounts", 1),
+        (store_add, ":end_cond", 5, ":num_fit"),
+        (val_min, ":end_cond", 13),
+        (try_for_range, ":cur_visitor_point", 5, ":end_cond"),
+            (call_script, "script_remove_random_fit_party_member_from_stack_selection"),
+            (set_visitor, ":cur_visitor_point", reg0),
+            (val_add, ":cur_visitor_point", 1),
+        (try_end),
+        (try_begin),
+            (eq, "$g_mt_mode", ctm_melee),
+            (assign, ":total_difficulty", 0),
+            (assign, ":cur_entry_point", 1),
+            (try_for_range, ":i", 0, ":training_param"),
+                (troop_get_slot, ":cur_troop", "trp_temp_array_a", ":i"),
+                # (store_add, ":cur_entry_point", ":i", 1),
+                (set_visitor, ":cur_entry_point", ":cur_troop"),
+                (mission_tpl_entry_clear_override_items, "mt_training_ground_training", ":cur_entry_point"),
+                #  (mission_tpl_entry_add_override_item, "mt_training_ground_training", ":cur_entry_point", "itm_practice_boots"),
+                (call_script, "script_get_random_melee_training_weapon"),
+                (mission_tpl_entry_add_override_item, "mt_training_ground_training", ":cur_entry_point", reg0),
+                (try_begin),
+                    (ge, reg1, 0),
+                    (mission_tpl_entry_add_override_item, "mt_training_ground_training", ":cur_entry_point", reg1),
+                (try_end),
+                (val_add, ":cur_entry_point", 1),
+                (store_character_level, ":cur_troop_level", ":cur_troop"),
+                (val_min, ":cur_troop_level", 63),
+                (val_add, ":cur_troop_level", 10),
+                (val_mul, ":cur_troop_level", ":cur_troop_level"),
+                (val_add, ":total_difficulty", ":cur_troop_level"),
+            (try_end),
+
+            (assign, "$g_training_ground_training_num_enemies", ":training_param"),
+            (assign, "$g_training_ground_training_hardness", ":total_difficulty"),
+            (store_add, ":number_multiplier", "$g_training_ground_training_num_enemies", 4),
+            (val_mul, "$g_training_ground_training_hardness", ":number_multiplier"),
+            (val_div, "$g_training_ground_training_hardness", 2400),
+            #SB : store by count
+            # (str_store_string, s0, "@Your opponents are ready for the fight."),
+        (else_try),
+            (eq, "$g_mt_mode", ctm_mounted),
+            (try_begin),
+                (eq, ":mission_weapon_type", itp_type_bow),
+                (assign, "$g_training_ground_training_hardness", 350),
+                (assign, "$g_training_ground_training_num_gourds_to_destroy", 30),
+            (else_try),
+                (eq, ":mission_weapon_type", itp_type_thrown),
+                (assign, "$g_training_ground_training_hardness", 400),
+                (assign, "$g_training_ground_training_num_gourds_to_destroy", 30),
+            (else_try),
+                (eq, ":mission_weapon_type", itp_type_one_handed_wpn),
+                (assign, "$g_training_ground_training_hardness", 200),
+                (assign, "$g_training_ground_training_num_gourds_to_destroy", 45),
+            (else_try),
+                (eq, ":mission_weapon_type", itp_type_polearm),
+                (assign, "$g_training_ground_training_hardness", 280),
+                (assign, "$g_training_ground_training_num_gourds_to_destroy", 35),
+            (try_end),
+            # (str_store_string, s0, "@Try to destroy as many targets as you can. You have two and a half minutes to clear the track."),
+        (else_try),
+            (eq, "$g_mt_mode", ctm_ranged),
+            (store_mul, "$g_training_ground_ranged_distance", ":training_param", 100),
+            (assign, ":hardness_modifier", ":training_param"),
+            (val_mul, ":hardness_modifier", ":hardness_modifier"),
+            (try_begin),
+                (eq, ":mission_weapon_type", itp_type_bow),
+                (val_mul, ":hardness_modifier", 3),
+                (val_div, ":hardness_modifier", 2),
+            (else_try),
+                (eq, ":mission_weapon_type", itp_type_thrown),
+                (val_mul, ":hardness_modifier", 5),
+                (val_div, ":hardness_modifier", 2),
+                (val_mul, ":hardness_modifier", ":training_param"),
+                (val_div, ":hardness_modifier", 2),
+            (try_end),
+            (store_mul, "$g_training_ground_training_hardness", 100, ":hardness_modifier"),
+            (val_div, "$g_training_ground_training_hardness", 6000),
+            # (str_store_string, s0, "@Stay behind the line on the ground and shoot the targets. Try not to waste any shots."),
+        (try_end),
+        (jump_to_menu, "mnu_training_ground_description"),
+    ]),
 
 #script_print_party_to_s0:
 # INPUT:
@@ -8184,6 +8202,7 @@ scripts = scripts_hardcoded + [
         (val_add, reg0, ":stack_size"),
     (try_end),
 ]),
+
 #script_party_count_fit_for_battle:
 # Returns the number of unwounded companions in a party
 # INPUT:
@@ -8210,6 +8229,7 @@ scripts = scripts_hardcoded + [
         (val_add, reg0, ":num_fit"),
     (try_end),
 ]),
+
 #script_party_count_members_with_full_health
 # Returns the number of unwounded regulars, and heroes other than player with 100% hitpoints in a party
 # INPUT:
@@ -8268,6 +8288,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":total_members"),
 ]),
+
 # script_inflict_casualties_to_party:
 # derived from script_simulate_battle_with_parties, but not dependent on a second party for damage levels (casualties are normalized to party's own strength)
 # Input: party
@@ -8293,6 +8314,7 @@ scripts = scripts_hardcoded + [
         (str_clear, s8),
     (try_end),
 ]),
+
 #script_move_members_with_ratio:
 # INPUT:
 # param1: Source Party-id
@@ -8324,6 +8346,7 @@ scripts = scripts_hardcoded + [
         (party_add_members, ":target_party", ":stack_troop", ":number_moved"),
     (try_end),
 ]),
+
 # script_count_parties_of_faction_and_party_type:
 # counts number of active parties with a template and faction.
 # Input: arg1 = faction_no, arg2 = party_type
@@ -8341,6 +8364,7 @@ scripts = scripts_hardcoded + [
         (val_add, reg0, 1),
     (try_end),
 ]),
+
 # script_faction_get_number_of_armies
 # Input: arg1 = faction_no
 # Output: reg0 = number_of_armies
@@ -11895,27 +11919,27 @@ scripts = scripts_hardcoded + [
 # script_party_wound_all_members_aux
 # Input: arg1 = party_no
 ("party_wound_half_members",
-[
-    (store_script_param_1, ":party_no"),
+    [
+        (store_script_param_1, ":party_no"),
 
-    (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
-    (try_for_range, ":i_stack", 0, ":num_stacks"),
-        (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
-        (try_begin),
-            (neg|troop_is_hero, ":stack_troop"),
-            (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
-            (val_div, ":stack_size", 2),
-            (party_wound_members, ":party_no", ":stack_troop", ":stack_size"),
-        (else_try),
-            (troop_set_health, ":stack_troop", 0),
+        (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
+        (try_for_range, ":i_stack", 0, ":num_stacks"),
+            (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
+            (try_begin),
+                (neg|troop_is_hero, ":stack_troop"),
+                (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
+                (val_div, ":stack_size", 2),
+                (party_wound_members, ":party_no", ":stack_troop", ":stack_size"),
+            (else_try),
+                (troop_set_health, ":stack_troop", 0),
+            (try_end),
         (try_end),
-    (try_end),
-    (party_get_num_attached_parties, ":num_attached_parties", ":party_no"),
-    (try_for_range, ":attached_party_rank", 0, ":num_attached_parties"),
-        (party_get_attached_party_with_rank, ":attached_party", ":party_no", ":attached_party_rank"),
-        (call_script, "script_party_wound_half_members", ":attached_party"),
-    (try_end),
-]),
+        (party_get_num_attached_parties, ":num_attached_parties", ":party_no"),
+        (try_for_range, ":attached_party_rank", 0, ":num_attached_parties"),
+            (party_get_attached_party_with_rank, ":attached_party", ":party_no", ":attached_party_rank"),
+            (call_script, "script_party_wound_half_members", ":attached_party"),
+        (try_end),
+    ]),
 
 ("party_wound_all_members_aux", [
     (store_script_param_1, ":party_no"),
@@ -12025,6 +12049,7 @@ scripts = scripts_hardcoded + [
         (call_script, "script_get_heroes_attached_to_center_aux", ":attached_party", ":party_no_to_collect_heroes"),
     (try_end),
 ]),
+
 # script_get_heroes_attached_to_party_aux
 ("get_heroes_attached_to_party_aux", [
     (store_script_param_1, ":party"),
@@ -13718,6 +13743,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":result"),
 ]),
+
 # script_get_relation_between_parties
 # Input: arg1 = party_no_1, arg2 = party_no_2
 # Output: reg0 = relation between parties
@@ -13735,6 +13761,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, ":relation"),
     (try_end),
 ]),
+
 # script_calculate_weekly_party_wage
 # Input: arg1 = party_no
 # Output: reg0 = weekly wage
@@ -13770,47 +13797,48 @@ scripts = scripts_hardcoded + [
         (display_message, "@Average level of {s1}: {reg22}, size: {reg33}, total wage paid: {reg0}"),
     (try_end),
 ]),
+
 # script_calculate_player_faction_wage
 # Input: arg1 = party_no
 # Output: reg0 = weekly wage
 ("calculate_player_faction_wage",
-[(assign, ":nongarrison_wages", 0),
-    (assign, ":garrison_wages", 0),
-    (try_for_parties, ":party_no"),
-        (assign, ":garrison_troop", 0),
-        (try_begin),
-            (this_or_next|party_slot_eq, ":party_no", slot_party_type, spt_town),
-            (party_slot_eq, ":party_no", slot_party_type, spt_castle),
-            (party_slot_eq, ":party_no", slot_town_lord, "trp_player"),
-            (assign, ":garrison_troop", 1),
-        (try_end),
-        (this_or_next|eq, ":party_no", "p_main_party"),
-        (this_or_next|party_slot_eq, ":party_no", slot_party_type, spt_player_camp),
-        (eq, ":garrison_troop", 1),
-        (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
-        (try_for_range, ":i_stack", 0, ":num_stacks"),
-            (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
-            (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
-            (call_script, "script_game_get_troop_wage", ":stack_troop", ":party_no"),
-            (assign, ":cur_wage", reg0),
-            (val_mul, ":cur_wage", ":stack_size"),
+    [(assign, ":nongarrison_wages", 0),
+        (assign, ":garrison_wages", 0),
+        (try_for_parties, ":party_no"),
+            (assign, ":garrison_troop", 0),
             (try_begin),
-                (eq, ":garrison_troop", 1),
-                (val_add, ":garrison_wages", ":cur_wage"),
-            (else_try),
-                (val_add, ":nongarrison_wages", ":cur_wage"),
+                (this_or_next|party_slot_eq, ":party_no", slot_party_type, spt_town),
+                (party_slot_eq, ":party_no", slot_party_type, spt_castle),
+                (party_slot_eq, ":party_no", slot_town_lord, "trp_player"),
+                (assign, ":garrison_troop", 1),
+            (try_end),
+            (this_or_next|eq, ":party_no", "p_main_party"),
+            (this_or_next|party_slot_eq, ":party_no", slot_party_type, spt_player_camp),
+            (eq, ":garrison_troop", 1),
+            (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
+            (try_for_range, ":i_stack", 0, ":num_stacks"),
+                (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
+                (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
+                (call_script, "script_game_get_troop_wage", ":stack_troop", ":party_no"),
+                (assign, ":cur_wage", reg0),
+                (val_mul, ":cur_wage", ":stack_size"),
+                (try_begin),
+                    (eq, ":garrison_troop", 1),
+                    (val_add, ":garrison_wages", ":cur_wage"),
+                (else_try),
+                    (val_add, ":nongarrison_wages", ":cur_wage"),
+                (try_end),
             (try_end),
         (try_end),
-    (try_end),
-    (val_div, ":garrison_wages", 2), #Half payment for garrisons
-    (store_sub, ":total_payment", 14, "$g_cur_week_half_daily_wage_payments"), #between 0 and 7
-    (val_mul, ":nongarrison_wages", ":total_payment"),
-    (val_div, ":nongarrison_wages", 14),
-    ##diplomacy start+ centralization affects this in the player's kingdom
-    ###xxx TODO: This appears to be missing.
-    ##diplomacy end+
-    (store_add, reg0, ":nongarrison_wages", ":garrison_wages"),
-]),
+        (val_div, ":garrison_wages", 2), #Half payment for garrisons
+        (store_sub, ":total_payment", 14, "$g_cur_week_half_daily_wage_payments"), #between 0 and 7
+        (val_mul, ":nongarrison_wages", ":total_payment"),
+        (val_div, ":nongarrison_wages", 14),
+        ##diplomacy start+ centralization affects this in the player's kingdom
+        ###xxx TODO: This appears to be missing.
+        ##diplomacy end+
+        (store_add, reg0, ":nongarrison_wages", ":garrison_wages"),
+    ]),
 
 # script_calculate_hero_weekly_net_income_and_add_to_wealth
 # Input: arg1 = troop_no
@@ -14754,21 +14782,22 @@ scripts = scripts_hardcoded + [
     (ge, ":result", 0),
     (assign, reg0, ":result"),
 ]),
+
 # script_get_troop_attached_party
 # Input: arg1 = troop_no
 # Output: reg0 = party_no (-1 if troop's party is not attached to a party)
 ("get_troop_attached_party",
-[
-    (store_script_param_1, ":troop_no"),
+    [
+        (store_script_param_1, ":troop_no"),
 
-    (troop_get_slot, ":party_no", ":troop_no", slot_troop_leaded_party),
-    (assign, ":attached_party_no", -1),
-    (try_begin),
-        (ge, ":party_no", 0),
-        (party_get_attached_to, ":attached_party_no", ":party_no"),
-    (try_end),
-    (assign, reg0, ":attached_party_no"),
-]),
+        (troop_get_slot, ":party_no", ":troop_no", slot_troop_leaded_party),
+        (assign, ":attached_party_no", -1),
+        (try_begin),
+            (ge, ":party_no", 0),
+            (party_get_attached_to, ":attached_party_no", ":party_no"),
+        (try_end),
+        (assign, reg0, ":attached_party_no"),
+    ]),
 
 # script_center_get_food_consumption
 # Input: arg1 = center_no
@@ -14814,145 +14843,145 @@ scripts = scripts_hardcoded + [
 # Input: arg1 = center_no
 # Output: reg0: food consumption (1 food item counts as 100 units)
 ("center_get_food_store_limit",
-[
-    (store_script_param_1, ":center_no"),
+    [
+        (store_script_param_1, ":center_no"),
 
-    (call_script, "script_center_get_food_consumption", ":center_no"),
+        (call_script, "script_center_get_food_consumption", ":center_no"),
 
-    (try_begin),
-        (party_slot_eq, ":center_no", slot_party_type, spt_town),
-        (val_mul, reg0, town_food_days),
-    (else_try),
-        (val_mul, reg0, castle_food_days),
-    (try_end),
-]),
+        (try_begin),
+            (party_slot_eq, ":center_no", slot_party_type, spt_town),
+            (val_mul, reg0, town_food_days),
+        (else_try),
+            (val_mul, reg0, castle_food_days),
+        (try_end),
+    ]),
 
 # script_refresh_village_merchant_inventory
 # Input: arg1 = village_no
 # Output: none
 ("refresh_village_merchant_inventory",
-[
-    (store_script_param_1, ":village_no"),
-    (party_get_slot, ":merchant_troop", ":village_no", slot_town_elder),
-    (reset_item_probabilities, 0),
+    [
+        (store_script_param_1, ":village_no"),
+        (party_get_slot, ":merchant_troop", ":village_no", slot_town_elder),
+        (reset_item_probabilities, 0),
 
-    (party_get_slot, ":bound_center", ":village_no", slot_village_bound_center),
-    (assign, ":total_probability", 0),
+        (party_get_slot, ":bound_center", ":village_no", slot_village_bound_center),
+        (assign, ":total_probability", 0),
 
-    (try_for_range, ":cur_good", trade_goods_begin, trade_goods_end),
-        (call_script, "script_center_get_production", ":village_no", ":cur_good"),
-        (assign, ":cur_probability", reg0),
+        (try_for_range, ":cur_good", trade_goods_begin, trade_goods_end),
+            (call_script, "script_center_get_production", ":village_no", ":cur_good"),
+            (assign, ":cur_probability", reg0),
 
-        (call_script, "script_center_get_production", ":bound_center", ":cur_good"),
-        (val_div, reg0, 5), #also add 1/5 of bound center production to village's inventory.
-        (val_add, ":cur_probability", reg0),
+            (call_script, "script_center_get_production", ":bound_center", ":cur_good"),
+            (val_div, reg0, 5), #also add 1/5 of bound center production to village's inventory.
+            (val_add, ":cur_probability", reg0),
 
-        (val_clamp, ":cur_probability", 0, 7), #0 - 6
-        (val_add, ":total_probability", ":cur_probability"),
-    (try_end),
-
-    (party_get_slot, ":prosperity", ":village_no", slot_town_prosperity),
-    (val_div, ":prosperity", 15), #up to 6
-    (store_add, ":number_of_items_in_village", ":prosperity", 1),
-
-    (try_for_range, ":cur_good", trade_goods_begin, trade_goods_end),
-        (call_script, "script_center_get_production", ":village_no", ":cur_good"),
-        # (display_message, "@base production: {reg0}"),
-        (assign, ":cur_probability", reg0),
-
-        (call_script, "script_center_get_production", ":bound_center", ":cur_good"),
-        # (display_message, "@base production bounded center: {reg0}"),
-        (val_div, reg0, 5), #also add 1/5 of bound center production to village's inventory.
-        (val_add, ":cur_probability", reg0),
-
-        (val_clamp, ":cur_probability", 0, 7), #0 - 6
-
-        (val_mul, ":cur_probability", ":number_of_items_in_village"),
-        # (assign, reg1, ":cur_probability"),
-        # (display_message, "@cur_probability: {reg1}"),
-
-        (val_mul, ":cur_probability", 100),
-        # (assign, reg1, ":cur_probability"),
-        # (display_message, "@cur_probability: {reg1}"),
-
-        (val_div, ":cur_probability", ":total_probability"),
-        # (assign, reg1, ":cur_probability"),
-        # (display_message, "@cur_probability: {reg1}"),
-
-        (set_item_probability_in_merchandise, ":cur_good", ":cur_probability"),
-        # (str_store_item_name, s1, ":cur_good"),
-        # (assign, reg1, ":cur_probability"),
-        # (str_store_party_name, s2, ":village_no"),
-        # (display_message, "@In {s2} set item {s1} with probability {reg1}"),
-    (try_end),
-
-    #SB : probably do something like trash item at base values
-    (troop_clear_inventory, ":merchant_troop"),
-    (troop_add_merchandise, ":merchant_troop", itp_type_goods, ":number_of_items_in_village"),
-    (troop_ensure_inventory_space, ":merchant_troop", 80),
-
-    #Adding 1 prosperity to the village while reducing each 3000 gold from the elder
-    (store_troop_gold, ":gold", ":merchant_troop"),
-    (try_begin),
-        (party_slot_ge, ":village_no", slot_center_has_trader, 1),
-        (gt, ":gold", 1500),
-        (store_div, ":prosperity_added", ":gold", 1000),
-        (store_mul, ":gold_removed", ":prosperity_added", 1000),
-        (troop_remove_gold, ":merchant_troop", ":gold_removed"),
-        (call_script, "script_change_center_prosperity", ":village_no", ":prosperity_added"),
-    (else_try),
-        (gt, ":gold", 3500),
-        (store_div, ":prosperity_added", ":gold", 3000),
-        (store_mul, ":gold_removed", ":prosperity_added", 3000),
-        (troop_remove_gold, ":merchant_troop", ":gold_removed"),
-        (call_script, "script_change_center_prosperity", ":village_no", ":prosperity_added"),
-    (try_end),
-    (try_begin),
-        # (store_random_in_range, ":r", 0, 100),
-        # (lt, ":r", 70),
-        (party_slot_ge, ":village_no", slot_center_has_iron_mine, 1),
-        (store_random_in_range, ":rand", 0, 4),
-        (try_for_range, ":unused", 0, ":rand"),
-            (troop_add_item, ":merchant_troop", "itm_iron", 0), # add 1-5 iron bars
+            (val_clamp, ":cur_probability", 0, 7), #0 - 6
+            (val_add, ":total_probability", ":cur_probability"),
         (try_end),
-    (try_end),
-    (try_begin),
-        # (store_random_in_range, ":r", 0, 100),
-        # (lt, ":r", 70),
-        (party_slot_ge, ":village_no", slot_center_has_quarry, 1),
-        (store_random_in_range, ":rand", 0, 4),
-        (try_for_range, ":unused", 0, ":rand"),
-            (troop_add_item, ":merchant_troop", "itm_stone", 0), # add 1-5 iron bars
+
+        (party_get_slot, ":prosperity", ":village_no", slot_town_prosperity),
+        (val_div, ":prosperity", 15), #up to 6
+        (store_add, ":number_of_items_in_village", ":prosperity", 1),
+
+        (try_for_range, ":cur_good", trade_goods_begin, trade_goods_end),
+            (call_script, "script_center_get_production", ":village_no", ":cur_good"),
+            # (display_message, "@base production: {reg0}"),
+            (assign, ":cur_probability", reg0),
+
+            (call_script, "script_center_get_production", ":bound_center", ":cur_good"),
+            # (display_message, "@base production bounded center: {reg0}"),
+            (val_div, reg0, 5), #also add 1/5 of bound center production to village's inventory.
+            (val_add, ":cur_probability", reg0),
+
+            (val_clamp, ":cur_probability", 0, 7), #0 - 6
+
+            (val_mul, ":cur_probability", ":number_of_items_in_village"),
+            # (assign, reg1, ":cur_probability"),
+            # (display_message, "@cur_probability: {reg1}"),
+
+            (val_mul, ":cur_probability", 100),
+            # (assign, reg1, ":cur_probability"),
+            # (display_message, "@cur_probability: {reg1}"),
+
+            (val_div, ":cur_probability", ":total_probability"),
+            # (assign, reg1, ":cur_probability"),
+            # (display_message, "@cur_probability: {reg1}"),
+
+            (set_item_probability_in_merchandise, ":cur_good", ":cur_probability"),
+            # (str_store_item_name, s1, ":cur_good"),
+            # (assign, reg1, ":cur_probability"),
+            # (str_store_party_name, s2, ":village_no"),
+            # (display_message, "@In {s2} set item {s1} with probability {reg1}"),
         (try_end),
-    (try_end),
-    (try_begin),
-        # (store_random_in_range, ":r", 0, 100),
-        # (lt, ":r", 70),
-        (party_slot_ge, ":village_no", slot_center_has_iron_mine, 1),
-        (store_random_in_range, ":rand", 0, 4),
-        (try_for_range, ":unused", 0, ":rand"),
-            (troop_add_item, ":merchant_troop", "itm_tools", 0), # add 1-5 iron bars
+
+        #SB : probably do something like trash item at base values
+        (troop_clear_inventory, ":merchant_troop"),
+        (troop_add_merchandise, ":merchant_troop", itp_type_goods, ":number_of_items_in_village"),
+        (troop_ensure_inventory_space, ":merchant_troop", 80),
+
+        #Adding 1 prosperity to the village while reducing each 3000 gold from the elder
+        (store_troop_gold, ":gold", ":merchant_troop"),
+        (try_begin),
+            (party_slot_ge, ":village_no", slot_center_has_trader, 1),
+            (gt, ":gold", 1500),
+            (store_div, ":prosperity_added", ":gold", 1000),
+            (store_mul, ":gold_removed", ":prosperity_added", 1000),
+            (troop_remove_gold, ":merchant_troop", ":gold_removed"),
+            (call_script, "script_change_center_prosperity", ":village_no", ":prosperity_added"),
+        (else_try),
+            (gt, ":gold", 3500),
+            (store_div, ":prosperity_added", ":gold", 3000),
+            (store_mul, ":gold_removed", ":prosperity_added", 3000),
+            (troop_remove_gold, ":merchant_troop", ":gold_removed"),
+            (call_script, "script_change_center_prosperity", ":village_no", ":prosperity_added"),
         (try_end),
-    (try_end),
-    (try_begin),
-        # (store_random_in_range, ":r", 0, 100),
-        # (lt, ":r", 40),
-        (party_slot_ge, ":village_no", slot_center_has_silver_mine, 1),
-        (store_random_in_range, ":rand", 0, 3),
-        (try_for_range, ":unused", 0, ":rand"),
-            (troop_add_item, ":merchant_troop", "itm_silver", 0), # add 1-5 iron bars
+        (try_begin),
+            # (store_random_in_range, ":r", 0, 100),
+            # (lt, ":r", 70),
+            (party_slot_ge, ":village_no", slot_center_has_iron_mine, 1),
+            (store_random_in_range, ":rand", 0, 4),
+            (try_for_range, ":unused", 0, ":rand"),
+                (troop_add_item, ":merchant_troop", "itm_iron", 0), # add 1-5 iron bars
+            (try_end),
         (try_end),
-    (try_end),
-    (try_begin),
-        # (store_random_in_range, ":r", 0, 100),
-        # (lt, ":r", 20),
-        (party_slot_ge, ":village_no", slot_center_has_silver_mine, 1),
-        (store_random_in_range, ":rand", 0, 3),
-        (try_for_range, ":unused", 0, ":rand"),
-            (troop_add_item, ":merchant_troop", "itm_jewelry", 0), # add 1-5 iron bars
+        (try_begin),
+            # (store_random_in_range, ":r", 0, 100),
+            # (lt, ":r", 70),
+            (party_slot_ge, ":village_no", slot_center_has_quarry, 1),
+            (store_random_in_range, ":rand", 0, 4),
+            (try_for_range, ":unused", 0, ":rand"),
+                (troop_add_item, ":merchant_troop", "itm_stone", 0), # add 1-5 iron bars
+            (try_end),
         (try_end),
-    (try_end),
-]),
+        (try_begin),
+            # (store_random_in_range, ":r", 0, 100),
+            # (lt, ":r", 70),
+            (party_slot_ge, ":village_no", slot_center_has_iron_mine, 1),
+            (store_random_in_range, ":rand", 0, 4),
+            (try_for_range, ":unused", 0, ":rand"),
+                (troop_add_item, ":merchant_troop", "itm_tools", 0), # add 1-5 iron bars
+            (try_end),
+        (try_end),
+        (try_begin),
+            # (store_random_in_range, ":r", 0, 100),
+            # (lt, ":r", 40),
+            (party_slot_ge, ":village_no", slot_center_has_silver_mine, 1),
+            (store_random_in_range, ":rand", 0, 3),
+            (try_for_range, ":unused", 0, ":rand"),
+                (troop_add_item, ":merchant_troop", "itm_silver", 0), # add 1-5 iron bars
+            (try_end),
+        (try_end),
+        (try_begin),
+            # (store_random_in_range, ":r", 0, 100),
+            # (lt, ":r", 20),
+            (party_slot_ge, ":village_no", slot_center_has_silver_mine, 1),
+            (store_random_in_range, ":rand", 0, 3),
+            (try_for_range, ":unused", 0, ":rand"),
+                (troop_add_item, ":merchant_troop", "itm_jewelry", 0), # add 1-5 iron bars
+            (try_end),
+        (try_end),
+    ]),
 
 # script_refresh_village_defenders
 # Input: arg1 = village_no
@@ -15654,6 +15683,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_process_sieges
 # Input: none
 # Output: none
@@ -17583,6 +17613,7 @@ scripts = scripts_hardcoded + [
         (party_set_slot, ":party_no", slot_party_ai_substate, 1),
     (try_end),
 ]),
+
 #script_update_report_to_army_quest_note
 ("update_report_to_army_quest_note", [
     (store_script_param, ":faction_no", 1),
@@ -18632,6 +18663,7 @@ scripts = scripts_hardcoded + [
     (store_sub, ":reln_dif", ":relation", ":player_relation"),
     (call_script, "script_change_player_relation_with_faction", ":faction_no", ":reln_dif"),
 ]),
+
 # script_change_player_relation_with_faction_ex
 # changes relations with other factions also (according to their relations between each other)
 # Input: arg1 = faction_no, arg2 = relation difference
@@ -18925,41 +18957,41 @@ scripts = scripts_hardcoded + [
 # Input: arg1 = item_id, arg2 = modifier
 # Output: none (can_fail)
 ("cf_player_has_item_without_modifier",
-[
-    (store_script_param, ":item_id", 1),
-    (store_script_param, ":modifier", 2),
+    [
+        (store_script_param, ":item_id", 1),
+        (store_script_param, ":modifier", 2),
 
-    # (player_has_item, ":item_id"),
+        # (player_has_item, ":item_id"),
 
-    #checking if any of the meat is not rotten
-    (assign, ":has_without_modifier", 0),
-    (troop_get_inventory_capacity, ":inv_size", "trp_player"),
-    (try_for_range, ":i_slot", 0, ":inv_size"),
-        (troop_get_inventory_slot, ":cur_item", "trp_player", ":i_slot"),
-        (eq, ":cur_item", ":item_id"),
-        (troop_get_inventory_slot_modifier, ":cur_modifier", "trp_player", ":i_slot"),
-        (neq, ":cur_modifier", ":modifier"),
-        (assign, ":has_without_modifier", 1),
-        (assign, ":inv_size", 0), #break
-    (try_end),
-
-    (try_begin),
-        (eq, ":has_without_modifier", 0),
-        (store_party_size_wo_prisoners, ":size", "p_follower_party"),
-        (gt, ":size", 0),
-        (troop_get_inventory_capacity, ":inv_size", "trp_follower_party_mules"),
+        #checking if any of the meat is not rotten
+        (assign, ":has_without_modifier", 0),
+        (troop_get_inventory_capacity, ":inv_size", "trp_player"),
         (try_for_range, ":i_slot", 0, ":inv_size"),
-            (troop_get_inventory_slot, ":cur_item", "trp_follower_party_mules", ":i_slot"),
+            (troop_get_inventory_slot, ":cur_item", "trp_player", ":i_slot"),
             (eq, ":cur_item", ":item_id"),
-            (troop_get_inventory_slot_modifier, ":cur_modifier", "trp_follower_party_mules", ":i_slot"),
+            (troop_get_inventory_slot_modifier, ":cur_modifier", "trp_player", ":i_slot"),
             (neq, ":cur_modifier", ":modifier"),
             (assign, ":has_without_modifier", 1),
             (assign, ":inv_size", 0), #break
         (try_end),
-    (try_end),
 
-    (eq, ":has_without_modifier", 1),
-]),
+        (try_begin),
+            (eq, ":has_without_modifier", 0),
+            (store_party_size_wo_prisoners, ":size", "p_follower_party"),
+            (gt, ":size", 0),
+            (troop_get_inventory_capacity, ":inv_size", "trp_follower_party_mules"),
+            (try_for_range, ":i_slot", 0, ":inv_size"),
+                (troop_get_inventory_slot, ":cur_item", "trp_follower_party_mules", ":i_slot"),
+                (eq, ":cur_item", ":item_id"),
+                (troop_get_inventory_slot_modifier, ":cur_modifier", "trp_follower_party_mules", ":i_slot"),
+                (neq, ":cur_modifier", ":modifier"),
+                (assign, ":has_without_modifier", 1),
+                (assign, ":inv_size", 0), #break
+            (try_end),
+        (try_end),
+
+        (eq, ":has_without_modifier", 1),
+    ]),
 
 # script_get_player_party_morale_values modified by motomataru
 # Output: reg0 = player_party_morale_target
@@ -19090,6 +19122,7 @@ scripts = scripts_hardcoded + [
     (val_clamp, ":new_morale", 0, 100),
     (assign, reg0, ":new_morale"),
 ]),
+
 #moral motomataru chief acaba
 
 # MOTO end changes to capture log entries
@@ -19499,77 +19532,77 @@ scripts = scripts_hardcoded + [
 # Input: party_no
 # Output: none
 ("party_calculate_and_set_nearby_friend_enemy_follower_strengths",
-[
-    (store_script_param, ":party_no", 1),
-    (assign, ":follower_strength", 0),
-    (assign, ":friend_strength", 0),
-    (assign, ":enemy_strength", 0),
-    (store_faction_of_party, ":party_faction", ":party_no"),
-    ##diplomacy start+ add support for promoted kingdom ladies
-    (store_add, ":end_cond", heroes_end, 1), #<- changed active_npcs to heroes
-    (try_for_range, ":iteration", heroes_begin, ":end_cond"), #<- changed active_npcs to heroes
-        (try_begin),
-            (eq, ":iteration", heroes_end), #<- changed active_npcs to heroes
-            (assign, ":cur_troop", "trp_player"),
-        (else_try),
-            (assign, ":cur_troop", ":iteration"),
-        (try_end),
-        ##diplomacy end+
-
-        (troop_slot_eq, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
-        (troop_get_slot, ":cur_troop_party", ":cur_troop", slot_troop_leaded_party),
-        (ge, ":cur_troop_party", 0),
-        (party_is_active, ":cur_troop_party"),
-
-        #I moved these lines here from (*1) to faster process, ozan.
-        (store_troop_faction, ":army_faction", ":cur_troop"),
-        (store_relation, ":relation", ":army_faction", ":party_faction"),
-        (this_or_next|neq, ":relation", 0),
-        (eq, ":army_faction", ":party_faction"),
-        #ozan end
-
-        (neq, ":party_no", ":cur_troop_party"),
-        (party_get_slot, ":str", ":cur_troop_party", slot_party_cached_strength),
-        (try_begin),
-            (neg|is_between, ":party_no", centers_begin, centers_end),
-            (party_slot_eq, ":cur_troop_party", slot_party_ai_state, spai_accompanying_army),
-            (party_get_slot, ":commander_party", ":cur_troop_party", slot_party_ai_object),
-            (eq, ":commander_party", ":party_no"),
-            (val_add, ":follower_strength", ":str"),
-        (else_try),
-            (store_distance_to_party_from_party, ":distance", ":cur_troop_party", ":party_no"),
-            (lt, ":distance", 20),
-
-            #(*1)
-
+    [
+        (store_script_param, ":party_no", 1),
+        (assign, ":follower_strength", 0),
+        (assign, ":friend_strength", 0),
+        (assign, ":enemy_strength", 0),
+        (store_faction_of_party, ":party_faction", ":party_no"),
+        ##diplomacy start+ add support for promoted kingdom ladies
+        (store_add, ":end_cond", heroes_end, 1), #<- changed active_npcs to heroes
+        (try_for_range, ":iteration", heroes_begin, ":end_cond"), #<- changed active_npcs to heroes
             (try_begin),
-                (lt, ":distance", 5),
-                (assign, ":str_divided", ":str"),
+                (eq, ":iteration", heroes_end), #<- changed active_npcs to heroes
+                (assign, ":cur_troop", "trp_player"),
             (else_try),
-                (lt, ":distance", 10),
-                (store_div, ":str_divided", ":str", 2),
-            (else_try),
-                (lt, ":distance", 15),
-                (store_div, ":str_divided", ":str", 4),
-            (else_try),
-                (store_div, ":str_divided", ":str", 8),
+                (assign, ":cur_troop", ":iteration"),
             (try_end),
+            ##diplomacy end+
 
+            (troop_slot_eq, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
+            (troop_get_slot, ":cur_troop_party", ":cur_troop", slot_troop_leaded_party),
+            (ge, ":cur_troop_party", 0),
+            (party_is_active, ":cur_troop_party"),
+
+            #I moved these lines here from (*1) to faster process, ozan.
+            (store_troop_faction, ":army_faction", ":cur_troop"),
+            (store_relation, ":relation", ":army_faction", ":party_faction"),
+            (this_or_next|neq, ":relation", 0),
+            (eq, ":army_faction", ":party_faction"),
+            #ozan end
+
+            (neq, ":party_no", ":cur_troop_party"),
+            (party_get_slot, ":str", ":cur_troop_party", slot_party_cached_strength),
             (try_begin),
-                (this_or_next|eq, ":army_faction", ":party_faction"),
-                (gt, ":relation", 0),
-                (val_add, ":friend_strength", ":str_divided"),
+                (neg|is_between, ":party_no", centers_begin, centers_end),
+                (party_slot_eq, ":cur_troop_party", slot_party_ai_state, spai_accompanying_army),
+                (party_get_slot, ":commander_party", ":cur_troop_party", slot_party_ai_object),
+                (eq, ":commander_party", ":party_no"),
+                (val_add, ":follower_strength", ":str"),
             (else_try),
-                (lt, ":relation", 0),
-                (val_add, ":enemy_strength", ":str_divided"),
+                (store_distance_to_party_from_party, ":distance", ":cur_troop_party", ":party_no"),
+                (lt, ":distance", 20),
+
+                #(*1)
+
+                (try_begin),
+                    (lt, ":distance", 5),
+                    (assign, ":str_divided", ":str"),
+                (else_try),
+                    (lt, ":distance", 10),
+                    (store_div, ":str_divided", ":str", 2),
+                (else_try),
+                    (lt, ":distance", 15),
+                    (store_div, ":str_divided", ":str", 4),
+                (else_try),
+                    (store_div, ":str_divided", ":str", 8),
+                (try_end),
+
+                (try_begin),
+                    (this_or_next|eq, ":army_faction", ":party_faction"),
+                    (gt, ":relation", 0),
+                    (val_add, ":friend_strength", ":str_divided"),
+                (else_try),
+                    (lt, ":relation", 0),
+                    (val_add, ":enemy_strength", ":str_divided"),
+                (try_end),
             (try_end),
         (try_end),
-    (try_end),
 
-    (party_set_slot, ":party_no", slot_party_follower_strength, ":follower_strength"),
-    (party_set_slot, ":party_no", slot_party_nearby_friend_strength, ":friend_strength"),
-    (party_set_slot, ":party_no", slot_party_nearby_enemy_strength, ":enemy_strength"),
-]),
+        (party_set_slot, ":party_no", slot_party_follower_strength, ":follower_strength"),
+        (party_set_slot, ":party_no", slot_party_nearby_friend_strength, ":friend_strength"),
+        (party_set_slot, ":party_no", slot_party_nearby_enemy_strength, ":enemy_strength"),
+    ]),
 
 # script_init_ai_calculation
 # Input: none
@@ -20514,6 +20547,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_add_notification_menu
 # Input: arg1 = menu_no, arg2 = menu_var_1, arg3 = menu_var_2
 # Output: none
@@ -20536,6 +20570,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_finish_quest
 # Input: arg1 = quest_no, arg2 = finish_percentage
 # Output: none
@@ -20571,6 +20606,7 @@ scripts = scripts_hardcoded + [
     (call_script, "script_troop_add_gold", "trp_player", ":quest_gold_reward"),
     (call_script, "script_end_quest", ":quest_no"),
 ]),
+
 # script_get_information_about_troops_position
 # Input: arg1 = troop_no, arg2 = time (0 if present tense, 1 if past tense)
 # Output: s1 = String, reg0 = knows-or-not
@@ -20739,6 +20775,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":scene_to_use"),
 ]),
+
 # script_setup_random_scene
 # Input: arg1 = center_no, arg2 = mission_template_no
 # Output: none
@@ -20901,6 +20938,7 @@ scripts = scripts_hardcoded + [
     # (try_end),
     (jump_to_scene, ":scene_to_use"),
 ]),
+
 # script_setup_random_scene_native
 # Input: arg1 = center_no, arg2 = mission_template_no
 # Output: none
@@ -21522,55 +21560,55 @@ scripts = scripts_hardcoded + [
 # Input: team_no
 # Output: battle_tactic
 ("select_battle_tactic_aux",
-[
-    (store_script_param, ":team_no", 1),
-    (store_script_param, ":defense_not_an_option", 2),
-    (assign, ":battle_tactic", 0),
-    (get_player_agent_no, ":player_agent"),
-    (agent_get_team, ":player_team", ":player_agent"),
-    (try_begin),
-        (eq, "$cant_leave_encounter", 1),
-        (teams_are_enemies, ":team_no", ":player_team"),
-        (assign, ":defense_not_an_option", 1),
-    (try_end),
-    (call_script, "script_team_get_class_percentages", ":team_no", 0),
-    #      (assign, ":ai_perc_infantry", reg0),
-    (assign, ":ai_perc_archers", reg1),
-    (assign, ":ai_perc_cavalry", reg2),
-    (call_script, "script_team_get_class_percentages", ":team_no", 1), #enemies of the ai_team
-    #      (assign, ":enemy_perc_infantry", reg0),
-    #      (assign, ":enemy_perc_archers", reg1),
-    #      (assign, ":enemy_perc_cavalry", reg2),
-
-    (store_random_in_range, ":rand", 0, 100),
-    (try_begin),
-        (assign, ":continue", 0),
+    [
+        (store_script_param, ":team_no", 1),
+        (store_script_param, ":defense_not_an_option", 2),
+        (assign, ":battle_tactic", 0),
+        (get_player_agent_no, ":player_agent"),
+        (agent_get_team, ":player_team", ":player_agent"),
         (try_begin),
+            (eq, "$cant_leave_encounter", 1),
             (teams_are_enemies, ":team_no", ":player_team"),
-            (party_slot_eq, "$g_enemy_party", slot_party_type, spt_kingdom_hero_party),
-            (assign, ":continue", 1),
-        (else_try),
-            (neg|teams_are_enemies, ":team_no", ":player_team"),
-            (gt, "$g_ally_party", 0),
-            (party_slot_eq, "$g_ally_party", slot_party_type, spt_kingdom_hero_party),
-            (assign, ":continue", 1),
+            (assign, ":defense_not_an_option", 1),
         (try_end),
-        #(this_or_next|lt, ":rand", 20),
-        (eq, ":continue", 1),
-        (store_faction_of_party, ":enemy_faction_no", "$g_enemy_party"),
-        (neq, ":enemy_faction_no", "fac_kingdom_3"), #don't let khergits use battle tactics
+        (call_script, "script_team_get_class_percentages", ":team_no", 0),
+        #      (assign, ":ai_perc_infantry", reg0),
+        (assign, ":ai_perc_archers", reg1),
+        (assign, ":ai_perc_cavalry", reg2),
+        (call_script, "script_team_get_class_percentages", ":team_no", 1), #enemies of the ai_team
+        #      (assign, ":enemy_perc_infantry", reg0),
+        #      (assign, ":enemy_perc_archers", reg1),
+        #      (assign, ":enemy_perc_cavalry", reg2),
+
+        (store_random_in_range, ":rand", 0, 100),
         (try_begin),
-            (eq, ":defense_not_an_option", 0),
-            (gt, ":ai_perc_archers", 50),
-            (lt, ":ai_perc_cavalry", 35),
-            (assign, ":battle_tactic", btactic_hold),
-        (else_try),
-            (lt, ":rand", 80),
-            (assign, ":battle_tactic", btactic_follow_leader),
+            (assign, ":continue", 0),
+            (try_begin),
+                (teams_are_enemies, ":team_no", ":player_team"),
+                (party_slot_eq, "$g_enemy_party", slot_party_type, spt_kingdom_hero_party),
+                (assign, ":continue", 1),
+            (else_try),
+                (neg|teams_are_enemies, ":team_no", ":player_team"),
+                (gt, "$g_ally_party", 0),
+                (party_slot_eq, "$g_ally_party", slot_party_type, spt_kingdom_hero_party),
+                (assign, ":continue", 1),
+            (try_end),
+            #(this_or_next|lt, ":rand", 20),
+            (eq, ":continue", 1),
+            (store_faction_of_party, ":enemy_faction_no", "$g_enemy_party"),
+            (neq, ":enemy_faction_no", "fac_kingdom_3"), #don't let khergits use battle tactics
+            (try_begin),
+                (eq, ":defense_not_an_option", 0),
+                (gt, ":ai_perc_archers", 50),
+                (lt, ":ai_perc_cavalry", 35),
+                (assign, ":battle_tactic", btactic_hold),
+            (else_try),
+                (lt, ":rand", 80),
+                (assign, ":battle_tactic", btactic_follow_leader),
+            (try_end),
         (try_end),
-    (try_end),
-    (assign, reg0, ":battle_tactic"),
-]),
+        (assign, reg0, ":battle_tactic"),
+    ]),
 
 # script_battle_tactic_init
 # Input: none
@@ -21783,6 +21821,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_change_courage_around_agent_for_routed_agents
 ("change_courage_around_agent_for_routed_agents", [
     (store_script_param, ":delta_courage", 1),
@@ -21933,6 +21972,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]), #ozan
+
 #jacobhinds Morale Code END
 
 # script_battle_tactic_apply_aux
@@ -22008,115 +22048,115 @@ scripts = scripts_hardcoded + [
 # Input: arg1: team_no, arg2: try for team's enemies
 # Output: reg0: percentage infantry, reg1: percentage archers, reg2: percentage cavalry
 ("team_get_class_percentages",
-[
-    (assign, ":num_infantry", 0),
-    (assign, ":num_archers", 0),
-    (assign, ":num_cavalry", 0),
-    (assign, ":num_total", 0),
-    (store_script_param, ":team_no", 1),
-    (store_script_param, ":negate", 2),
-    (try_for_agents, ":cur_agent"),
-        (agent_is_alive, ":cur_agent"),
-        (agent_is_human, ":cur_agent"),
-        (agent_get_team, ":agent_team", ":cur_agent"),
-        (assign, ":continue", 0),
-        (try_begin),
-            (eq, ":negate", 1),
-            (teams_are_enemies, ":agent_team", ":team_no"),
-            (assign, ":continue", 1),
-        (else_try),
-            (eq, ":agent_team", ":team_no"),
-            (assign, ":continue", 1),
+    [
+        (assign, ":num_infantry", 0),
+        (assign, ":num_archers", 0),
+        (assign, ":num_cavalry", 0),
+        (assign, ":num_total", 0),
+        (store_script_param, ":team_no", 1),
+        (store_script_param, ":negate", 2),
+        (try_for_agents, ":cur_agent"),
+            (agent_is_alive, ":cur_agent"),
+            (agent_is_human, ":cur_agent"),
+            (agent_get_team, ":agent_team", ":cur_agent"),
+            (assign, ":continue", 0),
+            (try_begin),
+                (eq, ":negate", 1),
+                (teams_are_enemies, ":agent_team", ":team_no"),
+                (assign, ":continue", 1),
+            (else_try),
+                (eq, ":agent_team", ":team_no"),
+                (assign, ":continue", 1),
+            (try_end),
+            (eq, ":continue", 1),
+            (val_add, ":num_total", 1),
+            (agent_get_class, ":agent_class", ":cur_agent"),
+            (try_begin),
+                (eq, ":agent_class", grc_infantry),
+                (val_add, ":num_infantry", 1),
+            (else_try),
+                (eq, ":agent_class", grc_archers),
+                (val_add, ":num_archers", 1),
+            (else_try),
+                (eq, ":agent_class", grc_cavalry),
+                (val_add, ":num_cavalry", 1),
+            (try_end),
         (try_end),
-        (eq, ":continue", 1),
-        (val_add, ":num_total", 1),
-        (agent_get_class, ":agent_class", ":cur_agent"),
         (try_begin),
-            (eq, ":agent_class", grc_infantry),
-            (val_add, ":num_infantry", 1),
-        (else_try),
-            (eq, ":agent_class", grc_archers),
-            (val_add, ":num_archers", 1),
-        (else_try),
-            (eq, ":agent_class", grc_cavalry),
-            (val_add, ":num_cavalry", 1),
+            (eq, ":num_total", 0),
+            (assign, ":num_total", 1),
         (try_end),
-    (try_end),
-    (try_begin),
-        (eq, ":num_total", 0),
-        (assign, ":num_total", 1),
-    (try_end),
-    (store_mul, ":perc_infantry", ":num_infantry", 100),
-    (val_div, ":perc_infantry", ":num_total"),
-    (store_mul, ":perc_archers", ":num_archers", 100),
-    (val_div, ":perc_archers", ":num_total"),
-    (store_mul, ":perc_cavalry", ":num_cavalry", 100),
-    (val_div, ":perc_cavalry", ":num_total"),
-    (assign, reg0, ":perc_infantry"),
-    (assign, reg1, ":perc_archers"),
-    (assign, reg2, ":perc_cavalry"),
-]),
+        (store_mul, ":perc_infantry", ":num_infantry", 100),
+        (val_div, ":perc_infantry", ":num_total"),
+        (store_mul, ":perc_archers", ":num_archers", 100),
+        (val_div, ":perc_archers", ":num_total"),
+        (store_mul, ":perc_cavalry", ":num_cavalry", 100),
+        (val_div, ":perc_cavalry", ":num_total"),
+        (assign, reg0, ":perc_infantry"),
+        (assign, reg1, ":perc_archers"),
+        (assign, reg2, ":perc_cavalry"),
+    ]),
 
 # script_get_closest3_distance_of_enemies_at_pos1
 # Input: arg1: team_no, pos1
 # Output: reg0: distance in cms.
 ("get_closest3_distance_of_enemies_at_pos1",
-[
-    (assign, ":min_distance_1", 100000),
-    (assign, ":min_distance_2", 100000),
-    (assign, ":min_distance_3", 100000),
+    [
+        (assign, ":min_distance_1", 100000),
+        (assign, ":min_distance_2", 100000),
+        (assign, ":min_distance_3", 100000),
 
-    (store_script_param, ":team_no", 1),
-    (try_for_agents, ":cur_agent"),
-        (agent_is_alive, ":cur_agent"),
-        (agent_is_human, ":cur_agent"),
-        (agent_get_team, ":agent_team", ":cur_agent"),
-        (teams_are_enemies, ":agent_team", ":team_no"),
+        (store_script_param, ":team_no", 1),
+        (try_for_agents, ":cur_agent"),
+            (agent_is_alive, ":cur_agent"),
+            (agent_is_human, ":cur_agent"),
+            (agent_get_team, ":agent_team", ":cur_agent"),
+            (teams_are_enemies, ":agent_team", ":team_no"),
 
-        (agent_get_position, pos2, ":cur_agent"),
-        (get_distance_between_positions, ":cur_dist", pos2, pos1),
-        (try_begin),
-            (lt, ":cur_dist", ":min_distance_1"),
-            (assign, ":min_distance_3", ":min_distance_2"),
-            (assign, ":min_distance_2", ":min_distance_1"),
-            (assign, ":min_distance_1", ":cur_dist"),
-        (else_try),
-            (lt, ":cur_dist", ":min_distance_2"),
-            (assign, ":min_distance_3", ":min_distance_2"),
-            (assign, ":min_distance_2", ":cur_dist"),
-        (else_try),
-            (lt, ":cur_dist", ":min_distance_3"),
-            (assign, ":min_distance_3", ":cur_dist"),
+            (agent_get_position, pos2, ":cur_agent"),
+            (get_distance_between_positions, ":cur_dist", pos2, pos1),
+            (try_begin),
+                (lt, ":cur_dist", ":min_distance_1"),
+                (assign, ":min_distance_3", ":min_distance_2"),
+                (assign, ":min_distance_2", ":min_distance_1"),
+                (assign, ":min_distance_1", ":cur_dist"),
+            (else_try),
+                (lt, ":cur_dist", ":min_distance_2"),
+                (assign, ":min_distance_3", ":min_distance_2"),
+                (assign, ":min_distance_2", ":cur_dist"),
+            (else_try),
+                (lt, ":cur_dist", ":min_distance_3"),
+                (assign, ":min_distance_3", ":cur_dist"),
+            (try_end),
         (try_end),
-    (try_end),
 
-    (assign, ":total_distance", 0),
-    (assign, ":total_count", 0),
-    (try_begin),
-        (lt, ":min_distance_1", 100000),
-        (val_add, ":total_distance", ":min_distance_1"),
-        (val_add, ":total_count", 1),
-    (try_end),
-    (try_begin),
-        (lt, ":min_distance_2", 100000),
-        (val_add, ":total_distance", ":min_distance_2"),
-        (val_add, ":total_count", 1),
-    (try_end),
-    (try_begin),
-        (lt, ":min_distance_3", 100000),
-        (val_add, ":total_distance", ":min_distance_3"),
-        (val_add, ":total_count", 1),
-    (try_end),
-    (assign, ":average_distance", 100000),
-    (try_begin),
-        (gt, ":total_count", 0),
-        (store_div, ":average_distance", ":total_distance", ":total_count"),
-    (try_end),
-    (assign, reg0, ":average_distance"),
-    (assign, reg1, ":min_distance_1"),
-    (assign, reg2, ":min_distance_2"),
-    (assign, reg3, ":min_distance_3"),
-]),
+        (assign, ":total_distance", 0),
+        (assign, ":total_count", 0),
+        (try_begin),
+            (lt, ":min_distance_1", 100000),
+            (val_add, ":total_distance", ":min_distance_1"),
+            (val_add, ":total_count", 1),
+        (try_end),
+        (try_begin),
+            (lt, ":min_distance_2", 100000),
+            (val_add, ":total_distance", ":min_distance_2"),
+            (val_add, ":total_count", 1),
+        (try_end),
+        (try_begin),
+            (lt, ":min_distance_3", 100000),
+            (val_add, ":total_distance", ":min_distance_3"),
+            (val_add, ":total_count", 1),
+        (try_end),
+        (assign, ":average_distance", 100000),
+        (try_begin),
+            (gt, ":total_count", 0),
+            (store_div, ":average_distance", ":total_distance", ":total_count"),
+        (try_end),
+        (assign, reg0, ":average_distance"),
+        (assign, reg1, ":min_distance_1"),
+        (assign, reg2, ":min_distance_2"),
+        (assign, reg3, ":min_distance_3"),
+    ]),
 
 # script_team_get_average_position_of_enemies
 # Input: arg1: team_no,
@@ -22616,117 +22656,117 @@ scripts = scripts_hardcoded + [
 # Input: arg1 = players_side_damage, arg2 = enemy_side_damage, arg3 = continue_battle s5 = title_string
 # Output: none
 ("simulate_retreat",
-[
-    (call_script, "script_music_set_situation_with_culture", mtf_sit_killed),
-    (set_show_messages, 0),
-    (store_script_param, ":players_side_damage", 1),
-    (store_script_param, ":enemy_side_damage", 2),
-    (store_script_param, ":continue_battle", 3),
+    [
+        (call_script, "script_music_set_situation_with_culture", mtf_sit_killed),
+        (set_show_messages, 0),
+        (store_script_param, ":players_side_damage", 1),
+        (store_script_param, ":enemy_side_damage", 2),
+        (store_script_param, ":continue_battle", 3),
 
-    (assign, ":players_side_strength", 0),
-    (assign, ":enemy_side_strength", 0),
+        (assign, ":players_side_strength", 0),
+        (assign, ":enemy_side_strength", 0),
 
-    (assign, ":do_calculate", 1),
-    (try_begin),
+        (assign, ":do_calculate", 1),
+        (try_begin),
+            (try_for_agents, ":cur_agent"),
+                (agent_is_human, ":cur_agent"),
+                (agent_is_alive, ":cur_agent"),
+                (agent_set_slot, ":cur_agent", slot_agent_is_alive_before_retreat, 1), #needed for simulation
+
+                (agent_get_troop_id, ":cur_troop", ":cur_agent"),
+                (store_character_level, ":cur_level", ":cur_troop"),
+                (val_min, ":cur_level", 63),
+                (val_add, ":cur_level", 5),
+                (try_begin),
+                    (troop_is_hero, ":cur_troop"),
+                    (val_add, ":cur_level", 5),
+                (try_end),
+                (try_begin),
+                    (agent_is_ally, ":cur_agent"),
+                    (val_add, ":players_side_strength", ":cur_level"),
+                (else_try),
+                    (val_add, ":enemy_side_strength", ":cur_level"),
+                (try_end),
+            (try_end),
+            (eq, "$pin_player_fallen", 0),
+            (lt, ":enemy_side_strength", ":players_side_strength"),
+            (eq, ":continue_battle", 1),
+            (assign, ":do_calculate", 0),
+        (try_end),
+
+        (try_begin),
+            (eq, ":do_calculate", 1),
+
+            (assign, "$g_last_mission_player_damage", 0),
+            (party_clear, "p_temp_party"),
+            (party_clear, "p_temp_party_2"),
+            (call_script, "script_simulate_battle_with_agents_aux", 0, ":players_side_damage"),
+            (call_script, "script_simulate_battle_with_agents_aux", 1, ":enemy_side_damage"),
+
+            (assign, ":display_casualties", 0),
+
+            (try_begin),
+                (gt, "$g_last_mission_player_damage", 0),
+                (assign, ":display_casualties", 1),
+                (assign, reg1, "$g_last_mission_player_damage"),
+                (str_store_string, s12, "str_casualty_display_hp"),
+            (else_try),
+                (str_clear, s12),
+            (try_end),
+
+            (call_script, "script_print_casualties_to_s0", "p_temp_party", 1),
+            (try_begin),
+                (party_get_num_companion_stacks, ":num_stacks", "p_temp_party"),
+                (gt, ":num_stacks", 0),
+                (assign, ":display_casualties", 1),
+            (try_end),
+            (str_store_string_reg, s10, s0),
+
+            (call_script, "script_print_casualties_to_s0", "p_temp_party_2", 1),
+            (try_begin),
+                (party_get_num_companion_stacks, ":num_stacks", "p_temp_party_2"),
+                (gt, ":num_stacks", 0),
+                (assign, ":display_casualties", 1),
+            (try_end),
+            (str_store_string_reg, s11, s0),
+            (try_begin),
+                (eq, ":display_casualties", 1),
+                (dialog_box, "str_casualty_display", s5),
+            (try_end),
+        (try_end),
+        (set_show_messages, 1),
+
+        #Calculating morale penalty (can be between 0-30)
+        (assign, ":ally_casualties", 0),
+        (assign, ":enemy_casualties", 0),
+        (assign, ":total_allies", 0),
+
         (try_for_agents, ":cur_agent"),
             (agent_is_human, ":cur_agent"),
-            (agent_is_alive, ":cur_agent"),
-            (agent_set_slot, ":cur_agent", slot_agent_is_alive_before_retreat, 1), #needed for simulation
-
-            (agent_get_troop_id, ":cur_troop", ":cur_agent"),
-            (store_character_level, ":cur_level", ":cur_troop"),
-            (val_min, ":cur_level", 63),
-            (val_add, ":cur_level", 5),
-            (try_begin),
-                (troop_is_hero, ":cur_troop"),
-                (val_add, ":cur_level", 5),
-            (try_end),
             (try_begin),
                 (agent_is_ally, ":cur_agent"),
-                (val_add, ":players_side_strength", ":cur_level"),
+                (val_add, ":total_allies", 1),
+                (try_begin),
+                    (neg|agent_is_alive, ":cur_agent"),
+                    (val_add, ":ally_casualties", 1),
+                (try_end),
             (else_try),
-                (val_add, ":enemy_side_strength", ":cur_level"),
-            (try_end),
-        (try_end),
-        (eq, "$pin_player_fallen", 0),
-        (lt, ":enemy_side_strength", ":players_side_strength"),
-        (eq, ":continue_battle", 1),
-        (assign, ":do_calculate", 0),
-    (try_end),
-
-    (try_begin),
-        (eq, ":do_calculate", 1),
-
-        (assign, "$g_last_mission_player_damage", 0),
-        (party_clear, "p_temp_party"),
-        (party_clear, "p_temp_party_2"),
-        (call_script, "script_simulate_battle_with_agents_aux", 0, ":players_side_damage"),
-        (call_script, "script_simulate_battle_with_agents_aux", 1, ":enemy_side_damage"),
-
-        (assign, ":display_casualties", 0),
-
-        (try_begin),
-            (gt, "$g_last_mission_player_damage", 0),
-            (assign, ":display_casualties", 1),
-            (assign, reg1, "$g_last_mission_player_damage"),
-            (str_store_string, s12, "str_casualty_display_hp"),
-        (else_try),
-            (str_clear, s12),
-        (try_end),
-
-        (call_script, "script_print_casualties_to_s0", "p_temp_party", 1),
-        (try_begin),
-            (party_get_num_companion_stacks, ":num_stacks", "p_temp_party"),
-            (gt, ":num_stacks", 0),
-            (assign, ":display_casualties", 1),
-        (try_end),
-        (str_store_string_reg, s10, s0),
-
-        (call_script, "script_print_casualties_to_s0", "p_temp_party_2", 1),
-        (try_begin),
-            (party_get_num_companion_stacks, ":num_stacks", "p_temp_party_2"),
-            (gt, ":num_stacks", 0),
-            (assign, ":display_casualties", 1),
-        (try_end),
-        (str_store_string_reg, s11, s0),
-        (try_begin),
-            (eq, ":display_casualties", 1),
-            (dialog_box, "str_casualty_display", s5),
-        (try_end),
-    (try_end),
-    (set_show_messages, 1),
-
-    #Calculating morale penalty (can be between 0-30)
-    (assign, ":ally_casualties", 0),
-    (assign, ":enemy_casualties", 0),
-    (assign, ":total_allies", 0),
-
-    (try_for_agents, ":cur_agent"),
-        (agent_is_human, ":cur_agent"),
-        (try_begin),
-            (agent_is_ally, ":cur_agent"),
-            (val_add, ":total_allies", 1),
-            (try_begin),
                 (neg|agent_is_alive, ":cur_agent"),
-                (val_add, ":ally_casualties", 1),
+                (val_add, ":enemy_casualties", 1),
             (try_end),
-        (else_try),
-            (neg|agent_is_alive, ":cur_agent"),
-            (val_add, ":enemy_casualties", 1),
         (try_end),
-    (try_end),
-    (store_add, ":total_casualties", ":ally_casualties", ":enemy_casualties"),
-    (try_begin),
-        (gt, ":total_casualties", 0),
-        (store_mul, ":morale_adder", ":ally_casualties", 100),
-        (val_div, ":morale_adder", ":total_casualties"),
-        (val_mul, ":morale_adder", ":ally_casualties"),
-        (val_div, ":morale_adder", ":total_allies"),
-        (val_mul, ":morale_adder", -30),
-        (val_div, ":morale_adder", 100),
-        (call_script, "script_change_player_party_morale", ":morale_adder"),
-    (try_end),
-]),
+        (store_add, ":total_casualties", ":ally_casualties", ":enemy_casualties"),
+        (try_begin),
+            (gt, ":total_casualties", 0),
+            (store_mul, ":morale_adder", ":ally_casualties", 100),
+            (val_div, ":morale_adder", ":total_casualties"),
+            (val_mul, ":morale_adder", ":ally_casualties"),
+            (val_div, ":morale_adder", ":total_allies"),
+            (val_mul, ":morale_adder", -30),
+            (val_div, ":morale_adder", 100),
+            (call_script, "script_change_player_party_morale", ":morale_adder"),
+        (try_end),
+    ]),
 
 # script_simulate_battle_with_parties
 # Input: fraction of player party that is at risk
@@ -22894,118 +22934,118 @@ scripts = scripts_hardcoded + [
 # Input: arg1 = attacker_side (0 = ally, 1 = enemy), arg2 = damage amount
 # Output: none
 ("simulate_battle_with_agents_aux",
-[
-    (store_script_param_1, ":attacker_side"),
-    (store_script_param_2, ":damage"),
+    [
+        (store_script_param_1, ":attacker_side"),
+        (store_script_param_2, ":damage"),
 
-    (get_player_agent_no, ":player_agent"),
-    (try_for_agents, ":cur_agent"),
-        (neq, ":player_agent", ":cur_agent"),
-        (agent_is_human, ":cur_agent"),
-        #do not check agent_is_alive, check slot_agent_is_alive_before_retreat instead, so that dead agents can still hit enemies
-        (agent_slot_eq, ":cur_agent", slot_agent_is_alive_before_retreat, 1),
-        (try_begin),
-            (agent_is_ally, ":cur_agent"),
-            (assign, ":cur_agents_side", 0),
-        (else_try),
-            (assign, ":cur_agents_side", 1),
-        (try_end),
-        (eq, ":cur_agents_side", ":attacker_side"),
-        (agent_get_position, pos2, ":cur_agent"),
-        (assign, ":closest_agent", -1),
-        (assign, ":min_distance", 100000),
-        (try_for_agents, ":cur_agent_2"),
-            (agent_is_human, ":cur_agent_2"),
-            (agent_is_alive, ":cur_agent_2"),
+        (get_player_agent_no, ":player_agent"),
+        (try_for_agents, ":cur_agent"),
+            (neq, ":player_agent", ":cur_agent"),
+            (agent_is_human, ":cur_agent"),
+            #do not check agent_is_alive, check slot_agent_is_alive_before_retreat instead, so that dead agents can still hit enemies
+            (agent_slot_eq, ":cur_agent", slot_agent_is_alive_before_retreat, 1),
             (try_begin),
-                (agent_is_ally, ":cur_agent_2"),
-                (assign, ":cur_agents_side_2", 0),
+                (agent_is_ally, ":cur_agent"),
+                (assign, ":cur_agents_side", 0),
             (else_try),
-                (assign, ":cur_agents_side_2", 1),
+                (assign, ":cur_agents_side", 1),
             (try_end),
-            (this_or_next|neq, ":cur_agent_2", ":player_agent"),
-            (eq, "$pin_player_fallen", 0),
-            (neq, ":attacker_side", ":cur_agents_side_2"),
-            (agent_get_position, pos3, ":cur_agent_2"),
-            (get_distance_between_positions, ":cur_distance", pos2, pos3),
-            (lt, ":cur_distance", ":min_distance"),
-            (assign, ":min_distance", ":cur_distance"),
-            (assign, ":closest_agent", ":cur_agent_2"),
-        (try_end),
-        (ge, ":closest_agent", 0),
-        #Fight
-        (agent_get_class, ":agent_class", ":cur_agent"),
-        (assign, ":agents_speed", 1),
-        (assign, ":agents_additional_hit", 0),
-        (try_begin),
-            (eq, ":agent_class", grc_archers),
-            (assign, ":agents_additional_hit", 2),
-        (else_try),
-            (eq, ":agent_class", grc_cavalry),
-            (assign, ":agents_speed", 2),
-        (try_end),
-        (agent_get_class, ":agent_class", ":closest_agent"),
-        (assign, ":agents_speed_2", 1),
-        (try_begin),
-            (eq, ":agent_class", grc_cavalry),
-            (assign, ":agents_speed_2", 2),
-        (try_end),
-        (assign, ":agents_hit", 18000),
-        (val_add, ":min_distance", 3000),
-        (val_div, ":agents_hit", ":min_distance"),
-        (val_mul, ":agents_hit", 2), # max 10, min 2 hits within 150 meters
-
-        (val_mul, ":agents_hit", ":agents_speed"),
-        (val_div, ":agents_hit", ":agents_speed_2"),
-        (val_add, ":agents_hit", ":agents_additional_hit"),
-
-        (assign, ":cur_damage", ":damage"),
-        (agent_get_troop_id, ":closest_troop", ":closest_agent"),
-        (agent_get_troop_id, ":cur_troop", ":cur_agent"),
-        (store_character_level, ":closest_level", ":closest_troop"),
-        (val_min, ":closest_level", 63),
-        (store_character_level, ":cur_level", ":cur_troop"),
-        (val_min, ":cur_level", 63),
-        (store_sub, ":level_dif", ":cur_level", ":closest_level"),
-        (val_div, ":level_dif", 5),
-        (val_add, ":cur_damage", ":level_dif"),
-
-        (try_begin),
-            (eq, ":closest_agent", ":player_agent"),
-            (val_div, ":cur_damage", 2),
-            (store_agent_hit_points, ":init_player_hit_points", ":player_agent", 1),
-        (try_end),
-
-        (try_for_range, ":unused", 0, ":agents_hit"),
-            (store_random_in_range, ":random_damage", 0, 100),
-            (lt, ":random_damage", ":cur_damage"),
-            (agent_deliver_damage_to_agent, ":cur_agent", ":closest_agent"),
-        (try_end),
-
-        (try_begin),
-            (eq, ":closest_agent", ":player_agent"),
-            (store_agent_hit_points, ":final_player_hit_points", ":player_agent", 1),
-            (store_sub, ":hit_points_difference", ":init_player_hit_points", ":final_player_hit_points"),
-            (val_add, "$g_last_mission_player_damage", ":hit_points_difference"),
-        (try_end),
-
-        (neg|agent_is_alive, ":closest_agent"),
-        (try_begin),
-            (eq, ":attacker_side", 1),
-            (party_add_members, "p_temp_party", ":closest_troop", 1),
+            (eq, ":cur_agents_side", ":attacker_side"),
+            (agent_get_position, pos2, ":cur_agent"),
+            (assign, ":closest_agent", -1),
+            (assign, ":min_distance", 100000),
+            (try_for_agents, ":cur_agent_2"),
+                (agent_is_human, ":cur_agent_2"),
+                (agent_is_alive, ":cur_agent_2"),
+                (try_begin),
+                    (agent_is_ally, ":cur_agent_2"),
+                    (assign, ":cur_agents_side_2", 0),
+                (else_try),
+                    (assign, ":cur_agents_side_2", 1),
+                (try_end),
+                (this_or_next|neq, ":cur_agent_2", ":player_agent"),
+                (eq, "$pin_player_fallen", 0),
+                (neq, ":attacker_side", ":cur_agents_side_2"),
+                (agent_get_position, pos3, ":cur_agent_2"),
+                (get_distance_between_positions, ":cur_distance", pos2, pos3),
+                (lt, ":cur_distance", ":min_distance"),
+                (assign, ":min_distance", ":cur_distance"),
+                (assign, ":closest_agent", ":cur_agent_2"),
+            (try_end),
+            (ge, ":closest_agent", 0),
+            #Fight
+            (agent_get_class, ":agent_class", ":cur_agent"),
+            (assign, ":agents_speed", 1),
+            (assign, ":agents_additional_hit", 0),
             (try_begin),
-                (agent_is_wounded, ":closest_agent"),
-                (party_wound_members, "p_temp_party", ":closest_troop", 1),
+                (eq, ":agent_class", grc_archers),
+                (assign, ":agents_additional_hit", 2),
+            (else_try),
+                (eq, ":agent_class", grc_cavalry),
+                (assign, ":agents_speed", 2),
             (try_end),
-        (else_try),
-            (party_add_members, "p_temp_party_2", ":closest_troop", 1),
+            (agent_get_class, ":agent_class", ":closest_agent"),
+            (assign, ":agents_speed_2", 1),
             (try_begin),
-                (agent_is_wounded, ":closest_agent"),
-                (party_wound_members, "p_temp_party_2", ":closest_troop", 1),
+                (eq, ":agent_class", grc_cavalry),
+                (assign, ":agents_speed_2", 2),
+            (try_end),
+            (assign, ":agents_hit", 18000),
+            (val_add, ":min_distance", 3000),
+            (val_div, ":agents_hit", ":min_distance"),
+            (val_mul, ":agents_hit", 2), # max 10, min 2 hits within 150 meters
+
+            (val_mul, ":agents_hit", ":agents_speed"),
+            (val_div, ":agents_hit", ":agents_speed_2"),
+            (val_add, ":agents_hit", ":agents_additional_hit"),
+
+            (assign, ":cur_damage", ":damage"),
+            (agent_get_troop_id, ":closest_troop", ":closest_agent"),
+            (agent_get_troop_id, ":cur_troop", ":cur_agent"),
+            (store_character_level, ":closest_level", ":closest_troop"),
+            (val_min, ":closest_level", 63),
+            (store_character_level, ":cur_level", ":cur_troop"),
+            (val_min, ":cur_level", 63),
+            (store_sub, ":level_dif", ":cur_level", ":closest_level"),
+            (val_div, ":level_dif", 5),
+            (val_add, ":cur_damage", ":level_dif"),
+
+            (try_begin),
+                (eq, ":closest_agent", ":player_agent"),
+                (val_div, ":cur_damage", 2),
+                (store_agent_hit_points, ":init_player_hit_points", ":player_agent", 1),
+            (try_end),
+
+            (try_for_range, ":unused", 0, ":agents_hit"),
+                (store_random_in_range, ":random_damage", 0, 100),
+                (lt, ":random_damage", ":cur_damage"),
+                (agent_deliver_damage_to_agent, ":cur_agent", ":closest_agent"),
+            (try_end),
+
+            (try_begin),
+                (eq, ":closest_agent", ":player_agent"),
+                (store_agent_hit_points, ":final_player_hit_points", ":player_agent", 1),
+                (store_sub, ":hit_points_difference", ":init_player_hit_points", ":final_player_hit_points"),
+                (val_add, "$g_last_mission_player_damage", ":hit_points_difference"),
+            (try_end),
+
+            (neg|agent_is_alive, ":closest_agent"),
+            (try_begin),
+                (eq, ":attacker_side", 1),
+                (party_add_members, "p_temp_party", ":closest_troop", 1),
+                (try_begin),
+                    (agent_is_wounded, ":closest_agent"),
+                    (party_wound_members, "p_temp_party", ":closest_troop", 1),
+                (try_end),
+            (else_try),
+                (party_add_members, "p_temp_party_2", ":closest_troop", 1),
+                (try_begin),
+                    (agent_is_wounded, ":closest_agent"),
+                    (party_wound_members, "p_temp_party_2", ":closest_troop", 1),
+                (try_end),
             (try_end),
         (try_end),
-    (try_end),
-]),
+    ]),
 
 # script_map_get_random_position_around_position_within_range
 # Input: arg1 = minimum_distance in km, arg2 = maximum_distance in km, pos1 = origin position
@@ -23809,6 +23849,7 @@ scripts = scripts_hardcoded + [
     (assign, "$routed_party_added", 0), #new
     (party_clear, "p_total_enemy_casualties"), #new
 ]),
+
 # script_calculate_renown_value
 # Input: arg1 = troop_no
 # Output: fills $battle_renown_value
@@ -23868,6 +23909,7 @@ scripts = scripts_hardcoded + [
     (assign, reg8, "$battle_renown_value"),
     (display_message, "@Renown value for this battle is {reg8}.", 0xFFFFFFFF),
 ]),
+
 # script_print_party_members
 # Input: arg1 = party_no
 # Output: s51 = output string. "noone" if the party is empty
@@ -23896,6 +23938,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s51, "str_noone"),
     (try_end),
 ]),
+
 # script_round_value
 # Input: arg1 = value
 # Output: reg0 = rounded_value
@@ -23923,6 +23966,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":value"),
 ]),
+
 # script_change_banners_and_chest
 # Input: none
 # Output: none
@@ -23961,6 +24005,7 @@ scripts = scripts_hardcoded + [
         (replace_scene_props, "spr_player_chest", "spr_locked_player_chest"),
     (try_end),
 ]),
+
 # script_remove_siege_objects
 # Input: none
 # Output: none
@@ -24007,6 +24052,7 @@ scripts = scripts_hardcoded + [
     (replace_scene_props, "spr_cow_d", "spr_empty"),
     (replace_scene_props, "spr_dacian_wall_destroyed", "spr_dacian_wall"),
 ]),
+
 # script_remove_easter_eggs
 # Input: none
 # Output: none
@@ -24016,6 +24062,7 @@ scripts = scripts_hardcoded + [
     (replace_scene_props, "spr_wall_painting_easteregg_poop", "spr_empty"),
     (replace_scene_props, "spr_wall_painting_easteregg_poppaea", "spr_empty"),
 ]),
+
 # script_describe_relation_to_s63
 # Input: arg1 = relation (-100 .. 100)
 # Output: none
@@ -24028,6 +24075,7 @@ scripts = scripts_hardcoded + [
     (store_add, ":str_id", "str_relation_mnus_100", ":str_offset"),
     (str_store_string, s63, ":str_id"),
 ]),
+
 # script_describe_center_relation_to_s3
 # Input: arg1 = relation (-100 .. 100)
 # Output: none
@@ -24040,6 +24088,7 @@ scripts = scripts_hardcoded + [
     (store_add, ":str_id", "str_center_relation_mnus_100", ":str_offset"),
     (str_store_string, s3, ":str_id"),
 ]),
+
 # script_center_ambiance_sounds
 # Input: none
 # Output: none
@@ -24096,6 +24145,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_center_set_walker_to_type
 # Input: arg1 = center_no, arg2 = walker_no, arg3 = walker_type,
 # Output: none
@@ -26315,6 +26365,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_calculate_troop_score_for_center
 # Input: arg1 = troop_no, arg2 = center_no
 # Output: reg0 = score
@@ -26440,6 +26491,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":score"),
 ]),
+
 # script_assign_lords_to_empty_centers
 # Input: none
 # Output: none
@@ -27344,83 +27396,34 @@ scripts = scripts_hardcoded + [
 # INPUT: arg1 = agent_no
 # OUTPUT: none
 ("agent_reassign_team",
-[
-    (store_script_param, ":agent_no", 1),
-    (get_player_agent_no, ":player_agent"),
-    (try_begin),
-        (neq, ":agent_no", ":player_agent"),
-        (ge, ":player_agent", 0),
-        (agent_is_human, ":agent_no"),
-        (agent_is_ally, ":agent_no"),
-        (agent_get_party_id, ":party_no", ":agent_no"),
-        (gt, ":party_no", -1), #is valid
-        #SB : pre-process this instead of calculating per agent
-        (party_slot_eq, ":party_no", slot_party_temp_slot_1, -1),
-        # (neq, ":party_no", "p_main_party"),
-        # (assign, ":continue", 1),
-        # (store_faction_of_party, ":party_faction", ":party_no"),
-        # (try_begin),
-        # (eq, ":party_faction", "$players_kingdom"),
-        # (is_between, "$players_kingdom", kingdoms_begin, kingdoms_end),
-        # (faction_slot_eq, "$players_kingdom", slot_faction_marshall, "trp_player"),
-        # (assign, ":continue", 0),
-        # (else_try),
-        # (party_stack_get_troop_id, ":leader_troop_id", ":party_no", 0),
-        # (neg|is_between, ":leader_troop_id", active_npcs_begin, active_npcs_end),
-        # (assign, ":continue", 0),
-        # (try_end),
-        # (eq, ":continue", 1),
-        (agent_get_team, ":player_team", ":player_agent"),
-        (try_begin), ##0 and 2 are in friendly
-            (this_or_next|eq, ":player_team", 2),
-            (eq, ":player_team", 3),
-            (val_sub, ":player_team", 2),
-        (else_try),
-            (this_or_next|eq, ":player_team", 1),
-            (eq, ":player_team", 0),
-            (val_add, ":player_team", 2),
-        (else_try),
-            (display_message, "@Error, hahaha!"),
-        (try_end),
-        (agent_set_team, ":agent_no", ":player_team"),
-    (try_end),
-    (try_begin), #agent fix division after team is fixed
-        (call_script, "script_cf_division_data_available"),
-        (call_script, "script_agent_fix_division", ":agent_no"), #Division fix
-    (try_end),
-]),
-
-("agent_reassign_team_freelancer",
-[
-    (store_script_param, ":agent_no", 1),
-    (get_player_agent_no, ":player_agent"),
-    (try_begin),
-        (neq, ":agent_no", ":player_agent"),
-        (ge, ":player_agent", 0),
-        (agent_is_human, ":agent_no"),
-        (agent_is_ally, ":agent_no"),
-        (agent_get_party_id, ":party_no", ":agent_no"),
-        (agent_get_troop_id, ":troop_no", ":agent_no"),
+    [
+        (store_script_param, ":agent_no", 1),
+        (get_player_agent_no, ":player_agent"),
         (try_begin),
-            (neg|troop_is_hero, ":troop_no"), #not a hero
-            (neg|troop_is_mounted, ":troop_no"), #not cav
-            (neg|is_between, ":troop_no", "trp_aquilifer_xxii", "trp_aux_cav_decurio"), #no officers
-            (eq, ":party_no", "$enlisted_party"),
-            (quest_get_slot, ":spawned", "qst_freelancing", slot_quest_freelancer_agent_spawned),
-            (quest_get_slot, ":limit", "qst_freelancing", slot_quest_freelancer_agent_limit),
-            (lt, ":spawned", ":limit"),
-            (agent_get_team, ":player_team", ":player_agent"),
-            # (assign, reg33, ":player_team"),
-            # (display_message, "@{reg33}"),
-            (agent_set_team, ":agent_no", ":player_team"),
-            (val_add, ":spawned", 1),
-            (quest_set_slot, "qst_freelancing", slot_quest_freelancer_agent_spawned, ":spawned"),
-        (else_try),
             (neq, ":agent_no", ":player_agent"),
-            # (party_slot_eq, ":party_no", slot_party_temp_slot_1, -1),
-            ##player should not command other guys
+            (ge, ":player_agent", 0),
+            (agent_is_human, ":agent_no"),
+            (agent_is_ally, ":agent_no"),
+            (agent_get_party_id, ":party_no", ":agent_no"),
+            (gt, ":party_no", -1), #is valid
+            #SB : pre-process this instead of calculating per agent
+            (party_slot_eq, ":party_no", slot_party_temp_slot_1, -1),
+            # (neq, ":party_no", "p_main_party"),
+            # (assign, ":continue", 1),
+            # (store_faction_of_party, ":party_faction", ":party_no"),
+            # (try_begin),
+            # (eq, ":party_faction", "$players_kingdom"),
+            # (is_between, "$players_kingdom", kingdoms_begin, kingdoms_end),
+            # (faction_slot_eq, "$players_kingdom", slot_faction_marshall, "trp_player"),
+            # (assign, ":continue", 0),
+            # (else_try),
+            # (party_stack_get_troop_id, ":leader_troop_id", ":party_no", 0),
+            # (neg|is_between, ":leader_troop_id", active_npcs_begin, active_npcs_end),
+            # (assign, ":continue", 0),
+            # (try_end),
+            # (eq, ":continue", 1),
             (agent_get_team, ":player_team", ":player_agent"),
-            (try_begin),
+            (try_begin), ##0 and 2 are in friendly
                 (this_or_next|eq, ":player_team", 2),
                 (eq, ":player_team", 3),
                 (val_sub, ":player_team", 2),
@@ -27433,13 +27436,62 @@ scripts = scripts_hardcoded + [
             (try_end),
             (agent_set_team, ":agent_no", ":player_team"),
         (try_end),
-    (try_end),
+        (try_begin), #agent fix division after team is fixed
+            (call_script, "script_cf_division_data_available"),
+            (call_script, "script_agent_fix_division", ":agent_no"), #Division fix
+        (try_end),
+    ]),
 
-    (try_begin), #agent fix division after team is fixed
-        (call_script, "script_cf_division_data_available"),
-        (call_script, "script_agent_fix_division", ":agent_no"), #Division fix
-    (try_end),
-]),
+("agent_reassign_team_freelancer",
+    [
+        (store_script_param, ":agent_no", 1),
+        (get_player_agent_no, ":player_agent"),
+        (try_begin),
+            (neq, ":agent_no", ":player_agent"),
+            (ge, ":player_agent", 0),
+            (agent_is_human, ":agent_no"),
+            (agent_is_ally, ":agent_no"),
+            (agent_get_party_id, ":party_no", ":agent_no"),
+            (agent_get_troop_id, ":troop_no", ":agent_no"),
+            (try_begin),
+                (neg|troop_is_hero, ":troop_no"), #not a hero
+                (neg|troop_is_mounted, ":troop_no"), #not cav
+                (neg|is_between, ":troop_no", "trp_aquilifer_xxii", "trp_aux_cav_decurio"), #no officers
+                (eq, ":party_no", "$enlisted_party"),
+                (quest_get_slot, ":spawned", "qst_freelancing", slot_quest_freelancer_agent_spawned),
+                (quest_get_slot, ":limit", "qst_freelancing", slot_quest_freelancer_agent_limit),
+                (lt, ":spawned", ":limit"),
+                (agent_get_team, ":player_team", ":player_agent"),
+                # (assign, reg33, ":player_team"),
+                # (display_message, "@{reg33}"),
+                (agent_set_team, ":agent_no", ":player_team"),
+                (val_add, ":spawned", 1),
+                (quest_set_slot, "qst_freelancing", slot_quest_freelancer_agent_spawned, ":spawned"),
+            (else_try),
+                (neq, ":agent_no", ":player_agent"),
+                # (party_slot_eq, ":party_no", slot_party_temp_slot_1, -1),
+                ##player should not command other guys
+                (agent_get_team, ":player_team", ":player_agent"),
+                (try_begin),
+                    (this_or_next|eq, ":player_team", 2),
+                    (eq, ":player_team", 3),
+                    (val_sub, ":player_team", 2),
+                (else_try),
+                    (this_or_next|eq, ":player_team", 1),
+                    (eq, ":player_team", 0),
+                    (val_add, ":player_team", 2),
+                (else_try),
+                    (display_message, "@Error, hahaha!"),
+                (try_end),
+                (agent_set_team, ":agent_no", ":player_team"),
+            (try_end),
+        (try_end),
+
+        (try_begin), #agent fix division after team is fixed
+            (call_script, "script_cf_division_data_available"),
+            (call_script, "script_agent_fix_division", ":agent_no"), #Division fix
+        (try_end),
+    ]),
 
 #script_start_quest
 # INPUT: arg1 = quest_no, arg2 = giver_troop_no, s2 = description_text
@@ -27491,6 +27543,7 @@ scripts = scripts_hardcoded + [
     (display_message, "str_quest_log_updated"),
     (play_sound, "snd_quest_concluded"),
 ]),
+
 #script_conclude_quest
 # INPUT: arg1 = quest_no
 # OUTPUT: none
@@ -27501,6 +27554,7 @@ scripts = scripts_hardcoded + [
     (str_store_troop_name, s59, ":quest_giver_troop"),
     (add_quest_note_from_sreg, ":quest_no", 7, "@This quest has been concluded. Talk to {s59} to finish it.", 0),
 ]),
+
 #script_succeed_quest
 # INPUT: arg1 = quest_no
 # OUTPUT: none
@@ -27511,6 +27565,7 @@ scripts = scripts_hardcoded + [
     (str_store_troop_name, s59, ":quest_giver_troop"),
     (add_quest_note_from_sreg, ":quest_no", 7, "@This quest has been successfully completed. Talk to {s59} to claim your reward.", 0),
 ]),
+
 #script_fail_quest
 # INPUT: arg1 = quest_no
 # OUTPUT: none
@@ -27521,6 +27576,7 @@ scripts = scripts_hardcoded + [
     (str_store_troop_name, s59, ":quest_giver_troop"),
     (add_quest_note_from_sreg, ":quest_no", 7, "@This quest has failed. Talk to {s59} to explain the situation.", 0),
 ]),
+
 #script_report_quest_troop_positions
 # INPUT: arg1 = quest_no, arg2 = troop_no, arg3 = note_index
 # OUTPUT: none
@@ -27533,6 +27589,7 @@ scripts = scripts_hardcoded + [
     (add_quest_note_from_sreg, ":quest_no", ":note_index", s5, 1),
     (call_script, "script_update_troop_location_notes", ":troop_no", 1),
 ]),
+
 #script_end_quest
 # INPUT: arg1 = quest_no
 # OUTPUT: none
@@ -27594,6 +27651,7 @@ scripts = scripts_hardcoded + [
         (assign, "$merchant_offered_quest", -1),
     (try_end),
 ]),
+
 #script_cancel_quest
 # INPUT: arg1 = quest_no
 # OUTPUT: none
@@ -27616,6 +27674,7 @@ scripts = scripts_hardcoded + [
         (assign, "$merchant_offered_quest", -1),
     (try_end),
 ]),
+
 #script_update_village_market_towns
 # INPUT: none
 # OUTPUT: none
@@ -28097,40 +28156,41 @@ scripts = scripts_hardcoded + [
 # INPUT: none
 # OUTPUT: none
 ("update_tavern_travellers",
-[
-    (try_for_range, ":town_no", towns_begin, towns_end),
-        (neg|party_slot_ge, ":town_no", slot_center_is_besieged_by, 1), #keep in center
-        (party_set_slot, ":town_no", slot_center_tavern_traveler, 0),
-    (try_end),
-    (try_for_range, ":troop_no", tavern_travelers_begin, tavern_travelers_end),
-        (store_random_in_range, ":town_no", towns_begin, towns_end),
-        (troop_get_slot, ":cur_center", ":troop_no", slot_troop_cur_center),
-        (assign, ":end_cond", 15), #default tries to set info faction slot
-        (try_begin), #not landed, skip condition
-            (le, ":cur_center", 0),
-            (party_set_slot, ":town_no", slot_center_tavern_traveler, ":troop_no"),
-            (troop_set_slot, ":troop_no", slot_troop_cur_center, ":town_no"),
-        (else_try),
-            (is_between, ":cur_center", walled_centers_begin, walled_centers_end),
-            (neg|party_slot_ge, ":cur_center", slot_center_is_besieged_by, 1), #can't travel
-            (party_set_slot, ":town_no", slot_center_tavern_traveler, ":troop_no"),
-            (troop_set_slot, ":troop_no", slot_troop_cur_center, ":town_no"), #SB : set troop slot
-            (store_faction_of_party, ":cur_faction", ":cur_center"),
-            (neq, ":cur_faction", "$players_kingdom"),
-            (party_set_slot, ":town_no", slot_center_traveler_info_faction, ":cur_faction"),
-            (assign, ":end_cond", 0), #we set this above
+    [
+        (try_for_range, ":town_no", towns_begin, towns_end),
+            (neg|party_slot_ge, ":town_no", slot_center_is_besieged_by, 1), #keep in center
+            (party_set_slot, ":town_no", slot_center_tavern_traveler, 0),
         (try_end),
-        #info faction
-        (try_for_range, ":unused", 0, ":end_cond"),
-            (store_random_in_range, ":info_faction", npc_kingdoms_begin, kingdoms_end),
-            (faction_slot_eq, ":info_faction", slot_faction_state, sfs_active),
-            (neq, ":info_faction", "$players_kingdom"),
-            # (neq, ":info_faction", "fac_player_supporters_faction"),
-            (party_set_slot, ":town_no", slot_center_traveler_info_faction, ":info_faction"),
-            (assign, ":end_cond", 0),
+        (try_for_range, ":troop_no", tavern_travelers_begin, tavern_travelers_end),
+            (store_random_in_range, ":town_no", towns_begin, towns_end),
+            (troop_get_slot, ":cur_center", ":troop_no", slot_troop_cur_center),
+            (assign, ":end_cond", 15), #default tries to set info faction slot
+            (try_begin), #not landed, skip condition
+                (le, ":cur_center", 0),
+                (party_set_slot, ":town_no", slot_center_tavern_traveler, ":troop_no"),
+                (troop_set_slot, ":troop_no", slot_troop_cur_center, ":town_no"),
+            (else_try),
+                (is_between, ":cur_center", walled_centers_begin, walled_centers_end),
+                (neg|party_slot_ge, ":cur_center", slot_center_is_besieged_by, 1), #can't travel
+                (party_set_slot, ":town_no", slot_center_tavern_traveler, ":troop_no"),
+                (troop_set_slot, ":troop_no", slot_troop_cur_center, ":town_no"), #SB : set troop slot
+                (store_faction_of_party, ":cur_faction", ":cur_center"),
+                (neq, ":cur_faction", "$players_kingdom"),
+                (party_set_slot, ":town_no", slot_center_traveler_info_faction, ":cur_faction"),
+                (assign, ":end_cond", 0), #we set this above
+            (try_end),
+            #info faction
+            (try_for_range, ":unused", 0, ":end_cond"),
+                (store_random_in_range, ":info_faction", npc_kingdoms_begin, kingdoms_end),
+                (faction_slot_eq, ":info_faction", slot_faction_state, sfs_active),
+                (neq, ":info_faction", "$players_kingdom"),
+                # (neq, ":info_faction", "fac_player_supporters_faction"),
+                (party_set_slot, ":town_no", slot_center_traveler_info_faction, ":info_faction"),
+                (assign, ":end_cond", 0),
+            (try_end),
         (try_end),
-    (try_end),
-]),
+    ]),
+
 #script_update_villages_infested_by_bandits
 # INPUT: none
 # OUTPUT: none
@@ -28233,77 +28293,83 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_update_booksellers
 # INPUT: none
 # OUTPUT: none
 ("update_booksellers",
-[(try_for_range, ":town_no", towns_begin, towns_end),
-        (neg|party_slot_ge, ":town_no", slot_center_is_besieged_by, 1), #keep them there
-        (party_set_slot, ":town_no", slot_center_tavern_bookseller, 0),
-    (try_end),
-    (try_for_range, ":troop_no", tavern_booksellers_begin, tavern_booksellers_end),
-        (troop_get_slot, ":cur_center", ":troop_no", slot_troop_cur_center),
-        (neg|party_slot_ge, ":cur_center", slot_center_is_besieged_by, 1), #can't travel
-        (store_random_in_range, ":town_no", towns_begin, towns_end),
-        (party_set_slot, ":town_no", slot_center_tavern_bookseller, ":troop_no"),
-        (troop_set_slot, ":troop_no", slot_troop_cur_center, ":town_no"), #SB : set troop slot
-    (try_end),
-]),
+    [(try_for_range, ":town_no", towns_begin, towns_end),
+            (neg|party_slot_ge, ":town_no", slot_center_is_besieged_by, 1), #keep them there
+            (party_set_slot, ":town_no", slot_center_tavern_bookseller, 0),
+        (try_end),
+        (try_for_range, ":troop_no", tavern_booksellers_begin, tavern_booksellers_end),
+            (troop_get_slot, ":cur_center", ":troop_no", slot_troop_cur_center),
+            (neg|party_slot_ge, ":cur_center", slot_center_is_besieged_by, 1), #can't travel
+            (store_random_in_range, ":town_no", towns_begin, towns_end),
+            (party_set_slot, ":town_no", slot_center_tavern_bookseller, ":troop_no"),
+            (troop_set_slot, ":troop_no", slot_troop_cur_center, ":town_no"), #SB : set troop slot
+        (try_end),
+    ]),
+
 #script_update_tavern_minstels
 # INPUT: none
 # OUTPUT: none
 ("update_tavern_minstrels",
-[(try_for_range, ":town_no", towns_begin, towns_end),
-        (party_set_slot, ":town_no", slot_center_tavern_minstrel, 0),
-    (try_end),
+    [(try_for_range, ":town_no", towns_begin, towns_end),
+            (party_set_slot, ":town_no", slot_center_tavern_minstrel, 0),
+        (try_end),
 
-    #SB : remove restriction on travel, add preference for feasts
-    (try_for_range, ":troop_no", tavern_minstrels_begin, tavern_minstrels_end),
-        (store_random_in_range, ":town_no", towns_begin, towns_end),
-        (store_faction_of_party, ":faction_no", ":town_no"),
-        #feasts can be in castles, we haven't added code to put minstrels in
-        (try_begin),
-            (faction_slot_eq, ":faction_no", slot_faction_ai_state, sfai_feast),
-            (faction_get_slot, ":center_no", ":faction_no", slot_faction_ai_object),
-            (is_between, ":center_no", towns_begin, towns_end),
-            (neg|party_slot_ge, ":center_no", slot_center_tavern_minstrel, tavern_minstrels_begin),
-            (assign, ":town_no", ":center_no"),
+        #SB : remove restriction on travel, add preference for feasts
+        (try_for_range, ":troop_no", tavern_minstrels_begin, tavern_minstrels_end),
+            (store_random_in_range, ":town_no", towns_begin, towns_end),
+            (store_faction_of_party, ":faction_no", ":town_no"),
+            #feasts can be in castles, we haven't added code to put minstrels in
+            (try_begin),
+                (faction_slot_eq, ":faction_no", slot_faction_ai_state, sfai_feast),
+                (faction_get_slot, ":center_no", ":faction_no", slot_faction_ai_object),
+                (is_between, ":center_no", towns_begin, towns_end),
+                (neg|party_slot_ge, ":center_no", slot_center_tavern_minstrel, tavern_minstrels_begin),
+                (assign, ":town_no", ":center_no"),
+            (try_end),
+            (party_set_slot, ":town_no", slot_center_tavern_minstrel, ":troop_no"),
+            (troop_set_slot, ":troop_no", slot_troop_cur_center, ":town_no"), #SB : set troop slot
+            (try_begin),
+                (eq, "$cheat_mode", 1),
+                (str_store_troop_name, s4, ":troop_no"),
+                (str_store_party_name, s5, ":town_no"),
+                (display_message, "str_s4_is_at_s5"),
+            (try_end),
         (try_end),
-        (party_set_slot, ":town_no", slot_center_tavern_minstrel, ":troop_no"),
-        (troop_set_slot, ":troop_no", slot_troop_cur_center, ":town_no"), #SB : set troop slot
-        (try_begin),
-            (eq, "$cheat_mode", 1),
-            (str_store_troop_name, s4, ":troop_no"),
-            (str_store_party_name, s5, ":town_no"),
-            (display_message, "str_s4_is_at_s5"),
-        (try_end),
-    (try_end),
-]),
+    ]),
+
 ("update_other_taverngoers",
-[
-    (store_random_in_range, ":belligerent_drunk_tavern", towns_begin, towns_end),
-    (troop_set_slot, "trp_belligerent_drunk", slot_troop_cur_center, ":belligerent_drunk_tavern"),
-]),
+    [
+        (store_random_in_range, ":belligerent_drunk_tavern", towns_begin, towns_end),
+        (troop_set_slot, "trp_belligerent_drunk", slot_troop_cur_center, ":belligerent_drunk_tavern"),
+    ]),
+
 #script_update_faction_notes
 # INPUT: faction_no
 # OUTPUT: none
 ("update_faction_notes",
-[
-    (store_script_param, ":faction_no", 1),
+    [
+        (store_script_param, ":faction_no", 1),
 
-    (try_begin),
-        (this_or_next|faction_slot_eq, ":faction_no", slot_faction_state, sfs_inactive),
-        (eq, ":faction_no", "fac_player_faction"),
-        (faction_set_note_available, ":faction_no", 0),
-    (else_try),
-        (faction_set_note_available, ":faction_no", 1),
-    (try_end),
-]),
+        (try_begin),
+            (this_or_next|faction_slot_eq, ":faction_no", slot_faction_state, sfs_inactive),
+            (eq, ":faction_no", "fac_player_faction"),
+            (faction_set_note_available, ":faction_no", 0),
+        (else_try),
+            (faction_set_note_available, ":faction_no", 1),
+        (try_end),
+    ]),
+
 ("update_faction_political_notes",
-[(store_script_param, ":faction_no", 1),
-    (call_script, "script_evaluate_realm_stability", ":faction_no"),
-    (add_faction_note_from_sreg, ":faction_no", 2, "str_instability_reg0_of_lords_are_disgruntled_reg1_are_restless", 0),
-]),
+    [(store_script_param, ":faction_no", 1),
+        (call_script, "script_evaluate_realm_stability", ":faction_no"),
+        (add_faction_note_from_sreg, ":faction_no", 2, "str_instability_reg0_of_lords_are_disgruntled_reg1_are_restless", 0),
+    ]),
+
 #script_update_faction_traveler_notes
 # INPUT: faction_no
 # OUTPUT: none
@@ -28493,86 +28559,86 @@ scripts = scripts_hardcoded + [
 # INPUT: center_no
 # OUTPUT: none
 ("update_center_notes",
-[
-    ##      (store_script_param, ":center_no", 1),
-    ##
-    ##     (party_get_slot, ":lord_troop", ":center_no", slot_town_lord),
-    ##     (try_begin),
-    ##       (ge, ":lord_troop", 0),
-    ##       (store_troop_faction, ":lord_faction", ":lord_troop"),
-    ##       (str_store_troop_name_link, s1, ":lord_troop"),
-    ##       (try_begin),
-    ##         (eq, ":lord_troop", "trp_player"),
-    ##         (gt, "$players_kingdom", 0),
-    ##         (str_store_faction_name_link, s2, "$players_kingdom"),
-    ##       (else_try),
-    ##         (str_store_faction_name_link, s2, ":lord_faction"),
-    ##       (try_end),
-    ##       (str_store_party_name, s50, ":center_no"),
-    ##       (try_begin),
-    ##         (party_slot_eq, ":center_no", slot_party_type, spt_town),
-    ##         (str_store_string, s51, "@The town of {s50}"),
-    ##       (else_try),
-    ##         (party_slot_eq, ":center_no", slot_party_type, spt_village),
-    ##         (party_get_slot, ":bound_center", ":center_no", slot_village_bound_center),
-    ##         (str_store_party_name_link, s52, ":bound_center"),
-    ##         (str_store_string, s51, "@The village of {s50} near {s52}"),
-    ##       (else_try),
-    ##         (str_store_string, s51, "@{!}{s50}"),
-    ##       (try_end),
-    ##       (str_store_string, s2, "@{s51} belongs to {s1} of {s2}.^"),
-    ##     (else_try),
-    ##       (str_clear, s2),
-    ##     (try_end),
-    ##     (try_begin),
-    ##       (is_between, ":center_no", villages_begin, villages_end),
-    ##     (else_try),
-    ##       (assign, ":num_villages", 0),
-    ##       (try_for_range_backwards, ":village_no", villages_begin, villages_end),
-    ##         (party_slot_eq, ":village_no", slot_village_bound_center, ":center_no"),
-    ##         (try_begin),
-    ##           (eq, ":num_villages", 0),
-    ##           (str_store_party_name_link, s8, ":village_no"),
-    ##         (else_try),
-    ##           (eq, ":num_villages", 1),
-    ##           (str_store_party_name_link, s7, ":village_no"),
-    ##           (str_store_string, s8, "@{s7} and {s8}"),
-    ##         (else_try),
-    ##           (str_store_party_name_link, s7, ":village_no"),
-    ##           (str_store_string, s8, "@{!}{s7}, {s8}"),
-    ##         (try_end),
-    ##         (val_add, ":num_villages", 1),
-    ##       (try_end),
-    ##       (try_begin),
-    ##         (eq, ":num_villages", 0),
-    ##         (str_store_string, s2, "@{s2}It has no villages.^"),
-    ##       (else_try),
-    ##         (store_sub, reg0, ":num_villages", 1),
-    ##         (str_store_string, s2, "@{s2}{reg0?Its villages are:Its village is} {s8}.^"),
-    ##       (try_end),
-    ##     (try_end),
-    ##     (call_script, "script_get_prosperity_text_to_s50", ":center_no"),
-    ##     (add_party_note_from_sreg, ":center_no", 0, "@{s2}Its prosperity is: {s50}", 0),
-    ##     (add_party_note_tableau_mesh, ":center_no", "tableau_center_note_mesh"),
-]),
+    [
+        ##      (store_script_param, ":center_no", 1),
+        ##
+        ##     (party_get_slot, ":lord_troop", ":center_no", slot_town_lord),
+        ##     (try_begin),
+        ##       (ge, ":lord_troop", 0),
+        ##       (store_troop_faction, ":lord_faction", ":lord_troop"),
+        ##       (str_store_troop_name_link, s1, ":lord_troop"),
+        ##       (try_begin),
+        ##         (eq, ":lord_troop", "trp_player"),
+        ##         (gt, "$players_kingdom", 0),
+        ##         (str_store_faction_name_link, s2, "$players_kingdom"),
+        ##       (else_try),
+        ##         (str_store_faction_name_link, s2, ":lord_faction"),
+        ##       (try_end),
+        ##       (str_store_party_name, s50, ":center_no"),
+        ##       (try_begin),
+        ##         (party_slot_eq, ":center_no", slot_party_type, spt_town),
+        ##         (str_store_string, s51, "@The town of {s50}"),
+        ##       (else_try),
+        ##         (party_slot_eq, ":center_no", slot_party_type, spt_village),
+        ##         (party_get_slot, ":bound_center", ":center_no", slot_village_bound_center),
+        ##         (str_store_party_name_link, s52, ":bound_center"),
+        ##         (str_store_string, s51, "@The village of {s50} near {s52}"),
+        ##       (else_try),
+        ##         (str_store_string, s51, "@{!}{s50}"),
+        ##       (try_end),
+        ##       (str_store_string, s2, "@{s51} belongs to {s1} of {s2}.^"),
+        ##     (else_try),
+        ##       (str_clear, s2),
+        ##     (try_end),
+        ##     (try_begin),
+        ##       (is_between, ":center_no", villages_begin, villages_end),
+        ##     (else_try),
+        ##       (assign, ":num_villages", 0),
+        ##       (try_for_range_backwards, ":village_no", villages_begin, villages_end),
+        ##         (party_slot_eq, ":village_no", slot_village_bound_center, ":center_no"),
+        ##         (try_begin),
+        ##           (eq, ":num_villages", 0),
+        ##           (str_store_party_name_link, s8, ":village_no"),
+        ##         (else_try),
+        ##           (eq, ":num_villages", 1),
+        ##           (str_store_party_name_link, s7, ":village_no"),
+        ##           (str_store_string, s8, "@{s7} and {s8}"),
+        ##         (else_try),
+        ##           (str_store_party_name_link, s7, ":village_no"),
+        ##           (str_store_string, s8, "@{!}{s7}, {s8}"),
+        ##         (try_end),
+        ##         (val_add, ":num_villages", 1),
+        ##       (try_end),
+        ##       (try_begin),
+        ##         (eq, ":num_villages", 0),
+        ##         (str_store_string, s2, "@{s2}It has no villages.^"),
+        ##       (else_try),
+        ##         (store_sub, reg0, ":num_villages", 1),
+        ##         (str_store_string, s2, "@{s2}{reg0?Its villages are:Its village is} {s8}.^"),
+        ##       (try_end),
+        ##     (try_end),
+        ##     (call_script, "script_get_prosperity_text_to_s50", ":center_no"),
+        ##     (add_party_note_from_sreg, ":center_no", 0, "@{s2}Its prosperity is: {s50}", 0),
+        ##     (add_party_note_tableau_mesh, ":center_no", "tableau_center_note_mesh"),
+    ]),
 
 #script_update_center_recon_notes
 # INPUT: center_no
 # OUTPUT: none
 ("update_center_recon_notes",
-[(store_script_param, ":center_no", 1),
-    (try_begin),
-        (this_or_next|is_between, ":center_no", towns_begin, towns_end),
-        (is_between, ":center_no", castles_begin, castles_end),
-        (party_get_slot, ":center_food_store", ":center_no", slot_party_food_store),
-        (call_script, "script_center_get_food_consumption", ":center_no"),
-        (assign, ":food_consumption", reg0),
-        (store_div, reg6, ":center_food_store", ":food_consumption"),
-        (party_collect_attachments_to_party, ":center_no", "p_collective_ally"),
-        (party_get_num_companions, reg5, "p_collective_ally"),
-        (add_party_note_from_sreg, ":center_no", 1, "@Current garrison consists of {reg5} men.^Has food stock for {reg6} days.", 1),
-    (try_end),
-]),
+    [(store_script_param, ":center_no", 1),
+        (try_begin),
+            (this_or_next|is_between, ":center_no", towns_begin, towns_end),
+            (is_between, ":center_no", castles_begin, castles_end),
+            (party_get_slot, ":center_food_store", ":center_no", slot_party_food_store),
+            (call_script, "script_center_get_food_consumption", ":center_no"),
+            (assign, ":food_consumption", reg0),
+            (store_div, reg6, ":center_food_store", ":food_consumption"),
+            (party_collect_attachments_to_party, ":center_no", "p_collective_ally"),
+            (party_get_num_companions, reg5, "p_collective_ally"),
+            (add_party_note_from_sreg, ":center_no", 1, "@Current garrison consists of {reg5} men.^Has food stock for {reg6} days.", 1),
+        (try_end),
+    ]),
 
 #script_update_all_notes
 # INPUT: none
@@ -29043,243 +29109,243 @@ scripts = scripts_hardcoded + [
 # INPUT: troop_no
 # OUTPUT: none
 ("add_troop_to_cur_tableau_for_inventory",
-[
+    [
 
-    # (try_begin),
-    # (lt, "$tableau_active", 1),
-    # (assign, "$tableau_active", 1),
-    # (else_try),
-    # (val_sub, "$tableau_active", 1),
-    # (try_end),
+        # (try_begin),
+        # (lt, "$tableau_active", 1),
+        # (assign, "$tableau_active", 1),
+        # (else_try),
+        # (val_sub, "$tableau_active", 1),
+        # (try_end),
 
-    (store_script_param, ":troop_no", 1),
-    (store_mod, ":side", ":troop_no", 4), #side flag is inside troop_no value
-    (val_div, ":troop_no", 4), #removing the flag bit
-    (val_mul, ":side", 90), #to degrees
+        (store_script_param, ":troop_no", 1),
+        (store_mod, ":side", ":troop_no", 4), #side flag is inside troop_no value
+        (val_div, ":troop_no", 4), #removing the flag bit
+        (val_mul, ":side", 90), #to degrees
 
-    (set_fixed_point_multiplier, 100),
+        (set_fixed_point_multiplier, 100),
 
-    (cur_tableau_clear_override_items),
-    #SB : override appearance while disguised and buying stuff
-    (try_begin),
-        (gt, "$sneaked_into_town", disguise_none),
-        (cur_tableau_set_override_flags, af_override_everything),
+        (cur_tableau_clear_override_items),
+        #SB : override appearance while disguised and buying stuff
         (try_begin),
-            (eq, "$sneaked_into_town", disguise_pilgrim),
-            (cur_tableau_add_override_item, "itm_simple_hood_1"),
-            (cur_tableau_add_override_item, "itm_generic_poor1"),
-            (cur_tableau_add_override_item, "itm_leather_boots"),
-        (else_try),
-            (eq, "$sneaked_into_town", disguise_farmer),
-            (cur_tableau_add_override_item, "itm_straw_hat"),
-            (cur_tableau_add_override_item, "itm_roman_poor1"),
-            (cur_tableau_add_override_item, "itm_caligea"),
-        (else_try),
-            (eq, "$sneaked_into_town", disguise_hunter),
-            (cur_tableau_add_override_item, "itm_phrygian_cap_red"),
-            (cur_tableau_add_override_item, "itm_leather_gloves"),
-            (cur_tableau_add_override_item, "itm_parthian_tunic_1"),
-            (cur_tableau_add_override_item, "itm_leather_boots"),
-        (else_try),
-            (eq, "$sneaked_into_town", disguise_merchant),
-            (cur_tableau_add_override_item, "itm_roman_toga"),
-            (cur_tableau_add_override_item, "itm_caligea"),
-        (else_try),
-            (eq, "$sneaked_into_town", disguise_guard),
-            (cur_tableau_add_override_item, "itm_germanic_helm2"),
-            (cur_tableau_add_override_item, "itm_germanic_light9"),
-            (cur_tableau_add_override_item, "itm_celtic_boots"),
-        (else_try),
-            (eq, "$sneaked_into_town", disguise_bard),
-            (cur_tableau_add_override_item, "itm_linen_tunic"),
-            (cur_tableau_add_override_item, "itm_leather_boots"),
+            (gt, "$sneaked_into_town", disguise_none),
+            (cur_tableau_set_override_flags, af_override_everything),
+            (try_begin),
+                (eq, "$sneaked_into_town", disguise_pilgrim),
+                (cur_tableau_add_override_item, "itm_simple_hood_1"),
+                (cur_tableau_add_override_item, "itm_generic_poor1"),
+                (cur_tableau_add_override_item, "itm_leather_boots"),
+            (else_try),
+                (eq, "$sneaked_into_town", disguise_farmer),
+                (cur_tableau_add_override_item, "itm_straw_hat"),
+                (cur_tableau_add_override_item, "itm_roman_poor1"),
+                (cur_tableau_add_override_item, "itm_caligea"),
+            (else_try),
+                (eq, "$sneaked_into_town", disguise_hunter),
+                (cur_tableau_add_override_item, "itm_phrygian_cap_red"),
+                (cur_tableau_add_override_item, "itm_leather_gloves"),
+                (cur_tableau_add_override_item, "itm_parthian_tunic_1"),
+                (cur_tableau_add_override_item, "itm_leather_boots"),
+            (else_try),
+                (eq, "$sneaked_into_town", disguise_merchant),
+                (cur_tableau_add_override_item, "itm_roman_toga"),
+                (cur_tableau_add_override_item, "itm_caligea"),
+            (else_try),
+                (eq, "$sneaked_into_town", disguise_guard),
+                (cur_tableau_add_override_item, "itm_germanic_helm2"),
+                (cur_tableau_add_override_item, "itm_germanic_light9"),
+                (cur_tableau_add_override_item, "itm_celtic_boots"),
+            (else_try),
+                (eq, "$sneaked_into_town", disguise_bard),
+                (cur_tableau_add_override_item, "itm_linen_tunic"),
+                (cur_tableau_add_override_item, "itm_leather_boots"),
+            (try_end),
         (try_end),
-    (try_end),
-    (init_position, pos2),
-    (position_rotate_z, pos2, ":side"),
-    (cur_tableau_set_camera_parameters, 1, 4, 6, 10, 10000),
+        (init_position, pos2),
+        (position_rotate_z, pos2, ":side"),
+        (cur_tableau_set_camera_parameters, 1, 4, 6, 10, 10000),
 
-    (init_position, pos5),
-    (assign, ":cam_height", 105),
-    #       (val_mod, ":camera_distance", 5),
-    (assign, ":camera_distance", 380),
-    (assign, ":camera_yaw", -15),
-    (assign, ":camera_pitch", -18),
-    (assign, ":animation", anim_stand_man),
+        (init_position, pos5),
+        (assign, ":cam_height", 105),
+        #       (val_mod, ":camera_distance", 5),
+        (assign, ":camera_distance", 380),
+        (assign, ":camera_yaw", -15),
+        (assign, ":camera_pitch", -18),
+        (assign, ":animation", anim_stand_man),
 
-    (position_set_z, pos5, ":cam_height"),
+        (position_set_z, pos5, ":cam_height"),
 
-    # camera looks towards -z axis
-    (position_rotate_x, pos5, -90),
-    (position_rotate_z, pos5, 180),
+        # camera looks towards -z axis
+        (position_rotate_x, pos5, -90),
+        (position_rotate_z, pos5, 180),
 
-    # now apply yaw and pitch
-    (position_rotate_y, pos5, ":camera_yaw"),
-    (position_rotate_x, pos5, ":camera_pitch"),
-    (position_move_z, pos5, ":camera_distance", 0),
-    (position_move_x, pos5, 5, 0),
+        # now apply yaw and pitch
+        (position_rotate_y, pos5, ":camera_yaw"),
+        (position_rotate_x, pos5, ":camera_pitch"),
+        (position_move_z, pos5, ":camera_distance", 0),
+        (position_move_x, pos5, 5, 0),
 
-    (try_begin),
-        (troop_is_hero, ":troop_no"),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
-    (else_try),
-        (store_mul, ":random_seed", ":troop_no", 126233),
-        (val_mod, ":random_seed", 1000),
-        (val_add, ":random_seed", 1),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
-    (try_end),
-    (cur_tableau_set_camera_position, pos5),
+        (try_begin),
+            (troop_is_hero, ":troop_no"),
+            (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
+        (else_try),
+            (store_mul, ":random_seed", ":troop_no", 126233),
+            (val_mod, ":random_seed", 1000),
+            (val_add, ":random_seed", 1),
+            (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
+        (try_end),
+        (cur_tableau_set_camera_position, pos5),
 
-    (copy_position, pos8, pos5),
-    (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
-    (position_rotate_z, pos8, 30),
-    (position_rotate_x, pos8, -60),
-    (cur_tableau_add_sun_light, pos8, 175, 150, 125),
+        (copy_position, pos8, pos5),
+        (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
+        (position_rotate_z, pos8, 30),
+        (position_rotate_x, pos8, -60),
+        (cur_tableau_add_sun_light, pos8, 175, 150, 125),
 
-    # (display_message, "@Script called!"),
-]),
+        # (display_message, "@Script called!"),
+    ]),
 
 #script_add_troop_to_cur_tableau_for_profile
 # INPUT: troop_no
 # OUTPUT: none
 ("add_troop_to_cur_tableau_for_profile",
-[
-    (store_script_param, ":troop_no", 1),
+    [
+        (store_script_param, ":troop_no", 1),
 
-    (set_fixed_point_multiplier, 100),
+        (set_fixed_point_multiplier, 100),
 
-    (cur_tableau_clear_override_items),
+        (cur_tableau_clear_override_items),
 
-    (cur_tableau_set_camera_parameters, 1, 4, 6, 10, 10000),
+        (cur_tableau_set_camera_parameters, 1, 4, 6, 10, 10000),
 
-    (init_position, pos5),
-    (assign, ":cam_height", 105),
-    #       (val_mod, ":camera_distance", 5),
-    (assign, ":camera_distance", 380),
-    (assign, ":camera_yaw", -15),
-    (assign, ":camera_pitch", -18),
-    (assign, ":animation", anim_stand_man),
+        (init_position, pos5),
+        (assign, ":cam_height", 105),
+        #       (val_mod, ":camera_distance", 5),
+        (assign, ":camera_distance", 380),
+        (assign, ":camera_yaw", -15),
+        (assign, ":camera_pitch", -18),
+        (assign, ":animation", anim_stand_man),
 
-    (position_set_z, pos5, ":cam_height"),
+        (position_set_z, pos5, ":cam_height"),
 
-    # camera looks towards -z axis
-    (position_rotate_x, pos5, -90),
-    (position_rotate_z, pos5, 180),
+        # camera looks towards -z axis
+        (position_rotate_x, pos5, -90),
+        (position_rotate_z, pos5, 180),
 
-    # now apply yaw and pitch
-    (position_rotate_y, pos5, ":camera_yaw"),
-    (position_rotate_x, pos5, ":camera_pitch"),
-    (position_move_z, pos5, ":camera_distance", 0),
-    (position_move_x, pos5, 5, 0),
+        # now apply yaw and pitch
+        (position_rotate_y, pos5, ":camera_yaw"),
+        (position_rotate_x, pos5, ":camera_pitch"),
+        (position_move_z, pos5, ":camera_distance", 0),
+        (position_move_x, pos5, 5, 0),
 
-    (profile_get_banner_id, ":profile_banner"),
-    (try_begin),
-        (ge, ":profile_banner", 0),
+        (profile_get_banner_id, ":profile_banner"),
+        (try_begin),
+            (ge, ":profile_banner", 0),
+            (init_position, pos2),
+            (val_add, ":profile_banner", banner_meshes_begin),
+            (position_set_x, pos2, -175),
+            (position_set_y, pos2, -300),
+            (position_set_z, pos2, 180),
+            (position_rotate_x, pos2, 90),
+            (position_rotate_y, pos2, -15),
+            (cur_tableau_add_mesh, ":profile_banner", pos2, 0, 0),
+        (try_end),
+
         (init_position, pos2),
-        (val_add, ":profile_banner", banner_meshes_begin),
-        (position_set_x, pos2, -175),
-        (position_set_y, pos2, -300),
-        (position_set_z, pos2, 180),
-        (position_rotate_x, pos2, 90),
-        (position_rotate_y, pos2, -15),
-        (cur_tableau_add_mesh, ":profile_banner", pos2, 0, 0),
-    (try_end),
+        (try_begin),
+            (troop_is_hero, ":troop_no"),
+            (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
+        (else_try),
+            (store_mul, ":random_seed", ":troop_no", 126233),
+            (val_mod, ":random_seed", 1000),
+            (val_add, ":random_seed", 1),
+            (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
+        (try_end),
+        (cur_tableau_set_camera_position, pos5),
 
-    (init_position, pos2),
-    (try_begin),
-        (troop_is_hero, ":troop_no"),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
-    (else_try),
-        (store_mul, ":random_seed", ":troop_no", 126233),
-        (val_mod, ":random_seed", 1000),
-        (val_add, ":random_seed", 1),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
-    (try_end),
-    (cur_tableau_set_camera_position, pos5),
-
-    (copy_position, pos8, pos5),
-    (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
-    (position_rotate_z, pos8, 30),
-    (position_rotate_x, pos8, -60),
-    (cur_tableau_add_sun_light, pos8, 175, 150, 125),
-]),
+        (copy_position, pos8, pos5),
+        (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
+        (position_rotate_z, pos8, 30),
+        (position_rotate_x, pos8, -60),
+        (cur_tableau_add_sun_light, pos8, 175, 150, 125),
+    ]),
 
 #SB : duplicate of script_add_troop_to_cur_tableau_for_profile for single-player kingdom heroes
 #script_add_troop_to_cur_tableau_for_presentation
 # INPUT: troop_no, kingdom hero or lady
 # OUTPUT: none
 ("add_troop_to_cur_tableau_for_presentation",
-[
-    (store_script_param, ":troop_no", 1),
+    [
+        (store_script_param, ":troop_no", 1),
 
-    (set_fixed_point_multiplier, 100),
+        (set_fixed_point_multiplier, 100),
 
-    (cur_tableau_clear_override_items),
+        (cur_tableau_clear_override_items),
 
-    (cur_tableau_set_camera_parameters, 1, 4, 6, 10, 10000),
+        (cur_tableau_set_camera_parameters, 1, 4, 6, 10, 10000),
 
-    (init_position, pos5),
-    (assign, ":cam_height", 105),
-    #       (val_mod, ":camera_distance", 5),
-    (assign, ":camera_distance", 380),
-    (assign, ":camera_yaw", -15),
-    (assign, ":camera_pitch", -18),
-    #transient pose seeds
-    (troop_get_xp, ":random_seed", ":troop_no"),
-    (val_add, ":random_seed", ":troop_no"),
-    (val_mod, ":random_seed", 5),
-    (store_add, ":animation", "anim_pose_1", ":random_seed"),
+        (init_position, pos5),
+        (assign, ":cam_height", 105),
+        #       (val_mod, ":camera_distance", 5),
+        (assign, ":camera_distance", 380),
+        (assign, ":camera_yaw", -15),
+        (assign, ":camera_pitch", -18),
+        #transient pose seeds
+        (troop_get_xp, ":random_seed", ":troop_no"),
+        (val_add, ":random_seed", ":troop_no"),
+        (val_mod, ":random_seed", 5),
+        (store_add, ":animation", "anim_pose_1", ":random_seed"),
 
-    (position_set_z, pos5, ":cam_height"),
+        (position_set_z, pos5, ":cam_height"),
 
-    # camera looks towards -z axis
+        # camera looks towards -z axis
 
-    (position_rotate_x, pos5, -90),
-    (position_rotate_z, pos5, 180),
-    # now apply yaw and pitch
-    (position_rotate_y, pos5, ":camera_yaw"),
-    (position_rotate_x, pos5, ":camera_pitch"),
-    (position_move_z, pos5, ":camera_distance", 0),
-    (position_move_x, pos5, 5, 0),
+        (position_rotate_x, pos5, -90),
+        (position_rotate_z, pos5, 180),
+        # now apply yaw and pitch
+        (position_rotate_y, pos5, ":camera_yaw"),
+        (position_rotate_x, pos5, ":camera_pitch"),
+        (position_move_z, pos5, ":camera_distance", 0),
+        (position_move_x, pos5, 5, 0),
 
-    #honestly we can just draw this in the presentation
-    # (troop_get_slot, ":banner", ":troop_no", slot_troop_banner_scene_prop),
-    # (try_begin), #default slot val = 0, exclude placeholders since we don't want to touch their slots
-    # (ge, ":banner", 0),
-    # (is_between, ":troop_no", heroes_begin, heroes_end),
-    # (init_position, pos2),
-    # (val_sub, ":banner", banner_scene_props_begin),
-    # (val_add, ":banner", banner_meshes_begin),
-    # (position_set_x, pos2, -175),
-    # (position_set_y, pos2, -300),
-    # (position_set_z, pos2, 180),
-    # (position_rotate_x, pos2, 90),
-    # (position_rotate_y, pos2, -15),
-    # (cur_tableau_add_mesh, ":banner", pos2, 0, 0),
-    # (try_end),
+        #honestly we can just draw this in the presentation
+        # (troop_get_slot, ":banner", ":troop_no", slot_troop_banner_scene_prop),
+        # (try_begin), #default slot val = 0, exclude placeholders since we don't want to touch their slots
+        # (ge, ":banner", 0),
+        # (is_between, ":troop_no", heroes_begin, heroes_end),
+        # (init_position, pos2),
+        # (val_sub, ":banner", banner_scene_props_begin),
+        # (val_add, ":banner", banner_meshes_begin),
+        # (position_set_x, pos2, -175),
+        # (position_set_y, pos2, -300),
+        # (position_set_z, pos2, 180),
+        # (position_rotate_x, pos2, 90),
+        # (position_rotate_y, pos2, -15),
+        # (cur_tableau_add_mesh, ":banner", pos2, 0, 0),
+        # (try_end),
 
-    (init_position, pos2),
-    (try_begin),
-        (troop_is_hero, ":troop_no"),
-        (try_begin), #rotate character, not flag
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop_no"),
-            (position_rotate_z, pos2, -45),
+        (init_position, pos2),
+        (try_begin),
+            (troop_is_hero, ":troop_no"),
+            (try_begin), #rotate character, not flag
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop_no"),
+                (position_rotate_z, pos2, -45),
+            (try_end),
+            (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
+        (else_try),
+            (store_mul, ":random_seed", ":troop_no", 126233),
+            (val_mod, ":random_seed", 1000),
+            (val_add, ":random_seed", 1),
+            (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
         (try_end),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
-    (else_try),
-        (store_mul, ":random_seed", ":troop_no", 126233),
-        (val_mod, ":random_seed", 1000),
-        (val_add, ":random_seed", 1),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
-    (try_end),
-    (cur_tableau_set_camera_position, pos5),
+        (cur_tableau_set_camera_position, pos5),
 
-    (copy_position, pos8, pos5),
-    (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
-    (position_rotate_z, pos8, 30),
-    (position_rotate_x, pos8, -60),
-    (cur_tableau_add_sun_light, pos8, 175, 150, 125),
-]),
+        (copy_position, pos8, pos5),
+        (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
+        (position_rotate_z, pos8, 30),
+        (position_rotate_x, pos8, -60),
+        (cur_tableau_add_sun_light, pos8, 175, 150, 125),
+    ]),
 
 #script_add_troop_to_cur_tableau_for_retirement
 # INPUT: type
@@ -29394,69 +29460,69 @@ scripts = scripts_hardcoded + [
 # INPUT: troop_no
 # OUTPUT: none
 ("add_troop_to_cur_tableau_for_party",
-[
-    (store_script_param, ":troop_no", 1),
-    (store_mod, ":hide_weapons", ":troop_no", 2), #hide_weapons flag is inside troop_no value
-    (val_div, ":troop_no", 2), #removing the flag bit
+    [
+        (store_script_param, ":troop_no", 1),
+        (store_mod, ":hide_weapons", ":troop_no", 2), #hide_weapons flag is inside troop_no value
+        (val_div, ":troop_no", 2), #removing the flag bit
 
-    (set_fixed_point_multiplier, 100),
+        (set_fixed_point_multiplier, 100),
 
-    (cur_tableau_clear_override_items),
-    (try_begin),
-        (eq, ":hide_weapons", 1),
-        (cur_tableau_set_override_flags, af_override_fullhelm|af_override_head|af_override_weapons),
-    (try_end),
+        (cur_tableau_clear_override_items),
+        (try_begin),
+            (eq, ":hide_weapons", 1),
+            (cur_tableau_set_override_flags, af_override_fullhelm|af_override_head|af_override_weapons),
+        (try_end),
 
-    (init_position, pos2),
-    (cur_tableau_set_camera_parameters, 1, 6, 6, 10, 10000),
+        (init_position, pos2),
+        (cur_tableau_set_camera_parameters, 1, 6, 6, 10, 10000),
 
-    (init_position, pos5),
-    (assign, ":cam_height", 105),
-    #       (val_mod, ":camera_distance", 5),
-    (assign, ":camera_distance", 450),
-    (assign, ":camera_yaw", 15),
-    (assign, ":camera_pitch", -18),
-    (assign, ":animation", anim_stand_man),
+        (init_position, pos5),
+        (assign, ":cam_height", 105),
+        #       (val_mod, ":camera_distance", 5),
+        (assign, ":camera_distance", 450),
+        (assign, ":camera_yaw", 15),
+        (assign, ":camera_pitch", -18),
+        (assign, ":animation", anim_stand_man),
 
-    (troop_get_inventory_slot, ":horse_item", ":troop_no", ek_horse),
-    (try_begin),
-        (gt, ":horse_item", 0),
-        (eq, ":hide_weapons", 0),
-        (cur_tableau_add_horse, ":horse_item", pos2, "anim_horse_stand", 0),
-        (assign, ":animation", "anim_ride_0"),
-        (assign, ":camera_yaw", 23),
-        (assign, ":cam_height", 150),
-        (assign, ":camera_distance", 550),
-    (try_end),
-    (position_set_z, pos5, ":cam_height"),
+        (troop_get_inventory_slot, ":horse_item", ":troop_no", ek_horse),
+        (try_begin),
+            (gt, ":horse_item", 0),
+            (eq, ":hide_weapons", 0),
+            (cur_tableau_add_horse, ":horse_item", pos2, "anim_horse_stand", 0),
+            (assign, ":animation", "anim_ride_0"),
+            (assign, ":camera_yaw", 23),
+            (assign, ":cam_height", 150),
+            (assign, ":camera_distance", 550),
+        (try_end),
+        (position_set_z, pos5, ":cam_height"),
 
-    # camera looks towards -z axis
-    (position_rotate_x, pos5, -90),
-    (position_rotate_z, pos5, 180),
+        # camera looks towards -z axis
+        (position_rotate_x, pos5, -90),
+        (position_rotate_z, pos5, 180),
 
-    # now apply yaw and pitch
-    (position_rotate_y, pos5, ":camera_yaw"),
-    (position_rotate_x, pos5, ":camera_pitch"),
-    (position_move_z, pos5, ":camera_distance", 0),
-    (position_move_x, pos5, 5, 0),
+        # now apply yaw and pitch
+        (position_rotate_y, pos5, ":camera_yaw"),
+        (position_rotate_x, pos5, ":camera_pitch"),
+        (position_move_z, pos5, ":camera_distance", 0),
+        (position_move_x, pos5, 5, 0),
 
-    (try_begin),
-        (troop_is_hero, ":troop_no"),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
-    (else_try),
-        (store_mul, ":random_seed", ":troop_no", 126233),
-        (val_mod, ":random_seed", 1000),
-        (val_add, ":random_seed", 1),
-        (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
-    (try_end),
-    (cur_tableau_set_camera_position, pos5),
+        (try_begin),
+            (troop_is_hero, ":troop_no"),
+            (cur_tableau_add_troop, ":troop_no", pos2, ":animation", -1),
+        (else_try),
+            (store_mul, ":random_seed", ":troop_no", 126233),
+            (val_mod, ":random_seed", 1000),
+            (val_add, ":random_seed", 1),
+            (cur_tableau_add_troop, ":troop_no", pos2, ":animation", ":random_seed"),
+        (try_end),
+        (cur_tableau_set_camera_position, pos5),
 
-    (copy_position, pos8, pos5),
-    (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
-    (position_rotate_z, pos8, 30),
-    (position_rotate_x, pos8, -60),
-    (cur_tableau_add_sun_light, pos8, 175, 150, 125),
-]),
+        (copy_position, pos8, pos5),
+        (position_rotate_x, pos8, -90), #y axis aligned with camera now. z is up
+        (position_rotate_z, pos8, 30),
+        (position_rotate_x, pos8, -60),
+        (cur_tableau_add_sun_light, pos8, 175, 150, 125),
+    ]),
 
 #script_get_prosperity_text_to_s50
 # INPUT: center_no
@@ -32805,6 +32871,7 @@ scripts = scripts_hardcoded + [
 
     (call_script, "script_dismiss_follower_party"),
 ]),
+
 #script_npc_morale
 #NPC morale both returns a string and reg0 as the morale value
 ("npc_morale", [
@@ -33237,6 +33304,7 @@ scripts = scripts_hardcoded + [
         (replace_scene_props, banner_scene_props_begin, ":flag_spr"),
     (try_end),
 ]),
+
 # script_stay_captive_for_hours
 # Input: arg1 = num_hours
 # Output: none
@@ -33248,6 +33316,7 @@ scripts = scripts_hardcoded + [
     (val_add, ":num_hours", 1),
     (rest_for_hours, ":num_hours", 0, 0),
 ]),
+
 # script_set_parties_around_player_ignore_player
 # Input: arg1 = ignore_range, arg2 = num_hours_to_ignore
 # Output: none
@@ -33262,56 +33331,57 @@ scripts = scripts_hardcoded + [
         (party_ignore_player, ":party_no", ":num_hours"),
     (try_end),
 ]),
+
 # script_randomly_make_prisoner_heroes_escape_from_party
 # Input: arg1 = party_no, arg2 = escape_chance_mul_1000
 # Output: none
 ("randomly_make_prisoner_heroes_escape_from_party",
-[(store_script_param, ":party_no", 1),
-    (store_script_param, ":escape_chance", 2),
-    (assign, ":quest_troop_1", -1),
-    (assign, ":quest_troop_2", -1),
-    (try_begin),
-        (check_quest_active, "qst_rescue_lord_by_replace"),
-        (quest_get_slot, ":quest_troop_1", "qst_rescue_lord_by_replace", slot_quest_target_troop),
-    (try_end),
-    (try_begin),
-        (check_quest_active, "qst_deliver_message_to_prisoner_lord"),
-        (quest_get_slot, ":quest_troop_2", "qst_deliver_message_to_prisoner_lord", slot_quest_target_troop),
-    (try_end),
-    (party_get_num_prisoner_stacks, ":num_stacks", ":party_no"),
-    (try_for_range_backwards, ":i_stack", 0, ":num_stacks"),
-        (party_prisoner_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
-        (troop_is_hero, ":stack_troop"),
-        (neq, ":stack_troop", ":quest_troop_1"),
-        (neq, ":stack_troop", ":quest_troop_2"),
-
-        (neg|troop_is_wounded, ":stack_troop"), #Nero Claudius
-
-        (troop_slot_eq, ":stack_troop", slot_troop_occupation, slto_kingdom_hero),
-        (store_random_in_range, ":random_no", 0, 1000),
-        (lt, ":random_no", ":escape_chance"),
-        (party_remove_prisoners, ":party_no", ":stack_troop", 1),
-        (call_script, "script_remove_troop_from_prison", ":stack_troop"),
-        (str_store_troop_name_link, s1, ":stack_troop"),
+    [(store_script_param, ":party_no", 1),
+        (store_script_param, ":escape_chance", 2),
+        (assign, ":quest_troop_1", -1),
+        (assign, ":quest_troop_2", -1),
         (try_begin),
-            (eq, ":party_no", "p_main_party"),
-            (str_store_string, s2, "@your party"),
-        (else_try),
-            (str_store_party_name, s2, ":party_no"),
+            (check_quest_active, "qst_rescue_lord_by_replace"),
+            (quest_get_slot, ":quest_troop_1", "qst_rescue_lord_by_replace", slot_quest_target_troop),
         (try_end),
-        (assign, reg0, 0),
         (try_begin),
-            (this_or_next|eq, ":party_no", "p_main_party"),
-            (party_slot_eq, ":party_no", slot_town_lord, "trp_player"),
-            (assign, reg0, 1),
+            (check_quest_active, "qst_deliver_message_to_prisoner_lord"),
+            (quest_get_slot, ":quest_troop_2", "qst_deliver_message_to_prisoner_lord", slot_quest_target_troop),
         (try_end),
-        (store_troop_faction, ":troop_faction", ":stack_troop"),
-        (str_store_faction_name_link, s3, ":troop_faction"),
-        (faction_get_color, ":color", ":troop_faction"),
-        #SB : factionalize color, set to log
-        (display_log_message, "@{reg0?One of your prisoners, :}{s1} of {s3} has escaped from captivity!", ":color"),
-    (try_end),
-]),
+        (party_get_num_prisoner_stacks, ":num_stacks", ":party_no"),
+        (try_for_range_backwards, ":i_stack", 0, ":num_stacks"),
+            (party_prisoner_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
+            (troop_is_hero, ":stack_troop"),
+            (neq, ":stack_troop", ":quest_troop_1"),
+            (neq, ":stack_troop", ":quest_troop_2"),
+
+            (neg|troop_is_wounded, ":stack_troop"), #Nero Claudius
+
+            (troop_slot_eq, ":stack_troop", slot_troop_occupation, slto_kingdom_hero),
+            (store_random_in_range, ":random_no", 0, 1000),
+            (lt, ":random_no", ":escape_chance"),
+            (party_remove_prisoners, ":party_no", ":stack_troop", 1),
+            (call_script, "script_remove_troop_from_prison", ":stack_troop"),
+            (str_store_troop_name_link, s1, ":stack_troop"),
+            (try_begin),
+                (eq, ":party_no", "p_main_party"),
+                (str_store_string, s2, "@your party"),
+            (else_try),
+                (str_store_party_name, s2, ":party_no"),
+            (try_end),
+            (assign, reg0, 0),
+            (try_begin),
+                (this_or_next|eq, ":party_no", "p_main_party"),
+                (party_slot_eq, ":party_no", slot_town_lord, "trp_player"),
+                (assign, reg0, 1),
+            (try_end),
+            (store_troop_faction, ":troop_faction", ":stack_troop"),
+            (str_store_faction_name_link, s3, ":troop_faction"),
+            (faction_get_color, ":color", ":troop_faction"),
+            #SB : factionalize color, set to log
+            (display_log_message, "@{reg0?One of your prisoners, :}{s1} of {s3} has escaped from captivity!", ":color"),
+        (try_end),
+    ]),
 
 # script_fill_tournament_participants_troop
 # Input: arg1 = center_no, arg2 = player_at_center
@@ -33494,87 +33564,87 @@ scripts = scripts_hardcoded + [
 # Input: none
 # Output: reg0 = num_participants
 ("get_num_tournament_participants",
-[(assign, ":num_participants", 0),
-    (try_for_range, ":cur_slot", 0, 64),
-        (troop_slot_ge, "trp_tournament_participants", ":cur_slot", 0),
-        (val_add, ":num_participants", 1),
-    (try_end),
-    (assign, reg0, ":num_participants"),
-]),
+    [(assign, ":num_participants", 0),
+        (try_for_range, ":cur_slot", 0, 64),
+            (troop_slot_ge, "trp_tournament_participants", ":cur_slot", 0),
+            (val_add, ":num_participants", 1),
+        (try_end),
+        (assign, reg0, ":num_participants"),
+    ]),
 
 # script_get_random_tournament_participant
 # Input: none
 # Output: reg0 = troop_no
 ("get_random_tournament_participant",
-[(call_script, "script_get_num_tournament_participants"),
-    (assign, ":num_participants", reg0),
-    (store_random_in_range, ":random_troop", 0, ":num_participants"),
-    (assign, ":continue", 1),
-    (try_for_range, ":cur_slot", 0, 64),
-        (eq, ":continue", 1),
-        (troop_slot_ge, "trp_tournament_participants", ":cur_slot", 0),
-        (val_sub, ":random_troop", 1),
-        (lt, ":random_troop", 0),
-        (assign, ":continue", 0),
-        (troop_get_slot, ":troop_no", "trp_tournament_participants", ":cur_slot"),
-        (troop_set_slot, "trp_tournament_participants", ":cur_slot", -1),
-    (try_end),
-    (assign, reg0, ":troop_no"),
-]),
+    [(call_script, "script_get_num_tournament_participants"),
+        (assign, ":num_participants", reg0),
+        (store_random_in_range, ":random_troop", 0, ":num_participants"),
+        (assign, ":continue", 1),
+        (try_for_range, ":cur_slot", 0, 64),
+            (eq, ":continue", 1),
+            (troop_slot_ge, "trp_tournament_participants", ":cur_slot", 0),
+            (val_sub, ":random_troop", 1),
+            (lt, ":random_troop", 0),
+            (assign, ":continue", 0),
+            (troop_get_slot, ":troop_no", "trp_tournament_participants", ":cur_slot"),
+            (troop_set_slot, "trp_tournament_participants", ":cur_slot", -1),
+        (try_end),
+        (assign, reg0, ":troop_no"),
+    ]),
 
 # script_add_tournament_participant
 # Input: arg1 = troop_no
 # Output: none
 ("add_tournament_participant",
-[(store_script_param, ":troop_no", 1),
-    (assign, ":continue", 1),
-    (try_for_range, ":cur_slot", 0, 64),
-        (eq, ":continue", 1),
-        (troop_slot_eq, "trp_tournament_participants", ":cur_slot", -1),
-        (troop_set_slot, "trp_tournament_participants", ":cur_slot", ":troop_no"),
-        (assign, ":continue", 0),
-    (try_end),
-]),
+    [(store_script_param, ":troop_no", 1),
+        (assign, ":continue", 1),
+        (try_for_range, ":cur_slot", 0, 64),
+            (eq, ":continue", 1),
+            (troop_slot_eq, "trp_tournament_participants", ":cur_slot", -1),
+            (troop_set_slot, "trp_tournament_participants", ":cur_slot", ":troop_no"),
+            (assign, ":continue", 0),
+        (try_end),
+    ]),
 
 # script_get_random_tournament_team_amount_and_size
 # Input: none
 # Output: reg0 = number_of_teams, reg1 = team_size
 ("get_random_tournament_team_amount_and_size",
-[
-    (call_script, "script_get_num_tournament_participants"),
-    (assign, ":num_participants", reg0),
-    (party_get_slot, ":town_max_teams", "$current_town", slot_town_tournament_max_teams),
-    (val_add, ":town_max_teams", 1),
-    (party_get_slot, ":town_max_team_size", "$current_town", slot_town_tournament_max_team_size),
-    (val_add, ":town_max_team_size", 1),
-    (assign, ":max_teams", ":num_participants"),
-    (val_min, ":max_teams", ":town_max_teams"),
-    (assign, ":max_size", ":num_participants"),
-    (val_min, ":max_size", ":town_max_team_size"),
-    (assign, ":min_size", 1),
-    (try_begin),
-        (ge, ":num_participants", 32),
-        (assign, ":min_size", 2),
-        (val_min, ":min_size", ":town_max_team_size"),
-    (try_end),
-    (assign, ":end_cond", 500),
-    (try_for_range, ":unused", 0, ":end_cond"),
-        (store_random_in_range, ":random_teams", 2, ":max_teams"),
-        (store_random_in_range, ":random_size", ":min_size", ":max_size"),
-        (store_mul, ":total_men", ":random_teams", ":random_size"),
-        (le, ":total_men", ":num_participants"),
-        (store_sub, ":left_men", ":num_participants", ":total_men"),
-        (neq, ":left_men", 1),
-        (assign, ":end_cond", 0),
-    (try_end),
-    (try_begin),
-        (gt, ":end_cond", 0),
-        (assign, ":random_teams", 2),
-        (assign, ":random_size", 1),
-    (try_end),
-    (assign, reg0, ":random_teams"),
-    (assign, reg1, ":random_size"),
-]),
+    [
+        (call_script, "script_get_num_tournament_participants"),
+        (assign, ":num_participants", reg0),
+        (party_get_slot, ":town_max_teams", "$current_town", slot_town_tournament_max_teams),
+        (val_add, ":town_max_teams", 1),
+        (party_get_slot, ":town_max_team_size", "$current_town", slot_town_tournament_max_team_size),
+        (val_add, ":town_max_team_size", 1),
+        (assign, ":max_teams", ":num_participants"),
+        (val_min, ":max_teams", ":town_max_teams"),
+        (assign, ":max_size", ":num_participants"),
+        (val_min, ":max_size", ":town_max_team_size"),
+        (assign, ":min_size", 1),
+        (try_begin),
+            (ge, ":num_participants", 32),
+            (assign, ":min_size", 2),
+            (val_min, ":min_size", ":town_max_team_size"),
+        (try_end),
+        (assign, ":end_cond", 500),
+        (try_for_range, ":unused", 0, ":end_cond"),
+            (store_random_in_range, ":random_teams", 2, ":max_teams"),
+            (store_random_in_range, ":random_size", ":min_size", ":max_size"),
+            (store_mul, ":total_men", ":random_teams", ":random_size"),
+            (le, ":total_men", ":num_participants"),
+            (store_sub, ":left_men", ":num_participants", ":total_men"),
+            (neq, ":left_men", 1),
+            (assign, ":end_cond", 0),
+        (try_end),
+        (try_begin),
+            (gt, ":end_cond", 0),
+            (assign, ":random_teams", 2),
+            (assign, ":random_size", 1),
+        (try_end),
+        (assign, reg0, ":random_teams"),
+        (assign, reg1, ":random_size"),
+    ]),
 
 # script_get_troop_priority_point_for_tournament
 # Input: arg1 = troop_no
@@ -33614,54 +33684,54 @@ scripts = scripts_hardcoded + [
 # Input: none
 # Output: none (sorts trp_tournament_participants)
 ("sort_tournament_participant_troops",
-[(try_for_range, ":cur_slot", 0, 63),
-        (store_add, ":cur_slot_2_begin", ":cur_slot", 1),
-        (try_for_range, ":cur_slot_2", ":cur_slot_2_begin", 64),
-            (troop_get_slot, ":troop_1", "trp_tournament_participants", ":cur_slot"),
-            (troop_get_slot, ":troop_2", "trp_tournament_participants", ":cur_slot_2"),
-            (call_script, "script_get_troop_priority_point_for_tournament", ":troop_1"),
-            (assign, ":troop_1_point", reg0),
-            (call_script, "script_get_troop_priority_point_for_tournament", ":troop_2"),
-            (assign, ":troop_2_point", reg0),
-            (gt, ":troop_2_point", ":troop_1_point"),
-            (troop_set_slot, "trp_tournament_participants", ":cur_slot", ":troop_2"),
-            (troop_set_slot, "trp_tournament_participants", ":cur_slot_2", ":troop_1"),
+    [(try_for_range, ":cur_slot", 0, 63),
+            (store_add, ":cur_slot_2_begin", ":cur_slot", 1),
+            (try_for_range, ":cur_slot_2", ":cur_slot_2_begin", 64),
+                (troop_get_slot, ":troop_1", "trp_tournament_participants", ":cur_slot"),
+                (troop_get_slot, ":troop_2", "trp_tournament_participants", ":cur_slot_2"),
+                (call_script, "script_get_troop_priority_point_for_tournament", ":troop_1"),
+                (assign, ":troop_1_point", reg0),
+                (call_script, "script_get_troop_priority_point_for_tournament", ":troop_2"),
+                (assign, ":troop_2_point", reg0),
+                (gt, ":troop_2_point", ":troop_1_point"),
+                (troop_set_slot, "trp_tournament_participants", ":cur_slot", ":troop_2"),
+                (troop_set_slot, "trp_tournament_participants", ":cur_slot_2", ":troop_1"),
+            (try_end),
         (try_end),
-    (try_end),
-]),
+    ]),
 
 # script_remove_tournament_participants_randomly
 # Input: arg1 = number_to_be_removed
 # Output: none
 ("remove_tournament_participants_randomly",
-[(store_script_param, ":number_to_be_removed", 1),
-    #SB : TODO simulate tournament fighting relationship changes
-    (try_for_range, ":unused", 0, ":number_to_be_removed"),
-        (assign, ":total_weight", 0),
-        (try_for_range, ":cur_slot", 0, 64),
-            (troop_get_slot, ":troop_no", "trp_tournament_participants", ":cur_slot"),
-            (ge, ":troop_no", 0),
-            (store_character_level, ":level", ":troop_no"),
-            (val_min, ":level", 38),
-            (store_sub, ":weight", 40, ":level"),
-            (val_add, ":total_weight", ":weight"),
+    [(store_script_param, ":number_to_be_removed", 1),
+        #SB : TODO simulate tournament fighting relationship changes
+        (try_for_range, ":unused", 0, ":number_to_be_removed"),
+            (assign, ":total_weight", 0),
+            (try_for_range, ":cur_slot", 0, 64),
+                (troop_get_slot, ":troop_no", "trp_tournament_participants", ":cur_slot"),
+                (ge, ":troop_no", 0),
+                (store_character_level, ":level", ":troop_no"),
+                (val_min, ":level", 38),
+                (store_sub, ":weight", 40, ":level"),
+                (val_add, ":total_weight", ":weight"),
+            (try_end),
+            (store_random_in_range, ":random_weight", 0, ":total_weight"),
+            (assign, ":continue", 1),
+            (try_for_range, ":cur_slot", 0, 64),
+                (eq, ":continue", 1),
+                (troop_get_slot, ":troop_no", "trp_tournament_participants", ":cur_slot"),
+                (ge, ":troop_no", 0),
+                (store_character_level, ":level", ":troop_no"),
+                (val_min, ":level", 38),
+                (store_sub, ":weight", 40, ":level"),
+                (val_sub, ":random_weight", ":weight"),
+                (lt, ":random_weight", 0),
+                (troop_set_slot, "trp_tournament_participants", ":cur_slot", -1),
+                (assign, ":continue", 0),
+            (try_end),
         (try_end),
-        (store_random_in_range, ":random_weight", 0, ":total_weight"),
-        (assign, ":continue", 1),
-        (try_for_range, ":cur_slot", 0, 64),
-            (eq, ":continue", 1),
-            (troop_get_slot, ":troop_no", "trp_tournament_participants", ":cur_slot"),
-            (ge, ":troop_no", 0),
-            (store_character_level, ":level", ":troop_no"),
-            (val_min, ":level", 38),
-            (store_sub, ":weight", 40, ":level"),
-            (val_sub, ":random_weight", ":weight"),
-            (lt, ":random_weight", 0),
-            (troop_set_slot, "trp_tournament_participants", ":cur_slot", -1),
-            (assign, ":continue", 0),
-        (try_end),
-    (try_end),
-]),
+    ]),
 
 # script_end_tournament_fight
 # Input: arg1 = player_team_won (1 or 0)
@@ -33756,66 +33826,66 @@ scripts = scripts_hardcoded + [
 # Input: none
 # Output: reg0 = win_amount_with_100_denars
 ("get_win_amount_for_tournament_bet",
-[
-    (party_get_slot, ":player_odds", "$current_town", slot_town_player_odds),
-    (try_begin),
-        (eq, "$g_tournament_cur_tier", 0),
-        (assign, ":win_amount", 120),
-    (else_try),
-        (eq, "$g_tournament_cur_tier", 1),
-        (assign, ":win_amount", 90),
-    (else_try),
-        (eq, "$g_tournament_cur_tier", 2),
-        (assign, ":win_amount", 60),
-    (else_try),
-        (eq, "$g_tournament_cur_tier", 3),
-        (assign, ":win_amount", 40),
-    (else_try),
-        (eq, "$g_tournament_cur_tier", 4),
-        (assign, ":win_amount", 20),
-    (else_try),
-        (assign, ":win_amount", 8),
-    (try_end),
-    (val_mul, ":win_amount", ":player_odds"),
-    (val_div, ":win_amount", 100),
-    (val_add, ":win_amount", 100), #win amount when 100 denarii is placed
-    (assign, reg0, ":win_amount"),
-]),
+    [
+        (party_get_slot, ":player_odds", "$current_town", slot_town_player_odds),
+        (try_begin),
+            (eq, "$g_tournament_cur_tier", 0),
+            (assign, ":win_amount", 120),
+        (else_try),
+            (eq, "$g_tournament_cur_tier", 1),
+            (assign, ":win_amount", 90),
+        (else_try),
+            (eq, "$g_tournament_cur_tier", 2),
+            (assign, ":win_amount", 60),
+        (else_try),
+            (eq, "$g_tournament_cur_tier", 3),
+            (assign, ":win_amount", 40),
+        (else_try),
+            (eq, "$g_tournament_cur_tier", 4),
+            (assign, ":win_amount", 20),
+        (else_try),
+            (assign, ":win_amount", 8),
+        (try_end),
+        (val_mul, ":win_amount", ":player_odds"),
+        (val_div, ":win_amount", 100),
+        (val_add, ":win_amount", 100), #win amount when 100 denarii is placed
+        (assign, reg0, ":win_amount"),
+    ]),
 
 # script_tournament_place_bet
 # Input: arg1 = bet_amount
 # Output: none
 ("tournament_place_bet",
-[
-    (store_script_param, ":bet_amount", 1),
-    (call_script, "script_get_win_amount_for_tournament_bet"),
-    (assign, ":win_amount", reg0),
-    (val_mul, ":win_amount", ":bet_amount"),
-    (val_div, ":win_amount", 100),
-    (val_sub, ":win_amount", ":bet_amount"),
-    (val_add, "$g_tournament_bet_placed", ":bet_amount"),
-    (val_add, "$g_tournament_bet_win_amount", ":win_amount"),
-    (troop_remove_gold, "trp_player", ":bet_amount"),
-    (assign, "$g_tournament_last_bet_tier", "$g_tournament_cur_tier"),
-]),
+    [
+        (store_script_param, ":bet_amount", 1),
+        (call_script, "script_get_win_amount_for_tournament_bet"),
+        (assign, ":win_amount", reg0),
+        (val_mul, ":win_amount", ":bet_amount"),
+        (val_div, ":win_amount", 100),
+        (val_sub, ":win_amount", ":bet_amount"),
+        (val_add, "$g_tournament_bet_placed", ":bet_amount"),
+        (val_add, "$g_tournament_bet_win_amount", ":win_amount"),
+        (troop_remove_gold, "trp_player", ":bet_amount"),
+        (assign, "$g_tournament_last_bet_tier", "$g_tournament_cur_tier"),
+    ]),
 
 # script_calculate_amount_of_cattle_can_be_stolen
 # Input: arg1 = village_no
 # Output: reg0 = max_amount
 ("calculate_amount_of_cattle_can_be_stolen",
-[
-    (store_script_param, ":village_no", 1),
-    (call_script, "script_get_max_skill_of_player_party", "skl_looting"),
-    (assign, ":max_skill", reg0),
-    (store_mul, ":can_steal", ":max_skill", 2),
-    (call_script, "script_party_count_fit_for_battle", "p_main_party"),
-    (store_add, ":num_men_effect", reg0, 10),
-    (val_div, ":num_men_effect", 10),
-    (val_add, ":can_steal", ":num_men_effect"),
-    (party_get_slot, ":num_cattle", ":village_no", slot_village_number_of_cattle),
-    (val_min, ":can_steal", ":num_cattle"),
-    (assign, reg0, ":can_steal"),
-]),
+    [
+        (store_script_param, ":village_no", 1),
+        (call_script, "script_get_max_skill_of_player_party", "skl_looting"),
+        (assign, ":max_skill", reg0),
+        (store_mul, ":can_steal", ":max_skill", 2),
+        (call_script, "script_party_count_fit_for_battle", "p_main_party"),
+        (store_add, ":num_men_effect", reg0, 10),
+        (val_div, ":num_men_effect", 10),
+        (val_add, ":can_steal", ":num_men_effect"),
+        (party_get_slot, ":num_cattle", ":village_no", slot_village_number_of_cattle),
+        (val_min, ":can_steal", ":num_cattle"),
+        (assign, reg0, ":can_steal"),
+    ]),
 
 # script_draw_banner_to_region
 # Input: arg1 = troop_no, arg2 = center_pos_x, arg3 = center_pos_y, arg4 = width, arg5 = height, arg6 = stretch_width, arg7 = stretch_height, arg8 = default_scale, arg9 = max_charge_scale, arg10 = drawn_item_type
@@ -34065,23 +34135,23 @@ scripts = scripts_hardcoded + [
 # Input: arg1 = troop_no
 # Output: reg0 = num_positionings
 ("get_troop_custom_banner_num_positionings",
-[
-    (store_script_param, ":troop_no", 1),
-    (troop_get_slot, ":num_charges", ":troop_no", slot_troop_custom_banner_num_charges),
-    (try_begin),
-        (eq, ":num_charges", 1),
-        (assign, ":num_positionings", 2),
-    (else_try),
-        (eq, ":num_charges", 2),
-        (assign, ":num_positionings", 4),
-    (else_try),
-        (eq, ":num_charges", 3),
-        (assign, ":num_positionings", 6),
-    (else_try),
-        (assign, ":num_positionings", 2),
-    (try_end),
-    (assign, reg0, ":num_positionings"),
-]),
+    [
+        (store_script_param, ":troop_no", 1),
+        (troop_get_slot, ":num_charges", ":troop_no", slot_troop_custom_banner_num_charges),
+        (try_begin),
+            (eq, ":num_charges", 1),
+            (assign, ":num_positionings", 2),
+        (else_try),
+            (eq, ":num_charges", 2),
+            (assign, ":num_positionings", 4),
+        (else_try),
+            (eq, ":num_charges", 3),
+            (assign, ":num_positionings", 6),
+        (else_try),
+            (assign, ":num_positionings", 2),
+        (try_end),
+        (assign, reg0, ":num_positionings"),
+    ]),
 
 # script_get_custom_banner_charge_type_position_scale_color
 # Input: arg1 = troop_no, arg2 = positioning_index
@@ -34243,161 +34313,161 @@ scripts = scripts_hardcoded + [
 # Input: arg1 = troop_no
 # Output: none
 ("get_random_custom_banner",
-[
-    (store_script_param, ":troop_no", 1),
-    (store_random_in_range, ":num_charges", 1, 5),
-    (troop_set_slot, ":troop_no", slot_troop_custom_banner_num_charges, ":num_charges"),
-    (store_random_in_range, ":random_color_index", 0, 42),
-    (call_script, "script_get_custom_banner_color_from_index", ":random_color_index"),
-    (assign, ":color_1", reg0),
-    (troop_set_slot, ":troop_no", slot_troop_custom_banner_bg_color_1, ":color_1"),
-    (assign, ":end_cond", 1),
-    (try_for_range, ":unused", 0, ":end_cond"),
+    [
+        (store_script_param, ":troop_no", 1),
+        (store_random_in_range, ":num_charges", 1, 5),
+        (troop_set_slot, ":troop_no", slot_troop_custom_banner_num_charges, ":num_charges"),
         (store_random_in_range, ":random_color_index", 0, 42),
         (call_script, "script_get_custom_banner_color_from_index", ":random_color_index"),
-        (assign, ":color_2", reg0),
-        (try_begin),
-            (call_script, "script_cf_check_color_visibility", ":color_1", ":color_2"),
-            (troop_set_slot, ":troop_no", slot_troop_custom_banner_bg_color_2, ":color_2"),
-        (else_try),
-            (val_add, ":end_cond", 1),
+        (assign, ":color_1", reg0),
+        (troop_set_slot, ":troop_no", slot_troop_custom_banner_bg_color_1, ":color_1"),
+        (assign, ":end_cond", 1),
+        (try_for_range, ":unused", 0, ":end_cond"),
+            (store_random_in_range, ":random_color_index", 0, 42),
+            (call_script, "script_get_custom_banner_color_from_index", ":random_color_index"),
+            (assign, ":color_2", reg0),
+            (try_begin),
+                (call_script, "script_cf_check_color_visibility", ":color_1", ":color_2"),
+                (troop_set_slot, ":troop_no", slot_troop_custom_banner_bg_color_2, ":color_2"),
+            (else_try),
+                (val_add, ":end_cond", 1),
+            (try_end),
         (try_end),
-    (try_end),
-    (assign, ":end_cond", 4),
-    (assign, ":cur_charge", 0),
-    (try_for_range, ":unused", 0, ":end_cond"),
-        (store_random_in_range, ":random_color_index", 0, 42),
-        (call_script, "script_get_custom_banner_color_from_index", ":random_color_index"),
-        (assign, ":charge_color", reg0),
-        (try_begin),
-            (call_script, "script_cf_check_color_visibility", ":charge_color", ":color_1"),
-            (call_script, "script_cf_check_color_visibility", ":charge_color", ":color_2"),
-            (store_add, ":cur_slot", ":cur_charge", slot_troop_custom_banner_charge_color_1),
-            (troop_set_slot, ":troop_no", ":cur_slot", ":charge_color"),
-            (store_random_in_range, ":random_charge", custom_banner_charges_begin, custom_banner_charges_end),
-            (val_sub, ":random_charge", custom_banner_charges_begin),
-            (store_add, ":cur_slot", ":cur_charge", slot_troop_custom_banner_charge_type_1),
-            (troop_set_slot, ":troop_no", ":cur_slot", ":random_charge"),
-            (val_add, ":cur_charge", 1),
-        (else_try),
-            (val_add, ":end_cond", 1),
+        (assign, ":end_cond", 4),
+        (assign, ":cur_charge", 0),
+        (try_for_range, ":unused", 0, ":end_cond"),
+            (store_random_in_range, ":random_color_index", 0, 42),
+            (call_script, "script_get_custom_banner_color_from_index", ":random_color_index"),
+            (assign, ":charge_color", reg0),
+            (try_begin),
+                (call_script, "script_cf_check_color_visibility", ":charge_color", ":color_1"),
+                (call_script, "script_cf_check_color_visibility", ":charge_color", ":color_2"),
+                (store_add, ":cur_slot", ":cur_charge", slot_troop_custom_banner_charge_color_1),
+                (troop_set_slot, ":troop_no", ":cur_slot", ":charge_color"),
+                (store_random_in_range, ":random_charge", custom_banner_charges_begin, custom_banner_charges_end),
+                (val_sub, ":random_charge", custom_banner_charges_begin),
+                (store_add, ":cur_slot", ":cur_charge", slot_troop_custom_banner_charge_type_1),
+                (troop_set_slot, ":troop_no", ":cur_slot", ":random_charge"),
+                (val_add, ":cur_charge", 1),
+            (else_try),
+                (val_add, ":end_cond", 1),
+            (try_end),
         (try_end),
-    (try_end),
-    (store_random_in_range, ":random_bg", custom_banner_backgrounds_begin, custom_banner_backgrounds_end),
-    (val_sub, ":random_bg", custom_banner_backgrounds_begin),
-    (troop_set_slot, ":troop_no", slot_troop_custom_banner_bg_type, ":random_bg"),
-    (store_random_in_range, ":random_flag", custom_banner_flag_types_begin, custom_banner_flag_types_end),
-    (val_sub, ":random_flag", custom_banner_flag_types_begin),
-    (troop_set_slot, ":troop_no", slot_troop_custom_banner_flag_type, ":random_flag"),
-    (store_random_in_range, ":random_positioning", 0, 4),
-    (troop_set_slot, ":troop_no", slot_troop_custom_banner_positioning, ":random_positioning"),
-]),
+        (store_random_in_range, ":random_bg", custom_banner_backgrounds_begin, custom_banner_backgrounds_end),
+        (val_sub, ":random_bg", custom_banner_backgrounds_begin),
+        (troop_set_slot, ":troop_no", slot_troop_custom_banner_bg_type, ":random_bg"),
+        (store_random_in_range, ":random_flag", custom_banner_flag_types_begin, custom_banner_flag_types_end),
+        (val_sub, ":random_flag", custom_banner_flag_types_begin),
+        (troop_set_slot, ":troop_no", slot_troop_custom_banner_flag_type, ":random_flag"),
+        (store_random_in_range, ":random_positioning", 0, 4),
+        (troop_set_slot, ":troop_no", slot_troop_custom_banner_positioning, ":random_positioning"),
+    ]),
 
 # script_get_custom_banner_color_from_index
 # Input: arg1 = color_index
 # Output: reg0 = color
 ("get_custom_banner_color_from_index",
-[
-    (store_script_param, ":color_index", 1),
+    [
+        (store_script_param, ":color_index", 1),
 
-    (assign, ":cur_color", 0xFF000000),
-    (assign, ":red", 0x00),
-    (assign, ":green", 0x00),
-    (assign, ":blue", 0x00),
-    (store_mod, ":mod_i_color", ":color_index", 7),
-    (try_begin),
-        (eq, ":mod_i_color", 0),
-        (assign, ":blue", 0xFF),
-    (else_try),
-        (eq, ":mod_i_color", 1),
-        (assign, ":red", 0xEE),
-    (else_try),
-        (eq, ":mod_i_color", 2),
-        (assign, ":red", 0xFB),
-        (assign, ":green", 0xAC),
-    (else_try),
-        (eq, ":mod_i_color", 3),
-        (assign, ":red", 0x5F),
-        (assign, ":blue", 0xFF),
-    (else_try),
-        (eq, ":mod_i_color", 4),
-        (assign, ":red", 0x05),
-        (assign, ":green", 0x44),
-    (else_try),
-        (eq, ":mod_i_color", 5),
-        (assign, ":red", 0xEE),
-        (assign, ":green", 0xEE),
-        (assign, ":blue", 0xEE),
-    (else_try),
-        (assign, ":red", 0x22),
-        (assign, ":green", 0x22),
-        (assign, ":blue", 0x22),
-    (try_end),
-    (store_div, ":cur_tone", ":color_index", 7),
-    (store_sub, ":cur_tone", 8, ":cur_tone"),
-    (val_mul, ":red", ":cur_tone"),
-    (val_div, ":red", 8),
-    (val_mul, ":green", ":cur_tone"),
-    (val_div, ":green", 8),
-    (val_mul, ":blue", ":cur_tone"),
-    (val_div, ":blue", 8),
-    (val_mul, ":green", 0x100),
-    (val_mul, ":red", 0x10000),
-    (val_add, ":cur_color", ":blue"),
-    (val_add, ":cur_color", ":green"),
-    (val_add, ":cur_color", ":red"),
-    (assign, reg0, ":cur_color"),
-]),
+        (assign, ":cur_color", 0xFF000000),
+        (assign, ":red", 0x00),
+        (assign, ":green", 0x00),
+        (assign, ":blue", 0x00),
+        (store_mod, ":mod_i_color", ":color_index", 7),
+        (try_begin),
+            (eq, ":mod_i_color", 0),
+            (assign, ":blue", 0xFF),
+        (else_try),
+            (eq, ":mod_i_color", 1),
+            (assign, ":red", 0xEE),
+        (else_try),
+            (eq, ":mod_i_color", 2),
+            (assign, ":red", 0xFB),
+            (assign, ":green", 0xAC),
+        (else_try),
+            (eq, ":mod_i_color", 3),
+            (assign, ":red", 0x5F),
+            (assign, ":blue", 0xFF),
+        (else_try),
+            (eq, ":mod_i_color", 4),
+            (assign, ":red", 0x05),
+            (assign, ":green", 0x44),
+        (else_try),
+            (eq, ":mod_i_color", 5),
+            (assign, ":red", 0xEE),
+            (assign, ":green", 0xEE),
+            (assign, ":blue", 0xEE),
+        (else_try),
+            (assign, ":red", 0x22),
+            (assign, ":green", 0x22),
+            (assign, ":blue", 0x22),
+        (try_end),
+        (store_div, ":cur_tone", ":color_index", 7),
+        (store_sub, ":cur_tone", 8, ":cur_tone"),
+        (val_mul, ":red", ":cur_tone"),
+        (val_div, ":red", 8),
+        (val_mul, ":green", ":cur_tone"),
+        (val_div, ":green", 8),
+        (val_mul, ":blue", ":cur_tone"),
+        (val_div, ":blue", 8),
+        (val_mul, ":green", 0x100),
+        (val_mul, ":red", 0x10000),
+        (val_add, ":cur_color", ":blue"),
+        (val_add, ":cur_color", ":green"),
+        (val_add, ":cur_color", ":red"),
+        (assign, reg0, ":cur_color"),
+    ]),
 
 # script_cf_check_color_visibility
 # Input: arg1 = color_1, arg2 = color_2
 # Output: none
 ("cf_check_color_visibility",
-[
-    (store_script_param, ":color_1", 1),
-    (store_script_param, ":color_2", 2),
-    (store_mod, ":blue_1", ":color_1", 256),
-    (store_div, ":green_1", ":color_1", 256),
-    (val_mod, ":green_1", 256),
-    (store_div, ":red_1", ":color_1", 256 * 256),
-    (val_mod, ":red_1", 256),
-    (store_mod, ":blue_2", ":color_2", 256),
-    (store_div, ":green_2", ":color_2", 256),
-    (val_mod, ":green_2", 256),
-    (store_div, ":red_2", ":color_2", 256 * 256),
-    (val_mod, ":red_2", 256),
-    (store_sub, ":red_dif", ":red_1", ":red_2"),
-    (val_abs, ":red_dif"),
-    (store_sub, ":green_dif", ":green_1", ":green_2"),
-    (val_abs, ":green_dif"),
-    (store_sub, ":blue_dif", ":blue_1", ":blue_2"),
-    (val_abs, ":blue_dif"),
-    (assign, ":max_dif", 0),
-    (val_max, ":max_dif", ":red_dif"),
-    (val_max, ":max_dif", ":green_dif"),
-    (val_max, ":max_dif", ":blue_dif"),
-    (ge, ":max_dif", 64),
-]),
+    [
+        (store_script_param, ":color_1", 1),
+        (store_script_param, ":color_2", 2),
+        (store_mod, ":blue_1", ":color_1", 256),
+        (store_div, ":green_1", ":color_1", 256),
+        (val_mod, ":green_1", 256),
+        (store_div, ":red_1", ":color_1", 256 * 256),
+        (val_mod, ":red_1", 256),
+        (store_mod, ":blue_2", ":color_2", 256),
+        (store_div, ":green_2", ":color_2", 256),
+        (val_mod, ":green_2", 256),
+        (store_div, ":red_2", ":color_2", 256 * 256),
+        (val_mod, ":red_2", 256),
+        (store_sub, ":red_dif", ":red_1", ":red_2"),
+        (val_abs, ":red_dif"),
+        (store_sub, ":green_dif", ":green_1", ":green_2"),
+        (val_abs, ":green_dif"),
+        (store_sub, ":blue_dif", ":blue_1", ":blue_2"),
+        (val_abs, ":blue_dif"),
+        (assign, ":max_dif", 0),
+        (val_max, ":max_dif", ":red_dif"),
+        (val_max, ":max_dif", ":green_dif"),
+        (val_max, ":max_dif", ":blue_dif"),
+        (ge, ":max_dif", 64),
+    ]),
 
 # script_get_next_active_kingdom
 # Input: arg1 = faction_no
 # Output: reg0 = faction_no (does not choose player faction)
 ("get_next_active_kingdom",
-[
-    (store_script_param, ":faction_no", 1),
-    (assign, ":end_cond", kingdoms_end),
-    (try_for_range, ":unused", kingdoms_begin, ":end_cond"),
-        (val_add, ":faction_no", 1),
-        (try_begin),
-            (ge, ":faction_no", kingdoms_end),
-            (assign, ":faction_no", kingdoms_begin),
+    [
+        (store_script_param, ":faction_no", 1),
+        (assign, ":end_cond", kingdoms_end),
+        (try_for_range, ":unused", kingdoms_begin, ":end_cond"),
+            (val_add, ":faction_no", 1),
+            (try_begin),
+                (ge, ":faction_no", kingdoms_end),
+                (assign, ":faction_no", kingdoms_begin),
+            (try_end),
+            (faction_slot_eq, ":faction_no", slot_faction_state, sfs_active),
+            (neq, ":faction_no", "fac_player_supporters_faction"),
+            (assign, ":end_cond", 0),
         (try_end),
-        (faction_slot_eq, ":faction_no", slot_faction_state, sfs_active),
-        (neq, ":faction_no", "fac_player_supporters_faction"),
-        (assign, ":end_cond", 0),
-    (try_end),
-    (assign, reg0, ":faction_no"),
-]),
+        (assign, reg0, ":faction_no"),
+    ]),
 
 #  # script_store_average_center_value_per_faction
 #  # Input: none
@@ -37340,386 +37410,387 @@ scripts = scripts_hardcoded + [
 #Troop Commentaries end
 
 ("rebellion_arguments", #Right now, called only in one place. This is only used when for player overtures, and will need some changes if this script is called when NPCs try to suborn lords
-[
-    (store_script_param, ":lord", 1),
-    (store_script_param, ":argument", 2),
-    (store_script_param, ":candidate", 3),
+    [
+        (store_script_param, ":lord", 1),
+        (store_script_param, ":argument", 2),
+        (store_script_param, ":candidate", 3),
 
-    (assign, ":argument_appeal", 0),
-    (assign, ":argument_strength", 0),
-
-    (troop_get_slot, ":reputation", ":lord", slot_lord_reputation_type),
-
-    #(store_faction_of_troop, ":lord_faction", ":candidate"),
-    (store_faction_of_troop, ":candidate_faction", ":candidate"),
-
-    (try_begin),
-        (eq, ":candidate", "trp_player"),
-        (assign, ":right_to_rule", "$player_right_to_rule"),
-        # (else_try), #default right to rule of 75 for pretenders claiming throne
-        # (is_between, ":candidate", pretenders_begin, pretenders_end),
-        # (troop_slot_eq, ":candidate", slot_troop_original_faction, ":lord_faction"),
-        # (assign, ":right_to_rule", 75),
-    (else_try), #default right to rule of 60 for all other lords
-        (assign, ":right_to_rule", 60),
-    (try_end),
-
-    (try_begin),
-        (eq, ":argument", argument_claim),
-        (store_sub, ":argument_strength", ":right_to_rule", 30),
-    (else_try),
-        (eq, ":argument", argument_ruler),
-        (store_sub, ":argument_strength", "$player_honor", 20),
-    (else_try),
-        (eq, ":argument", argument_lords),
-        (store_sub, ":argument_strength", "$player_honor", 20),
-    (else_try),
-        #argument_strength is ((5 * number of centers player have) - 40) if argument type is argument_victory
-        (eq, ":argument", argument_victory),
+        (assign, ":argument_appeal", 0),
         (assign, ":argument_strength", 0),
-        (try_for_range, ":center", centers_begin, centers_end),
-            (store_faction_of_party, ":center_faction", ":center"),
-            (assign, ":argument_strength", -40),
-            (try_begin),
-                (eq, "$players_kingdom", ":candidate_faction"),
-                ##diplomacy start+
-                (this_or_next|eq, ":center_faction", "$players_kingdom"),
-                ##diplomacy end+
-                (this_or_next|eq, ":center_faction", "fac_player_faction"),
-                (eq, ":center_faction", "fac_player_supporters_faction"),
-                (val_add, ":argument_strength", 5),
-            (else_try),
-                (eq, ":center_faction", ":candidate_faction"),
-                (val_add, ":argument_strength", 5),
-            (try_end),
-        (try_end),
-    (else_try),
-        #argument_strength is (20 - 20 * (number of lords in player's faction which not awareded fief by player although there is a fief awarding in future promise))
-        (eq, ":argument", argument_benefit),
-        (assign, ":argument_strength", 20),
-        (try_for_range, ":lord_promised_fief", active_npcs_begin, active_npcs_end),
-            (store_faction_of_troop, ":other_faction", ":lord_promised_fief"),
-            (neq, ":lord", "$g_talk_troop"),
-            (this_or_next|eq, ":other_faction", "fac_player_supporters_faction"),
-            (eq, ":other_faction", "$players_kingdom"),
-            (troop_slot_eq, ":lord_promised_fief", slot_troop_promised_fief, 1),
-            (val_sub, ":argument_strength", 20),
-        (try_end),
-    (try_end),
-    (val_clamp, ":argument_strength", -40, 41),
 
-    (try_begin),
-        (eq, ":reputation", lrep_martial),
+        (troop_get_slot, ":reputation", ":lord", slot_lord_reputation_type),
+
+        #(store_faction_of_troop, ":lord_faction", ":candidate"),
+        (store_faction_of_troop, ":candidate_faction", ":candidate"),
+
+        (try_begin),
+            (eq, ":candidate", "trp_player"),
+            (assign, ":right_to_rule", "$player_right_to_rule"),
+            # (else_try), #default right to rule of 75 for pretenders claiming throne
+            # (is_between, ":candidate", pretenders_begin, pretenders_end),
+            # (troop_slot_eq, ":candidate", slot_troop_original_faction, ":lord_faction"),
+            # (assign, ":right_to_rule", 75),
+        (else_try), #default right to rule of 60 for all other lords
+            (assign, ":right_to_rule", 60),
+        (try_end),
+
         (try_begin),
             (eq, ":argument", argument_claim),
-            (assign, ":argument_appeal", 30),
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_claims_to_the_throne_good_there_is_nothing_id_rather_do_than_fight_for_a_good_cause"),
-            (else_try),
-                (str_store_string, s15, "str_you_speak_of_claims_to_the_throne_well_there_is_nothing_id_rather_do_than_fight_for_a_good_cause_but_the_claim_you_make_seems_somewhat_weak"),
-            (try_end),
+            (store_sub, ":argument_strength", ":right_to_rule", 30),
+        (else_try),
+            (eq, ":argument", argument_ruler),
+            (store_sub, ":argument_strength", "$player_honor", 20),
         (else_try),
             (eq, ":argument", argument_lords),
-            (assign, ":argument_appeal", 10),
+            (store_sub, ":argument_strength", "$player_honor", 20),
+        (else_try),
+            #argument_strength is ((5 * number of centers player have) - 40) if argument type is argument_victory
+            (eq, ":argument", argument_victory),
+            (assign, ":argument_strength", 0),
+            (try_for_range, ":center", centers_begin, centers_end),
+                (store_faction_of_party, ":center_faction", ":center"),
+                (assign, ":argument_strength", -40),
+                (try_begin),
+                    (eq, "$players_kingdom", ":candidate_faction"),
+                    ##diplomacy start+
+                    (this_or_next|eq, ":center_faction", "$players_kingdom"),
+                    ##diplomacy end+
+                    (this_or_next|eq, ":center_faction", "fac_player_faction"),
+                    (eq, ":center_faction", "fac_player_supporters_faction"),
+                    (val_add, ":argument_strength", 5),
+                (else_try),
+                    (eq, ":center_faction", ":candidate_faction"),
+                    (val_add, ":argument_strength", 5),
+                (try_end),
+            (try_end),
+        (else_try),
+            #argument_strength is (20 - 20 * (number of lords in player's faction which not awareded fief by player although there is a fief awarding in future promise))
+            (eq, ":argument", argument_benefit),
+            (assign, ":argument_strength", 20),
+            (try_for_range, ":lord_promised_fief", active_npcs_begin, active_npcs_end),
+                (store_faction_of_troop, ":other_faction", ":lord_promised_fief"),
+                (neq, ":lord", "$g_talk_troop"),
+                (this_or_next|eq, ":other_faction", "fac_player_supporters_faction"),
+                (eq, ":other_faction", "$players_kingdom"),
+                (troop_slot_eq, ":lord_promised_fief", slot_troop_promised_fief, 1),
+                (val_sub, ":argument_strength", 20),
+            (try_end),
+        (try_end),
+        (val_clamp, ":argument_strength", -40, 41),
+
+        (try_begin),
+            (eq, ":reputation", lrep_martial),
             (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_i_am_pleased_that_you_speak_of_upholding_my_ancient_rights_which_are_sometimes_trod_upon_in_these_sorry_days"),
+                (eq, ":argument", argument_claim),
+                (assign, ":argument_appeal", 30),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_claims_to_the_throne_good_there_is_nothing_id_rather_do_than_fight_for_a_good_cause"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_claims_to_the_throne_well_there_is_nothing_id_rather_do_than_fight_for_a_good_cause_but_the_claim_you_make_seems_somewhat_weak"),
+                (try_end),
             (else_try),
+                (eq, ":argument", argument_lords),
+                (assign, ":argument_appeal", 10),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_i_am_pleased_that_you_speak_of_upholding_my_ancient_rights_which_are_sometimes_trod_upon_in_these_sorry_days"),
+                (else_try),
+                    ##diplomacy start+ use culturally-approrpriate term
+                    (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
+                    ##diplomacy end+
+                    (str_store_string, s15, "str_i_am_pleased_that_you_speak_of_upholding_my_ancient_rights_but_sometimes_men_make_pledges_before_they_are_king_which_they_cannot_keep_once_they_take_the_throne"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_ruler),
+                (assign, ":argument_appeal", 0),
+                (try_begin),
+                    ##diplomacy start+: use culturally-approrpriate term
+                    (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_USE_MY_WEAPON, s14),
+                    ##diplomacy end+
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_commons_well_i_supposed_thats_good_but_sometimes_the_commons_overstep_their_boundaries_im_more_concerned_that_your_claim_be_legal_so_i_can_swing_my_sword_with_a_good_conscience"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_benefit),
+                (assign, ":argument_appeal", -10),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_giving_me_land_good_i_ask_for_no_more_than_my_due"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_giving_me_land_unfortunately_you_are_not_wellknown_for_rewarding_those_to_whom_you_have_made_such_offers"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_victory),
+                (assign, ":argument_appeal", -30),
+                (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_i_believe_that_well_always_be_fighting__its_important_that_we_fight_for_a_rightful_cause"),
+            (try_end),
+        (else_try),
+            (eq, ":reputation", lrep_quarrelsome),
+            (try_begin),
+                (eq, ":argument", argument_claim),
+                (assign, ":argument_appeal", -20),
+                (str_store_string, s15, "str_you_talk_of_claims_to_the_throne_but_i_leave_bickering_about_legalities_to_the_lawyers_and_clerks"),
+            (else_try),
+                (eq, ":argument", argument_ruler),
+                (assign, ":argument_appeal", -30),
                 ##diplomacy start+ use culturally-approrpriate term
                 (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
                 ##diplomacy end+
-                (str_store_string, s15, "str_i_am_pleased_that_you_speak_of_upholding_my_ancient_rights_but_sometimes_men_make_pledges_before_they_are_king_which_they_cannot_keep_once_they_take_the_throne"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_ruler),
-            (assign, ":argument_appeal", 0),
-            (try_begin),
-                ##diplomacy start+: use culturally-approrpriate term
-                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_USE_MY_WEAPON, s14),
+                (str_store_string, s15, "str_you_speak_of_ruling_justly_hah_ill_believe_theres_such_a_thing_as_a_just_king_when_i_see_one"),
+            (else_try),
+                (eq, ":argument", argument_lords),
+                (assign, ":argument_appeal", 0),
+                ##diplomacy start+ use culturally-approrpriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
                 ##diplomacy end+
-                (str_store_string, s15, "str_you_speak_of_protecting_the_commons_well_i_supposed_thats_good_but_sometimes_the_commons_overstep_their_boundaries_im_more_concerned_that_your_claim_be_legal_so_i_can_swing_my_sword_with_a_good_conscience"),
+                (str_store_string, s15, "str_you_spoke_of_protecting_the_rights_of_the_nobles_if_you_did_youd_be_the_first_king_to_do_so_in_a_very_long_time"),
+            (else_try),
+                (eq, ":argument", argument_benefit),
+                (assign, ":argument_appeal", 30),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_giving_me_land_ay_well_lets_see_if_you_deliver"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_giving_me_land_bah_youre_not_known_for_delivering_on_your_pledges"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_victory),
+                (assign, ":argument_appeal", 10),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_youve_done_a_good_job_at_making_calradia_bend_its_knee_to_you_so_maybe_thats_not_just_talk"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_id_be_impressed_if_i_thought_you_could_do_it_but_unfortunately_you_dont"),
+                (try_end),
             (try_end),
         (else_try),
-            (eq, ":argument", argument_benefit),
-            (assign, ":argument_appeal", -10),
+            (eq, ":reputation", lrep_selfrighteous),
             (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_giving_me_land_good_i_ask_for_no_more_than_my_due"),
+                (eq, ":argument", argument_claim),
+                (assign, ":argument_appeal", -20),
+                (str_store_string, s15, "str_you_speak_of_claims_to_the_throne_well_any_peasant_can_claim_to_be_a_kings_bastard"),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_giving_me_land_unfortunately_you_are_not_wellknown_for_rewarding_those_to_whom_you_have_made_such_offers"),
+                (eq, ":argument", argument_ruler),
+                (assign, ":argument_appeal", -30),
+                (str_store_string, s15, "str_well_its_a_fine_thing_to_court_the_commons_with_promises_but_what_do_you_have_to_offer_me"),
+            (else_try),
+                (eq, ":argument", argument_lords),
+                (assign, ":argument_appeal", 0),
+                ##diplomacy start+ use culturally-approrpriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 15),
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD, 14),
+                ##diplomacy end+
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_that_would_make_a_fine_change_if_my_rights_as_lord_would_be_respected"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_that_would_make_a_fine_change_if_my_rights_as_lord_would_be_respected_however_it_is_easy_for_you_to_make_promises_while_you_are_weak_that_you_have_no_intention_of_keeping_when_you_are_strong"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_benefit),
+                (assign, ":argument_appeal", 20),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_giving_me_land_well_my_family_is_of_ancient_and_noble_lineage_so_you_promise_me_no_more_than_my_due_still_your_gesture_is_appreciated"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_giving_me_land_well_you_make_that_pledge_but_i_am_not_impressed"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_victory),
+                (assign, ":argument_appeal", 20),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_much_of_this_land_now_bends_its_knee_to_you_so_perhaps_that_is_not_just_talk"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_but_right_now_yours_is_just_one_squabbling_faction_among_many"),
+                (try_end),
             (try_end),
         (else_try),
-            (eq, ":argument", argument_victory),
-            (assign, ":argument_appeal", -30),
-            (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_i_believe_that_well_always_be_fighting__its_important_that_we_fight_for_a_rightful_cause"),
-        (try_end),
-    (else_try),
-        (eq, ":reputation", lrep_quarrelsome),
-        (try_begin),
-            (eq, ":argument", argument_claim),
-            (assign, ":argument_appeal", -20),
-            (str_store_string, s15, "str_you_talk_of_claims_to_the_throne_but_i_leave_bickering_about_legalities_to_the_lawyers_and_clerks"),
-        (else_try),
-            (eq, ":argument", argument_ruler),
-            (assign, ":argument_appeal", -30),
-            ##diplomacy start+ use culturally-approrpriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
-            ##diplomacy end+
-            (str_store_string, s15, "str_you_speak_of_ruling_justly_hah_ill_believe_theres_such_a_thing_as_a_just_king_when_i_see_one"),
-        (else_try),
-            (eq, ":argument", argument_lords),
-            (assign, ":argument_appeal", 0),
-            ##diplomacy start+ use culturally-approrpriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
-            ##diplomacy end+
-            (str_store_string, s15, "str_you_spoke_of_protecting_the_rights_of_the_nobles_if_you_did_youd_be_the_first_king_to_do_so_in_a_very_long_time"),
-        (else_try),
-            (eq, ":argument", argument_benefit),
-            (assign, ":argument_appeal", 30),
+            (eq, ":reputation", lrep_cunning),
             (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_giving_me_land_ay_well_lets_see_if_you_deliver"),
+                (eq, ":argument", argument_claim),
+                (assign, ":argument_appeal", -30),
+                (str_store_string, s15, "str_you_speak_of_claims_well_no_offense_but_a_claim_unsupported_by_might_rarely_prospers"),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_giving_me_land_bah_youre_not_known_for_delivering_on_your_pledges"),
+                (eq, ":argument", argument_ruler),
+                (assign, ":argument_appeal", 10),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_commons_well_i_suppose_that_will_make_for_a_more_prosperous_realm_ive_always_tried_to_treat_my_peasants_decently_saves_going_to_bed_worrying_about_whether_youll_wake_up_with_the_roof_on_fire"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_commons_very_well_but_remember_that_peasants_are_more_likely_to_cause_trouble_if_you_make_promises_then_dont_deliver_than_if_you_never_made_the_promise_in_the_first_place"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_lords),
+                (assign, ":argument_appeal", 15),
+                ##diplomacy start+ use culturally-approrpriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 15),
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 14),
+                ##diplomacy end+
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_good_youd_be_well_advised_to_do_that__men_fight_better_for_a_king_wholl_respect_their_rights"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_very_well_but_remember__failing_to_keep_promises_which_you_made_while_scrambling_up_the_throne_is_the_quickest_way_to_topple_off_of_it_once_you_get_there"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_benefit),
+                (assign, ":argument_appeal", -20),
+                (str_store_string, s15, "str_you_speak_of_giving_me_land_very_good_but_often_i_find_that_when_a_man_makes_too_many_promises_trying_to_get_to_the_top_he_has_trouble_keeping_them_once_he_reaches_it"),
+            (else_try),
+                (eq, ":argument", argument_victory),
+                (assign, ":argument_appeal", 20),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_many_have_said_that_you_might_very_well_be_the_one_to_do_it"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_all_the_kings_say_that_im_not_sure_that_you_will_succeed_while_they_fail"),
+                (try_end),
             (try_end),
         (else_try),
-            (eq, ":argument", argument_victory),
-            (assign, ":argument_appeal", 10),
+            (eq, ":reputation", lrep_debauched),
             (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_youve_done_a_good_job_at_making_calradia_bend_its_knee_to_you_so_maybe_thats_not_just_talk"),
+                (eq, ":argument", argument_claim),
+                (assign, ":argument_appeal", -20),
+                (str_store_string, s15, "str_you_speak_of_claims_do_you_think_i_care_for_the_nattering_of_lawyers"),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_id_be_impressed_if_i_thought_you_could_do_it_but_unfortunately_you_dont"),
-            (try_end),
-        (try_end),
-    (else_try),
-        (eq, ":reputation", lrep_selfrighteous),
-        (try_begin),
-            (eq, ":argument", argument_claim),
-            (assign, ":argument_appeal", -20),
-            (str_store_string, s15, "str_you_speak_of_claims_to_the_throne_well_any_peasant_can_claim_to_be_a_kings_bastard"),
-        (else_try),
-            (eq, ":argument", argument_ruler),
-            (assign, ":argument_appeal", -30),
-            (str_store_string, s15, "str_well_its_a_fine_thing_to_court_the_commons_with_promises_but_what_do_you_have_to_offer_me"),
-        (else_try),
-            (eq, ":argument", argument_lords),
-            (assign, ":argument_appeal", 0),
-            ##diplomacy start+ use culturally-approrpriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 15),
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD, 14),
-            ##diplomacy end+
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_that_would_make_a_fine_change_if_my_rights_as_lord_would_be_respected"),
+                (eq, ":argument", argument_ruler),
+                (assign, ":argument_appeal", -20),
+                ##diplomacy start+ replace "swineherd" with culturally-appropriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_SWINEHERD, 14),
+                ##diplomacy end+
+                (str_store_string, s15, "str_you_speak_of_protecting_the_commons_how_kind_of_you_i_shall_tell_my_swineherd_all_about_your_sweet_promises_no_doubt_he_will_become_your_most_faithful_vassal"),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_that_would_make_a_fine_change_if_my_rights_as_lord_would_be_respected_however_it_is_easy_for_you_to_make_promises_while_you_are_weak_that_you_have_no_intention_of_keeping_when_you_are_strong"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_benefit),
-            (assign, ":argument_appeal", 20),
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_giving_me_land_well_my_family_is_of_ancient_and_noble_lineage_so_you_promise_me_no_more_than_my_due_still_your_gesture_is_appreciated"),
+                (eq, ":argument", argument_lords),
+                (assign, ":argument_appeal", -10),
+                ##diplomacy start+ replace "lords" with culturally-appropriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 14),
+                ##diplomacy end+
+                (str_store_string, s15, "str_you_speak_of_protecing_the_rights_of_lords_such_sweet_words_but_ill_tell_you_this__the_only_rights_that_are_respected_in_this_world_are_the_rights_to_dominate_whoever_is_weaker_and_to_submit_to_whoever_is_stronger"),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_giving_me_land_well_you_make_that_pledge_but_i_am_not_impressed"),
+                (eq, ":argument", argument_benefit),
+                (assign, ":argument_appeal", 20),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_giving_me_land_yes_very_good__but_you_had_best_deliver"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_giving_me_land_hah_perhaps_all_those_others_to_whom_you_promised_lands_will_simply_step_aside"),
+                (try_end),
+            (else_try),
+                (eq, ":argument", argument_victory),
+                (assign, ":argument_appeal", 10),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_you_may_indeed_humble_the_other_kings_of_this_land_and_in_that_case_i_would_hope_that_you_would_remember_me_as_your_faithful_servant"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_but_you_are_weak_and_i_think_that_you_will_remain_weak"),
+                (try_end),
             (try_end),
         (else_try),
-            (eq, ":argument", argument_victory),
-            (assign, ":argument_appeal", 20),
+            (eq, ":reputation", lrep_goodnatured),
             (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_much_of_this_land_now_bends_its_knee_to_you_so_perhaps_that_is_not_just_talk"),
+                (eq, ":argument", argument_claim),
+                (assign, ":argument_appeal", 10),
+                ##diplomacy start+ replace "king" with culturally-appropriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
+                ##diplomacy end+
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_claims_its_good_for_a_king_to_have_a_strong_claim_although_admittedly_im_more_concerned_that_he_rules_just_ly_than_with_legalities_anyway_your_claim_seems_wellfounded_to_me"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_claims_but_your_claim_seems_a_bit_weak_to_me"),
+                (try_end),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_but_right_now_yours_is_just_one_squabbling_faction_among_many"),
-            (try_end),
-        (try_end),
-    (else_try),
-        (eq, ":reputation", lrep_cunning),
-        (try_begin),
-            (eq, ":argument", argument_claim),
-            (assign, ":argument_appeal", -30),
-            (str_store_string, s15, "str_you_speak_of_claims_well_no_offense_but_a_claim_unsupported_by_might_rarely_prospers"),
-        (else_try),
-            (eq, ":argument", argument_ruler),
-            (assign, ":argument_appeal", 10),
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_commons_well_i_suppose_that_will_make_for_a_more_prosperous_realm_ive_always_tried_to_treat_my_peasants_decently_saves_going_to_bed_worrying_about_whether_youll_wake_up_with_the_roof_on_fire"),
+                (eq, ":argument", argument_ruler),
+                (assign, ":argument_appeal", 20),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_commons_i_like_that_my_tenants_are_a_happy_lot_i_think_but_i_hear_of_others_in_other_estates_that_arent_so_fortunate"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_commons_im_glad_to_hear_you_say_that_but_do_me_a_favor__dont_promise_the_commons_anything_you_cant_deliver_thats_a_sure_way_to_get_them_to_rebel_and_it_breaks_my_heart_to_have_to_put_them_down"),
+                (try_end),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_commons_very_well_but_remember_that_peasants_are_more_likely_to_cause_trouble_if_you_make_promises_then_dont_deliver_than_if_you_never_made_the_promise_in_the_first_place"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_lords),
-            (assign, ":argument_appeal", 15),
-            ##diplomacy start+ use culturally-approrpriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 15),
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 14),
-            ##diplomacy end+
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_good_youd_be_well_advised_to_do_that__men_fight_better_for_a_king_wholl_respect_their_rights"),
+                (eq, ":argument", argument_lords),
+                (assign, ":argument_appeal", 0),
+                ##diplomacy start+ use culturally-approrpriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 15),
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 14),
+                ##diplomacy end+
+                (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_well_very_good_i_suppose_but_you_know__we_lords_can_take_of_ourselves_its_the_common_folk_who_need_a_strong_king_to_look_out_for_them_to_my_mind"),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_very_well_but_remember__failing_to_keep_promises_which_you_made_while_scrambling_up_the_throne_is_the_quickest_way_to_topple_off_of_it_once_you_get_there"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_benefit),
-            (assign, ":argument_appeal", -20),
-            (str_store_string, s15, "str_you_speak_of_giving_me_land_very_good_but_often_i_find_that_when_a_man_makes_too_many_promises_trying_to_get_to_the_top_he_has_trouble_keeping_them_once_he_reaches_it"),
-        (else_try),
-            (eq, ":argument", argument_victory),
-            (assign, ":argument_appeal", 20),
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_many_have_said_that_you_might_very_well_be_the_one_to_do_it"),
+                (eq, ":argument", argument_benefit),
+                (assign, ":argument_appeal", -15),
+                (str_store_string, s15, "str_you_speak_of_giving_me_land_its_kind_of_you_really_though_that_is_not_necessary"),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_all_the_kings_say_that_im_not_sure_that_you_will_succeed_while_they_fail"),
-            (try_end),
-        (try_end),
-    (else_try),
-        (eq, ":reputation", lrep_debauched),
-        (try_begin),
-            (eq, ":argument", argument_claim),
-            (assign, ":argument_appeal", -20),
-            (str_store_string, s15, "str_you_speak_of_claims_do_you_think_i_care_for_the_nattering_of_lawyers"),
-        (else_try),
-            (eq, ":argument", argument_ruler),
-            (assign, ":argument_appeal", -20),
-            ##diplomacy start+ replace "swineherd" with culturally-appropriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_SWINEHERD, 14),
-            ##diplomacy end+
-            (str_store_string, s15, "str_you_speak_of_protecting_the_commons_how_kind_of_you_i_shall_tell_my_swineherd_all_about_your_sweet_promises_no_doubt_he_will_become_your_most_faithful_vassal"),
-        (else_try),
-            (eq, ":argument", argument_lords),
-            (assign, ":argument_appeal", -10),
-            ##diplomacy start+ replace "lords" with culturally-appropriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 14),
-            ##diplomacy end+
-            (str_store_string, s15, "str_you_speak_of_protecing_the_rights_of_lords_such_sweet_words_but_ill_tell_you_this__the_only_rights_that_are_respected_in_this_world_are_the_rights_to_dominate_whoever_is_weaker_and_to_submit_to_whoever_is_stronger"),
-        (else_try),
-            (eq, ":argument", argument_benefit),
-            (assign, ":argument_appeal", 20),
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_giving_me_land_yes_very_good__but_you_had_best_deliver"),
-            (else_try),
-                (str_store_string, s15, "str_you_speak_of_giving_me_land_hah_perhaps_all_those_others_to_whom_you_promised_lands_will_simply_step_aside"),
+                (eq, ":argument", argument_victory),
+                (assign, ":argument_appeal", -25),
+                ##diplomacy start+
+                #Save culturally-appropriate variant of "sword" (as in "by the sword") to s14
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_WEAPON, 14),
+                ##diplomacy end+
+                (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_maybe_you_can_unite_this_land_by_the_sword_but_im_not_sure_that_this_will_make_you_a_good_ruler"),
             (try_end),
         (else_try),
-            (eq, ":argument", argument_victory),
-            (assign, ":argument_appeal", 10),
+            (eq, ":reputation", lrep_upstanding),
             (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_you_may_indeed_humble_the_other_kings_of_this_land_and_in_that_case_i_would_hope_that_you_would_remember_me_as_your_faithful_servant"),
+                (eq, ":argument", argument_claim),
+                (assign, ":argument_appeal", 10),
+                ##diplomacy start+ use culturally-approrpriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
+                ##diplomacy end+
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_claims_a_king_must_have_a_strong_legal_claim_for_there_not_to_be_chaos_in_the_realm_and_yours_is_wellestablished"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_claims_a_king_must_have_a_strong_legal_claim_for_there_not_to_be_chaos_in_the_realm_but_your_claim_is_not_so_strong"),
+                (try_end),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_but_you_are_weak_and_i_think_that_you_will_remain_weak"),
-            (try_end),
-        (try_end),
-    (else_try),
-        (eq, ":reputation", lrep_goodnatured),
-        (try_begin),
-            (eq, ":argument", argument_claim),
-            (assign, ":argument_appeal", 10),
-            ##diplomacy start+ replace "king" with culturally-appropriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
-            ##diplomacy end+
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_claims_its_good_for_a_king_to_have_a_strong_claim_although_admittedly_im_more_concerned_that_he_rules_just_ly_than_with_legalities_anyway_your_claim_seems_wellfounded_to_me"),
+                (eq, ":argument", argument_lords),
+                (assign, ":argument_appeal", -5),
+                ##diplomacy start+ use culturally-approrpriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 15),
+                ##diplomacy end+
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_it_is_of_course_important_that_a_king_respect_the_rights_of_his_vassals_although_i_worry_that_a_king_who_took_a_throne_without_proper_cause_would_not_rule_with_justice"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_it_is_of_course_important_that_a_king_respect_the_rights_of_his_vassals_however_i_would_like_to_know_that_you_would_indeed_deliver_on_your_promises"),
+                (try_end),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_claims_but_your_claim_seems_a_bit_weak_to_me"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_ruler),
-            (assign, ":argument_appeal", 20),
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_commons_i_like_that_my_tenants_are_a_happy_lot_i_think_but_i_hear_of_others_in_other_estates_that_arent_so_fortunate"),
+                (eq, ":argument", argument_ruler),
+                (assign, ":argument_appeal", 5),
+                ##diplomacy start+ use culturally-approrpriate term
+                (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
+                ##diplomacy end+
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_commons_i_would_be_pleased_to_serve_a_king_who_respected_the_rights_of_his_subjects_although_i_worry_that_a_king_who_took_a_throne_without_proper_cause_would_not_rule_with_justice"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_protecting_the_commons_i_would_be_pleased_to_serve_a_king_who_respected_the_rights_of_his_subjects_however_i_would_like_to_know_that_you_would_indeed_deliver_on_your_promises"),
+                (try_end),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_commons_im_glad_to_hear_you_say_that_but_do_me_a_favor__dont_promise_the_commons_anything_you_cant_deliver_thats_a_sure_way_to_get_them_to_rebel_and_it_breaks_my_heart_to_have_to_put_them_down"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_lords),
-            (assign, ":argument_appeal", 0),
-            ##diplomacy start+ use culturally-approrpriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 15),
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 14),
-            ##diplomacy end+
-            (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_well_very_good_i_suppose_but_you_know__we_lords_can_take_of_ourselves_its_the_common_folk_who_need_a_strong_king_to_look_out_for_them_to_my_mind"),
-        (else_try),
-            (eq, ":argument", argument_benefit),
-            (assign, ":argument_appeal", -15),
-            (str_store_string, s15, "str_you_speak_of_giving_me_land_its_kind_of_you_really_though_that_is_not_necessary"),
-        (else_try),
-            (eq, ":argument", argument_victory),
-            (assign, ":argument_appeal", -25),
-            ##diplomacy start+
-            #Save culturally-appropriate variant of "sword" (as in "by the sword") to s14
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_WEAPON, 14),
-            ##diplomacy end+
-            (str_store_string, s15, "str_you_speak_of_unifying_calradia_well_maybe_you_can_unite_this_land_by_the_sword_but_im_not_sure_that_this_will_make_you_a_good_ruler"),
-        (try_end),
-    (else_try),
-        (eq, ":reputation", lrep_upstanding),
-        (try_begin),
-            (eq, ":argument", argument_claim),
-            (assign, ":argument_appeal", 10),
-            ##diplomacy start+ use culturally-approrpriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
-            ##diplomacy end+
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_claims_a_king_must_have_a_strong_legal_claim_for_there_not_to_be_chaos_in_the_realm_and_yours_is_wellestablished"),
+                (eq, ":argument", argument_benefit),
+                (assign, ":argument_appeal", -40),
+                (str_store_string, s15, "str_i_am_not_swayed_by_promises_of_reward"),
             (else_try),
-                (str_store_string, s15, "str_you_speak_of_claims_a_king_must_have_a_strong_legal_claim_for_there_not_to_be_chaos_in_the_realm_but_your_claim_is_not_so_strong"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_lords),
-            (assign, ":argument_appeal", -5),
-            ##diplomacy start+ use culturally-approrpriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_LORD_PLURAL, 15),
-            ##diplomacy end+
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_it_is_of_course_important_that_a_king_respect_the_rights_of_his_vassals_although_i_worry_that_a_king_who_took_a_throne_without_proper_cause_would_not_rule_with_justice"),
-            (else_try),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_rights_of_lords_it_is_of_course_important_that_a_king_respect_the_rights_of_his_vassals_however_i_would_like_to_know_that_you_would_indeed_deliver_on_your_promises"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_ruler),
-            (assign, ":argument_appeal", 5),
-            ##diplomacy start+ use culturally-approrpriate term
-            (call_script, "script_dplmc_print_cultural_word_to_sreg", ":lord", DPLMC_CULTURAL_TERM_KING, 14),
-            ##diplomacy end+
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_commons_i_would_be_pleased_to_serve_a_king_who_respected_the_rights_of_his_subjects_although_i_worry_that_a_king_who_took_a_throne_without_proper_cause_would_not_rule_with_justice"),
-            (else_try),
-                (str_store_string, s15, "str_you_speak_of_protecting_the_commons_i_would_be_pleased_to_serve_a_king_who_respected_the_rights_of_his_subjects_however_i_would_like_to_know_that_you_would_indeed_deliver_on_your_promises"),
-            (try_end),
-        (else_try),
-            (eq, ":argument", argument_benefit),
-            (assign, ":argument_appeal", -40),
-            (str_store_string, s15, "str_i_am_not_swayed_by_promises_of_reward"),
-        (else_try),
-            (eq, ":argument", argument_victory),
-            (assign, ":argument_appeal", 10),
-            (try_begin),
-                (gt, ":argument_strength", 0),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_it_would_be_good_to_bring_peace_to_the_realm_and_i_believe_that_you_are_strong_enough_to_do_so"),
-            (else_try),
-                (str_store_string, s15, "str_you_speak_of_unifying_calradia_it_would_be_good_to_bring_peace_the_realm_but_with_your_kingdom_in_its_current_state_i_worry_that_you_are_just_bringing_more_discord"),
+                (eq, ":argument", argument_victory),
+                (assign, ":argument_appeal", 10),
+                (try_begin),
+                    (gt, ":argument_strength", 0),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_it_would_be_good_to_bring_peace_to_the_realm_and_i_believe_that_you_are_strong_enough_to_do_so"),
+                (else_try),
+                    (str_store_string, s15, "str_you_speak_of_unifying_calradia_it_would_be_good_to_bring_peace_the_realm_but_with_your_kingdom_in_its_current_state_i_worry_that_you_are_just_bringing_more_discord"),
+                (try_end),
             (try_end),
         (try_end),
-    (try_end),
 
-    (str_store_string, s14, "str_s15"),
+        (str_store_string, s14, "str_s15"),
 
-    (assign, reg0, ":argument_appeal"),
-    (assign, reg1, ":argument_strength"),
-]),
+        (assign, reg0, ":argument_appeal"),
+        (assign, reg1, ":argument_strength"),
+    ]),
+
 #Rebellion changes end
 
 # script_get_culture_with_party_faction_for_music
@@ -37874,33 +37945,33 @@ scripts = scripts_hardcoded + [
 # Input: none
 # Output: none
 ("combat_music_set_situation_with_culture",
-[
-    (assign, ":situation", mtf_sit_fight),
-    (assign, ":num_allies", 0),
-    (assign, ":num_enemies", 0),
-    (try_for_agents, ":agent_no"),
-        (agent_is_alive, ":agent_no"),
-        (agent_is_human, ":agent_no"),
-        (agent_get_troop_id, ":agent_troop_id", ":agent_no"),
-        (store_character_level, ":troop_level", ":agent_troop_id"),
-        (val_min, ":troop_level", 63),
-        (val_add, ":troop_level", 10),
-        (val_mul, ":troop_level", ":troop_level"),
-        (try_begin),
-            (agent_is_ally, ":agent_no"),
-            (val_add, ":num_allies", ":troop_level"),
-        (else_try),
-            (val_add, ":num_enemies", ":troop_level"),
+    [
+        (assign, ":situation", mtf_sit_fight),
+        (assign, ":num_allies", 0),
+        (assign, ":num_enemies", 0),
+        (try_for_agents, ":agent_no"),
+            (agent_is_alive, ":agent_no"),
+            (agent_is_human, ":agent_no"),
+            (agent_get_troop_id, ":agent_troop_id", ":agent_no"),
+            (store_character_level, ":troop_level", ":agent_troop_id"),
+            (val_min, ":troop_level", 63),
+            (val_add, ":troop_level", 10),
+            (val_mul, ":troop_level", ":troop_level"),
+            (try_begin),
+                (agent_is_ally, ":agent_no"),
+                (val_add, ":num_allies", ":troop_level"),
+            (else_try),
+                (val_add, ":num_enemies", ":troop_level"),
+            (try_end),
         (try_end),
-    (try_end),
-    (val_mul, ":num_allies", 4), #play ambushed music if we are 2 times outnumbered.
-    (val_div, ":num_allies", 3),
-    (try_begin),
-        (lt, ":num_allies", ":num_enemies"),
-        (assign, ":situation", mtf_sit_ambushed),
-    (try_end),
-    (call_script, "script_music_set_situation_with_culture", ":situation"),
-]),
+        (val_mul, ":num_allies", 4), #play ambushed music if we are 2 times outnumbered.
+        (val_div, ":num_allies", 3),
+        (try_begin),
+            (lt, ":num_allies", ":num_enemies"),
+            (assign, ":situation", mtf_sit_ambushed),
+        (try_end),
+        (call_script, "script_music_set_situation_with_culture", ":situation"),
+    ]),
 
 # script_play_victorious_sound
 # Input: none
@@ -47171,6 +47242,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_center_get_goods_availability
 ("center_get_goods_availability", [
     (store_script_param, ":center_no", 1),
@@ -47252,33 +47324,33 @@ scripts = scripts_hardcoded + [
 # ]),
 
 ("deduct_casualties_from_garrison", #after a battle in a center, deducts any casualties from "$g_encountered_party"
-[
-    (try_for_agents, ":agent"),
-        (agent_get_troop_id, ":troop_type", ":agent"),
-        (is_between, ":troop_type", regular_troops_begin, regular_troops_end),
+    [
+        (try_for_agents, ":agent"),
+            (agent_get_troop_id, ":troop_type", ":agent"),
+            (is_between, ":troop_type", regular_troops_begin, regular_troops_end),
 
-        (neg|agent_is_alive, ":agent"),
+            (neg|agent_is_alive, ":agent"),
 
-        (try_begin), #if troop not present, search for another type which is
-            (store_troop_count_companions, ":number", ":troop_type", "$g_encountered_party"),
-            (eq, ":number", 0),
-            (assign, ":troop_type", 0),
-            (try_for_range, ":new_tier", slot_faction_tier_1_troop, slot_faction_tier_5_troop),
-                (faction_get_slot, ":troop_type", "$g_encountered_party_faction", ":new_tier"),
-                (faction_get_slot, ":new_troop_type", "$g_encountered_party_faction", ":new_tier"),
-                (store_troop_count_companions, ":number", ":new_troop_type", "$g_encountered_party"),
-                (gt, ":number", 0),
-                (assign, ":troop_type", ":new_troop_type"),
+            (try_begin), #if troop not present, search for another type which is
+                (store_troop_count_companions, ":number", ":troop_type", "$g_encountered_party"),
+                (eq, ":number", 0),
+                (assign, ":troop_type", 0),
+                (try_for_range, ":new_tier", slot_faction_tier_1_troop, slot_faction_tier_5_troop),
+                    (faction_get_slot, ":troop_type", "$g_encountered_party_faction", ":new_tier"),
+                    (faction_get_slot, ":new_troop_type", "$g_encountered_party_faction", ":new_tier"),
+                    (store_troop_count_companions, ":number", ":new_troop_type", "$g_encountered_party"),
+                    (gt, ":number", 0),
+                    (assign, ":troop_type", ":new_troop_type"),
+                (try_end),
             (try_end),
+
+            (gt, ":troop_type", 0),
+
+            (party_remove_members, "$g_encountered_party", ":troop_type", 1),
+            (str_store_troop_name, s4, ":troop_type"),
+            (str_store_party_name, s5, "$g_encountered_party"),
         (try_end),
-
-        (gt, ":troop_type", 0),
-
-        (party_remove_members, "$g_encountered_party", ":troop_type", 1),
-        (str_store_troop_name, s4, ":troop_type"),
-        (str_store_party_name, s5, "$g_encountered_party"),
-    (try_end),
-]),
+    ]),
 
 #Called from dialogs, and from simple_triggers
 #This a very inefficient checklist, and if I did it again, I would score for each troop. That way the troop could answer "why not" to an individual lord
@@ -49502,66 +49574,66 @@ scripts = scripts_hardcoded + [
 # script_give_center_to_faction_while_maintaining_lord
 # Input: arg1 = center_no, arg2 = faction
 ("give_center_to_faction_while_maintaining_lord",
-[
-    (store_script_param_1, ":center_no"),
-    (store_script_param_2, ":faction_no"),
+    [
+        (store_script_param_1, ":center_no"),
+        (store_script_param_2, ":faction_no"),
 
-    (store_faction_of_party, ":old_faction", ":center_no"),
+        (store_faction_of_party, ":old_faction", ":center_no"),
 
-    ##diplomacy start+
-    #If the player, previously the head of his own faction, is now joining
-    #an NPC faction, don't reset the "last taken" time or the "ex faction"
-    #slots.
-    (try_begin),
-        #Friendly transfer: don't update transfer time or ex-faction
-        (eq, ":old_faction", "fac_player_supporters_faction"),
-        (eq, ":faction_no", "$players_kingdom"),
-    (else_try),
-        #Defection: update transfer time and ex-faction
-        (party_set_slot, ":center_no", slot_center_ex_faction, ":old_faction"),
-        (store_current_hours, ":cur_hours"),
-        (party_set_slot, ":center_no", dplmc_slot_center_last_transfer_time, ":cur_hours"),
-    (try_end),
-    ##diplomacy end+
-    (party_set_faction, ":center_no", ":faction_no"),
-
-    # (call_script, "script_update_center_garrison", ":center_no", ":faction_no"),
-    (try_begin),
-        (is_between, ":center_no", walled_centers_begin, walled_centers_end),
-        (call_script, "script_update_town_watch", ":center_no"),
-    (try_end),
-
-    (try_begin),
-        (party_slot_eq, ":center_no", slot_party_type, spt_village),
-        #SB : reinforcement
+        ##diplomacy start+
+        #If the player, previously the head of his own faction, is now joining
+        #an NPC faction, don't reset the "last taken" time or the "ex faction"
+        #slots.
         (try_begin),
-            (party_get_slot, ":farmer_party", ":center_no", slot_village_farmer_party),
-            (gt, ":farmer_party", 0),
-            (party_is_active, ":farmer_party"),
-            (party_set_faction, ":farmer_party", ":faction_no"),
+            #Friendly transfer: don't update transfer time or ex-faction
+            (eq, ":old_faction", "fac_player_supporters_faction"),
+            (eq, ":faction_no", "$players_kingdom"),
+        (else_try),
+            #Defection: update transfer time and ex-faction
+            (party_set_slot, ":center_no", slot_center_ex_faction, ":old_faction"),
+            (store_current_hours, ":cur_hours"),
+            (party_set_slot, ":center_no", dplmc_slot_center_last_transfer_time, ":cur_hours"),
         (try_end),
-        (try_begin), ##latifundium
-            (party_get_slot, ":latifundium_party", ":center_no", slot_center_has_latifundium),
-            (gt, ":latifundium_party", 0),
-            (party_is_active, ":latifundium_party"),
-            (party_set_faction, ":latifundium_party", ":faction_no"),
+        ##diplomacy end+
+        (party_set_faction, ":center_no", ":faction_no"),
+
+        # (call_script, "script_update_center_garrison", ":center_no", ":faction_no"),
+        (try_begin),
+            (is_between, ":center_no", walled_centers_begin, walled_centers_end),
+            (call_script, "script_update_town_watch", ":center_no"),
         (try_end),
-        # (try_begin),
-        # (party_get_slot, ":reinf_party", ":center_no", slot_village_reinforcement_party),
-        # (gt, ":reinf_party", 0),
-        # (party_is_active, ":reinf_party"),
-        # (party_set_faction, ":reinf_party", ":faction_no"),
-        # (try_end),
-    (try_end),
 
-    (call_script, "script_update_faction_notes", ":faction_no"),
-    (call_script, "script_update_center_notes", ":center_no"),
+        (try_begin),
+            (party_slot_eq, ":center_no", slot_party_type, spt_village),
+            #SB : reinforcement
+            (try_begin),
+                (party_get_slot, ":farmer_party", ":center_no", slot_village_farmer_party),
+                (gt, ":farmer_party", 0),
+                (party_is_active, ":farmer_party"),
+                (party_set_faction, ":farmer_party", ":faction_no"),
+            (try_end),
+            (try_begin), ##latifundium
+                (party_get_slot, ":latifundium_party", ":center_no", slot_center_has_latifundium),
+                (gt, ":latifundium_party", 0),
+                (party_is_active, ":latifundium_party"),
+                (party_set_faction, ":latifundium_party", ":faction_no"),
+            (try_end),
+            # (try_begin),
+            # (party_get_slot, ":reinf_party", ":center_no", slot_village_reinforcement_party),
+            # (gt, ":reinf_party", 0),
+            # (party_is_active, ":reinf_party"),
+            # (party_set_faction, ":reinf_party", ":faction_no"),
+            # (try_end),
+        (try_end),
 
-    (try_for_range, ":other_center", centers_begin, centers_end),
-        (party_slot_eq, ":other_center", slot_village_bound_center, ":center_no"),
-        (call_script, "script_give_center_to_faction_while_maintaining_lord", ":other_center", ":faction_no"),
-    (try_end),
-]),
+        (call_script, "script_update_faction_notes", ":faction_no"),
+        (call_script, "script_update_center_notes", ":center_no"),
+
+        (try_for_range, ":other_center", centers_begin, centers_end),
+            (party_slot_eq, ":other_center", slot_village_bound_center, ":center_no"),
+            (call_script, "script_give_center_to_faction_while_maintaining_lord", ":other_center", ":faction_no"),
+        (try_end),
+    ]),
 
 # script_refresh_center_inventories
 ("refresh_center_inventories", [
@@ -50019,6 +50091,7 @@ scripts = scripts_hardcoded + [
         (try_end), # End Character
     (try_end),
 ]),
+
 # script get_troop_relation_to_player_string
 # return relation to player string in the specified parameters
 ("get_troop_relation_to_player_string", [
@@ -50859,6 +50932,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #out put: reg55: -1 means revoke, 0 means no
 ("decide_decree_revoke", [
     (store_script_param, ":troop_no", 1),
@@ -50999,6 +51073,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_change_troop_intrigue_impatience
 #inputs: troop_no ($g_talk_troop), amount
 #output: slot_troop_intrigue_impatience changed
@@ -51009,6 +51084,7 @@ scripts = scripts_hardcoded + [
     (val_max, ":impatience", ":amount"),
     (troop_set_slot, ":troop_no", slot_troop_intrigue_impatience, ":impatience"),
 ]),
+
 #script_center_get_bandits
 #inputs: center_no, mode
 #output: bandit_troop in reg0
@@ -51126,6 +51202,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_create_wpn_slot_overlay
 ("create_wpn_slot_overlay", [
     (store_script_param, ":slot", 1),
@@ -51168,6 +51245,7 @@ scripts = scripts_hardcoded + [
     # (overlay_set_additional_render_height, ":obj", 99),
     (assign, reg1, ":obj"), #return overlay id
 ]),
+
 #script_update_wpn_slot_itp
 ("update_wpn_slot_itp", [
     (store_script_param, ":slot", 1),
@@ -51691,6 +51769,7 @@ scripts = scripts_hardcoded + [
         (display_message, "@Selected Troop: {s1}"),
     (try_end),
 ]),
+
 # script_dmod_cycle_forwards
 # Output: New $dmod_current_agent
 # Used to cycle forwards through valid agents
@@ -51735,6 +51814,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     #(assign, "$dmod_move_camera", 1),
 ]),
+
 # script_dmod_cycle_backwards
 # Output: New $dmod_current_agent
 # Used to cycle backwards through valid agents
@@ -52198,28 +52278,28 @@ scripts = scripts_hardcoded + [
 # script_party_heal_all_members_aux, opposite of script_party_wound_all_members_aux
 # Input: arg1 = party_no
 ("party_heal_all_members_aux",
-[
-    (store_script_param_1, ":party_no"),
+    [
+        (store_script_param_1, ":party_no"),
 
-    (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
-    (try_for_range_backwards, ":i_stack", 0, ":num_stacks"),
-        (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
-        (try_begin),
-            (neg|troop_is_hero, ":stack_troop"),
-            # (party_stack_get_size, ":stack_size",":party_no",":i_stack"),
-            (party_stack_get_num_wounded, ":stack_size", ":party_no", ":i_stack"),
-            (party_add_members, ":party_no", ":stack_troop", ":stack_size"),
-            (party_remove_members_wounded_first, ":party_no", ":stack_troop", ":stack_size"),
-        (else_try),
-            (troop_set_health, ":stack_troop", 100),
+        (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
+        (try_for_range_backwards, ":i_stack", 0, ":num_stacks"),
+            (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
+            (try_begin),
+                (neg|troop_is_hero, ":stack_troop"),
+                # (party_stack_get_size, ":stack_size",":party_no",":i_stack"),
+                (party_stack_get_num_wounded, ":stack_size", ":party_no", ":i_stack"),
+                (party_add_members, ":party_no", ":stack_troop", ":stack_size"),
+                (party_remove_members_wounded_first, ":party_no", ":stack_troop", ":stack_size"),
+            (else_try),
+                (troop_set_health, ":stack_troop", 100),
+            (try_end),
         (try_end),
-    (try_end),
-    (party_get_num_attached_parties, ":num_attached_parties", ":party_no"),
-    (try_for_range, ":attached_party_rank", 0, ":num_attached_parties"),
-        (party_get_attached_party_with_rank, ":attached_party", ":party_no", ":attached_party_rank"),
-        (call_script, "script_party_heal_all_members_aux", ":attached_party"),
-    (try_end),
-]
+        (party_get_num_attached_parties, ":num_attached_parties", ":party_no"),
+        (try_for_range, ":attached_party_rank", 0, ":num_attached_parties"),
+            (party_get_attached_party_with_rank, ":attached_party", ":party_no", ":attached_party_rank"),
+            (call_script, "script_party_heal_all_members_aux", ":attached_party"),
+        (try_end),
+    ]
 ),
 
 #script_cf_village_normal_cond
@@ -52315,411 +52395,411 @@ scripts = scripts_hardcoded + [
 #input: none, based on $g_talk_agent
 #output: none, agent wields first available weapon to show aggression
 ("encounter_agent_draw_weapon",
-[
-    (store_conversation_agent, "$g_talk_agent"),
-    (try_begin),
-        (agent_get_item_slot, ":item_no", "$g_talk_agent", ek_item_0),
-        (gt, ":item_no", 0),
-        (agent_set_wielded_item, "$g_talk_agent", ":item_no"),
-    (try_end),
+    [
+        (store_conversation_agent, "$g_talk_agent"),
+        (try_begin),
+            (agent_get_item_slot, ":item_no", "$g_talk_agent", ek_item_0),
+            (gt, ":item_no", 0),
+            (agent_set_wielded_item, "$g_talk_agent", ":item_no"),
+        (try_end),
 
-]),
+    ]),
 
 #script_troop_debug_range
 #input: troop, head or tail, sreg
 #output: reg0 as head or tail, sreg holding a short description
 ("cf_troop_debug_range", # hier musste ich noch was anderen wegen neuen factions, hm oder nicht?
-[
-    (store_script_param, ":troop_no", 1),
-    (store_script_param, ":sreg", 2),
-    (store_script_param, ":direction", 3),
-    (assign, ":result", ":troop_no"),
-    (try_begin),
-        (is_between, ":troop_no", heroes_begin, heroes_end),
-        (str_store_string, ":sreg", "@hero"),
+    [
+        (store_script_param, ":troop_no", 1),
+        (store_script_param, ":sreg", 2),
+        (store_script_param, ":direction", 3),
+        (assign, ":result", ":troop_no"),
         (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", heroes_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", heroes_end, ":direction"),
-        (try_end),
-        (try_begin),
-            (is_between, ":troop_no", companions_begin, companions_end),
-            (str_store_string, ":sreg", "@companion"),
+            (is_between, ":troop_no", heroes_begin, heroes_end),
+            (str_store_string, ":sreg", "@hero"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", companions_begin),
+                (assign, ":result", heroes_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", companions_end, ":direction"),
+                (store_sub, ":result", heroes_end, ":direction"),
+            (try_end),
+            (try_begin),
+                (is_between, ":troop_no", companions_begin, companions_end),
+                (str_store_string, ":sreg", "@companion"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", companions_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", companions_end, ":direction"),
+                (try_end),
+            (else_try),
+                (is_between, ":troop_no", kings_begin, kings_end),
+                (str_store_string, ":sreg", "@king"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", kings_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", kings_end, ":direction"),
+                (try_end),
+            (else_try),
+                (is_between, ":troop_no", lords_begin, lords_end),
+                (str_store_string, ":sreg", "@lord"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", lords_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", lords_end, ":direction"),
+                (try_end),
+                # (else_try),
+                # (is_between, ":troop_no", pretenders_begin, pretenders_end),
+                # (str_store_string, ":sreg", "@pretender"),
+                # (try_begin),
+                # (eq, ":direction", -1),
+                # (assign, ":result", pretenders_begin),
+                # (else_try),
+                # (eq, ":direction", 1),
+                # (store_sub, ":result", pretenders_end, ":direction"),
+                # (try_end),
+            (else_try),
+                (is_between, ":troop_no", kingdom_ladies_begin, kingdom_ladies_end),
+                (str_store_string, ":sreg", "@lady"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", kingdom_ladies_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", kingdom_ladies_end, ":direction"),
+                (try_end),
             (try_end),
         (else_try),
-            (is_between, ":troop_no", kings_begin, kings_end),
-            (str_store_string, ":sreg", "@king"),
+            (is_between, ":troop_no", bandits_begin, bandits_end),
+            (str_store_string, ":sreg", "@bandit"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", kings_begin),
+                (assign, ":result", bandits_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", kings_end, ":direction"),
+                (store_sub, ":result", bandits_end, ":direction"),
             (try_end),
         (else_try),
-            (is_between, ":troop_no", lords_begin, lords_end),
-            (str_store_string, ":sreg", "@lord"),
+            (is_between, ":troop_no", tavern_minstrels_begin, tavern_minstrels_end),
+            (str_store_string, ":sreg", "@minstrel"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", lords_begin),
+                (assign, ":result", tavern_minstrels_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", lords_end, ":direction"),
+                (store_sub, ":result", tavern_minstrels_end, ":direction"),
+            (try_end),
+        (else_try),
+            (is_between, ":troop_no", tavern_booksellers_begin, tavern_booksellers_end),
+            (str_store_string, ":sreg", "@bookseller"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", tavern_booksellers_begin),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", tavern_booksellers_end, ":direction"),
+            (try_end),
+        (else_try),
+            (is_between, ":troop_no", tavern_travelers_begin, tavern_travelers_end),
+            (str_store_string, ":sreg", "@traveler"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", tavern_travelers_begin),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", tavern_travelers_end, ":direction"),
             (try_end),
             # (else_try),
-            # (is_between, ":troop_no", pretenders_begin, pretenders_end),
-            # (str_store_string, ":sreg", "@pretender"),
+            # (is_between, ":troop_no", ransom_brokers_begin, ransom_brokers_end),
+            # (str_store_string, ":sreg", "@ransom broker"),
             # (try_begin),
             # (eq, ":direction", -1),
-            # (assign, ":result", pretenders_begin),
+            # (assign, ":result", ransom_brokers_begin),
             # (else_try),
             # (eq, ":direction", 1),
-            # (store_sub, ":result", pretenders_end, ":direction"),
+            # (store_sub, ":result", ransom_brokers_end, ":direction"),
             # (try_end),
         (else_try),
-            (is_between, ":troop_no", kingdom_ladies_begin, kingdom_ladies_end),
-            (str_store_string, ":sreg", "@lady"),
+            (is_between, ":troop_no", mercenary_troops_begin, mercenary_troops_end),
+            (str_store_string, ":sreg", "@mercenary"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", kingdom_ladies_begin),
+                (assign, ":result", mercenary_troops_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", kingdom_ladies_end, ":direction"),
+                (store_sub, ":result", mercenary_troops_end, ":direction"),
             (try_end),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", bandits_begin, bandits_end),
-        (str_store_string, ":sreg", "@bandit"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", bandits_begin),
+            # (else_try),
+            # (is_between, ":troop_no", multiplayer_troops_begin, multiplayer_troops_end),
+            # (str_store_string, ":sreg", "@multiplayer troop"),
+            # (try_begin),
+            # (eq, ":direction", -1),
+            # (assign, ":result", multiplayer_troops_begin),
+            # (else_try),
+            # (eq, ":direction", 1),
+            # (store_sub, ":result", multiplayer_troops_end, ":direction"),
+            # (try_end),
         (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", bandits_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", tavern_minstrels_begin, tavern_minstrels_end),
-        (str_store_string, ":sreg", "@minstrel"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", tavern_minstrels_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", tavern_minstrels_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", tavern_booksellers_begin, tavern_booksellers_end),
-        (str_store_string, ":sreg", "@bookseller"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", tavern_booksellers_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", tavern_booksellers_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", tavern_travelers_begin, tavern_travelers_end),
-        (str_store_string, ":sreg", "@traveler"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", tavern_travelers_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", tavern_travelers_end, ":direction"),
-        (try_end),
-        # (else_try),
-        # (is_between, ":troop_no", ransom_brokers_begin, ransom_brokers_end),
-        # (str_store_string, ":sreg", "@ransom broker"),
-        # (try_begin),
-        # (eq, ":direction", -1),
-        # (assign, ":result", ransom_brokers_begin),
-        # (else_try),
-        # (eq, ":direction", 1),
-        # (store_sub, ":result", ransom_brokers_end, ":direction"),
-        # (try_end),
-    (else_try),
-        (is_between, ":troop_no", mercenary_troops_begin, mercenary_troops_end),
-        (str_store_string, ":sreg", "@mercenary"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", mercenary_troops_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", mercenary_troops_end, ":direction"),
-        (try_end),
-        # (else_try),
-        # (is_between, ":troop_no", multiplayer_troops_begin, multiplayer_troops_end),
-        # (str_store_string, ":sreg", "@multiplayer troop"),
-        # (try_begin),
-        # (eq, ":direction", -1),
-        # (assign, ":result", multiplayer_troops_begin),
-        # (else_try),
-        # (eq, ":direction", 1),
-        # (store_sub, ":result", multiplayer_troops_end, ":direction"),
-        # (try_end),
-    (else_try),
-        (is_between, ":troop_no", quick_battle_troops_begin, quick_battle_troops_end),
-        (str_store_string, ":sreg", "@quick battler"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", quick_battle_troops_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", quick_battle_troops_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", training_ground_trainers_begin, training_ground_trainers_end),
-        (str_store_string, ":sreg", "@trainer"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", training_ground_trainers_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", training_ground_trainers_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", arena_masters_begin, arena_masters_end),
-        (str_store_string, ":sreg", "@arena master"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", arena_masters_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", arena_masters_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", walkers_begin, walkers_end),
-        (str_store_string, ":sreg", "@walker"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", walkers_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", walkers_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", merchants_begin, merchants_end),
-        (str_store_string, ":sreg", "@merchant"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", merchants_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", merchants_end, ":direction"),
-        (try_end),
-        (try_begin),
-            (is_between, ":troop_no", armor_merchants_begin, armor_merchants_end),
-            (str_store_string, ":sreg", "@armor merchant"),
+            (is_between, ":troop_no", quick_battle_troops_begin, quick_battle_troops_end),
+            (str_store_string, ":sreg", "@quick battler"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", armor_merchants_begin),
+                (assign, ":result", quick_battle_troops_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", armor_merchants_end, ":direction"),
+                (store_sub, ":result", quick_battle_troops_end, ":direction"),
             (try_end),
         (else_try),
-            (is_between, ":troop_no", weapon_merchants_begin, weapon_merchants_end),
-            (str_store_string, ":sreg", "@weapon merchant"),
+            (is_between, ":troop_no", training_ground_trainers_begin, training_ground_trainers_end),
+            (str_store_string, ":sreg", "@trainer"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", weapon_merchants_begin),
+                (assign, ":result", training_ground_trainers_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", weapon_merchants_end, ":direction"),
+                (store_sub, ":result", training_ground_trainers_end, ":direction"),
             (try_end),
         (else_try),
-            (is_between, ":troop_no", tavernkeepers_begin, tavernkeepers_end),
-            (str_store_string, ":sreg", "@tavernkeeper"),
+            (is_between, ":troop_no", arena_masters_begin, arena_masters_end),
+            (str_store_string, ":sreg", "@arena master"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", tavernkeepers_begin),
+                (assign, ":result", arena_masters_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", tavernkeepers_end, ":direction"),
+                (store_sub, ":result", arena_masters_end, ":direction"),
             (try_end),
         (else_try),
-            (is_between, ":troop_no", goods_merchants_begin, goods_merchants_end),
-            (str_store_string, ":sreg", "@goods merchant"),
+            (is_between, ":troop_no", walkers_begin, walkers_end),
+            (str_store_string, ":sreg", "@walker"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", goods_merchants_begin),
+                (assign, ":result", walkers_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", goods_merchants_end, ":direction"),
+                (store_sub, ":result", walkers_end, ":direction"),
             (try_end),
         (else_try),
-            (is_between, ":troop_no", horse_merchants_begin, horse_merchants_end),
-            (str_store_string, ":sreg", "@horse merchant"),
+            (is_between, ":troop_no", merchants_begin, merchants_end),
+            (str_store_string, ":sreg", "@merchant"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", horse_merchants_begin),
+                (assign, ":result", merchants_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", horse_merchants_end, ":direction"),
+                (store_sub, ":result", merchants_end, ":direction"),
             (try_end),
+            (try_begin),
+                (is_between, ":troop_no", armor_merchants_begin, armor_merchants_end),
+                (str_store_string, ":sreg", "@armor merchant"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", armor_merchants_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", armor_merchants_end, ":direction"),
+                (try_end),
+            (else_try),
+                (is_between, ":troop_no", weapon_merchants_begin, weapon_merchants_end),
+                (str_store_string, ":sreg", "@weapon merchant"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", weapon_merchants_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", weapon_merchants_end, ":direction"),
+                (try_end),
+            (else_try),
+                (is_between, ":troop_no", tavernkeepers_begin, tavernkeepers_end),
+                (str_store_string, ":sreg", "@tavernkeeper"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", tavernkeepers_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", tavernkeepers_end, ":direction"),
+                (try_end),
+            (else_try),
+                (is_between, ":troop_no", goods_merchants_begin, goods_merchants_end),
+                (str_store_string, ":sreg", "@goods merchant"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", goods_merchants_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", goods_merchants_end, ":direction"),
+                (try_end),
+            (else_try),
+                (is_between, ":troop_no", horse_merchants_begin, horse_merchants_end),
+                (str_store_string, ":sreg", "@horse merchant"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", horse_merchants_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", horse_merchants_end, ":direction"),
+                (try_end),
+            (else_try),
+                (is_between, ":troop_no", mayors_begin, mayors_end),
+                (str_store_string, ":sreg", "@guildmaster"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", mayors_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", mayors_end, ":direction"),
+                (try_end),
+            (else_try),
+                (is_between, ":troop_no", village_elders_begin, village_elders_end),
+                (str_store_string, ":sreg", "@village elder"),
+                (try_begin),
+                    (eq, ":direction", -1),
+                    (assign, ":result", village_elders_begin),
+                (else_try),
+                    (eq, ":direction", 1),
+                    (store_sub, ":result", village_elders_end, ":direction"),
+                (try_end),
+            (try_end),
+            # (else_try),
+            # (eq, ":troop_no", "trp_roman_start_merchant"),
+            # (str_store_string, ":sreg", "@startup merchant"),
+            # (try_begin),
+            # (eq, ":direction", -1),
+            # (assign, ":result", startup_merchants_begin),
+            # (else_try),
+            # (eq, ":direction", 1),
+            # (store_sub, ":result", startup_merchants_end, ":direction"),
+            # (try_end),
         (else_try),
-            (is_between, ":troop_no", mayors_begin, mayors_end),
-            (str_store_string, ":sreg", "@guildmaster"),
+            (is_between, ":troop_no", tournament_champions_begin, tournament_champions_end),
+            (str_store_string, ":sreg", "@tournament fighter"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", mayors_begin),
+                (assign, ":result", tournament_champions_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", mayors_end, ":direction"),
+                (store_sub, ":result", tournament_champions_end, ":direction"),
             (try_end),
         (else_try),
-            (is_between, ":troop_no", village_elders_begin, village_elders_end),
-            (str_store_string, ":sreg", "@village elder"),
+            (is_between, ":troop_no", dplmc_employees_begin, dplmc_employees_end),
+            (str_store_string, ":sreg", "@court member"),
             (try_begin),
                 (eq, ":direction", -1),
-                (assign, ":result", village_elders_begin),
+                (assign, ":result", dplmc_employees_begin),
             (else_try),
                 (eq, ":direction", 1),
-                (store_sub, ":result", village_elders_end, ":direction"),
+                (store_sub, ":result", dplmc_employees_end, ":direction"),
+            (try_end),
+        (else_try),
+            (is_between, ":troop_no", fighters_begin, fighters_end),
+            (str_store_string, ":sreg", "@fighter"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", fighters_begin),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", fighters_end, ":direction"),
+            (try_end),
+        (else_try), #rome
+            (is_between, ":troop_no", "trp_legio_xxii_primigenia", "trp_looter"),
+            (str_store_string, ":sreg", "str_kingdom_7_adjective"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", "trp_legio_xxii_primigenia"),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", "trp_looter", ":direction"),
+            (try_end),
+        (else_try), #sarranids
+            (is_between, ":troop_no", "trp_eastern_light_archer", "trp_legio_xxii_primigenia"),
+            (str_store_string, ":sreg", "str_kingdom_6_adjective"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", "trp_eastern_light_archer"),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", "trp_legio_xxii_primigenia", ":direction"),
+            (try_end),
+        (else_try), #rhodoks
+            (is_between, ":troop_no", "trp_sarmatian_light_spearman", "trp_eastern_light_archer"),
+            (str_store_string, ":sreg", "str_kingdom_3_adjective"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", "trp_sarmatian_light_spearman"),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", "trp_eastern_light_archer", ":direction"),
+            (try_end),
+        (else_try), #nords
+            (is_between, ":troop_no", "trp_dacian_light_spearman", "trp_sarmatian_light_spearman"),
+            (str_store_string, ":sreg", "str_kingdom_1_adjective"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", "trp_dacian_light_spearman"),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", "trp_sarmatian_light_spearman", ":direction"),
+            (try_end),
+        (else_try), #khergits
+            (is_between, ":troop_no", "trp_celtic_light_clubman", "trp_sarmatian_light_spearman"),
+            (str_store_string, ":sreg", "str_kingdom_2_adjective"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", "trp_celtic_light_clubman"),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", "trp_sarmatian_light_spearman", ":direction"),
+            (try_end),
+        (else_try), #vaegirs
+            (is_between, ":troop_no", "trp_germanic_light_clubman", "trp_celtic_light_clubman"),
+            (str_store_string, ":sreg", "str_kingdom_4_adjective"),
+            (try_begin),
+                (eq, ":direction", -1),
+                (assign, ":result", "trp_germanic_light_clubman"),
+            (else_try),
+                (eq, ":direction", 1),
+                (store_sub, ":result", "trp_celtic_light_clubman", ":direction"),
             (try_end),
         (try_end),
-        # (else_try),
-        # (eq, ":troop_no", "trp_roman_start_merchant"),
-        # (str_store_string, ":sreg", "@startup merchant"),
-        # (try_begin),
-        # (eq, ":direction", -1),
-        # (assign, ":result", startup_merchants_begin),
-        # (else_try),
-        # (eq, ":direction", 1),
-        # (store_sub, ":result", startup_merchants_end, ":direction"),
-        # (try_end),
-    (else_try),
-        (is_between, ":troop_no", tournament_champions_begin, tournament_champions_end),
-        (str_store_string, ":sreg", "@tournament fighter"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", tournament_champions_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", tournament_champions_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", dplmc_employees_begin, dplmc_employees_end),
-        (str_store_string, ":sreg", "@court member"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", dplmc_employees_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", dplmc_employees_end, ":direction"),
-        (try_end),
-    (else_try),
-        (is_between, ":troop_no", fighters_begin, fighters_end),
-        (str_store_string, ":sreg", "@fighter"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", fighters_begin),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", fighters_end, ":direction"),
-        (try_end),
-    (else_try), #rome
-        (is_between, ":troop_no", "trp_legio_xxii_primigenia", "trp_looter"),
-        (str_store_string, ":sreg", "str_kingdom_7_adjective"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", "trp_legio_xxii_primigenia"),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", "trp_looter", ":direction"),
-        (try_end),
-    (else_try), #sarranids
-        (is_between, ":troop_no", "trp_eastern_light_archer", "trp_legio_xxii_primigenia"),
-        (str_store_string, ":sreg", "str_kingdom_6_adjective"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", "trp_eastern_light_archer"),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", "trp_legio_xxii_primigenia", ":direction"),
-        (try_end),
-    (else_try), #rhodoks
-        (is_between, ":troop_no", "trp_sarmatian_light_spearman", "trp_eastern_light_archer"),
-        (str_store_string, ":sreg", "str_kingdom_3_adjective"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", "trp_sarmatian_light_spearman"),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", "trp_eastern_light_archer", ":direction"),
-        (try_end),
-    (else_try), #nords
-        (is_between, ":troop_no", "trp_dacian_light_spearman", "trp_sarmatian_light_spearman"),
-        (str_store_string, ":sreg", "str_kingdom_1_adjective"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", "trp_dacian_light_spearman"),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", "trp_sarmatian_light_spearman", ":direction"),
-        (try_end),
-    (else_try), #khergits
-        (is_between, ":troop_no", "trp_celtic_light_clubman", "trp_sarmatian_light_spearman"),
-        (str_store_string, ":sreg", "str_kingdom_2_adjective"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", "trp_celtic_light_clubman"),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", "trp_sarmatian_light_spearman", ":direction"),
-        (try_end),
-    (else_try), #vaegirs
-        (is_between, ":troop_no", "trp_germanic_light_clubman", "trp_celtic_light_clubman"),
-        (str_store_string, ":sreg", "str_kingdom_4_adjective"),
-        (try_begin),
-            (eq, ":direction", -1),
-            (assign, ":result", "trp_germanic_light_clubman"),
-        (else_try),
-            (eq, ":direction", 1),
-            (store_sub, ":result", "trp_celtic_light_clubman", ":direction"),
-        (try_end),
-    (try_end),
-    (this_or_next|eq, ":direction", 0),
-    (neq, ":result", ":troop_no"),
-    (assign, reg0, ":result"),
+        (this_or_next|eq, ":direction", 0),
+        (neq, ":result", ":troop_no"),
+        (assign, reg0, ":result"),
 
-]),
+    ]),
 
 #script_get_proficient_melee_training_weapon
 #input : troop_no
 #output : item_no as the practice weapon
 ("get_proficient_melee_training_weapon",
-[
-    (store_script_param, ":troop_no", 1),
-    (store_proficiency_level, ":onehands", ":troop_no", wpt_one_handed_weapon),
-    (store_proficiency_level, ":twohands", ":troop_no", wpt_two_handed_weapon),
-    (store_proficiency_level, ":polearms", ":troop_no", wpt_polearm),
+    [
+        (store_script_param, ":troop_no", 1),
+        (store_proficiency_level, ":onehands", ":troop_no", wpt_one_handed_weapon),
+        (store_proficiency_level, ":twohands", ":troop_no", wpt_two_handed_weapon),
+        (store_proficiency_level, ":polearms", ":troop_no", wpt_polearm),
 
-    (assign, ":item_no", -1),
-    (try_begin), #practice shield will be added automatically
-        (ge, ":onehands", ":twohands"),
-        (ge, ":onehands", ":polearms"),
-        # (agent_equip_item, ":agent_no", "itm_practice_shield"),
-        (assign, ":item_no", "itm_practice_sword"),
-    (else_try),
-        (ge, ":twohands", ":onehands"),
-        (ge, ":twohands", ":polearms"),
-        (assign, ":item_no", "itm_heavy_practice_sword"),
-    (else_try),
-        (ge, ":polearms", ":onehands"),
-        (ge, ":polearms", ":twohands"),
-        (assign, ":item_no", "itm_practice_staff"),
-    (try_end),
-    (assign, reg0, ":item_no"),
-]),
+        (assign, ":item_no", -1),
+        (try_begin), #practice shield will be added automatically
+            (ge, ":onehands", ":twohands"),
+            (ge, ":onehands", ":polearms"),
+            # (agent_equip_item, ":agent_no", "itm_practice_shield"),
+            (assign, ":item_no", "itm_practice_sword"),
+        (else_try),
+            (ge, ":twohands", ":onehands"),
+            (ge, ":twohands", ":polearms"),
+            (assign, ":item_no", "itm_heavy_practice_sword"),
+        (else_try),
+            (ge, ":polearms", ":onehands"),
+            (ge, ":polearms", ":twohands"),
+            (assign, ":item_no", "itm_practice_staff"),
+        (try_end),
+        (assign, reg0, ":item_no"),
+    ]),
 
 # script_spawn_looters
 # Input: arg1 = center_no, arg2 = number of looters to spawn
@@ -52819,6 +52899,7 @@ scripts = scripts_hardcoded + [
         (val_div, ":cur_val", 2), #divide by 2, next iteration
     (try_end),
 ]),
+
 #script_acquire_disguise
 #lets the player use the disguise by setting the slot, shows message
 ("acquire_disguise", [
@@ -53242,6 +53323,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":scene_to_use"),
 ]),
+
 # script_get_player_camp_scene
 # this scene is used to walk around
 ("get_player_camp_scene", [
@@ -53282,6 +53364,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":scene_to_use"),
 ]),
+
 # script_setup_camp_scene
 # Input: arg1 = center_no, arg2 = mission_template_no
 # Output: none
@@ -56249,6 +56332,7 @@ scripts = scripts_hardcoded + [
     # (try_end),
     (position_set_z_to_ground_level, ":fposition"),
 ]),
+
 # script_formation_current_position by motomataru
 # Input: destination position (not pos0), team, division
 # Output: in destination position
@@ -56264,6 +56348,7 @@ scripts = scripts_hardcoded + [
     (call_script, "script_battlegroup_dist_center_to_front", ":fteam", ":fdivision"),
     (position_move_y, ":fposition", reg0, 0),
 ]),
+
 # script_str_store_division_type_name by motomataru
 # Input: destination, division type (sdt_*)
 # Output: none
@@ -56298,6 +56383,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, ":str_reg", "@undetermined type of"),
     (try_end),
 ]),
+
 # script_formation_to_native_order by motomataru
 # Input: team, division, formation
 # Output: issues team_give_order with appropriate command to make formation
@@ -56389,6 +56475,7 @@ scripts = scripts_hardcoded + [
     (assign, reg0, ":distance_between"),
     (set_fixed_point_multiplier, ":save_fpm"),
 ]),
+
 # script_point_move
 ("point_move", [
     (store_script_param, ":fixed", 1),
@@ -56401,6 +56488,7 @@ scripts = scripts_hardcoded + [
     (position_move_y, ":position", ":y"),
     (position_move_z, ":position", ":z"),
 ]),
+
 #script_agent_fix_division
 #Input: agent_id
 #Output: nothing (agent divisions changed, slot set)
@@ -59427,6 +59515,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     # (set_show_messages, 1),
 ]),
+
 # # Utilities used by AI by motomataru
 
 # script_find_high_ground_around_pos1_corrected by motomataru
@@ -59552,6 +59641,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
     (assign, reg0, ":distance_to_nearest_enemy_battlegoup")]),
+
 # #AI end
 
 # script_get_first_closest_enemy_distance - tom
@@ -60127,6 +60217,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #end
 ("find_neighbors", [
     (store_sub, reg0, kingdoms_end, kingdoms_begin),
@@ -61425,6 +61516,7 @@ scripts = scripts_hardcoded + [
         (call_script, "script_change_courage_around_agent", 50, ":agent"), #still needs to get balanced
     (try_end),
 ]),
+
 ("set_player_camp_commander", [
     (store_script_param_1, ":camp_party"),
     (store_script_param_2, ":new_commander"),
@@ -61446,6 +61538,7 @@ scripts = scripts_hardcoded + [
     (party_set_name, ":camp_party", s1),
     (troop_set_name, ":camp_chest", s1),
 ]),
+
 ("replace_player_camp_commander", [
     (store_script_param_1, ":camp_party"),
     (store_script_param_2, ":new_commander"),
@@ -61461,6 +61554,7 @@ scripts = scripts_hardcoded + [
     (party_add_members, "p_main_party", ":old_commander", 1),
     (party_set_flags, "p_main_party", pf_limit_members, 1),
 ]),
+
 ("cleanup_player_camp_slot", [
     (store_script_param_1, ":chest"),
 
@@ -61471,6 +61565,7 @@ scripts = scripts_hardcoded + [
     (store_troop_gold, ":gold", ":chest"),
     (troop_remove_gold, ":chest", ":gold"),
 ]),
+
 ("cleanup_player_camp_commander", [
     (store_script_param_1, ":camp_party"),
     (store_script_param_2, ":commander"),
@@ -61500,6 +61595,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("disband_player_camp", [
     (store_script_param_1, ":camp_party"),
 
@@ -61512,6 +61608,7 @@ scripts = scripts_hardcoded + [
     # (remove_party, ":camp_party"),
     (call_script, "script_destroy_party", ":camp_party"),
 ]),
+
 ("add_party_until_capacity", [
     (store_script_param_1, ":target_party"), #Target Party_id
     (store_script_param_2, ":source_party"), #Source Party_id
@@ -61660,95 +61757,95 @@ scripts = scripts_hardcoded + [
 ]),
 
 ("find_closest_player_camp",
-[
-    (store_script_param_1, ":party_no"),
+    [
+        (store_script_param_1, ":party_no"),
 
-    (assign, ":min_distance", 999999),
-    (assign, ":best_camp", -1),
+        (assign, ":min_distance", 999999),
+        (assign, ":best_camp", -1),
 
-    (try_for_range, ":chest", pcamp_chests_begin, pcamp_chests_end),
-        (troop_get_slot, ":camp", ":chest", slot_pcamp_chest_party),
-        (gt, ":camp", 0),
-        (party_is_active, ":camp"),
+        (try_for_range, ":chest", pcamp_chests_begin, pcamp_chests_end),
+            (troop_get_slot, ":camp", ":chest", slot_pcamp_chest_party),
+            (gt, ":camp", 0),
+            (party_is_active, ":camp"),
 
-        (store_distance_to_party_from_party, ":distance", ":party_no", ":camp"),
-        (try_begin),
-            (lt, ":distance", ":min_distance"),
-            (assign, ":min_distance", ":distance"),
-            (assign, ":best_camp", ":camp"),
-        (try_end),
-    (try_end),
-
-    (assign, reg0, ":best_camp"),
-    (assign, reg1, ":min_distance"),
-]),
-
-("find_closest_town",
-[
-    (store_script_param_1, ":party_no"),
-    (assign, reg0, -1),
-    (assign, reg1, 9999999),
-    (try_for_range, ":town_no", towns_begin, towns_end),
-        (store_distance_to_party_from_party, ":distance", ":party_no", ":town_no"),
-        (lt, ":distance", reg1),
-        (assign, reg0, ":town_no"),
-        (assign, reg1, ":distance"),
-    (try_end),
-]),
-
-("pcamp_ransom_prisoners",
-[
-    (assign, ":old_tt", "$g_talk_troop"),
-
-    (try_for_range, ":chest", pcamp_chests_begin, pcamp_chests_end),
-        (troop_slot_eq, ":chest", slot_pcamp_chest_sell_prisoners, 1),
-
-        (troop_get_slot, ":party", ":chest", slot_pcamp_chest_party),
-        (gt, ":party", 0),
-        (party_is_active, ":party"),
-
-        # requires broker in city
-        (troop_get_slot, ":city", ":chest", slot_pcamp_chest_city),
-        (is_between, ":city", towns_begin, towns_end),
-        (party_get_slot, "$g_talk_troop", ":city", slot_center_ransom_broker),
-        (gt, "$g_talk_troop", 0),
-
-        # can't sell in enemy cities
-        (store_faction_of_party, ":city_faction", ":city"),
-        (store_relation, ":faction_rel", ":city_faction", "fac_player_faction"),
-        (ge, ":faction_rel", 0),
-
-        (assign, ":total", 0),
-
-        (party_get_num_prisoner_stacks, ":num_stacks", ":party"),
-        (try_for_range_backwards, ":stack_no", 0, ":num_stacks"),
-            (party_prisoner_stack_get_troop_id, ":stack_troop", ":party", ":stack_no"),
-            (neg|troop_is_hero, ":stack_troop"),
-            (party_prisoner_stack_get_size, ":stack_size", ":party", ":stack_no"),
-            (call_script, "script_game_get_prisoner_price", ":stack_troop"),
-            (store_mul, ":price", ":stack_size", reg0),
-            (val_add, ":total", ":price"),
-            (party_remove_prisoners, ":party", ":stack_troop", ":stack_size"),
-
+            (store_distance_to_party_from_party, ":distance", ":party_no", ":camp"),
             (try_begin),
-                (eq, "$cheat_mode", 1),
-                (assign, reg0, ":price"),
-                (assign, reg1, ":stack_size"),
-                (str_store_troop_name, s0, ":chest"),
-                (str_store_troop_name, s1, ":stack_troop"),
-                (display_message, "@{!}DEBUG: {s0} sold {reg1} {s1} for {reg0}"),
+                (lt, ":distance", ":min_distance"),
+                (assign, ":min_distance", ":distance"),
+                (assign, ":best_camp", ":camp"),
             (try_end),
         (try_end),
 
-        (try_begin),
-            (gt, ":total", 0),
-            (troop_add_gold, ":chest", ":total"),
-            (call_script, "script_calc_player_camp_bandit_attraction", ":party"),
-        (try_end),
-    (try_end),
+        (assign, reg0, ":best_camp"),
+        (assign, reg1, ":min_distance"),
+    ]),
 
-    (assign, "$g_talk_troop", ":old_tt"),
-]),
+("find_closest_town",
+    [
+        (store_script_param_1, ":party_no"),
+        (assign, reg0, -1),
+        (assign, reg1, 9999999),
+        (try_for_range, ":town_no", towns_begin, towns_end),
+            (store_distance_to_party_from_party, ":distance", ":party_no", ":town_no"),
+            (lt, ":distance", reg1),
+            (assign, reg0, ":town_no"),
+            (assign, reg1, ":distance"),
+        (try_end),
+    ]),
+
+("pcamp_ransom_prisoners",
+    [
+        (assign, ":old_tt", "$g_talk_troop"),
+
+        (try_for_range, ":chest", pcamp_chests_begin, pcamp_chests_end),
+            (troop_slot_eq, ":chest", slot_pcamp_chest_sell_prisoners, 1),
+
+            (troop_get_slot, ":party", ":chest", slot_pcamp_chest_party),
+            (gt, ":party", 0),
+            (party_is_active, ":party"),
+
+            # requires broker in city
+            (troop_get_slot, ":city", ":chest", slot_pcamp_chest_city),
+            (is_between, ":city", towns_begin, towns_end),
+            (party_get_slot, "$g_talk_troop", ":city", slot_center_ransom_broker),
+            (gt, "$g_talk_troop", 0),
+
+            # can't sell in enemy cities
+            (store_faction_of_party, ":city_faction", ":city"),
+            (store_relation, ":faction_rel", ":city_faction", "fac_player_faction"),
+            (ge, ":faction_rel", 0),
+
+            (assign, ":total", 0),
+
+            (party_get_num_prisoner_stacks, ":num_stacks", ":party"),
+            (try_for_range_backwards, ":stack_no", 0, ":num_stacks"),
+                (party_prisoner_stack_get_troop_id, ":stack_troop", ":party", ":stack_no"),
+                (neg|troop_is_hero, ":stack_troop"),
+                (party_prisoner_stack_get_size, ":stack_size", ":party", ":stack_no"),
+                (call_script, "script_game_get_prisoner_price", ":stack_troop"),
+                (store_mul, ":price", ":stack_size", reg0),
+                (val_add, ":total", ":price"),
+                (party_remove_prisoners, ":party", ":stack_troop", ":stack_size"),
+
+                (try_begin),
+                    (eq, "$cheat_mode", 1),
+                    (assign, reg0, ":price"),
+                    (assign, reg1, ":stack_size"),
+                    (str_store_troop_name, s0, ":chest"),
+                    (str_store_troop_name, s1, ":stack_troop"),
+                    (display_message, "@{!}DEBUG: {s0} sold {reg1} {s1} for {reg0}"),
+                (try_end),
+            (try_end),
+
+            (try_begin),
+                (gt, ":total", 0),
+                (troop_add_gold, ":chest", ":total"),
+                (call_script, "script_calc_player_camp_bandit_attraction", ":party"),
+            (try_end),
+        (try_end),
+
+        (assign, "$g_talk_troop", ":old_tt"),
+    ]),
 
 # script_advanced_agent_set_speed_modifier
 # Component: Helper (VC-2404)
@@ -61775,6 +61872,7 @@ scripts = scripts_hardcoded + [
     #     (display_message, "@{s1}: {reg1} speed modifier"),
     # (try_end),
 ]),
+
 ####
 
 # script_get_next_water_position
@@ -63753,6 +63851,7 @@ scripts = scripts_hardcoded + [
         (mission_cam_set_mode, 0, 0, 0),
         (set_camera_in_first_person, "$cam_first_person_mode"),
     (try_end),]),
+
 ("cf_is_patrol", [ #MOTO make a proper T/F function
     (store_script_param, ":cur_party", 1),
     # (assign, reg0, 1),
@@ -63777,6 +63876,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":num"),
 ]),
+
 #enforce patrol party size limit
 #it is assumed that the party prisoner limit equals zero
 #except for npc prisoners
@@ -63853,6 +63953,7 @@ scripts = scripts_hardcoded + [
     (try_end),
 ]
 ),
+
 #----------------------------------------------------------------------------------
 ("shield_bash_trigger", [
     (get_player_agent_no, ":agent"),
@@ -63874,6 +63975,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("shield_bash_ai_trigger", [
     (try_for_agents, ":agent"),
         (agent_is_alive, ":agent"),
@@ -64002,6 +64104,7 @@ scripts = scripts_hardcoded + [
         (agent_play_sound, ":victim", "snd_shield_hit_wood_wood"),
     (try_end),
 ]),
+
 # script_whos_in_the_hall
 # Who's in the hall? +Dj_FRedy
 # INPUT: center
@@ -64379,131 +64482,135 @@ scripts = scripts_hardcoded + [
 # Troop Detail VC-2379
 # Description
 ("troop_detail_layout",
-[ # Done
-    (set_container_overlay, -1),
-    (create_game_button_overlay, "$g_presentation_leave_button", "str_done"),
-    (position_set_x, pos1, Screen_Width - 210), (position_set_y, pos1, 60),
-    (overlay_set_position, "$g_presentation_leave_button", pos1),
+    [ # Done
+        (set_container_overlay, -1),
+        (create_game_button_overlay, "$g_presentation_leave_button", "str_done"),
+        (position_set_x, pos1, Screen_Width - 210), (position_set_y, pos1, 60),
+        (overlay_set_position, "$g_presentation_leave_button", pos1),
 
-    # Gear/Stats button
-    (str_clear, s1),
+        # Gear/Stats button
+        (str_clear, s1),
 
-    (try_begin),
-        (eq, "$temp", 1),
-        (str_store_string, s1, "@Inventory"),
-    (else_try),
-        (str_store_string, s1, "@Show stats"),
-    (try_end),
+        (try_begin),
+            (eq, "$temp", 1),
+            (str_store_string, s1, "@Inventory"),
+        (else_try),
+            (str_store_string, s1, "@Show stats"),
+        (try_end),
 
-    (create_game_button_overlay, "$g_presentation_obj_1", s1),
-    (position_set_x, pos1, Screen_Width - 425), (position_set_y, pos1, 60),
-    (overlay_set_position, "$g_presentation_obj_1", pos1),
+        (create_game_button_overlay, "$g_presentation_obj_1", s1),
+        (position_set_x, pos1, Screen_Width - 425), (position_set_y, pos1, 60),
+        (overlay_set_position, "$g_presentation_obj_1", pos1),
 
-    # Show item tooltip
-    (create_check_box_overlay, "$checkbox_show_item_details", "mesh_checkbox_off", "mesh_checkbox_on"),
-    (position_set_x, pos1, 915), (position_set_y, pos1, 675),
-    (overlay_set_position, "$checkbox_show_item_details", pos1),
-    (overlay_set_val, "$checkbox_show_item_details", "$checkbox_show_item_details_val"),
+        # Show item tooltip
+        (create_check_box_overlay, "$checkbox_show_item_details", "mesh_checkbox_off", "mesh_checkbox_on"),
+        (position_set_x, pos1, 915), (position_set_y, pos1, 675),
+        (overlay_set_position, "$checkbox_show_item_details", pos1),
+        (overlay_set_val, "$checkbox_show_item_details", "$checkbox_show_item_details_val"),
 
-    (create_text_overlay, "$checkbox_show_item_details_label", "@Show item details  ", tf_right_align),
-    (position_set_x, pos1, 915), (position_set_y, pos1, 675 - 5),
-    (overlay_set_position, "$checkbox_show_item_details_label", pos1),
-    (position_set_x, pos1, 1200), (position_set_y, pos1, 1200),
-    (overlay_set_size, "$checkbox_show_item_details_label", pos1),
-    (overlay_set_color, "$checkbox_show_item_details_label", 0x0000FF),
+        (create_text_overlay, "$checkbox_show_item_details_label", "@Show item details  ", tf_right_align),
+        (position_set_x, pos1, 915), (position_set_y, pos1, 675 - 5),
+        (overlay_set_position, "$checkbox_show_item_details_label", pos1),
+        (position_set_x, pos1, 1200), (position_set_y, pos1, 1200),
+        (overlay_set_size, "$checkbox_show_item_details_label", pos1),
+        (overlay_set_color, "$checkbox_show_item_details_label", 0x0000FF),
 
-    (try_begin),
-        (eq, "$temp", 1),
-        (overlay_set_display, "$checkbox_show_item_details_label", 0),
-        (overlay_set_display, "$checkbox_show_item_details", 0),
-    (try_end),
+        (try_begin),
+            (eq, "$temp", 1),
+            (overlay_set_display, "$checkbox_show_item_details_label", 0),
+            (overlay_set_display, "$checkbox_show_item_details", 0),
+        (try_end),
 
-    # title
-    (create_text_overlay, reg1, "@Troop detail", tf_center_justify),
-    (position_set_x, pos1, 500), (position_set_y, pos1, Screen_Height - 85),
-    (overlay_set_position, reg1, pos1),
-    (position_set_x, pos1, 2400), (position_set_y, pos1, 2400),
-    (overlay_set_size, reg1, pos1),
+        # title
+        (create_text_overlay, reg1, "@Troop detail", tf_center_justify),
+        (position_set_x, pos1, 500), (position_set_y, pos1, Screen_Height - 85),
+        (overlay_set_position, reg1, pos1),
+        (position_set_x, pos1, 2400), (position_set_y, pos1, 2400),
+        (overlay_set_size, reg1, pos1),
 
-    (create_text_overlay, reg1, "@Troop detail", tf_center_justify),
-    (position_set_x, pos1, 500 + 1), (position_set_y, pos1, Screen_Height - 85),
-    (overlay_set_position, reg1, pos1),
-    (position_set_x, pos1, 2400), (position_set_y, pos1, 2400),
-    (overlay_set_size, reg1, pos1),
+        (create_text_overlay, reg1, "@Troop detail", tf_center_justify),
+        (position_set_x, pos1, 500 + 1), (position_set_y, pos1, Screen_Height - 85),
+        (overlay_set_position, reg1, pos1),
+        (position_set_x, pos1, 2400), (position_set_y, pos1, 2400),
+        (overlay_set_size, reg1, pos1),
 
-    (create_text_overlay, reg1, "@Troop detail", tf_center_justify),
-    (position_set_x, pos1, 500 + 2), (position_set_y, pos1, Screen_Height - 85 + 1),
-    (overlay_set_position, reg1, pos1),
-    (position_set_x, pos1, 2400), (position_set_y, pos1, 2400),
-    (overlay_set_size, reg1, pos1),]),
+        (create_text_overlay, reg1, "@Troop detail", tf_center_justify),
+        (position_set_x, pos1, 500 + 2), (position_set_y, pos1, Screen_Height - 85 + 1),
+        (overlay_set_position, reg1, pos1),
+        (position_set_x, pos1, 2400), (position_set_y, pos1, 2400),
+        (overlay_set_size, reg1, pos1),]),
+
 # "script_troop_detail_draw_troop"
 # Input: troop_id
 # Output: none
 ("troop_detail_draw_troop",
-[(store_script_param_1, ":troop_id"),
+    [(store_script_param_1, ":troop_id"),
 
-    # (create_mesh_overlay, reg1, "mesh_white_plane"),
-    # (position_set_x, pos1, 10 * 1000),
-    # (position_set_y, pos1, 24 * 1000),
-    # (overlay_set_size, reg1, pos1),
-    # (position_set_x, pos1, 90),
-    # (position_set_y, pos1, 150),
-    # (overlay_set_position, reg1, pos1),
-    # (overlay_set_color, reg1, 0xE6D1A7),
+        # (create_mesh_overlay, reg1, "mesh_white_plane"),
+        # (position_set_x, pos1, 10 * 1000),
+        # (position_set_y, pos1, 24 * 1000),
+        # (overlay_set_size, reg1, pos1),
+        # (position_set_x, pos1, 90),
+        # (position_set_y, pos1, 150),
+        # (overlay_set_position, reg1, pos1),
+        # (overlay_set_color, reg1, 0xE6D1A7),
 
-    (try_begin),
-        (eq, "$temp", 1),
-        (store_mul, ":cur_troop", ":troop_id", 2), #with weapons
-        (create_mesh_overlay_with_tableau_material, "$default_troop_portrait", -1, "tableau_troop_tree_pic", ":cur_troop"),
-    (else_try),
-        (create_mesh_overlay_with_tableau_material, "$default_troop_portrait", -1, "tableau_troop_detail_dummy_pic", ":troop_id"),
-    (try_end),
+        (try_begin),
+            (eq, "$temp", 1),
+            (store_mul, ":cur_troop", ":troop_id", 2), #with weapons
+            (create_mesh_overlay_with_tableau_material, "$default_troop_portrait", -1, "tableau_troop_tree_pic", ":cur_troop"),
+        (else_try),
+            (create_mesh_overlay_with_tableau_material, "$default_troop_portrait", -1, "tableau_troop_detail_dummy_pic", ":troop_id"),
+        (try_end),
 
-    (position_set_x, pos1, Troop_Tree_Tableau_Width * 0.8),
-    (position_set_y, pos1, Troop_Tree_Tableau_Height * 0.8),
-    (overlay_set_size, "$default_troop_portrait", pos1),
-    (position_set_x, pos1, 0), (position_set_y, pos1, 150),
-    (overlay_set_position, "$default_troop_portrait", pos1),]),
+        (position_set_x, pos1, Troop_Tree_Tableau_Width * 0.8),
+        (position_set_y, pos1, Troop_Tree_Tableau_Height * 0.8),
+        (overlay_set_size, "$default_troop_portrait", pos1),
+        (position_set_x, pos1, 0), (position_set_y, pos1, 150),
+        (overlay_set_position, "$default_troop_portrait", pos1),]),
+
 # "script_troop_detail_draw_weapons"
 # Input: troop_id
 # Output: none
 ("troop_detail_draw_weapons",
-[(store_script_param_1, ":troop_id"),
+    [(store_script_param_1, ":troop_id"),
 
-    (call_script, "script_troop_detail_draw_weapons_aux", ":troop_id", ek_item_0),
-    (call_script, "script_troop_detail_draw_weapons_aux", ":troop_id", ek_item_1),
-    (call_script, "script_troop_detail_draw_weapons_aux", ":troop_id", ek_item_2),
-    (call_script, "script_troop_detail_draw_weapons_aux", ":troop_id", ek_item_3),]),
+        (call_script, "script_troop_detail_draw_weapons_aux", ":troop_id", ek_item_0),
+        (call_script, "script_troop_detail_draw_weapons_aux", ":troop_id", ek_item_1),
+        (call_script, "script_troop_detail_draw_weapons_aux", ":troop_id", ek_item_2),
+        (call_script, "script_troop_detail_draw_weapons_aux", ":troop_id", ek_item_3),]),
+
 # "script_troop_detail_draw_weapons_aux"
 # Input: troop_id, wp_number
 # Output: none
 ("troop_detail_draw_weapons_aux",
-[(store_script_param_1, ":troop_id"),
-    (store_script_param_2, ":wp_number"),
+    [(store_script_param_1, ":troop_id"),
+        (store_script_param_2, ":wp_number"),
 
-    (troop_get_inventory_slot, ":wp", ":troop_id", ":wp_number"),
+        (troop_get_inventory_slot, ":wp", ":troop_id", ":wp_number"),
 
-    (try_begin),
-        (neq, ":wp", -1),
+        (try_begin),
+            (neq, ":wp", -1),
 
-        (assign, ":y", 500),
-        (store_mul, ":dec_y", 100, ":wp_number"),
-        (val_sub, ":y", ":dec_y"),
-        (store_add, ":y2", ":y", 40),
+            (assign, ":y", 500),
+            (store_mul, ":dec_y", 100, ":wp_number"),
+            (val_sub, ":y", ":dec_y"),
+            (store_add, ":y2", ":y", 40),
 
-        (create_mesh_overlay, reg1, "mesh_mp_inventory_choose"),
-        (position_set_x, pos1, 300), (position_set_y, pos1, ":y"),
-        (overlay_set_position, reg1, pos1),
+            (create_mesh_overlay, reg1, "mesh_mp_inventory_choose"),
+            (position_set_x, pos1, 300), (position_set_y, pos1, ":y"),
+            (overlay_set_position, reg1, pos1),
 
-        (create_mesh_overlay_with_item_id, reg2, ":wp"),
-        (position_set_x, pos1, 300 + 40), (position_set_y, pos1, ":y2"),
-        (overlay_set_position, reg2, pos1),
+            (create_mesh_overlay_with_item_id, reg2, ":wp"),
+            (position_set_x, pos1, 300 + 40), (position_set_y, pos1, ":y2"),
+            (overlay_set_position, reg2, pos1),
 
-        (position_set_x, pos2, 600), (position_set_y, pos2, 600),
-        (overlay_set_size, reg1, pos2),
-        (overlay_set_alpha, reg1, 0xFF),
-        (overlay_set_size, reg2, pos2),
-    (try_end),]),
+            (position_set_x, pos2, 600), (position_set_y, pos2, 600),
+            (overlay_set_size, reg1, pos2),
+            (overlay_set_alpha, reg1, 0xFF),
+            (overlay_set_size, reg2, pos2),
+        (try_end),]),
+
 # "script_troop_detail_stats"
 # Input: troop_id
 # Output: none
@@ -64751,170 +64858,172 @@ scripts = scripts_hardcoded + [
 # Output: $temp2 with the quantity of items on inventory
 # Output: trp_temp_array_a, trp_temp_array_b, trp_temp_array_c
 ("troop_detail_inventory",
-[ # Container 1: selection
-    (create_text_overlay, ":gear_container", "str_empty_string", tf_scrollable_style_2),
-    (position_set_x, pos1, 450), (position_set_y, pos1, 150),
-    (overlay_set_position, ":gear_container", pos1),
-    (position_set_x, pos1, 480), (position_set_y, pos1, 480),
-    (overlay_set_area_size, ":gear_container", pos1),
-    (set_container_overlay, ":gear_container"),
+    [ # Container 1: selection
+        (create_text_overlay, ":gear_container", "str_empty_string", tf_scrollable_style_2),
+        (position_set_x, pos1, 450), (position_set_y, pos1, 150),
+        (overlay_set_position, ":gear_container", pos1),
+        (position_set_x, pos1, 480), (position_set_y, pos1, 480),
+        (overlay_set_area_size, ":gear_container", pos1),
+        (set_container_overlay, ":gear_container"),
 
-    (troop_sort_inventory, "trp_temp_troop"),
-    (troop_get_inventory_capacity, ":num_slots", "trp_temp_troop"),
-    (store_free_inventory_capacity, ":num_free_slots", "trp_temp_troop"),
-    (store_sub, ":num_items", ":num_slots", ":num_free_slots"),
-    (val_sub, ":num_items", 10),
+        (troop_sort_inventory, "trp_temp_troop"),
+        (troop_get_inventory_capacity, ":num_slots", "trp_temp_troop"),
+        (store_free_inventory_capacity, ":num_free_slots", "trp_temp_troop"),
+        (store_sub, ":num_items", ":num_slots", ":num_free_slots"),
+        (val_sub, ":num_items", 10),
 
-    (store_div, ":y_max", ":num_items", 4),
+        (store_div, ":y_max", ":num_items", 4),
 
-    (assign, ":box_incr", 115),
-    (val_max, ":y_max", 1),
-    (val_mul, ":y_max", ":box_incr"),
+        (assign, ":box_incr", 115),
+        (val_max, ":y_max", 1),
+        (val_mul, ":y_max", ":box_incr"),
 
-    (assign, ":x_item", 60),
-    (store_add, ":y_item", ":y_max", 60),
-    (assign, ":count", 0),
-    (assign, ":x_box", 0),
-    (assign, ":y_box", ":y_max"),
+        (assign, ":x_item", 60),
+        (store_add, ":y_item", ":y_max", 60),
+        (assign, ":count", 0),
+        (assign, ":x_box", 0),
+        (assign, ":y_box", ":y_max"),
 
-    # 0-70 for body armor, 71-140 for helmet, 141-210 for boots, 211-299 rest
-    # 300+ for imod of each item
-    (assign, ":limit_temp_c", 300),
-    (store_mul, reg0, ":limit_temp_c", 2),
+        # 0-70 for body armor, 71-140 for helmet, 141-210 for boots, 211-299 rest
+        # 300+ for imod of each item
+        (assign, ":limit_temp_c", 300),
+        (store_mul, reg0, ":limit_temp_c", 2),
 
-    (try_for_range, ":slot", 0, reg0),
-        (troop_set_slot, "trp_temp_array_a", ":slot", -1),
-        (troop_set_slot, "trp_temp_array_b", ":slot", -1),
-        (troop_set_slot, "trp_temp_array_c", ":slot", -1),
-    (try_end),
-
-    (assign, ":armor_slot", 0),
-    (assign, ":helmet_slot", 71),
-    (assign, ":boots_slot", 141),
-    (assign, ":rest_slot", 211),
-    (assign, ":imod_slot_add", 300),
-
-    (try_for_range, ":slot", 0, ":num_slots"),
-        (troop_get_inventory_slot, ":item", "trp_temp_troop", ":slot"),
-        (neq, ":item", -1),
-        (troop_get_inventory_slot_modifier, ":item_imod", "trp_temp_troop", ":slot"),
-
-        (item_get_type, ":type", ":item"),
-
-        (try_begin),
-            (eq, ":type", itp_type_body_armor),
-            (troop_set_slot, "trp_temp_array_c", ":armor_slot", ":item"),
-            (store_add, reg0, ":armor_slot", ":imod_slot_add"),
-            (troop_set_slot, "trp_temp_array_c", reg0, ":item_imod"),
-            (val_add, ":armor_slot", 1),
-        (else_try),
-            (eq, ":type", itp_type_head_armor),
-            (troop_set_slot, "trp_temp_array_c", ":helmet_slot", ":item"),
-            (store_add, reg0, ":helmet_slot", ":imod_slot_add"),
-            (troop_set_slot, "trp_temp_array_c", reg0, ":item_imod"),
-            (val_add, ":helmet_slot", 1),
-        (else_try),
-            (eq, ":type", itp_type_foot_armor),
-            (troop_set_slot, "trp_temp_array_c", ":boots_slot", ":item"),
-            (store_add, reg0, ":boots_slot", ":imod_slot_add"),
-            (troop_set_slot, "trp_temp_array_c", reg0, ":item_imod"),
-            (val_add, ":boots_slot", 1),
-        (else_try),
-            (troop_set_slot, "trp_temp_array_c", ":rest_slot", ":item"),
-            (store_add, reg0, ":rest_slot", ":imod_slot_add"),
-            (troop_set_slot, "trp_temp_array_c", reg0, ":item_imod"),
-            (val_add, ":rest_slot", 1),
+        (try_for_range, ":slot", 0, reg0),
+            (troop_set_slot, "trp_temp_array_a", ":slot", -1),
+            (troop_set_slot, "trp_temp_array_b", ":slot", -1),
+            (troop_set_slot, "trp_temp_array_c", ":slot", -1),
         (try_end),
-    (try_end),
 
-    (try_for_range, ":slot", 0, ":limit_temp_c"),
-        (troop_get_slot, ":item", "trp_temp_array_c", ":slot"),
+        (assign, ":armor_slot", 0),
+        (assign, ":helmet_slot", 71),
+        (assign, ":boots_slot", 141),
+        (assign, ":rest_slot", 211),
+        (assign, ":imod_slot_add", 300),
 
-        (try_begin),
+        (try_for_range, ":slot", 0, ":num_slots"),
+            (troop_get_inventory_slot, ":item", "trp_temp_troop", ":slot"),
             (neq, ":item", -1),
-            (store_add, reg0, ":slot", 300),
-            (troop_get_slot, ":item_imod", "trp_temp_array_c", reg0),
+            (troop_get_inventory_slot_modifier, ":item_imod", "trp_temp_troop", ":slot"),
 
-            (val_add, ":count", 1),
+            (item_get_type, ":type", ":item"),
 
-            (create_mesh_overlay, reg1, "mesh_mp_inventory_choose"),
-            (position_set_x, pos1, ":x_box"), (position_set_y, pos1, ":y_box"),
-            (overlay_set_position, reg1, pos1),
-            (position_set_x, pos1, 900), (position_set_y, pos1, 900),
-            (overlay_set_size, reg1, pos1),
-            (overlay_set_alpha, reg1, 0xFF),
-
-            (create_mesh_overlay_with_item_id, reg1, ":item"),
-            (position_set_x, pos1, ":x_item"), (position_set_y, pos1, ":y_item"),
-            (overlay_set_position, reg1, pos1),
-            (position_set_x, pos1, 1250), (position_set_y, pos1, 1250),
-            (overlay_set_size, reg1, pos1),
-
-            (val_add, ":x_item", 115),
-            (val_add, ":x_box", 115),
-
-            (try_begin), # next row items
-                (store_mod, ":mod", ":count", 4),
-                (eq, ":mod", 0),
-                (val_sub, ":y_item", 115),
-                (val_sub, ":y_box", 115),
-                (assign, ":x_item", 60),
-                (assign, ":x_box", 0),
+            (try_begin),
+                (eq, ":type", itp_type_body_armor),
+                (troop_set_slot, "trp_temp_array_c", ":armor_slot", ":item"),
+                (store_add, reg0, ":armor_slot", ":imod_slot_add"),
+                (troop_set_slot, "trp_temp_array_c", reg0, ":item_imod"),
+                (val_add, ":armor_slot", 1),
+            (else_try),
+                (eq, ":type", itp_type_head_armor),
+                (troop_set_slot, "trp_temp_array_c", ":helmet_slot", ":item"),
+                (store_add, reg0, ":helmet_slot", ":imod_slot_add"),
+                (troop_set_slot, "trp_temp_array_c", reg0, ":item_imod"),
+                (val_add, ":helmet_slot", 1),
+            (else_try),
+                (eq, ":type", itp_type_foot_armor),
+                (troop_set_slot, "trp_temp_array_c", ":boots_slot", ":item"),
+                (store_add, reg0, ":boots_slot", ":imod_slot_add"),
+                (troop_set_slot, "trp_temp_array_c", reg0, ":item_imod"),
+                (val_add, ":boots_slot", 1),
+            (else_try),
+                (troop_set_slot, "trp_temp_array_c", ":rest_slot", ":item"),
+                (store_add, reg0, ":rest_slot", ":imod_slot_add"),
+                (troop_set_slot, "trp_temp_array_c", reg0, ":item_imod"),
+                (val_add, ":rest_slot", 1),
             (try_end),
-
-            #tooltip
-            (store_add, reg0, ":count", ":imod_slot_add"),
-            (troop_set_slot, "trp_temp_array_a", ":count", reg1),
-            (troop_set_slot, "trp_temp_array_b", ":count", ":item"),
-            (troop_set_slot, "trp_temp_array_b", reg0, ":item_imod"),
         (try_end),
-    (try_end),
 
-    (assign, "$temp2", ":count"),
-    (set_container_overlay, -1),
+        (try_for_range, ":slot", 0, ":limit_temp_c"),
+            (troop_get_slot, ":item", "trp_temp_array_c", ":slot"),
 
-    # Text about troop inventory
-    (try_begin),
-        (create_text_overlay, reg1,
-            "@(Click on the troop to rotate it)^^Click on pieces of gear ^(helmet, armor, gloves and boots)^ to display them.",
-            tf_center_justify),
-        (position_set_x, pos1, 245), (position_set_y, pos1, 27),
-        (overlay_set_position, reg1, pos1),
-        (position_set_x, pos1, 1200), (position_set_y, pos1, 1200),
-        (overlay_set_size, reg1, pos1),
-        (overlay_set_color, reg1, 0x0000FF),
-    (try_end),
-]),
+            (try_begin),
+                (neq, ":item", -1),
+                (store_add, reg0, ":slot", 300),
+                (troop_get_slot, ":item_imod", "trp_temp_array_c", reg0),
+
+                (val_add, ":count", 1),
+
+                (create_mesh_overlay, reg1, "mesh_mp_inventory_choose"),
+                (position_set_x, pos1, ":x_box"), (position_set_y, pos1, ":y_box"),
+                (overlay_set_position, reg1, pos1),
+                (position_set_x, pos1, 900), (position_set_y, pos1, 900),
+                (overlay_set_size, reg1, pos1),
+                (overlay_set_alpha, reg1, 0xFF),
+
+                (create_mesh_overlay_with_item_id, reg1, ":item"),
+                (position_set_x, pos1, ":x_item"), (position_set_y, pos1, ":y_item"),
+                (overlay_set_position, reg1, pos1),
+                (position_set_x, pos1, 1250), (position_set_y, pos1, 1250),
+                (overlay_set_size, reg1, pos1),
+
+                (val_add, ":x_item", 115),
+                (val_add, ":x_box", 115),
+
+                (try_begin), # next row items
+                    (store_mod, ":mod", ":count", 4),
+                    (eq, ":mod", 0),
+                    (val_sub, ":y_item", 115),
+                    (val_sub, ":y_box", 115),
+                    (assign, ":x_item", 60),
+                    (assign, ":x_box", 0),
+                (try_end),
+
+                #tooltip
+                (store_add, reg0, ":count", ":imod_slot_add"),
+                (troop_set_slot, "trp_temp_array_a", ":count", reg1),
+                (troop_set_slot, "trp_temp_array_b", ":count", ":item"),
+                (troop_set_slot, "trp_temp_array_b", reg0, ":item_imod"),
+            (try_end),
+        (try_end),
+
+        (assign, "$temp2", ":count"),
+        (set_container_overlay, -1),
+
+        # Text about troop inventory
+        (try_begin),
+            (create_text_overlay, reg1,
+                "@(Click on the troop to rotate it)^^Click on pieces of gear ^(helmet, armor, gloves and boots)^ to display them.",
+                tf_center_justify),
+            (position_set_x, pos1, 245), (position_set_y, pos1, 27),
+            (overlay_set_position, reg1, pos1),
+            (position_set_x, pos1, 1200), (position_set_y, pos1, 1200),
+            (overlay_set_size, reg1, pos1),
+            (overlay_set_color, reg1, 0x0000FF),
+        (try_end),
+    ]),
+
 # "script_troop_detail_inventory_tooltip"
 ("troop_detail_inventory_tooltip",
-[(try_begin),
-        (store_trigger_param_1, ":object"),
-        (store_trigger_param_2, ":enter_leave"),
+    [(try_begin),
+            (store_trigger_param_1, ":object"),
+            (store_trigger_param_2, ":enter_leave"),
 
-        (eq, "$checkbox_show_item_details_val", 1),
-        (eq, "$temp", 2),
+            (eq, "$checkbox_show_item_details_val", 1),
+            (eq, "$temp", 2),
 
-        (try_begin),
-            (eq, ":enter_leave", 1),
-            (close_item_details),
+            (try_begin),
+                (eq, ":enter_leave", 1),
+                (close_item_details),
 
-        (else_try),
-            (assign, ":end_loop", "$temp2"),
-            (val_add, ":end_loop", 1),
+            (else_try),
+                (assign, ":end_loop", "$temp2"),
+                (val_add, ":end_loop", 1),
 
-            (try_for_range, ":i", 1, ":end_loop"),
-                (troop_get_slot, reg1, "trp_temp_array_a", ":i"),
-                (eq, ":object", reg1),
-                (troop_get_slot, reg2, "trp_temp_array_b", ":i"),
+                (try_for_range, ":i", 1, ":end_loop"),
+                    (troop_get_slot, reg1, "trp_temp_array_a", ":i"),
+                    (eq, ":object", reg1),
+                    (troop_get_slot, reg2, "trp_temp_array_b", ":i"),
 
-                (store_add, reg3, ":i", 300),
-                (troop_get_slot, reg4, "trp_temp_array_b", reg3),
-                (overlay_get_position, pos1, ":object"),
-                (show_item_details_with_modifier, reg2, reg4, pos1, 100),
-                (assign, ":end_loop", 0),
+                    (store_add, reg3, ":i", 300),
+                    (troop_get_slot, reg4, "trp_temp_array_b", reg3),
+                    (overlay_get_position, pos1, ":object"),
+                    (show_item_details_with_modifier, reg2, reg4, pos1, 100),
+                    (assign, ":end_loop", 0),
+                (try_end),
             (try_end),
-        (try_end),
-    (try_end),]),
+        (try_end),]),
+
 # "script_troop_detail_update_dummy"
 # Input: troop_id, $temp2: quantity of items, trp_temp_array_a,
 # trp_temp_array_b
@@ -64967,6 +65076,7 @@ scripts = scripts_hardcoded + [
         (start_presentation, "prsnt_troop_detail"),
     (try_end),
 ]),
+
 # "script_troop_detail_update_dummy_gear_aux"
 # Input: troop_id, body_part, new_item
 # Output: reg10 with redraw_troop
@@ -64989,6 +65099,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg10, ":redraw_troop"),
 ]),
+
 # Changes between STATS and INVENTORY screens
 # "script_troop_detail_change_screen"
 # Input: none
@@ -65021,6 +65132,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (start_presentation, "prsnt_troop_detail"),
 ]),
+
 # script_add_troop_to_cur_tableau_for_troop_detail_dummy
 # Used on Troop Detail to display the dummy troop (player can switch helmet,
 # chest, boots)
@@ -65075,6 +65187,7 @@ scripts = scripts_hardcoded + [
     (position_rotate_x, pos8, -60),
     (cur_tableau_add_sun_light, pos8, 175, 150, 125),
 ]),
+
 #script_manage_legs_in_cur_tableau
 # INPUT: troop_no
 # OUTPUT: none
@@ -65093,6 +65206,7 @@ scripts = scripts_hardcoded + [
         (cur_tableau_set_override_flags, ":flags"),
     (try_end),
 ]),
+
 ####PRESENTATIONS code end
 
 ###################################
@@ -65188,6 +65302,7 @@ scripts = scripts_hardcoded + [
         (troop_set_plural_name, ":troop", s7),
     (try_end),
 ]),
+
 # Custom Troops End
 ###################################
 
@@ -65237,6 +65352,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (jump_to_scene, ":scene"),
 ]),
+
 ##START scripts for second outfit
 # script_cf_player_use_second_outfit
 # Component: Second outfit VC-2404
@@ -65325,6 +65441,7 @@ scripts = scripts_hardcoded + [
     (str_store_troop_face_keys, s1, "trp_player"),
     (troop_set_face_keys, "trp_pseudo_troop_end", s1),
 ]),
+
 ##END scripts for second outfit
 ##script to start the jewish revolt
 ("cf_start_jewish_revolt", [
@@ -66153,6 +66270,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, ":chance"),
     (try_end),
 ]),
+
 ##kill count of heroes shown after battle
 ("print_kill_count_to_s0", [
     (assign, ":total_reported", 0),
@@ -66209,6 +66327,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s0, "@^None"),
     (try_end),
 ]),
+
 ############TROOP TREE BEGIN
 ###scripts for troop tree report
 ("prsnt_upgrade_tree_ready", [
@@ -66328,6 +66447,7 @@ scripts = scripts_hardcoded + [
     (position_set_y, pos1, 692),
     (overlay_set_position, reg1, pos1),
 ]),
+
 ("prsnt_upgrade_tree_troop_and_name", [
     (store_script_param, ":slot_no", 1),
     (store_script_param, ":troop_no", 2),
@@ -66355,6 +66475,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_temp_array_a", ":slot_no", reg1),
     (troop_set_slot, "trp_temp_array_b", ":slot_no", ":troop_no"),
 ]),
+
 ("prsnt_upgrade_tree_lines", [
     (store_script_param, ":size_x", 1),
     (store_script_param, ":size_y", 2),
@@ -66419,6 +66540,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ############TROOP TREE END
 
 ##script_visit_temple
@@ -66479,6 +66601,7 @@ scripts = scripts_hardcoded + [
         # 41,42,43,44 musicians, 45 camera
     (try_end),
 ]),
+
 #script_sacrifice_cutscene
 # for ceremony cutscene:
 # 41,42,43,44 musicians, 45 camera
@@ -66516,6 +66639,7 @@ scripts = scripts_hardcoded + [
     (jump_to_scene, ":current_scene"),
     (change_screen_mission),
 ]),
+
 # script_spawn_latifundium
 #input: party to spawn,
 #spawns latifundium near a village
@@ -66976,6 +67100,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ##building details for latifundium, similar to native code for normal centers
 ("get_building_details_lat", [
     (store_script_param_1, ":building"),
@@ -67421,6 +67546,7 @@ scripts = scripts_hardcoded + [
         (party_set_slot, ":latifundium", slot_center_accumulated_rents, ":rents"),
     (try_end),
 ]),
+
 ##this script determines the impact of player treatment of slaves to reputation
 #script_get_honor_factor
 ("get_honor_factor", [
@@ -67521,6 +67647,7 @@ scripts = scripts_hardcoded + [
         (display_message, "@Your party consumed {reg1} units of food ({reg2} days left)."),
     (try_end),
 ]),
+
 ##Freelancing scripts
 ##start freelancing: will remove player party and add items
 #script_start_freelancing
@@ -67712,10 +67839,12 @@ scripts = scripts_hardcoded + [
         (call_script, "script_freelancer_equip_troop", ":source_troop"),
     (try_end),
 ]),
+
 ##remove items according to rank
 ("freelancer_remove_player_items", [
     (call_script, "script_freelancer_unequip_troop"),
 ]),
+
 ###add new frelancer items
 ("freelancer_equip_troop", [
     (store_script_param_1, ":source_troop"),
@@ -67924,6 +68053,7 @@ scripts = scripts_hardcoded + [
         (quest_set_slot, "qst_freelancing", slot_quest_freelancer_progress, ":progress"),
     (try_end),
 ]),
+
 #+freelancer end
 
 ##this script is for calculating the cost of a trade rout to India
@@ -70190,6 +70320,7 @@ scripts = scripts_hardcoded + [
     (jump_to_scene, "scn_follower_camp"),
     (change_screen_mission),
 ]),
+
 #script_change_relation_with_family_friends_enemies
 ("change_relation_with_family_friends_enemies", [
     (store_script_param, ":lord", 1), ##who is effected by player action
@@ -70546,74 +70677,75 @@ scripts = scripts_hardcoded + [
 
 ####texto kingdom strengh
 ("texto_kingdom_armies",
-[
-    (store_script_param_1, ":kingdom_no"),
-    (str_clear, s1),
-    (str_clear, s2),
-    (str_clear, s3),
+    [
+        (store_script_param_1, ":kingdom_no"),
+        (str_clear, s1),
+        (str_clear, s2),
+        (str_clear, s3),
 
-    (assign, ":town_garrison_size", 0),
-    (assign, ":castle_garrison_size", 0),
-    (assign, ":king_field_troops", 0),
-    (assign, ":lords_field_troops", 0),
+        (assign, ":town_garrison_size", 0),
+        (assign, ":castle_garrison_size", 0),
+        (assign, ":king_field_troops", 0),
+        (assign, ":lords_field_troops", 0),
 
-    (try_for_parties, ":party_no"),
-        (try_begin),
-            (party_slot_eq, ":party_no", slot_party_type, spt_town),
-            (store_faction_of_party, ":party_faction", ":party_no"),
-            (eq, ":party_faction", ":kingdom_no"),
+        (try_for_parties, ":party_no"),
+            (try_begin),
+                (party_slot_eq, ":party_no", slot_party_type, spt_town),
+                (store_faction_of_party, ":party_faction", ":party_no"),
+                (eq, ":party_faction", ":kingdom_no"),
 
-            (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
-            (try_for_range, ":i_stack", 0, ":num_stacks"),
-                (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
-                (val_add, ":town_garrison_size", ":stack_size"),
+                (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
+                (try_for_range, ":i_stack", 0, ":num_stacks"),
+                    (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
+                    (val_add, ":town_garrison_size", ":stack_size"),
+                (try_end),
+
+            (else_try),
+                (party_slot_eq, ":party_no", slot_party_type, spt_castle),
+                (store_faction_of_party, ":party_faction", ":party_no"),
+                (eq, ":party_faction", ":kingdom_no"),
+
+                (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
+                (try_for_range, ":i_stack", 0, ":num_stacks"),
+                    (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
+                    (val_add, ":castle_garrison_size", ":stack_size"),
+                (try_end),
+
+            (else_try),
+                (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
+                (store_faction_of_party, ":party_faction", ":party_no"),
+                (eq, ":party_faction", ":kingdom_no"),
+                (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
+                (try_for_range, ":i_stack", 0, ":num_stacks"),
+                    (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
+                    (val_add, ":lords_field_troops", ":stack_size"),
+                (try_end),
+            (else_try),
+                (eq, ":party_no", "p_main_party"),
+                (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
+                (try_for_range, ":i_stack", 0, ":num_stacks"),
+                    (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
+                    (val_add, ":king_field_troops", ":stack_size"),
+                (try_end),
             (try_end),
 
-        (else_try),
-            (party_slot_eq, ":party_no", slot_party_type, spt_castle),
-            (store_faction_of_party, ":party_faction", ":party_no"),
-            (eq, ":party_faction", ":kingdom_no"),
-
-            (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
-            (try_for_range, ":i_stack", 0, ":num_stacks"),
-                (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
-                (val_add, ":castle_garrison_size", ":stack_size"),
-            (try_end),
-
-        (else_try),
-            (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
-            (store_faction_of_party, ":party_faction", ":party_no"),
-            (eq, ":party_faction", ":kingdom_no"),
-            (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
-            (try_for_range, ":i_stack", 0, ":num_stacks"),
-                (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
-                (val_add, ":lords_field_troops", ":stack_size"),
-            (try_end),
-        (else_try),
-            (eq, ":party_no", "p_main_party"),
-            (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
-            (try_for_range, ":i_stack", 0, ":num_stacks"),
-                (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
-                (val_add, ":king_field_troops", ":stack_size"),
-            (try_end),
         (try_end),
+        (try_begin),
+            (gt, ":king_field_troops", 0),
+            (assign, reg2, ":king_field_troops"),
+            (str_store_string, s2, "@{reg2} warriors accompany their king."),
+        (try_end),
+        (try_begin),
+            (gt, ":lords_field_troops", 0),
+            (assign, reg2, ":lords_field_troops"),
+            (str_store_string, s2, "@{s2}^^{reg2} warriors serve various lords of the kingdom."),
+        (try_end),
+        (assign, reg2, ":town_garrison_size"),
+        (str_store_string, s2, "@{s2}^^{reg2} warriors garrison their towns."),
+        (assign, reg2, ":castle_garrison_size"),
+        (str_store_string, s2, "@{s2}^^{reg2} warriors garrison their forts."),
+        (str_store_string, s1, "@I also gathered information about their kingdom armies:^^{s2}"),]),
 
-    (try_end),
-    (try_begin),
-        (gt, ":king_field_troops", 0),
-        (assign, reg2, ":king_field_troops"),
-        (str_store_string, s2, "@{reg2} warriors accompany their king."),
-    (try_end),
-    (try_begin),
-        (gt, ":lords_field_troops", 0),
-        (assign, reg2, ":lords_field_troops"),
-        (str_store_string, s2, "@{s2}^^{reg2} warriors serve various lords of the kingdom."),
-    (try_end),
-    (assign, reg2, ":town_garrison_size"),
-    (str_store_string, s2, "@{s2}^^{reg2} warriors garrison their towns."),
-    (assign, reg2, ":castle_garrison_size"),
-    (str_store_string, s2, "@{s2}^^{reg2} warriors garrison their forts."),
-    (str_store_string, s1, "@I also gathered information about their kingdom armies:^^{s2}"),]),
 ########################################################################################################################
 ####this code is to set Roman armors according to climate
 #switch to winter version for roman armors
@@ -70786,6 +70918,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("set_roman_clothing_3", [
     (store_trigger_param_1, ":agent"),
     (store_trigger_param_2, ":troop"),
@@ -70934,6 +71067,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ####this code is to set Roman armors according to climate
 #switch to winter version for roman armors
 ##and this code changes the skin of armors according to the skin of the troop
@@ -71102,6 +71236,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ##this code changes the skin of armors according to the skin of the troop
 ("init_roman_rich", [
     (store_trigger_param_1, ":agent"),
@@ -71218,6 +71353,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("init_roman_rich2", [
     (store_trigger_param_1, ":agent"),
     (store_trigger_param_2, ":troop"),
@@ -71333,127 +71469,129 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("init_persian",
-[(store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
+    [(store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
 
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
+        (assign, ":is_in_character_screen", 0),
         (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
-        (try_end),
-        (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
-        #(neg|is_presentation_active, "prsnt_item_selection"),
-        (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
         (try_end),
         (try_begin),
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
+
+        (try_begin),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
             (try_begin),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 13),
-                (eq, reg35, 14),
-                (cur_item_add_mesh, "str_persian_tunic_1_skin_african"),
-                (cur_item_add_mesh, "str_arms_bare_short_african"),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
+            (else_try),
+                (str_store_troop_face_keys, s70, ":troop"),
+            (try_end),
+            (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+            (else_try),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
                 (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_african"),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 13),
+                    (eq, reg35, 14),
+                    (cur_item_add_mesh, "str_persian_tunic_1_skin_african"),
+                    (cur_item_add_mesh, "str_arms_bare_short_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_african"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, reg35, 8),
+                    (this_or_next|eq, reg35, 9),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 11),
+                    (cur_item_add_mesh, "str_persian_tunic_1_skin_black3"),
+                    (cur_item_add_mesh, "str_arms_bare_short_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_rugged"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_persian_tunic_1_skin"),
+                    (cur_item_add_mesh, "str_arms_bare_short"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar"),
+                    (try_end),
                 (try_end),
             (else_try),
-                (this_or_next|eq, reg35, 8),
-                (this_or_next|eq, reg35, 9),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 11),
-                (cur_item_add_mesh, "str_persian_tunic_1_skin_black3"),
-                (cur_item_add_mesh, "str_arms_bare_short_black3"),
                 (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_rugged"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_persian_tunic_1_skin"),
-                (cur_item_add_mesh, "str_arms_bare_short"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar"),
+                    (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
+                    (cur_item_add_mesh, "str_persian_tunic_1_skin_african"),
+                    (cur_item_add_mesh, "str_arms_bare_short_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_african"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, reg35, 13),
+                    (this_or_next|eq, ":race", tf_male_eastern),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 11),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 6),
+                    (cur_item_add_mesh, "str_persian_tunic_1_skin_rugged"),
+                    (cur_item_add_mesh, "str_arms_bare_short_rugged"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_rugged"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, reg35, 20),
+                    (this_or_next|eq, reg35, 21),
+                    (this_or_next|eq, reg35, 26),
+                    (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
+                    (this_or_next|eq, reg35, 15),
+                    (eq, reg35, 16),
+                    (cur_item_add_mesh, "str_persian_tunic_1_skin_black3"),
+                    (cur_item_add_mesh, "str_arms_bare_short_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_black3"),
+                    (try_end),
+                (else_try),
+                    (eq, reg35, 5),
+                    (cur_item_add_mesh, "str_persian_tunic_1_skin_midage2"),
+                    (cur_item_add_mesh, "str_arms_bare_short_midage2"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_midage2"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_persian_tunic_1_skin"),
+                    (cur_item_add_mesh, "str_arms_bare_short"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar"),
+                    (try_end),
                 (try_end),
             (try_end),
-        (else_try),
-            (try_begin),
-                (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
-                (cur_item_add_mesh, "str_persian_tunic_1_skin_african"),
-                (cur_item_add_mesh, "str_arms_bare_short_african"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_african"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, reg35, 13),
-                (this_or_next|eq, ":race", tf_male_eastern),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 11),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 6),
-                (cur_item_add_mesh, "str_persian_tunic_1_skin_rugged"),
-                (cur_item_add_mesh, "str_arms_bare_short_rugged"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_rugged"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, reg35, 20),
-                (this_or_next|eq, reg35, 21),
-                (this_or_next|eq, reg35, 26),
-                (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
-                (this_or_next|eq, reg35, 15),
-                (eq, reg35, 16),
-                (cur_item_add_mesh, "str_persian_tunic_1_skin_black3"),
-                (cur_item_add_mesh, "str_arms_bare_short_black3"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_black3"),
-                (try_end),
-            (else_try),
-                (eq, reg35, 5),
-                (cur_item_add_mesh, "str_persian_tunic_1_skin_midage2"),
-                (cur_item_add_mesh, "str_arms_bare_short_midage2"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_midage2"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_persian_tunic_1_skin"),
-                (cur_item_add_mesh, "str_arms_bare_short"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar"),
-                (try_end),
-            (try_end),
         (try_end),
-    (try_end),
-]),
+    ]),
+
 ##this code changes the skin of armors according to the skin of the troop
 ("init_roman_slinger", [
     (store_trigger_param_1, ":agent"),
@@ -71564,6 +71702,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("init_desert_tunic", [
     (store_trigger_param_1, ":agent"),
     (store_trigger_param_2, ":troop"),
@@ -71695,6 +71834,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("init_pants_long", [
     (store_trigger_param_1, ":agent"),
     (store_trigger_param_2, ":troop"),
@@ -71826,588 +71966,594 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("init_pants_long_german",
-[(store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
+    [(store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
 
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
+        (assign, ":is_in_character_screen", 0),
         (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
-        (try_end),
-        (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
-        #(neg|is_presentation_active, "prsnt_item_selection"),
-
-        (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
         (try_end),
         (try_begin),
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
+
+        (try_begin),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
             (try_begin),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 13),
-                (eq, reg35, 14),
-                (cur_item_add_mesh, "str_body_upper_african"),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
+            (else_try),
+                (str_store_troop_face_keys, s70, ":troop"),
+            (try_end),
+            (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+            (else_try),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
                 (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_african"),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 13),
+                    (eq, reg35, 14),
+                    (cur_item_add_mesh, "str_body_upper_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_african"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, reg35, 8),
+                    (this_or_next|eq, reg35, 9),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 11),
+                    (cur_item_add_mesh, "str_body_upper_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_black3"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_body_upper"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar"),
+                    (try_end),
                 (try_end),
             (else_try),
-                (this_or_next|eq, reg35, 8),
-                (this_or_next|eq, reg35, 9),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 11),
-                (cur_item_add_mesh, "str_body_upper_black3"),
                 (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_black3"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_body_upper"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar"),
+                    (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
+                    (cur_item_add_mesh, "str_body_upper_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_african"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, ":race", tf_male_eastern),
+                    (this_or_next|eq, reg35, 13),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 11),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 6),
+                    (cur_item_add_mesh, "str_body_upper_rugged"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_rugged"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, reg35, 20),
+                    (this_or_next|eq, reg35, 21),
+                    (this_or_next|eq, reg35, 26),
+                    (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
+                    (this_or_next|eq, reg35, 15),
+                    (eq, reg35, 16),
+                    (cur_item_add_mesh, "str_body_upper_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_black3"),
+                    (try_end),
+                (else_try),
+                    (eq, reg35, 5),
+                    (cur_item_add_mesh, "str_body_upper_miadage2"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar_midage2"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_body_upper"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_short_bar"),
+                    (try_end),
                 (try_end),
             (try_end),
-        (else_try),
-            (try_begin),
-                (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
-                (cur_item_add_mesh, "str_body_upper_african"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_african"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, ":race", tf_male_eastern),
-                (this_or_next|eq, reg35, 13),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 11),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 6),
-                (cur_item_add_mesh, "str_body_upper_rugged"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_rugged"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, reg35, 20),
-                (this_or_next|eq, reg35, 21),
-                (this_or_next|eq, reg35, 26),
-                (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
-                (this_or_next|eq, reg35, 15),
-                (eq, reg35, 16),
-                (cur_item_add_mesh, "str_body_upper_black3"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_black3"),
-                (try_end),
-            (else_try),
-                (eq, reg35, 5),
-                (cur_item_add_mesh, "str_body_upper_miadage2"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar_midage2"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_body_upper"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_short_bar"),
-                (try_end),
-            (try_end),
         (try_end),
-    (try_end),
-]),
+    ]),
+
 ##this code changes the skin of armors according to the skin of the troop
 ("init_eastern_troop",
-[(store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
-
+    [(store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
+        (assign, ":is_in_character_screen", 0),
         (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
-        (try_end),
-        (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
-        #(neg|is_presentation_active, "prsnt_item_selection"),
-
-        (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
         (try_end),
         (try_begin),
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
-            (gt, ":has_foot", -1),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
+
+        (try_begin),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
+
             (try_begin),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 13),
-                (eq, reg35, 14),
-                (cur_item_add_mesh, "str_boots_short_bar_african"),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
             (else_try),
-                (this_or_next|eq, reg35, 8),
-                (this_or_next|eq, reg35, 9),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 11),
-                (cur_item_add_mesh, "str_boots_short_bar_black3"),
-            (else_try),
-                (cur_item_add_mesh, "str_boots_short_bar"),
+                (str_store_troop_face_keys, s70, ":troop"),
             (try_end),
-        (else_try),
-            (gt, ":has_foot", -1),
+            (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+
             (try_begin),
-                (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
-                (cur_item_add_mesh, "str_boots_short_bar_african"),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
             (else_try),
-                (this_or_next|eq, ":race", tf_male_eastern),
-                (this_or_next|eq, reg35, 13),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 11),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 6),
-                (cur_item_add_mesh, "str_boots_short_bar_rugged"),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+                (gt, ":has_foot", -1),
+                (try_begin),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 13),
+                    (eq, reg35, 14),
+                    (cur_item_add_mesh, "str_boots_short_bar_african"),
+                (else_try),
+                    (this_or_next|eq, reg35, 8),
+                    (this_or_next|eq, reg35, 9),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 11),
+                    (cur_item_add_mesh, "str_boots_short_bar_black3"),
+                (else_try),
+                    (cur_item_add_mesh, "str_boots_short_bar"),
+                (try_end),
             (else_try),
-                (this_or_next|eq, reg35, 20),
-                (this_or_next|eq, reg35, 21),
-                (this_or_next|eq, reg35, 26),
-                (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
-                (this_or_next|eq, reg35, 15),
-                (eq, reg35, 16),
-                (cur_item_add_mesh, "str_boots_short_bar_black3"),
-            (else_try),
-                (eq, reg35, 5),
-                (cur_item_add_mesh, "str_boots_short_bar_midage2"),
-            (else_try),
-                (cur_item_add_mesh, "str_boots_short_bar"),
+                (gt, ":has_foot", -1),
+                (try_begin),
+                    (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
+                    (cur_item_add_mesh, "str_boots_short_bar_african"),
+                (else_try),
+                    (this_or_next|eq, ":race", tf_male_eastern),
+                    (this_or_next|eq, reg35, 13),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 11),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 6),
+                    (cur_item_add_mesh, "str_boots_short_bar_rugged"),
+                (else_try),
+                    (this_or_next|eq, reg35, 20),
+                    (this_or_next|eq, reg35, 21),
+                    (this_or_next|eq, reg35, 26),
+                    (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
+                    (this_or_next|eq, reg35, 15),
+                    (eq, reg35, 16),
+                    (cur_item_add_mesh, "str_boots_short_bar_black3"),
+                (else_try),
+                    (eq, reg35, 5),
+                    (cur_item_add_mesh, "str_boots_short_bar_midage2"),
+                (else_try),
+                    (cur_item_add_mesh, "str_boots_short_bar"),
+                (try_end),
             (try_end),
         (try_end),
-    (try_end),
-]),
+    ]),
+
 ##this code changes the skin of armors according to the skin of the troop
 ("init_eastern_troop_2",
-[(store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
+    [(store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
+        (assign, ":is_in_character_screen", 0),
         (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
         (try_end),
-        (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
-        #(neg|is_presentation_active, "prsnt_item_selection"),
+        (try_begin),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
 
         (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
+            (else_try),
+                (str_store_troop_face_keys, s70, ":troop"),
+            (try_end),
+            (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+            (else_try),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (gt, ":has_foot", -1),
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+                (try_begin),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 13),
+                    (eq, reg35, 14),
+                    (cur_item_add_mesh, "str_boots_bar_african"),
+                (else_try),
+                    (this_or_next|eq, reg35, 8),
+                    (this_or_next|eq, reg35, 9),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 11),
+                    (cur_item_add_mesh, "str_boots_bar_black3"),
+                (else_try),
+                    (cur_item_add_mesh, "str_boots_bar"),
+                (try_end),
+            (else_try),
+                (gt, ":has_foot", -1),
+                (try_begin),
+                    (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
+                    (cur_item_add_mesh, "str_boots_bar_african"),
+                (else_try),
+                    (this_or_next|eq, ":race", tf_male_eastern),
+                    (this_or_next|eq, reg35, 13),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 11),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 6),
+                    (cur_item_add_mesh, "str_boots_bar_rugged"),
+                (else_try),
+                    (this_or_next|eq, reg35, 20),
+                    (this_or_next|eq, reg35, 21),
+                    (this_or_next|eq, reg35, 26),
+                    (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
+                    (this_or_next|eq, reg35, 15),
+                    (eq, reg35, 16),
+                    (cur_item_add_mesh, "str_boots_bar_black3"),
+                (else_try),
+                    (eq, reg35, 5),
+                    (cur_item_add_mesh, "str_boots_bar_midage2"),
+                (else_try),
+                    (cur_item_add_mesh, "str_boots_bar"),
+                (try_end),
+            (else_try),
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+                (try_begin),
+                    (eq, reg35, 4),
+                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                (else_try),
+                    (this_or_next|eq, reg35, 3),
+                    (eq, reg35, 10),
+                    (cur_item_add_mesh, "str_leg_no_boots_rugged"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots"),
+                (try_end),
+            (else_try),
+                (try_begin),
+                    (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
+                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                (else_try),
+                    (this_or_next|eq, reg35, 20),
+                    (this_or_next|eq, reg35, 21),
+                    (this_or_next|eq, reg35, 26),
+                    (this_or_next|eq, ":race", tf_male_eastern),
+                    (this_or_next|eq, reg35, 13),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 11),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 6),
+                    (cur_item_add_mesh, "str_leg_no_boots_rugged"),
+                (else_try),
+                    (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
+                    (this_or_next|eq, reg35, 15),
+                    (eq, reg35, 16),
+                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                (else_try),
+                    (eq, reg35, 5),
+                    (cur_item_add_mesh, "str_leg_no_boots_midage2"),
+                (else_try),
+                    (cur_item_add_mesh, "str_leg_no_boots"),
+                (try_end),
+            (try_end),
         (try_end),
-        (try_begin),
-            (gt, ":has_foot", -1),
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
-            (try_begin),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 13),
-                (eq, reg35, 14),
-                (cur_item_add_mesh, "str_boots_bar_african"),
-            (else_try),
-                (this_or_next|eq, reg35, 8),
-                (this_or_next|eq, reg35, 9),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 11),
-                (cur_item_add_mesh, "str_boots_bar_black3"),
-            (else_try),
-                (cur_item_add_mesh, "str_boots_bar"),
-            (try_end),
-        (else_try),
-            (gt, ":has_foot", -1),
-            (try_begin),
-                (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
-                (cur_item_add_mesh, "str_boots_bar_african"),
-            (else_try),
-                (this_or_next|eq, ":race", tf_male_eastern),
-                (this_or_next|eq, reg35, 13),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 11),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 6),
-                (cur_item_add_mesh, "str_boots_bar_rugged"),
-            (else_try),
-                (this_or_next|eq, reg35, 20),
-                (this_or_next|eq, reg35, 21),
-                (this_or_next|eq, reg35, 26),
-                (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
-                (this_or_next|eq, reg35, 15),
-                (eq, reg35, 16),
-                (cur_item_add_mesh, "str_boots_bar_black3"),
-            (else_try),
-                (eq, reg35, 5),
-                (cur_item_add_mesh, "str_boots_bar_midage2"),
-            (else_try),
-                (cur_item_add_mesh, "str_boots_bar"),
-            (try_end),
-        (else_try),
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
-            (try_begin),
-                (eq, reg35, 4),
-                (cur_item_add_mesh, "str_leg_no_boots_african"),
-            (else_try),
-                (this_or_next|eq, reg35, 3),
-                (eq, reg35, 10),
-                (cur_item_add_mesh, "str_leg_no_boots_rugged"),
-            (else_try),
-                (cur_item_add_mesh, "str_leg_no_boots"),
-            (try_end),
-        (else_try),
-            (try_begin),
-                (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
-                (cur_item_add_mesh, "str_leg_no_boots_african"),
-            (else_try),
-                (this_or_next|eq, reg35, 20),
-                (this_or_next|eq, reg35, 21),
-                (this_or_next|eq, reg35, 26),
-                (this_or_next|eq, ":race", tf_male_eastern),
-                (this_or_next|eq, reg35, 13),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 11),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 6),
-                (cur_item_add_mesh, "str_leg_no_boots_rugged"),
-            (else_try),
-                (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
-                (this_or_next|eq, reg35, 15),
-                (eq, reg35, 16),
-                (cur_item_add_mesh, "str_leg_no_boots_black3"),
-            (else_try),
-                (eq, reg35, 5),
-                (cur_item_add_mesh, "str_leg_no_boots_midage2"),
-            (else_try),
-                (cur_item_add_mesh, "str_leg_no_boots"),
-            (try_end),
-        (try_end),
-    (try_end),
-]),
+    ]),
+
 ##this code changes the skin of armors according to the skin of the troop
 ("init_roman_simple",
-[
-    (store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
+    [
+        (store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
+        (assign, ":is_in_character_screen", 0),
         (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
         (try_end),
-        (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
-        #(neg|is_presentation_active, "prsnt_item_selection"),
+        (try_begin),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
 
         (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
-        (try_end),
-        (try_begin),
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
             (try_begin),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 13),
-                (eq, reg35, 14),
-                (cur_item_add_mesh, "str_arms_bare_african"),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
+            (else_try),
+                (str_store_troop_face_keys, s70, ":troop"),
+            (try_end),
+            (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+            (else_try),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
                 (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_african"),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 13),
+                    (eq, reg35, 14),
+                    (cur_item_add_mesh, "str_arms_bare_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_african"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (try_end),
                 (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (this_or_next|eq, reg35, 8),
+                    (this_or_next|eq, reg35, 9),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 11),
+                    (cur_item_add_mesh, "str_arms_bare_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_black3"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_arms_bare"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots"),
+                    (try_end),
                 (try_end),
             (else_try),
-                (this_or_next|eq, reg35, 8),
-                (this_or_next|eq, reg35, 9),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 11),
-                (cur_item_add_mesh, "str_arms_bare_black3"),
                 (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_black3"),
+                    (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
+                    (cur_item_add_mesh, "str_arms_bare_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_african"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (try_end),
                 (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_arms_bare"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar"),
+                    (this_or_next|eq, ":race", tf_male_eastern),
+                    (this_or_next|eq, reg35, 13),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 11),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 6),
+                    (cur_item_add_mesh, "str_arms_bare_rugged"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_rugged"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_rugged"),
+                    (try_end),
                 (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots"),
+                    (this_or_next|eq, reg35, 20),
+                    (this_or_next|eq, reg35, 21),
+                    (this_or_next|eq, reg35, 26),
+                    (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
+                    (this_or_next|eq, reg35, 15),
+                    (eq, reg35, 16),
+                    (cur_item_add_mesh, "str_arms_bare_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_black3"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                    (try_end),
+                (else_try),
+                    (eq, reg35, 5),
+                    (cur_item_add_mesh, "str_arms_bare_midage2"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_midage2"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_midage2"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_arms_bare"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots"),
+                    (try_end),
                 (try_end),
             (try_end),
-        (else_try),
-            (try_begin),
-                (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
-                (cur_item_add_mesh, "str_arms_bare_african"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_african"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_african"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, ":race", tf_male_eastern),
-                (this_or_next|eq, reg35, 13),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 11),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 6),
-                (cur_item_add_mesh, "str_arms_bare_rugged"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_rugged"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_rugged"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, reg35, 20),
-                (this_or_next|eq, reg35, 21),
-                (this_or_next|eq, reg35, 26),
-                (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
-                (this_or_next|eq, reg35, 15),
-                (eq, reg35, 16),
-                (cur_item_add_mesh, "str_arms_bare_black3"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_black3"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
-                (try_end),
-            (else_try),
-                (eq, reg35, 5),
-                (cur_item_add_mesh, "str_arms_bare_midage2"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_midage2"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_midage2"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_arms_bare"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots"),
-                (try_end),
-            (try_end),
         (try_end),
-    (try_end),
-]),
+    ]),
+
 ("init_nubian_light",
-[
-    (store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
+    [
+        (store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
+        (assign, ":is_in_character_screen", 0),
         (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
         (try_end),
-        (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
-        #(neg|is_presentation_active, "prsnt_item_selection"),
+        (try_begin),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
 
         (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
-        (try_end),
-        (try_begin),
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
             (try_begin),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 13),
-                (eq, reg35, 14),
-                (cur_item_add_mesh, "str_nubian_armor_body_1_african"),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
+            (else_try),
+                (str_store_troop_face_keys, s70, ":troop"),
+            (try_end),
+            (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+            (else_try),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
                 (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_african"),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 13),
+                    (eq, reg35, 14),
+                    (cur_item_add_mesh, "str_nubian_armor_body_1_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_african"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (try_end),
                 (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (this_or_next|eq, reg35, 8),
+                    (this_or_next|eq, reg35, 9),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 11),
+                    (cur_item_add_mesh, "str_nubian_armor_body_1_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_black3"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_nubian_armor_body_1"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots"),
+                    (try_end),
                 (try_end),
             (else_try),
-                (this_or_next|eq, reg35, 8),
-                (this_or_next|eq, reg35, 9),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 11),
-                (cur_item_add_mesh, "str_nubian_armor_body_1_black3"),
                 (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_black3"),
+                    (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
+                    (cur_item_add_mesh, "str_nubian_armor_body_1_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_african"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (try_end),
                 (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_nubian_armor_body_1"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar"),
+                    (this_or_next|eq, ":race", tf_male_eastern),
+                    (this_or_next|eq, reg35, 13),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 11),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 6),
+                    (cur_item_add_mesh, "str_nubian_armor_body_1_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_rugged"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_rugged"),
+                    (try_end),
                 (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots"),
+                    (this_or_next|eq, reg35, 20),
+                    (this_or_next|eq, reg35, 21),
+                    (this_or_next|eq, reg35, 26),
+                    (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
+                    (this_or_next|eq, reg35, 15),
+                    (eq, reg35, 16),
+                    (cur_item_add_mesh, "str_nubian_armor_body_1_rugged"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_black3"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                    (try_end),
+                (else_try),
+                    (eq, reg35, 5),
+                    (cur_item_add_mesh, "str_nubian_armor_body_1_midage2"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_midage2"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_midage2"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_nubian_armor_body_1"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots"),
+                    (try_end),
                 (try_end),
             (try_end),
-        (else_try),
-            (try_begin),
-                (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
-                (cur_item_add_mesh, "str_nubian_armor_body_1_african"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_african"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_african"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, ":race", tf_male_eastern),
-                (this_or_next|eq, reg35, 13),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 11),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 6),
-                (cur_item_add_mesh, "str_nubian_armor_body_1_black3"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_rugged"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_rugged"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, reg35, 20),
-                (this_or_next|eq, reg35, 21),
-                (this_or_next|eq, reg35, 26),
-                (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
-                (this_or_next|eq, reg35, 15),
-                (eq, reg35, 16),
-                (cur_item_add_mesh, "str_nubian_armor_body_1_rugged"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_black3"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
-                (try_end),
-            (else_try),
-                (eq, reg35, 5),
-                (cur_item_add_mesh, "str_nubian_armor_body_1_midage2"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_midage2"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_midage2"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_nubian_armor_body_1"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots"),
-                (try_end),
-            (try_end),
         (try_end),
-    (try_end),
-]),
+    ]),
+
 ##this code changes the skin of armors according to the skin of the troop
 ("init_roman_poor", [
     (store_trigger_param_1, ":agent"),
@@ -72551,282 +72697,284 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ##this code changes the skin of armors according to the skin of the troop
 ("init_armor_merc",
-[(store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
+    [(store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
+        (assign, ":is_in_character_screen", 0),
         (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
-        (try_end),
-        (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
-        #(neg|is_presentation_active, "prsnt_item_selection"),
-
-        (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
         (try_end),
         (try_begin),
-            (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
+
+        (try_begin),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
             (try_begin),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 13),
-                (eq, reg35, 14),
-                (cur_item_add_mesh, "str_arms_bare_african"),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
+            (else_try),
+                (str_store_troop_face_keys, s70, ":troop"),
+            (try_end),
+            (face_keys_get_face_texture, reg35, s70), (troop_get_type, ":race", ":troop"),
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+            (else_try),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (call_script, "script_cf_dplmc_troop_is_female", ":troop"),
+                (try_begin),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 13),
+                    (eq, reg35, 14),
+                    (cur_item_add_mesh, "str_arms_bare_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_african"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, reg35, 8),
+                    (this_or_next|eq, reg35, 9),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 11),
+                    (cur_item_add_mesh, "str_arms_bare_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_black3"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_arms_bare"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots"),
+                    (try_end),
+                (try_end),
+            (else_try),
+                (try_begin),
+                    (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
+                    (cur_item_add_mesh, "str_arms_bare_african"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_african"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, ":race", tf_male_eastern),
+                    (this_or_next|eq, reg35, 13),
+                    (this_or_next|eq, reg35, 12),
+                    (this_or_next|eq, reg35, 11),
+                    (this_or_next|eq, reg35, 10),
+                    (eq, reg35, 6),
+                    (cur_item_add_mesh, "str_arms_bare_rugged"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_rugged"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_rugged"),
+                    (try_end),
+                (else_try),
+                    (this_or_next|eq, reg35, 20),
+                    (this_or_next|eq, reg35, 21),
+                    (this_or_next|eq, reg35, 26),
+                    (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
+                    (this_or_next|eq, reg35, 15),
+                    (eq, reg35, 16),
+                    (cur_item_add_mesh, "str_arms_bare_black3"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_black3"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                    (try_end),
+                (else_try),
+                    (eq, reg35, 5),
+                    (cur_item_add_mesh, "str_arms_bare_midage2"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar_midage2"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots_midage2"),
+                    (try_end),
+                (else_try),
+                    (cur_item_add_mesh, "str_arms_bare"),
+                    (try_begin),
+                        (gt, ":has_foot", -1),
+                        (cur_item_add_mesh, "str_boots_bar"),
+                    (else_try),
+                        (cur_item_add_mesh, "str_leg_no_boots"),
+                    (try_end),
+                (try_end),
+            (try_end),
+        (try_end),
+    ]),
+
+##this code changes the skin of armors according to the skin of the troop
+("init_dress_arms",
+    [
+        (store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
+        (assign, ":is_in_character_screen", 0),
+        (try_begin),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
+        (try_end),
+        (try_begin),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
+
+        (try_begin),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
+
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+            (else_try),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
+            (else_try),
+                (str_store_troop_face_keys, s70, ":troop"),
+            (try_end),
+            (face_keys_get_face_texture, reg35, s70),
+            (try_begin),
+                (this_or_next|eq, reg35, 8),
+                (this_or_next|eq, reg35, 9),
+                (this_or_next|eq, reg35, 10),
+                (eq, reg35, 11),
+                (cur_item_add_mesh, "str_woman_dress_arms_brown"),
                 (try_begin),
                     (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_african"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_african"),
+                    (cur_item_add_mesh, "str_woman_dress_foot_brown"),
+                (try_end),
+            (else_try),
+                (eq, reg35, 12),
+                (cur_item_add_mesh, "str_woman_dress_arms_black"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_woman_dress_foot_black"),
+                (try_end),
+            (else_try),
+                (this_or_next|eq, reg35, 13),
+                (eq, reg35, 14),
+                (cur_item_add_mesh, "str_woman_dress_arms_very_black"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_woman_dress_foot_very_black"),
+                (try_end),
+            (else_try),
+                (cur_item_add_mesh, "str_woman_dress_arms"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_boots_short_bar"),
+                (try_end),
+            (try_end),
+        (try_end),
+    ]),
+
+("init_dress_arms_sarmatian",
+    [
+        (store_trigger_param_1, ":agent"),
+        (store_trigger_param_2, ":troop"),
+        (assign, ":is_in_character_screen", 0),
+        (try_begin),
+            (eq, ":agent", -1),
+            (eq, ":troop", 0),
+            (eq, "$character_sheet_is_active", 2),
+            (eq, "$tableau_active", 2),
+            (assign, ":is_in_character_screen", 1),
+            (assign, "$character_sheet_is_active", 0),
+        (try_end),
+        (try_begin),
+            (eq, "$character_sheet_is_active", 1),
+            (assign, "$character_sheet_is_active", 2),
+        (try_end),
+
+        (try_begin),
+            (this_or_next|agent_is_active, ":agent"),
+            (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
+            (assign, "$tableau_active", 2),
+
+            #(neg|is_presentation_active, "prsnt_item_selection"),
+
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
+            (else_try),
+                (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
+            (try_end),
+            (try_begin),
+                (agent_is_active, ":agent"),
+                (str_store_agent_face_keys, s70, ":agent"),
+            (else_try),
+                (str_store_troop_face_keys, s70, ":troop"),
+            (try_end),
+            (face_keys_get_face_texture, reg35, s70),
+            (try_begin),
+                (eq, reg35, 12),
+                (cur_item_add_mesh, "str_woman_dress_arms_sarmatian_black"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_woman_dress_foot_black"),
+                (try_end),
+            (else_try),
+                (this_or_next|eq, reg35, 13),
+                (eq, reg35, 14),
+                (cur_item_add_mesh, "str_woman_dress_arms_sarmatian_very_black"),
+                (try_begin),
+                    (gt, ":has_foot", -1),
+                    (cur_item_add_mesh, "str_woman_dress_foot_very_black"),
                 (try_end),
             (else_try),
                 (this_or_next|eq, reg35, 8),
                 (this_or_next|eq, reg35, 9),
                 (this_or_next|eq, reg35, 10),
                 (eq, reg35, 11),
-                (cur_item_add_mesh, "str_arms_bare_black3"),
+                (cur_item_add_mesh, "str_woman_dress_arms_sarmatian_brown"),
                 (try_begin),
                     (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_black3"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
+                    (cur_item_add_mesh, "str_woman_dress_foot_brown"),
                 (try_end),
             (else_try),
-                (cur_item_add_mesh, "str_arms_bare"),
+                (cur_item_add_mesh, "str_woman_dress_arms_sarmatian"),
                 (try_begin),
                     (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots"),
-                (try_end),
-            (try_end),
-        (else_try),
-            (try_begin),
-                (this_or_next|eq, ":race", tf_male_black), (eq, reg35, 7),
-                (cur_item_add_mesh, "str_arms_bare_african"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_african"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_african"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, ":race", tf_male_eastern),
-                (this_or_next|eq, reg35, 13),
-                (this_or_next|eq, reg35, 12),
-                (this_or_next|eq, reg35, 11),
-                (this_or_next|eq, reg35, 10),
-                (eq, reg35, 6),
-                (cur_item_add_mesh, "str_arms_bare_rugged"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_rugged"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_rugged"),
-                (try_end),
-            (else_try),
-                (this_or_next|eq, reg35, 20),
-                (this_or_next|eq, reg35, 21),
-                (this_or_next|eq, reg35, 26),
-                (this_or_next|eq, reg35, 14), (this_or_next|eq, ":race", tf_male_north_african),
-                (this_or_next|eq, reg35, 15),
-                (eq, reg35, 16),
-                (cur_item_add_mesh, "str_arms_bare_black3"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_black3"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_black3"),
-                (try_end),
-            (else_try),
-                (eq, reg35, 5),
-                (cur_item_add_mesh, "str_arms_bare_midage2"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar_midage2"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots_midage2"),
-                (try_end),
-            (else_try),
-                (cur_item_add_mesh, "str_arms_bare"),
-                (try_begin),
-                    (gt, ":has_foot", -1),
-                    (cur_item_add_mesh, "str_boots_bar"),
-                (else_try),
-                    (cur_item_add_mesh, "str_leg_no_boots"),
+                    (cur_item_add_mesh, "str_boots_short_bar"),
                 (try_end),
             (try_end),
         (try_end),
-    (try_end),
-]),
-##this code changes the skin of armors according to the skin of the troop
-("init_dress_arms",
-[
-    (store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
-
-        #(neg|is_presentation_active, "prsnt_item_selection"),
-
-        (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
-        (try_end),
-        (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
-        (try_end),
-        (face_keys_get_face_texture, reg35, s70),
-        (try_begin),
-            (this_or_next|eq, reg35, 8),
-            (this_or_next|eq, reg35, 9),
-            (this_or_next|eq, reg35, 10),
-            (eq, reg35, 11),
-            (cur_item_add_mesh, "str_woman_dress_arms_brown"),
-            (try_begin),
-                (gt, ":has_foot", -1),
-                (cur_item_add_mesh, "str_woman_dress_foot_brown"),
-            (try_end),
-        (else_try),
-            (eq, reg35, 12),
-            (cur_item_add_mesh, "str_woman_dress_arms_black"),
-            (try_begin),
-                (gt, ":has_foot", -1),
-                (cur_item_add_mesh, "str_woman_dress_foot_black"),
-            (try_end),
-        (else_try),
-            (this_or_next|eq, reg35, 13),
-            (eq, reg35, 14),
-            (cur_item_add_mesh, "str_woman_dress_arms_very_black"),
-            (try_begin),
-                (gt, ":has_foot", -1),
-                (cur_item_add_mesh, "str_woman_dress_foot_very_black"),
-            (try_end),
-        (else_try),
-            (cur_item_add_mesh, "str_woman_dress_arms"),
-            (try_begin),
-                (gt, ":has_foot", -1),
-                (cur_item_add_mesh, "str_boots_short_bar"),
-            (try_end),
-        (try_end),
-    (try_end),
-]),
-
-("init_dress_arms_sarmatian",
-[
-    (store_trigger_param_1, ":agent"),
-    (store_trigger_param_2, ":troop"),
-    (assign, ":is_in_character_screen", 0),
-    (try_begin),
-        (eq, ":agent", -1),
-        (eq, ":troop", 0),
-        (eq, "$character_sheet_is_active", 2),
-        (eq, "$tableau_active", 2),
-        (assign, ":is_in_character_screen", 1),
-        (assign, "$character_sheet_is_active", 0),
-    (try_end),
-    (try_begin),
-        (eq, "$character_sheet_is_active", 1),
-        (assign, "$character_sheet_is_active", 2),
-    (try_end),
-
-    (try_begin),
-        (this_or_next|agent_is_active, ":agent"),
-        (this_or_next|eq, "$tableau_active", 1), (eq, ":is_in_character_screen", 1),
-        (assign, "$tableau_active", 2),
-
-        #(neg|is_presentation_active, "prsnt_item_selection"),
-
-        (try_begin),
-            (agent_is_active, ":agent"),
-            (agent_get_item_slot, ":has_foot", ":agent", ek_foot),
-        (else_try),
-            (troop_get_inventory_slot, ":has_foot", ":troop", ek_foot),
-        (try_end),
-        (try_begin),
-            (agent_is_active, ":agent"),
-            (str_store_agent_face_keys, s70, ":agent"),
-        (else_try),
-            (str_store_troop_face_keys, s70, ":troop"),
-        (try_end),
-        (face_keys_get_face_texture, reg35, s70),
-        (try_begin),
-            (eq, reg35, 12),
-            (cur_item_add_mesh, "str_woman_dress_arms_sarmatian_black"),
-            (try_begin),
-                (gt, ":has_foot", -1),
-                (cur_item_add_mesh, "str_woman_dress_foot_black"),
-            (try_end),
-        (else_try),
-            (this_or_next|eq, reg35, 13),
-            (eq, reg35, 14),
-            (cur_item_add_mesh, "str_woman_dress_arms_sarmatian_very_black"),
-            (try_begin),
-                (gt, ":has_foot", -1),
-                (cur_item_add_mesh, "str_woman_dress_foot_very_black"),
-            (try_end),
-        (else_try),
-            (this_or_next|eq, reg35, 8),
-            (this_or_next|eq, reg35, 9),
-            (this_or_next|eq, reg35, 10),
-            (eq, reg35, 11),
-            (cur_item_add_mesh, "str_woman_dress_arms_sarmatian_brown"),
-            (try_begin),
-                (gt, ":has_foot", -1),
-                (cur_item_add_mesh, "str_woman_dress_foot_brown"),
-            (try_end),
-        (else_try),
-            (cur_item_add_mesh, "str_woman_dress_arms_sarmatian"),
-            (try_begin),
-                (gt, ":has_foot", -1),
-                (cur_item_add_mesh, "str_boots_short_bar"),
-            (try_end),
-        (try_end),
-    (try_end),
-]),
+    ]),
 
 ("init_dress_arms2_long_legs", [
     (store_trigger_param_1, ":agent"),
@@ -73188,6 +73336,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ##this code changes the skin of armors according to the skin of the troop
 ("init_dress_no_arms", [
     (store_trigger_param_1, ":agent"),
@@ -73246,6 +73395,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ("init_dress_new", [
     (store_trigger_param_1, ":agent"),
     (store_trigger_param_2, ":troop"),
@@ -73383,6 +73533,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ###END##############END##############END##############END##############END###########
 ###########
 #spawn spectators in Roman arenas
@@ -74092,6 +74243,7 @@ scripts = scripts_hardcoded + [
     (this_or_next|eq, ":troop", "trp_judean_light_spearman"),
     (eq, ":troop", "trp_judean_light_clubman"),
 ]),
+
 ##OLYMPIA SCRIPTS
 #games over without player
 ("games_over", [
@@ -74174,6 +74326,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":victor"),
 ]),
+
 #OLYMPIA SCRIPTS END
 #script_view_party_members:
 #input: party id
@@ -74388,6 +74541,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_agent_run_away
 #idea is to let agents flee towards their reinforcement point
 ("agent_run_away", [
@@ -74636,6 +74790,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "$g_talk_troop", slot_troop_refused, 1),
     (call_script, "script_dplmc_store_troop_is_female", "$g_talk_troop"),
 ]),
+
 # script_cf_comment_on_clothing_lord
 # having lords and ladies comment on player equipment
 ("cf_comment_on_clothing_lord", [
@@ -74783,6 +74938,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "$g_talk_troop", slot_troop_refused, 1),
     (call_script, "script_dplmc_store_troop_is_female", "$g_talk_troop"),
 ]),
+
 #script_cf_comment_on_piety
 ("cf_comment_on_piety", [
     (eq, "$g_talk_troop_faction", "$players_kingdom"),
@@ -76048,6 +76204,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 ###new goverment system end #################
 
 ("legion_hq_set_banner", [
@@ -76085,6 +76242,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":indx_c"),
 ]),
+
 #Arris
 # Used in world map presentation.
 # Searches trp_temp_array_b, returns indexes of lords that match search criteria in trp_temp_array_c, number of indexes in reg0.
@@ -76105,6 +76263,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":indx_c"),
 ]),
+
 # Arris
 # Auxilliary script for world map presentation. Sets visibility of some controls
 ("toggle_controls_worldmap", [
@@ -76142,6 +76301,7 @@ scripts = scripts_hardcoded + [
         (overlay_set_display, "$factions", ":toggle"),
     (try_end),
 ]),
+
 ###dynamical world map to select fiefs END   ####################################################################
 #####################################################################################
 ("cf_can_have_earthquake", [
@@ -80557,6 +80717,7 @@ scripts = scripts_hardcoded + [
         (class_set_name, 8, "@Fourth Support Archers"),
     (try_end),
 ]),
+
 ##END RENAME CLASS/DIVISION NAMES
 #script_add_to_faction_treasury
 ("add_to_faction_treasury", [
@@ -81231,6 +81392,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (eq, ":continue", 1),
 ]),
+
 # script_spawn_companion
 ("spawn_companion", [
     (store_script_param, ":town", 1),
@@ -81460,6 +81622,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":number_of_wars"),
 ]),
+
 #script_store_number_of_wars
 ("personality_modifier", [
     (store_script_param, ":troop_no", 1),
@@ -81488,6 +81651,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, 115),
     (try_end),
 ]),
+
 #script_set_conversation_troop
 # reason for this to be necessary is that for |other(trp_id) to work max troop-id shouldnt be higher than 2047, but we have some heros out of this range
 ("set_conversation_troop", [
@@ -81595,6 +81759,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_print_cognomen_to_s1
 ("print_cognomen_to_s1", [
     (str_clear, s1),
@@ -82645,6 +82810,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s0, "@{s0}^Additional tax collectors to fight tax fraud, with a salary of {reg1} denarii."),
     (try_end),
 ]),
+
 #script_calculate_bureaucratic_costs
 ("calculate_bureaucratic_costs", [
     (store_script_param, ":town", 1),
@@ -82691,6 +82857,7 @@ scripts = scripts_hardcoded + [
     (assign, reg0, ":cost_for_admin"),
     (assign, reg1, ":cost_for_edicts"),
 ]),
+
 #script_calculate_edict_tax
 ("calculate_edict_tax", [
     (store_script_param, ":town", 1),
@@ -82710,6 +82877,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":tax_edicts"),
 ]),
+
 #script_describe_emperor_report_income_to_s2
 ("describe_emperor_report_income_to_s2", [
     (str_clear, s2),
@@ -82724,6 +82892,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (str_store_string, s2, "@{s2}^^Additionally, the Emperor can take or donate funds into the treasury as he likes. This is summarized by the 'Imperial grants' row in the imperial budget report."),
 ]),
+
 #script_describe_emperor_report_spending_to_s2
 ("describe_emperor_report_spending_to_s2", [
     (str_clear, s2),
@@ -82737,6 +82906,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s2, "@{s2}^{s0}:  {s1}"),
     (try_end),
 ]),
+
 #script_make_sacrifice
 ("make_sacrifice", [
     (store_script_param, ":amount", 1),
@@ -82866,6 +83036,7 @@ scripts = scripts_hardcoded + [
         (call_script, "script_change_troop_renown", "trp_player", -25),
     (try_end),
 ]),
+
 #script_add_piety
 ("add_piety", [
     (store_script_param, ":amount", 1),
@@ -82910,6 +83081,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_get_piety_impact
 # reg56 -> ":renown_loose"),
 # reg57 -> ":relation_lose"),
@@ -82965,6 +83137,7 @@ scripts = scripts_hardcoded + [
     (assign, reg56, ":renown_loose"),
     (assign, reg57, ":relation_lose"),
 ]),
+
 # script_add_to_weekly_income
 ("add_to_weekly_income", [
     (store_script_param, ":amount", 1),
@@ -82975,6 +83148,7 @@ scripts = scripts_hardcoded + [
     (assign, reg51, ":weekly_income"),
     (display_message, "@{reg50} added to weekly income. Total weekly income: {reg51}"),
 ]),
+
 # script_get_sacrifice_value
 # this script calculates player wealth by also taking into account weekly income
 ("get_sacrifice_value", [
@@ -82995,6 +83169,7 @@ scripts = scripts_hardcoded + [
     (call_script, "script_round_value", reg0),
     # (display_message, "@{reg0} denarii sacrifice value"),
 ]),
+
 # script_execude_debug_message
 ("execude_debug_message", [
     # (try_begin),
@@ -83006,6 +83181,7 @@ scripts = scripts_hardcoded + [
     #     (set_show_messages, 1),
     # (try_end),
 ]),
+
 # script_calculate_imperial_corruption
 ("calculate_imperial_corruption", [
     (store_script_param, ":faction", 1),
@@ -83122,6 +83298,7 @@ scripts = scripts_hardcoded + [
     (assign, "$background_answer_2", cb2_thin),
     (assign, "$background_answer_3", cb3_normal),
 ]),
+
 # script_mcc_end_presentation_begin_game
 # Establishes the default character creation settings to use upon initializing the presentation or using the default button option.
 # Input: none
@@ -83136,6 +83313,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (call_script, "script_mcc_generate_skill_set", equip_the_player),
 ]),
+
 # script_mcc_add_skill_display
 # Creates a new display for each skill added and keeps them in order.
 # Input: none
@@ -84561,6 +84739,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_annex_faction
 # annexes an entire faction
 ("cf_annex_faction", [
@@ -84773,6 +84952,7 @@ scripts = scripts_hardcoded + [
 
     (call_script, "script_update_all_notes"),
 ]),
+
 # script_end_civil_war
 ("end_civil_war", [
     (store_script_param, ":winner_faction", 1),
@@ -85173,6 +85353,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s12, ":name"),
     (try_end),
 ]),
+
 # script_give_birth_to_lord
 ("give_birth_to_lord", [
     (store_script_param, ":lord", 1),
@@ -87664,6 +87845,7 @@ scripts = scripts_hardcoded + [
         (assign, reg2, color_rt_desert_forest),
     (try_end),
 ]),
+
 #script_cf_can_perform_miracle
 ("cf_can_perform_miracle", [
     (troop_slot_ge, "trp_player", slot_troop_religion, 1),
@@ -87673,6 +87855,7 @@ scripts = scripts_hardcoded + [
     (val_min, ":probability", 50),
     (le, ":r", ":probability"),
 ]),
+
 #script_perform_miracle
 ("perform_miracle", [
     (store_script_param, ":miracle", 1),
@@ -88016,6 +88199,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s0, "@{s1} so unhealthy that it is very likely that death will struck soon."),
     (try_end),
 ]),
+
 # script_get_background_pic_for_battle
 ("get_background_pic_for_battle", [
     (store_script_param, ":party_template", 1),
@@ -88089,6 +88273,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_generate_party_list_for_battle
 # input: pos1
 ("generate_party_list_for_battle", [
@@ -88117,6 +88302,7 @@ scripts = scripts_hardcoded + [
     (val_add, ":y", 30),
     (position_set_y, pos1, ":y"),
 ]),
+
 #script_generate_list_of_party_members
 ("generate_list_of_party_members", [
     (store_script_param, ":main_party", 1),
@@ -88153,6 +88339,7 @@ scripts = scripts_hardcoded + [
         (val_add, ":cur_y", 20),
     (try_end), #End Stack/Troop Loop
 ]),
+
 # block judea from besieging settlements, also block other factions from besieging judean settlements
 ("can_besiege_castle", [
     (store_script_param, ":attacker_faction", 1),
@@ -88176,6 +88363,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":block"),
 ]),
+
 # script_troop_change_triumph_points
 ("troop_change_triumph_points", [
     (store_script_param, ":troop", 1),
@@ -88194,6 +88382,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_troop_holds_triumph
 ("troop_holds_triumph", [
     (store_script_param, ":troop_no", 1),
@@ -88217,6 +88406,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (call_script, "script_add_log_entry", logent_triumph, ":troop_no", -1, -1, "$players_kingdom"),
 ]),
+
 #script_troop_set_trait
 ("troop_set_trait", [
     (store_script_param, ":troop_no", 1),
@@ -88227,6 +88417,7 @@ scripts = scripts_hardcoded + [
     (val_mul, ":cur_traites", ":trait"),
     (troop_set_slot, ":troop_no", slot_troop_traits, ":cur_traites"),
 ]),
+
 # script_cf_troop_has_trait
 ("cf_troop_has_trait", [
     (store_script_param, ":troop_no", 1),
@@ -88237,6 +88428,7 @@ scripts = scripts_hardcoded + [
     (val_mod, ":cur_traites", ":trait"),
     (eq, ":cur_traites", 0),
 ]),
+
 #script_display_available_recruits
 ("display_available_recruits", [
     (store_script_param, ":cur_town", 1),
@@ -88339,6 +88531,7 @@ scripts = scripts_hardcoded + [
     (overlay_set_size, reg1, pos2),
     (overlay_set_color, reg1, 0xFFD700),
 ]),
+
 #script_take_recruits_from_province
 ("take_recruits_from_province", [
     (store_script_param, ":party_no", 1),
@@ -88386,6 +88579,7 @@ scripts = scripts_hardcoded + [
         (party_set_slot, ":center", slot_center_mercenary_troop_amount_2, ":cur_number_mercenaries"),
     (try_end),
 ]),
+
 #script_print_lord_intro_to_s11
 ("print_lord_intro_to_s11", [
     (store_script_param, ":lord", 1),
@@ -88497,6 +88691,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s11, "@{s9}{reg5? and the lord of {s8}:}."),
     (try_end),
 ]),
+
 #script_freelancer_get_event
 ("freelancer_get_event", [
     (store_script_param, ":service_length", 1),
@@ -88710,6 +88905,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_freelancer_event_required_for_progess
 ("freelancer_event_required_for_progess", [
     (assign, ":event", 0),
@@ -88764,6 +88960,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, ":event"),
     (try_end),
 ]),
+
 #script_deity_compatibility_with_culture
 ("deity_compatibility_with_culture", [
     (store_script_param, ":diety", 1),
@@ -88999,6 +89196,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":compatibility"),
 ]),
+
 #script_add_piety_culture_effect
 ("add_piety_culture_effect", [
     (store_script_param, ":amount", 1),
@@ -89030,6 +89228,7 @@ scripts = scripts_hardcoded + [
         (call_script, "script_add_piety", ":amount", 1),
     (try_end),
 ]),
+
 #script_player_change_religion
 ("player_change_religion", [
     (store_script_param, ":deity", 1),
@@ -89046,6 +89245,7 @@ scripts = scripts_hardcoded + [
     (str_store_string, s20, ":s"),
     (display_log_message, "@Now you worship {s20}!", message_alert),
 ]),
+
 #script_print_honor_to_s60
 ("print_honor_to_s60", [
     (str_clear, s60),
@@ -89080,6 +89280,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s60, "@Unknown"),
     (try_end),
 ]),
+
 #script_calculate_weekly_rents
 #its necessary to split the trigger between center types as it is not triggering fast enough
 ("calculate_weekly_rents", [
@@ -89595,12 +89796,14 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_cf_force_wound_troop
 ("cf_force_wound_troop", [
     (store_script_param, ":troop_no", 1),
     (this_or_next|eq, ":troop_no", "trp_spy"),
     (eq, ":troop_no", "trp_spy_partner"),
 ]),
+
 #script_lady_meets_visitor
 ("lady_meets_visitor", [
     (store_script_param, ":cur_troop", 1),
@@ -89676,6 +89879,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":lady_meets_visitors"),
 ]),
+
 #script_generate_color_for_integer
 ("generate_color_for_integer", [
     (store_script_param, ":integer", 1),
@@ -89687,6 +89891,7 @@ scripts = scripts_hardcoded + [
     (val_div, ":integer", 10000),
     (assign, reg0, ":integer"),
 ]),
+
 #script_generate_color_for_wealth_bucket
 ("generate_color_for_wealth_bucket", [
     (store_script_param, ":wealth", 1), # Wealth passed as parameter
@@ -89736,6 +89941,7 @@ scripts = scripts_hardcoded + [
         (assign, reg1, "str_bucket_over_100000"),
     (try_end),
 ]),
+
 # script_reactivate_kingdom
 ("reactivate_kingdom", [
     (store_script_param, ":cur_kingdom", 1),
@@ -89809,6 +90015,7 @@ scripts = scripts_hardcoded + [
         (call_script, "script_add_notification_menu", "mnu_notification_kingdom_restored", ":cur_kingdom", 0),
     (try_end),
 ]),
+
 # script_change_culture_of_center
 ("change_culture_of_center", [
     (store_script_param, ":center_no", 1),
@@ -90084,6 +90291,7 @@ scripts = scripts_hardcoded + [
     (val_max, ":courage", min_morale),
     (agent_set_slot, ":agent_no", slot_agent_courage_score, ":courage"),
 ]),
+
 # script_print_cost_distribution_to_s10
 ("print_cost_distribution_to_s10", [
     (store_script_param, ":gold_cost", 1),
@@ -90116,6 +90324,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (str_store_string, s10, "@{reg2} denarii are taking from your private treasury (containing {reg1} denarii) and {reg4} denarii are taken from your own pocket (containing {reg3} denarii).^^{reg5?You can also use funds from the imperial treasury, it currently contains {reg5} denarii. Press control while clicking on 'Yes' to use the imperial treasury.:}"),
 ]),
+
 #script_faction_dismisses_marshall
 ("faction_dismisses_marshall", [
     (store_script_param, ":faction_no", 1),
@@ -90151,6 +90360,7 @@ scripts = scripts_hardcoded + [
         (troop_set_slot, "trp_player", slot_troop_stance_on_faction_issue, -1),
     (try_end),
 ]),
+
 # script_set_wave_shader
 # Component: Ships and sea (scene)
 # This script is controlling the sea (water-wave shader)
@@ -90173,6 +90383,7 @@ scripts = scripts_hardcoded + [
         (set_fixed_point_multiplier, 100),
     (end_try),
 ]),
+
 # script_set_wave_timer
 # Component: Ships and sea (scene)
 ("set_wave_timer", [
@@ -90182,6 +90393,7 @@ scripts = scripts_hardcoded + [
     (set_shader_param_float, "@vTimer", "$minus_omega_mul_timer"),
     (set_fixed_point_multiplier, 100),
 ]),
+
 # script_get_wave_properties
 # Component: Ships and sea (scene)
 ("get_wave_properties", [
@@ -90286,6 +90498,7 @@ scripts = scripts_hardcoded + [
         (store_random_in_range, reg6, 80, 150),
     (end_try),
 ]),
+
 # script_destroy_party
 ("destroy_party", [
     (store_script_param, ":party", 1),
@@ -90301,6 +90514,7 @@ scripts = scripts_hardcoded + [
         (remove_party, ":party"),
     (try_end),
 ]),
+
 # script_cf_can_spawn_as_body_guard
 ("cf_can_spawn_as_body_guard", [
     (store_script_param, ":troop_id", 1),
@@ -90591,6 +90805,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, "str_subculture_unknown"),
     (try_end),
 ]),
+
 # Script Name: get_party_full_culture_string
 # Input: arg1 = party_id
 # Output: s1 = "MainCulture Subculture" or "MainCulture" or "Romanized Subculture"
@@ -90742,6 +90957,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s1, "@{s0} {s1}"), # Example: "Parthian (Armenian Highlands)"
     (try_end),
 ]),
+
 # script_troop_to_slave_mapping
 ("troop_to_slave_mapping", [
     (store_script_param, ":troop_no", 1),
@@ -91084,6 +91300,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_get_unit_according_to_subculture
 ("get_unit_according_to_subculture", [
     (store_script_param, ":unit_type", 1),
@@ -93719,6 +93936,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_get_peasant_warrior_for_culture
 ("get_peasant_warrior_for_culture", [
     (store_script_param, ":center_no", 1),
@@ -93789,6 +94007,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":volunteer_troop"),
 ]),
+
 # script_get_slave_merchant_troop
 ("get_slave_merchant_troop", [
     (store_script_param, ":party", 1),
@@ -93870,11 +94089,13 @@ scripts = scripts_hardcoded + [
     (store_script_param, ":troop", 1),
     (is_between, ":troop", male_slaves_begin, male_slaves_end),
 ]),
+
 #script_cf_can_assign_troop_as_houshold_slave
 ("cf_can_assign_troop_as_houshold_cook", [
     (store_script_param, ":troop", 1),
     (is_between, ":troop", female_slaves_begin, female_slaves_end),
 ]),
+
 #script_assign_household_slave
 ("assign_household_slave", [
     (store_script_param, ":troop", 1),
@@ -93917,6 +94138,7 @@ scripts = scripts_hardcoded + [
         (display_message, "@Maximum number of slaves reached.", message_alert),
     (try_end),
 ]),
+
 #script_assign_household_cook
 ("assign_household_cook", [
     (store_script_param, ":troop", 1),
@@ -93959,6 +94181,7 @@ scripts = scripts_hardcoded + [
         (display_message, "@Maximum number of cooks reached.", message_alert),
     (try_end),
 ]),
+
 #script_describe_slave_skills_to_s0
 # Given a troop ID, this script populates string register s0 with a formatted description of their aptitudes for various tasks.
 # Input:
@@ -94358,6 +94581,7 @@ scripts = scripts_hardcoded + [
     # print the vinal string
     # (display_message, "@Generated random face: {s3}"),
 ]),
+
 # script_get_slave_limit
 ("get_slave_limit", [
     (assign, reg0, 0),
@@ -94389,6 +94613,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, 2),
     (try_end),
 ]),
+
 # script_get_slave_slot_renown_threshold
 ("get_slave_slot_renown_threshold", [
     (store_script_param, ":slave_slot", 1),
@@ -94419,6 +94644,7 @@ scripts = scripts_hardcoded + [
     (try_end),
 
 ]),
+
 # script_get_cook_limit
 ("get_cook_limit", [
     (assign, reg0, 0),
@@ -94447,6 +94673,7 @@ scripts = scripts_hardcoded + [
         (assign, reg0, 1),
     (try_end),
 ]),
+
 #script_get_cook_slot_renown_threshold
 ("get_cook_slot_renown_threshold", [
     (store_script_param, ":cook_slot", 1),
@@ -94473,6 +94700,7 @@ scripts = scripts_hardcoded + [
         (display_message, "@Error: Invalid cook slot {reg0}."),
     (try_end),
 ]),
+
 # script_describe_cook_quality_to_s1
 ("describe_cook_quality_to_s1", [
     (store_script_param, ":cooking_level", 1),
@@ -94629,6 +94857,7 @@ scripts = scripts_hardcoded + [
         (display_message, "@Error: Invalid modifier type {reg0}.", message_negative),
     (try_end),
 ]),
+
 # script_refill_slave_merchants
 # This script serves as a master controller. It identifies the type of slave trader
 # and then calls a specific sub-script to handle the inventory logic.
@@ -94666,6 +94895,7 @@ scripts = scripts_hardcoded + [
         (call_script, "script_refill_slave_trader_town", ":slave_trader_troop_id", ":culture"),
     (try_end),
 ]),
+
 # script_refill_slave_trader_town
 # Sets slave stock based on the culture of the town.
 # param1: ":slave_trader_troop_id", param2: ":culture_id"
@@ -95080,6 +95310,7 @@ scripts = scripts_hardcoded + [
         # (display_message, "@male_slot {reg4}, final_amount_male {reg1}, female_slot {reg3}, final_amount_female {reg2}"),
     (try_end),
 ]),
+
 # script_init_temp_party
 # Prepares a temporary party for trading slaves stored in troop slots.
 # INPUT:
@@ -95125,6 +95356,7 @@ scripts = scripts_hardcoded + [
     # Clean up the temporary party
     (party_clear, "p_temp_party_2"),
 ]),
+
 #script_get_labour_slave_skill_modifier
 ("get_labour_slave_skill_modifier", [
     (store_script_param, ":party_id", 1),
@@ -95161,6 +95393,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":modifier"),
 ]),
+
 # script_count_party_slaves
 # Counts the number of slave prisoners in a given party.
 # INPUT:
@@ -95206,6 +95439,7 @@ scripts = scripts_hardcoded + [
 
     (assign, reg0, ":total_slave_count"),
 ]),
+
 # script_remove_slaves_from_party
 # Removes a specified number of slave prisoners from a party.
 # INPUT:
@@ -95419,6 +95653,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 #script_chariot_on_destruction
 ("chariot_on_destruction", [
     (store_script_param, ":scene_prop_destroyed", 1),
@@ -95551,6 +95786,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, reg0, ":crash_prop_id"),
 ]),
+
 ("init_chariot_item", [
     (store_script_param, ":scene_prop_for_chariot", 1),
     (try_begin),
@@ -95821,6 +96057,7 @@ scripts = scripts_hardcoded + [
     # (str_store_faction_name, s1, ":other_culture"),
     # (display_message, "@Calculated cultural antipathy between {s0} and {s1}: {reg0}."),
 ]),
+
 # script_get_generic_rumour_string_to_s4
 ("get_generic_rumour_string_to_s4", [
     (try_begin),
@@ -95921,6 +96158,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s4, ":selected_string"),
     (try_end),
 ]),
+
 # script_intervene_treason
 ("intervene_treason", [
     (store_script_param, ":troop_no", 1),
@@ -96044,6 +96282,7 @@ scripts = scripts_hardcoded + [
 
     (assign, reg0, ":culture"),
 ]),
+
 #script_cf_is_not_poppaea_antonia_but_none
 ("cf_is_not_poppaea_antonia_but_none", [
     (store_script_param, ":true_or_false", 1),
@@ -96064,6 +96303,7 @@ scripts = scripts_hardcoded + [
     # (display_message, "@Debug {reg0}"),
     (eq, ":c", ":true_or_false"),
 ]),
+
 ("cf_troop_is_prison_guard", [
     (store_script_param, ":troop_no", 1),
     (this_or_next|eq, ":troop_no", "trp_dacian_prision_guard"),
@@ -96084,6 +96324,7 @@ scripts = scripts_hardcoded + [
     (this_or_next|eq, ":troop_no", "trp_saka_prison_guard"),
     (eq, ":troop_no", "trp_garamantian_prison_guard"),
 ]),
+
 # script_block_dead_suitors
 # block suitors who are dead from being selected as rivals, and also update slot
 ("block_dead_suitors", [
@@ -96148,6 +96389,7 @@ scripts = scripts_hardcoded + [
     (try_end),
     # default (pt_looter_lair and others): trp_looter set above
 ]),
+
 # script_get_bandit_lair_scene
 # Returns reg0 = scene for a given lair template
 # param1 = template ID
@@ -96289,6 +96531,7 @@ scripts = scripts_hardcoded + [
         (set_visitor, 14, reg0),
     (try_end),
 ]),
+
 ("get_bandit_leader", [
     (store_script_param, ":template", 1),
     (assign, reg0, -1),
@@ -96303,6 +96546,7 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
 ]),
+
 # script_count_number_military_units
 # counts number of legions or aux units per faction
 # 1 for legion, 2 for aux, excludes praetorians in both cases
