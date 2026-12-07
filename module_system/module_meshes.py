@@ -212,8 +212,8 @@ meshes = [
 ("pic_lupanar_2", 0, "pic_lupanar_2", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 
 #minor factions
-("pic_arms_baquates", 0, "pic_arms_baquates", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_nasamones", 0, "pic_arms_nasamones", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_baquates", 0, "pic_arms_baquates", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_nabataea", 0, "pic_arms_nabataea", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_kush", 0, "pic_arms_kush", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_irish", 0, "pic_arms_irish", 0, 0, 0, 0, 0, 0, 1, 1, 1),
