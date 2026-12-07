@@ -3188,6 +3188,7 @@ scripts_hardcoded = [
         (else_try),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_egyptian"),
             (store_random_in_range, ":scene", "scn_village_egypt", "scn_village_judea"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
         (else_try),
             (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_syrian"),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_parthian"),
