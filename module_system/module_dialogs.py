@@ -21167,6 +21167,49 @@ dialogs =[
     ]],
 ###END PETRUS
 
+#Lucius Caecilius Iucundus, the historical banker of Pompeii (scriptorium of Neapolis)
+[trp_argentarius_iucundus, "start", [(eq, "$g_talk_troop_met", 0),
+],
+"Ave. Lucius Caecilius Iucundus, argentarius of Neapolis, at your service. You may have heard my name in the forum: I stand surety at auction, pay the seller at once, and give the buyer his months to settle.^^I keep an office here in Neapolis now. My house in Pompeii was destroyed, when the earth shook it hard enough to crack the plaster.^^If you have money to keep safe, or money to lend out at interest, you have come to the right man.", "argentarius_talk", []],
+
+[trp_argentarius_iucundus, "start", [
+], "Ave, {playername}. Have you come to deposit, to lend, or merely to talk?", "argentarius_talk", []],
+
+[anyone|plyr, "argentarius_talk", [
+    (eq, "$g_talk_troop", "trp_argentarius_iucundus"),
+], "I may ask you something?", "argentarius_iucundus_ask", []],
+
+[anyone, "argentarius_iucundus_ask", [
+], "Anything you want to know?", "argentarius_iucundus_questions", []],
+
+[anyone|plyr, "argentarius_iucundus_questions", [
+], "Tell me about your old house in Pompeii.", "argentarius_iucundus_house", []],
+[anyone, "argentarius_iucundus_house", [
+], "It stood on the Via del Vesuvio, near the city gate. A dog in black and white mosaic guarded the threshold, and the tablinum where I receive clients was painted in the best style of my father's day.^^Above the peristyle I kept my chest of tablets: every payment, every witness, every seal in its proper rank. My father kept accounts too. I keep them better! But after an earthquake struck Pompeii years ago, my house was destroyed and I moved to Neapolis.", "argentarius_iucundus_questions", []],
+
+[anyone|plyr, "argentarius_iucundus_questions", [
+], "How is your family?", "argentarius_iucundus_sons", []],
+[anyone, "argentarius_iucundus_sons", [
+], "I have two sons, Quintus and Sextus. Quintus has a head for figures, if not for the auction floor. Sextus, my Sextus Caecilius Iucundus Metellus, has the name and the bearing to carry it.^^Let the old families look down their noses. In one generation my father went from a slave's chain to a citizen's ring; in the next, my sons will stand for office!", "argentarius_iucundus_questions", []],
+
+[anyone|plyr, "argentarius_iucundus_questions", [
+], "They say your father was a freedman, is that so?", "argentarius_iucundus_father", []],
+[anyone, "argentarius_iucundus_father", [
+], "-- He sets down the stylus. --^^My father was Lucius Caecilius Felix, freedman of a Caecilian house. That is how we came by the name, not by blood.^^I will not pretend otherwise, and I will not apologize for it either. He left me a trade and a good name, and I have doubled both. Let men who count their ancestors more carefully than their denarii say what they like.", "argentarius_iucundus_questions", []],
+
+[anyone|plyr, "argentarius_iucundus_questions", [
+], "How is the business?", "argentarius_iucundus_clients", []],
+[anyone, "argentarius_iucundus_clients", [
+], "Great! Not long ago, a woman named Umbricia Ianuaria sold the contents of a house through me and took away eleven thousand sesterces after my commission, every one of them counted and receipted.^^A centurion of the Praetorian Guard, Publius Alfenus Varus, had me ride to Nuceria to resell slaves he had bought at auction. A long road, and not a pleasant errand, but he pays well and promptly.^^And the town itself leases me its pastures and a fullery. When Neapolis or any nearby town needs a contractor, it comes to Caecilius.", "argentarius_iucundus_questions", []],
+
+[anyone|plyr, "argentarius_iucundus_questions", [
+], "How did you survive the earthquake?", "argentarius_iucundus_earthquake", []],
+[anyone, "argentarius_iucundus_earthquake", [
+], "The earth moved on the Nones of February. I was in the forum when the columns swayed, and I came home to find plaster in the atrium and the temple of Jupiter half down.^^My tablets stop a few days before that. There are men who say it means I died.^^-- He smiles thinly. --^^You see me. The archive broke off; the man did not. I moved my business here while Pompeii rebuilds. Fortuna is fickle, but she has not called in my loan yet.", "argentarius_iucundus_questions", []],
+
+[anyone|plyr, "argentarius_iucundus_questions", [
+], "Nothing more.", "argentarius_pretalk", []],
+
 [trp_argentarius, "start", [(eq, "$g_talk_troop_met", 0),
 ],
 "Ave! I am an argentarius. It is very risky to run around with tons of gold, silver and denarii. You can always deposit your money here by me.\
@@ -21176,13 +21219,13 @@ dialogs =[
     (call_script, "script_dplmc_print_subordinate_says_sir_madame_to_s0"),
 ], "Ave! How can I serve you, {s0}?", "argentarius_talk", []],
 
-[trp_argentarius|plyr, "argentarius_talk", [
+[anyone|plyr, "argentarius_talk", [
     (store_relation, ":cur_rel", "fac_player_supporters_faction", "$g_encountered_party_faction"),
     (ge, ":cur_rel", 0),
 ], "I want to lend out money.",
 "argentarius_talk_lend_out", []],
 
-[trp_argentarius, "argentarius_talk_lend_out", [
+[anyone, "argentarius_talk_lend_out", [
     (troop_slot_ge, "trp_argentarius", slot_troop_leaded_party, 1),
     (troop_get_slot, reg22, "trp_argentarius", slot_troop_leaded_party),
     (store_current_hours, ":time"),
@@ -21205,31 +21248,31 @@ dialogs =[
 "argentarius_reinvest", [
 ]],
 
-[trp_argentarius|plyr, "argentarius_reinvest", [(troop_slot_eq, "trp_argentarius", slot_troop_prisoner_of_party, 0),],
+[anyone|plyr, "argentarius_reinvest", [(troop_slot_eq, "trp_argentarius", slot_troop_prisoner_of_party, 0),],
     "Reinvest the money once the loan expires.", "argentarius_reinvest2", [(troop_set_slot, "trp_argentarius", slot_troop_prisoner_of_party, 1),]],
 
-[trp_argentarius|plyr, "argentarius_reinvest", [(troop_slot_eq, "trp_argentarius", slot_troop_prisoner_of_party, 1),],
+[anyone|plyr, "argentarius_reinvest", [(troop_slot_eq, "trp_argentarius", slot_troop_prisoner_of_party, 1),],
     "Stop reinvesting the money, once the loan expires send everything to me.", "argentarius_reinvest2", [(troop_set_slot, "trp_argentarius", slot_troop_prisoner_of_party, 0),]],
 
-[trp_argentarius, "argentarius_reinvest2", [(call_script, "script_dplmc_print_subordinate_says_sir_madame_to_s0")],
+[anyone, "argentarius_reinvest2", [(call_script, "script_dplmc_print_subordinate_says_sir_madame_to_s0")],
     "As you wish {s0}.", "argentarius_pretalk", []],
 
-[trp_argentarius|plyr, "argentarius_reinvest", [],
+[anyone|plyr, "argentarius_reinvest", [],
     "Nevermind.", "argentarius_pretalk", []],
 
-[trp_argentarius, "argentarius_talk_lend_out", [
+[anyone, "argentarius_talk_lend_out", [
     (neg|troop_slot_ge, "trp_player", slot_troop_renown, 100),
 ],
 "No offence, but you don't look like you know enough about lending to be doing this. You don't know who you can trust here, and I don't know if I can trust you yet. ^^Maybe you will find somebody to take your money, and maybe they will just run away with it, or say you never gave it to them, and you lose everything.^^No, no. Take your time and get established in the city. Make sure people know you and you know who is who. THEN come see me again and we'll do business. You won't find a more honest man in lending. Just remember who saved you from losing your money when you were just starting out!^^[You need at least 100 renown to make loans here.]",
 "argentarius_pretalk", []],
 
-[trp_argentarius, "argentarius_talk_lend_out", [],
+[anyone, "argentarius_talk_lend_out", [],
     "Lending out money works the following: You tell me how much money you want to lend out. After one month the debtor has to repay the loan. "+
     "If he can repay, you will recieve your money back together with an interest, the interest will also depend on the debtors financial state. If you are lucky you recieve a large interest, if you have bad luck you will lose money. "+
     "How much money do you want to lend out?", "argentarius_talk_lend_out2", [
     ]],
 
-[trp_argentarius|plyr, "argentarius_talk_lend_out2", [
+[anyone|plyr, "argentarius_talk_lend_out2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 500000),
 ],
@@ -21237,42 +21280,42 @@ dialogs =[
     (assign, "$temp", 500000),
 ]],
 
-[trp_argentarius|plyr, "argentarius_talk_lend_out2", [
+[anyone|plyr, "argentarius_talk_lend_out2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 250000),
 ],
 "I want to lend out 250,000 denarii.", "argentarius_talk_lend_out_confirm", [
     (assign, "$temp", 250000),
 ]],
-[trp_argentarius|plyr, "argentarius_talk_lend_out2", [
+[anyone|plyr, "argentarius_talk_lend_out2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 100000),
 ],
 "I want to lend out 100,000 denarii.", "argentarius_talk_lend_out_confirm", [
     (assign, "$temp", 100000),
 ]],
-[trp_argentarius|plyr, "argentarius_talk_lend_out2", [
+[anyone|plyr, "argentarius_talk_lend_out2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 50000),
 ],
 "I want to lend out 50,000 denarii.", "argentarius_talk_lend_out_confirm", [
     (assign, "$temp", 50000),
 ]],
-[trp_argentarius|plyr, "argentarius_talk_lend_out2", [
+[anyone|plyr, "argentarius_talk_lend_out2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 25000),
 ],
 "I want to lend out 25,000 denarii.", "argentarius_talk_lend_out_confirm", [
     (assign, "$temp", 25000),
 ]],
-[trp_argentarius|plyr, "argentarius_talk_lend_out2", [
+[anyone|plyr, "argentarius_talk_lend_out2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 10000),
 ],
 "I want to lend out 10,000 denarii.", "argentarius_talk_lend_out_confirm", [
     (assign, "$temp", 10000),
 ]],
-[trp_argentarius|plyr, "argentarius_talk_lend_out2", [
+[anyone|plyr, "argentarius_talk_lend_out2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 5000),
 ],
@@ -21280,23 +21323,23 @@ dialogs =[
     (assign, "$temp", 5000),
 ]],
 
-[trp_argentarius|plyr, "argentarius_talk_lend_out2", [
+[anyone|plyr, "argentarius_talk_lend_out2", [
 ],
 "Nevermind.", "argentarius_pretalk", [
 ]],
 
-[trp_argentarius, "argentarius_talk_lend_out_confirm", [
+[anyone, "argentarius_talk_lend_out_confirm", [
     (assign, reg1, "$temp"),],
     "You want to lend out {reg1} denarii? In one month the loan will expire. The money will be added to your budget report. And I want to remind you, there is a small risk you will lose money. Shall I reinvest the money immediately or you want all the money back once the loan expires? In the first case you would recieve only the interests in the second case you will recieve all the money back.", "argentarius_talk_lend_out_confirm2", [
     ]],
 
-[trp_argentarius|plyr, "argentarius_talk_lend_out_confirm2", [],
+[anyone|plyr, "argentarius_talk_lend_out_confirm2", [],
     "Lend out the money and reinvest it once the loan expires! Only send me the interests of the loan.", "argentarius_talk_lend_out_confirm3", [(assign, "$temp2", 1),]],
 
-[trp_argentarius|plyr, "argentarius_talk_lend_out_confirm2", [],
+[anyone|plyr, "argentarius_talk_lend_out_confirm2", [],
     "Lend out the money but don't reinvest it. Send everything back to me once your recieve it back.", "argentarius_talk_lend_out_confirm3", [(assign, "$temp2", 0),]],
 
-[trp_argentarius, "argentarius_talk_lend_out_confirm3", [],
+[anyone, "argentarius_talk_lend_out_confirm3", [],
     "Very well, I will do as you order!", "argentarius_pretalk", [
 
         (troop_set_slot, "trp_argentarius", slot_troop_prisoner_of_party, "$temp2"),
@@ -21306,19 +21349,19 @@ dialogs =[
         (troop_set_slot, "trp_argentarius", slot_troop_leaded_party, ":time"),
         (troop_remove_gold, "trp_player", "$temp"),]],
 
-[trp_argentarius|plyr, "argentarius_talk_lend_out_confirm2", [],
+[anyone|plyr, "argentarius_talk_lend_out_confirm2", [],
     "I will have to think about it.", "argentarius_pretalk", []],
 
-[trp_argentarius|plyr, "argentarius_talk", [
+[anyone|plyr, "argentarius_talk", [
     (store_relation, ":cur_rel", "fac_player_supporters_faction", "$g_encountered_party_faction"),
     (ge, ":cur_rel", 0),],
     "I want to talk about my deposits.", "seneschal_talk_bank", []],
 
-[trp_argentarius, "seneschal_talk_bank", [],
+[anyone, "seneschal_talk_bank", [],
     "Currently you have deposits worth {reg22} denarii.", "seneschal_talk_bank2", [
         (store_troop_gold, reg22, "trp_argentarius"),
     ]],
-[trp_argentarius|plyr, "seneschal_talk_bank2", [
+[anyone|plyr, "seneschal_talk_bank2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 100000),
 ],
@@ -21326,7 +21369,7 @@ dialogs =[
     (troop_remove_gold, "trp_player", 100000),
     (troop_add_gold, "trp_argentarius", 100000),
 ]],
-[trp_argentarius|plyr, "seneschal_talk_bank2", [
+[anyone|plyr, "seneschal_talk_bank2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 10000),
 ],
@@ -21334,7 +21377,7 @@ dialogs =[
     (troop_remove_gold, "trp_player", 10000),
     (troop_add_gold, "trp_argentarius", 10000),
 ]],
-[trp_argentarius|plyr, "seneschal_talk_bank2", [
+[anyone|plyr, "seneschal_talk_bank2", [
     (store_troop_gold, ":g", "trp_player"),
     (ge, ":g", 1000),
 ],
@@ -21343,7 +21386,7 @@ dialogs =[
     (troop_add_gold, "trp_argentarius", 1000),
 ]],
 
-[trp_argentarius|plyr, "seneschal_talk_bank2", [
+[anyone|plyr, "seneschal_talk_bank2", [
     (ge, reg22, 100000),
 ],
 "I want to withdraw 100,000 denarii.", "seneschal_talk_bank", [
@@ -21352,7 +21395,7 @@ dialogs =[
     (troop_add_gold, "trp_player", 100000),
 ]],
 
-[trp_argentarius|plyr, "seneschal_talk_bank2", [
+[anyone|plyr, "seneschal_talk_bank2", [
     (ge, reg22, 10000),
 ],
 "I want to withdraw 10,000 denarii.", "seneschal_talk_bank", [
@@ -21361,7 +21404,7 @@ dialogs =[
     (troop_add_gold, "trp_player", 10000),
 ]],
 
-[trp_argentarius|plyr, "seneschal_talk_bank2", [
+[anyone|plyr, "seneschal_talk_bank2", [
     (ge, reg22, 1000),
 ],
 "I want to withdraw 1000 denarii.", "seneschal_talk_bank", [
@@ -21369,7 +21412,7 @@ dialogs =[
     (troop_remove_gold, "trp_argentarius", 1000),
     (troop_add_gold, "trp_player", 1000),
 ]],
-[trp_argentarius|plyr, "seneschal_talk_bank2", [
+[anyone|plyr, "seneschal_talk_bank2", [
     (ge, reg22, 1),
 ],
 "I want to withdraw everything.", "seneschal_talk_bank", [
@@ -21379,15 +21422,15 @@ dialogs =[
     (troop_remove_gold, "trp_argentarius", ":g"),
 ]],
 
-[trp_argentarius|plyr, "seneschal_talk_bank2", [
+[anyone|plyr, "seneschal_talk_bank2", [
 ],
 "Nevermind.", "argentarius_pretalk", []],
 
-[trp_argentarius, "argentarius_pretalk", [
+[anyone, "argentarius_pretalk", [
     (call_script, "script_dplmc_print_subordinate_says_sir_madame_to_s0"),
 ],
 "Anything else, {s0}?", "argentarius_talk", []],
-[trp_argentarius|plyr, "argentarius_talk", [], "Ave atque vale!", "close_window", []],
+[anyone|plyr, "argentarius_talk", [], "Ave atque vale!", "close_window", []],
 
 ##Tavern commoner's dialog turned off
 [anyone, "start", [(eq, "$talk_context", tc_tavern_talk),

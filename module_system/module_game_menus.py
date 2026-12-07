@@ -18875,7 +18875,12 @@ game_menus = [
             (set_visitor, 1, "trp_player"), #player
             (set_visitor, 3, "trp_vigilia"),
             (set_visitor, 4, "trp_vigilia"),
-            (set_visitor, 14, "trp_argentarius"),
+            (try_begin),
+                (eq, "$current_town", "p_town_34"),
+                (set_visitor, 14, "trp_argentarius_iucundus"),
+            (else_try),
+                (set_visitor, 14, "trp_argentarius"),
+            (try_end),
 
             (try_begin),
                 (party_slot_eq, "$current_town", slot_party_type, spt_town),

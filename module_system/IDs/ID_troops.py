@@ -2676,4 +2676,5 @@ trp_household_cook_6 = 2674
 trp_household_end = 2675
 trp_bandit_autololes_leader = 2676
 trp_senator_trump = 2677
-trp_troops_end = 2678
+trp_argentarius_iucundus = 2678
+trp_troops_end = 2679

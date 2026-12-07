@@ -8037,6 +8037,10 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     [itm_caligea, itm_calceus, itm_calceus_4, itm_calceus_3, itm_calceus_2, itm_roman_toga, itm_dagger],
     str_12|agi_12|int_20|cha_25|level(5), wp(30), knows_common|knows_riding_3|knows_persuasion_10|knows_trade_3, 0x0000000c8201900b3e2c49a8a2b12bb300000000001f2dba0000000000000000],
 
+#historical banker of Pompeii, keeps the scriptorium in Neapolis
+["argentarius_iucundus", "Lucius Caecilius Iucundus", "Lucius Caecilius Iucundus", tf_hero|tf_is_merchant, 0, reserved, fac_commoners, [itm_caligea, itm_roman_toga, itm_ring_1],
+    def_attrib|level(18), wp(60), knows_common, 0x0000000e3e10300b37198b3a94d626da00000000001f484a0000000000000000],
+
 ["troops_end", "END OF THE WORLD", "END OF THE WORLD", 0, no_scene, reserved, fac_neutral, [], def_attrib, wp(0), knows_common, 0x00000000000c311b712cf5b6db6db6db00000000001db6d80000000000000000],
 
 ] #end of file

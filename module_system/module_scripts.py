@@ -77,6 +77,10 @@ scripts = scripts_hardcoded + [
     (add_troop_note_from_sreg, "trp_Marcus_Attilius", 3, "@Marcus Attilius is a famous Roman gladiator. The newcomer has scored many victories against famous veteran gladiators.", 0),
     (add_troop_note_tableau_mesh, "trp_Marcus_Attilius", "tableau_troop_note_mesh"),
 
+    (troop_set_note_available, "trp_argentarius_iucundus", 1),
+    (add_troop_note_from_sreg, "trp_argentarius_iucundus", 3, "@Lucius Caecilius Iucundus, son of the freedman Lucius Caecilius Felix, was the auction banker of Pompeii. His archive of wax tablets records auction payments, loans and municipal contracts from AD 52 to January AD 62. The bronze portrait from his house and the tablets are among the best evidence for the working life of a Roman argentarius.", 0),
+    (add_troop_note_tableau_mesh, "trp_argentarius_iucundus", "tableau_troop_note_mesh"),
+
     (troop_set_note_available, "trp_martial", 1),
     (add_troop_note_from_sreg, "trp_martial", 3, "@Marcus Valerius Martialis, or better known as Martial, is a famous Roman poet and writer of epigramms.", 0),
     (add_troop_note_tableau_mesh, "trp_martial", "tableau_troop_note_mesh"),
