@@ -2917,6 +2917,13 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_culture_egyptian", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
     (faction_set_slot, "fac_culture_egyptian", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
 
+    (faction_set_slot, "fac_culture_greek", slot_faction_town_walker_male_troop, "trp_greek_town_walker"),
+    (faction_set_slot, "fac_culture_greek", slot_faction_town_walker_female_troop, "trp_greek_town_walker_female"),
+    (faction_set_slot, "fac_culture_greek", slot_faction_village_walker_male_troop, "trp_greek_village_walker"),
+    (faction_set_slot, "fac_culture_greek", slot_faction_village_walker_female_troop, "trp_greek_village_walker_female"),
+    (faction_set_slot, "fac_culture_greek", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
+    (faction_set_slot, "fac_culture_greek", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
+
     # rebel and bandit factions
     (faction_set_slot, "fac_judean_rebels", slot_faction_culture, "fac_culture_judean"),
     (faction_set_slot, "fac_furor_teutonicus", slot_faction_culture, "fac_culture_germanic"),
@@ -63446,7 +63453,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_irish_king", slot_troop_age, 18),
     (troop_set_slot, "trp_slavic_king", slot_troop_age, 25),
     (troop_set_slot, "trp_danish_king", slot_troop_age, 39),
-    (troop_set_slot, "fac_slavic", slot_troop_age, 60),
+    (troop_set_slot, "trp_georgian_king", slot_troop_age, 60),
     (troop_set_slot, "trp_saka_king", slot_troop_age, 32),
 
     (troop_set_slot, "trp_arabian_queen", slot_troop_age, 30),
