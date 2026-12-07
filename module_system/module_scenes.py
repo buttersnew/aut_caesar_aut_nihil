@@ -1259,5 +1259,16 @@ scenes = [
 ("multi_cromlech_moors", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x0000000130190a180005114900003f7500000162000000fa",
     [], [], "outer_terrain_plain"),
 
+##cotini scenes
+("cotini_village_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000300005020005a16800003f9900007d5600002a9c", [], [], "outer_terrain_plain_1"),
+("cotini_village_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000300005020005a16800003f9900007d5600002a9c", [], [], "outer_terrain_plain_1"),
+
+("cotini_castle_exterior_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000b000050000038ce3000070470000175c0000373c", [], [], "outer_terrain_forest"),
+("cotini_castle_exterior_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000b000050000038ce3000070470000175c0000373c", [], [], "outer_terrain_forest"),
+
+("cotini_castle_interior_1", sf_indoors, "interior_castle_j", "bo_interior_castle_j", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+
+("cotini_town_prison_1", sf_indoors, "interior_prison_cell_a", "bo_interior_prison_cell_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+
 ] #end of file
 #
