@@ -1,21 +1,59 @@
 import os
 import re
+import sys
 
 # ==========================================
 # 1. DATA LOADING FROM MODULE SYSTEM
 # ==========================================
+def module_system_dir():
+    return os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), '..', 'module_system'
+    )
+
+
+def load_cultures(module_directory=None):
+    """
+    Discover the cultures from module_factions.py instead of hardcoding them.
+
+    Every faction whose id starts with "culture_" is a culture. The compiler
+    adds the "fac_" prefix, so the engine id used by slot_troop_culture is
+    "fac_culture_<name>", and the second faction field is the culture label.
+    The optional faction color is returned as well, so visualisations can use
+    the in-game colors.
+
+    Returns {engine_id: {"name": label, "color": "#rrggbb" or None}}.
+    """
+    if module_directory is None:
+        module_directory = module_system_dir()
+
+    factions_path = os.path.join(module_directory, 'module_factions.py')
+    cultures = {}
+    with open(factions_path, encoding='utf-8') as f:
+        for line in f:
+            match = re.match(r'\s*\(\s*"(culture_[^"]+)"\s*,\s*"([^"]+)"', line)
+            if not match:
+                continue
+
+            color_match = re.search(r'0x([0-9A-Fa-f]{6})', line)
+            cultures['fac_' + match.group(1)] = {
+                'name': match.group(2),
+                'color': '#' + color_match.group(1).lower() if color_match else None,
+            }
+
+    return cultures
+
+
 def load_companion_data():
     """
     Parse companion names and relationships directly from:
       - module_system/module_troops.py  (name map)
       - module_system/module_scripts.py (personality/hate slots)
 
-    Returns the same (companions_list, conflicts_dict) as the old
-    parse_data(raw_data) helper, so the solver below is unchanged.
+    Returns (companions, conflicts, cultures, likes): the companion names, a
+    name -> hated names map, a name -> culture label map and a
+    name -> liked name map.
     """
-    module_dir = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), '..', 'module_system'
-    )
+    module_dir = module_system_dir()
 
     # --- 1. Build trp_id -> display_name map from module_troops.py ---
     # Match the first two fields of every troop list entry:
@@ -31,20 +69,14 @@ def load_companion_data():
 
     # --- 2. Extract personality/hate slots from module_scripts.py ---
     culture_map = {
-        "fac_culture_parthian":  "Parthian",
-        "fac_culture_roman":     "Roman",
-        "fac_culture_germanic":  "Germanic",
-        "fac_culture_celtic":    "Britonic",
-        "fac_culture_egyptian":  "Egyptian",
-        "fac_culture_judean":    "Judean",
-        "fac_culture_sarmatian": "Sarmatian",
-        "fac_culture_berber":    "Berber",
-        "fac_culture_saka":      "Saka",
+        culture_id: info['name']
+        for culture_id, info in load_cultures(module_dir).items()
     }
 
     clash1 = {}   # trp_id -> hated trp_id (primary)
     clash2 = {}   # trp_id -> hated trp_id (secondary)
     cultures = {} # trp_id -> culture label
+    unknown_cultures = set()
 
     scripts_path = os.path.join(module_dir, 'module_scripts.py')
     with open(scripts_path, encoding='utf-8') as f:
@@ -71,8 +103,18 @@ def load_companion_data():
             clash2[trp] = None if raw in ('-1', '0') else raw
         elif slot == 'slot_troop_personalitymatch_object':
             match_obj[trp] = None if raw in ('-1', '0') else raw
-        elif slot == 'slot_troop_culture':
-            cultures[trp] = culture_map.get(raw, raw)
+        elif slot == 'slot_troop_culture' and raw.startswith('fac_culture_'):
+            if raw in culture_map:
+                cultures[trp] = culture_map[raw]
+            else:
+                cultures[trp] = raw
+                unknown_cultures.add(raw)
+
+    for unknown in sorted(unknown_cultures):
+        print(
+            f"warning: {unknown} has no culture_* faction in module_factions.py",
+            file=sys.stderr,
+        )
 
     # --- 3. Build companions set, conflicts (hates) and likes dicts ---
     all_trps = sorted(set(clash1) | set(clash2) | set(match_obj))

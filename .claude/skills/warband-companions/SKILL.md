@@ -102,7 +102,7 @@ Derive the current state from `docs/companions.md` before applying these.
 python aux_functions/update_companion_dialogues.py npcN
 ```
 
-`aux_functions/visualize_companions.py` (needs `pyvis`) regenerates the relationship graph in `website_content/data/companion_graph.html`.
+`aux_functions/visualize_companions.py` (needs `pyvis`) regenerates the relationship graph in `website_content/data/companion_graph.html`. Cultures and their node colors are read from the `culture_*` factions in `module_factions.py`, so a new culture needs no script change.
 
 ## Naming Conventions
 - Troop identifier: `trp_npcN` (lowercase, underscores)
