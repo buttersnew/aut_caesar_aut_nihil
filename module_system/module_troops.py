@@ -5391,6 +5391,11 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["town_47_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_toga], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
 ["town_48_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_toga], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
 ["town_49_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_toga], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["town_50_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_toga], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["town_51_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_toga], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["town_52_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_toga], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["town_53_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_toga], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["town_54_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_toga], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
 
 ["castle_1_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_poor4], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
 ["castle_2_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_poor2], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
@@ -5472,6 +5477,8 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["castle_78_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_poor3], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
 ["castle_79_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_poor3], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
 ["castle_80_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_poor3], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["castle_81_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_poor4], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["castle_82_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, [itm_caligea, itm_roman_poor2], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
 
 #Arena Masters
 ["town_1_arena_master", "Auctor", "{!}Auctor", tf_hero, 0, reserved, fac_commoners, [], def_attrib|level(2), wp(20), knows_common, 0x0000000d1b08130b3753a6ace28eb76300000000001e59330000000000000000],
@@ -6193,6 +6200,8 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["town_50_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, [], def_attrib|level(2), wp(20), knows_common, 0x000000002f10b341396b4a6c9b53445900000000001e26c90000000000000000],
 ["town_51_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, [], def_attrib|level(2), wp(20), knows_common, 0x000000001f1083883704a9a4a2ba24a400000000001d231b0000000000000000],
 ["town_52_master_craftsman", "{!}Town 22 Craftsman", "{!}Praefectus", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, [], def_attrib|level(2), wp(20), knows_common, 0x000000001204d344659ab1a712ae5b1600000000001de3360000000000000000],
+["town_53_master_craftsman", "{!}Town 53 Craftsman", "{!}Town 53 Craftsman", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, [], def_attrib|level(2), wp(20), knows_common, 0x00000007ae01a4023922c9a6d9b0a59a00000000000eb4b40000000000000000],
+["town_54_master_craftsman", "{!}Town 54 Craftsman", "{!}Town 54 Craftsman", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, [], def_attrib|level(2), wp(20), knows_common, 0x00000008ba00f04856eea1e6da622f1c00000000001935090000000000000000],
 
 # Chests
 ["zendar_chest", "{!}Zendar Chest", "{!}Zendar Chest", tf_hero|tf_inactive, 0, reserved, fac_neutral, [itm_jewelry, itm_jewelry, itm_arminius_spatha, itm_arminius_mask], hero_attrib|level(18), wp(60), knows_hero, 0],
