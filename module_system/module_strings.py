@@ -8943,9 +8943,9 @@ strings = [
 ("culture_13_town_watch", "Local Townwatch (Nubian)"),
 ("culture_14_town_watch", "Local Townwatch (Saka)"),
 ("culture_15_town_watch", "Local Townwatch (Syrian)"),
-("culture_4_1_town_watch", "Local Townwatch (Batavan)"),
 ("culture_16_town_watch", "Local Townwatch (Egyptian)"),
 ("culture_17_town_watch", "Local Townwatch (Greek)"),
+("culture_4_1_town_watch", "Local Townwatch (Batavan)"),
 
 ("kingdom_1_reinforcements_a", "Dacian Levies"),
 ("kingdom_1_reinforcements_b", "Dacian Lordly Retinue"),
