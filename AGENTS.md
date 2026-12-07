@@ -27,6 +27,7 @@ Load the matching skill before starting the task.
 | `warband-testing` | Testing changes: `tests/check.py`, condition checks and chances, performance, engine runs |
 | `warband-shaders` | `mb_src.fx`, `postFX.fx`, shader compilation |
 | `warband-companions` | Creating, changing, or balancing companions |
+| `warband-factions` | New kingdoms, minor factions, bandit factions, and cultures |
 | `ancient-linguist` | Names and titles in 1st century AD languages |
 | `mod-website` | The website and its deployment |
 | `historical-image-prompts` | Historically accurate image generation prompts |
