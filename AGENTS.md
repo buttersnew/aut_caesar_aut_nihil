@@ -32,6 +32,7 @@ Load the matching skill before starting the task.
 | `ancient-linguist` | Names and titles in 1st century AD languages |
 | `mod-website` | The website and its deployment |
 | `historical-image-prompts` | Historically accurate image generation prompts |
+| `changelog` | Player-facing changelogs, `docs/changelog/`, and GitHub release notes |
 
 Each skill is at `.claude/skills/<name>/SKILL.md`.
 
@@ -60,7 +61,7 @@ All `module_system/module_*.py` files are formatted by `aux_functions/format_mod
 
 After editing module files, run `python aux_functions/format_module.py --write` (optionally with file names). `python tests/check.py` reports unformatted files as errors. Patterns for every entry type are in `.claude/skills/warband-core/references/dsl-syntax.md`.
 
-A pre-commit hook (`.githooks/pre-commit`) checks the staged module files. If any is not formatted, it formats the file in the working tree and blocks the commit; review, `git add` and commit again. Enable it once per clone with `git config core.hooksPath .githooks`. Do not bypass it with `--no-verify` unless the user asks.
+A pre-commit hook (`.githooks/pre-commit`) checks the staged module files. If any is not formatted, it formats the file in the working tree and blocks the commit; review, `git add` and commit again. A commit-msg hook (`.githooks/commit-msg`) blocks a commit that changes game code or assets without a valid Changelog trailer (see below). Enable both once per clone with `git config core.hooksPath .githooks`. Do not bypass them with `--no-verify` unless the user asks.
 
 To prove that a change left the build untouched (formatting, refactoring), run `python aux_functions/compare_build.py [git-ref]`. It compiles a commit and the working tree in sandboxes and compares every exported file byte for byte.
 
@@ -70,6 +71,22 @@ To prove that a change left the build untouched (formatting, refactoring), run `
 - Prefix scripts that can fail with `cf_`.
 - When only improving text, change the string content and leave the code structure alone.
 - Run Python tools with Python 3.
+
+## Commits & Changelogs
+Every commit that changes what a player sees carries a finished, player-facing sentence in a `Changelog:` trailer. One commit per player-visible change is preferred; a batch commit is allowed if it has one trailer per change.
+
+```
+Fix senate event chain stalling after the fifth event
+
+Changelog: Fixed: Senate events 6 to 9 never appeared; the event chain stopped after the fifth event.
+```
+
+- Categories: `New`, `Changed`, `Balance`, `Fixed`.
+- Name the specific situation a player recognizes. Never mention scripts, variables, slots, files or tests.
+- `Changelog: none` is for refactoring, formatting, tests, docs and tooling.
+- The `.githooks/commit-msg` hook blocks a commit that stages real changes to `module_system/module_*.py` or to mod assets without a valid trailer. It skips merge, `fixup!`, `squash!` and `amend!` commits. Do not use `--no-verify` unless the user asks.
+
+The `changelog` skill (`.claude/skills/changelog/SKILL.md`) collects the trailers, groups the entries, and writes `docs/changelog/<version>.md`. The release workflows use that file as the GitHub release body.
 
 ## Build & Verification
 The compiler is `Warband Refined & Enhanced Compiler Kit (W.R.E.C.K.) v1.1.4`.
@@ -118,4 +135,5 @@ Do not run `compile_fx.bat`: it loops forever. Run its compiler call once from `
 ## Releases & Website
 - Pushing a change to `version.txt` **publishes a release**: a pre-release from `develop` (`create-pre-release.yml`), a stable release from `main` (`create-release.yml`). Change it only when asked.
 - Both zip `Aut_Caesar_Aut_Nihil/` and attach the handbook PDF.
+- Write the player changelog to `docs/changelog/<version>.md` before or with the version bump. Both release workflows use it as the release body; without it they fall back to a placeholder. `update-release-notes.yml` updates an existing release when the file is pushed later. Use the `changelog` skill.
 - `static.yml` deploys `website/` to GitHub Pages on pushes to `develop` or `main` that touch it, after a release workflow, or manually.

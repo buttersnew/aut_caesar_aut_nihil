@@ -199,6 +199,7 @@ The repository is organized into several key directories:
 3.  **Fix Errors:** Address any errors reported by the compiler, even if it also prints `COMPILATION SUCCESSFUL`. The output often provides helpful hints about file names and line numbers for issues like missing commas or parentheses.
 4.  **Compile Shaders (if needed):** If you've edited `mb_src.fx`, run the shader compiler.
 5.  **Test:** Launch the mod in Warband to test your changes.
+6.  **Commit:** A commit that changes the game carries a player-facing `Changelog:` trailer; the `.githooks/commit-msg` hook blocks it otherwise. See `AGENTS.md` and `.claude/skills/changelog/SKILL.md`.
 
 ### Deployment (GitHub Actions)
 
@@ -211,6 +212,10 @@ This repository uses GitHub Actions to automate releases and website deployment.
 *   **`create-release.yml`:**
     *   **Trigger:** Pushing a change to `version.txt` on the `main` branch.
     *   **Action:** Automatically creates a zipped archive of the `Aut_Caesar_Aut_Nihil` folder, drafts a new stable release on GitHub, and uploads the mod zip and the handbook PDF as assets.
+
+*   **`update-release-notes.yml`:**
+    *   **Trigger:** A push to `docs/changelog/*.md` on `develop` or `main`.
+    *   **Action:** Copies the changelog into the matching GitHub release (`v<version>`). Both release workflows also use `docs/changelog/<version>.md` as the release body when the file exists.
 
 *   **`static.yml`:**
     *   **Trigger:** A push to the `website/` directory, the completion of the `create-release`/`create-pre-release` workflow, or manual dispatch.
