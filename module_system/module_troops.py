@@ -796,34 +796,6 @@ itm_arabian_lamellar_armor_1, itm_arabian_lamellar_armor_2,
 itm_arabian_lamellar_armor_3, itm_arabian_armor_b, itm_sarranid_mail_shirt
 ]
 
-# southern semitic:
-# south_semitic_skirmisher,Saydan,Sayd,Ancient South Arabian,Hunter / Skirmisher
-# south_semitic_slinger,Ragal Maqtatel,Ragalim Maqtatelin,South Semitic (Ge'ez/ASA),Foot Fighter / Slinger
-# south_semitic_medium_bowman,Haziy,Hazyan,Ancient South Arabian,Bowman / Archer
-# south_semitic_levy_axeman,Aggaar,Aggaaraan,South Semitic (Ge'ez),Levy Foot Soldier
-# south_semitic_heavy_spearman,Ahmas Haff,Ahmasim Haffin,Ancient South Arabian,Brave Guard / Heavy Spearman
-# south_semitic_camel_archer,Rakib Bakrt Haziy,Rakabat Bakrt Hazyan,Ancient South Arabian,Camel Bow Rider
-# south_semitic_skirmisher_cavalry,Mastasan Dallal,Masa'an Dallalin,South Semitic (Ge'ez/ASA),Scout Rider / Skirmisher Cavalry
-# south_semitic_noble_cavalry,Rakib Qayl,Rakabat Qaylam,Ancient South Arabian,Noble Cavalry / Prince's Rider
-
-# # arabs:
-# arab_archer,Qannot,Qannotan,South Semitic (Ge'ez),Archer
-# arab_slinger,Saydan,Saydanin,Ancient South Arabian,Slinger / Hunter
-# arab_bedouin_spearman,Ragal Bakri,Ragalim Bakrin,Ancient South Arabian,Nomad Foot Soldier
-# arab_levy_spearman,Ragal,Ragalim,Ancient South Arabian,Commoner Infantry
-# arab_peltast,Mastaqatel,Mastaqatelan,South Semitic (Ge'ez),Light Fighter / Skirmisher
-# arab_heavy_infantry,Ahmas Sharah,Ahmasim Sharahin,Ancient South Arabian,Armored Warrior / Heavy Infantry
-# arab_camel_rider,Rakib Bakr,Rakabat Bakr,Ancient South Arabian,Camel Rider
-# arab_skirmisher_cavalry,Rakib Dallal,Rakabat Dallalin,Ancient South Arabian,Scout Horseman / Skirmisher Cavalry
-
-# southern semitic:
-# south_semitic_standard_bearer,Hamil Alam,Hamalat Alam,Ancient South Arabian,Standard-bearer
-# south_semitic_hornman,Nafikh Qarn,Nafikhin Qarn,Ancient South Arabian,Horn-blower / Musician
-
-# # arabs:
-# arab_standard_bearer,Hamil Liwa,Hamalat Liwa,Old North Arabian / Arabic,Standard-bearer
-# arab_hornman,Nafikh Qarn,Nufakh Qarn,Old North Arabian / Arabic,Horn-blower / Musician
-
 iberian_tunic = [itm_iberian_light6, itm_iberian_light5, itm_iberian_light3, itm_iberian_light4]
 
 nomadic_tunic = [itm_kaftan_1, itm_kaftan_2, itm_kaftan_3, itm_sarmatian_light5, itm_sarmatian_light6, itm_sarmatian_light7, itm_scythian_light1, itm_scythian_light2, itm_scythian_light3]
@@ -6782,7 +6754,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
         itm_nubian_axe, itm_nubian_axe_2, itm_throwing_spears, itm_gauntles_1, itm_throwing_spears, itm_african_shield_1, itm_african_shield_2, itm_african_shield_3, itm_numidian_wig, itm_nubian_spear_1, itm_nubian_spear_2, itm_nubian_spear_3, itm_nubian_spear_4, itm_nubian_spear_5, itm_nubian_spear_6,
         itm_nubian_short_sword, itm_nubian_kilt_4], attrib_level_23, wp_melee(160), knows_level_23, african_face_younger, african_face_older],
 
-["saka_deserter", "Sacae Desertor", "Sacae Desertores", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_nubian,
+["saka_deserter", "Sacae Desertor", "Sacae Desertores", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_saka,
     [itm_lance, itm_alan_long_sword, itm_alan_long_sword_ring,
         itm_eastern_shoe_b, itm_eastern_shoe_r, itm_eastern_shoe_y,
         itm_saka_helmet_1, itm_saka_helmet_2, itm_saka_helmet_3,
