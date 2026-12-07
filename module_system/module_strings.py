@@ -8136,6 +8136,8 @@ strings = [
 ("pic_settlement_manor_eastern", "pic_settlement_manor_eastern"),
 ("pic_settlement_manor_nomadic", "pic_settlement_manor_nomadic"),
 ("pic_settlement_manor_african", "pic_settlement_manor_african"),
+("pic_settlement_manor_arabian", "pic_settlement_manor_eastern"), # placeholder until pic_settlement_manor_arabian exists
+("pic_settlement_manor_nubian", "pic_settlement_manor_african"), # placeholder until pic_settlement_manor_nubian exists
 
 ("pic_settlement_mill", "pic_settlement_mill"),
 ("pic_settlement_watchtower", "pic_settlement_watchtower"),
@@ -8147,6 +8149,8 @@ strings = [
 ("pic_settlement_school_celtic", "pic_settlement_school_celtic"),
 ("pic_settlement_school_nomadic", "pic_settlement_school_nomadic"),
 ("pic_settlement_school_african", "pic_settlement_school_african"),
+("pic_settlement_school_arabian", "pic_settlement_school_eastern"), # placeholder until pic_settlement_school_arabian exists
+("pic_settlement_school_nubian", "pic_settlement_school_african"), # placeholder until pic_settlement_school_nubian exists
 
 ("pic_settlement_ironmine", "pic_settlement_ironmine"),
 
@@ -8157,6 +8161,8 @@ strings = [
 ("pic_settlement_changeculture_dacian", "pic_settlement_changeculture_dacian"),
 ("pic_settlement_changeculture_nomadic", "pic_settlement_changeculture_nomadic"),
 ("pic_settlement_changeculture_african", "pic_settlement_changeculture_african"),
+("pic_settlement_changeculture_arabian", "pic_settlement_changeculture_armenian"), # placeholder until pic_settlement_changeculture_arabian exists
+("pic_settlement_changeculture_nubian", "pic_settlement_changeculture_african"), # placeholder until pic_settlement_changeculture_nubian exists
 
 ("pic_settlement_farms", "pic_settlement_farms"),
 ("pic_settlement_farms_eastern", "pic_settlement_farms_eastern"),
@@ -8164,6 +8170,8 @@ strings = [
 ("pic_settlement_farms_germanic", "pic_settlement_farms_germanic"),
 ("pic_settlement_farms_dacian", "pic_settlement_farms_dacian"),
 ("pic_settlement_farms_african", "pic_settlement_farms_african"),
+("pic_settlement_farms_arabian", "pic_settlement_farms_eastern"), # placeholder until pic_settlement_farms_arabian exists
+("pic_settlement_farms_nubian", "pic_settlement_farms_african"), # placeholder until pic_settlement_farms_nubian exists
 
 ("pic_settlement_cattle", "pic_settlement_cattle"),
 
@@ -8174,6 +8182,8 @@ strings = [
 ("pic_settlement_trader_celtic", "pic_settlement_trader_celtic"),
 ("pic_settlement_trader_dacian", "pic_settlement_trader_dacian"),
 ("pic_settlement_trader_african", "pic_settlement_trader_african"),
+("pic_settlement_trader_arabian", "pic_settlement_trader_eastern"), # placeholder until pic_settlement_trader_arabian exists
+("pic_settlement_trader_nubian", "pic_settlement_trader_african"), # placeholder until pic_settlement_trader_nubian exists
 
 ("pic_settlement_quarry", "pic_settlement_quarry"),
 ("pic_settlement_irigation", "pic_settlement_irigation"),
@@ -8188,6 +8198,8 @@ strings = [
 ("pic_settlement_roads_dacian", "pic_settlement_roads_dacian"),
 ("pic_settlement_roads_nomadic", "pic_settlement_roads_nomadic"),
 ("pic_settlement_roads_african", "pic_settlement_roads_african"),
+("pic_settlement_roads_arabian", "pic_settlement_roads_eastern"), # placeholder until pic_settlement_roads_arabian exists
+("pic_settlement_roads_nubian", "pic_settlement_roads_african"), # placeholder until pic_settlement_roads_nubian exists
 
 ("pic_settlement_hospital", "pic_settlement_hospital"),
 ("pic_settlement_hospital_eastern", "pic_settlement_hospital_eastern"),
@@ -8196,6 +8208,8 @@ strings = [
 ("pic_settlement_hospital_dacian", "pic_settlement_hospital_dacian"),
 ("pic_settlement_hospital_nomadic", "pic_settlement_hospital_nomadic"),
 ("pic_settlement_hospital_african", "pic_settlement_hospital_african"),
+("pic_settlement_hospital_arabian", "pic_settlement_hospital_eastern"), # placeholder until pic_settlement_hospital_arabian exists
+("pic_settlement_hospital_nubian", "pic_settlement_hospital_african"), # placeholder until pic_settlement_hospital_nubian exists
 
 ("pic_settlement_prison", "pic_settlement_prison"),
 
@@ -8206,6 +8220,8 @@ strings = [
 ("pic_settlement_fire_celtic", "pic_settlement_fire_celtic"),
 ("pic_settlement_fire_dacian", "pic_settlement_fire_dacian"),
 ("pic_settlement_fire_african", "pic_settlement_fire_african"),
+("pic_settlement_fire_arabian", "pic_settlement_fire_eastern"), # placeholder until pic_settlement_fire_arabian exists
+("pic_settlement_fire_nubian", "pic_settlement_fire_african"), # placeholder until pic_settlement_fire_nubian exists
 
 ("pic_settlement_training", "pic_settlement_training"),
 ("pic_settlement_slavemarket", "pic_settlement_slavemarket"),
@@ -8217,6 +8233,8 @@ strings = [
 ("pic_settlement_barracks_dacian", "pic_settlement_barracks_dacian"),
 ("pic_settlement_barracks_nomadic", "pic_settlement_barracks_nomadic"),
 ("pic_settlement_barracks_african", "pic_settlement_barracks_african"),
+("pic_settlement_barracks_arabian", "pic_settlement_barracks_eastern"), # placeholder until pic_settlement_barracks_arabian exists
+("pic_settlement_barracks_nubian", "pic_settlement_barracks_african"), # placeholder until pic_settlement_barracks_nubian exists
 
 ("pic_settlement_sewers", "pic_settlement_sewers"),
 ("pic_settlement_sewers_eastern", "pic_settlement_sewers_eastern"),
@@ -8224,12 +8242,16 @@ strings = [
 ("pic_settlement_sewers_germanic", "pic_settlement_sewers_germanic"),
 ("pic_settlement_sewers_barbarian", "pic_settlement_sewers_barbarian"),
 ("pic_settlement_sewers_african", "pic_settlement_sewers_african"),
+("pic_settlement_sewers_arabian", "pic_settlement_sewers_eastern"), # placeholder until pic_settlement_sewers_arabian exists
+("pic_settlement_sewers_nubian", "pic_settlement_sewers_african"), # placeholder until pic_settlement_sewers_nubian exists
 
 ("pic_settlement_industry", "pic_settlement_industry"),
 ("pic_settlement_industry_eastern", "pic_settlement_industry_eastern"),
 ("pic_settlement_industry_barbarian", "pic_settlement_industry_barbarian"),
 ("pic_settlement_industry_grain", "pic_settlement_industry_grain"),
 ("pic_settlement_industry_african", "pic_settlement_industry_african"),
+("pic_settlement_industry_arabian", "pic_settlement_industry_eastern"), # placeholder until pic_settlement_industry_arabian exists
+("pic_settlement_industry_nubian", "pic_settlement_industry_african"), # placeholder until pic_settlement_industry_nubian exists
 
 ("pic_settlement_loom", "pic_settlement_loom"),
 ("pic_settlement_loom_eastern", "pic_settlement_loom_eastern"),
@@ -8237,17 +8259,23 @@ strings = [
 ("pic_settlement_loom_celtic", "pic_settlement_loom_celtic"),
 ("pic_settlement_loom_dacian", "pic_settlement_loom_dacian"),
 ("pic_settlement_loom_african", "pic_settlement_loom_african"),
+("pic_settlement_loom_arabian", "pic_settlement_loom_eastern"), # placeholder until pic_settlement_loom_arabian exists
+("pic_settlement_loom_nubian", "pic_settlement_loom_african"), # placeholder until pic_settlement_loom_nubian exists
 
 ("pic_settlement_smithy", "pic_settlement_smithy"),
 ("pic_settlement_smithy_generic", "pic_settlement_smithy_generic"),
 ("pic_settlement_smithy_barbarian", "pic_settlement_smithy_barbarian"),
 ("pic_settlement_smithy_african", "pic_settlement_smithy_african"),
+("pic_settlement_smithy_arabian", "pic_settlement_smithy_generic"), # placeholder until pic_settlement_smithy_arabian exists
+("pic_settlement_smithy_nubian", "pic_settlement_smithy_african"), # placeholder until pic_settlement_smithy_nubian exists
 
 
 ("pic_settlement_port", "pic_settlement_port"),
 ("pic_settlement_port_eastern", "pic_settlement_port_eastern"),
 ("pic_settlement_port_barbarian", "pic_settlement_port_barbarian"),
 ("pic_settlement_port_african", "pic_settlement_port_african"),
+("pic_settlement_port_arabian", "pic_settlement_port_eastern"), # placeholder until pic_settlement_port_arabian exists
+("pic_settlement_port_nubian", "pic_settlement_port_african"), # placeholder until pic_settlement_port_nubian exists
 
 ("pic_settlement_forum", "pic_settlement_forum"),
 ("pic_settlement_forum_celtic", "pic_settlement_forum_celtic"),
@@ -8256,6 +8284,8 @@ strings = [
 ("pic_settlement_forum_nomadic", "pic_settlement_forum_nomadic"),
 ("pic_settlement_forum_germanic", "pic_settlement_forum_germanic"),
 ("pic_settlement_forum_african", "pic_settlement_forum_african"),
+("pic_settlement_forum_arabian", "pic_settlement_forum_eastern"), # placeholder until pic_settlement_forum_arabian exists
+("pic_settlement_forum_nubian", "pic_settlement_forum_african"), # placeholder until pic_settlement_forum_nubian exists
 
 ("pic_settlement_theatre", "pic_settlement_theatre"),
 ("pic_settlement_theatre_eastern", "pic_settlement_theatre_eastern"),
@@ -8264,6 +8294,8 @@ strings = [
 ("pic_settlement_theatre_dacian", "pic_settlement_theatre_dacian"),
 ("pic_settlement_theatre_nomadic", "pic_settlement_theatre_nomadic"),
 ("pic_settlement_theatre_african", "pic_settlement_theatre_african"),
+("pic_settlement_theatre_arabian", "pic_settlement_theatre_eastern"), # placeholder until pic_settlement_theatre_arabian exists
+("pic_settlement_theatre_nubian", "pic_settlement_theatre_african"), # placeholder until pic_settlement_theatre_nubian exists
 
 ("pic_settlement_triumph", "pic_settlement_triumph"),
 ("pic_settlement_triumph_germanic", "pic_settlement_triumph_germanic"),
@@ -8272,6 +8304,8 @@ strings = [
 ("pic_settlement_triumph_dacian", "pic_settlement_triumph_dacian"),
 ("pic_settlement_triumph_nomadic", "pic_settlement_triumph_nomadic"),
 ("pic_settlement_triumph_african", "pic_settlement_triumph_african"),
+("pic_settlement_triumph_arabian", "pic_settlement_triumph_eastern"), # placeholder until pic_settlement_triumph_arabian exists
+("pic_settlement_triumph_nubian", "pic_settlement_triumph_african"), # placeholder until pic_settlement_triumph_nubian exists
 
 ("pic_settlement_water", "pic_settlement_water"),
 ("pic_settlement_water_eastern", "pic_settlement_water_eastern"),
@@ -8280,11 +8314,15 @@ strings = [
 ("pic_settlement_water_dacian", "pic_settlement_water_dacian"),
 ("pic_settlement_water_nomadic", "pic_settlement_water_nomadic"),
 ("pic_settlement_water_african", "pic_settlement_water_african"),
+("pic_settlement_water_arabian", "pic_settlement_water_eastern"), # placeholder until pic_settlement_water_arabian exists
+("pic_settlement_water_nubian", "pic_settlement_water_african"), # placeholder until pic_settlement_water_nubian exists
 
 ("pic_settlement_temple", "pic_settlement_temple"),
 ("pic_settlement_temple_barbarian", "pic_settlement_temple_barbarian"),
 ("pic_settlement_temple_eastern", "pic_settlement_temple_eastern"),
 ("pic_settlement_temple_african", "pic_settlement_temple_african"),
+("pic_settlement_temple_arabian", "pic_settlement_temple_eastern"), # placeholder until pic_settlement_temple_arabian exists
+("pic_settlement_temple_nubian", "pic_settlement_temple_african"), # placeholder until pic_settlement_temple_nubian exists
 
 ("pic_settlement_amphitheatre", "pic_settlement_amphitheatre"),
 
@@ -8382,6 +8420,10 @@ strings = [
 ("sewers_description_berber", "A seguia is a channel that directs water through the settlement. Keeping the water supply clean will improve the health of the population and decrease probability of diseases."),
 ("sewers_name_garamantian", "Foggara"),
 ("sewers_description_garamantian", "Foggaras are the underground water tunnels for which the Garamantes are famed. Supplying the settlement with fresh water will improve the health of the population and decrease probability of diseases."),
+("sewers_name_arabian", "Rock Cisterns"),
+("sewers_description_arabian", "The Nabataeans are masters of hidden cisterns cut into the rock, which catch the rare winter rains. Supplying the settlement with fresh water will improve the health of the population and decrease probability of diseases."),
+("sewers_name_nubian", "Hafir"),
+("sewers_description_nubian", "A hafir is a great reservoir dug to collect the summer rains, as the Kushites build them in the Butana. Supplying the settlement with fresh water will improve the health of the population and decrease probability of diseases."),
 
 ("mills_name_rome", "Industrial Mills"),
 ("mills_description_rome", "An industrial mill will increase production of bread and other goods and thus increase wealth and rents."),
@@ -8399,6 +8441,10 @@ strings = [
 ("mills_description_berber", "Building mills and granaries will increase production of bread and other goods and thus increase wealth and rents."),
 ("mills_name_garamantian", "Desert Granary"),
 ("mills_description_garamantian", "Building a desert granary will increase production of grain and other goods and thus increase wealth and rents."),
+("mills_name_arabian", "Oasis Mills"),
+("mills_description_arabian", "Mills and presses for grain and dates will increase production of bread and other goods and thus increase wealth and rents."),
+("mills_name_nubian", "Sorghum Granaries"),
+("mills_description_nubian", "Granaries and grinding stones for sorghum and millet will increase production of bread and other goods and thus increase wealth and rents."),
 
 ("looms_name_rome", "Industrial Looms"),
 ("looms_description_rome", "Industrial looms will increase production of linen and wool cloths and thus increase wealth and rents."),
@@ -8416,6 +8462,10 @@ strings = [
 ("looms_description_berber", "The Berber people are renowned weavers. Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
 ("looms_name_garamantian", "Desert Weavers"),
 ("looms_description_garamantian", "Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
+("looms_name_arabian", "Tent Weavers"),
+("looms_description_arabian", "Arab weavers spin goat hair and wool into tents and cloth. Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
+("looms_name_nubian", "Cotton Weavers"),
+("looms_description_nubian", "The weavers of Meroe are among the first to work cotton. Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
 
 ("smithies_name_rome", "Industrial Smithies"),
 ("smithies_description_rome", "Industrial smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
@@ -8433,6 +8483,10 @@ strings = [
 ("smithies_description_berber", "Smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
 ("smithies_name_garamantian", "Desert Smithies"),
 ("smithies_description_garamantian", "Smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
+("smithies_name_arabian", "Caravan Smithies"),
+("smithies_description_arabian", "Smithies that shoe the caravans and forge their weapons will increase production of tools and other metal goods and thus increase wealth and rents."),
+("smithies_name_nubian", "Iron Furnaces"),
+("smithies_description_nubian", "The furnaces of Meroe are famous for their iron. Smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
 
 ("fishing_name_rome", "Fishing Port"),
 ("fishing_description_rome", "Building an own port for a fishing fleet will increase the production of fish and thus increase rents. It will also generate 500 denarii which are added to the rents (tolls)."),
@@ -8454,6 +8508,10 @@ strings = [
 ("roads_description_berber", "Establishing reliable desert tracks and caravan routes will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
 ("roads_name_garamantian", "Caravan Route"),
 ("roads_description_garamantian", "Establishing reliable trans-Saharan caravan routes will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
+("roads_name_arabian", "Incense Road Stations"),
+("roads_description_arabian", "Wells and stations along the incense road will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
+("roads_name_nubian", "Nile Caravan Route"),
+("roads_description_nubian", "Securing the caravan routes along the Nile and across the desert will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
 
 ("hospital_name_rome", "Hospital"),
 ("hospital_description_rome", "A hospital will improve the health of the population and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
@@ -8471,6 +8529,10 @@ strings = [
 ("hospital_description_berber", "A marabout healer will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
 ("hospital_name_garamantian", "Oasis Healer"),
 ("hospital_description_garamantian", "A healer at the oasis will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
+("hospital_name_arabian", "Balsam Healer"),
+("hospital_description_arabian", "A healer skilled with balsam, myrrh and frankincense will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
+("hospital_name_nubian", "Healing Sanctuary"),
+("hospital_description_nubian", "Priests in a healing sanctuary will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
 
 ("habour_name_rome", "Great Harbour"),
 ("habour_description_rome", "Enlarging the port will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
@@ -8488,6 +8550,10 @@ strings = [
 ("habour_description_berber", "Enlarging the coastal port will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
 ("habour_name_garamantian", "Oasis Trading Post"),
 ("habour_description_garamantian", "Expanding the oasis trading post will increase trade revenue and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
+("habour_name_arabian", "Incense Harbour"),
+("habour_description_arabian", "Expanding the harbour for the ships of the incense trade will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
+("habour_name_nubian", "Merchant Harbour"),
+("habour_description_nubian", "Expanding the harbour for the boats of Kushite traders will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
 
 
 ("farming_name_rome", "Provincial Farming"),
@@ -8506,6 +8572,10 @@ strings = [
 ("farming_description_berber", "Investing into new farmsteads and irrigation will increase the production of grain and other goods and thus increase rents."),
 ("farming_name_garamantian", "Oasis Farms"),
 ("farming_description_garamantian", "Investing into oasis farms and irrigation will increase the production of grain, dates and other goods and thus increase rents."),
+("farming_name_arabian", "Terraced Wadi Fields"),
+("farming_description_arabian", "Terraces and dams that catch the floods of the wadis will increase the production of grain and other goods and thus increase rents."),
+("farming_name_nubian", "Shaduf Fields"),
+("farming_description_nubian", "Lifting water from the river with shadufs to irrigate new fields will increase the production of grain and other goods and thus increase rents."),
 
 
 ("pasture_name_rome", "Provincial pastureland"),
@@ -8524,6 +8594,10 @@ strings = [
 ("pasture_description_berber", "Increasing the pastureland will allow more cattle, sheep and horses to graze, which will generate more rents over time."),
 ("pasture_name_garamantian", "Desert Herds"),
 ("pasture_description_garamantian", "Increasing the desert herds of camels, goats and horses will generate more rents over time."),
+("pasture_name_arabian", "Camel Herds"),
+("pasture_description_arabian", "Increasing the herds of camels, goats and sheep will generate more rents over time."),
+("pasture_name_nubian", "Cattle Herds"),
+("pasture_description_nubian", "Cattle are the pride and wealth of Kush. Increasing the herds will generate more rents over time."),
 
 
 ("trader_name_rome", "Provincial Trader"),
@@ -8542,6 +8616,10 @@ strings = [
 ("trader_description_berber", "A suq will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
 ("trader_name_garamantian", "Oasis Bazaar"),
 ("trader_description_garamantian", "An oasis bazaar will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
+("trader_name_arabian", "Caravan Market"),
+("trader_description_arabian", "A caravan market will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
+("trader_name_nubian", "Ivory Market"),
+("trader_description_nubian", "A market for ivory, ebony and gold will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
 
 
 ("ironmine_name_rome", "Iron mine"),
@@ -8576,6 +8654,10 @@ strings = [
 ("firefighters_description_berber", "Build a sanctuary for Anzar, the Berber god of rain, to honour him. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 ("firefighters_name_garamantian", "Sanctuary of Gurzil"),
 ("firefighters_description_garamantian", "Build a sanctuary to honor Gurzil, the Garamantian war deity. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("firefighters_name_arabian", "Sanctuary of Dushara"),
+("firefighters_description_arabian", "Build a sanctuary with a sacred standing stone for Dushara, the lord of the mountains. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("firefighters_name_nubian", "Temple of Apedemak"),
+("firefighters_description_nubian", "Build a temple for Apedemak, the lion-headed war god of Kush. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 
 ("watchtower_name_rome", "Watch Tower"),
 ("watchtower_description_rome", "A watch tower lets the villagers raise alarm earlier. The time it takes for enemies to loot the village increases by 50%."),
@@ -8596,6 +8678,10 @@ strings = [
 ("school_description_berber", "Building a hall where the elders can gather will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 ("school_name_garamantian", "Council of Elders"),
 ("school_description_garamantian", "Building a place where the elders can gather will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("school_name_arabian", "Marzeah Hall"),
+("school_description_arabian", "A hall for the marzeah, the sacred banquet fellowship of the leading families, will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("school_name_nubian", "Scribal School"),
+("school_description_nubian", "A school where scribes learn the Meroitic script will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 
 ("messenger_post_name_rome", "Messenger Post"),
 ("messenger_post_description_rome", "A messenger post lets the inhabitants send you a message whenever enemies are nearby, even if you are far away from here. It will cost 250 denarii a month to maintain (costs will be paid from rents)."),
@@ -8621,6 +8707,10 @@ strings = [
 ("forum_description_berber", "Building a grand court for the agellid is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
 ("forum_name_garamantian", "Royal Court of the Garamantes"),
 ("forum_description_garamantian", "Building a grand royal court is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
+("forum_name_arabian", "Court of the Malik"),
+("forum_description_arabian", "Building a grand court for the malik is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
+("forum_name_nubian", "Palace of the Qore"),
+("forum_description_nubian", "Building a palace for the qore, the king of Kush, is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
 
 ("temple_name_rome", "Temple of {s38}"),
 ("temple_description_rome", "Your own temple to honor {s38} will allow you to make sacrifices at the town. It will for sure please {s38}."),
@@ -8641,6 +8731,10 @@ strings = [
 ("theatre_description_berber", "Hosting great tribal gatherings gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 ("theatre_name_garamantian", "Chariot Games"),
 ("theatre_description_garamantian", "Hosting great four-horse chariot races, for which the Garamantes are feared, gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("theatre_name_arabian", "Rock-Cut Theatre"),
+("theatre_description_arabian", "A theatre carved into the living rock gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("theatre_name_nubian", "Festival of Amun"),
+("theatre_description_nubian", "Hosting the great festival of Amun gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 
 ("public_baths_name_rome", "Public Baths"),
 ("public_baths_description_rome", "Baths are a place for people to enjoy. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
@@ -8658,6 +8752,10 @@ strings = [
 ("public_baths_description_berber", "A sacred spring is a place of reverence and enjoyment. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 ("public_baths_name_garamantian", "Sacred Oasis"),
 ("public_baths_description_garamantian", "A sacred oasis dedicated to the gods is a place of reverence and enjoyment. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("public_baths_name_arabian", "High Place of Sacrifice"),
+("public_baths_description_arabian", "A high place on the mountain for sacrifices and sacred feasts is a place of reverence. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("public_baths_name_nubian", "Royal Bath"),
+("public_baths_description_nubian", "A royal bath with fountains and statues, like the one in Meroe, is a place of reverence and enjoyment. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 
 ("triumphal_arch_name_rome", "Triumphal Arch"),
 ("triumphal_arch_description_rome", "A triumphal arch show your most famous victories over your enemies. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
@@ -8675,6 +8773,10 @@ strings = [
 ("triumphal_arch_description_berber", "A stele to commemorate your most famous victories over your enemies. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
 ("triumphal_arch_name_garamantian", "Victory Stele of the Garamantes"),
 ("triumphal_arch_description_garamantian", "A great stele to commemorate your most famous victories. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
+("triumphal_arch_name_arabian", "Rock-Cut Tomb"),
+("triumphal_arch_description_arabian", "A monumental tomb front carved into the cliff keeps your memory alive. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
+("triumphal_arch_name_nubian", "Royal Pyramid"),
+("triumphal_arch_description_nubian", "A steep pyramid with an offering chapel keeps your memory alive. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
 
 
 ("barracks_name_rome", "Barracks"),
@@ -8693,6 +8795,10 @@ strings = [
 ("barracks_description_berber", "Build a warrior encampment to encourage warriors of your people to settle here. It will allow you to recruit troops of your kingdom."),
 ("barracks_name_garamantian", "Charioteer's Camp"),
 ("barracks_description_garamantian", "Build a charioteer's camp to give warriors and charioteers of your people a place to train. It will allow you to recruit troops of your kingdom."),
+("barracks_name_arabian", "Camel Rider Camp"),
+("barracks_description_arabian", "Build a camp to give camel riders and warriors of your people a place to live. It will allow you to recruit troops of your kingdom."),
+("barracks_name_nubian", "Archers' Encampment"),
+("barracks_description_nubian", "Kush is called the Land of the Bow. Build an encampment to give the archers and warriors of your people a place to train. It will allow you to recruit troops of your kingdom."),
 
 ("culture_name_rome", "Romanize the population"),
 ("culture_description_rome", "By introducing your traditions, laws and rituals to the local population, you can change the culture of the settlement in a peaceful way."),
@@ -8710,6 +8816,10 @@ strings = [
 ("culture_description_berber", "By settling Berber warriors and people you can change the culture of the settlement in a peaceful way."),
 ("culture_name_garamantian", "Settle Garamantian People"),
 ("culture_description_garamantian", "By settling Garamantian warriors and people you can change the culture of the settlement in a peaceful way."),
+("culture_name_arabian", "Settle Arab Tribes"),
+("culture_description_arabian", "By settling Arab warriors and their families you can change the culture of the settlement in a peaceful way."),
+("culture_name_nubian", "Settle Kushite People"),
+("culture_description_nubian", "By settling Kushite warriors and people you can change the culture of the settlement in a peaceful way."),
 
 ("event_mild_winter_name", "mild winter"),
 ("event_mild_winter_description", "The current winter is mild."),

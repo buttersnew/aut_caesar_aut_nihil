@@ -30548,6 +30548,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_sewers_name_germanic"),
             (assign, ":string_description", "str_sewers_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_sewers_name_nomadic"),
             (assign, ":string_description", "str_sewers_description_nomadic"),
@@ -30568,6 +30569,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_sewers_name_garamantian"),
             (assign, ":string_description", "str_sewers_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_sewers_name_arabian"),
+            (assign, ":string_description", "str_sewers_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_sewers_name_nubian"),
+            (assign, ":string_description", "str_sewers_description_nubian"),
         (try_end),
 
         (str_store_string, s0, ":string_name"),
@@ -30595,6 +30604,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_mills_name_germanic"),
             (assign, ":string_description", "str_mills_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_mills_name_nomadic"),
             (assign, ":string_description", "str_mills_description_nomadic"),
@@ -30615,6 +30625,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_mills_name_garamantian"),
             (assign, ":string_description", "str_mills_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_mills_name_arabian"),
+            (assign, ":string_description", "str_mills_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_mills_name_nubian"),
+            (assign, ":string_description", "str_mills_description_nubian"),
         (try_end),
 
         (str_store_string, s0, ":string_name"),
@@ -30643,6 +30661,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_looms_name_germanic"),
             (assign, ":string_description", "str_looms_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_looms_name_nomadic"),
             (assign, ":string_description", "str_looms_description_nomadic"),
@@ -30663,6 +30682,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_looms_name_garamantian"),
             (assign, ":string_description", "str_looms_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_looms_name_arabian"),
+            (assign, ":string_description", "str_looms_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_looms_name_nubian"),
+            (assign, ":string_description", "str_looms_description_nubian"),
         (try_end),
 
         (str_store_string, s0, ":string_name"),
@@ -30690,6 +30717,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_smithies_name_germanic"),
             (assign, ":string_description", "str_smithies_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_smithies_name_nomadic"),
             (assign, ":string_description", "str_smithies_description_nomadic"),
@@ -30710,6 +30738,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_smithies_name_garamantian"),
             (assign, ":string_description", "str_smithies_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_smithies_name_arabian"),
+            (assign, ":string_description", "str_smithies_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_smithies_name_nubian"),
+            (assign, ":string_description", "str_smithies_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30742,6 +30778,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_roads_name_germanic"),
             (assign, ":string_description", "str_roads_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_roads_name_nomadic"),
             (assign, ":string_description", "str_roads_description_nomadic"),
@@ -30762,6 +30799,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_roads_name_garamantian"),
             (assign, ":string_description", "str_roads_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_roads_name_arabian"),
+            (assign, ":string_description", "str_roads_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_roads_name_nubian"),
+            (assign, ":string_description", "str_roads_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30788,6 +30833,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_hospital_name_germanic"),
             (assign, ":string_description", "str_hospital_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_hospital_name_nomadic"),
             (assign, ":string_description", "str_hospital_description_nomadic"),
@@ -30808,6 +30854,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_hospital_name_garamantian"),
             (assign, ":string_description", "str_hospital_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_hospital_name_arabian"),
+            (assign, ":string_description", "str_hospital_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_hospital_name_nubian"),
+            (assign, ":string_description", "str_hospital_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30834,6 +30888,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_habour_name_germanic"),
             (assign, ":string_description", "str_habour_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_habour_name_nomadic"),
             (assign, ":string_description", "str_habour_description_nomadic"),
@@ -30854,6 +30909,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_habour_name_garamantian"),
             (assign, ":string_description", "str_habour_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_habour_name_arabian"),
+            (assign, ":string_description", "str_habour_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_habour_name_nubian"),
+            (assign, ":string_description", "str_habour_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30880,6 +30943,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_farming_name_germanic"),
             (assign, ":string_description", "str_farming_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_farming_name_nomadic"),
             (assign, ":string_description", "str_farming_description_nomadic"),
@@ -30900,6 +30964,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_farming_name_garamantian"),
             (assign, ":string_description", "str_farming_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_farming_name_arabian"),
+            (assign, ":string_description", "str_farming_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_farming_name_nubian"),
+            (assign, ":string_description", "str_farming_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30926,6 +30998,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_pasture_name_germanic"),
             (assign, ":string_description", "str_pasture_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_pasture_name_nomadic"),
             (assign, ":string_description", "str_pasture_description_nomadic"),
@@ -30946,6 +31019,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_pasture_name_garamantian"),
             (assign, ":string_description", "str_pasture_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_pasture_name_arabian"),
+            (assign, ":string_description", "str_pasture_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_pasture_name_nubian"),
+            (assign, ":string_description", "str_pasture_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -30972,6 +31053,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_trader_name_germanic"),
             (assign, ":string_description", "str_trader_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_trader_name_nomadic"),
             (assign, ":string_description", "str_trader_description_nomadic"),
@@ -30992,6 +31074,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_trader_name_garamantian"),
             (assign, ":string_description", "str_trader_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_trader_name_arabian"),
+            (assign, ":string_description", "str_trader_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_trader_name_nubian"),
+            (assign, ":string_description", "str_trader_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31054,6 +31144,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_firefighters_name_germanic"),
             (assign, ":string_description", "str_firefighters_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_firefighters_name_nomadic"),
             (assign, ":string_description", "str_firefighters_description_nomadic"),
@@ -31074,6 +31165,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_firefighters_name_garamantian"),
             (assign, ":string_description", "str_firefighters_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_firefighters_name_arabian"),
+            (assign, ":string_description", "str_firefighters_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_firefighters_name_nubian"),
+            (assign, ":string_description", "str_firefighters_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31106,6 +31205,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_school_name_germanic"),
             (assign, ":string_description", "str_school_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_school_name_nomadic"),
             (assign, ":string_description", "str_school_description_nomadic"),
@@ -31126,6 +31226,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_school_name_garamantian"),
             (assign, ":string_description", "str_school_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_school_name_arabian"),
+            (assign, ":string_description", "str_school_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_school_name_nubian"),
+            (assign, ":string_description", "str_school_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31170,6 +31278,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_forum_name_germanic"),
             (assign, ":string_description", "str_forum_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_forum_name_nomadic"),
             (assign, ":string_description", "str_forum_description_nomadic"),
@@ -31190,6 +31299,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_forum_name_garamantian"),
             (assign, ":string_description", "str_forum_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_forum_name_arabian"),
+            (assign, ":string_description", "str_forum_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_forum_name_nubian"),
+            (assign, ":string_description", "str_forum_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31224,6 +31341,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_theatre_name_germanic"),
             (assign, ":string_description", "str_theatre_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_theatre_name_nomadic"),
             (assign, ":string_description", "str_theatre_description_nomadic"),
@@ -31244,6 +31362,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_theatre_name_garamantian"),
             (assign, ":string_description", "str_theatre_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_theatre_name_arabian"),
+            (assign, ":string_description", "str_theatre_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_theatre_name_nubian"),
+            (assign, ":string_description", "str_theatre_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31270,6 +31396,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_public_baths_name_germanic"),
             (assign, ":string_description", "str_public_baths_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_public_baths_name_nomadic"),
             (assign, ":string_description", "str_public_baths_description_nomadic"),
@@ -31290,6 +31417,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_public_baths_name_garamantian"),
             (assign, ":string_description", "str_public_baths_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_public_baths_name_arabian"),
+            (assign, ":string_description", "str_public_baths_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_public_baths_name_nubian"),
+            (assign, ":string_description", "str_public_baths_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31316,6 +31451,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_triumphal_arch_name_germanic"),
             (assign, ":string_description", "str_triumphal_arch_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_triumphal_arch_name_nomadic"),
             (assign, ":string_description", "str_triumphal_arch_description_nomadic"),
@@ -31336,6 +31472,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_triumphal_arch_name_garamantian"),
             (assign, ":string_description", "str_triumphal_arch_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_triumphal_arch_name_arabian"),
+            (assign, ":string_description", "str_triumphal_arch_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_triumphal_arch_name_nubian"),
+            (assign, ":string_description", "str_triumphal_arch_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31365,6 +31509,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_barracks_name_germanic"),
             (assign, ":string_description", "str_barracks_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_barracks_name_nomadic"),
             (assign, ":string_description", "str_barracks_description_nomadic"),
@@ -31385,6 +31530,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_barracks_name_garamantian"),
             (assign, ":string_description", "str_barracks_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_barracks_name_arabian"),
+            (assign, ":string_description", "str_barracks_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_barracks_name_nubian"),
+            (assign, ":string_description", "str_barracks_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31411,6 +31564,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_culture_name_germanic"),
             (assign, ":string_description", "str_culture_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_culture_name_nomadic"),
             (assign, ":string_description", "str_culture_description_nomadic"),
@@ -31431,6 +31585,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_culture_name_garamantian"),
             (assign, ":string_description", "str_culture_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_culture_name_arabian"),
+            (assign, ":string_description", "str_culture_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_culture_name_nubian"),
+            (assign, ":string_description", "str_culture_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -31457,6 +31619,7 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_culture_name_germanic"),
             (assign, ":string_description", "str_culture_description_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, ":string_name", "str_culture_name_nomadic"),
             (assign, ":string_description", "str_culture_description_nomadic"),
@@ -31477,6 +31640,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #Garamantian
             (assign, ":string_name", "str_culture_name_garamantian"),
             (assign, ":string_description", "str_culture_description_garamantian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, ":string_name", "str_culture_name_arabian"),
+            (assign, ":string_description", "str_culture_description_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, ":string_name", "str_culture_name_nubian"),
+            (assign, ":string_description", "str_culture_description_nubian"),
         (try_end),
         (str_store_string, s0, ":string_name"),
         (str_store_string, s1, ":string_description"),
@@ -76568,6 +76739,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_manor_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_manor_nomadic"),
         (else_try),
@@ -76581,6 +76753,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_manor_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_manor_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_manor_nubian"),
         (try_end),
     (else_try),
         (eq, ":improvement_no", slot_center_has_guard),
@@ -76598,6 +76776,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_sewers_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_sewers_nomadic"),
         (else_try),
@@ -76611,6 +76790,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_sewers_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_sewers_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_sewers_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76629,6 +76814,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_industry_barbarian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_industry_grain"),
         (else_try),
@@ -76642,6 +76828,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_industry_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_industry_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_industry_nubian"),
         (else_try), ##fallback
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76660,6 +76852,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_loom_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_loom_celtic"),
         (else_try),
@@ -76673,6 +76866,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_loom_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_loom_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_loom_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76691,6 +76890,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_smithy_barbarian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_smithy_barbarian"),
         (else_try),
@@ -76704,6 +76904,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_smithy_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_smithy_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_smithy_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76725,6 +76931,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_roads_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_roads_nomadic"),
         (else_try),
@@ -76738,6 +76945,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_roads_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_roads_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_roads_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76756,6 +76969,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_hospital_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_hospital_nomadic"),
         (else_try),
@@ -76769,6 +76983,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_hospital_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_hospital_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_hospital_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76787,6 +77007,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_port_barbarian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_port_barbarian"),
         (else_try),
@@ -76800,6 +77021,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_port_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_port_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_port_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76818,6 +77045,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_farms_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_farms_celtic"),
         (else_try),
@@ -76831,6 +77059,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_farms_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_farms_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_farms_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76849,6 +77083,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_cattle"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_cattle"),
         (else_try),
@@ -76876,6 +77111,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_trader_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_trader_nomadic"),
         (else_try),
@@ -76889,6 +77125,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_trader_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_trader_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_trader_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76925,6 +77167,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_fire_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_fire_nomadic"),
         (else_try),
@@ -76938,6 +77181,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_fire_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_fire_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_fire_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76959,6 +77208,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_school_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_school_nomadic"),
         (else_try),
@@ -76972,6 +77222,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_school_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_school_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_school_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -76999,6 +77255,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_forum_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_forum_nomadic"),
         (else_try),
@@ -77012,6 +77269,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_forum_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_forum_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_forum_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -77030,6 +77293,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_temple_barbarian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_temple_barbarian"),
         (else_try),
@@ -77043,6 +77307,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_temple_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_temple_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_temple_nubian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_bosporan"), #bosporan
             (eq, ":culture", "fac_culture_roman"), #roman
@@ -77061,6 +77331,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_theatre_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_theatre_nomadic"),
         (else_try),
@@ -77074,6 +77345,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_theatre_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_theatre_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_theatre_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -77092,6 +77369,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_water_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_water_nomadic"),
         (else_try),
@@ -77105,6 +77383,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_water_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_water_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_water_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -77123,6 +77407,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_triumph_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_triumph_nomadic"),
         (else_try),
@@ -77136,6 +77421,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_triumph_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_triumph_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_triumph_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -77154,6 +77445,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_barracks_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_barracks_nomadic"),
         (else_try),
@@ -77167,6 +77459,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_barracks_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_barracks_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_barracks_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
@@ -77186,6 +77484,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_germanic"), #Germanic
             (assign, reg0, "str_pic_settlement_changeculture_germanic"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_saka"), #saka
             (eq, ":culture", "fac_culture_sarmatian"), #nomadic
             (assign, reg0, "str_pic_settlement_changeculture_nomadic"),
         (else_try),
@@ -77199,6 +77498,12 @@ scripts = scripts_hardcoded + [
             (this_or_next|eq, ":culture", "fac_culture_berber"), #african
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_changeculture_african"),
+        (else_try),
+            (eq, ":culture", "fac_culture_arabian"), #Arabian
+            (assign, reg0, "str_pic_settlement_changeculture_arabian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_nubian"), #Nubian
+            (assign, reg0, "str_pic_settlement_changeculture_nubian"),
         (else_try),
             # (this_or_next|eq, ":culture", "fac_culture_bosporan"),#bosporan
             # (eq, ":culture", "fac_culture_roman"),#roman
