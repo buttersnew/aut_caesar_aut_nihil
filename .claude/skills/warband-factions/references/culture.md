@@ -21,7 +21,7 @@ Best templates: `culture_garamantian` and `culture_berber`, which are complete. 
 | party template `culture_18_town_watch` | `module_party_templates.py` | after `culture_17_town_watch`, **before** `culture_4_1_town_watch` |
 | string `culture_18_town_watch` | `module_strings.py` | at the same position as the template (see cohort names below) |
 
-**Cohort names:** `get_cohort_name_to_s5` uses `str_mercenary_guard + (template - pt_mercenary_guard)` for every template from `pt_mercenary_guard` to `pt_steppe_bandit_lair`: mercenaries, custom retinues, town watches and reinforcement templates. The strings must mirror that template block entry by entry. At HEAD `culture_4_1_town_watch` sits in the wrong place in the strings (prerequisite fix, see `pitfalls.md`). `faction_inventory.py --check` compares both lists.
+**Cohort names:** `get_cohort_name_to_s5` uses `str_mercenary_guard + (template - pt_mercenary_guard)` for every template from `pt_mercenary_guard` to `pt_steppe_bandit_lair`: mercenaries, custom retinues, town watches and reinforcement templates. The strings must mirror that template block entry by entry, so add the `culture_18_town_watch` string after `culture_17_town_watch`, before `culture_4_1_town_watch`, exactly like the template. `faction_inventory.py --check` compares both lists.
 
 ### Range tests that depend on culture order
 | Test | Meaning |

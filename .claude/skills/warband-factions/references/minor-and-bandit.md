@@ -7,7 +7,7 @@
 |-------|------|
 | bandit factions: hardcoded `is_between ... "fac_roman_rebells", "fac_nasamones"` (`module_simple_triggers.py`) | new bandit faction after `autololes`, before `nasamones` |
 | `minor_kingdoms_begin/end` = `fac_nasamones` .. `fac_minor_kingdoms_end` | new minor faction after the last one (`dahae`) |
-| minor arms: `mesh_pic_arms_baquates + (faction - minor_kingdoms_begin)` (`module_tableau_materials.py`) | `pic_arms_<name>` after the last minor arms mesh |
+| minor arms: `mesh_pic_arms_nasamones + (faction - minor_kingdoms_begin)` (`module_tableau_materials.py`) | `pic_arms_<faction id>` after the last minor arms mesh; mesh names follow the faction ids and order |
 | minor descriptions: `str_minor_faction_description_nasamones + offset` (`module_scripts_hardcoded.py`) | `minor_faction_description_<name>` after the last one |
 | `minor_kings_begin/end` = `trp_slavic_king` .. `trp_baquates_queen` | king before `baquates_queen` |
 | `minor_queens_begin/end` = `trp_baquates_queen` .. `trp_arabian_richmerchant` | queen/princess before `arabian_richmerchant`; kings and queens stay contiguous |

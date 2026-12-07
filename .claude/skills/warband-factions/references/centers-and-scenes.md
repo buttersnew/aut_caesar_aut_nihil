@@ -33,9 +33,9 @@
 
 | Block | Count must equal | Note |
 |-------|------------------|------|
-| `town_N_mayor`, `town_N_tavernkeeper`, `town_N_weaponsmith`, `town_N_armorer`, `town_N_merchant`, `town_N_horse_merchant`, `town_N_arena_master`, `town_N_master_craftsman` | towns | craftsmen are short at HEAD (52 for 54 towns) |
-| `town_N_seneschal` then `castle_N_seneschal` | towns + castles | walled-center offset; short at HEAD. Towns come first, so a new town shifts all castle seneschals: add the town seneschal after the last town seneschal |
-| `town_N_slave_trader` | towns + castles (walled-center offset in `get_slave_merchant_troop`) | short at HEAD (49) |
+| `town_N_mayor`, `town_N_tavernkeeper`, `town_N_weaponsmith`, `town_N_armorer`, `town_N_merchant`, `town_N_horse_merchant`, `town_N_arena_master`, `town_N_master_craftsman` | towns | craftsmen have fixed faces: generate them with `aux_functions/face_keys.py random --skin man --like culture_<x>` |
+| `town_N_seneschal` then `castle_N_seneschal` | towns + castles | walled-center offset. Towns come first, so a new town shifts all castle seneschals: add the town seneschal after the last town seneschal |
+| `town_N_slave_trader` | towns + castles (walled-center offset in `get_slave_merchant_troop`) | short (49), see `pitfalls.md` |
 | `village_N_elder` | villages | before `merchants_end` |
 
 `faction_inventory.py --check` compares the counts. Fix shortages before adding centers (`pitfalls.md`).

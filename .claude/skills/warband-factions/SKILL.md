@@ -62,8 +62,7 @@ Summarize all answers as a table and get confirmation before editing.
 ### 3. Prerequisites
 Run `--check` and read `references/pitfalls.md`. If the change hits a known limit or bug, fix it first in its own commit, after telling the user:
 - A 30th kingdom: widen the per-faction slot ranges and the kingdom selection screen.
-- New towns, castles or walled centers: make the per-center troop blocks complete (craftsmen, seneschals, slave traders).
-- A new culture: realign the cohort name strings (`culture_4_1_town_watch`).
+- New towns, castles or walled centers: check the slave trader block (`pitfalls.md`); craftsmen and seneschals are complete and must stay so.
 
 ### 4. Implement
 Work in this order, so that every reference already exists when it is used:

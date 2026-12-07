@@ -464,8 +464,18 @@ def run_checks(m, focus_cultures, focus_kingdoms):
         E("module_meshes.py: pic_arms_swadian must directly follow pic_recruits (mesh_pic_recruits + faction offset)")
     expect("kingdom arms meshes (from pic_arms_swadian)",
            contiguous_run(meshes, "pic_arms_swadian", r"pic_\w*arms\w*")[0], nk, "module_meshes.py")
-    expect("minor arms meshes (from pic_arms_baquates)",
-           contiguous_run(meshes, "pic_arms_baquates", r"pic_arms_\w+")[0], nm, "module_meshes.py")
+    # minor arms: mesh_pic_arms_<first> + (faction - minor_kingdoms_begin) in module_tableau_materials.py
+    base = None
+    for line in read("module_tableau_materials.py"):
+        x = re.search(r'store_add, ":banner_mesh", "mesh_(pic_arms_\w+)", ":faction_no"', line)
+        if x:
+            base = x.group(1)
+    if base:
+        _, run = contiguous_run(meshes, base, r"pic_arms_\w+")
+        want = [f"pic_arms_{f}" for f in m.minors]
+        if run[:nm] != want:
+            E(f"module_meshes.py: minor arms meshes from {base} are {run[:nm]}, expected {want} "
+              f"(mesh_{base} + minor faction offset; mesh names follow the faction ids)")
     expect("minor_faction_description_*",
            contiguous_run(strings, "minor_faction_description_nasamones", r"minor_faction_description_\w+")[0], nm,
            "module_strings.py")
