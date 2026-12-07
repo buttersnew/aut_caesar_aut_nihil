@@ -104,6 +104,16 @@ python aux_functions/update_companion_dialogues.py npcN
 
 `aux_functions/visualize_companions.py` (needs `pyvis`) regenerates the relationship graph in `website_content/data/companion_graph.html`. Cultures and their node colors are read from the `culture_*` factions in `module_factions.py`, so a new culture needs no script change.
 
+## Face Key
+Generate the companion's face key with `aux_functions/face_keys.py` (skin from the troop flags: plain `tf_hero` → `man`, `tf_female` → `woman`, `tf_male_north_african` → `man_north_african`, etc.):
+
+```powershell
+python aux_functions/face_keys.py random --skin man --like culture_celtic --age 30 --count 3
+python aux_functions/face_keys.py decode trp_npc12
+```
+
+`--like` samples face texture and hair color from existing heroes of the culture; `--age` is 0–63 (look, not years). `encode` and `set` change single fields (hair, beard, face texture, hair color, age, `--morph slider=0..7`).
+
 ## Naming Conventions
 - Troop identifier: `trp_npcN` (lowercase, underscores)
 - String identifiers: `npcN_intro`, `npcN_backstory_a`, etc. (no spaces, no capitals)

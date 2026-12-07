@@ -27,7 +27,8 @@ To make room: move the five ranges to a free block (check every `slot_faction_*`
 - The faction field decides membership, not the number in the id: old `knight_2_*` to `knight_4_*` serve several kingdoms.
 - Some random-age loops use named ranges such as `knight_6_9 → knight_2_6`. Never insert inside another kingdom's block.
 - The leader does not have to be `kingdom_N_lord`: Brigantes (`kingdom_10`) is led by `trp_kingdom_2_lady_20`.
-- Equipment: copy the inventory list and face code style of lords of the same culture (`ancient-linguist` for names; equipment from the culture's item lists at the top of `module_troops.py`).
+- Equipment: copy the inventory list of lords of the same culture (`ancient-linguist` for names; equipment from the culture's item lists at the top of `module_troops.py`).
+- Faces: one face key per hero, generated with `python aux_functions/face_keys.py random --skin <man|woman|man_north_african|...> --like culture_<x> --age <0-63>`. `--like` samples face texture and hair color from existing heroes of that culture. The skin must match the troop flags (`tf_female` → `woman`, `tf_male_north_african` → `man_north_african`, plain `tf_hero` → `man`). Age 0–63 is the face's look, not years; kings are usually 35–55, young lords and ladies 0–15. Check with `face_keys.py decode <code> --skin <skin>`.
 
 ## 3. `module_scripts.py`
 | Script | What to add | Need |

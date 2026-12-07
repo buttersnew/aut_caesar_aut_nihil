@@ -27,6 +27,7 @@ Run `faction_inventory.py --check --quiet` before a change and keep the output a
 11. **Province loops:** `p_provinces_end = p_adiabene + 1` equals `p_afrc_maur_ting`, so Mauretania Tingitana (`town_53`) is skipped by province loops such as governor assignment.
 12. **Egyptian villages:** the Egyptian branch of the village scene fallback picks `:scene` but never sets the slot.
 13. **Cultures with gaps:** `arabian`, `nubian`, `saka` have no town/castle scene branch and miss building and icon branches; `greek` has no walker slots. Never use them as templates.
+14. **Face keys out of range:** 25 heroes use a hair, beard or face texture index their skin does not have (mostly ladies and female town NPCs with woman face textures 15–23, the woman skin has 0–14). List them with `python aux_functions/face_keys.py check`.
 
 ## General rules
 - Every inserted faction, troop, party, template, scene or string shifts later IDs: savegames break, and a real compile must run twice.
