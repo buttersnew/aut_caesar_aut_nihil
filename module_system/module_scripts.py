@@ -66329,216 +66329,409 @@ scripts = scripts_hardcoded + [
 ]),
 
 ############TROOP TREE BEGIN
-###scripts for troop tree report
-("prsnt_upgrade_tree_ready", [
-    (store_script_param, ":faction_no", 1),
+# Scripts for prsnt_troop_tree. The pages are defined in troop_tree_pages (module_constants.py).
+# Nodes of the current page (one node per troop) are kept in trp_temp_array_a:
+#   slot node: troop, node + 1 * troop_tree_max_nodes: column, + 2 *: distance from the top, + 3 *: parent node (-1: none), + 4 *: overlay
+# Entries of the current page: trp_temp_array_c slot entry: troop, -1 for a group heading.
+#   For a heading: trp_temp_array_b slot entry: distance from the top
+# Never keep a heading text in a variable or slot: the game then shows a wrong string. Use script_troop_tree_load_heading.
 
-    (try_for_range, ":slot", 0, 101), #set slots properly
-        (troop_set_slot, "trp_temp_array_a", ":slot", 0),
-        (troop_set_slot, "trp_temp_array_b", ":slot", 0),
-    (try_end),
-
-    ## next presentation
-    (assign, "$g_presentation_next_presentation", -1),
-
-    ## pre page
-    (create_image_button_overlay, "$g_presentation_obj_1", "mesh_left_button_hl", "mesh_left_button_down"),
-    (position_set_x, pos1, 300),
-    (position_set_y, pos1, 670),
-    (overlay_set_position, "$g_presentation_obj_1", pos1),
-
-    ## next page
-    (create_image_button_overlay, "$g_presentation_obj_2", "mesh_right_button_hl", "mesh_right_button_down"),
-    (position_set_x, pos1, 656),
-    (position_set_y, pos1, 670),
-    (overlay_set_position, "$g_presentation_obj_2", pos1),
-
-    ## pre page commom button
-    (create_mesh_overlay, "$g_presentation_obj_3", "mesh_left_button"),
-    (position_set_x, pos1, 300),
-    (position_set_y, pos1, 670),
-    (overlay_set_position, "$g_presentation_obj_3", pos1),
-
-    ## next page commom button
-    (create_mesh_overlay, "$g_presentation_obj_4", "mesh_right_button"),
-    (position_set_x, pos1, 656),
-    (position_set_y, pos1, 670),
-    (overlay_set_position, "$g_presentation_obj_4", pos1),
-
-    ## center button
-    (create_mesh_overlay, reg1, "mesh_center_button"),
-    (position_set_x, pos1, 356),
-    (position_set_y, pos1, 670),
-    (overlay_set_position, reg1, pos1),
-
-    ## back
-    (create_image_button_overlay, "$g_presentation_obj_5", "mesh_used_button", "mesh_used_button_down"),
-    (position_set_x, pos1, 832),
-    (position_set_y, pos1, 36),
-    (overlay_set_position, "$g_presentation_obj_5", pos1),
-
-    ## done
-    (create_text_overlay, reg1, "@Done", tf_center_justify|tf_vertical_align_center),
-    (position_set_x, pos1, 900),
-    (position_set_y, pos1, 50),
-    (overlay_set_position, reg1, pos1),
-
-    ## faction name
-    (try_begin),
-        (eq, ":faction_no", "fac_culture_dacian"), #1
-        (str_store_string, s1, "@Dacian"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_celtic"), #2
-        (str_store_string, s1, "@British"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_caledonian"), #3
-        (str_store_string, s1, "@Caledonian"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_sarmatian"), #4
-        (str_store_string, s1, "@Nomadic"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_germanic"), #5
-        (str_store_string, s1, "@Germanic"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_caucasian"), #6
-        (str_store_string, s1, "@Parthians and Persians"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_parthian"), #7
-        (str_store_string, s1, "@Armenians and Caucasians"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_roman"), #8
-        (str_store_string, s1, "@Roman Auxilia"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_judean"), #9
-        (str_store_string, s1, "@Roman Legions"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_bosporan"), #10
-        (str_store_string, s1, "@Judean"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_arabian"), #11
-        (str_store_string, s1, "@Bosporan"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_berber"), #12
-        (str_store_string, s1, "@Regional Mercenaries"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_garamantian"), #13
-        (str_store_string, s1, "@Generic Mercenaries and Peasants"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_nubian"), #14
-        (str_store_string, s1, "@Bandits"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_saka"), #15
-        (str_store_string, s1, "@Followers"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_syrian"), #16
-        (str_store_string, s1, "@Syrians"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_egyptian"), #17
-        (str_store_string, s1, "@Garamantes"),
-    (else_try),
-        (eq, ":faction_no", "fac_culture_greek"), #18
-        (str_store_string, s1, "@Berber"),
-    (else_try),
-        (str_store_string, s1, "str_noone"),
-    (try_end),
-
-    (create_text_overlay, reg1, "str_s1", tf_center_justify|tf_vertical_align_center),
-    (position_set_x, pos1, 500),
-    (position_set_y, pos1, 692),
-    (overlay_set_position, reg1, pos1),
+# script_troop_tree_start
+# Input: page number (index in troop_tree_pages)
+("troop_tree_start", [
+    (store_script_param, ":page_no", 1),
+    (assign, "$g_troop_tree_page", ":page_no"),
+    (start_presentation, "prsnt_troop_tree"),
 ]),
 
-("prsnt_upgrade_tree_troop_and_name", [
-    (store_script_param, ":slot_no", 1),
-    (store_script_param, ":troop_no", 2),
-    (store_script_param, ":pos_x", 3),
-    (store_script_param, ":pos_y", 4),
-    (str_store_troop_name, s1, ":troop_no"),
+# script_troop_tree_start_custom
+# Opens the custom troop page of $g_player_troop
+("troop_tree_start_custom", [
+    (call_script, "script_troop_tree_find_page", "$g_player_troop"),
+    (call_script, "script_troop_tree_start", reg0),
+]),
+
+# script_troop_tree_leave
+("troop_tree_leave", [
+    (presentation_set_duration, 0),
+    (store_and, ":customize", "$g_troop_tree_flags", ttp_customize),
+    (try_begin),
+        (gt, ":customize", 0),
+        (jump_to_menu, "$g_next_menu"),
+    (else_try),
+        (jump_to_menu, "mnu_reports"),
+    (try_end),
+]),
+
+# script_troop_tree_load_page (generated from troop_tree_pages)
+# Input: page number
+# Output: s1 title, reg0 flags, reg1 key, reg2 number of entries (troops and headings, stored as described above)
+("troop_tree_load_page", [
+    (store_script_param, ":page_no", 1),
+    (str_clear, s1),
+    (assign, reg0, 0),
+    (assign, reg1, 0),
+    (assign, reg2, 0),
+] + [operation for page_no, (key, title, flags, troops) in enumerate(troop_tree_pages) for operation in [
+    (try_begin),
+        (eq, ":page_no", page_no),
+        (str_store_string, s1, title) if title else (str_clear, s1),
+        (assign, reg0, flags),
+        (assign, reg1, key),
+        (assign, reg2, len(troops)),
+] + [
+    (troop_set_slot, "trp_temp_array_c", slot_no, -1 if entry.startswith("@") else entry)
+    for slot_no, entry in enumerate(troops)
+] + [
+    (try_end),
+]]),
+
+# script_troop_tree_load_heading (generated from troop_tree_pages)
+# Input: page number, entry
+# Output: s1 text of the group heading
+("troop_tree_load_heading", [
+    (store_script_param, ":page_no", 1),
+    (store_script_param, ":entry", 2),
+    (str_clear, s1),
+] + [operation for page_no, (key, title, flags, troops) in enumerate(troop_tree_pages)
+    for entry_no, entry in enumerate(troops) if entry.startswith("@") for operation in [
+        (try_begin),
+            (eq, ":page_no", page_no),
+            (eq, ":entry", entry_no),
+            (str_store_string, s1, entry),
+        (try_end),
+    ]]),
+
+# script_troop_tree_find_page (generated from troop_tree_pages)
+# Input: key troop ("trp_players_*")
+# Output: reg0 page number (first custom page if the key is unknown)
+("troop_tree_find_page", [
+    (store_script_param, ":key", 1),
+    (assign, reg0, troop_tree_num_report_pages),
+] + [operation for page_no, (key, title, flags, troops) in enumerate(troop_tree_pages) if key != 0 for operation in [
+    (try_begin),
+        (eq, ":key", key),
+        (assign, reg0, page_no),
+    (try_end),
+]]),
+
+# script_troop_tree_get_upgrade
+# Input: troop, upgrade path (0 or 1)
+# Output: reg0 upgrade troop, -1 if none
+("troop_tree_get_upgrade", [
+    (store_script_param, ":troop", 1),
+    (store_script_param, ":path", 2),
+    (troop_get_upgrade_troop, ":upgrade", ":troop", ":path"),
+    (try_begin),
+        (le, ":upgrade", 0),
+        (assign, ":upgrade", -1),
+    (else_try),
+        (troop_is_hero, ":upgrade"),
+        (assign, ":upgrade", -1),
+    (try_end),
+    (assign, reg0, ":upgrade"),
+]),
+
+# script_troop_tree_chain_size
+# Input: first troop of the chain, no_chains (1: the troop alone)
+# Output: reg0 length of the chain along upgrade path 0 (at most 6), reg1 number of troops in it with a second upgrade path
+("troop_tree_chain_size", [
+    (store_script_param, ":troop", 1),
+    (store_script_param, ":no_chains", 2),
+    (assign, ":length", 0),
+    (assign, ":branches", 0),
+    (assign, ":end", 6),
+    (try_for_range, ":unused", 0, ":end"),
+        (val_add, ":length", 1),
+        (assign, ":next", -1),
+        (try_begin),
+            (eq, ":no_chains", 0),
+            (call_script, "script_troop_tree_get_upgrade", ":troop", 1),
+            (try_begin),
+                (gt, reg0, 0),
+                (val_add, ":branches", 1),
+            (try_end),
+            (call_script, "script_troop_tree_get_upgrade", ":troop", 0),
+            (assign, ":next", reg0),
+        (try_end),
+        (try_begin),
+            (gt, ":next", 0),
+            (assign, ":troop", ":next"),
+        (else_try),
+            (assign, ":end", 0),
+        (try_end),
+    (try_end),
+    (assign, reg0, ":length"),
+    (assign, reg1, ":branches"),
+]),
+
+# script_troop_tree_add_node
+# Input: troop, column, distance from the top, parent node (-1: none)
+# Output: reg0 node, -1 if the page is full
+("troop_tree_add_node", [
+    (store_script_param, ":troop", 1),
+    (store_script_param, ":col", 2),
+    (store_script_param, ":row", 3),
+    (store_script_param, ":parent", 4),
+    (assign, ":node", "$g_troop_tree_num_nodes"),
+    (try_begin),
+        (lt, ":node", troop_tree_max_nodes),
+        (troop_set_slot, "trp_temp_array_a", ":node", ":troop"),
+        (store_add, ":slot", ":node", troop_tree_max_nodes),
+        (troop_set_slot, "trp_temp_array_a", ":slot", ":col"),
+        (val_add, ":slot", troop_tree_max_nodes),
+        (troop_set_slot, "trp_temp_array_a", ":slot", ":row"),
+        (val_add, ":slot", troop_tree_max_nodes),
+        (troop_set_slot, "trp_temp_array_a", ":slot", ":parent"),
+        (val_add, ":slot", troop_tree_max_nodes),
+        (troop_set_slot, "trp_temp_array_a", ":slot", -1),
+        (val_add, "$g_troop_tree_num_nodes", 1),
+    (else_try),
+        (assign, ":node", -1),
+    (try_end),
+    (assign, reg0, ":node"),
+]),
+
+# script_troop_tree_add_branch
+# Adds a troop and its upgrades along path 0 to a row, up to the last column
+# Input: troop, column, distance from the top, parent node
+("troop_tree_add_branch", [
+    (store_script_param, ":troop", 1),
+    (store_script_param, ":col", 2),
+    (store_script_param, ":depth", 3),
+    (store_script_param, ":parent", 4),
+    (assign, ":end", 6),
+    (try_for_range, ":cur_col", ":col", ":end"),
+        (call_script, "script_troop_tree_add_node", ":troop", ":cur_col", ":depth", ":parent"),
+        (assign, ":parent", reg0),
+        (call_script, "script_troop_tree_get_upgrade", ":troop", 0),
+        (try_begin),
+            (gt, reg0, 0),
+            (assign, ":troop", reg0),
+        (else_try),
+            (assign, ":end", 0),
+        (try_end),
+    (try_end),
+]),
+
+# script_troop_tree_build_layout
+# Places the chains of the listed troops in rows of 6 columns (two halves of 3).
+# A chain of up to 3 troops stays in one half, no chain is split over two rows.
+# A chain with a second upgrade path starts a new row and puts each branch in a row below.
+# A group heading starts a new row.
+# Input: number of entries, page flags
+# Output: reg0 height of the page
+("troop_tree_build_layout", [
+    (store_script_param, ":num_entries", 1),
+    (store_script_param, ":flags", 2),
+    (store_and, ":no_chains", ":flags", ttp_no_chains),
+    (assign, "$g_troop_tree_num_nodes", 0),
+    (assign, ":depth", 0), # distance of the current row from the top
+    (assign, ":col", 0),
+    (try_for_range, ":entry", 0, ":num_entries"),
+        (troop_get_slot, ":troop", "trp_temp_array_c", ":entry"),
+        (try_begin),
+            (eq, ":troop", -1), # group heading
+            (try_begin),
+                (gt, ":col", 0),
+                (val_add, ":depth", troop_tree_row_height),
+                (assign, ":col", 0),
+            (try_end),
+            (troop_set_slot, "trp_temp_array_b", ":entry", ":depth"),
+            (val_add, ":depth", troop_tree_heading_height),
+        (else_try),
+            (call_script, "script_troop_tree_chain_size", ":troop", ":no_chains"),
+            (assign, ":length", reg0),
+            (assign, ":branches", reg1),
+            (try_begin), # do not cross the middle of the screen
+                (lt, ":col", 3),
+                (le, ":length", 3),
+                (store_add, ":end_col", ":col", ":length"),
+                (gt, ":end_col", 3),
+                (assign, ":col", 3),
+            (try_end),
+            (store_add, ":end_col", ":col", ":length"),
+            (try_begin),
+                (gt, ":col", 0),
+                (this_or_next|gt, ":end_col", 6),
+                (gt, ":branches", 0),
+                (val_add, ":depth", troop_tree_row_height),
+                (assign, ":col", 0),
+            (try_end),
+
+            (assign, ":branch_depth", ":depth"),
+            (assign, ":parent", -1),
+            (assign, ":cur_col", ":col"),
+            (try_for_range, ":unused", 0, ":length"),
+                (call_script, "script_troop_tree_add_node", ":troop", ":cur_col", ":depth", ":parent"),
+                (assign, ":parent", reg0),
+                (try_begin),
+                    (eq, ":no_chains", 0),
+                    (call_script, "script_troop_tree_get_upgrade", ":troop", 1),
+                    (gt, reg0, 0),
+                    (assign, ":branch_troop", reg0),
+                    (val_add, ":branch_depth", troop_tree_row_height),
+                    (store_add, ":branch_col", ":cur_col", 1),
+                    (call_script, "script_troop_tree_add_branch", ":branch_troop", ":branch_col", ":branch_depth", ":parent"),
+                (try_end),
+                (call_script, "script_troop_tree_get_upgrade", ":troop", 0),
+                (assign, ":troop", reg0),
+                (val_add, ":cur_col", 1),
+            (try_end),
+
+            (try_begin),
+                (gt, ":branch_depth", ":depth"),
+                (store_add, ":depth", ":branch_depth", troop_tree_row_height),
+                (assign, ":col", 0),
+            (else_try),
+                (val_add, ":col", ":length"),
+            (try_end),
+        (try_end),
+    (try_end),
+    (try_begin),
+        (gt, ":col", 0),
+        (val_add, ":depth", troop_tree_row_height),
+    (try_end),
+    (assign, reg0, ":depth"),
+]),
+
+# script_troop_tree_node_position
+# Input: node, height of the page
+# Output: reg0 x, reg1 y
+("troop_tree_node_position", [
+    (store_script_param, ":node", 1),
+    (store_script_param, ":height", 2),
+    (store_add, ":slot", ":node", troop_tree_max_nodes),
+    (troop_get_slot, ":col", "trp_temp_array_a", ":slot"),
+    (val_add, ":slot", troop_tree_max_nodes),
+    (troop_get_slot, ":depth", "trp_temp_array_a", ":slot"),
+    (store_mul, ":x", ":col", 150),
+    (val_add, ":x", 60),
+    (try_begin),
+        (ge, ":col", 3),
+        (val_add, ":x", 50),
+    (try_end),
+    (store_sub, ":y", ":height", ":depth"),
+    (val_sub, ":y", 90),
+    (assign, reg0, ":x"),
+    (assign, reg1, ":y"),
+]),
+
+# script_troop_tree_draw_nodes
+# Draws the group headings, all nodes of the page and the lines to their upgrades
+# Input: height of the page, number of entries
+("troop_tree_draw_nodes", [
+    (store_script_param, ":height", 1),
+    (store_script_param, ":num_entries", 2),
+    (try_for_range, ":entry", 0, ":num_entries"),
+        (troop_slot_eq, "trp_temp_array_c", ":entry", -1),
+        (troop_get_slot, ":depth", "trp_temp_array_b", ":entry"),
+        (store_sub, ":y", ":height", ":depth"),
+        (val_add, ":y", 35),
+        (call_script, "script_troop_tree_load_heading", "$g_troop_tree_page", ":entry"),
+        (create_text_overlay, reg1, "str_s1", tf_left_align|tf_vertical_align_center),
+        (position_set_x, pos1, 1200),
+        (position_set_y, pos1, 1200),
+        (overlay_set_size, reg1, pos1),
+        (position_set_x, pos1, 10),
+        (position_set_y, pos1, ":y"),
+        (overlay_set_position, reg1, pos1),
+        (overlay_set_color, reg1, 0x660000),
+    (try_end),
+
+    (try_for_range, ":node", 0, "$g_troop_tree_num_nodes"),
+        (troop_get_slot, ":troop", "trp_temp_array_a", ":node"),
+        (call_script, "script_troop_tree_node_position", ":node", ":height"),
+        (assign, ":x", reg0),
+        (assign, ":y", reg1),
+        (call_script, "script_troop_tree_draw_troop", ":troop", ":x", ":y"),
+        (store_mul, ":slot", troop_tree_max_nodes, 4),
+        (val_add, ":slot", ":node"),
+        (troop_set_slot, "trp_temp_array_a", ":slot", reg0),
+
+        (store_mul, ":slot", troop_tree_max_nodes, 3),
+        (val_add, ":slot", ":node"),
+        (troop_get_slot, ":parent", "trp_temp_array_a", ":slot"),
+        (ge, ":parent", 0),
+        (call_script, "script_troop_tree_node_position", ":parent", ":height"),
+        (assign, ":parent_x", reg0),
+        (assign, ":parent_y", reg1),
+        (store_add, ":line_x", ":parent_x", 55),
+        (store_add, ":line_y", ":y", 100),
+        (store_sub, ":width", ":x", ":parent_x"),
+        (val_sub, ":width", 125),
+        (call_script, "script_troop_tree_draw_line", ":line_x", ":line_y", ":width", 4),
+        (try_begin), # branch in a lower row
+            (gt, ":parent_y", ":y"),
+            (store_sub, ":line_height", ":parent_y", ":y"),
+            (call_script, "script_troop_tree_draw_line", ":line_x", ":line_y", 4, ":line_height"),
+        (try_end),
+    (try_end),
+]),
+
+# script_troop_tree_draw_troop
+# Input: troop, x, y (center of the name)
+# Output: reg0 overlay of the troop picture (button)
+("troop_tree_draw_troop", [
+    (store_script_param, ":troop", 1),
+    (store_script_param, ":x", 2),
+    (store_script_param, ":y", 3),
+    (str_store_troop_name, s1, ":troop"),
     (create_text_overlay, reg1, "str_s1", tf_center_justify|tf_vertical_align_center),
     (position_set_x, pos1, 800),
     (position_set_y, pos1, 800),
     (overlay_set_size, reg1, pos1),
-    (position_set_x, pos1, ":pos_x"),
-    (position_set_y, pos1, ":pos_y"),
+    (position_set_x, pos1, ":x"),
+    (position_set_y, pos1, ":y"),
     (overlay_set_position, reg1, pos1),
 
-    (val_sub, ":pos_x", 90),
-    (val_add, ":pos_y", 10),
-    (store_mul, ":cur_troop", ":troop_no", 2), #with weapons
-    (create_image_button_overlay_with_tableau_material, reg1, -1, "tableau_game_party_window", ":cur_troop"),
+    (val_sub, ":x", 90),
+    (val_add, ":y", 10),
+    (store_mul, ":picture", ":troop", 2), #with weapons
+    (create_image_button_overlay_with_tableau_material, reg1, -1, "tableau_game_party_window", ":picture"),
     (position_set_x, pos1, 600),
     (position_set_y, pos1, 600),
     (overlay_set_size, reg1, pos1),
-    (position_set_x, pos1, ":pos_x"),
-    (position_set_y, pos1, ":pos_y"),
+    (position_set_x, pos1, ":x"),
+    (position_set_y, pos1, ":y"),
     (overlay_set_position, reg1, pos1),
-    (troop_set_slot, "trp_temp_array_a", ":slot_no", reg1),
-    (troop_set_slot, "trp_temp_array_b", ":slot_no", ":troop_no"),
+    (assign, reg0, reg1),
 ]),
 
-("prsnt_upgrade_tree_lines", [
-    (store_script_param, ":size_x", 1),
-    (store_script_param, ":size_y", 2),
-    (store_script_param, ":pos_x", 3),
-    (store_script_param, ":pos_y", 4),
-
+# script_troop_tree_draw_line
+# Input: x, y, width, height
+("troop_tree_draw_line", [
+    (store_script_param, ":x", 1),
+    (store_script_param, ":y", 2),
+    (store_script_param, ":width", 3),
+    (store_script_param, ":height", 4),
     (create_mesh_overlay, reg1, "mesh_white_plane"),
-    (val_mul, ":size_x", 50),
-    (val_mul, ":size_y", 50),
-    (position_set_x, pos1, ":size_x"),
-    (position_set_y, pos1, ":size_y"),
+    (val_mul, ":width", 50),
+    (val_mul, ":height", 50),
+    (position_set_x, pos1, ":width"),
+    (position_set_y, pos1, ":height"),
     (overlay_set_size, reg1, pos1),
-    (position_set_x, pos1, ":pos_x"),
-    (position_set_y, pos1, ":pos_y"),
+    (position_set_x, pos1, ":x"),
+    (position_set_y, pos1, ":y"),
     (overlay_set_position, reg1, pos1),
     (overlay_set_color, reg1, 0x000000),
 ]),
 
-("prsnt_upgrade_tree_switch", [
-    (store_script_param, ":prsnt_object", 1),
-    (store_script_param, ":faction_no", 2),
-    (store_sub, ":cur_presentation", ":faction_no", "fac_culture_dacian"),
-    (val_add, ":cur_presentation", "prsnt_upgrade_tree_1"),
-
-    # (assign, reg10, ":cur_presentation"),
-    # (str_store_faction_name, s10, ":faction_no"),
-    # (display_message, "@cur_presentation {reg10}, {s10}"),
-
-    (try_begin),
-        (eq, ":prsnt_object", "$g_presentation_obj_1"),
-        (store_sub, ":change_presentation", ":cur_presentation", 1),
-        (try_begin),
-            (lt, ":change_presentation", "prsnt_upgrade_tree_1"),
-            (assign, ":change_presentation", "prsnt_upgrade_tree_16"),
-        (try_end),
-        # (assign, reg10, ":change_presentation"),
-        # (display_message, "@g_presentation_obj_1 Change to {reg10}"),
-        (start_presentation, ":change_presentation"),
-    (else_try),
-        (eq, ":prsnt_object", "$g_presentation_obj_2"),
-        (store_add, ":change_presentation", ":cur_presentation", 1),
-        (try_begin),
-            (gt, ":change_presentation", "prsnt_upgrade_tree_16"),
-            (assign, ":change_presentation", "prsnt_upgrade_tree_1"),
-        (try_end),
-        # (assign, reg10, ":change_presentation"),
-        # (display_message, "@g_presentation_obj_2 Change to {reg10}"),
-        (start_presentation, ":change_presentation"),
-    (else_try),
-        (eq, ":prsnt_object", "$g_presentation_obj_5"),
-        (jump_to_menu, "mnu_reports"),
-        (presentation_set_duration, 0),
-    (else_try),
-        (try_for_range, ":slot_no", 0, 80),
-            (troop_slot_eq, "trp_temp_array_a", ":slot_no", ":prsnt_object"),
-            (troop_get_slot, "$temp_troop", "trp_temp_array_b", ":slot_no"),
-            (gt, "$temp_troop", 0),
-            (assign, "$g_presentation_next_presentation", ":cur_presentation"),
-            (assign, "$temp4", 3),
-            (assign, "$temp", 1),
-            (start_presentation, "prsnt_troop_detail"),
-        (try_end),
+# script_troop_tree_troop_of_overlay
+# Input: overlay
+# Output: reg0 troop whose picture is this overlay, -1 if none
+("troop_tree_troop_of_overlay", [
+    (store_script_param, ":overlay", 1),
+    (assign, ":troop", -1),
+    (store_mul, ":first_slot", troop_tree_max_nodes, 4),
+    (store_add, ":end_slot", ":first_slot", "$g_troop_tree_num_nodes"),
+    (try_for_range, ":slot", ":first_slot", ":end_slot"),
+        (troop_slot_eq, "trp_temp_array_a", ":slot", ":overlay"),
+        (store_sub, ":node", ":slot", ":first_slot"),
+        (troop_get_slot, ":troop", "trp_temp_array_a", ":node"),
+        (assign, ":end_slot", 0),
     (try_end),
+    (assign, reg0, ":troop"),
 ]),
 
 ############TROOP TREE END

@@ -1619,7 +1619,7 @@ troops = [
     +jew_boots_heavy+jew_helm_heavy
     +jew_helm_light+jew_mail_1+jew_mail_2+jew_scale+jew_shields_large+jew_shields_poor+jew_swords+jew_spears,
     attrib_level_29, wp(175), knows_level_29, arab_face_young, arab_face_old],
-["judean_guard_vet", "Sebastenos Peltastes", "Sebastenoi Peltastai (vet)", tf_guarantee_soldier, 0, 0, fac_culture_judean,
+["judean_guard_vet", "Sebastenos Peltastes (vet)", "Sebastenoi Peltastai (vet)", tf_guarantee_soldier, 0, 0, fac_culture_judean,
     [itm_throwing_spears_roman]
     +jew_boots_heavy+jew_helm_heavy+jew_mail_1+jew_mail_2+jew_scale+jew_shields_large+jew_swords+jew_spears,
     attrib_level_31_warrior, wp(195), knows_level_29_warrior, arab_face_young, arab_face_old],
@@ -1629,7 +1629,7 @@ troops = [
     +jew_boots_heavy+jew_helm_heavy+jew_helm_light
     +jew_mail_1+jew_mail_2+jew_scale+jew_shields_poor+jew_swords+jew_spears,
     attrib_level_29, wpe(130, 170, 170, 170), knows_archer_elit, arab_face_young, arab_face_old],
-["judean_guard_archer_vet", "Sebastenos Toxotes", "Sebastenoi Toxotai (vet)", tf_guarantee_soldier|tf_guarantee_ranged, 0, 0, fac_culture_judean,
+["judean_guard_archer_vet", "Sebastenos Toxotes (vet)", "Sebastenoi Toxotai (vet)", tf_guarantee_soldier|tf_guarantee_ranged, 0, 0, fac_culture_judean,
     [itm_khergit_bow_2, itm_bodkin_arrows, itm_bodkin_arrows]
     +jew_boots_heavy+jew_helm_heavy+jew_mail_1+jew_mail_2+jew_scale+jew_shields_poor+jew_swords+jew_spears,
     attrib_level_31_warrior, wpe(160, 195, 195, 195), knows_archer_elit_eastern, arab_face_young, arab_face_old],
@@ -2526,7 +2526,7 @@ troops = [
     [itm_eastern_spear_168, itm_kartil_axe_1]+horse_parth+armenian_helm_heavy+eastern_armor_mail_armenian+eastern_armor_scale_armenian+scythian_shields_1+sarmatian_boots,
     attrib_level_29, wp_melee(180), knows_level_29, armenian_face_young, armenian_face_middle],
 
-["caucasian_cataphract", "Kaukasios Basilikos Hippeus", "Kaukasio Basilikoi Hippeis", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
+["caucasian_cataphract", "Kaukaios Basilikos Hippeus", "Kaukasio Basilikoi Hippeis", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
     [itm_caucasian_longsword, itm_armenian_axe_1, itm_caucasian_spear_174]+horse_steppe_cataphract+caucasian_helm_heavy+caucasian_scale_heavy+caucasian_mail+sarmatian_boots+scythian_shields_2,
     attrib_level_26, wp_melee(165), knows_level_26, armenian_face_young, armenian_face_middle],
 ["caucasian_cataphract_exp", "Kaukasios Basilikos Hippeus (exp)", "Kaukasio Basilikoi Hippeis (exp)", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
@@ -8344,8 +8344,19 @@ upgrade(troops, "eastern_heavy_inf", "eastern_heavy_inf_exp")
 upgrade(troops, "eastern_heavy_inf_exp", "eastern_heavy_inf_vet")
 upgrade(troops, "eastern_heavy_spearman", "eastern_heavy_spearman_exp")
 upgrade(troops, "eastern_heavy_spearman_exp", "eastern_heavy_spearman_vet")
-upgrade(troops, "eastern_cataphract", "eastern_cataphract_vet")
-upgrade(troops, "eastern_cataphract_vet", "eastern_cataphract_exp")
+upgrade(troops, "eastern_cataphract", "eastern_cataphract_exp")
+upgrade(troops, "eastern_cataphract_exp", "eastern_cataphract_vet")
+
+upgrade(troops, "syrian_spearman", "syrian_spearman_exp")
+upgrade(troops, "syrian_spearman_exp", "syrian_spearman_vet")
+upgrade(troops, "syrian_archer", "syrian_archer_exp")
+upgrade(troops, "syrian_archer_exp", "syrian_archer_vet")
+upgrade(troops, "syrian_horseman", "syrian_horseman_exp")
+upgrade(troops, "syrian_horseman_exp", "syrian_horseman_vet")
+upgrade(troops, "syrian_horsearcher", "syrian_horsearcher_exp")
+upgrade(troops, "syrian_horsearcher_exp", "syrian_horsearcher_vet")
+upgrade(troops, "syrian_heavy_cav", "syrian_heavy_cav_exp")
+upgrade(troops, "syrian_heavy_cav_exp", "syrian_heavy_cav_vet")
 upgrade(troops, "eastern_horsearcher", "eastern_horsearcher_exp")
 upgrade(troops, "eastern_horsearcher_exp", "eastern_horsearcher_vet")
 upgrade(troops, "eastern_medium_horseman", "eastern_medium_horseman_exp")
@@ -8450,3 +8461,6 @@ upgrade(troops, "eastern_looter", "eastern_bandit")
 upgrade(troops, "galatian_looter", "galatian_bandit")
 upgrade(troops, "parthian_looter", "parthian_bandit")
 upgrade(troops, "persian_looter", "persian_bandit")
+upgrade(troops, "celtic_looter", "celtic_bandit")
+upgrade(troops, "syrian_looter", "syrian_bandit")
+upgrade(troops, "nubian_looter", "nubian_bandit")

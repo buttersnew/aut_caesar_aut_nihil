@@ -3830,13 +3830,210 @@ camp_d3        = 13
 camp_d4        = 14
 camp_d5        = 15
 
-#Troop Tree Presentation
-Troop_Tree_Area_Height = Screen_Title_Height-4*Screen_Text_Height
-Troop_Tree_Area_Width = Screen_Width-2*Screen_Border_Width
-Troop_Tree_Line_Color = 0x001380
+#Troop Tree Presentation (prsnt_troop_tree)
 Troop_Tree_Tableau_Height = 800
 ## Ensure width is an integer (Python 3 safe). Use integer division to avoid float result.
 Troop_Tree_Tableau_Width = (Troop_Tree_Tableau_Height * Screen_Undistort_Width_Num) // Screen_Undistort_Width_Den
+
+# Page flags
+ttp_no_chains = 0x1 # show only the listed troops, do not follow their upgrades
+ttp_customize = 0x2 # custom troops: a click opens the equipment customization, shows the rename box, Done returns to $g_next_menu
+ttp_banner = 0x4 # show the button to change the banner of the player's legion
+
+# Troop tree pages: (key, title, flags, [troops])
+# key: 0 for the pages of the troop tree report (browsed with the arrows, they must come first),
+#      the "trp_players_*" troop for the custom troop pages (selected by $g_player_troop).
+# troops: the first troop of each upgrade chain, in reading order (left to right, top to bottom).
+#      An entry starting with "@" is a group heading: it starts a new row.
+#      The screen follows the upgrades of each troop by itself (both upgrade paths), so "_exp" and "_vet" are not listed.
+#      A row has two halves of 3 troops. A chain of up to 3 troops stays in one half, no chain is split over two rows.
+
+troop_tree_pages = [
+(0, "@Dacians", 0, [
+    "trp_dacian_light_spearman", "trp_dacian_archers", "trp_dacian_light_swordman",
+    "trp_dacian_skirmishers", "trp_dacian_flaxman", "trp_dacian_noble_cav", "trp_dacian_noble_inf",
+    "trp_dacian_heavy_inf",
+]),
+(0, "@Britons", 0, [
+    "trp_celtic_light_clubman", "trp_celtic_skirmisher", "trp_celtic_light_spearman", "trp_celtic_archer",
+    "trp_celtic_naked_swordman", "trp_celtic_horseman", "trp_celtic_noble_swords",
+]),
+(0, "@Caledonians", 0, [
+    "trp_caledonian_light_clubman", "trp_caledonian_skirmisher", "trp_caledonian_light_spearman",
+    "trp_caledonian_archer", "trp_caledonian_naked_swordman", "trp_caledonian_horseman",
+    "trp_caledonian_noble_swords",
+]),
+(0, "@Sarmatians", 0, [
+    "trp_sarmatian_light_spearman", "trp_sarmatian_heavy_horsearcher", "trp_sarmatian_archers",
+    "trp_sarmatian_heavy_horseman", "trp_sarmatian_light_horsearcher", "trp_sarmatian_noble_horseman",
+    "trp_sarmatian_light_horseman",
+]),
+(0, "@Bosporans", 0, [
+    "trp_bosporan_elite", "trp_bosporan_cav", "trp_bosporan_light_spearman", "trp_bosporan_archer",
+]),
+(0, "@Germanic Tribes", 0, [
+    "trp_germanic_light_clubman", "trp_germanic_skirmisher", "trp_germanic_light_spearman",
+    "trp_germanic_slinger", "trp_germanic_noble_swordsman", "trp_germanic_archer",
+    "trp_germanic_noble_spearman", "trp_germanic_cavalry", "trp_germanic_berserker",
+]),
+(0, "@Parthians and Persians", 0, [
+    "trp_eastern_light_archer", "trp_eastern_heavy_inf", "trp_eastern_skrimisher",
+    "trp_eastern_heavy_spearman", "trp_eastern_slinger", "trp_eastern_horsearcher",
+    "trp_eastern_light_axeman", "trp_eastern_medium_horseman", "trp_eastern_cataphract",
+    "trp_eastern_elite_infantry",
+]),
+(0, "@Armenians and Caucasians", 0, [
+    "trp_caucasian_cataphract", "trp_caucasian_heavy_spearman", "trp_caucasian_medium_horsearcher",
+    "trp_armenian_spear_levy", "trp_armenian_slinger", "trp_armenian_light_axeman",
+    "trp_armenian_heavy_inf", "trp_armenian_skrimisher", "trp_armenian_heavy_maceman",
+    "trp_armenian_horsearcher", "trp_armenian_medium_horseman", "trp_armenian_cataphract",
+    "trp_armenian_elite_infantry",
+]),
+(0, "@Judeans", 0, [
+    "trp_judean_guard", "trp_judean_guard_archer", "trp_judean_light_clubman", "trp_judean_slinger",
+    "trp_judean_light_spearman", "trp_judean_archer", "trp_judean_elite", "trp_judean_skirmisher",
+    "trp_judean_cav",
+]),
+(0, "@Syrians", 0, [
+    "trp_syrian_heavy_cav", "trp_syrian_horseman", "trp_syrian_horsearcher", "trp_syrian_spearman",
+    "trp_syrian_archer",
+]),
+(0, "@Garamantes", 0, [
+    "trp_garamantian_standard_bearer", "trp_garamantian_hornman", "trp_garamantian_skirmisher",
+    "trp_garamantian_archer", "trp_garamantian_noble_spearman", "trp_garamantian_noble_cav",
+    "trp_garamantian_skirmisher_cav",
+]),
+(0, "@Berbers", 0, [
+    "trp_gaetulian_standard_bearer", "trp_gaetulian_hornman", "trp_gaetulian_skirmisher",
+    "trp_gaetulian_archer", "trp_gaetulian_noble_spearman", "trp_gaetulian_noble_cav",
+    "trp_gaetulian_skirmisher_cav",
+]),
+(0, "@Roman Auxilia", 0, [
+    "trp_aux_archer_praetoriana", "trp_aux_archer", "trp_aux_cav_ituraeorum", "trp_aux_inf",
+    "trp_aux_archer_sryrorum", "trp_aux_inf_petreorum", "trp_aux_archer_thracum", "trp_aux_cav_gallorum",
+    "trp_aux_cav_commagenorum", "trp_aux_cav_batavorum", "trp_aux_archer_batavorum",
+    "trp_aux_inf_batavorum", "trp_aux_archer_gallorum", "trp_aux_inf_thracum", "trp_aux_archer_brittonum",
+    "trp_aux_inf_brittonum", "trp_aux_archer_maurorum", "trp_aux_inf_hispanorum", "trp_aux_slinger",
+    "trp_aux_inf_gallorum", "trp_aux_archer_tungrorum", "trp_aux_inf_tungrorum", "trp_aux_inf_maurorum",
+    "trp_aux_archer_alporum", "trp_aux_inf_alporum", "trp_aux_cav", "trp_aux_cav_eastern",
+    "trp_aux_cav_decurio", "trp_aux_cav_vexilarius", "trp_aux_vigiles_centurio", "trp_aux_signifer",
+    "trp_aux_centurio", "trp_vigilia", "trp_aux_cav_vexilarius_praetorian", "trp_aux_cav_praetoriani",
+    "trp_aux_cav_praetoriani_2",
+]),
+(0, "@Roman Legions", 0, [
+    "trp_legatus_legionis", "trp_centurio_east", "trp_signifer", "trp_centurio_preatoriani",
+    "trp_centurio_west", "trp_cornicen", "trp_legio_xxii_primigenia", "trp_legio_xxi_rapax",
+    "trp_legio_iii_augusta", "trp_legio_xx_valeria_victrix", "trp_legio_v_alaudae",
+    "trp_legio_vi_victrix", "trp_legio_xi_claudia", "trp_legio_xiii_gemina", "trp_legio_v_macedonia",
+    "trp_legio_vi_ferrata", "trp_legio_x_fretensis", "trp_praetoriani_milites", "trp_aquilifer_xxii",
+    "trp_aquilifer_iii", "trp_aquilifer_v_alaudae", "trp_aquilifer_xxi", "trp_aquilifer_xx",
+    "trp_aquilifer_vi_vict", "trp_aquilifer_xi", "trp_aquilifer_xiii", "trp_aquilifer_v_mac",
+    "trp_aquilifer_vi_fer", "trp_aquilifer_x", "trp_aquilifer_praetoriani", "trp_vexilarius_xxii",
+    "trp_vexilarius_iii", "trp_vexilarius_v_alaudae", "trp_vexilarius_xxi", "trp_vexilarius_xx",
+    "trp_vexilarius_vi_vict", "trp_vexilarius_xi", "trp_vexilarius_xiii", "trp_vexilarius_v_mac",
+    "trp_vexilarius_vi_fer", "trp_vexilarius_x", "trp_vexilarius_praetoriani",
+]),
+(0, "@Regional Mercenaries", 0, [
+    "@Britannia, Hibernia and Hispania",
+    "trp_celtic_freeman", "trp_celtic_elite_swordsman", "trp_irish_skirmisher", "trp_irish_vetran",
+    "trp_hispanic_infantry", "trp_hispanic_heavy_infantry",
+    "@Germania and the North",
+    "trp_germanic_hunter", "trp_germanic_free_spearman", "trp_germanic_free_nobleman",
+    "trp_germanic_nightwarrior", "trp_lombard_skirmisher", "trp_lombard_vetran", "trp_danish_skirmisher",
+    "trp_danish_vetran",
+    "@The Baltic and Beyond",
+    "trp_baltic_hunter", "trp_slavic_skirmisher", "trp_slavic_vetran",
+    "@Greece and the Balkans",
+    "trp_illyrian_infantry", "trp_illyrian_horseman", "trp_kreta_archer", "trp_slinger_rhodos",
+    "@The Steppe",
+    "trp_scythian_horse_archer", "trp_scythian_medium_cavalry", "trp_scythian_cataphract",
+    "trp_scythian_amazon", "trp_saka_horse_archer", "trp_saka_heavy_cavalry", "trp_saka_amazon",
+    "trp_alannic_raider",
+    "@Caucasus, Persia and India",
+    "trp_georgian_light_archer", "trp_georgian_noble_archer", "trp_persian_picaxe_man",
+    "trp_persian_noble_cav", "trp_indian_archer", "trp_indian_spearman",
+    "@Syria and Arabia",
+    "trp_palmyra_infantry", "trp_palmyra_cataphract", "trp_arab_noble_archers", "trp_arab_noble_cav",
+    "@Africa",
+    "trp_egyptian_officer", "trp_meroe_archers", "trp_meroe_axemen", "trp_meroe_infantry", "trp_meroe_guard",
+    "trp_egyptian_infantry_light",
+]),
+(0, "@Generic Mercenaries and Peasants", ttp_no_chains, [
+    "trp_mercenary_cavalry", "trp_mercenary_horseman", "trp_mercenary_bowman", "trp_hired_blade",
+    "trp_mercenary_swordsman", "trp_caravan_guard", "trp_watchman", "trp_garamantian_peasant",
+    "trp_berber_peasant", "trp_eastern_peasant", "trp_syrian_peasant", "trp_thracian_peasant",
+    "trp_egyptian_peasant", "trp_saka_peasant", "trp_nubian_peasant", "trp_gaulish_peasant",
+    "trp_hispanic_peasant", "trp_illyrian_peasant", "trp_galatian_peasant", "trp_greek_peasant",
+    "trp_arab_peasant", "trp_caucasian_peasant", "trp_dacian_peasant", "trp_germanic_peasant",
+    "trp_celtic_peasant", "trp_roman_peasant", "trp_persian_peasant", "trp_parthian_peasant",
+    "trp_judean_peasant", "trp_bosporan_peasant", "trp_sarmatian_peasant",
+]),
+(0, "@Bandits", 0, [
+    "@Outlaws and Rebels",
+    "trp_looter", "trp_slave_rebel", "trp_sea_raider",
+    "@Italy and the West",
+    "trp_roman_looter", "trp_gaulish_looter", "trp_hispanic_looter", "trp_celtic_looter",
+    "@Germania and Dacia",
+    "trp_germanic_looter", "trp_dacian_looter",
+    "@Greece and the Balkans",
+    "trp_greek_looter", "trp_illyrian_looter", "trp_thracian_looter", "trp_illyrian_rebell",
+    "@Black Sea and the Steppe",
+    "trp_bosporan_looter", "trp_sarmatian_looter", "trp_saka_looter", "trp_black_sea_pirate",
+    "@Anatolia, Caucasus and Persia",
+    "trp_galatian_looter", "trp_caucasian_looter", "trp_parthian_looter", "trp_persian_looter",
+    "trp_eastern_looter",
+    "@Judea, Syria and Arabia",
+    "trp_arabian_looter", "trp_syrian_looter", "trp_judean_looter", "trp_desert_bandit",
+    "trp_arab_noble_cav", "trp_judean_rebel",
+    "@Africa",
+    "trp_egyptian_looter", "trp_berber_looter", "trp_garamantian_looter", "trp_nubian_looter",
+    "trp_garamantian_horseman_merc", "trp_garamantian_noble_horseman_merc",
+    "trp_gaetuli_horseman_merc", "trp_gaetuli_noble_horseman_merc",
+]),
+(0, "@Followers", 0, [
+    "trp_peasant_woman", "trp_african_woman", "trp_saka_woman", "trp_sarmatian_village_walker_female",
+    "trp_bosporan_village_walker_female", "trp_judean_village_walker_female",
+    "trp_eastern_village_walker_female", "trp_galatian_village_walker_female",
+    "trp_illyrian_village_walker_female", "trp_greek_village_walker_female",
+    "trp_persian_village_walker_female", "trp_parthian_village_walker_female",
+    "trp_roman_village_walker_female", "trp_gaulish_village_walker_female",
+    "trp_celtic_village_walker_female", "trp_hispanic_village_walker_female",
+    "trp_dacian_village_walker_female", "trp_germanic_village_walker_female",
+    "trp_armenian_village_walker_female", "trp_thracian_village_walker_female",
+    "trp_syrian_village_walker_female",
+]),
+("trp_players_infantry", "", ttp_customize, [
+    "trp_custom_infantry", "trp_custom_standard_bearer", "trp_custom_hornman",
+]),
+("trp_players_cavalry", "", ttp_customize, [
+    "trp_custom_standard_bearer_cav", "trp_custom_skirmisher_cav", "trp_custom_cav_barb",
+]),
+("trp_players_skirmisher", "", ttp_customize, [
+    "trp_custom_standard_bearer_skirmisher", "trp_custom_skirmisher", "trp_custom_hornman_skirmisher",
+    "trp_custom_archer",
+]),
+("trp_players_legion", "", ttp_customize|ttp_banner, [
+    "trp_custom_vexilarius", "trp_custom_tribunus", "trp_custom_primus_pilius", "trp_custom_cornicen",
+    "trp_custom_balista", "trp_custom_legionary", "trp_custom_centurio", "trp_custom_aquilifer",
+    "trp_custom_signifer",
+]),
+("trp_players_aux_cav", "", ttp_customize, [
+    "trp_custom_cav", "trp_custom_aux_cav", "trp_custom_cav_vex", "trp_custom_cav_of",
+]),
+("trp_players_aux_inf", "", ttp_customize, [
+    "trp_custom_aux_cornicern", "trp_custom_aux_centurio", "trp_custom_aux_signifer",
+    "trp_custom_sagitarius", "trp_custom_aux_miles", "trp_custom_aux_spear",
+]),
+]
+troop_tree_num_pages = len(troop_tree_pages)
+troop_tree_num_report_pages = len([page for page in troop_tree_pages if page[0] == 0])
+for _page_no, (_key, _title, _flags, _troops) in enumerate(troop_tree_pages):
+    assert len(_troops) == len(set(_troops)), "troop_tree_pages: a troop is listed twice on page %d" % _page_no
+    assert len(_troops) <= 100, "troop_tree_pages: too many entries on page %d" % _page_no
+    assert (_key == 0) == (_page_no < troop_tree_num_report_pages), "troop_tree_pages: report pages (key 0) must come first"
+troop_tree_max_nodes = 100 # troops per page, including upgrades
+troop_tree_row_height = 200
+troop_tree_heading_height = 60
 ##For Player Legion
 
 # Custom Troops begin

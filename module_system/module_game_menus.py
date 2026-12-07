@@ -30886,7 +30886,7 @@ game_menus = [
             (assign, "$g_next_menu", "mnu_barracks"),
             (assign, "$g_player_troop", "trp_players_infantry"),
             # (assign, "$temp4", 1),
-            (start_presentation, "prsnt_custom_troop_tree_legion"),
+            (call_script, "script_troop_tree_start_custom"),
         ]),
         ("rec_visit", [
             # (ge, reg22, 1),
@@ -30896,7 +30896,7 @@ game_menus = [
             (assign, "$g_next_menu", "mnu_barracks"),
             (assign, "$g_player_troop", "trp_players_cavalry"),
             # (assign, "$temp4", 1),
-            (start_presentation, "prsnt_custom_troop_tree_legion"),
+            (call_script, "script_troop_tree_start_custom"),
         ]),
         ("rec_visit", [
             # (ge, reg22, 1),
@@ -30906,7 +30906,7 @@ game_menus = [
             (assign, "$g_next_menu", "mnu_barracks"),
             (assign, "$g_player_troop", "trp_players_skirmisher"),
             # (assign, "$temp4", 1),
-            (start_presentation, "prsnt_custom_troop_tree_legion"),
+            (call_script, "script_troop_tree_start_custom"),
         ]),
         ("rec_visit", [
             # (ge, reg22, 1),
@@ -30927,7 +30927,7 @@ game_menus = [
             (assign, "$g_next_menu", "mnu_barracks"),
             (assign, "$g_player_troop", "trp_players_legion"),
             # (assign, "$temp4", 1),
-            (start_presentation, "prsnt_custom_troop_tree_legion"),
+            (call_script, "script_troop_tree_start_custom"),
         ]),
         ("rec_visit", [
             # (ge, reg22, 1),
@@ -30947,7 +30947,7 @@ game_menus = [
         ], "Customize your auxilia ala.", [
             (assign, "$g_next_menu", "mnu_barracks"),
             (assign, "$g_player_troop", "trp_players_aux_cav"),
-            (start_presentation, "prsnt_custom_troop_tree_legion"),
+            (call_script, "script_troop_tree_start_custom"),
         ]),
         ("rec_visit", [
             # (ge, reg22, 1),
@@ -30967,7 +30967,7 @@ game_menus = [
         ], "Customize your auxilia cohort.", [
             (assign, "$g_next_menu", "mnu_barracks"),
             (assign, "$g_player_troop", "trp_players_aux_inf"),
-            (start_presentation, "prsnt_custom_troop_tree_legion"),
+            (call_script, "script_troop_tree_start_custom"),
         ]),
         # ("rec0",[
         #   (ge, reg22, 1),
@@ -45476,7 +45476,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
     ], [
         ("option_1", [], "Continue.", [
             # (assign, "$temp4", 0),
-            (start_presentation, "prsnt_custom_troop_tree_legion"),
+            (call_script, "script_troop_tree_start_custom"),
         ]),
     ]),
 
