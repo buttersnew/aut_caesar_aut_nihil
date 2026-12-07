@@ -2526,7 +2526,7 @@ troops = [
     [itm_eastern_spear_168, itm_kartil_axe_1]+horse_parth+armenian_helm_heavy+eastern_armor_mail_armenian+eastern_armor_scale_armenian+scythian_shields_1+sarmatian_boots,
     attrib_level_29, wp_melee(180), knows_level_29, armenian_face_young, armenian_face_middle],
 
-["caucasian_cataphract", "Kaukaios Basilikos Hippeus", "Kaukasio Basilikoi Hippeis", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
+["caucasian_cataphract", "Kaukasios Basilikos Hippeus", "Kaukasio Basilikoi Hippeis", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
     [itm_caucasian_longsword, itm_armenian_axe_1, itm_caucasian_spear_174]+horse_steppe_cataphract+caucasian_helm_heavy+caucasian_scale_heavy+caucasian_mail+sarmatian_boots+scythian_shields_2,
     attrib_level_26, wp_melee(165), knows_level_26, armenian_face_young, armenian_face_middle],
 ["caucasian_cataphract_exp", "Kaukasios Basilikos Hippeus (exp)", "Kaukasio Basilikoi Hippeis (exp)", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
