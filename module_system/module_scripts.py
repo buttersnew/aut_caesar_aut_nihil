@@ -2924,6 +2924,7 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_picton", slot_faction_culture, "fac_culture_caledonian"),
     (faction_set_slot, "fac_arabian_bandits", slot_faction_culture, "fac_culture_arabian"),
     (faction_set_slot, "fac_roman_rebells", slot_faction_culture, "fac_culture_roman"), ##roman peasant rebels
+    (faction_set_slot, "fac_autololes", slot_faction_culture, "fac_culture_berber"),
 
     # Factions:
     (faction_set_slot, "fac_kingdom_1", slot_faction_culture, "fac_culture_dacian"),
