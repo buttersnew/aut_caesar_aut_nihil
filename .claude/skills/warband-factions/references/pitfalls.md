@@ -15,15 +15,14 @@ Run `faction_inventory.py --check --quiet` before a change and keep the output a
 1. **29 kingdoms maximum.** Five per-faction slot ranges (truce, provocation, war damage, sum advice, neighbors) hold 30 factions including `player_supporters_faction`, and `select_kingdom` loops to 30. See `kingdom.md` section 0. The inventory prints `CAPACITY` lines.
 
 ## Per-center troop blocks
-Every town needs one master craftsman, every walled center one seneschal (town seneschals first, then castle seneschals). They are complete since the fix of the craftsman and seneschal gaps; keep them complete when adding centers (`centers-and-scenes.md` section 2).
+Every town needs one master craftsman, and every walled center one seneschal and one slave trader (town entries first, then castle entries). All three blocks are complete; keep them complete when adding centers (`centers-and-scenes.md` section 2). Slave markets can be built in towns and castles, and castles use the town menu, so a castle without a slave trader shows "The slave trader is sick...".
 
 ## Known bugs and gaps (do not copy, fix when touched)
-2. **Slave traders:** 49 for 136 walled centers; `get_slave_merchant_troop` runs into the seneschal block for later centers. Reported as a warning, because slave markets may only exist in some towns. Check how the slave market is gated before relying on it.
-3. **`default_kingdom_relations`** in `module_factions.py` is unused.
-4. **`init_desert_cities`:** `(troop_set_slot, "fac_slavic", slot_troop_age, 60)` passes a faction as a troop; probably meant `trp_georgian_king`.
-5. **Egyptian villages:** the Egyptian branch of the village scene fallback picks `:scene` but never sets the slot.
-6. **Cultures with gaps:** `arabian`, `nubian`, `saka` have no town/castle scene branch and miss building and icon branches; `greek` has no walker slots. Never use them as templates.
-7. **Face keys out of range:** 25 heroes use a hair, beard or face texture index their skin does not have (mostly ladies and female town NPCs with woman face textures 15–23, the woman skin has 0–14). List them with `python aux_functions/face_keys.py check`.
+2. **`default_kingdom_relations`** in `module_factions.py` is unused.
+3. **Cultures with gaps:** `arabian`, `nubian`, `saka` have no town/castle scene branch and miss building name, picture and icon branches. Building names follow the builder's culture, so players who choose these cultures get no building names. Their centers are covered by overrides (Petra) and by `init_desert_cities` (minor towns). Never use them as templates.
+4. **Darta** (`trp_baquates_princess`) belongs to `fac_nasamones` although her parents are the Baquates rulers; possibly intended (a commented-out marriage to the Nasamones king).
+
+New hero faces must stay inside their skin's lists: `python aux_functions/face_keys.py check` reports 0 problems.
 
 ## Design choices that look like bugs
 - Alans, Teutones, Piktoi and Autololes get no formation in `get_default_formation` ("riffraff don't use formations"); rebels and minor factions use the shield formation.

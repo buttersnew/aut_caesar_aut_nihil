@@ -526,10 +526,10 @@ def run_checks(m, focus_cultures, focus_kingdoms):
     n = contiguous_run(tids, "village_1_elder", r"village_\d+_elder")[0]
     if n != nv:
         E(f"module_troops.py: {n} village elders for {nv} villages")
-    n = contiguous_run(tids, "town_1_slave_trader", r"town_\d+_slave_trader")[0]
+    n = contiguous_run(tids, "town_1_slave_trader", r"(town|castle)_\d+_slave_trader")[0]
     if n != nt + ncs:
-        W(f"module_troops.py: {n} slave traders for {nt + ncs} walled centers (get_slave_merchant_troop uses the "
-          f"walled-center offset; later centers resolve to seneschals)")
+        E(f"module_troops.py: {n} slave traders for {nt + ncs} walled centers (get_slave_merchant_troop uses the "
+          f"walled-center offset; towns first, then castles)")
 
     # center blocks -------------------------------------------------------
     for kind, lst in (("town", m.towns), ("castle", m.castles), ("village", m.villages)):

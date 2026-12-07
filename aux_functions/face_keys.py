@@ -198,8 +198,10 @@ def skin_of_flags(flags):
     return "man"
 
 
-def reference_faces(culture, skin_name):
-    """Face texture and hair color pairs of existing heroes of a culture with the same skin."""
+def reference_faces(culture, skin_name, face_count=None):
+    """Face texture and hair color pairs of existing heroes of a culture with the same skin.
+
+    Face textures outside the skin (face_count) are skipped."""
     culture = culture if culture.startswith("fac_culture_") else "fac_culture_" + culture.replace("culture_", "")
     fc = faction_cultures()
     pairs = []
@@ -210,6 +212,8 @@ def reference_faces(culture, skin_name):
         if fac_culture != culture or skin_of_flags(flags) != skin_name:
             continue
         w = parse_code(codes[0])
+        if face_count is not None and get_field(w, "face") >= face_count:
+            continue
         pairs.append((get_field(w, "face"), get_field(w, "hair_color"), tid))
     return pairs
 
@@ -371,7 +375,7 @@ def main():
     rng = random.Random(a.seed)
     like = None
     if a.like:
-        like = reference_faces(a.like, sk["name"])
+        like = reference_faces(a.like, sk["name"], len(sk["faces"]))
         if not like:
             sys.exit(f"no heroes of {a.like} with skin {sk['name']} found; use --face/--hair-color instead")
         print(f"# sampling face textures/hair colors from {len(like)} heroes: "
