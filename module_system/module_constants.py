@@ -4333,7 +4333,7 @@ p_adiabene = 57
 
 p_afrc_maur_ting = 58
 
-p_provinces_end = p_adiabene + 1
+p_provinces_end = p_afrc_maur_ting + 1
 
 
 #new province system:
