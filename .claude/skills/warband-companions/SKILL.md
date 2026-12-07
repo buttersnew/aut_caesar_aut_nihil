@@ -17,7 +17,7 @@ Always read `docs/companions.md` first. It is the overview of all existing compa
 | Companion slots initialization | `module_system/module_scripts.py` → script `initialize_npcs` |
 | Tavern / town placement | `module_system/module_scripts.py` → script `spawn_companion` |
 | Companion ID range | `module_system/module_constants.py` → `companions_begin`, `companions_end` |
-| Dialog string drafts | `companion_dialogues_input/npcN.py` |
+| Dialog string drafts | `aux_functions/companion_dialogues_input/npcN.py` |
 | Dialog strings (intro, backstory, signup, morality speeches) | `module_system/module_strings.py` |
 | Troop definitions (name, faction, stats, equipment) | `module_system/module_troops.py` |
 | Slot constants | `module_system/module_constants.py` |
@@ -96,13 +96,13 @@ Derive the current state from `docs/companions.md` before applying these.
 5. **No duplicate backstory text** — do not reuse another companion's backstory.
 
 ## Dialog String Workflow
-`aux_functions/update_companion_dialogues.py` inserts the strings from `companion_dialogues_input/npcN.py` into `module_system/module_strings.py`. It rewrites that file, so review the diff afterwards. Run from the repository root, replacing `npcN` with the companion's string number:
+`aux_functions/update_companion_dialogues.py` inserts the strings from `aux_functions/companion_dialogues_input/npcN.py` into `module_system/module_strings.py`. It rewrites that file, so review the diff afterwards. Run from the repository root, replacing `npcN` with the companion's string number:
 
 ```powershell
 python aux_functions/update_companion_dialogues.py npcN
 ```
 
-`aux_functions/visualize_companions.py` (needs `pyvis`) regenerates the relationship graph in `website/content/companion_graph.html`.
+`aux_functions/visualize_companions.py` (needs `pyvis`) regenerates the relationship graph in `website_content/data/companion_graph.html`.
 
 ## Naming Conventions
 - Troop identifier: `trp_npcN` (lowercase, underscores)

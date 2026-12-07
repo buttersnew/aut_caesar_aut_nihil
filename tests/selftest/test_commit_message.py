@@ -65,7 +65,7 @@ class Visible(unittest.TestCase):
 
     def test_generated_text_docs_and_tests_are_not(self):
         for path in ("Aut_Caesar_Aut_Nihil/data/scripts.txt", "docs/companions.md",
-                     "tests/selftest/test_format.py", "website/index.template.html"):
+                     "tests/selftest/test_format.py", "website_code/index.template.html"):
             self.assertFalse(cc.player_visible([(path, 3, 1)]), path)
 
     def test_generated_ids_are_not_module_files(self):

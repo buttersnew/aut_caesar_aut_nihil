@@ -9,15 +9,13 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 |------|---------|
 | `module_system/` | Module system source (`module_*.py`, `header_*.py`) and the compiler |
 | `Aut_Caesar_Aut_Nihil/` | Mod folder: assets, exported data, and shaders (`mb_src.fx`, `postFX.fx`, `fx_configuration.h`) |
-| `aux_functions/` | Python helper and check scripts, including the module formatter (`format_module.py`) and the build comparison (`compare_build.py`) |
-| `companion_dialogues_input/` | Companion dialog string drafts |
+| `aux_functions/` | Python helper and check scripts, the module formatter, and `companion_dialogues_input/` drafts |
 | `data_sourcefiles/` | Flora and skybox definitions |
-| `docs/` | Documentation, e.g. `companions.md` |
-| `handbook/` | Mod handbook (`.odt` and `.pdf`) |
-| `lib/` | JavaScript libraries written by `pyvis` (companion graph); do not edit |
+| `docs/` | Documentation: `companions.md`, changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
 | `quest_summaries/` | Summaries of quests, equipment types, and troop types |
 | `tests/` | Test framework for module changes (`tests/check.py`) and its own tests |
-| `website/` | Official website |
+| `website_code/` | Website source: pages, styles, manifest, CI snippets, and vendored JS (`lib/`) |
+| `website_content/` | Website assets: images, gallery screenshots, and data files |
 | `.claude/skills/` | Agent skills |
 
 ## Skills
@@ -136,4 +134,4 @@ Do not run `compile_fx.bat`: it loops forever. Run its compiler call once from `
 - Pushing a change to `version.txt` **publishes a release**: a pre-release from `develop` (`create-pre-release.yml`), a stable release from `main` (`create-release.yml`). Change it only when asked.
 - Both zip `Aut_Caesar_Aut_Nihil/` and attach the handbook PDF.
 - Write the player changelog to `docs/changelog/<version>.md` before or with the version bump. Both release workflows use it as the release body; without it they fall back to a placeholder. `update-release-notes.yml` updates an existing release when the file is pushed later. Use the `changelog` skill.
-- `static.yml` deploys `website/` to GitHub Pages on pushes to `develop` or `main` that touch it, after a release workflow, or manually.
+- `static.yml` assembles `website_code/` and `website_content/` into `_site/` and deploys that to GitHub Pages on pushes to `develop` or `main` that touch either folder, after a release workflow, or manually.

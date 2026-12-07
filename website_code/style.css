@@ -1,6 +1,6 @@
 /* General Body & Font Styles */
 body {
-    /* background-image: url('hero-background.jpg'); */
+    /* background-image: url('images/hero-background.jpg'); */
     background-size: cover;
     background-position: center center;
     background-attachment: fixed; /* Keeps the image in place while scrolling */
@@ -19,7 +19,7 @@ body {
 
 /* Hero Section (Top banner) */
 .hero-section {
-    background-image: linear-gradient(to top, rgba(20, 20, 20, 1) 0%, rgba(20, 20, 20, 0) 50%, rgba(20, 20, 20, 1) 100%), url('hero-background.jpg');
+    background-image: linear-gradient(to top, rgba(20, 20, 20, 1) 0%, rgba(20, 20, 20, 0) 50%, rgba(20, 20, 20, 1) 100%), url('images/hero-background.jpg');
     height: 60vh;
     display: flex;
     justify-content: center;

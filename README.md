@@ -1,6 +1,6 @@
 # Aut Caesar Aut Nihil
 
-![Aut Caesar Aut Nihil](https://raw.githubusercontent.com/buttersnew/aut_caesar_aut_nihil/main/website/acan_logo_gold.png)
+![Aut Caesar Aut Nihil](https://raw.githubusercontent.com/buttersnew/aut_caesar_aut_nihil/main/website_content/images/acan_logo_gold.png)
 
 **Aut Caesar Aut Nihil** (Latin for "Either Caesar or Nothing") is a comprehensive modification for Mount & Blade: Warband set in the Roman Empire as of 68 A.D. This mod offers a deeply immersive experience, allowing players to navigate the intricate political, economic, and military landscape of the era.
 
@@ -52,7 +52,7 @@ Engage in deep political intrigue within the Roman Senate, manage your own latif
 
 ## Official Handbook
 
-For a complete and detailed guide to every feature in the mod, please refer to the **[Official Handbook](./handbook/aut_ceasar_aut_nihil_handbook.pdf)**. This document covers everything from game concepts and politics to a full list of quests and special NPCs.
+For a complete and detailed guide to every feature in the mod, please refer to the **[Official Handbook](./docs/handbook/aut_ceasar_aut_nihil_handbook.pdf)**. This document covers everything from game concepts and politics to a full list of quests and special NPCs.
 
 ## Official Website
 
@@ -166,9 +166,10 @@ This section provides guidance for developers and contributors working on the re
 The repository is organized into several key directories:
 -   `Aut_Caesar_Aut_Nihil/`: Contains the compiled module data and game assets (text files, textures, shaders, music, etc.). The compiler does not write here directly: it exports to the Warband `Modules` folder set in `module_system/compile_config.ini`, and the result is copied here (see `copy_folders_to_github`).
 -   `module_system/`: The heart of the mod's development. It contains the Python 3-compatible compiler scripts (`compile.py`, `compiler.py`), data definitions (`module_*.py`), and constants (`header_*.py`).
--   `handbook/`: Source for the official handbook PDF.
+-   `docs/handbook/`: Source for the official handbook PDF.
 -   `data_sourcefiles/`: Definitions for flora and skyboxes.
--   `website/`: Source code for the official mod website.
+-   `website_code/`: Source code for the official mod website (pages, styles, CI snippets, vendored JS).
+-   `website_content/`: Website assets (images, gallery screenshots, data files).
 -   `aux_functions`: python auxiliary functions, like generating companion visualizations for the website.
 
 ### Build Process
@@ -218,5 +219,5 @@ This repository uses GitHub Actions to automate releases and website deployment.
     *   **Action:** Copies the changelog into the matching GitHub release (`v<version>`). Both release workflows also use `docs/changelog/<version>.md` as the release body when the file exists.
 
 *   **`static.yml`:**
-    *   **Trigger:** A push to the `website/` directory, the completion of the `create-release`/`create-pre-release` workflow, or manual dispatch.
-    *   **Action:** Deploys the `website/` folder to GitHub Pages. It dynamically generates download links on the website based on the latest GitHub releases (one for pre-releases, one for stable releases).
+    *   **Trigger:** A push to `website_code/` or `website_content/`, the completion of the `create-release`/`create-pre-release` workflow, or manual dispatch.
+    *   **Action:** Assembles both folders into a `_site/` directory and deploys that to GitHub Pages. It dynamically generates download links on the website based on the latest GitHub releases (one for pre-releases, one for stable releases).

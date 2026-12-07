@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Troop Translations</title>
 
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="stylesheet" href="style.css" />
@@ -43,12 +43,12 @@
 <body>
   <div class="table-wrap container">
     <h1>Troop Translations</h1>
-    <p class="meta">Loaded from <code>content/troop_translations.csv</code>. Use the filter box to search by id or name. Click on a column header to sort. Please take note with caution; there is no guarantee that the translations are correct.</p>
+    <p class="meta">Loaded from <code>data/troop_translations.csv</code>. Use the filter box to search by id or name. Click on a column header to sort. Please take note with caution; there is no guarantee that the translations are correct.</p>
 
     <input class="search" id="filter" placeholder="Filter (id, singular, plural, english name)..." />
 
     <div id="count" class="meta"></div>
-    <a class="download-btn" href="content/troop_translations.csv" download>Download CSV</a>
+    <a class="download-btn" href="data/troop_translations.csv" download>Download CSV</a>
 
     <div style="overflow:auto; margin-top:10px;">
       <table id="troop-table">
@@ -114,7 +114,7 @@
 
     (async () => {
       try {
-        const csvPath = 'content/troop_translations.csv';
+        const csvPath = 'data/troop_translations.csv';
         const rows = await loadCSV(csvPath);
         const first = rows[0] || [];
         const isHeader = first.length && !/^[a-z0-9_]+$/i.test(first[0]);

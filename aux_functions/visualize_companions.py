@@ -61,5 +61,11 @@ for name, hated_list in conflicts.items():
 # Settings
 net.barnes_hut(gravity=-3000, central_gravity=0.3, spring_length=200, spring_strength=0.05, damping=0.09)
 # net.show_buttons(filter_=['physics'])
-output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'website', 'content', 'companion_graph.html')
+output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'website_content', 'data', 'companion_graph.html')
 net.show(output_path, notebook=False)
+
+# pyvis always links its helper script as "lib/..."; this page is served from data/, so point one level up.
+with open(output_path, encoding='utf-8') as handle:
+    html = handle.read()
+with open(output_path, 'w', encoding='utf-8', newline='') as handle:
+    handle.write(html.replace('src="lib/', 'src="../lib/'))

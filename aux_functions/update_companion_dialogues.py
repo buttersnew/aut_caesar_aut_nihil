@@ -5,7 +5,7 @@ import re
 import ast
 
 # Configuration of paths
-INPUT_DIR = "companion_dialogues_input"
+INPUT_DIR = "aux_functions/companion_dialogues_input"
 MODULE_STRINGS_PATH = os.path.normpath("module_system/module_strings.py")
 
 # Suffixes in the exact sequential order they are expected
