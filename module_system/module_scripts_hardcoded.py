@@ -1018,7 +1018,7 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_castle_44", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_45", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_46", "fac_kingdom_7"),
-    (call_script, "script_give_center_to_faction_aux", "p_castle_47", "fac_kingdom_7"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_47", "fac_kingdom_33"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_48", "fac_kingdom_6"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_49", "fac_kingdom_4"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_50", "fac_kingdom_16"),
@@ -1058,6 +1058,20 @@ scripts_hardcoded = [
 
     (call_script, "script_give_center_to_faction_aux", "p_castle_81", "fac_kingdom_28"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_82", "fac_kingdom_29"),
+    # red sea kingdoms
+    (call_script, "script_give_center_to_faction_aux", "p_town_55", "fac_kingdom_30"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_83", "fac_kingdom_30"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_84", "fac_kingdom_30"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_85", "fac_kingdom_30"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_57", "fac_kingdom_31"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_88", "fac_kingdom_31"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_56", "fac_kingdom_32"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_86", "fac_kingdom_32"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_87", "fac_kingdom_33"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_58", "fac_kingdom_34"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_89", "fac_kingdom_34"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_90", "fac_kingdom_34"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_59", "fac_kingdom_35"),
 
     #set original factions
     (try_for_range, ":center_no", centers_begin, centers_end),
@@ -1209,6 +1223,12 @@ scripts_hardcoded = [
 
     (call_script, "script_give_center_to_lord2", "p_town_53", "trp_kingdom_28_lord", 0),
     (call_script, "script_give_center_to_lord2", "p_town_54", "trp_kingdom_29_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_55", "trp_kingdom_30_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_57", "trp_kingdom_31_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_56", "trp_kingdom_32_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_castle_47", "trp_kingdom_33_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_58", "trp_kingdom_34_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_59", "trp_kingdom_35_lord", 0),
 
     (party_set_slot, "p_town_6", slot_center_has_slave_market, 1),
     (party_set_slot, "p_town_13", slot_center_has_slave_market, 1),
@@ -1232,6 +1252,12 @@ scripts_hardcoded = [
     (troop_set_slot, "trp_kingdom_3_lord", slot_troop_home, "p_town_7"),
     (troop_set_slot, "trp_kingdom_28_lord", slot_troop_home, "p_town_53"),
     (troop_set_slot, "trp_kingdom_29_lord", slot_troop_home, "p_town_54"),
+    (troop_set_slot, "trp_kingdom_30_lord", slot_troop_home, "p_town_55"),
+    (troop_set_slot, "trp_kingdom_31_lord", slot_troop_home, "p_town_57"),
+    (troop_set_slot, "trp_kingdom_32_lord", slot_troop_home, "p_town_56"),
+    (troop_set_slot, "trp_kingdom_33_lord", slot_troop_home, "p_castle_47"),
+    (troop_set_slot, "trp_kingdom_34_lord", slot_troop_home, "p_town_58"),
+    (troop_set_slot, "trp_kingdom_35_lord", slot_troop_home, "p_town_59"),
 
     (call_script, "script_assign_lords_to_empty_centers"),
 
@@ -1366,6 +1392,14 @@ scripts_hardcoded = [
 
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_28", "fac_kingdom_7", 0), # gaetulians
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_29", "fac_kingdom_7", 0), # garamantians
+
+    # red sea
+    (call_script, "script_dplmc_start_tributary_between_kingdoms", "fac_kingdom_33", "fac_kingdom_7", 0), # Nabatu pays tribute to Rome
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_30", "fac_kingdom_7", 0), # Medawi, peace since the treaty of Samos
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_32", "fac_kingdom_7", 0), # Axum, trade through Adulis
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_32", "fac_kingdom_34", 0), # Axum and Himyar
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_31", "fac_kingdom_34", 0), # incense road
+    (call_script, "script_diplomacy_start_war_between_kingdoms", "fac_kingdom_34", "fac_kingdom_35", 0), # Himyar against Hadramawt
 
     # (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_8", "fac_kingdom_7", 0),
     # (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_9", "fac_kingdom_7", 0),
@@ -1721,6 +1755,12 @@ scripts_hardcoded = [
     (faction_set_slot, "fac_kingdom_27", slot_faction_adjective, "str_kingdom_27_adjective"),
     (faction_set_slot, "fac_kingdom_28", slot_faction_adjective, "str_kingdom_28_adjective"),
     (faction_set_slot, "fac_kingdom_29", slot_faction_adjective, "str_kingdom_29_adjective"),
+    (faction_set_slot, "fac_kingdom_30", slot_faction_adjective, "str_kingdom_30_adjective"),
+    (faction_set_slot, "fac_kingdom_31", slot_faction_adjective, "str_kingdom_31_adjective"),
+    (faction_set_slot, "fac_kingdom_32", slot_faction_adjective, "str_kingdom_32_adjective"),
+    (faction_set_slot, "fac_kingdom_33", slot_faction_adjective, "str_kingdom_33_adjective"),
+    (faction_set_slot, "fac_kingdom_34", slot_faction_adjective, "str_kingdom_34_adjective"),
+    (faction_set_slot, "fac_kingdom_35", slot_faction_adjective, "str_kingdom_35_adjective"),
 
     (call_script, "script_get_player_party_morale_values"),
     (party_set_morale, "p_main_party", reg0),

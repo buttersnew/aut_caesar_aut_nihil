@@ -765,6 +765,12 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_kingdom_23_lord", slot_troop_age, 40), #<-- Moved from above
     (troop_set_slot, "trp_kingdom_28_lord", slot_troop_age, 36),
     (troop_set_slot, "trp_kingdom_29_lord", slot_troop_age, 60),
+    (troop_set_slot, "trp_kingdom_30_lord", slot_troop_age, 24),
+    (troop_set_slot, "trp_kingdom_31_lord", slot_troop_age, 48),
+    (troop_set_slot, "trp_kingdom_32_lord", slot_troop_age, 52),
+    (troop_set_slot, "trp_kingdom_33_lord", slot_troop_age, 52),
+    (troop_set_slot, "trp_kingdom_34_lord", slot_troop_age, 50),
+    (troop_set_slot, "trp_kingdom_35_lord", slot_troop_age, 46),
 
     (try_for_range, ":kings", kings_begin, kings_end),
         (troop_set_slot, ":kings", slot_troop_occupation, slto_kingdom_hero),
@@ -925,6 +931,19 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_kingdom_28_lady_2", slot_troop_age, 19),
     (troop_set_slot, "trp_kingdom_29_lady_1", slot_troop_age, 50),
     (troop_set_slot, "trp_kingdom_29_lady_2", slot_troop_age, 35),
+    (troop_set_slot, "trp_kingdom_30_lady_1", slot_troop_age, 47),
+    (troop_set_slot, "trp_kingdom_30_lady_2", slot_troop_age, 31),
+    (troop_set_slot, "trp_kingdom_30_lady_3", slot_troop_age, 17),
+    (troop_set_slot, "trp_kingdom_31_lady_1", slot_troop_age, 41),
+    (troop_set_slot, "trp_kingdom_31_lady_2", slot_troop_age, 17),
+    (troop_set_slot, "trp_kingdom_32_lady_1", slot_troop_age, 44),
+    (troop_set_slot, "trp_kingdom_32_lady_2", slot_troop_age, 18),
+    (troop_set_slot, "trp_kingdom_33_lady_1", slot_troop_age, 44),
+    (troop_set_slot, "trp_kingdom_33_lady_2", slot_troop_age, 19),
+    (troop_set_slot, "trp_kingdom_34_lady_1", slot_troop_age, 43),
+    (troop_set_slot, "trp_kingdom_34_lady_2", slot_troop_age, 16),
+    (troop_set_slot, "trp_kingdom_35_lady_1", slot_troop_age, 39),
+    (troop_set_slot, "trp_kingdom_35_lady_2", slot_troop_age, 15),
 
     #trp_thestia_tomitia and trp_gwenhwyfar are special, we dont need them
     (try_for_range, ":cur_lady", "trp_kingdom_1_lady_1", "trp_gwenhwyfar"),
@@ -1094,6 +1113,26 @@ scripts = scripts_hardcoded + [
 
     (troop_set_slot, "trp_knight_29_1", slot_troop_age, 35),
     (troop_set_slot, "trp_knight_29_2", slot_troop_age, 19),
+    (troop_set_slot, "trp_knight_30_1", slot_troop_age, 41),
+    (troop_set_slot, "trp_knight_30_2", slot_troop_age, 36),
+    (troop_set_slot, "trp_knight_30_3", slot_troop_age, 30),
+    (troop_set_slot, "trp_knight_30_4", slot_troop_age, 46),
+    (troop_set_slot, "trp_knight_30_5", slot_troop_age, 27),
+    (troop_set_slot, "trp_knight_31_1", slot_troop_age, 33),
+    (troop_set_slot, "trp_knight_31_2", slot_troop_age, 26),
+    (troop_set_slot, "trp_knight_32_1", slot_troop_age, 38),
+    (troop_set_slot, "trp_knight_32_2", slot_troop_age, 29),
+    (troop_set_slot, "trp_knight_32_3", slot_troop_age, 44),
+    (troop_set_slot, "trp_knight_32_4", slot_troop_age, 25),
+    (troop_set_slot, "trp_knight_33_1", slot_troop_age, 16),
+    (troop_set_slot, "trp_knight_33_2", slot_troop_age, 39),
+    (troop_set_slot, "trp_knight_34_1", slot_troop_age, 34),
+    (troop_set_slot, "trp_knight_34_2", slot_troop_age, 41),
+    (troop_set_slot, "trp_knight_34_3", slot_troop_age, 28),
+    (troop_set_slot, "trp_knight_34_4", slot_troop_age, 37),
+    (troop_set_slot, "trp_knight_35_1", slot_troop_age, 35),
+    (troop_set_slot, "trp_knight_35_2", slot_troop_age, 30),
+    (troop_set_slot, "trp_knight_35_3", slot_troop_age, 42),
 
     (try_for_range, ":cur_lord", lords_begin, lords_end),
         (troop_set_slot, ":cur_lord", slot_troop_occupation, slto_kingdom_hero),
@@ -1911,6 +1950,40 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_kingdom_29_lady_1", slot_troop_spouse, "trp_kingdom_29_lord"),
     (troop_set_slot, "trp_kingdom_29_lady_2", slot_troop_mother, "trp_kingdom_29_lady_1"),
     (troop_set_slot, "trp_kingdom_29_lady_2", slot_troop_father, "trp_kingdom_29_lord"),
+
+    #Medawi (kingdom_30) - the kandake Amanikhatashan rules; Tarekeniwal and Tameye are her children, Nahirqo is married to Pisakar
+    (troop_set_slot, "trp_kingdom_30_lord", slot_troop_mother, "trp_kingdom_30_lady_1"),
+    (troop_set_slot, "trp_kingdom_30_lady_3", slot_troop_mother, "trp_kingdom_30_lady_1"),
+    (troop_set_slot, "trp_kingdom_30_lady_2", slot_troop_spouse, "trp_knight_30_1"),
+    (troop_set_slot, "trp_knight_30_1", slot_troop_spouse, "trp_kingdom_30_lady_2"),
+
+    (troop_set_slot, "trp_kingdom_31_lord", slot_troop_spouse, "trp_kingdom_31_lady_1"),
+    (troop_set_slot, "trp_kingdom_31_lady_1", slot_troop_spouse, "trp_kingdom_31_lord"),
+    (troop_set_slot, "trp_kingdom_31_lady_2", slot_troop_mother, "trp_kingdom_31_lady_1"),
+    (troop_set_slot, "trp_kingdom_31_lady_2", slot_troop_father, "trp_kingdom_31_lord"),
+
+    (troop_set_slot, "trp_kingdom_32_lord", slot_troop_spouse, "trp_kingdom_32_lady_1"),
+    (troop_set_slot, "trp_kingdom_32_lady_1", slot_troop_spouse, "trp_kingdom_32_lord"),
+    (troop_set_slot, "trp_kingdom_32_lady_2", slot_troop_mother, "trp_kingdom_32_lady_1"),
+    (troop_set_slot, "trp_kingdom_32_lady_2", slot_troop_father, "trp_kingdom_32_lord"),
+
+    (troop_set_slot, "trp_kingdom_33_lord", slot_troop_spouse, "trp_kingdom_33_lady_1"),
+    (troop_set_slot, "trp_kingdom_33_lady_1", slot_troop_spouse, "trp_kingdom_33_lord"),
+    (troop_set_slot, "trp_kingdom_33_lady_2", slot_troop_mother, "trp_kingdom_33_lady_1"),
+    (troop_set_slot, "trp_kingdom_33_lady_2", slot_troop_father, "trp_kingdom_33_lord"),
+
+    (troop_set_slot, "trp_kingdom_34_lord", slot_troop_spouse, "trp_kingdom_34_lady_1"),
+    (troop_set_slot, "trp_kingdom_34_lady_1", slot_troop_spouse, "trp_kingdom_34_lord"),
+    (troop_set_slot, "trp_kingdom_34_lady_2", slot_troop_mother, "trp_kingdom_34_lady_1"),
+    (troop_set_slot, "trp_kingdom_34_lady_2", slot_troop_father, "trp_kingdom_34_lord"),
+
+    (troop_set_slot, "trp_kingdom_35_lord", slot_troop_spouse, "trp_kingdom_35_lady_1"),
+    (troop_set_slot, "trp_kingdom_35_lady_1", slot_troop_spouse, "trp_kingdom_35_lord"),
+    (troop_set_slot, "trp_kingdom_35_lady_2", slot_troop_mother, "trp_kingdom_35_lady_1"),
+    (troop_set_slot, "trp_kingdom_35_lady_2", slot_troop_father, "trp_kingdom_35_lord"),
+    #Nabatu: Rabbel is the son of Maliku and Shaqilath
+    (troop_set_slot, "trp_knight_33_1", slot_troop_father, "trp_kingdom_33_lord"),
+    (troop_set_slot, "trp_knight_33_1", slot_troop_mother, "trp_kingdom_33_lady_1"),
 
     #####
     ###jeder zweite statthalter einer familie hat eine junge frau aus einer anderen Familie
@@ -3112,6 +3185,31 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_kingdom_29", slot_faction_leader, "trp_kingdom_29_lord"),
     (troop_set_slot, "trp_kingdom_29_lord", slot_troop_renown, 400),
 
+    (faction_set_slot, "fac_kingdom_30", slot_faction_culture, "fac_culture_nubian"),
+    (faction_set_slot, "fac_kingdom_30", slot_faction_leader, "trp_kingdom_30_lady_1"),
+    (troop_set_slot, "trp_kingdom_30_lord", slot_troop_renown, 300),
+    (troop_set_slot, "trp_kingdom_30_lady_1", slot_troop_renown, 450),
+
+    (faction_set_slot, "fac_kingdom_31", slot_faction_culture, "fac_culture_arabian"),
+    (faction_set_slot, "fac_kingdom_31", slot_faction_leader, "trp_kingdom_31_lord"),
+    (troop_set_slot, "trp_kingdom_31_lord", slot_troop_renown, 350),
+
+    (faction_set_slot, "fac_kingdom_32", slot_faction_culture, "fac_culture_south_semitic"),
+    (faction_set_slot, "fac_kingdom_32", slot_faction_leader, "trp_kingdom_32_lord"),
+    (troop_set_slot, "trp_kingdom_32_lord", slot_troop_renown, 350),
+
+    (faction_set_slot, "fac_kingdom_33", slot_faction_culture, "fac_culture_arabian"),
+    (faction_set_slot, "fac_kingdom_33", slot_faction_leader, "trp_kingdom_33_lord"),
+    (troop_set_slot, "trp_kingdom_33_lord", slot_troop_renown, 350),
+
+    (faction_set_slot, "fac_kingdom_34", slot_faction_culture, "fac_culture_south_semitic"),
+    (faction_set_slot, "fac_kingdom_34", slot_faction_leader, "trp_kingdom_34_lord"),
+    (troop_set_slot, "trp_kingdom_34_lord", slot_troop_renown, 350),
+
+    (faction_set_slot, "fac_kingdom_35", slot_faction_culture, "fac_culture_south_semitic"),
+    (faction_set_slot, "fac_kingdom_35", slot_faction_leader, "trp_kingdom_35_lord"),
+    (troop_set_slot, "trp_kingdom_35_lord", slot_troop_renown, 350),
+
     (faction_set_slot, "fac_kingdom_19", slot_faction_culture, "fac_culture_germanic"),
     (faction_set_slot, "fac_kingdom_19", slot_faction_leader, "trp_kingdom_19_lord"),
     (troop_set_slot, "trp_kingdom_19_lord", slot_troop_renown, 300),
@@ -3169,6 +3267,12 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_kingdom_27", slot_faction_banner, "mesh_banner_29"), # galba
     (faction_set_slot, "fac_kingdom_28", slot_faction_banner, "mesh_banner_52"), # gaetulians
     (faction_set_slot, "fac_kingdom_29", slot_faction_banner, "mesh_banner_54"), # garamantians
+    (faction_set_slot, "fac_kingdom_30", slot_faction_banner, "mesh_banner_49"), # medawi
+    (faction_set_slot, "fac_kingdom_31", slot_faction_banner, "mesh_banner_50"), # ahl al-badiyah
+    (faction_set_slot, "fac_kingdom_32", slot_faction_banner, "mesh_banner_47"), # axum
+    (faction_set_slot, "fac_kingdom_33", slot_faction_banner, "mesh_banner_44"), # nabatu
+    (faction_set_slot, "fac_kingdom_34", slot_faction_banner, "mesh_banner_46"), # himyar
+    (faction_set_slot, "fac_kingdom_35", slot_faction_banner, "mesh_banner_48"), # hadramawt
 
     (call_script, "script_set_faction_icons"),
 ]),
@@ -76088,8 +76192,6 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_province_array", p_asia_arab, "trp_statthalter_new_3"),
 
     (party_set_slot, "p_castle_47", slot_center_province, p_asia_arab),
-    (party_set_slot, "p_castle_47", slot_center_auxilia, "pt_cohors_jud"),
-    (party_set_slot, "p_castle_47", slot_center_has_barracks, "trp_kingdom_7_lord"),
 
     #kaiserliche provinz palestina: p_town_19, p_castle_44, p_castle_46,
     (troop_set_slot, "trp_province_array", p_asia_jude, "trp_statthalter_11"),
@@ -78941,6 +79043,78 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_garamantian_armor_2"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_caligea"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
+    (else_try), # Amanikhatashan
+        (eq, ":king", "trp_kingdom_30_lady_1"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_nubian_short_sword_noble"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_nubian_kite_shield_2"),
+        (troop_set_inventory_slot, "trp_player", ek_head, "itm_nubian_helm_2"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_numidian_armor_mail_2"),
+        (troop_set_inventory_slot, "trp_player", ek_foot, "itm_caligea"),
+        (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_b"),
+        ## civilian
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_nubian_noble_dress_1"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_caligea"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
+    (else_try), # Taym'il bar Aws
+        (eq, ":king", "trp_kingdom_31_lord"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_b"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_2"),
+        (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_helmet1"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_3"),
+        (troop_set_inventory_slot, "trp_player", ek_foot, "itm_centurio_east_graves"),
+        (troop_set_inventory_slot, "trp_player", ek_horse, "itm_camel"),
+        ## civilian
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_desert_tunic_8"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_caligea"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
+    (else_try), # Zoskales
+        (eq, ":king", "trp_kingdom_32_lord"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_d"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_3"),
+        (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_helmet1"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_sarranid_mail_shirt"),
+        (troop_set_inventory_slot, "trp_player", ek_foot, "itm_eastern_shoe_r"),
+        (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_a"),
+        ## civilian
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_desert_tunic_10"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_eastern_shoe_r"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
+    (else_try), # Maliku
+        (eq, ":king", "trp_kingdom_33_lord"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_a"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_1"),
+        (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_mail_coif"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_2"),
+        (troop_set_inventory_slot, "trp_player", ek_foot, "itm_centurio_east_graves"),
+        (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_c"),
+        ## civilian
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_arab_noble_tunic_1"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_eastern_shoe_b"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
+    (else_try), # Karib'il Watar Yuhan'im
+        (eq, ":king", "trp_kingdom_34_lord"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_b"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_4"),
+        (troop_set_inventory_slot, "trp_player", ek_head, "itm_pilos_brass_with_turban_red"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_3"),
+        (troop_set_inventory_slot, "trp_player", ek_foot, "itm_eastern_shoe_r"),
+        (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_a"),
+        ## civilian
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_desert_tunic_11"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_eastern_shoe_r"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
+    (else_try), # Ili'azz Yalit
+        (eq, ":king", "trp_kingdom_35_lord"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_d"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_2"),
+        (troop_set_inventory_slot, "trp_player", ek_head, "itm_pilos_brass_with_turban_yellow"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_1"),
+        (troop_set_inventory_slot, "trp_player", ek_foot, "itm_eastern_shoe_y"),
+        (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_b"),
+        ## civilian
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_desert_tunic_12"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_eastern_shoe_y"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
     (else_try), # Otho
         (eq, ":king", "trp_statthalter_9"),
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_roman_spatha_rich_3"),

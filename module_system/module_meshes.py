@@ -159,6 +159,12 @@ meshes = [
 ("pic_arms_galba", 0, "pic_arms_galba", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_gaetuli", 0, "pic_arms_gaetuli", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_garamantes", 0, "pic_arms_garamantes", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_medawi", 0, "pic_arms_moreo", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_ahl_al_badiyah", 0, "pic_arms_beduins", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_axum", 0, "pic_arms_axum", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_nabatu", 0, "pic_arms_nabataea", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_himyar", 0, "pic_arms_himyar", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_hadramawt", 0, "pic_arms_hadramaut", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 
 ("pic_castle1", 0, "pic_castle1", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_castledes", 0, "pic_castledes", 0, 0, 0, 0, 0, 0, 1, 1, 1),
