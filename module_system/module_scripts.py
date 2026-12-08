@@ -41151,6 +41151,11 @@ scripts = scripts_hardcoded + [
 
     (store_random_in_range, ":random", 0, 7),
     (try_begin),
+        (eq, ":lady_no", "trp_kingdom_30_lady_1"),
+        (troop_add_item, ":lady_no", "itm_ring_1", 0),
+        (troop_add_item, ":lady_no", "itm_kush_crown", 0),
+        (troop_add_item, ":lady_no", "itm_egyptian_noble_dress_4", 0),
+    (else_try),
         (eq, ":lady_no", "trp_kingdom_7_lady_2"),
         (troop_add_item, ":lady_no", "itm_ring_1", 0),
         (troop_add_item, ":lady_no", "itm_roman_noble_dress_7_fat", 0),
@@ -79109,9 +79114,10 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_caligea"),
         (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_b"),
         ## civilian
-        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_nubian_noble_dress_1"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_caligea"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_head, "itm_kush_crown"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_egyptian_noble_dress_4"),
     (else_try), # Taym'il bar Aws
         (eq, ":king", "trp_kingdom_31_lord"),
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_b"),

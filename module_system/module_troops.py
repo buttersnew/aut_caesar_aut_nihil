@@ -6794,6 +6794,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["village_287_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000c950130d0369db33502c9d473000000000018bb210000000000000000],
 ["village_288_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000f2300424d2729e9e4f9b1b49d00000000001516d60000000000000000],
 ["village_289_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000eff00644517a3d90cda666b1300000000000ef64a0000000000000000],
+["village_290_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x00000008a20951114a9c5a32ddb132d800000000001db8e60000000000000000],
 
 # Place extra merchants before this point
 ["merchants_end", "merchants_end", "merchants_end", tf_hero, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0],

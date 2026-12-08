@@ -442,6 +442,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_207", "p_town_48"),
     (call_script, "script_give_village_to_center", "p_village_206", "p_town_48"),
     (call_script, "script_give_village_to_center", "p_village_242", "p_town_48"),
+    (call_script, "script_give_village_to_center", "p_village_290", "p_town_48"),
     ##cyrene
     (call_script, "script_give_village_to_center", "p_village_102", "p_castle_41"),
     (call_script, "script_give_village_to_center", "p_village_108", "p_castle_41"),
@@ -1113,6 +1114,7 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_203", slot_center_culture, "fac_culture_egyptian"),
     (party_set_slot, "p_village_202", slot_center_culture, "fac_culture_egyptian"),
     (party_set_slot, "p_village_95", slot_center_culture, "fac_culture_egyptian"),
+    (party_set_slot, "p_village_290", slot_center_culture, "fac_culture_egyptian"),
 
     #greek
     (party_set_slot, "p_town_35", slot_center_culture, "fac_culture_greek"),
