@@ -52304,7 +52304,7 @@ scripts = scripts_hardcoded + [
             (str_store_string, s8, "str_spy_on_spousey"),
         (else_try), #Secede from Faction
             (eq, ":mission", npc_mission_bring_money),
-            (str_store_string, s8, "@Is bringing you money from the treasury."),
+            (str_store_string, s8, "@Bringing treasury money"),
         (else_try),
             (eq, ":mission", npc_mission_beat_someone_up),
             (troop_get_slot, ":target", ":companion", slot_troop_mission_target),
@@ -97222,6 +97222,52 @@ scripts = scripts_hardcoded + [
         (eq, "$cheat_mode", 1),
         (display_message, "@DEBUG: Number of units: {reg0}."),
     (try_end),
+]),
+
+# script_get_party_limit_after_leaving_faction
+# Simulates the party size limit after leaving the current faction, without changing anything.
+# INPUT: arg1 = 1 -> leave and keep the fiefs (secede)
+#         arg1 = 0 -> leave and give the fiefs back
+# OUTPUT: reg0 = party size limit after leaving
+("get_party_limit_after_leaving_faction", [
+    (store_script_param_1, ":keep_fiefs"),
+
+    (assign, ":old_players_kingdom", "$players_kingdom"),
+    (assign, ":old_g_rank", "$g_rank"),
+    (faction_get_slot, ":old_supporters_state", "fac_player_supporters_faction", slot_faction_state),
+    (troop_get_slot, ":old_legion", "trp_player", slot_troop_legion),
+    (troop_get_slot, ":old_aux", "trp_player", slot_troop_aux),
+    (assign, ":old_modifier_base", "$g_player_party_size_modifier_base"),
+    (assign, ":old_modifier_leadership", "$g_player_party_size_modifier_leadership"),
+    (assign, ":old_modifier_charisma", "$g_player_party_size_modifier_charisma"),
+
+    # mirror the state script_player_leave_faction (and script_activate_player_faction) leave behind
+    (assign, "$players_kingdom", 0),
+    (assign, "$g_rank", 0),
+    (troop_set_slot, "trp_player", slot_troop_legion, -1),
+    (troop_set_slot, "trp_player", slot_troop_aux, -1),
+    (try_begin),
+        (eq, ":keep_fiefs", 1),
+        (faction_set_slot, "fac_player_supporters_faction", slot_faction_state, sfs_active),
+        (assign, "$players_kingdom", "fac_player_supporters_faction"),
+    (else_try),
+        (faction_set_slot, "fac_player_supporters_faction", slot_faction_state, sfs_inactive),
+    (try_end),
+
+    (call_script, "script_party_get_ideal_size", "p_main_party"),
+    (assign, ":new_limit", reg0),
+
+    # restore everything
+    (assign, "$players_kingdom", ":old_players_kingdom"),
+    (assign, "$g_rank", ":old_g_rank"),
+    (faction_set_slot, "fac_player_supporters_faction", slot_faction_state, ":old_supporters_state"),
+    (troop_set_slot, "trp_player", slot_troop_legion, ":old_legion"),
+    (troop_set_slot, "trp_player", slot_troop_aux, ":old_aux"),
+    (assign, "$g_player_party_size_modifier_base", ":old_modifier_base"),
+    (assign, "$g_player_party_size_modifier_leadership", ":old_modifier_leadership"),
+    (assign, "$g_player_party_size_modifier_charisma", ":old_modifier_charisma"),
+
+    (assign, reg0, ":new_limit"),
 ]),
 ] + scripts_wse2 + scripts_dplmc
 

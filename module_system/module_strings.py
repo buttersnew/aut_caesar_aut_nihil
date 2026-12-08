@@ -5274,12 +5274,12 @@ strings = [
 ("s1_a_hearts_desire_mystic", "{s1}^A Heart's Desire (Mystic)"),
 ("no_companions_in_service", "No companions in service"),
 ("gathering_support", "Gathering support"),
-("expected_back_imminently", "Expected back imminently"),
-("expected_back_in_approximately_reg3_days", "Expected back in approximately {reg3} days"),
+("expected_back_imminently", "back imminently"),
+("expected_back_in_approximately_reg3_days", "back in ~{reg3} days"),
 ("gathering_intelligence", "Spy ({s9})"), #SB : in {s9}
 ("diplomatic_embassy_to_s9", "Ambassador ({s9})"),
 ("serving_as_minister", "Serving as minister"),
-("serving_as_praefect", "Serving as Praefectus Urbi"),
+("serving_as_praefect", "Praefectus Urbi"),
 ("in_your_court_at_s9", "In {s9} (court)"),
 ("in_your_rome", "In Rome"),
 ("under_arms", "Under arms"),
@@ -6054,7 +6054,7 @@ strings = [
 
 ("the_great_lords_of_your_kingdom_plan_to_gather_at_your_hall_in_s10_for_a_feast", "The great lords of your kingdom plan to gather at your hall in {s10} for a feast"),
 ("your_previous_court_some_time_ago", "your previous court some time ago,"),
-("awaiting_the_capture_of_a_fortress_which_can_serve_as_your_court", "awaiting the recapture of a fortress which can serve as your court."),
+("awaiting_the_capture_of_a_fortress_which_can_serve_as_your_court", "Awaiting a fortress for court"),
 ("but_if_this_goes_badly", " I value your advice. But if this goes badly, I shall hold you responsible."),
 
 ("i_realize_that_you_are_on_good_terms_with_s4_but_we_ask_you_to_do_this_for_the_good_of_the_realm", " I realize that you are on good terms with {s4}, but this is all for the good of the realm"),
@@ -6497,9 +6497,9 @@ strings = [
 ("s5_patrol", "{s5} Patrol"),
 
 #companion mission strings
-("preparing_prison_break", "Preparing a prison break in {s9}"),
+("preparing_prison_break", "Prison break in {s9}"),
 ("on_loan", "On loan"),
-("accompanying_s5", "Accompanying {s5}"),
+("accompanying_s5", "With {s5}"),
 
 # ("damage_cut", "cut"),
 # ("damage_pierce", "pierce"),
@@ -6718,13 +6718,13 @@ strings = [
 # screen write ends
 ("s12s15_dominates_its_weaker_neighbor_s16", "{s12}{s15} attempts to dominate his weaker neighbor {s16}."), #MOTO for new diplomatic result
 ("s12s15_acts_to_drive_the_people_of_s16_and_their_like_out_of_the_isles", "{s12}{s15} acts to kill the people of {s16}, because they are barbarians."), #MOTO for new diplomatic result
-("deliver_message_improve_relation", "Delivering a message to the ruler (Improving relation)."),
-("deliver_message_send_troops", "Delivering a message to the ruler (Asking for reinforcements)."),
-("deliver_message_leave_faction", "Delivering a message to the ruler (Releasing oath of loyalty)."),
-("deliver_message_secede", "Delivering a message to the ruler (Announcing secession from realm)."),
-("on_patrol", "Is leading an independent party."),
-("spy_on_spousey", "Is spying on your spouse."),
-("beat_someone_up", "Beating {s40} up for you."),
+("deliver_message_improve_relation", "improve relations"),
+("deliver_message_send_troops", "ask for troops"),
+("deliver_message_leave_faction", "release oath"),
+("deliver_message_secede", "announce secession"),
+("on_patrol", "leading a party"),
+("spy_on_spousey", "spying on your spouse"),
+("beat_someone_up", "beating {s40} up"),
 #Druidic Modifications End (Secession Mod)
 
 #recolor presentation strings
@@ -6788,7 +6788,7 @@ strings = [
 ("pcamp_too_far_from_s0", "You are too far from {s0} for the camp to supply itself."),
 ("pcamp_can_start_camp_s0_reg5_reg6_reg7", "You can leave a companion to manage a camp near {s0} with a part of your troops until you return. He will require {reg7} denarii for initial expenses.^^You can create {reg5} more camps and have {reg6} denarii available."),
 ("pcamp_s0_destroyed", "{s0} has been destroyed!"),
-("pcamp_is_commanding_near_s5", "Is commanding a camp near {s5}."),
+("pcamp_is_commanding_near_s5", "Camp near {s5}"),
 ("pcamp_s0s_camp", "{s0}'s Camp"),
 ("pcamp_soldiers_from_s3", "soldiers from {s3}"),
 ("pcamp_skill_too_low", "Your leadership skill does not allow any more active camps."),

@@ -11079,9 +11079,29 @@ game_menus = [
 (
     "leave_faction", 0,
     "Renouncing your oath is a grave act. Your lord may condemn you and confiscate your lands and holdings.\
- However, if you return them of your own free will, he may let the betrayal go without a fight.",
+ However, if you return them of your own free will, he may let the betrayal go without a fight.\
+ ^^(Hint: Your party limit is {reg1} men now. If you give up your holdings it falls to {reg2}; if you keep them and rule your lands yourself it becomes {reg3}.)",
     "none",
     [
+        (call_script, "script_party_get_ideal_size", "p_main_party"),
+        (assign, ":current_limit", reg0),
+        (try_begin),
+            (is_between, "$g_center_to_give_to_player", centers_begin, centers_end),
+            #the keep option awards this center to the player before leaving
+            (party_get_slot, ":old_center_lord", "$g_center_to_give_to_player", slot_town_lord),
+            (party_set_slot, "$g_center_to_give_to_player", slot_town_lord, "trp_player"),
+            (call_script, "script_get_party_limit_after_leaving_faction", 1),
+            (assign, ":keep_limit", reg0),
+            (party_set_slot, "$g_center_to_give_to_player", slot_town_lord, ":old_center_lord"),
+        (else_try),
+            (call_script, "script_get_party_limit_after_leaving_faction", 1),
+            (assign, ":keep_limit", reg0),
+        (try_end),
+        (call_script, "script_get_party_limit_after_leaving_faction", 0),
+        (assign, ":give_back_limit", reg0),
+        (assign, reg1, ":current_limit"),
+        (assign, reg2, ":give_back_limit"),
+        (assign, reg3, ":keep_limit"),
     ],
     [
         ("leave_faction_give_back", [], "Renounce your oath and give up your holdings.",
@@ -11202,7 +11222,14 @@ game_menus = [
                 (store_add, "$mercenary_service_next_renew_day", ":cur_day", 30),
                 (change_screen_return),
             ]),
-        ("dont_renew_oath", [], "Become free of your bond.",
+        ("dont_renew_oath", [
+            (call_script, "script_party_get_ideal_size", "p_main_party"),
+            (assign, ":current_limit", reg0),
+            (call_script, "script_get_party_limit_after_leaving_faction", 0),
+            (assign, ":give_back_limit", reg0),
+            (assign, reg1, ":current_limit"),
+            (assign, reg2, ":give_back_limit"),
+        ], "Become free of your bond.^^(Hint: Your party limit would drop from {reg1} to {reg2}.)",
             [
                 (call_script, "script_player_leave_faction", 1), #1 means give back fiefs
                 (change_screen_return),

@@ -25836,7 +25836,14 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
 # (troop_set_slot, "$g_talk_troop", slot_troop_current_mission, npc_mission_deliver_message_send_troops), #Currently not functioning. Will update soon - Druidic
 # (remove_member_from_party, "$g_talk_troop", "p_main_party"),
 # ]],
-[anyone, "send_message_to_leader_leave_service", [], "Are you sure, {s5}? This is an important decision you are taking, and this will result in you relinquishing your fiefs to the ruler. The ruler may also see this as cowardly, you not being there face-to-face with him. Again I ask: Are you sure?", "send_message_to_leader_leave_service_confirm", []],
+[anyone, "send_message_to_leader_leave_service", [
+    (call_script, "script_party_get_ideal_size", "p_main_party"),
+    (assign, ":current_limit", reg0),
+    (call_script, "script_get_party_limit_after_leaving_faction", 0),
+    (assign, ":give_back_limit", reg0),
+    (assign, reg1, ":current_limit"),
+    (assign, reg2, ":give_back_limit"),
+], "Are you sure, {s5}? This is an important decision you are taking, and this will result in you relinquishing your fiefs to the ruler. The ruler may also see this as cowardly, you not being there face-to-face with him. Again I ask: Are you sure?^^(Hint: Your party limit would drop from {reg1} to {reg2} once you are released from your oath.)", "send_message_to_leader_leave_service_confirm", []],
 [anyone|plyr, "send_message_to_leader_leave_service_confirm", [], "I am sure. Deliver my letter of resignation.", "send_message_to_leader_leave_service_end", []],
 [anyone|plyr, "send_message_to_leader_leave_service_confirm", [], "I am not ready yet, forgive my waste of time.", "member_pretalk", []],
 [anyone, "send_message_to_leader_leave_service_end", [], "Very well then. When I return, you will be free of your oath. I do hope that the ruler thinks no worse of you by sending me in your stead.", "close_window",
@@ -25849,7 +25856,14 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
             (remove_member_from_party, "trp_npc35", "p_main_party"), #ursus
         (try_end),
     ]],
-[anyone, "send_message_to_leader_secede", [], "Are you sure, {s5}? This is a potentially dishonourable choice, and this will undoubtedly start a war between you and the ruler, and those who you considered your comrades. Again I ask: Are you sure?", "send_message_to_leader_secede_confirm", []],
+[anyone, "send_message_to_leader_secede", [
+    (call_script, "script_party_get_ideal_size", "p_main_party"),
+    (assign, ":current_limit", reg0),
+    (call_script, "script_get_party_limit_after_leaving_faction", 1),
+    (assign, ":keep_limit", reg0),
+    (assign, reg1, ":current_limit"),
+    (assign, reg2, ":keep_limit"),
+], "Are you sure, {s5}? This is a potentially dishonourable choice, and this will undoubtedly start a war between you and the ruler, and those who you considered your comrades. Again I ask: Are you sure?^^(Hint: Your party limit is {reg1} men now and would be {reg2} if you keep your lands.)", "send_message_to_leader_secede_confirm", []],
 [anyone|plyr, "send_message_to_leader_secede_confirm", [], "I am sure. Deliver my letter of resignation.", "send_message_to_leader_secede_end", []],
 [anyone|plyr, "send_message_to_leader_secede_confirm", [], "I am not ready yet, forgive my waste of time.", "member_pretalk", []],
 [anyone, "send_message_to_leader_secede_end", [], "Very well then. May the gods above smile on your efforts, {playername}.", "close_window",
@@ -42083,6 +42097,7 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (assign, "$npc_to_rejoin_party", 0),
     (call_script, "script_add_log_entry", logent_renounced_allegiance, "trp_player", -1, "$g_talk_troop", "$g_talk_troop_faction"),
     (call_script, "script_player_leave_faction", 0),
+    (call_script, "script_activate_player_faction", "trp_player"),
     #					(call_script, "script_appoint_faction_marshall", "$players_kingdom", "trp_player"), #Keep commented. May be unnecessary.
     (call_script, "script_change_player_honor", -30),
 ]],
@@ -45571,7 +45586,14 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (store_current_day, reg51),
 ]],
 
-[anyone, "floris_end_mercenary_contract", [], "I see.  You serve only at the loyalty of my coin. Are you sure you wish to leave my service?", "floris_end_mercenary_contract_verify", []],
+[anyone, "floris_end_mercenary_contract", [
+    (call_script, "script_party_get_ideal_size", "p_main_party"),
+    (assign, ":current_limit", reg0),
+    (call_script, "script_get_party_limit_after_leaving_faction", 0),
+    (assign, ":give_back_limit", reg0),
+    (assign, reg1, ":current_limit"),
+    (assign, reg2, ":give_back_limit"),
+], "I see.  You serve only at the loyalty of my coin. Are you sure you wish to leave my service?^^(Hint: Your party limit would drop from {reg1} to {reg2}.)", "floris_end_mercenary_contract_verify", []],
 
 [anyone|plyr, "floris_end_mercenary_contract_verify", [], "Yes, {s66}.  My men have had enough of war for the time being.", "floris_end_mercenary_contract_leaving", []],
 
@@ -58984,7 +59006,7 @@ I know you shall prove yourself worthy of the trust I have placed in you.", "clo
 
 [anyone, "lord_ask_leave_service_nero", [
 ], "Was the fighting on the frontier too much for you? Have you become a coward? Well if that's the case you can leave service if you want."
-+"^^Hint: Your party size will be dramatically reduced! Add your cohorts to the garrisons of a town or fortress or disband them and only keep a small retinue for yourself.",
++"^^(Hint: Your party size will be dramatically reduced! Add your cohorts to the garrisons of a town or fortress or disband them and only keep a small retinue for yourself.)",
 "lord_ask_leave_service_verify2", [
 ]],
 [anyone|plyr, "lord_ask_leave_service_verify2", [
@@ -59013,7 +59035,14 @@ However, {playername}, you must be sure that release is what you desire. This is
 [anyone, "lord_ask_leave_service_giveup", [], "I am pleased to hear it, {playername}.\
 I hope you'll banish such unworthy thoughts from your mind from now on.", "lord_pretalk", []],
 
-[anyone, "lord_ask_leave_service_2", [], "Then you are sure? Also, be aware that if you leave my services, you will be surrendering to me all the fiefs which you hold in my name.", "lord_ask_leave_service_verify_again", []],
+[anyone, "lord_ask_leave_service_2", [
+    (call_script, "script_party_get_ideal_size", "p_main_party"),
+    (assign, ":current_limit", reg0),
+    (call_script, "script_get_party_limit_after_leaving_faction", 0),
+    (assign, ":give_back_limit", reg0),
+    (assign, reg1, ":current_limit"),
+    (assign, reg2, ":give_back_limit"),
+], "Then you are sure? Also, be aware that if you leave my services, you will be surrendering to me all the fiefs which you hold in my name.^^(Hint: Your party limit would drop from {reg1} to {reg2}.)", "lord_ask_leave_service_verify_again", []],
 [anyone|plyr, "lord_ask_leave_service_verify_again", [], "Yes, {s65}.", "lord_ask_leave_service_3", []],
 [anyone|plyr, "lord_ask_leave_service_verify_again", [], "Of course not, {s65}. I am ever your loyal vassal.", "lord_ask_leave_service_giveup", []],
 
@@ -105535,9 +105564,23 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 "You've grown rash, {playername}. Your oath binds you to me and you govern what you do at my will. Think about what it is you are saying, as it is far from wise and will end poorly for you. You'd do well to reconsider.",
 "dplmc_lord_ask_leave_service_rebellion_verify", []],
 
-[anyone|plyr, "dplmc_lord_ask_leave_service_rebellion_verify", [], "You are right, {s65}. The lands are yours, but still I must go.", "lord_ask_leave_service_3", []],
+[anyone|plyr, "dplmc_lord_ask_leave_service_rebellion_verify", [
+    (call_script, "script_party_get_ideal_size", "p_main_party"),
+    (assign, ":current_limit", reg0),
+    (call_script, "script_get_party_limit_after_leaving_faction", 0),
+    (assign, ":give_back_limit", reg0),
+    (assign, reg1, ":current_limit"),
+    (assign, reg2, ":give_back_limit"),
+], "You are right, {s65}. The lands are yours, but still I must go.^^(Hint: Your party limit would drop from {reg1} to {reg2}.)", "lord_ask_leave_service_3", []],
 
-[anyone|plyr, "dplmc_lord_ask_leave_service_rebellion_verify", [], "My blood and sweat earned those lands, not yours. They are mine.", "dplmc_lord_ask_leave_rebellion_confirm", [
+[anyone|plyr, "dplmc_lord_ask_leave_service_rebellion_verify", [
+    (call_script, "script_party_get_ideal_size", "p_main_party"),
+    (assign, ":current_limit", reg0),
+    (call_script, "script_get_party_limit_after_leaving_faction", 1),
+    (assign, ":keep_limit", reg0),
+    (assign, reg1, ":current_limit"),
+    (assign, reg2, ":keep_limit"),
+], "My blood and sweat earned those lands, not yours. They are mine.^^(Hint: Your party limit is {reg1} men now and would be {reg2} if you keep your lands.)", "dplmc_lord_ask_leave_rebellion_confirm", [
     ##diplomacy start+
     #The relation change with the liege is exacerbated by the number of fiefs
     #lost.  The "-10" figure is the previous relation hit for defecting; this now
