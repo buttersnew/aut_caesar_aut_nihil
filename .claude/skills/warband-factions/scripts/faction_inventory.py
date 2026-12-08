@@ -491,7 +491,7 @@ def run_checks(m, focus_cultures, focus_kingdoms):
                        ("culture_1_title_female", r"culture_[\d_]+_title_female"),
                        ("culture_1_title_female_leader", r"culture_[\d_]+_title_female_leader"),
                        ("culture_1_rized", r"culture_[\d_]+_rized"),
-                       ("culture_dacian", r"culture_[a-z]+"),
+                       ("culture_dacian", r"culture_[a-z][a-z_]*"),
                        ("male_face_culture_dacian", r"male_face_culture_\w+"),
                        ("female_face_culture_dacian", r"female_face_culture_\w+")):
         n, run = contiguous_run(strings, first, pat)

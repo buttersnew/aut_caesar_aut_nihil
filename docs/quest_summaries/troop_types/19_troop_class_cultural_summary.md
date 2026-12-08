@@ -291,3 +291,12 @@ Typical equipment by culture:
 Common pattern: The class keeps javelins as its defining weapon but upgrades to stronger armor, better helmets, and more prestigious mounts.
 
 Notable outliers: Arabian heavy skirmisher cavalry uniquely includes camel-mounted troops, making it the most distinctive cultural variant in the entire class.
+
+## Red Sea Cultures
+
+The kingdoms around the Red Sea field four troop trees. Every troop has a base, an experienced and a veteran rank and upgrades only within its own line.
+
+- Southern Semitic (Himyar, Axum, Hadramawt, Ma'in): javelin skirmishers and slingers in desert tunics and turbans, bowmen with Arabian bows and barbed arrows, levy axemen with round shields, heavy spearmen in Arabian lamellar or mail with oval shields and pilos-with-turban helmets, camel archers, skirmisher cavalry and noble cavalry on Arabian horses.
+- Arab (Nabatu, Ahl al-Badiyah, Gerrha): archers and slingers in simple desert tunics, Bedouin and levy spearmen, javelin peltasts, heavy infantry in lamellar or mail with Sarranid helmets, camel riders with javelins, and skirmisher cavalry on Arabian horses.
+- Meroitic (Medawi): archers with Nubian war bows and African longbows, javelin skirmishers with feather bands, spearmen and macemen with African and Nubian kite shields, swordsmen in padded and light Nubian armour, and the royal guard in Numidian mail with long Nubian spears and Nubian or lion helmets.
+- Cushitic (Blemmyes): camel-mounted skirmishers with javelins, light spearmen and clubmen in kilts with hide or African round shields and feather bands. They wear no metal armour.

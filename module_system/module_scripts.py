@@ -2698,19 +2698,19 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_culture_judean", slot_faction_reinforcements_b, "pt_kingdom_8_reinforcements_b"),
     (faction_set_slot, "fac_culture_judean", slot_faction_reinforcements_c, "pt_kingdom_8_reinforcements_c"),
 
-    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_1_troop, "trp_arab_spearmen"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_2_troop, "trp_desert_bandit"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_3_troop, "trp_arab_noble_archers"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_4_troop, "trp_arab_noble_cav"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_5_troop, "trp_arab_noble_cav"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_1_troop, "trp_arab_bedouin_spearman"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_2_troop, "trp_arab_levy_spearman"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_3_troop, "trp_arab_peltast"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_4_troop, "trp_arab_heavy_infantry"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_tier_5_troop, "trp_arab_skirmisher_cavalry_vet"),
     (faction_set_slot, "fac_culture_arabian", slot_faction_deserter_troop, "trp_arabian_deserter"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_guard_troop, "trp_arab_noble_cav"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_messenger_troop, "trp_desert_bandit"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_guard_troop, "trp_arab_heavy_infantry"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_messenger_troop, "trp_arab_skirmisher_cavalry"),
     (faction_set_slot, "fac_culture_arabian", slot_faction_prison_guard_troop, "trp_arabian_prison_guard"),
     (faction_set_slot, "fac_culture_arabian", slot_faction_castle_guard_troop, "trp_arabian_castle_guard"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_reinforcements_a, "pt_mercenary_arab"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_reinforcements_b, "pt_mercenary_arab"),
-    (faction_set_slot, "fac_culture_arabian", slot_faction_reinforcements_c, "pt_mercenary_arab"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_reinforcements_a, "pt_kingdom_12_reinforcements_a"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_reinforcements_b, "pt_kingdom_12_reinforcements_b"),
+    (faction_set_slot, "fac_culture_arabian", slot_faction_reinforcements_c, "pt_kingdom_12_reinforcements_c"),
 
 
     (faction_set_slot, "fac_culture_berber", slot_faction_tier_1_troop, "trp_gaetulian_skirmisher"),
@@ -2741,19 +2741,19 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_culture_garamantian", slot_faction_reinforcements_b, "pt_kingdom_11_reinforcements_b"),
     (faction_set_slot, "fac_culture_garamantian", slot_faction_reinforcements_c, "pt_kingdom_11_reinforcements_c"),
 
-    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_1_troop, "trp_meroe_axemen"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_2_troop, "trp_meroe_axemen"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_3_troop, "trp_meroe_infantry"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_4_troop, "trp_meroe_guard"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_5_troop, "trp_meroe_archers"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_1_troop, "trp_nubian_skirmisher"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_2_troop, "trp_nubian_spearman"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_3_troop, "trp_nubian_maceman"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_4_troop, "trp_nubian_swordman"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_tier_5_troop, "trp_nubian_royal_guard"),
     (faction_set_slot, "fac_culture_nubian", slot_faction_deserter_troop, "trp_nubian_deserter"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_guard_troop, "trp_meroe_guard"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_messenger_troop, "trp_meroe_archers"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_guard_troop, "trp_nubian_royal_guard"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_messenger_troop, "trp_nubian_skirmisher"),
     (faction_set_slot, "fac_culture_nubian", slot_faction_prison_guard_troop, "trp_nubian_prison_guard"),
     (faction_set_slot, "fac_culture_nubian", slot_faction_castle_guard_troop, "trp_nubian_castle_guard"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_reinforcements_a, "pt_mercenary_moreo"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_reinforcements_b, "pt_mercenary_moreo"),
-    (faction_set_slot, "fac_culture_nubian", slot_faction_reinforcements_c, "pt_mercenary_moreo"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_reinforcements_a, "pt_kingdom_14_reinforcements_a"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_reinforcements_b, "pt_kingdom_14_reinforcements_b"),
+    (faction_set_slot, "fac_culture_nubian", slot_faction_reinforcements_c, "pt_kingdom_14_reinforcements_c"),
 
     (faction_set_slot, "fac_culture_saka", slot_faction_tier_1_troop, "trp_saka_horse_archer"),
     (faction_set_slot, "fac_culture_saka", slot_faction_tier_2_troop, "trp_saka_horse_archer"),
@@ -2797,6 +2797,34 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_culture_egyptian", slot_faction_reinforcements_a, "pt_mercenary_egyptian"),
     (faction_set_slot, "fac_culture_egyptian", slot_faction_reinforcements_b, "pt_mercenary_egyptian"),
     (faction_set_slot, "fac_culture_egyptian", slot_faction_reinforcements_c, "pt_mercenary_egyptian"),
+
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_tier_1_troop, "trp_south_semitic_skirmisher"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_tier_2_troop, "trp_south_semitic_levy_axeman"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_tier_3_troop, "trp_south_semitic_heavy_spearman"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_tier_4_troop, "trp_south_semitic_noble_cavalry"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_tier_5_troop, "trp_south_semitic_noble_cavalry_vet"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_deserter_troop, "trp_arabian_deserter"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_guard_troop, "trp_south_semitic_heavy_spearman"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_messenger_troop, "trp_south_semitic_skirmisher_cavalry"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_prison_guard_troop, "trp_arabian_prison_guard"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_castle_guard_troop, "trp_arabian_castle_guard"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_reinforcements_a, "pt_kingdom_13_reinforcements_a"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_reinforcements_b, "pt_kingdom_13_reinforcements_b"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_reinforcements_c, "pt_kingdom_13_reinforcements_c"),
+
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_tier_1_troop, "trp_blemmey_spearman"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_tier_2_troop, "trp_blemmey_clubman"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_tier_3_troop, "trp_blemmey_skirmisher_cavalry"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_tier_4_troop, "trp_blemmey_skirmisher_cavalry_exp"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_tier_5_troop, "trp_blemmey_skirmisher_cavalry_vet"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_deserter_troop, "trp_nubian_deserter"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_guard_troop, "trp_blemmey_clubman_vet"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_messenger_troop, "trp_blemmey_skirmisher_cavalry"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_prison_guard_troop, "trp_nubian_prison_guard"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_castle_guard_troop, "trp_nubian_castle_guard"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_reinforcements_a, "pt_kingdom_15_reinforcements_a"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_reinforcements_b, "pt_kingdom_15_reinforcements_b"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_reinforcements_c, "pt_kingdom_15_reinforcements_c"),
 
     (faction_set_slot, "fac_culture_dacian", slot_faction_town_walker_male_troop, "trp_dacian_town_walker"),
     (faction_set_slot, "fac_culture_dacian", slot_faction_town_walker_female_troop, "trp_dacian_town_walker_female"),
@@ -2888,6 +2916,20 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_culture_garamantian", slot_faction_village_walker_female_troop, "trp_garamantian_village_walker_female"),
     (faction_set_slot, "fac_culture_garamantian", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
     (faction_set_slot, "fac_culture_garamantian", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
+
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_town_walker_male_troop, "trp_arab_town_walker"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_town_walker_female_troop, "trp_arab_town_walker_female"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_village_walker_male_troop, "trp_arab_village_walker"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_village_walker_female_troop, "trp_arab_village_walker_female"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
+    (faction_set_slot, "fac_culture_south_semitic", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
+
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_town_walker_male_troop, "trp_nubian_town_walker"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_town_walker_female_troop, "trp_nubian_town_walker_female"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_village_walker_male_troop, "trp_african_man"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_village_walker_female_troop, "trp_african_woman"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
+    (faction_set_slot, "fac_culture_cushitic", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
 
     (faction_set_slot, "fac_culture_nubian", slot_faction_town_walker_male_troop, "trp_nubian_town_walker"),
     (faction_set_slot, "fac_culture_nubian", slot_faction_town_walker_female_troop, "trp_nubian_town_walker_female"),
@@ -15271,6 +15313,9 @@ scripts = scripts_hardcoded + [
         (else_try),
             (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_berber"),
             (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_garamantian"),
+            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_nubian"),
+            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_south_semitic"),
+            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_cushitic"),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_arabian"),
             (assign, ":normal_village_icon", "icon_village_desert"),
             (assign, ":burnt_village_icon", "icon_village_desert_burned"),
@@ -30573,9 +30618,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_sewers_name_arabian"),
             (assign, ":string_description", "str_sewers_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_sewers_name_nubian"),
             (assign, ":string_description", "str_sewers_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_sewers_name_south_semitic"),
+            (assign, ":string_description", "str_sewers_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_sewers_name_egyptian"),
@@ -30632,9 +30682,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_mills_name_arabian"),
             (assign, ":string_description", "str_mills_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_mills_name_nubian"),
             (assign, ":string_description", "str_mills_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_mills_name_south_semitic"),
+            (assign, ":string_description", "str_mills_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_mills_name_egyptian"),
@@ -30692,9 +30747,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_looms_name_arabian"),
             (assign, ":string_description", "str_looms_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_looms_name_nubian"),
             (assign, ":string_description", "str_looms_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_looms_name_south_semitic"),
+            (assign, ":string_description", "str_looms_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_looms_name_egyptian"),
@@ -30751,9 +30811,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_smithies_name_arabian"),
             (assign, ":string_description", "str_smithies_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_smithies_name_nubian"),
             (assign, ":string_description", "str_smithies_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_smithies_name_south_semitic"),
+            (assign, ":string_description", "str_smithies_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_smithies_name_egyptian"),
@@ -30815,9 +30880,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_roads_name_arabian"),
             (assign, ":string_description", "str_roads_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_roads_name_nubian"),
             (assign, ":string_description", "str_roads_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_roads_name_south_semitic"),
+            (assign, ":string_description", "str_roads_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_roads_name_egyptian"),
@@ -30873,9 +30943,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_hospital_name_arabian"),
             (assign, ":string_description", "str_hospital_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_hospital_name_nubian"),
             (assign, ":string_description", "str_hospital_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_hospital_name_south_semitic"),
+            (assign, ":string_description", "str_hospital_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_hospital_name_egyptian"),
@@ -30931,9 +31006,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_habour_name_arabian"),
             (assign, ":string_description", "str_habour_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_habour_name_nubian"),
             (assign, ":string_description", "str_habour_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_habour_name_south_semitic"),
+            (assign, ":string_description", "str_habour_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_habour_name_egyptian"),
@@ -30989,9 +31069,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_farming_name_arabian"),
             (assign, ":string_description", "str_farming_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_farming_name_nubian"),
             (assign, ":string_description", "str_farming_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_farming_name_south_semitic"),
+            (assign, ":string_description", "str_farming_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_farming_name_egyptian"),
@@ -31047,9 +31132,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_pasture_name_arabian"),
             (assign, ":string_description", "str_pasture_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_pasture_name_nubian"),
             (assign, ":string_description", "str_pasture_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_pasture_name_south_semitic"),
+            (assign, ":string_description", "str_pasture_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_pasture_name_egyptian"),
@@ -31105,9 +31195,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_trader_name_arabian"),
             (assign, ":string_description", "str_trader_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_trader_name_nubian"),
             (assign, ":string_description", "str_trader_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_trader_name_south_semitic"),
+            (assign, ":string_description", "str_trader_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_trader_name_egyptian"),
@@ -31199,9 +31294,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_firefighters_name_arabian"),
             (assign, ":string_description", "str_firefighters_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_firefighters_name_nubian"),
             (assign, ":string_description", "str_firefighters_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_firefighters_name_south_semitic"),
+            (assign, ":string_description", "str_firefighters_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_firefighters_name_egyptian"),
@@ -31263,9 +31363,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_school_name_arabian"),
             (assign, ":string_description", "str_school_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_school_name_nubian"),
             (assign, ":string_description", "str_school_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_school_name_south_semitic"),
+            (assign, ":string_description", "str_school_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_school_name_egyptian"),
@@ -31339,9 +31444,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_forum_name_arabian"),
             (assign, ":string_description", "str_forum_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_forum_name_nubian"),
             (assign, ":string_description", "str_forum_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_forum_name_south_semitic"),
+            (assign, ":string_description", "str_forum_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_forum_name_egyptian"),
@@ -31405,9 +31515,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_theatre_name_arabian"),
             (assign, ":string_description", "str_theatre_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_theatre_name_nubian"),
             (assign, ":string_description", "str_theatre_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_theatre_name_south_semitic"),
+            (assign, ":string_description", "str_theatre_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_theatre_name_egyptian"),
@@ -31463,9 +31578,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_public_baths_name_arabian"),
             (assign, ":string_description", "str_public_baths_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_public_baths_name_nubian"),
             (assign, ":string_description", "str_public_baths_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_public_baths_name_south_semitic"),
+            (assign, ":string_description", "str_public_baths_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_public_baths_name_egyptian"),
@@ -31521,9 +31641,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_triumphal_arch_name_arabian"),
             (assign, ":string_description", "str_triumphal_arch_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_triumphal_arch_name_nubian"),
             (assign, ":string_description", "str_triumphal_arch_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_triumphal_arch_name_south_semitic"),
+            (assign, ":string_description", "str_triumphal_arch_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_triumphal_arch_name_egyptian"),
@@ -31582,9 +31707,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_barracks_name_arabian"),
             (assign, ":string_description", "str_barracks_description_arabian"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"), #Cushitic
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_barracks_name_nubian"),
             (assign, ":string_description", "str_barracks_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_barracks_name_south_semitic"),
+            (assign, ":string_description", "str_barracks_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_barracks_name_egyptian"),
@@ -31644,6 +31774,14 @@ scripts = scripts_hardcoded + [
             (assign, ":string_name", "str_culture_name_nubian"),
             (assign, ":string_description", "str_culture_description_nubian"),
         (else_try),
+            (eq, ":culture", "fac_culture_cushitic"), #Cushitic
+            (assign, ":string_name", "str_culture_name_cushitic"),
+            (assign, ":string_description", "str_culture_description_cushitic"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_culture_name_south_semitic"),
+            (assign, ":string_description", "str_culture_description_south_semitic"),
+        (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_culture_name_egyptian"),
             (assign, ":string_description", "str_culture_description_egyptian"),
@@ -31701,6 +31839,14 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, ":string_name", "str_culture_name_nubian"),
             (assign, ":string_description", "str_culture_description_nubian"),
+        (else_try),
+            (eq, ":culture", "fac_culture_cushitic"), #Cushitic
+            (assign, ":string_name", "str_culture_name_cushitic"),
+            (assign, ":string_description", "str_culture_description_cushitic"),
+        (else_try),
+            (eq, ":culture", "fac_culture_south_semitic"), #South Semitic
+            (assign, ":string_name", "str_culture_name_south_semitic"),
+            (assign, ":string_description", "str_culture_description_south_semitic"),
         (else_try),
             (eq, ":culture", "fac_culture_egyptian"), #Egyptian
             (assign, ":string_name", "str_culture_name_egyptian"),
@@ -38096,9 +38242,11 @@ scripts = scripts_hardcoded + [
         (this_or_next|eq, ":faction_no", "fac_egypt"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_caucasian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_parthian"),
+        (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_south_semitic"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_arabian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_berber"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_garamantian"),
+        (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_cushitic"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_nubian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_syrian"),
         (this_or_next|faction_slot_eq, ":faction_no", slot_faction_culture, "fac_culture_egyptian"),
@@ -40734,6 +40882,7 @@ scripts = scripts_hardcoded + [
         (troop_add_item, ":lady_no", ":random", 0),
         (troop_add_item, ":lady_no", "itm_ring_2", 0),
     (else_try),
+        (this_or_next|troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_cushitic"),
         (troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_nubian"),
         (store_random_in_range, ":random", nubian_noble_dresses_begin, nubian_noble_dresses_end),
         (troop_add_item, ":lady_no", ":random", 0),
@@ -40744,6 +40893,8 @@ scripts = scripts_hardcoded + [
         (troop_add_item, ":lady_no", ":random", 0),
         (troop_add_item, ":lady_no", "itm_ring_1", 0),
     (else_try),
+        (this_or_next|troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_arabian"),
+        (this_or_next|troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_south_semitic"),
         (this_or_next|troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_judean"),
         (this_or_next|troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_caucasian"),
         (this_or_next|troop_slot_eq, ":lady_no", slot_troop_culture, "fac_culture_syrian"),
@@ -54872,6 +55023,7 @@ scripts = scripts_hardcoded + [
         (eq, ":ffaction", "fac_culture_caucasian"),
         (assign, reg0, formation_shield),
     (else_try),
+        (this_or_next|eq, ":ffaction", "fac_culture_south_semitic"),
         (eq, ":ffaction", "fac_culture_arabian"),
         (assign, reg0, formation_square),
     (else_try),
@@ -54893,6 +55045,7 @@ scripts = scripts_hardcoded + [
         (eq, ":ffaction", "fac_culture_garamantian"),
         (assign, reg0, formation_ranks),
     (else_try),
+        (this_or_next|eq, ":ffaction", "fac_culture_cushitic"),
         (eq, ":ffaction", "fac_culture_nubian"),
         (assign, reg0, formation_ranks),
     (else_try),
@@ -60157,6 +60310,14 @@ scripts = scripts_hardcoded + [
                 (else_try),
                     (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_garamantian"),
                     (assign, ":icon", "icon_african_cavalry"),
+                (else_try),
+                    (this_or_next|faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_arabian"),
+                    (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_south_semitic"),
+                    (assign, ":icon", "icon_arab_camel"),
+                (else_try),
+                    (this_or_next|faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_nubian"),
+                    (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_cushitic"),
+                    (assign, ":icon", "icon_eastern_archer"),
                 (try_end),
             (else_try),
                 # on water
@@ -60222,6 +60383,14 @@ scripts = scripts_hardcoded + [
                 (else_try),
                     (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_caucasian"),
                     (assign, ":icon", "icon_generic_mercenary_inf"),
+                (else_try),
+                    (this_or_next|faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_arabian"),
+                    (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_south_semitic"),
+                    (assign, ":icon", "icon_arab_camel"),
+                (else_try),
+                    (this_or_next|faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_nubian"),
+                    (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_cushitic"),
+                    (assign, ":icon", "icon_eastern_archer"),
                 (else_try),
                     (this_or_next|faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_greek"),
                     (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_roman"),
@@ -69926,6 +70095,7 @@ scripts = scripts_hardcoded + [
                     (assign, ":head", -1),
                 (try_end),
             (else_try),
+                (this_or_next|eq, ":culture", "fac_culture_cushitic"),
                 (eq, ":culture", "fac_culture_nubian"), #nubian
                 (store_random_in_range, ":r", 0, 5),
                 (try_begin),
@@ -69952,6 +70122,7 @@ scripts = scripts_hardcoded + [
                     (assign, ":head", -1),
                 (try_end),
             (else_try),
+                (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
                 (eq, ":culture", "fac_culture_arabian"), #arab
                 (store_random_in_range, ":r", 3, 9),
                 (try_begin),
@@ -70483,6 +70654,7 @@ scripts = scripts_hardcoded + [
                 (try_end),
                 (assign, ":head", -1),
             (else_try),
+                (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
                 (this_or_next|eq, ":culture", "fac_culture_arabian"), #arab
                 (this_or_next|eq, ":culture", "fac_culture_judean"), #judean
                 (this_or_next|eq, ":culture", "fac_culture_berber"), #berber
@@ -70549,6 +70721,7 @@ scripts = scripts_hardcoded + [
                     (assign, ":head", -1),
                 (try_end),
             (else_try),
+                (this_or_next|eq, ":culture", "fac_culture_cushitic"),
                 (eq, ":culture", "fac_culture_nubian"), #nubian
                 (store_random_in_range, ":r", 0, 8),
                 (try_begin),
@@ -74578,6 +74751,9 @@ scripts = scripts_hardcoded + [
     (this_or_next|eq, ":troop", "trp_egyptian_standard_bearer"),
     (this_or_next|eq, ":troop", "trp_garamantian_standard_bearer"),
     (this_or_next|eq, ":troop", "trp_gaetulian_standard_bearer"),
+    (this_or_next|eq, ":troop", "trp_south_semitic_standard_bearer"),
+    (this_or_next|eq, ":troop", "trp_arab_standard_bearer"),
+    (this_or_next|eq, ":troop", "trp_nubian_standard_bearer"),
     (this_or_next|eq, ":troop", "trp_custom_standard_bearer"),
     (this_or_next|eq, ":troop", "trp_custom_standard_bearer_cav"),
     (this_or_next|eq, ":troop", "trp_custom_standard_bearer_skirmisher"),
@@ -74640,6 +74816,9 @@ scripts = scripts_hardcoded + [
     (this_or_next|eq, ":troop", "trp_syrian_hornman"),
     (this_or_next|eq, ":troop", "trp_garamantian_hornman"),
     (this_or_next|eq, ":troop", "trp_gaetulian_hornman"),
+    (this_or_next|eq, ":troop", "trp_south_semitic_hornman"),
+    (this_or_next|eq, ":troop", "trp_arab_hornman"),
+    (this_or_next|eq, ":troop", "trp_nubian_hornman"),
     (this_or_next|eq, ":troop", "trp_custom_hornman"),
     (this_or_next|eq, ":troop", "trp_custom_hornman_skirmisher"),
     (this_or_next|eq, ":troop", "trp_germanic_hornman"),
@@ -74656,6 +74835,8 @@ scripts = scripts_hardcoded + [
     (this_or_next|eq, ":troop", "trp_gaetulian_noble_spearman"),
     (this_or_next|eq, ":troop", "trp_garamantian_noble_cav"),
     (this_or_next|eq, ":troop", "trp_gaetulian_noble_cav"),
+    (this_or_next|eq, ":troop", "trp_south_semitic_noble_cavalry"),
+    (this_or_next|eq, ":troop", "trp_nubian_royal_guard"),
     (this_or_next|eq, ":troop", "trp_armenian_elite_infantry"),
     (this_or_next|eq, ":troop", "trp_armenian_cataphract"),
     (this_or_next|eq, ":troop", "trp_armenian_medium_horseman"),
@@ -76879,10 +77060,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_manor_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_manor_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_manor_nubian"),
         (try_end),
@@ -76916,10 +77099,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_sewers_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_sewers_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_sewers_nubian"),
         (else_try),
@@ -76954,10 +77139,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_industry_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_industry_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_industry_nubian"),
         (else_try), ##fallback
@@ -76992,10 +77179,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_loom_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_loom_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_loom_nubian"),
         (else_try),
@@ -77030,10 +77219,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_smithy_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_smithy_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_smithy_nubian"),
         (else_try),
@@ -77071,10 +77262,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_roads_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_roads_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_roads_nubian"),
         (else_try),
@@ -77109,10 +77302,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_hospital_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_hospital_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_hospital_nubian"),
         (else_try),
@@ -77147,10 +77342,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_port_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_port_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_port_nubian"),
         (else_try),
@@ -77185,10 +77382,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_farms_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_farms_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_farms_nubian"),
         (else_try),
@@ -77251,10 +77450,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_trader_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_trader_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_trader_nubian"),
         (else_try),
@@ -77307,10 +77508,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_fire_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_fire_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_fire_nubian"),
         (else_try),
@@ -77348,10 +77551,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_school_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_school_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_school_nubian"),
         (else_try),
@@ -77395,10 +77600,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_forum_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_forum_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_forum_nubian"),
         (else_try),
@@ -77433,10 +77640,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_temple_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_temple_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_temple_nubian"),
         (else_try),
@@ -77471,10 +77680,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_theatre_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_theatre_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_theatre_nubian"),
         (else_try),
@@ -77509,10 +77720,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_water_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_water_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_water_nubian"),
         (else_try),
@@ -77547,10 +77760,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_triumph_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_triumph_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_triumph_nubian"),
         (else_try),
@@ -77585,10 +77800,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_barracks_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_barracks_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_barracks_nubian"),
         (else_try),
@@ -77624,10 +77841,12 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"), #african
             (assign, reg0, "str_pic_settlement_changeculture_african"),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"), #Arabian
             (assign, reg0, "str_pic_settlement_changeculture_arabian"),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_egyptian"), #Egyptian
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"), #Nubian
             (assign, reg0, "str_pic_settlement_changeculture_nubian"),
         (else_try),
@@ -84321,6 +84540,7 @@ scripts = scripts_hardcoded + [
         (assign, ":skill_trade", 1),
         (assign, ":horse", -1), #can get horse
     (else_try),
+        (this_or_next|eq, "$background_answer_4", "fac_culture_south_semitic"),
         (eq, "$background_answer_4", "fac_culture_arabian"), # Arabian
         (val_add, ":prof_polearm", 15),
         (val_add, ":prof_onehand", 10),
@@ -84347,6 +84567,7 @@ scripts = scripts_hardcoded + [
         (assign, ":skill_looting", 1),
         (assign, ":skill_trade", 1),
     (else_try),
+        (this_or_next|eq, "$background_answer_4", "fac_culture_cushitic"),
         (eq, "$background_answer_4", "fac_culture_nubian"), # Nubian
         (val_add, ":prof_polearm", 15),
         (val_add, ":prof_archery", 10),
@@ -84804,6 +85025,7 @@ scripts = scripts_hardcoded + [
             (eq, "$background_answer_4", "fac_culture_judean"),
             (call_script, "script_set_player_relation_with_faction", "fac_judean_rebels", 50),
         (else_try),
+            (this_or_next|eq, "$background_answer_4", "fac_culture_south_semitic"),
             (eq, "$background_answer_4", "fac_culture_arabian"),
             (call_script, "script_set_player_relation_with_faction", "fac_nabataea", 5),
         (else_try),
@@ -84813,6 +85035,7 @@ scripts = scripts_hardcoded + [
             (eq, "$background_answer_4", "fac_culture_garamantian"),
             (call_script, "script_set_player_relation_with_faction", "fac_nasamones", 5),
         (else_try),
+            (this_or_next|eq, "$background_answer_4", "fac_culture_cushitic"),
             (eq, "$background_answer_4", "fac_culture_nubian"),
             (call_script, "script_set_player_relation_with_faction", "fac_kush", 5),
         (else_try),
@@ -85898,6 +86121,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_caucasian"),
             (store_random_in_range, ":name", female_caucasian_names_begin, female_caucasian_names_end),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (this_or_next|eq, ":culture", "fac_culture_arabian"),
             (eq, ":culture", "fac_culture_syrian"),
             (store_random_in_range, ":name", female_arabian_names_begin, female_arabian_names_end),
@@ -85914,6 +86138,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"),
             (store_random_in_range, ":name", female_garamantian_names_begin, female_garamantian_names_end),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"),
             (store_random_in_range, ":name", female_nubian_names_begin, female_nubian_names_end),
         (else_try),
@@ -85949,6 +86174,7 @@ scripts = scripts_hardcoded + [
             (store_random_in_range, ":name", male_caucasian_names_begin, male_caucasian_names_end),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_syrian"),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"),
             (store_random_in_range, ":name", male_arabian_names_begin, male_arabian_names_end),
         (else_try),
@@ -85970,6 +86196,7 @@ scripts = scripts_hardcoded + [
             (eq, ":culture", "fac_culture_garamantian"),
             (store_random_in_range, ":name", male_garamantian_names_begin, male_garamantian_names_end),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"),
             (store_random_in_range, ":name", male_nubian_names_begin, male_nubian_names_end),
         (else_try),
@@ -89770,9 +89997,11 @@ scripts = scripts_hardcoded + [
         (eq, ":diety", worships_allat),
         (try_begin),
             (this_or_next|eq, ":culture", "fac_culture_syrian"),
+            (this_or_next|eq, ":culture", "fac_culture_south_semitic"),
             (eq, ":culture", "fac_culture_arabian"),
             (assign, ":compatibility", 2),
         (else_try),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (this_or_next|eq, ":culture", "fac_culture_nubian"),
             (this_or_next|eq, ":culture", "fac_culture_parthian"),
             (eq, ":culture", "fac_culture_caucasian"),
@@ -89805,6 +90034,7 @@ scripts = scripts_hardcoded + [
             (assign, ":compatibility", 2),
         (else_try),
             (this_or_next|eq, ":culture", "fac_culture_syrian"),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (this_or_next|eq, ":culture", "fac_culture_nubian"),
             (this_or_next|eq, ":culture", "fac_culture_berber"),
             (this_or_next|eq, ":culture", "fac_culture_greek"),
@@ -89817,6 +90047,7 @@ scripts = scripts_hardcoded + [
     (else_try), #nubian
         (eq, ":diety", worships_apedemak),
         (try_begin),
+            (this_or_next|eq, ":culture", "fac_culture_cushitic"),
             (eq, ":culture", "fac_culture_nubian"),
             (assign, ":compatibility", 2),
         (else_try),
@@ -90894,7 +91125,9 @@ scripts = scripts_hardcoded + [
             (assign, ":icon", "icon_fort_greek"),
         (else_try),
             (this_or_next|eq, ":culture_no", "fac_culture_berber"),
+            (this_or_next|eq, ":culture_no", "fac_culture_south_semitic"),
             (this_or_next|eq, ":culture_no", "fac_culture_arabian"),
+            (this_or_next|eq, ":culture_no", "fac_culture_cushitic"),
             (this_or_next|eq, ":culture_no", "fac_culture_nubian"),
             (eq, ":culture_no", "fac_culture_garamantian"),
             (assign, ":icon", "icon_desert_fortress"),
@@ -94618,6 +94851,7 @@ scripts = scripts_hardcoded + [
         (party_slot_eq, ":center_no", slot_center_culture, "fac_culture_roman"),
         (assign, ":volunteer_troop", "trp_roman_peasant"),
     (else_try),
+        (this_or_next|party_slot_eq, ":center_no", slot_center_culture, "fac_culture_south_semitic"),
         (party_slot_eq, ":center_no", slot_center_culture, "fac_culture_arabian"),
         (assign, ":volunteer_troop", "trp_arab_peasant"),
     (else_try),
@@ -94627,6 +94861,7 @@ scripts = scripts_hardcoded + [
         (party_slot_eq, ":center_no", slot_center_culture, "fac_culture_garamantian"),
         (assign, ":volunteer_troop", "trp_garamantian_peasant"),
     (else_try),
+        (this_or_next|party_slot_eq, ":center_no", slot_center_culture, "fac_culture_cushitic"),
         (party_slot_eq, ":center_no", slot_center_culture, "fac_culture_nubian"),
         (assign, ":volunteer_troop", "trp_nubian_peasant"),
     (else_try),

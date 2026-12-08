@@ -782,3 +782,34 @@ germanic_soldier_wife,Germanica Coniunx,Germanicae Coniuges,Latin,Germanic Soldi
 dacian_soldier_wife,Dacica Coniunx,Dacicae Coniuges,Latin,Dacian Soldier Wife
 thracian_soldier_wife,Thracica Coniunx,Thracicae Coniuges,Latin,Thracian Soldier Wife
 armenian_soldier_wife,Caucasica Coniunx,Caucasicae Coniuges,Latin,Caucasian Soldier Wife
+south_semitic_skirmisher,Saydan,Sayd,Ancient South Arabian,Hunter / Skirmisher
+south_semitic_slinger,Ragal Maqtatel,Ragalim Maqtatelin,South Semitic (Ge'ez/ASA),Foot Fighter / Slinger
+south_semitic_medium_bowman,Haziy,Hazyan,Ancient South Arabian,Bowman / Archer
+south_semitic_levy_axeman,Aggaar,Aggaaraan,South Semitic (Ge'ez),Levy Foot Soldier
+south_semitic_heavy_spearman,Ahmas Haff,Ahmasim Haffin,Ancient South Arabian,Brave Guard / Heavy Spearman
+south_semitic_camel_archer,Rakib Bakrt Haziy,Rakabat Bakrt Hazyan,Ancient South Arabian,Camel Bow Rider
+south_semitic_skirmisher_cavalry,Mastasan Dallal,Masa'an Dallalin,South Semitic (Ge'ez/ASA),Scout Rider / Skirmisher Cavalry
+south_semitic_noble_cavalry,Rakib Qayl,Rakabat Qaylam,Ancient South Arabian,Noble Cavalry / Prince's Rider
+south_semitic_standard_bearer,Hamil Alam,Hamalat Alam,Ancient South Arabian,Standard-bearer
+south_semitic_hornman,Nafahi Qarn,Nafahyan Qarn,South Semitic (Ge'ez),Horn-blower / Musician
+arab_archer,Rami Qaws,Ramat Qaws,Old North Arabian (Safaitic),Bow Shooter / Archer
+arab_slinger,Qadhif Hajar,Qadhifin Hajar,Old North Arabian,Stone Thrower / Slinger
+arab_bedouin_spearman,Ragal Bakri,Ragalim Bakrin,Ancient South Arabian,Nomad Foot Soldier
+arab_levy_spearman,Ragal,Ragalim,Ancient South Arabian,Commoner Infantry
+arab_peltast,Mastaqatel,Mastaqatelan,South Semitic (Ge'ez),Light Fighter / Skirmisher
+arab_heavy_infantry,Ahmas Sharah,Ahmasim Sharahin,Ancient South Arabian,Armored Warrior / Heavy Infantry
+arab_camel_rider,Rakib Bakr,Rakabat Bakr,Ancient South Arabian,Camel Rider
+arab_skirmisher_cavalry,Rakib Dallal,Rakabat Dallalin,Ancient South Arabian,Scout Horseman / Skirmisher Cavalry
+arab_standard_bearer,Hamil Liwa,Hamalat Liwa,Old North Arabian / Arabic,Standard-bearer
+arab_hornman,Nafikh Qarn,Nufakh Qarn,Old North Arabian / Arabic,Horn-blower / Musician
+nubian_archer,Pedjety,Pedjetyu,Kushite / Middle-Late Egyptian,Bowman / Archer
+nubian_skirmisher,Mega,Megau,Egyptian (Nubian Frontier tradition),Skirmisher / Young Warrior
+nubian_spearman,Fai-mereh,Fai-mereh,Late Egyptian-Coptic (Demotic-derived),Spear-bearer
+nubian_maceman,Fai-shbot,Fai-shbot,Late Egyptian-Coptic (Demotic-derived),Staff-bearer / Club-bearer
+nubian_swordman,Matoi,Matoi,Demotic / Coptic (Medjay-associated),Soldier
+nubian_royal_guard,Shemsu-nesut,Shemsu-nesut,Egyptian (Kushite Pharaonic tradition),King's Retainer / Royal Bodyguard
+nubian_hornman,Djed-em-sheneb,Djedew-em-sheneb,Egyptian / Demotic (Kushite-Nubian frontier),Trumpeter / Horn-blower
+nubian_standard_bearer,Tjay-seryt,Tjau-seryt,Egyptian (Kushite Pharaonic tradition),Standard-bearer
+blemmey_skirmisher_cavalry,Prodromos,Prodromoi,Koine Greek (Eastern Desert Frontier),Mounted Skirmisher / Advance Scout
+blemmey_spearman,Lonchophoros,Lonchophoroi,Koine Greek (Eastern Desert Frontier),Light Spearman / Spear-bearer
+blemmey_clubman,Korynetes,Korynetai,Koine Greek (Eastern Desert Frontier),Club-man / Mace-fighter

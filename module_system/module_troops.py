@@ -796,6 +796,79 @@ itm_arabian_lamellar_armor_1, itm_arabian_lamellar_armor_2,
 itm_arabian_lamellar_armor_3, itm_arabian_armor_b, itm_sarranid_mail_shirt
 ]
 
+#south semitic (Himyar, Axum, Hadramawt, Ma'in)
+south_semitic_tunic = [itm_desert_tunic_1, itm_desert_tunic_2, itm_desert_tunic_3, itm_desert_tunic_4, itm_desert_tunic_5, itm_arab_simple_cloth_1, itm_arab_simple_cloth_2, itm_arab_simple_cloth_3, itm_arab_simple_cloth_4]
+south_semitic_noble_tunic = [itm_desert_tunic_6, itm_desert_tunic_7, itm_desert_tunic_8, itm_desert_tunic_9, itm_desert_tunic_10, itm_desert_tunic_11, itm_desert_tunic_12]
+south_semitic_armour_light = [itm_arabian_armor_b, itm_sarranid_leather_armor]
+south_semitic_armour = [itm_arabian_lamellar_armor_1, itm_arabian_lamellar_armor_2, itm_arabian_lamellar_armor_3, itm_sarranid_mail_shirt]
+south_semitic_armour_heavy = [itm_arabian_lamellar_armor_3, itm_sarranid_mail_shirt]
+south_semitic_helm_light = [itm_desert_padded_hat_a, itm_sarranid_warrior_cap]
+south_semitic_helm = [itm_sarranid_warrior_cap, itm_sarranid_helmet1, itm_pilos_with_turban_white, itm_pilos_with_turban_yellow, itm_pilos_with_turban_red]
+south_semitic_helm_heavy = [itm_sarranid_helmet1, itm_sarranid_mail_coif, itm_pilos_brass_with_turban_yellow, itm_pilos_brass_with_turban_red]
+south_semitic_foot = [itm_caligea]
+south_semitic_foot_noble = [itm_caligea, itm_eastern_shoe_b, itm_eastern_shoe_r, itm_eastern_shoe_y]
+south_semitic_shield_round = [itm_leather_covered_round_shield, itm_ad_mixed_round_shields_13, itm_ad_mixed_round_shields_14, itm_ad_mixed_round_shields_15, itm_ad_mixed_round_shields_16]
+south_semitic_shield_oval = [itm_arabian_oval_shield_1, itm_arabian_oval_shield_2, itm_arabian_oval_shield_3, itm_arabian_oval_shield_4]
+south_semitic_javelins = [itm_throwing_spears_east, itm_throwing_spears_east]
+south_semitic_light_spears = [itm_shortened_spear]
+south_semitic_spears = [itm_war_spear, itm_eastern_spear_149]
+south_semitic_axes = [itm_one_handed_battle_axe_a, itm_hand_axe]
+south_semitic_daggers = [itm_dagger_parthian_1, itm_knife_2]
+south_semitic_swords = [itm_arabian_sword_a, itm_arabian_sword_b, itm_arabian_sword_d]
+south_semitic_standards = [itm_battle_standard]
+south_semitic_horns = [itm_trumpet_eastern]
+
+#arab (Nabatu, Ahl al-Badiyah, Gerrha)
+arab_armour_light = [itm_arabian_armor_b, itm_sarranid_leather_armor, itm_archers_vest]
+arab_helm_light = [itm_desert_padded_hat_a, itm_sarranid_warrior_cap]+desert_turbans_1
+arab_helm = [itm_sarranid_warrior_cap, itm_sarranid_helmet1, itm_eastern_helm1, itm_eastern_helm2]
+arab_helm_heavy = [itm_sarranid_helmet1, itm_sarranid_mail_coif, itm_sarranid_veiled_helmet]
+arab_foot = [itm_caligea]
+arab_foot_noble = [itm_caligea, itm_centurio_east_graves]
+arab_shield_round = [itm_leather_covered_round_shield, itm_ad_mixed_round_shields_13, itm_ad_mixed_round_shields_14]
+arab_shield_oval = [itm_arabian_oval_shield_1, itm_arabian_oval_shield_2, itm_arabian_oval_shield_3, itm_arabian_oval_shield_4]
+arab_javelins = [itm_throwing_spears_east, itm_throwing_spears_east]
+arab_light_spears = [itm_shortened_spear, itm_old_spear_1]
+arab_spears = [itm_war_spear, itm_old_spear_2]
+arab_daggers = [itm_dagger_parthian_1, itm_knife_2]
+arab_swords = [itm_arabian_sword_a, itm_arabian_sword_b, itm_sarranid_cavalry_sword]
+arab_standards = [itm_battle_standard]
+arab_horns = [itm_trumpet_eastern]
+
+#meroitic (Medawi)
+meroitic_tunic = [itm_nubian_tunic, itm_nubian_kilt, itm_nubian_kilt_2, itm_nubian_kilt_3, itm_nubian_kilt_4, itm_kilt_a, itm_kilt_b, itm_kilt_c, itm_kilt_d]
+meroitic_padded = [itm_nubian_padded_armour_1, itm_nubian_padded_armour_2]
+meroitic_armour_light = [itm_light_nubian_armor_01_normal, itm_light_nubian_armor_03_normal, itm_light_nubian_armor_05_normal, itm_light_nubian_armor_06_normal]
+meroitic_mail = [itm_numidian_armor_mail_1, itm_numidian_armor_mail_2, itm_numidian_armor_mail_3, itm_numidian_armor_mail_4]
+meroitic_feathers = [itm_african_feather_band, itm_african_feather_band_2]
+meroitic_wig = [itm_numidian_wig, itm_numidian_helm]
+meroitic_helm_light = [itm_numidian_helm, itm_lion_head, itm_nubian_helm_croc_1, itm_nubian_helm_croc_2]
+meroitic_helm = [itm_nubian_helm_1, itm_nubian_helm_2, itm_nubian_helm_3, itm_nubian_helm_croc_1, itm_nubian_helm_croc_2]
+meroitic_helm_heavy = [itm_nubian_helm_1, itm_nubian_helm_2, itm_nubian_helm_3, itm_lion_head_helm]
+meroitic_foot = [itm_caligea]
+meroitic_shield_round = [itm_african_round_shield, itm_african_round_shield_1, itm_african_round_shield_2, itm_african_round_shield_3, itm_african_round_shield_4]
+meroitic_shield_light = [itm_african_shield_inf_light1, itm_african_shield_inf_light2, itm_african_shield_inf_light3, itm_african_shield_inf_light4, itm_african_shield_1, itm_african_shield_2, itm_african_shield_3]
+meroitic_shield_kite = [itm_nubian_kite_shield_1, itm_nubian_kite_shield_2, itm_nubian_kite_shield_3, itm_nubian_kite_shield_4, itm_nubian_kite_shield_5]
+meroitic_light_spears = [itm_nubian_spear_5, itm_nubian_spear_6]
+meroitic_spears = [itm_nubian_spear_1, itm_nubian_spear_2, itm_nubian_spear_3]
+meroitic_long_spears = [itm_nubian_spear_4, itm_nubian_spear_1, itm_nubian_spear_2]
+meroitic_maces = [itm_sarranid_mace_1, itm_mace_1, itm_club_2]
+meroitic_axes = [itm_nubian_axe, itm_nubian_axe_2]
+meroitic_daggers = [itm_knife_2, itm_nubian_short_sword]
+meroitic_swords = [itm_nubian_short_sword]
+meroitic_swords_noble = [itm_nubian_short_sword_noble]
+meroitic_standards = [itm_battle_standard]
+meroitic_horns = [itm_trumpet_eastern]
+
+#cushitic (Blemmyes)
+cushitic_tunic = [itm_nubian_kilt, itm_nubian_kilt_2, itm_kilt_a, itm_kilt_b, itm_kilt_c, itm_kilt_d]
+cushitic_head = [itm_african_feather_band, itm_african_feather_band_2, itm_numidian_wig]
+cushitic_foot = [itm_caligea]
+cushitic_shield = [itm_hide_covered_round_shield, itm_african_round_shield, itm_african_round_shield_1, itm_african_round_shield_2]
+cushitic_light_spears = [itm_nubian_spear_5, itm_nubian_spear_6]
+cushitic_spears = [itm_nubian_spear_5, itm_nubian_spear_6, itm_nubian_spear_3]
+cushitic_clubs = [itm_club, itm_club_2, itm_club_3, itm_spiked_club]
+
 iberian_tunic = [itm_iberian_light6, itm_iberian_light5, itm_iberian_light3, itm_iberian_light4]
 
 nomadic_tunic = [itm_kaftan_1, itm_kaftan_2, itm_kaftan_3, itm_sarmatian_light5, itm_sarmatian_light6, itm_sarmatian_light7, itm_scythian_light1, itm_scythian_light2, itm_scythian_light3]
@@ -1521,6 +1594,28 @@ troops = [
     []+berber_foot_noble+berber_breastplate+berber_mail+berber_helm+berber_helm_old_noble+berber_helm_old+berber_swords+berber_horns,
     attrib_level_26, wp_melee(200), knows_level_26, north_african_man_face_younger_1, north_african_man_face_middle_2],
 
+["south_semitic_standard_bearer", "Hamil Alam", "Hamalat Alam", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_armour+south_semitic_foot_noble+south_semitic_helm+south_semitic_standards,
+    attrib_level_26, wp_melee(200), knows_level_26, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_hornman", "Nafahi Qarn", "Nafahyan Qarn", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_armour+south_semitic_foot_noble+south_semitic_helm+south_semitic_swords+south_semitic_horns,
+    attrib_level_26, wp_melee(200), knows_level_26, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["arab_standard_bearer", "Hamil Liwa", "Hamalat Liwa", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_arabian,
+    []+arab_armour+arab_foot_noble+arab_helm+arab_standards,
+    attrib_level_26, wp_melee(200), knows_level_26, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_hornman", "Nafikh Qarn", "Nufakh Qarn", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_arabian,
+    []+arab_armour+arab_foot_noble+arab_helm+arab_swords+arab_horns,
+    attrib_level_26, wp_melee(200), knows_level_26, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["nubian_standard_bearer", "Tjay-seryt", "Tjau-seryt", tf_male_black|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_nubian,
+    [itm_gauntles_1]+meroitic_mail+meroitic_foot+meroitic_helm+meroitic_standards,
+    attrib_level_26, wp_melee(200), knows_level_26, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_hornman", "Djed-em-sheneb", "Djedew-em-sheneb", tf_male_black|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_nubian,
+    [itm_gauntles_1]+meroitic_mail+meroitic_foot+meroitic_helm+meroitic_swords+meroitic_horns,
+    attrib_level_26, wp_melee(200), knows_level_26, nubian_man_face_younger_1, nubian_man_face_middle_2],
+
+
 ["judean_light_clubman", "Judaios Thureophores", "Judaioi Thureophoroi", tf_male_eastern|tf_guarantee_polearm|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_judean,
     [itm_throwing_spears_roman, itm_throwing_spears_roman]+jew_boots_simple+jew_tunics_2+jew_helm_light+jew_swords_old+jew_shields_simple, attrib_level_18, wp_melee(120), knows_level_18, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["judean_light_clubman_exp", "Judaios Thureophores (exp)", "Judaioi Thureophoroi (exp)", tf_male_eastern|tf_guarantee_polearm|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_judean,
@@ -1789,6 +1884,260 @@ troops = [
 ["gaetulian_skirmisher_cav_vet", "Amanay Awedday (vet)", "Imanayan Iweddayen (vet)", tf_male_north_african|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_horse|tf_mounted|tf_guarantee_boots, no_scene, reserved, fac_culture_garamantian,
     []+horse_numidian+berber_light_armour+berber_foot_light+berber_helm_light+desert_turbans_2+berber_round_shield_bigger+berber_spears+berber_javelins,
     attrib_level_26_warrior, wp(200), knows_level_26_warrior|knows_riding_10, north_african_man_face_younger_1, north_african_man_face_middle_2],
+#south semitic troops (Himyar, Axum, Hadramawt, Ma'in)
+["south_semitic_skirmisher", "Saydan", "Sayd", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_javelins+south_semitic_light_spears+south_semitic_tunic+south_semitic_shield_round+south_semitic_foot+desert_turbans_open,
+    attrib_level_18_warrior, wp(150), knows_level_18_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_skirmisher_exp", "Saydan (exp)", "Sayd (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_javelins+south_semitic_light_spears+south_semitic_tunic+south_semitic_shield_round+south_semitic_foot+desert_turbans_open,
+    attrib_level_23_warrior, wp(170), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_skirmisher_vet", "Saydan (vet)", "Sayd (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_javelins+south_semitic_light_spears+south_semitic_tunic+south_semitic_noble_tunic+south_semitic_shield_round+south_semitic_foot+south_semitic_helm_light,
+    attrib_level_26_warrior, wp(190), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["south_semitic_slinger", "Ragal Maqtatel", "Ragalim Maqtatelin", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_south_semitic,
+    [itm_sling, itm_sling_rock1]+south_semitic_daggers+south_semitic_tunic+south_semitic_foot+desert_turbans_open,
+    attrib_level_18_warrior, wp(150), knows_level_18_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_slinger_exp", "Ragal Maqtatel (exp)", "Ragalim Maqtatelin (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_south_semitic,
+    [itm_sling, itm_sling_rock1, itm_sling_lead]+south_semitic_daggers+south_semitic_tunic+south_semitic_foot+desert_turbans_open,
+    attrib_level_23_warrior, wp(170), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_slinger_vet", "Ragal Maqtatel (vet)", "Ragalim Maqtatelin (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_south_semitic,
+    [itm_sling, itm_sling_lead]+south_semitic_axes+south_semitic_tunic+south_semitic_shield_round+south_semitic_foot+south_semitic_helm_light,
+    attrib_level_26_warrior, wp(190), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["south_semitic_medium_bowman", "Haziy", "Hazyan", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_south_semitic,
+    [itm_arabian_bow_1, itm_arrows]+south_semitic_daggers+south_semitic_tunic+south_semitic_foot+desert_turbans_open,
+    attrib_level_18_warrior, wpe(120, 150, 150, 150), knows_archer_basic, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_medium_bowman_exp", "Haziy (exp)", "Hazyan (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_south_semitic,
+    [itm_arabian_bow_1, itm_arabian_bow_2, itm_arrows, itm_syrian_barbed_arrows]+south_semitic_axes+south_semitic_tunic+south_semitic_noble_tunic+south_semitic_foot+south_semitic_helm_light,
+    attrib_level_23_warrior, wpe(140, 170, 170, 170), knows_archer_exp, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_medium_bowman_vet", "Haziy (vet)", "Hazyan (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_south_semitic,
+    [itm_arabian_bow_2, itm_syrian_barbed_arrows, itm_bodkin_arrows]+south_semitic_swords+south_semitic_noble_tunic+south_semitic_armour_light+south_semitic_foot+south_semitic_helm,
+    attrib_level_26_warrior, wpe(160, 190, 190, 190), knows_archer_elit, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["south_semitic_levy_axeman", "Aggaar", "Aggaaraan", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_axes+south_semitic_tunic+south_semitic_shield_round+south_semitic_foot+desert_turbans_open,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_levy_axeman_exp", "Aggaar (exp)", "Aggaaraan (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_south_semitic,
+    [itm_throwing_spears_east]+south_semitic_axes+south_semitic_tunic+south_semitic_shield_round+south_semitic_shield_oval+south_semitic_foot+south_semitic_helm_light,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_levy_axeman_vet", "Aggaar (vet)", "Aggaaraan (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_south_semitic,
+    [itm_throwing_spears_east]+south_semitic_axes+south_semitic_noble_tunic+south_semitic_armour_light+south_semitic_shield_oval+south_semitic_foot+south_semitic_helm,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["south_semitic_heavy_spearman", "Ahmas Haff", "Ahmasim Haffin", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_spears+south_semitic_swords+south_semitic_armour_light+south_semitic_shield_oval+south_semitic_foot+south_semitic_helm,
+    attrib_level_23_warrior, wp(160), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_heavy_spearman_exp", "Ahmas Haff (exp)", "Ahmasim Haffin (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_spears+south_semitic_swords+south_semitic_armour_light+south_semitic_armour+south_semitic_shield_oval+south_semitic_foot_noble+south_semitic_helm,
+    attrib_level_26_warrior, wp(175), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_heavy_spearman_vet", "Ahmas Haff (vet)", "Ahmasim Haffin (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_south_semitic,
+    []+south_semitic_spears+south_semitic_swords+south_semitic_armour+south_semitic_shield_oval+south_semitic_foot_noble+south_semitic_helm_heavy,
+    attrib_level_29_warrior, wp(190), knows_level_29_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["south_semitic_camel_archer", "Rakib Bakrt Haziy", "Rakabat Bakrt Hazyan", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    [itm_camel, itm_arabian_bow_1, itm_arrows]+south_semitic_daggers+south_semitic_tunic+south_semitic_foot+desert_turbans_open,
+    attrib_level_20_warrior, wpe(120, 160, 160, 160), knows_horse_archer_basic_eastern|knows_riding_6, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_camel_archer_exp", "Rakib Bakrt Haziy (exp)", "Rakabat Bakrt Hazyan (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    [itm_camel, itm_arabian_bow_1, itm_arabian_bow_2, itm_arrows, itm_syrian_barbed_arrows]+south_semitic_daggers+south_semitic_tunic+south_semitic_noble_tunic+south_semitic_foot+desert_turbans_1,
+    attrib_level_23_warrior, wpe(140, 180, 180, 180), knows_horse_archer_exp_eastern|knows_riding_8, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_camel_archer_vet", "Rakib Bakrt Haziy (vet)", "Rakabat Bakrt Hazyan (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    [itm_camel, itm_arabian_bow_2, itm_syrian_barbed_arrows, itm_bodkin_arrows]+south_semitic_swords+south_semitic_noble_tunic+south_semitic_foot+south_semitic_helm_light,
+    attrib_level_26_warrior, wpe(160, 200, 200, 200), knows_horse_archer_elit_eastern|knows_riding_10, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["south_semitic_skirmisher_cavalry", "Mastasan Dallal", "Masa'an Dallalin", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    []+horse_arab+south_semitic_javelins+south_semitic_light_spears+south_semitic_tunic+south_semitic_shield_round+south_semitic_foot+desert_turbans_open,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior|knows_riding_6, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_skirmisher_cavalry_exp", "Mastasan Dallal (exp)", "Masa'an Dallalin (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    []+horse_arab+south_semitic_javelins+south_semitic_light_spears+south_semitic_tunic+south_semitic_noble_tunic+south_semitic_shield_round+south_semitic_foot+south_semitic_helm_light,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior|knows_riding_8, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_skirmisher_cavalry_vet", "Mastasan Dallal (vet)", "Masa'an Dallalin (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    []+horse_arab+south_semitic_javelins+south_semitic_swords+south_semitic_noble_tunic+south_semitic_armour_light+south_semitic_shield_round+south_semitic_foot+south_semitic_helm,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior|knows_riding_10, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["south_semitic_noble_cavalry", "Rakib Qayl", "Rakabat Qaylam", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    []+horse_arab+south_semitic_spears+south_semitic_swords+south_semitic_armour+south_semitic_shield_oval+south_semitic_foot_noble+south_semitic_helm,
+    attrib_level_26_warrior, wp(175), knows_level_26_warrior|knows_riding_6, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_noble_cavalry_exp", "Rakib Qayl (exp)", "Rakabat Qaylam (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    []+horse_arab+south_semitic_spears+south_semitic_swords+south_semitic_armour+south_semitic_shield_oval+south_semitic_foot_noble+south_semitic_helm_heavy,
+    attrib_level_29_warrior, wp(190), knows_level_29_warrior|knows_riding_8, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["south_semitic_noble_cavalry_vet", "Rakib Qayl (vet)", "Rakabat Qaylam (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_south_semitic,
+    []+horse_arab+south_semitic_spears+south_semitic_swords+south_semitic_armour_heavy+south_semitic_shield_oval+south_semitic_foot_noble+south_semitic_helm_heavy,
+    attrib_level_31_warrior, wp(210), knows_level_31_warrior|knows_riding_10, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+#arab troops (Nabatu, Ahl al-Badiyah, Gerrha)
+["arab_archer", "Rami Qaws", "Ramat Qaws", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_arabian,
+    [itm_arabian_bow_1, itm_arrows]+arab_daggers+arab_simple_tunic+arab_foot+desert_turbans_1,
+    attrib_level_18_warrior, wpe(120, 150, 150, 150), knows_archer_basic, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_archer_exp", "Rami Qaws (exp)", "Ramat Qaws (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_arabian,
+    [itm_arabian_bow_1, itm_arabian_bow_2, itm_arrows, itm_syrian_barbed_arrows]+arab_daggers+arab_simple_tunic+arab_foot+desert_turbans_1,
+    attrib_level_23_warrior, wpe(140, 170, 170, 170), knows_archer_exp, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_archer_vet", "Rami Qaws (vet)", "Ramat Qaws (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_arabian,
+    [itm_arabian_bow_2, itm_syrian_barbed_arrows, itm_bodkin_arrows]+arab_swords+arab_noble_tunic+arab_foot+arab_helm_light,
+    attrib_level_26_warrior, wpe(160, 190, 190, 190), knows_archer_elit, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["arab_slinger", "Qadhif Hajar", "Qadhifin Hajar", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_arabian,
+    [itm_sling, itm_sling_rock1]+arab_daggers+arab_simple_tunic+arab_foot+desert_turbans_open,
+    attrib_level_18_warrior, wp(150), knows_level_18_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_slinger_exp", "Qadhif Hajar (exp)", "Qadhifin Hajar (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_arabian,
+    [itm_sling, itm_sling_rock1, itm_sling_lead]+arab_daggers+arab_simple_tunic+arab_foot+desert_turbans_open,
+    attrib_level_23_warrior, wp(170), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_slinger_vet", "Qadhif Hajar (vet)", "Qadhifin Hajar (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_arabian,
+    [itm_sling, itm_sling_lead]+arab_daggers+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    attrib_level_26_warrior, wp(190), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["arab_bedouin_spearman", "Ragal Bakri", "Ragalim Bakrin", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    []+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    attrib_level_18_warrior, wp(150), knows_level_18_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_bedouin_spearman_exp", "Ragal Bakri (exp)", "Ragalim Bakrin (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    [itm_throwing_spears_east]+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    attrib_level_23_warrior, wp(170), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_bedouin_spearman_vet", "Ragal Bakri (vet)", "Ragalim Bakrin (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    [itm_throwing_spears_east]+arab_spears+arab_simple_tunic+arab_noble_tunic+arab_shield_round+arab_foot+arab_helm_light,
+    attrib_level_26_warrior, wp(190), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["arab_levy_spearman", "Ragal", "Ragalim", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    []+arab_spears+arab_simple_tunic+arab_shield_oval+arab_foot+desert_turbans_open,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_levy_spearman_exp", "Ragal (exp)", "Ragalim (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    []+arab_spears+arab_daggers+arab_simple_tunic+arab_noble_tunic+arab_shield_oval+arab_foot+arab_helm_light,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_levy_spearman_vet", "Ragal (vet)", "Ragalim (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    []+arab_spears+arab_swords+arab_noble_tunic+arab_armour_light+arab_shield_oval+arab_foot+arab_helm,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["arab_peltast", "Mastaqatel", "Mastaqatelan", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    []+arab_javelins+arab_daggers+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_open,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_peltast_exp", "Mastaqatel (exp)", "Mastaqatelan (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    []+arab_javelins+arab_swords+arab_simple_tunic+arab_shield_round+arab_foot+arab_helm_light,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_peltast_vet", "Mastaqatel (vet)", "Mastaqatelan (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
+    []+arab_javelins+arab_swords+arab_noble_tunic+arab_armour_light+arab_shield_oval+arab_foot+arab_helm_light,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["arab_heavy_infantry", "Ahmas Sharah", "Ahmasim Sharahin", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
+    []+arab_spears+arab_swords+arab_armour_light+arab_shield_oval+arab_foot+arab_helm,
+    attrib_level_23_warrior, wp(160), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_heavy_infantry_exp", "Ahmas Sharah (exp)", "Ahmasim Sharahin (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
+    []+arab_spears+arab_swords+arab_armour_light+arab_armour+arab_shield_oval+arab_foot_noble+arab_helm,
+    attrib_level_26_warrior, wp(175), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_heavy_infantry_vet", "Ahmas Sharah (vet)", "Ahmasim Sharahin (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
+    []+arab_spears+arab_swords+arab_armour+arab_shield_oval+arab_foot_noble+arab_helm_heavy,
+    attrib_level_29_warrior, wp(190), knows_level_29_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["arab_camel_rider", "Rakib Bakr", "Rakabat Bakr", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_arabian,
+    [itm_camel]+arab_javelins+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior|knows_riding_6, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_camel_rider_exp", "Rakib Bakr (exp)", "Rakabat Bakr (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_arabian,
+    [itm_camel]+arab_javelins+arab_spears+arab_simple_tunic+arab_noble_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior|knows_riding_8, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_camel_rider_vet", "Rakib Bakr (vet)", "Rakabat Bakr (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_arabian,
+    [itm_camel]+arab_javelins+arab_swords+arab_noble_tunic+arab_armour_light+arab_shield_oval+arab_foot+arab_helm_light,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior|knows_riding_10, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+["arab_skirmisher_cavalry", "Rakib Dallal", "Rakabat Dallalin", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_arabian,
+    []+horse_arab+arab_javelins+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior|knows_riding_6, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_skirmisher_cavalry_exp", "Rakib Dallal (exp)", "Rakabat Dallalin (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_arabian,
+    []+horse_arab+arab_javelins+arab_spears+arab_noble_tunic+arab_shield_round+arab_foot+arab_helm_light,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior|knows_riding_8, eastern_man_face_younger_1, eastern_man_face_middle_2],
+["arab_skirmisher_cavalry_vet", "Rakib Dallal (vet)", "Rakabat Dallalin (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_arabian,
+    []+horse_arab+arab_javelins+arab_swords+arab_noble_tunic+arab_armour_light+arab_shield_round+arab_foot_noble+arab_helm,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior|knows_riding_10, eastern_man_face_younger_1, eastern_man_face_middle_2],
+
+#meroitic troops (Medawi)
+["nubian_archer", "Pedjety", "Pedjetyu", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_nubian,
+    [itm_nubian_war_bow, itm_arrows]+meroitic_daggers+meroitic_tunic+meroitic_foot+meroitic_feathers,
+    attrib_level_18_warrior, wpe(120, 150, 150, 150), knows_archer_basic, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_archer_exp", "Pedjety (exp)", "Pedjetyu (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_nubian,
+    [itm_nubian_war_bow, itm_arrows, itm_bodkin_arrows]+meroitic_daggers+meroitic_tunic+meroitic_foot+meroitic_feathers,
+    attrib_level_23_warrior, wpe(140, 170, 170, 170), knows_archer_exp, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_archer_vet", "Pedjety (vet)", "Pedjetyu (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_nubian,
+    [itm_african_longbow, itm_bodkin_arrows, itm_gauntles_1]+meroitic_swords+meroitic_tunic+meroitic_padded+meroitic_foot+meroitic_wig,
+    attrib_level_26_warrior, wpe(160, 190, 190, 190), knows_archer_elit, nubian_man_face_younger_1, nubian_man_face_middle_2],
+
+["nubian_skirmisher", "Mega", "Megau", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    [itm_throwing_spears]+meroitic_light_spears+meroitic_tunic+meroitic_shield_round+meroitic_foot+meroitic_feathers,
+    attrib_level_18_warrior, wp(150), knows_level_18_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_skirmisher_exp", "Mega (exp)", "Megau (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    [itm_throwing_spears, itm_throwing_spears]+meroitic_light_spears+meroitic_tunic+meroitic_shield_round+meroitic_foot+meroitic_feathers,
+    attrib_level_23_warrior, wp(170), knows_level_23_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_skirmisher_vet", "Mega (vet)", "Megau (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    [itm_throwing_spears, itm_throwing_spears]+meroitic_light_spears+meroitic_padded+meroitic_shield_round+meroitic_foot+meroitic_helm_light,
+    attrib_level_26_warrior, wp(190), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+
+["nubian_spearman", "Fai-mereh", "Fai-mereh", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    []+meroitic_spears+meroitic_tunic+meroitic_shield_light+meroitic_foot+meroitic_feathers,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_spearman_exp", "Fai-mereh (exp)", "Fai-mereh (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    []+meroitic_spears+meroitic_tunic+meroitic_padded+meroitic_shield_light+meroitic_shield_kite+meroitic_foot+meroitic_wig,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_spearman_vet", "Fai-mereh (vet)", "Fai-mereh (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    []+meroitic_spears+meroitic_daggers+meroitic_padded+meroitic_armour_light+meroitic_shield_kite+meroitic_foot+meroitic_helm_light,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+
+["nubian_maceman", "Fai-shbot", "Fai-shbot", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    []+meroitic_maces+meroitic_tunic+meroitic_shield_round+meroitic_foot+meroitic_feathers,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_maceman_exp", "Fai-shbot (exp)", "Fai-shbot (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    []+meroitic_maces+meroitic_tunic+meroitic_padded+meroitic_shield_round+meroitic_foot+meroitic_wig,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_maceman_vet", "Fai-shbot (vet)", "Fai-shbot (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
+    []+meroitic_maces+meroitic_axes+meroitic_padded+meroitic_armour_light+meroitic_shield_kite+meroitic_foot+meroitic_helm_light,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+
+["nubian_swordman", "Matoi", "Matoi", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_nubian,
+    []+meroitic_swords+meroitic_padded+meroitic_armour_light+meroitic_shield_kite+meroitic_foot+meroitic_helm,
+    attrib_level_23_warrior, wp(160), knows_level_23_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_swordman_exp", "Matoi (exp)", "Matoi (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_nubian,
+    [itm_throwing_spears]+meroitic_swords+meroitic_padded+meroitic_armour_light+meroitic_shield_kite+meroitic_foot+meroitic_helm,
+    attrib_level_26_warrior, wp(175), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_swordman_vet", "Matoi (vet)", "Matoi (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_nubian,
+    [itm_throwing_spears, itm_gauntles_1]+meroitic_swords_noble+meroitic_armour_light+meroitic_mail+meroitic_shield_kite+meroitic_foot+meroitic_helm,
+    attrib_level_29_warrior, wp(190), knows_level_29_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+
+["nubian_royal_guard", "Shemsu-nesut", "Shemsu-nesut", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_nubian,
+    [itm_gauntles_1]+meroitic_long_spears+meroitic_swords_noble+meroitic_mail+meroitic_shield_kite+meroitic_foot+meroitic_helm,
+    attrib_level_26_warrior, wp(175), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_royal_guard_exp", "Shemsu-nesut (exp)", "Shemsu-nesut (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_nubian,
+    [itm_gauntles_1]+meroitic_long_spears+meroitic_swords_noble+meroitic_mail+meroitic_shield_kite+meroitic_foot+meroitic_helm_heavy,
+    attrib_level_29_warrior, wp(190), knows_level_29_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+["nubian_royal_guard_vet", "Shemsu-nesut (vet)", "Shemsu-nesut (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_nubian,
+    [itm_gauntles_1]+meroitic_long_spears+meroitic_swords_noble+meroitic_mail+meroitic_shield_kite+meroitic_foot+meroitic_helm_heavy,
+    attrib_level_31_warrior, wp(210), knows_level_31_warrior, nubian_man_face_younger_1, nubian_man_face_middle_2],
+
+#cushitic troops (Blemmyes)
+["blemmey_skirmisher_cavalry", "Prodromos", "Prodromoi", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_cushitic,
+    [itm_camel, itm_throwing_spears]+cushitic_light_spears+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_18_warrior, wp(150), knows_level_18_warrior|knows_riding_6, nubian_man_face_younger_1, nubian_man_face_old_2],
+["blemmey_skirmisher_cavalry_exp", "Prodromos (exp)", "Prodromoi (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_cushitic,
+    [itm_camel, itm_throwing_spears, itm_throwing_spears]+cushitic_light_spears+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_23_warrior, wp(170), knows_level_23_warrior|knows_riding_8, nubian_man_face_younger_1, nubian_man_face_old_2],
+["blemmey_skirmisher_cavalry_vet", "Prodromos (vet)", "Prodromoi (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_cushitic,
+    [itm_camel, itm_throwing_spears, itm_throwing_spears]+cushitic_light_spears+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_26_warrior, wp(190), knows_level_26_warrior|knows_riding_10, nubian_man_face_younger_1, nubian_man_face_old_2],
+
+["blemmey_spearman", "Lonchophoros", "Lonchophoroi", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
+    [itm_throwing_spears]+cushitic_spears+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_18_warrior, wp(150), knows_level_18_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
+["blemmey_spearman_exp", "Lonchophoros (exp)", "Lonchophoroi (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
+    [itm_throwing_spears]+cushitic_spears+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_23_warrior, wp(170), knows_level_23_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
+["blemmey_spearman_vet", "Lonchophoros (vet)", "Lonchophoroi (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
+    [itm_throwing_spears, itm_throwing_spears]+cushitic_spears+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_26_warrior, wp(190), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
+
+["blemmey_clubman", "Korynetes", "Korynetai", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
+    []+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_20_warrior, wp(155), knows_level_20_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
+["blemmey_clubman_exp", "Korynetes (exp)", "Korynetai (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
+    [itm_throwing_spears]+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_23_warrior, wp(175), knows_level_23_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
+["blemmey_clubman_vet", "Korynetes (vet)", "Korynetai (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
+    [itm_throwing_spears]+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    attrib_level_26_warrior, wp(195), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
+
 
 
 
@@ -8510,6 +8859,56 @@ upgrade(troops, "gaetulian_noble_cav", "gaetulian_noble_cav_exp")
 upgrade(troops, "gaetulian_noble_cav_exp", "gaetulian_noble_cav_vet")
 upgrade(troops, "gaetulian_skirmisher_cav", "gaetulian_skirmisher_cav_exp")
 upgrade(troops, "gaetulian_skirmisher_cav_exp", "gaetulian_skirmisher_cav_vet")
+upgrade(troops, "south_semitic_skirmisher", "south_semitic_skirmisher_exp")
+upgrade(troops, "south_semitic_skirmisher_exp", "south_semitic_skirmisher_vet")
+upgrade(troops, "south_semitic_slinger", "south_semitic_slinger_exp")
+upgrade(troops, "south_semitic_slinger_exp", "south_semitic_slinger_vet")
+upgrade(troops, "south_semitic_medium_bowman", "south_semitic_medium_bowman_exp")
+upgrade(troops, "south_semitic_medium_bowman_exp", "south_semitic_medium_bowman_vet")
+upgrade(troops, "south_semitic_levy_axeman", "south_semitic_levy_axeman_exp")
+upgrade(troops, "south_semitic_levy_axeman_exp", "south_semitic_levy_axeman_vet")
+upgrade(troops, "south_semitic_heavy_spearman", "south_semitic_heavy_spearman_exp")
+upgrade(troops, "south_semitic_heavy_spearman_exp", "south_semitic_heavy_spearman_vet")
+upgrade(troops, "south_semitic_camel_archer", "south_semitic_camel_archer_exp")
+upgrade(troops, "south_semitic_camel_archer_exp", "south_semitic_camel_archer_vet")
+upgrade(troops, "south_semitic_skirmisher_cavalry", "south_semitic_skirmisher_cavalry_exp")
+upgrade(troops, "south_semitic_skirmisher_cavalry_exp", "south_semitic_skirmisher_cavalry_vet")
+upgrade(troops, "south_semitic_noble_cavalry", "south_semitic_noble_cavalry_exp")
+upgrade(troops, "south_semitic_noble_cavalry_exp", "south_semitic_noble_cavalry_vet")
+upgrade(troops, "arab_archer", "arab_archer_exp")
+upgrade(troops, "arab_archer_exp", "arab_archer_vet")
+upgrade(troops, "arab_slinger", "arab_slinger_exp")
+upgrade(troops, "arab_slinger_exp", "arab_slinger_vet")
+upgrade(troops, "arab_bedouin_spearman", "arab_bedouin_spearman_exp")
+upgrade(troops, "arab_bedouin_spearman_exp", "arab_bedouin_spearman_vet")
+upgrade(troops, "arab_levy_spearman", "arab_levy_spearman_exp")
+upgrade(troops, "arab_levy_spearman_exp", "arab_levy_spearman_vet")
+upgrade(troops, "arab_peltast", "arab_peltast_exp")
+upgrade(troops, "arab_peltast_exp", "arab_peltast_vet")
+upgrade(troops, "arab_heavy_infantry", "arab_heavy_infantry_exp")
+upgrade(troops, "arab_heavy_infantry_exp", "arab_heavy_infantry_vet")
+upgrade(troops, "arab_camel_rider", "arab_camel_rider_exp")
+upgrade(troops, "arab_camel_rider_exp", "arab_camel_rider_vet")
+upgrade(troops, "arab_skirmisher_cavalry", "arab_skirmisher_cavalry_exp")
+upgrade(troops, "arab_skirmisher_cavalry_exp", "arab_skirmisher_cavalry_vet")
+upgrade(troops, "nubian_archer", "nubian_archer_exp")
+upgrade(troops, "nubian_archer_exp", "nubian_archer_vet")
+upgrade(troops, "nubian_skirmisher", "nubian_skirmisher_exp")
+upgrade(troops, "nubian_skirmisher_exp", "nubian_skirmisher_vet")
+upgrade(troops, "nubian_spearman", "nubian_spearman_exp")
+upgrade(troops, "nubian_spearman_exp", "nubian_spearman_vet")
+upgrade(troops, "nubian_maceman", "nubian_maceman_exp")
+upgrade(troops, "nubian_maceman_exp", "nubian_maceman_vet")
+upgrade(troops, "nubian_swordman", "nubian_swordman_exp")
+upgrade(troops, "nubian_swordman_exp", "nubian_swordman_vet")
+upgrade(troops, "nubian_royal_guard", "nubian_royal_guard_exp")
+upgrade(troops, "nubian_royal_guard_exp", "nubian_royal_guard_vet")
+upgrade(troops, "blemmey_skirmisher_cavalry", "blemmey_skirmisher_cavalry_exp")
+upgrade(troops, "blemmey_skirmisher_cavalry_exp", "blemmey_skirmisher_cavalry_vet")
+upgrade(troops, "blemmey_spearman", "blemmey_spearman_exp")
+upgrade(troops, "blemmey_spearman_exp", "blemmey_spearman_vet")
+upgrade(troops, "blemmey_clubman", "blemmey_clubman_exp")
+upgrade(troops, "blemmey_clubman_exp", "blemmey_clubman_vet")
 
 upgrade(troops, "looter", "bandit")
 upgrade(troops, "roman_looter", "roman_bandit")

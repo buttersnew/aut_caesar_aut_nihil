@@ -5804,6 +5804,8 @@ strings = [
 ("culture_15_title_male", "Morat {s0}"),
 ("culture_16_title_male", "Neb {s0}"),
 ("culture_17_title_male", "Strategos {s0}"),
+("culture_18_title_male", "Qayl {s0}"),
+("culture_19_title_male", "Phylarchos {s0}"),
 
 ("culture_1_title_male_leader", "Rhesos {s0}"),
 ("culture_2_title_male_leader", "Rig {s0}"),
@@ -5823,6 +5825,8 @@ strings = [
 ("culture_15_title_male_leader", "Malka {s0}"),
 ("culture_16_title_male_leader", "Pharaoh {s0}"),
 ("culture_17_title_male_leader", "Basileus {s0}"),
+("culture_18_title_male_leader", "Malik {s0}"),
+("culture_19_title_male_leader", "Basiliskos {s0}"),
 
 ("culture_7_title_male_leader_civil_war", "Imperator {s0}"),
 ("culture_any_title_male_leader_roman", "Rex {s0}"),
@@ -5848,6 +5852,8 @@ strings = [
 ("culture_15_title_female", "Marto {s0}"),
 ("culture_16_title_female", "Neb {s0}"),
 ("culture_17_title_female", "Kyria {s0}"),
+("culture_18_title_female", "Qaylat {s0}"),
+("culture_19_title_female", "{s0}"),
 
 ("culture_1_title_female_leader", "Rezini {s0}"),
 ("culture_2_title_female_leader", "Rigani {s0}"),
@@ -5867,6 +5873,8 @@ strings = [
 ("culture_15_title_female_leader", "Malka {s0}"),
 ("culture_16_title_female_leader", "Hmt-nswt {s0}"),
 ("culture_17_title_female_leader", "Sebaste {s0}"),
+("culture_18_title_female_leader", "Malikat {s0}"),
+("culture_19_title_female_leader", "Basilissa {s0}"),
 
 ("name_kingdom_text", "What will be the name of your State?"),
 ("default_kingdom_name", "{s0}'s Kingdom"),
@@ -8424,6 +8432,8 @@ strings = [
 ("sewers_description_arabian", "The Nabataeans are masters of hidden cisterns cut into the rock, which catch the rare winter rains. Supplying the settlement with fresh water will improve the health of the population and decrease probability of diseases."),
 ("sewers_name_nubian", "Hafir"),
 ("sewers_description_nubian", "A hafir is a great reservoir dug to collect the summer rains, as the Kushites build them in the Butana. Supplying the settlement with fresh water will improve the health of the population and decrease probability of diseases."),
+("sewers_name_south_semitic", "Rock-Cut Cisterns"),
+("sewers_description_south_semitic", "The highland towns of Arabia Felix and Axum store the rain of the monsoon in great plastered cisterns. Supplying the settlement with fresh water will improve the health of the population and decrease probability of diseases."),
 ("sewers_name_egyptian", "Nile Canals"),
 ("sewers_description_egyptian", "Clearing and lining the canals that bring the Nile water into the settlement will improve the health of the population and decrease probability of diseases."),
 
@@ -8447,6 +8457,8 @@ strings = [
 ("mills_description_arabian", "Mills and presses for grain and dates will increase production of bread and other goods and thus increase wealth and rents."),
 ("mills_name_nubian", "Sorghum Granaries"),
 ("mills_description_nubian", "Granaries and grinding stones for sorghum and millet will increase production of bread and other goods and thus increase wealth and rents."),
+("mills_name_south_semitic", "Grinding Houses"),
+("mills_description_south_semitic", "Grinding houses for sorghum, barley and wheat will increase production of bread and other goods and thus increase wealth and rents."),
 ("mills_name_egyptian", "Granaries of the Nile"),
 ("mills_description_egyptian", "Granaries and mills for the wheat of the Nile valley will increase production of bread and other goods and thus increase wealth and rents."),
 
@@ -8470,6 +8482,8 @@ strings = [
 ("looms_description_arabian", "Arab weavers spin goat hair and wool into tents and cloth. Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
 ("looms_name_nubian", "Cotton Weavers"),
 ("looms_description_nubian", "The weavers of Meroe are among the first to work cotton. Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
+("looms_name_south_semitic", "Highland Weavers"),
+("looms_description_south_semitic", "Weavers of the highlands make the fine striped cloth traded across the Red Sea. Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
 ("looms_name_egyptian", "Linen Workshops"),
 ("looms_description_egyptian", "Egyptian linen is famous throughout the world. Investing in weaving workshops will increase production of linen and wool cloths and thus increase wealth and rents."),
 
@@ -8493,6 +8507,8 @@ strings = [
 ("smithies_description_arabian", "Smithies that shoe the caravans and forge their weapons will increase production of tools and other metal goods and thus increase wealth and rents."),
 ("smithies_name_nubian", "Iron Furnaces"),
 ("smithies_description_nubian", "The furnaces of Meroe are famous for their iron. Smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
+("smithies_name_south_semitic", "Bronze Foundries"),
+("smithies_description_south_semitic", "The foundries cast bronze and forge iron for tools, weapons and temple statues. Smithies will increase production of tools and other metal goods and thus increase wealth and rents."),
 ("smithies_name_egyptian", "Metal Workshops"),
 ("smithies_description_egyptian", "Workshops for bronze and iron will increase production of tools and other metal goods and thus increase wealth and rents."),
 
@@ -8520,6 +8536,8 @@ strings = [
 ("roads_description_arabian", "Wells and stations along the incense road will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
 ("roads_name_nubian", "Nile Caravan Route"),
 ("roads_description_nubian", "Securing the caravan routes along the Nile and across the desert will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
+("roads_name_south_semitic", "Incense Road Stations"),
+("roads_description_south_semitic", "Wells and guarded stations along the incense road will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
 ("roads_name_egyptian", "Desert Road to the Red Sea"),
 ("roads_description_egyptian", "Wells and guarded stations on the desert road to the Red Sea ports will increase trade and prosperity. It will also generate 2,000 denarii which are added to the rents (tolls)."),
 
@@ -8543,6 +8561,8 @@ strings = [
 ("hospital_description_arabian", "A healer skilled with balsam, myrrh and frankincense will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
 ("hospital_name_nubian", "Healing Sanctuary"),
 ("hospital_description_nubian", "Priests in a healing sanctuary will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
+("hospital_name_south_semitic", "Myrrh Healer"),
+("hospital_description_south_semitic", "A healer skilled with myrrh, frankincense and aloe will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
 ("hospital_name_egyptian", "House of Life"),
 ("hospital_description_egyptian", "In a house of life priests and physicians study the old medical writings. It will improve the health of the population by treating their illnesses and increase your relation with the settlement. It has a monthly upkeep of 1,000 denarii which will be taken from the rents."),
 
@@ -8566,6 +8586,8 @@ strings = [
 ("habour_description_arabian", "Expanding the harbour for the ships of the incense trade will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
 ("habour_name_nubian", "Merchant Harbour"),
 ("habour_description_nubian", "Expanding the harbour for the boats of Kushite traders will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
+("habour_name_south_semitic", "Monsoon Harbour"),
+("habour_description_south_semitic", "Expanding the harbour for the ships that sail with the monsoon to India and Egypt will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
 ("habour_name_egyptian", "Grain Harbour"),
 ("habour_description_egyptian", "Expanding the harbour for the grain ships will increase tariffs from sea trade and will increase prosperity and generate additional 2,500 denarii of rents (tolls). Building such a large project will give you renown and experience."),
 
@@ -8590,6 +8612,8 @@ strings = [
 ("farming_description_arabian", "Terraces and dams that catch the floods of the wadis will increase the production of grain and other goods and thus increase rents."),
 ("farming_name_nubian", "Shaduf Fields"),
 ("farming_description_nubian", "Lifting water from the river with shadufs to irrigate new fields will increase the production of grain and other goods and thus increase rents."),
+("farming_name_south_semitic", "Dam and Flood Fields"),
+("farming_description_south_semitic", "A dam and sluices that spread the seasonal floods over the fields will increase the production of grain and other goods and thus increase rents."),
 ("farming_name_egyptian", "Flood Basin Fields"),
 ("farming_description_egyptian", "New basins and dykes that hold the waters of the yearly flood will increase the production of grain and other goods and thus increase rents."),
 
@@ -8614,6 +8638,8 @@ strings = [
 ("pasture_description_arabian", "Increasing the herds of camels, goats and sheep will generate more rents over time."),
 ("pasture_name_nubian", "Cattle Herds"),
 ("pasture_description_nubian", "Cattle are the pride and wealth of Kush. Increasing the herds will generate more rents over time."),
+("pasture_name_south_semitic", "Highland Herds"),
+("pasture_description_south_semitic", "Increasing the herds of cattle, camels, goats and sheep will generate more rents over time."),
 ("pasture_name_egyptian", "Cattle of the Delta"),
 ("pasture_description_egyptian", "Increasing the herds of cattle, goats and donkeys on the pastures of the Delta will generate more rents over time."),
 
@@ -8638,6 +8664,8 @@ strings = [
 ("trader_description_arabian", "A caravan market will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
 ("trader_name_nubian", "Ivory Market"),
 ("trader_description_nubian", "A market for ivory, ebony and gold will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
+("trader_name_south_semitic", "Incense Market"),
+("trader_description_south_semitic", "An incense market will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
 ("trader_name_egyptian", "Nome Market"),
 ("trader_description_egyptian", "A market for the whole nome will increase the tariffs generated by villagers when entering the market town and will increase its prosperity. Additionally you will get 1,000 denarii per month added to your rents (tolls)."),
 
@@ -8678,6 +8706,8 @@ strings = [
 ("firefighters_description_arabian", "Build a sanctuary with a sacred standing stone for Dushara, the lord of the mountains. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 ("firefighters_name_nubian", "Temple of Apedemak"),
 ("firefighters_description_nubian", "Build a temple for Apedemak, the lion-headed war god of Kush. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("firefighters_name_south_semitic", "Temple of the Moon God"),
+("firefighters_description_south_semitic", "Build a temple to the moon god who protects the city and its people. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 ("firefighters_name_egyptian", "Shrine of Bes"),
 ("firefighters_description_egyptian", "Build a shrine for Bes, the protector of households against evil and misfortune. This will decrease chance of devastating events like fires. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 
@@ -8704,6 +8734,8 @@ strings = [
 ("school_description_arabian", "A hall for the marzeah, the sacred banquet fellowship of the leading families, will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 ("school_name_nubian", "Scribal School"),
 ("school_description_nubian", "A school where scribes learn the Meroitic script will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
+("school_name_south_semitic", "Council Hall"),
+("school_description_south_semitic", "A hall where the council of the clans and the qayls meets will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 ("school_name_egyptian", "School of Scribes"),
 ("school_description_egyptian", "A school where scribes learn the Demotic and Greek writing will increase your relation by +1 each month and also increases wealth. It will cost 500 denarii a month to maintain (costs will be paid from rents)."),
 
@@ -8735,6 +8767,8 @@ strings = [
 ("forum_description_arabian", "Building a grand court for the malik is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
 ("forum_name_nubian", "Palace of the Qore"),
 ("forum_description_nubian", "Building a palace for the qore, the king of Kush, is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
+("forum_name_south_semitic", "Royal Palace"),
+("forum_description_south_semitic", "Building a royal palace with towers of many storeys is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
 ("forum_name_egyptian", "Residence of the Strategos"),
 ("forum_description_egyptian", "Building a grand residence for the strategos of the nome is a sign of power. It will increase your renown and your relation with this center. It will also increase your reputation and gain you experience. Additionally the income from tariffs will be raised due to increased trade."),
 
@@ -8761,6 +8795,8 @@ strings = [
 ("theatre_description_arabian", "A theatre carved into the living rock gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 ("theatre_name_nubian", "Festival of Amun"),
 ("theatre_description_nubian", "Hosting the great festival of Amun gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("theatre_name_south_semitic", "Hunt of the Ibex"),
+("theatre_description_south_semitic", "Holding the sacred ibex hunt with feasts for the people gives them another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 ("theatre_name_egyptian", "Neilaia Festival"),
 ("theatre_description_egyptian", "Hosting the great festival of the Nile flood gives the people another possibility to enjoy. It is also a sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 
@@ -8784,6 +8820,8 @@ strings = [
 ("public_baths_description_arabian", "A high place on the mountain for sacrifices and sacred feasts is a place of reverence. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 ("public_baths_name_nubian", "Royal Bath"),
 ("public_baths_description_nubian", "A royal bath with fountains and statues, like the one in Meroe, is a place of reverence and enjoyment. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
+("public_baths_name_south_semitic", "Pillared Sanctuary"),
+("public_baths_description_south_semitic", "A sanctuary with a court of tall pillars is a place of pilgrimage and reverence. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 ("public_baths_name_egyptian", "Sacred Lake"),
 ("public_baths_description_egyptian", "A sacred lake beside the temple, where the priests purify themselves, is a place of reverence. It is another sign of power and increase your renown and relation with this center. It will also increase your reputation and gain you experience."),
 
@@ -8807,6 +8845,8 @@ strings = [
 ("triumphal_arch_description_arabian", "A monumental tomb front carved into the cliff keeps your memory alive. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
 ("triumphal_arch_name_nubian", "Royal Pyramid"),
 ("triumphal_arch_description_nubian", "A steep pyramid with an offering chapel keeps your memory alive. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
+("triumphal_arch_name_south_semitic", "Victory Inscription"),
+("triumphal_arch_description_south_semitic", "A great inscription on stone records your campaigns and the towns you conquered. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
 ("triumphal_arch_name_egyptian", "Pyramid Tomb"),
 ("triumphal_arch_description_egyptian", "A pyramid tomb in the old style of the pharaohs keeps your memory alive. It will increase your renown. Even after your death people will talk about you. It will also increase your reputation and gain you experience."),
 
@@ -8831,6 +8871,8 @@ strings = [
 ("barracks_description_arabian", "Build a camp to give camel riders and warriors of your people a place to live. It will allow you to recruit troops of your kingdom."),
 ("barracks_name_nubian", "Archers' Encampment"),
 ("barracks_description_nubian", "Kush is called the Land of the Bow. Build an encampment to give the archers and warriors of your people a place to train. It will allow you to recruit troops of your kingdom."),
+("barracks_name_south_semitic", "Clan Muster Ground"),
+("barracks_description_south_semitic", "Build a muster ground where the warriors of the clans gather and train. It will allow you to recruit troops of your kingdom."),
 ("barracks_name_egyptian", "Camp of the Machimoi"),
 ("barracks_description_egyptian", "Build a camp for the machimoi, the old warrior class of Egypt, and other warriors of your people. It will allow you to recruit troops of your kingdom."),
 
@@ -8854,6 +8896,10 @@ strings = [
 ("culture_description_arabian", "By settling Arab warriors and their families you can change the culture of the settlement in a peaceful way."),
 ("culture_name_nubian", "Settle Kushite People"),
 ("culture_description_nubian", "By settling Kushite warriors and people you can change the culture of the settlement in a peaceful way."),
+("culture_name_south_semitic", "Settle South Arabian People"),
+("culture_description_south_semitic", "By settling South Arabian warriors and their families you can change the culture of the settlement in a peaceful way."),
+("culture_name_cushitic", "Settle Blemmyan People"),
+("culture_description_cushitic", "By settling Blemmyan herdsmen and their families you can change the culture of the settlement in a peaceful way."),
 ("culture_name_egyptian", "Settle Egyptian People"),
 ("culture_description_egyptian", "By settling Egyptian farmers and people you can change the culture of the settlement in a peaceful way."),
 
@@ -9083,14 +9129,16 @@ strings = [
 ("culture_7_town_watch", "Local Townwatch (Roman)"),
 ("culture_8_town_watch", "Local Townwatch (Judean)"),
 ("culture_9_town_watch", "Local Townwatch (Bosporan)"),
-("culture_10_town_watch", "Local Townwatch (Arabian)"),
+("culture_10_town_watch", "Local Townwatch (Arab)"),
 ("culture_11_town_watch", "Local Townwatch (Berber)"),
 ("culture_12_town_watch", "Local Townwatch (Garamantian)"),
-("culture_13_town_watch", "Local Townwatch (Nubian)"),
+("culture_13_town_watch", "Local Townwatch (Meroitic)"),
 ("culture_14_town_watch", "Local Townwatch (Saka)"),
 ("culture_15_town_watch", "Local Townwatch (Syrian)"),
 ("culture_16_town_watch", "Local Townwatch (Egyptian)"),
 ("culture_17_town_watch", "Local Townwatch (Greek)"),
+("culture_18_town_watch", "Local Townwatch (South Arabian)"),
+("culture_19_town_watch", "Local Townwatch (Blemmyan)"),
 ("culture_4_1_town_watch", "Local Townwatch (Batavan)"),
 
 ("kingdom_1_reinforcements_a", "Dacian Levies"),
@@ -9152,6 +9200,22 @@ strings = [
 ("kingdom_11_reinforcements_a", "Garamantian Levies"),
 ("kingdom_11_reinforcements_b", "Garamantian Retinue"),
 ("kingdom_11_reinforcements_c", "Garamantian Guard"),
+
+("kingdom_12_reinforcements_a", "Arab Levies"),
+("kingdom_12_reinforcements_b", "Arab Retinue"),
+("kingdom_12_reinforcements_c", "Arab Guard"),
+
+("kingdom_13_reinforcements_a", "South Arabian Levies"),
+("kingdom_13_reinforcements_b", "South Arabian Retinue"),
+("kingdom_13_reinforcements_c", "South Arabian Guard"),
+
+("kingdom_14_reinforcements_a", "Meroitic Levies"),
+("kingdom_14_reinforcements_b", "Meroitic Retinue"),
+("kingdom_14_reinforcements_c", "Meroitic Royal Guard"),
+
+("kingdom_15_reinforcements_a", "Blemmyan Warband"),
+("kingdom_15_reinforcements_b", "Blemmyan Raiders"),
+("kingdom_15_reinforcements_c", "Blemmyan Chief's Retinue"),
 
 ("hair_1", "hair_1"),
 # ("hair_2","hair_2"),
@@ -9347,6 +9411,8 @@ strings = [
 ("culture_syrian", "You are a Syrian, citizen of a fertile and cosmopolitan land at the crossroads of empires. Your cities are centers of trade, craftsmanship and learning where Semitic, Hellenistic and Aramaic traditions mingle. Your people are skilled merchants and artisans, famed for textiles, glass and cultivated townsfolk life.^^Adaptable and worldly, you are hospitable yet attached to local customs and family ties, preserving a long heritage despite frequent changes of rule."),
 ("culture_egyptian", "You are an Egyptian, heir to an ancient civilization shaped by the life-giving Nile. Your society is organized around temples, priestly tradition and the rhythms of the river. You are skilled in irrigation, monument-building and the arts, and your rites and ceremonies are woven into daily life.^^Proud and conservative, your people value continuity, ancestral wisdom and the visible signs of order embodied in temples and tombs."),
 ("culture_greek", "You are Greek, descendant of city-states and colonies whose culture prizes learning, rhetoric and the arts. Your poleis are hubs of philosophy, drama and maritime trade, and your citizens value civic life, public debate and artistic achievement.^^Skilled sailors and soldiers alike, you carry Hellenic customs across the Mediterranean, blending local traditions with the legacy of poets, philosophers and craftsmen."),
+("culture_south_semitic", "You are a South Arabian from the incense lands of Arabia Felix, or from the highlands of Axum across the Red Sea. Your people built great dams and terraced fields, and their kingdoms grew rich on frankincense, myrrh and the sea trade with Egypt and India. Your inscriptions are carved in your own script, and every town honours its own god of the moon.^^You are a member of a clan bound by oaths to its lord, the qayl, who in turn serves the king. Skilled in farming and trade, you know that wealth needs strong walls and loyal warriors to protect it."),
+("culture_cushitic", "You are a Blemmyan, a herdsman of the rugged hills between the Nile and the Red Sea. Your people live from their herds of camels, goats and cattle and from the gold and emeralds of the Eastern Desert. You know every well and every path of the desert.^^Proud and free, your clans follow their chiefs, raid the caravans of Egypt and Meroe, and fear no army that cannot follow them into the mountains."),
 
 ("dplmc_explain_centralization", "High centralization reduces tax inefficiency for the king and raises it for vassals. Additionally, high centralization allows the king to manage every center owned by the realm. This will interfere with relations between ruler and vassals. For imperial administrations, centralization also effects the costs of empire maintenance and the maximal imperial tax rate."),
 ("dplmc_explain_aristocarcy", "High aristocracy will improve the relations between the king/Emperor and his vassals/nobles. It will also increase the income of lords/nobles, and decrease the wealth generated from towns slightly."),
@@ -9372,6 +9438,8 @@ strings = [
 ("male_face_culture_syrian", "000000002610b1444d6435d737b62acb00000000001d58dc0000000000000000"),
 ("male_face_culture_egyptian", "00000000141144c9269175e4db65456700000000001dab1c0000000000000000"),
 ("male_face_culture_greek", "000000003f11314121a5d0d6ccb5c4ab00000000001d16cb0000000000000000"),
+("male_face_culture_south_semitic", "000000002c10d28618dd3048d455cb0a00000000001e36e40000000000000000"),
+("male_face_culture_cushitic", "000000001304700a1aac9726738e3a2500000000001f3b1c0000000000000000"),
 
 ("female_face_culture_dacian", "000000003f0c408e26f0694ad39138d800000000001d39540000000000000000"),
 ("female_face_culture_celtic", "000000001c0c315b599d17359bb50a5400000000001db7590000000000000000"),
@@ -9391,6 +9459,8 @@ strings = [
 ("female_face_culture_syrian", "00000001af0041d438aa84e4558a21b100000000001dca9c0000000000000000"),
 ("female_face_culture_egyptian", "000000003f00914c34e4d1332c88a2a200000000001dd4ab0000000000000000"),
 ("female_face_culture_greek", "00000001a30011841cec8a5b2b6d229e000000000015eb9c0000000000000000"),
+("female_face_culture_south_semitic", "000000003710b14346b12ddce58f6b64000000000016b6d40000000000000000"),
+("female_face_culture_cushitic", "000000003904d08d248dce145c9289ad00000000001e47110000000000000000"),
 
 
 ("background_slave", "Your_parents_were_slaves_and_thus_you_were_born._Your_life_has_been_one_of_hardship_and_suffering._As_a_child,_you_watched_your_family_cruelly_punished_by_the_master_for_any_small_mistake_or_perceived_offense._Nor_did_you_receive_mercy_because_of_your_age._Your_parents_died_young,_as_slaves_usually_do._Determined_to_avoid_the_same_fate,_you_escaped,_leaving_the_place_far_behind."),
@@ -10055,6 +10125,8 @@ strings = [
 ("culture_15_rized", "Syro"),
 ("culture_16_rized", "Egypto"),
 ("culture_17_rized", "Helleno"),
+("culture_18_rized", "Sabaeo"),
+("culture_19_rized", "Blemmyo"),
 
 ("here_is_what_i_have_on_offer", "Here's what I have on offer:^^{s3}"),
 ("unfortunately_i_have_no_slaves_to_offer_today", "Unfortunately, I have no slaves to offer today. Perhaps another time?"),

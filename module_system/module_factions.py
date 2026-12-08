@@ -38,14 +38,16 @@ factions = [
 ("culture_roman", "Roman", 0, 0.9, [], [], 0xAC080A),
 ("culture_judean", "Judean", 0, 0.9, [], [], 0x1FAC5A),
 ("culture_bosporan", "Bosporan", 0, 0.9, [], [], 0x3429AC),
-("culture_arabian", "Arabian", 0, 0.9, [], [], 0x8AAC4B),
+("culture_arabian", "Arab", 0, 0.9, [], [], 0x8AAC4B),
 ("culture_berber", "Berber", 0, 0.9, [], [], 0xAC811B),
 ("culture_garamantian", "Garamantian", 0, 0.9, [], [], 0xAC7E3E),
-("culture_nubian", "Nubian", 0, 0.9, [], [], 0x8AAC71),
+("culture_nubian", "Meroitic", 0, 0.9, [], [], 0x8AAC71),
 ("culture_saka", "Saka", 0, 0.9, [], [], 0xAC7B6A),
 ("culture_syrian", "Syrian", 0, 0.9, [], [], 0x670B96),
 ("culture_egyptian", "Egyptian", 0, 0.9, [], [], 0xFFFF00),
 ("culture_greek", "Greek", 0, 0.9, [], [], 0x5260CC),
+("culture_south_semitic", "Southern Semitic", 0, 0.9, [], [], 0x2E6B4F),
+("culture_cushitic", "Cushitic", 0, 0.9, [], [], 0x8C6A3F),
 
 ("player_faction", "Player Faction", 0, 0.9, [], [], 0xED1C24),
 ("player_supporters_faction", "Player's Supporters", 0, 0.9, [("furor_teutonicus", -0.15), ("egypt", -0.15), ("roman_rebells", -0.9), ("picton", -0.20), ("player_faction", 1.00), ("outlaws", -0.15), ("deserters", -0.15), ("judean_rebels", -0.15), ("forest_bandits", -0.15), ("illyrian_bandits", -0.15), ("arabian_bandits", -0.15), ("autololes", -0.30)], [], 0xED1C24), #changed name so that can tell difference if shows up on map

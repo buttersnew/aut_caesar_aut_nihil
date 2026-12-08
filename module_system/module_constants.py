@@ -3911,6 +3911,24 @@ troop_tree_pages = [
     "trp_gaetulian_archer", "trp_gaetulian_noble_spearman", "trp_gaetulian_noble_cav",
     "trp_gaetulian_skirmisher_cav",
 ]),
+(0, "@Arabs", 0, [
+    "trp_arab_standard_bearer", "trp_arab_hornman", "trp_arab_archer", "trp_arab_slinger",
+    "trp_arab_bedouin_spearman", "trp_arab_levy_spearman", "trp_arab_peltast", "trp_arab_heavy_infantry",
+    "trp_arab_camel_rider", "trp_arab_skirmisher_cavalry",
+]),
+(0, "@South Arabians and Axumites", 0, [
+    "trp_south_semitic_standard_bearer", "trp_south_semitic_hornman", "trp_south_semitic_skirmisher",
+    "trp_south_semitic_slinger", "trp_south_semitic_medium_bowman", "trp_south_semitic_levy_axeman",
+    "trp_south_semitic_heavy_spearman", "trp_south_semitic_camel_archer", "trp_south_semitic_skirmisher_cavalry",
+    "trp_south_semitic_noble_cavalry",
+]),
+(0, "@Meroites", 0, [
+    "trp_nubian_standard_bearer", "trp_nubian_hornman", "trp_nubian_archer", "trp_nubian_skirmisher",
+    "trp_nubian_spearman", "trp_nubian_maceman", "trp_nubian_swordman", "trp_nubian_royal_guard",
+]),
+(0, "@Blemmyes", 0, [
+    "trp_blemmey_skirmisher_cavalry", "trp_blemmey_spearman", "trp_blemmey_clubman",
+]),
 (0, "@Roman Auxilia", 0, [
     "trp_aux_archer_praetoriana", "trp_aux_archer", "trp_aux_cav_ituraeorum", "trp_aux_inf",
     "trp_aux_archer_sryrorum", "trp_aux_inf_petreorum", "trp_aux_archer_thracum", "trp_aux_cav_gallorum",

@@ -254,14 +254,14 @@ party_templates = [
     [(trp_judean_light_spearman, 25, 25), (trp_judean_light_clubman, 25, 25), (trp_judean_slinger, 15, 15), (trp_judean_archer, 10, 10),]),
 ("culture_9_town_watch", "Bosporan Townwatch", 0, 0, fac_commoners, 0,
     [(trp_sarmatian_archers, 15, 15), (trp_bosporan_light_spearman, 45, 45), (trp_bosporan_archer, 15, 15)]),
-("culture_10_town_watch", "Arabian Townwatch", 0, 0, fac_commoners, 0,
-    [(trp_arab_noble_cav, 20, 20), (trp_desert_bandit, 45, 45)]),
+("culture_10_town_watch", "Arab Townwatch", 0, 0, fac_commoners, 0,
+    [(trp_arab_heavy_infantry, 20, 20), (trp_arab_archer_exp, 20, 20), (trp_arab_levy_spearman_exp, 25, 25)]),
 ("culture_11_town_watch", "Berber Townwatch", 0, 0, fac_commoners, 0,
     [(trp_gaetuli_noble_horseman_merc, 20, 20), (trp_gaetuli_horseman_merc, 45, 45)]),
 ("culture_12_town_watch", "Garamantian Townwatch", 0, 0, fac_commoners, 0,
     [(trp_garamantian_noble_horseman_merc, 20, 20), (trp_garamantian_horseman_merc, 45, 45)]),
-("culture_13_town_watch", "Nubian Townwatch", 0, 0, fac_commoners, 0,
-    [(trp_meroe_archers, 20, 20), (trp_meroe_infantry, 45, 45)]),
+("culture_13_town_watch", "Meroitic Townwatch", 0, 0, fac_commoners, 0,
+    [(trp_nubian_archer_exp, 20, 20), (trp_nubian_spearman_exp, 30, 30), (trp_nubian_swordman, 15, 15)]),
 ("culture_14_town_watch", "Saka Townwatch", 0, 0, fac_commoners, 0,
     [(trp_saka_heavy_cavalry, 20, 20), (trp_saka_horse_archer, 45, 45)]),
 
@@ -273,6 +273,12 @@ party_templates = [
 
 ("culture_17_town_watch", "Greek Townwatch", 0, 0, fac_commoners, 0,
     [(trp_aux_vigiles_centurio, 2, 2), (trp_vigilia, 40, 40), (trp_aux_archer, 25, 25), (trp_aux_inf, 5, 5), (trp_ballistarii, 5, 5)]),
+
+("culture_18_town_watch", "South Arabian Townwatch", 0, 0, fac_commoners, 0,
+    [(trp_south_semitic_heavy_spearman, 20, 20), (trp_south_semitic_medium_bowman_exp, 20, 20), (trp_south_semitic_levy_axeman_exp, 25, 25)]),
+
+("culture_19_town_watch", "Blemmyan Townwatch", 0, 0, fac_commoners, 0,
+    [(trp_blemmey_spearman_exp, 40, 40), (trp_blemmey_clubman_exp, 25, 25)]),
 
 #special for batavans
 ("culture_4_1_town_watch", "Batavan Townwatch", 0, 0, fac_commoners, 0,
@@ -383,6 +389,34 @@ party_templates = [
     [(trp_garamantian_noble_spearman, 35, 35), (trp_garamantian_archer, 20, 20), (trp_garamantian_skirmisher_cav, 20, 20), (trp_garamantian_standard_bearer, 1, 1), (trp_garamantian_hornman, 1, 1)]),
 ("kingdom_11_reinforcements_c", "Garamantian Guard", 0, 0, fac_commoners, 0,
     [(trp_garamantian_noble_cav, 25, 25), (trp_garamantian_skirmisher_cav, 35, 35)]),
+
+("kingdom_12_reinforcements_a", "Arab Levies", 0, 0, fac_commoners, 0,
+    [(trp_arab_bedouin_spearman, 25, 25), (trp_arab_levy_spearman, 20, 20), (trp_arab_archer, 15, 15), (trp_arab_slinger, 10, 10), (trp_arab_standard_bearer, 1, 1), (trp_arab_hornman, 1, 1)]),
+("kingdom_12_reinforcements_b", "Arab Retinue", 0, 0, fac_commoners, 0,
+    [(trp_arab_peltast, 25, 25), (trp_arab_heavy_infantry, 15, 15), (trp_arab_archer, 15, 15), (trp_arab_camel_rider, 15, 15), (trp_arab_standard_bearer, 1, 1), (trp_arab_hornman, 1, 1)]),
+("kingdom_12_reinforcements_c", "Arab Guard", 0, 0, fac_commoners, 0,
+    [(trp_arab_heavy_infantry, 20, 20), (trp_arab_camel_rider, 20, 20), (trp_arab_skirmisher_cavalry, 25, 25)]),
+
+("kingdom_13_reinforcements_a", "South Arabian Levies", 0, 0, fac_commoners, 0,
+    [(trp_south_semitic_skirmisher, 20, 20), (trp_south_semitic_slinger, 15, 15), (trp_south_semitic_levy_axeman, 25, 25), (trp_south_semitic_medium_bowman, 15, 15), (trp_south_semitic_standard_bearer, 1, 1), (trp_south_semitic_hornman, 1, 1)]),
+("kingdom_13_reinforcements_b", "South Arabian Retinue", 0, 0, fac_commoners, 0,
+    [(trp_south_semitic_heavy_spearman, 25, 25), (trp_south_semitic_medium_bowman, 20, 20), (trp_south_semitic_camel_archer, 15, 15), (trp_south_semitic_skirmisher_cavalry, 10, 10), (trp_south_semitic_standard_bearer, 1, 1), (trp_south_semitic_hornman, 1, 1)]),
+("kingdom_13_reinforcements_c", "South Arabian Guard", 0, 0, fac_commoners, 0,
+    [(trp_south_semitic_noble_cavalry, 20, 20), (trp_south_semitic_heavy_spearman, 20, 20), (trp_south_semitic_skirmisher_cavalry, 20, 20)]),
+
+("kingdom_14_reinforcements_a", "Meroitic Levies", 0, 0, fac_commoners, 0,
+    [(trp_nubian_skirmisher, 20, 20), (trp_nubian_spearman, 25, 25), (trp_nubian_maceman, 15, 15), (trp_nubian_archer, 20, 20), (trp_nubian_standard_bearer, 1, 1), (trp_nubian_hornman, 1, 1)]),
+("kingdom_14_reinforcements_b", "Meroitic Retinue", 0, 0, fac_commoners, 0,
+    [(trp_nubian_swordman, 25, 25), (trp_nubian_spearman, 20, 20), (trp_nubian_archer, 25, 25), (trp_nubian_standard_bearer, 1, 1), (trp_nubian_hornman, 1, 1)]),
+("kingdom_14_reinforcements_c", "Meroitic Royal Guard", 0, 0, fac_commoners, 0,
+    [(trp_nubian_royal_guard, 25, 25), (trp_nubian_swordman, 20, 20), (trp_nubian_archer_exp, 20, 20)]),
+
+("kingdom_15_reinforcements_a", "Blemmyan Warband", 0, 0, fac_commoners, 0,
+    [(trp_blemmey_spearman, 35, 35), (trp_blemmey_clubman, 20, 20), (trp_blemmey_skirmisher_cavalry, 10, 10)]),
+("kingdom_15_reinforcements_b", "Blemmyan Raiders", 0, 0, fac_commoners, 0,
+    [(trp_blemmey_spearman_exp, 25, 25), (trp_blemmey_clubman_exp, 15, 15), (trp_blemmey_skirmisher_cavalry, 25, 25)]),
+("kingdom_15_reinforcements_c", "Blemmyan Chief's Retinue", 0, 0, fac_commoners, 0,
+    [(trp_blemmey_skirmisher_cavalry_exp, 30, 30), (trp_blemmey_clubman_vet, 15, 15), (trp_blemmey_spearman_vet, 15, 15)]),
 
 ("steppe_bandit_lair", "Alan Camp", icon_map_bandit_lair|carries_goods(20)|pf_is_static|pf_hide_defenders, 0, fac_alans, bandit_personality, [(trp_alannic_raider, 30, 90)]),
 ("taiga_bandit_lair", "Illyrian Lair", icon_map_bandit_lair|carries_goods(20)|pf_is_static|pf_hide_defenders, 0, fac_illyrian_bandits, bandit_personality, [(trp_illyrian_rebell, 30, 90)]),
