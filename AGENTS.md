@@ -32,6 +32,7 @@ Load the matching skill before starting the task.
 | `ancient-linguist` | Names and titles in 1st century AD languages |
 | `mod-website` | The website and its deployment |
 | `historical-image-prompts` | Historically accurate image generation prompts |
+| `bug-triage` | Reading and sorting player bug reports: crashes, scenes, bugged features, balance, not-a-bug |
 | `changelog` | Player-facing changelogs, `docs/changelog/`, and GitHub release notes |
 
 Each skill is at `.claude/skills/<name>/SKILL.md`.
