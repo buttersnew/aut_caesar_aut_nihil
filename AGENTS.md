@@ -111,6 +111,17 @@ python compile.py tag nested_loops
 - Do not run `compile.bat`: it is an interactive wrapper that loops forever.
 - Do not use `build_module.bat`: it is deprecated.
 
+## Binary Assets (Textures, BRF, Scenes, Sounds, Music)
+**The export folder is the source of truth for binary assets**, not the repository. It is the module folder that `module_system/compile_config.ini` selects for the current branch (`main` → the release module, every other branch → the `dev` module), where the user playtests and edits with OpenBRF and the in-game editors; the game only recognizes resources correctly there. `Aut_Caesar_Aut_Nihil/` in the repository follows it.
+
+Covered: `Textures/`, `Resource/` (`.brf`), `SceneObj/` (`.sco`), `Music/`, `Sounds/`, and `.brf` files in the module root. Shaders (`.fx`), `Data/` and the exported `.txt` files come from the repository and the compiler.
+
+- Create or change binary assets **in the export folder** (e.g. run the `warband-brf` tool on the export folder's BRF, put new `.dds` files into its `Textures/`), never only in the repository.
+- Then copy them into the repository: `python aux_functions/sync_assets.py pull`. Check with `python aux_functions/sync_assets.py status` (exit code 0 = in sync).
+- Before changing an asset, run `status`. If the repository has files or newer changes the export folder lacks, ask the user before overwriting anything.
+- Never delete files in the export folder; `pull --delete` removes repository files only when the user removed them in the export folder on purpose.
+- The compiler's `sync` mirrors the export folder to the Steam installation and deletes files that exist only there, so assets must live in the export folder.
+
 ## Shader Rules
 Shaders are in `Aut_Caesar_Aut_Nihil/`.
 

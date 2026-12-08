@@ -78,7 +78,7 @@ Other complete town sets can be reused per center (e.g. `town_7`, `town_26`, `to
 
 **New scenes:**
 - Entry in `module_scenes.py`: outdoor scenes `sf_generate` with a terrain code and an `outer_terrain_*` mesh; indoor scenes `sf_indoors` with an interior mesh and its `bo_` collision mesh. Copy an existing family's entries and rename them.
-- Each needs `Aut_Caesar_Aut_Nihil/SceneObj/scn_<id>.sco` (entry points, props, AI mesh), made in the in-game scene editor, or copied from an existing scene with the same terrain code as a starting point. Without it the scene is bare terrain with no entry points.
+- Each needs `SceneObj/scn_<id>.sco` in the export module folder (the source of truth for binary assets, see `AGENTS.md`; copy it into the repository with `python aux_functions/sync_assets.py pull`) (entry points, props, AI mesh), made in the in-game scene editor, or copied from an existing scene with the same terrain code as a starting point. Without it the scene is bare terrain with no entry points.
 - Order: village random ranges are index ranges between two scene ids; never insert inside one. A village counts as unassigned if its scene is before `scn_training_ground_ranged_melee_5`, so village scenes must come after it. Add new scenes next to their culture family or at the end.
 
 ## 5. Map icons

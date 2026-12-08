@@ -32,6 +32,9 @@ Run from the repository root; the script path is `.claude/skills/warband-brf/scr
 
 Every writing command accepts `--dry-run`. Before writing, the tool checks that the file re-encodes byte for byte; afterwards it re-reads the result. It refuses files with mesh, body or skeleton chunks.
 
+## Which module folder
+Edit the BRFs and textures of the module folder the game loads, not a copy. In this repository that is the **export folder** (see "Binary Assets" in `AGENTS.md`): check `python aux_functions/sync_assets.py status` first, work on the export folder's `Resource/` and `Textures/`, then copy the result into the repository with `python aux_functions/sync_assets.py pull`. `<module>` below means that folder.
+
 ## Workflow: add a texture and material
 1. Find a comparable existing resource: `find <similar name> --dir <module>/Resource`. Note its BRF files, texture flags, shader and material flags.
 2. Put the `.dds` files into `<module>/Textures/` (same format and size as the comparable one). Never overwrite an existing file without asking.
@@ -40,7 +43,7 @@ Every writing command accepts `--dry-run`. Before writing, the tool checks that 
 5. `add-material` into the BRF that holds the comparable material, with `--like`; the diffuse texture defaults to the material name.
 6. Check with `show`. If the material is used by a mesh, the mesh must be made in OpenBRF.
 7. Point the module system at the new material or mesh only when the texture is final, otherwise the game shows the placeholder image.
-8. Tell the user which BRF files changed. They are binary, so the git diff is not readable; list the added entries in the commit message.
+8. Copy the changed files into the repository (`sync_assets.py pull`) and tell the user which BRF files changed. They are binary, so the git diff is not readable; list the added entries in the commit message.
 
 ## Rules
 - Do not edit BRFs of the base game (`CommonRes`, the game's `Data`), only the module's.
