@@ -40,6 +40,8 @@
 
 `faction_inventory.py --check` compares the counts. Fix shortages before adding centers (`pitfalls.md`).
 
+**Clothing:** many of these troops are defined with boots only or no items. `initialize_npc_items` (`module_scripts.py`, game start) dresses them by center culture: town NPCs, village elders and castle slave traders. A culture without a male and a female branch in `add_item_depending_on_culture` leaves them nude.
+
 ## 3. Game start (`module_scripts_hardcoded.py`, script `game_start`)
 Order inside `game_start`: village binding → government/province → ownership → culture from owner → per-center culture overrides → governors → king's seat → homes → `assign_lords_to_empty_centers` → treaties → `game_set_scenes_for_towns`.
 - **Village binding:** `(call_script, "script_give_village_to_center", "p_village_X", "p_town_Y")` (or a castle). An unbound village stays neutral and gets no culture.
