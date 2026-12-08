@@ -59,3 +59,11 @@ For cultures with no surviving written records (Dacians, Sarmatians, early Germa
   - Iranian, Saka, Dacian/Thracian, Egyptian, Libyco-Berber, and others: attested single names or compounds and theophoric names built from attested elements.
 - Give the meaning where it is known.
 - Do not reuse the name of a famous historical figure or of an existing character unless that person is meant (for companions, check docs/companions.md).
+
+7. Sources
+Whenever a name, title or unit term is researched, document its source in `docs/sources.md` (create the file if it does not exist). Add the entry in the same change that puts the name into the mod.
+- One row per name in a table under a heading per culture or faction: name as used in the mod, where it is used (troop or entry id), status (`attested` or `reconstructed`), source, and a short note.
+- Attested: cite the concrete source, e.g. an ancient author with work and passage (Periplus Maris Erythraei 23), an inscription or coin with its corpus number (RES 3945, CIS II 354), or a modern reference work with author, title, year and page. Add a URL if you used one.
+- Reconstructed: name the attested elements or pattern the name is built from and their source.
+- Only cite what you actually checked. If a name comes from memory and was not verified against a source, write `unverified` in the source column instead of inventing a citation.
+- Check `docs/sources.md` first; do not add a second row for a name that is already documented.
