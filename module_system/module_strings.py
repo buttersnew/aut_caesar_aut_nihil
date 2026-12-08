@@ -9278,33 +9278,8 @@ strings = [
     +"These alliances posed such a severe military threat to the settled agricultural plains that they eventually forced the Romans to construct heavy defensive "
     +"walls around Volubilis to protect the city from being sacked."
 ),
-("minor_faction_description_nabataea",
-    "The Nabataeans were an ancient Arab people who inhabited northern Arabia and the southern Levant. They emerged as a distinct civilization between the 4th and 2nd centuries BCE, "
-    +"with their kingdom centered around a trading network that brought them wealth and influence. Despite being annexed into the Roman Empire in 106 CE, their unique culture, known for "
-    +"finely potted painted ceramics, left a lasting mark on the Greco-Roman world. "
-    +"^^The Nabataeans were initially allies of the Hasmoneans in their struggles against the Seleucid monarchs and then became rivals of the Judean dynasty. Their kingdom extended over fertile "
-    +"areas east of the Jordan River. The Roman military had difficulties in campaigns against them, but eventually, Emperor Trajan conquered Petra, converting the Nabataean client state into the "
-    +"Roman province of Arabia Petraea. "
-    +"^^The culture of the Nabataeans is reflected in inscriptions and graffiti that demonstrate widespread literacy. However, little Nabataean literature has survived. They were known for their "
-    +"trade routes and the secrecy surrounding the origins of their goods. They engaged in profitable trades in frankincense, myrrh, and spices, as well as bitumen from the Dead Sea. "
-    +"^^Agriculturally, the Nabataeans used innovative techniques in their arid desert environment. They created funnel-like structures around single fruit trees to collect and retain rainwater, "
-    +"using the loess soil to their advantage. Runoff rainwater management played a crucial role in their agricultural systems, increasing water collection from a larger area. "
-),
-("minor_faction_description_kush",
-    "The Kingdom of Kush, located in Nubia (modern northern Sudan and southern Egypt) emerged as a dominant force between 2450 and 1450 BC, "
-    +"controlling a vast area along the Nile Valley. Although it had cultural affinities with Egypt, including the veneration of Amun, Kush had its distinct culture, language, and ethnicity. "
-    +"^^In the 8th century BC, King Kashta of Kush peacefully became the King of Upper Egypt, followed by his successor Piye's conquest of Lower Egypt, establishing the Kushite-ruled Twenty-fifth Dynasty. "
-    +"The Kushite monarchs ruled Egypt for over a century until being expelled by the Assyrians in the mid-seventh century BC. After severing ties with Egypt, the Kushite capital moved to Meroe. "
-    +"^^During its history, northern Nubia was invaded and annexed by Egypt, but the Kushites reasserted control. The Kingdom of Kush persisted as a regional power "
-    +"until the fourth century AD when it weakened, disintegrated, and eventually succumbed to invasions by the Noba people, leading to the dissolution of the kingdom into the polities of Nobatia, Makuria, and Alodia. "
-    +"^^Despite being overshadowed by Egypt, Kush was an advanced civilization with its own language and script, a complex economy based on trade and industry, advanced archery, and a society with high levels of female participation. "
-    +"^^Kush is the native name for the Kingdom, and it's been connected to the biblical character Cush. In Greek sources, it was known as Kous. "
-    +"^^The Kingdom of Kush faced conflicts with Roman Egypt, including a revolt and subsequent peace negotiations that resulted in expanded trade. However, over time, "
-    +"the Kingdom of Kush began to weaken and disintegrate, partly due to conflicts and internal rebellion. "
-    +"^^Kushite military strategies included the use of siege towers, archers, and slingers. They favored powerful bows, both one-piece and composite, with arrows that were often poisoned-tipped. "
-    +"Elephants were used in warfare at times. Kushite architecture included tomb monuments, pyramids, temples, and vaults. The Kushite pyramids were smaller and steeper than those in northern Egypt. "
-    +"They also contributed to road construction and infrastructure development in their territories. "
-),
+("minor_faction_description_gerrha", "Gerrha is a rich trading city on the Persian Gulf coast of eastern Arabia. Its merchants carry frankincense and myrrh from Arabia Felix across the desert, and pearls, spices and fine cloth from India and Babylonia up the Euphrates. Greek writers call the Gerrhaeans the wealthiest of all Arabs, living in houses decked with gold and ivory, and the Seleucid king Antiochus once accepted silver, frankincense and myrrh from them instead of conquering the city.^^The city is ruled by kings who strike their own coins with Aramaic legends in the name of Abiel. Gerrha keeps good relations with the Parthian court and the harbour of Charax at the mouth of the Tigris, but the Bedouin tribes of the interior are a constant threat to its caravans."),
+("minor_faction_description_blemmyes", "The Blemmyes are Cushitic herdsmen of the rugged hills between the Nile and the Red Sea. They live from their herds of camels, goats and cattle, from the gold and emerald mines of the Eastern Desert and from raiding. Their chiefs are called phylarchs by the Greeks, and their highest leader basiliskos, the little king.^^From their stronghold Erkwoti in the Red Sea hills they raid the caravans that travel between the Nile and the Red Sea harbours, and the frontier lands of Roman Egypt and of the Meroitic kingdom of Medawi. Neither Roman cohorts nor Meroitic archers have been able to follow them into the mountains."),
 ("minor_faction_description_irish",
     "The Eblani or Eblanii were an ancient Irish people mentioned in Ptolemy's Geography. They inhabited an area on the east coast of Ireland, north of County Dublin."
     +"Ptolemy also noted a town called Eblana situated between the estuaries of the rivers Buvinda and Oboca. There's speculation about their tribal name possibly surviving in the toponym "
@@ -9343,6 +9318,7 @@ strings = [
     "The Dahae were a tribal confederation who lived in the steppes of Central Asia. The name 'Dahae' is derived from Saka language name meaning 'man'."
     +" Dahae warriors participated in the battle of Gaugamela on side of Persia. "
 ),
+("minor_faction_description_ma_in", "Ma'in was once a great kingdom of the incense road. Its merchants, the Minaeans, ran trading posts from Dedan in the Hejaz to Gaza and Egypt, and Greek and Roman writers still call frankincense the Minaean incense. Since the rise of Saba and Himyar the Minaean kings rule little more than the walled towns of the Jawf around Qarnaw.^^The rulers of Qarnaw keep their independence with hired guards and Bedouin allies who serve them on camelback. They trust no one in Himyar, which would gladly add the old Minaean towns to its lands."),
 
 
 ("faction_taxes_govern", "Land taxes"),

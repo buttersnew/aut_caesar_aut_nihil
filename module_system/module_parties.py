@@ -552,6 +552,9 @@ parties = [
 ("egyptian_spawn", "Aegyptus", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (50.39, -105.93), []),
 ("saka_spawn", "Chorasmia", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (255, 81), []),
 ("black_sea_pirates_spawn_1", "Mare Euxinum", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (44.785, 75.912), []),
+("blemmyes_spawn", "Eastern Desert", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (105.940, -148.531), []),
+("gerrha_spawn", "Arabia Deserta", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (183.035, -50.035), []),
+("ma_in_spawn", "Jawf", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (232.182, -147.826), []),
 
 ("spawn_points_end", "{!}last spawn point", pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners, 0, ai_bhvr_hold, 0, (0, 0), []),
 
@@ -647,13 +650,14 @@ parties = [
 
 ("baquates_town_1", "Tocolisda", icon_gaetulian_town|pf_town, no_menu, pt_none, fac_baquates, 0, ai_bhvr_hold, 0, (-263.881, -67.552), []),
 ("nasamones_town_1", "Samah", icon_desert_fortress|pf_town, no_menu, pt_none, fac_nasamones, 0, ai_bhvr_hold, 0, (-55.993, -123.971), []),
-("arabian_town_1", "Hegra", icon_arab_town|pf_town, no_menu, pt_none, fac_nabataea, 0, ai_bhvr_hold, 0, (138.4, -115.81), []),
-("nubian_town_1", "Meroe", icon_nubian_town|pf_town, no_menu, pt_none, fac_kush, 0, ai_bhvr_hold, 0, (101.97, -187.42), []),
+("gerrha_town_1", "Gerrha", icon_arab_town|pf_town, no_menu, pt_none, fac_gerrha, 0, ai_bhvr_hold, 0, (216.547, -65.658), []),
+("blemmyes_town_1", "Erkwoti", icon_desert_fortress|pf_town, no_menu, pt_none, fac_blemmyes, 0, ai_bhvr_hold, 0, (138.289, -174.230), []),
 ("irish_town_1", "Dun Ailinne", icon_village_barbarian|pf_town, no_menu, pt_none, fac_irish, 0, ai_bhvr_hold, 0, (-252.73, 151.97), []),
 ("danish_town_1", "Alabu", icon_village_barbarian|pf_town, no_menu, pt_none, fac_danish, 0, ai_bhvr_hold, 0, (-144.94, 165.81), []),
 ("slavic_town_1", "Gelonos", icon_village_barbarian|pf_town, no_menu, pt_none, fac_slavic, 0, ai_bhvr_hold, 0, (-41.11, 145.88), []),
 ("georgian_town_1", "Seraca", icon_village_barbarian|pf_town, no_menu, pt_none, fac_georgians, 0, ai_bhvr_hold, 0, (124.38, 80.7), []),
 ("dahae_town_1", "Kath", icon_horde_camp|pf_town, no_menu, pt_none, fac_dahae, 0, ai_bhvr_hold, 0, (233, 87), []),
+("ma_in_town_1", "Qarnaw", icon_arab_town|pf_town, no_menu, pt_none, fac_ma_in, 0, ai_bhvr_hold, 0, (239.358, -157.101), []),
 
 ("hanging_gardens", "Hanging Gardens of Babylon", icon_sartemis_icon|pf_village, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (164.16, -24.18), [], 90),
 

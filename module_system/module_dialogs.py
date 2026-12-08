@@ -77619,8 +77619,9 @@ I will need 500 denarii.", "bardo_sing2", []],
     (this_or_next|eq, ":bandit_type", "pt_nasamones_bandit_lair"),
     (this_or_next|eq, ":bandit_type", "pt_baquates_bandit_lair"),
     (this_or_next|eq, ":bandit_type", "pt_autololes_bandit_lair"),
-    (this_or_next|eq, ":bandit_type", "pt_nabatean_lair"),
-    (eq, ":bandit_type", "pt_nubian_lair"),
+    (this_or_next|eq, ":bandit_type", "pt_gerrhaean_lair"),
+    (this_or_next|eq, ":bandit_type", "pt_ma_in_lair"),
+    (eq, ":bandit_type", "pt_blemmyan_lair"),
 ],
 "They usually build their villages next to springs. This gives them a supply of water. The best way to discover their location would be to find a group of their warriors who appear to be heading back to their base to resupply, and follow them.", "merchant_quest_track_bandit_lair_choice",
 []],
@@ -82958,24 +82959,24 @@ I will need 500 denarii.", "bardo_sing2", []],
 "battle_reason_stated", [
 ]],
 
-[party_tpl|pt_nabatean, "start", [
-    (eq, "$g_encountered_party_template", "pt_nabatean"), #to fix bug in dialog
+[party_tpl|pt_gerrhaean, "start", [
+    (eq, "$g_encountered_party_template", "pt_gerrhaean"), #to fix bug in dialog
     (eq, "$talk_context", tc_party_encounter),
     (encountered_party_is_attacker)
 ], "We will see us on the battlefield.",
 "battle_reason_stated", [
 ]],
 
-[party_tpl|pt_nubian, "start", [
-    (eq, "$g_encountered_party_template", "pt_nubian"), #to fix bug in dialog
+[party_tpl|pt_blemmyan, "start", [
+    (eq, "$g_encountered_party_template", "pt_blemmyan"), #to fix bug in dialog
     (eq, "$talk_context", tc_party_encounter),
     (encountered_party_is_attacker)
 ], "Die scum!",
 "battle_reason_stated", [
 ]],
 
-[party_tpl|pt_nabatean, "start", [
-    (eq, "$g_encountered_party_template", "pt_nabatean"), #to fix bug in dialog
+[party_tpl|pt_gerrhaean, "start", [
+    (eq, "$g_encountered_party_template", "pt_gerrhaean"), #to fix bug in dialog
     (store_relation, ":bandit_relation", "fac_player_faction", "$g_encountered_party_faction"),
     (lt, ":bandit_relation", 0),
 ], "You again! Get him lads.",
@@ -83004,8 +83005,8 @@ I will need 500 denarii.", "bardo_sing2", []],
 ], "Die you scum!",
 "battle_reason_stated", []],
 
-[party_tpl|pt_nubian, "start", [
-    (eq, "$g_encountered_party_template", "pt_nubian"), #to fix bug in dialog
+[party_tpl|pt_blemmyan, "start", [
+    (eq, "$g_encountered_party_template", "pt_blemmyan"), #to fix bug in dialog
     (store_relation, ":bandit_relation", "fac_player_faction", "$g_encountered_party_faction"),
     (lt, ":bandit_relation", 0),
 ], "Die scum!",
@@ -83026,14 +83027,34 @@ I will need 500 denarii.", "bardo_sing2", []],
 ], "Welcome stranger. We are the Gaetulian people. How can I help you?",
 "garamanten_talk", []],
 
-[party_tpl|pt_nabatean, "start", [
-    (eq, "$g_encountered_party_template", "pt_nabatean"), #to fix bug in dialog
-], "Welcome stranger. We are the Nabatean people. How can I help you?",
+[party_tpl|pt_gerrhaean, "start", [
+    (eq, "$g_encountered_party_template", "pt_gerrhaean"), #to fix bug in dialog
+], "Welcome stranger. We are men of Gerrha. How can I help you?",
 "garamanten_talk", []],
 
-[party_tpl|pt_nubian, "start", [
-    (eq, "$g_encountered_party_template", "pt_nubian"), #to fix bug in dialog
-], "Welcome stranger. We are the Kushite people. How can I help you?",
+[party_tpl|pt_blemmyan, "start", [
+    (eq, "$g_encountered_party_template", "pt_blemmyan"), #to fix bug in dialog
+], "Welcome stranger. We are the Blemmyes, lords of the mountains. What do you want?",
+"garamanten_talk", []],
+
+[party_tpl|pt_ma_in_raiders, "start", [
+    (eq, "$g_encountered_party_template", "pt_ma_in_raiders"), #to fix bug in dialog
+    (eq, "$talk_context", tc_party_encounter),
+    (encountered_party_is_attacker)
+], "Qarnaw has not forgotten you. To arms!",
+"battle_reason_stated", [
+]],
+
+[party_tpl|pt_ma_in_raiders, "start", [
+    (eq, "$g_encountered_party_template", "pt_ma_in_raiders"), #to fix bug in dialog
+    (store_relation, ":bandit_relation", "fac_player_faction", "$g_encountered_party_faction"),
+    (lt, ":bandit_relation", 0),
+], "You again! Cut them down.",
+"battle_reason_stated", []],
+
+[party_tpl|pt_ma_in_raiders, "start", [
+    (eq, "$g_encountered_party_template", "pt_ma_in_raiders"), #to fix bug in dialog
+], "Welcome stranger. We serve the king of Ma'in in Qarnaw. How can I help you?",
 "garamanten_talk", []],
 
 [anyone|plyr, "garamanten_talk", [
@@ -92873,15 +92894,6 @@ I will need 500 denarii.", "bardo_sing2", []],
 ]],
 
 
-[trp_nubian_king|plyr, "minor_fac_king", [
-], "My lady, I would like to profess myself your most ardent admirer.",
-"nubian_queen_talk", []],
-
-[trp_nubian_king, "nubian_queen_talk", [
-], "I have enough suitors annoying me, I don't need more. "+
-"Now better leave before I order my guards to capture you and throw you to the crocodiles!",
-"close_window", []],
-
 [anyone|plyr, "minor_fac_king", [
 ], "Do you have any tasks for me?",
 "minor_fac_king_ask_for_quest", []],
@@ -92978,13 +92990,13 @@ I will need 500 denarii.", "bardo_sing2", []],
     (options_get_combat_ai, ":difficulty"), #good 0, average 1, easy 2
     (store_sub, ":herd_size", 3, ":difficulty"), #3 if good, 2 if normal, 1 if average
     (try_begin),
-        (this_or_next|eq, "$current_town", "p_nubian_town_1"),
+        (this_or_next|eq, "$current_town", "p_blemmyes_town_1"),
         (this_or_next|eq, "$current_town", "p_baquates_town_1"),
         (eq, "$current_town", "p_nasamones_town_1"),
         (store_random_in_range, ":animal", "trp_elephant", "trp_wolf"),
         (quest_set_slot, "qst_elephant_hunt", slot_quest_target_faction, ":herd_size"),
     (else_try),
-        (eq, "$current_town", "p_arabian_town_1"),
+        (eq, "$current_town", "p_gerrha_town_1"),
         (store_random_in_range, ":animal", "trp_wild_cat", "trp_wolf"),
         (val_mul, ":herd_size", 3),
         (val_div, ":herd_size", 2),

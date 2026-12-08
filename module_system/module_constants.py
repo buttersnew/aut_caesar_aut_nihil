@@ -3915,12 +3915,14 @@ troop_tree_pages = [
     "trp_arab_standard_bearer", "trp_arab_hornman", "trp_arab_archer", "trp_arab_slinger",
     "trp_arab_bedouin_spearman", "trp_arab_levy_spearman", "trp_arab_peltast", "trp_arab_heavy_infantry",
     "trp_arab_camel_rider", "trp_arab_skirmisher_cavalry",
+    "trp_eastern_arab_bowman", "trp_eastern_arab_spearman", "trp_eastern_arab_rider", "trp_eastern_arab_noble_cav",
 ]),
 (0, "@South Arabians and Axumites", 0, [
     "trp_south_semitic_standard_bearer", "trp_south_semitic_hornman", "trp_south_semitic_skirmisher",
     "trp_south_semitic_slinger", "trp_south_semitic_medium_bowman", "trp_south_semitic_levy_axeman",
     "trp_south_semitic_heavy_spearman", "trp_south_semitic_camel_archer", "trp_south_semitic_skirmisher_cavalry",
     "trp_south_semitic_noble_cavalry",
+    "trp_main_mercenary", "trp_main_bedouin_aux", "trp_main_camel_rider",
 ]),
 (0, "@Meroites", 0, [
     "trp_nubian_standard_bearer", "trp_nubian_hornman", "trp_nubian_archer", "trp_nubian_skirmisher",
@@ -4420,11 +4422,11 @@ cb3_normal = 2
 cb3_dull = 3
 
 #use trp_player_camp_chest_end to store minor faction raider parties and removing a loop over all parties
-s_nabatean_parties_begin = 1
-s_nabatean_parties_end = s_nabatean_parties_begin+5
-s_nubian_parties_begin = s_nabatean_parties_end
-s_nubian_parties_end = s_nubian_parties_begin+5
-s_gaetuli_parties_begin =  s_nubian_parties_end
+s_gerrhaean_parties_begin = 1
+s_gerrhaean_parties_end = s_gerrhaean_parties_begin+5
+s_blemmyan_parties_begin = s_gerrhaean_parties_end
+s_blemmyan_parties_end = s_blemmyan_parties_begin+5
+s_gaetuli_parties_begin =  s_blemmyan_parties_end
 s_gaetuli_parties_end =  s_gaetuli_parties_begin+5
 s_garamantes_parties_begin =  s_gaetuli_parties_end
 s_garamantes_parties_end   =  s_garamantes_parties_begin+5
@@ -4432,8 +4434,9 @@ s_rebell_parties_begin   =  s_garamantes_parties_end
 s_rebell_parties_end   =  s_rebell_parties_begin+30
 s_saka_parties_begin = s_rebell_parties_end
 s_saka_parties_end = s_saka_parties_begin+5
-
-p_port_centers_begin = s_saka_parties_end
+s_ma_in_parties_begin = s_saka_parties_end
+s_ma_in_parties_end = s_ma_in_parties_begin+5
+p_port_centers_begin = s_ma_in_parties_end
 p_port_centers_end = p_port_centers_begin + 50 # reserve 50
 
 

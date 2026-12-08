@@ -109,13 +109,14 @@ factions = [
 ##minor factions begin
 ("nasamones", "Nasamones", 0, 0.9, [("kingdom_29", -0.5), ("merchants", -0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0xDBDBDB),
 ("baquates", "Baquates", 0, 0.9, [("kingdom_28", -0.5), ("merchants", -0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0x599DBD),
-("nabataea", "Malkuta Nabatu", 0, 0.9, [("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0xC1460C),
-("kush", "Kusi", 0, 0.9, [("egypt", -0.10), ("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0xffff00),
+("gerrha", "Gerrha", 0, 0.9, [("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10), ("kingdom_31", -0.5),], [], 0x2E7D7A),
+("blemmyes", "Blemmyes", 0, 0.9, [("egypt", -0.10), ("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10), ("kingdom_7", -0.5), ("kingdom_30", -0.5),], [], 0x8C6A3F),
 ("irish", "Ebdani", 0, 0.9, [("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0x34ebbd),
 ("danish", "Heruli", 0, 0.9, [("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0x917bb6),
 ("slavic", "Geloni", 0, 0.9, [("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0xb6a551),
 ("georgians", "Diduroi", 0, 0.9, [("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0xA2E774),
 ("dahae", "Dahae", 0, 0.9, [("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10),], [], 0x639652),
+("ma_in", "Ma'in", 0, 0.9, [("merchants", 0.5), ("outlaws", -0.6), ("judean_rebels", -0.10), ("roman_rebells", -0.10), ("deserters", -0.10), ("kingdom_34", -0.5),], [], 0xC08A1E),
 
 ("minor_kingdoms_end", "Greek", 0, 0, [], []), #use this as greek culture dummy for items
 #minor factions end

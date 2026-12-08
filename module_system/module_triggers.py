@@ -479,7 +479,7 @@ triggers = [
 
         (try_for_parties, ":party"),
             # (gt, ":party", "p_spawn_points_end"),
-            (gt, ":party", "p_arabian_town_1"),
+            (gt, ":party", "p_gerrha_town_1"),
 
             (store_faction_of_party, ":faction", ":party"),
             (is_between, ":faction", kingdoms_begin, kingdoms_end),

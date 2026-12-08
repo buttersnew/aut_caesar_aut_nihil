@@ -2079,8 +2079,9 @@ scripts_hardcoded = [
 
     (party_template_set_slot, "pt_desert_bandits", slot_party_template_lair_type, "pt_desert_bandit_lair"),
     (party_template_set_slot, "pt_egyptian_rebels", slot_party_template_lair_type, "pt_egyptian_bandit_lair"),
-    (party_template_set_slot, "pt_nubian", slot_party_template_lair_type, "pt_nubian_lair"),
-    (party_template_set_slot, "pt_nabatean", slot_party_template_lair_type, "pt_nabatean_lair"),
+    (party_template_set_slot, "pt_blemmyan", slot_party_template_lair_type, "pt_blemmyan_lair"),
+    (party_template_set_slot, "pt_gerrhaean", slot_party_template_lair_type, "pt_gerrhaean_lair"),
+    (party_template_set_slot, "pt_ma_in_raiders", slot_party_template_lair_type, "pt_ma_in_lair"),
     (party_template_set_slot, "pt_nasamones", slot_party_template_lair_type, "pt_nasamones_bandit_lair"),
     (party_template_set_slot, "pt_baquates", slot_party_template_lair_type, "pt_baquates_bandit_lair"),
     (party_template_set_slot, "pt_autololes", slot_party_template_lair_type, "pt_autololes_bandit_lair"),
@@ -2093,11 +2094,12 @@ scripts_hardcoded = [
     (party_template_set_slot, "pt_sea_raiders", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_1"), # the coast
     (party_template_set_slot, "pt_black_sea_pirates", slot_party_template_lair_spawnpoint, "p_black_sea_pirates_spawn_1"), # the coast
     (party_template_set_slot, "pt_nasamones", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_23"), # africa
-    (party_template_set_slot, "pt_nubian", slot_party_template_lair_spawnpoint, "p_desert_bandit_spawn_point3"), # africa
+    (party_template_set_slot, "pt_blemmyan", slot_party_template_lair_spawnpoint, "p_blemmyes_spawn"), # eastern desert
     (party_template_set_slot, "pt_baquates", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_2"), # mauretania^
     (party_template_set_slot, "pt_autololes", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_24"), # mauretania
     (party_template_set_slot, "pt_desert_bandits", slot_party_template_lair_spawnpoint, "p_desert_bandit_spawn_point2"), #arabia
-    (party_template_set_slot, "pt_nabatean", slot_party_template_lair_spawnpoint, "p_mountain_bandit_spawn_point"), #nabatea
+    (party_template_set_slot, "pt_gerrhaean", slot_party_template_lair_spawnpoint, "p_gerrha_spawn"), #eastern arabia
+    (party_template_set_slot, "pt_ma_in_raiders", slot_party_template_lair_spawnpoint, "p_ma_in_spawn"), #jawf
     (party_template_set_slot, "pt_egyptian_rebels", slot_party_template_lair_spawnpoint, "p_egyptian_spawn"), #egypt
 
     (party_set_slot, "p_black_sea_pirates_spawn_1", slot_party_on_water, 1),

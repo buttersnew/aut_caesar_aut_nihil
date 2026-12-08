@@ -220,13 +220,14 @@ meshes = [
 #minor factions
 ("pic_arms_nasamones", 0, "pic_arms_nasamones", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_baquates", 0, "pic_arms_baquates", 0, 0, 0, 0, 0, 0, 1, 1, 1),
-("pic_arms_nabataea", 0, "pic_arms_nabataea", 0, 0, 0, 0, 0, 0, 1, 1, 1),
-("pic_arms_kush", 0, "pic_arms_kush", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_gerrha", 0, "pic_arms_gerrha", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_blemmyes", 0, "pic_arms_blemmeyes", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_irish", 0, "pic_arms_irish", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_danish", 0, "pic_arms_danish", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_slavic", 0, "pic_arms_slavic", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_georgians", 0, "pic_arms_georgians", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_arms_dahae", 0, "pic_arms_dahae", 0, 0, 0, 0, 0, 0, 1, 1, 1),
+("pic_arms_ma_in", 0, "pic_arms_ma_in", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 
 ("pic_library", 0, "pic_library", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 ("pic_governor_judgment", 0, "pic_governor_judgment", 0, 0, 0, 0, 0, 0, 1, 1, 1),
