@@ -865,7 +865,8 @@ cushitic_tunic = [
 itm_kilt_cushitic_1, itm_kilt_cushitic_2, itm_kilt_cushitic_3, itm_kilt_cushitic_4,
 itm_nubian_kilt, itm_nubian_kilt_2, itm_kilt_a, itm_kilt_b, itm_kilt_c, itm_kilt_d
 ]
-cushitic_light_armour = [itm_light_cushitic_armor_01_normal, itm_light_cushitic_armor_02_normal, itm_cushit_breastplate_1, itm_cushit_breastplate_2]
+cushitic_light_armour = [itm_light_cushitic_armor_01_normal, itm_light_cushitic_armor_02_normal]
+cushitic_breastplate = [itm_cushit_breastplate_1, itm_cushit_breastplate_2] #raided from traders, Romans and the Medawi
 cushitic_head = [itm_african_feather_band, itm_african_feather_band_2, itm_numidian_wig]
 cushitic_foot = [itm_caligea]
 cushitic_shield = [itm_hide_covered_round_shield, itm_african_round_shield, itm_african_round_shield_1, itm_african_round_shield_2]
@@ -2116,30 +2117,30 @@ troops = [
     [itm_camel, itm_throwing_spears]+cushitic_light_spears+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_18_warrior, wp(150), knows_level_18_warrior|knows_riding_6, nubian_man_face_younger_1, nubian_man_face_old_2],
 ["blemmey_skirmisher_cavalry_exp", "Prodromos (exp)", "Prodromoi (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_cushitic,
-    [itm_camel, itm_throwing_spears, itm_throwing_spears]+cushitic_light_spears+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    [itm_camel, itm_throwing_spears, itm_throwing_spears]+cushitic_light_spears+cushitic_tunic+cushitic_light_armour+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_23_warrior, wp(170), knows_level_23_warrior|knows_riding_8, nubian_man_face_younger_1, nubian_man_face_old_2],
 ["blemmey_skirmisher_cavalry_vet", "Prodromos (vet)", "Prodromoi (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_cushitic,
-    [itm_camel, itm_throwing_spears, itm_throwing_spears]+cushitic_light_spears+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    [itm_camel, itm_throwing_spears, itm_throwing_spears]+cushitic_light_spears+cushitic_clubs+cushitic_light_armour+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_26_warrior, wp(190), knows_level_26_warrior|knows_riding_10, nubian_man_face_younger_1, nubian_man_face_old_2],
 
 ["blemmey_spearman", "Lonchophoros", "Lonchophoroi", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
     [itm_throwing_spears]+cushitic_spears+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_18_warrior, wp(150), knows_level_18_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
 ["blemmey_spearman_exp", "Lonchophoros (exp)", "Lonchophoroi (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
-    [itm_throwing_spears]+cushitic_spears+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    [itm_throwing_spears]+cushitic_spears+cushitic_tunic+cushitic_light_armour+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_23_warrior, wp(170), knows_level_23_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
 ["blemmey_spearman_vet", "Lonchophoros (vet)", "Lonchophoroi (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
-    [itm_throwing_spears, itm_throwing_spears]+cushitic_spears+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    [itm_throwing_spears, itm_throwing_spears]+cushitic_spears+cushitic_clubs+cushitic_light_armour+cushitic_breastplate+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_26_warrior, wp(190), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
 
 ["blemmey_clubman", "Korynetes", "Korynetai", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
     []+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_20_warrior, wp(155), knows_level_20_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
 ["blemmey_clubman_exp", "Korynetes (exp)", "Korynetai (exp)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
-    [itm_throwing_spears]+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    [itm_throwing_spears]+cushitic_clubs+cushitic_tunic+cushitic_light_armour+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_23_warrior, wp(175), knows_level_23_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
 ["blemmey_clubman_vet", "Korynetes (vet)", "Korynetai (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_cushitic,
-    [itm_throwing_spears]+cushitic_clubs+cushitic_tunic+cushitic_shield+cushitic_foot+cushitic_head,
+    [itm_throwing_spears]+cushitic_clubs+cushitic_light_armour+cushitic_breastplate+cushitic_shield+cushitic_foot+cushitic_head,
     attrib_level_26_warrior, wp(195), knows_level_26_warrior, nubian_man_face_younger_1, nubian_man_face_old_2],
 
 
