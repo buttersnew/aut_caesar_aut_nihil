@@ -5,11 +5,9 @@ New kingdom `kingdom_N` (N = the next number, shown by the inventory). **R** = r
 Template: kingdoms 28 (Gaetuli) and 29 (Garamantes). Search `kingdom_29` / `trp_kingdom_29_lord` / `knight_29_` and add a matching entry after each hit.
 
 ## 0. Capacity (check first)
-`faction_inventory.py` prints `CAPACITY` lines. At HEAD the mod holds exactly 29 kingdoms:
-- Per-faction slot ranges in `module_constants.py` (`slot_faction_truce_days_with_factions_begin = 70`, provocation `100`, war damage `130`, sum advice `160`, neighbors `190`, then `slot_faction_has_nor_titles = 221`) hold 30 entries each: `player_supporters_faction` + `kingdom_1..29`. A 30th kingdom makes the ranges overlap silently.
-- Presentation `select_kingdom` loops `1, 30` (three places), so kingdom 30 cannot be chosen at start.
-
-To make room: move the five ranges to a free block (check every `slot_faction_*` number in `module_constants.py` first; the highest in use is about 277) with enough room for future kingdoms, for example 40 each. Keep them below 400, because `player_is_king` copies faction slots `0..400`, or raise that loop too. Raise the `select_kingdom` limits. Do this in its own commit; it breaks savegames.
+`faction_inventory.py` prints `CAPACITY` lines.
+- Per-faction diplomacy slot ranges in `module_constants.py` (truce `300`, provocation `400`, war damage `500`, sum advice `600`, neighbors `700..800`) are indexed by the **absolute faction id** (`slot = begin + faction`), so each must be wider than the whole faction list (100 each, room for 100 factions). `faction_slots_end` bounds the slot copy loops in `player_is_king` and the civil war merge.
+- Presentation `select_kingdom` loops `1, 50` (three places), so up to 49 kingdoms can be chosen at start.
 
 ## 1. `module_factions.py` (R ⚠)
 - Add `("kingdom_N", "<Name>", 0, 0.9, [<relations>], [], 0xRRGGBB),` directly before `("kingdoms_end", ...)`.

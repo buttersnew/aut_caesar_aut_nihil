@@ -348,15 +348,22 @@ def print_overview(m):
 def capacity_lines(m):
     """[(ok, text)] for per-faction slot ranges and the kingdom selection screen."""
     out = []
-    n = len(m.kingdoms) + 1  # player_supporters_faction + kingdoms
+    # The slot is begin + absolute faction id, so every range must be wider than the whole faction list.
+    n = len(m.factions)
     names = ["slot_faction_truce_days_with_factions_begin", "slot_faction_provocation_days_with_factions_begin",
              "slot_faction_war_damage_inflicted_on_factions_begin", "slot_faction_sum_advice_about_factions_begin",
-             "slot_faction_neighbors_begin", "slot_faction_has_nor_titles"]
+             "slot_faction_neighbors_begin", "slot_faction_neighbors_end"]
     vals = [const_int(m.c, x) for x in names]
     for a, b, va, vb in zip(names, names[1:], vals, vals[1:]):
         if va is None or vb is None:
             continue
-        out.append((n <= vb - va, f"{a}: {vb - va} slots for {n} factions (player supporters + kingdoms)"))
+        out.append((n <= vb - va, f"{a}: {vb - va} slots for {n} factions (indexed by absolute faction id)"))
+    others = sorted(v for k, v in m.c.items() if k.startswith("slot_faction_") and isinstance(v, int)
+                    and k not in names and k != "faction_slots_end")
+    if vals[0] is not None and vals[-1] is not None:
+        clash = [v for v in others if vals[0] <= v < vals[-1]]
+        out.append((not clash, f"diplomacy slot ranges {vals[0]}..{vals[-1]} overlap other faction slots: {clash}"
+                    if clash else f"diplomacy slot ranges {vals[0]}..{vals[-1]} overlap no other faction slot"))
     body = m.presentations.get("select_kingdom", [])
     limits = set()
     for _, _, line in body:

@@ -12,7 +12,7 @@ Run `faction_inventory.py --check --quiet` before a change and keep the output a
 `faction_inventory.py --check` covers the first four in part. The rest needs the in-game test list from `SKILL.md`.
 
 ## Capacity limits
-1. **29 kingdoms maximum.** Five per-faction slot ranges (truce, provocation, war damage, sum advice, neighbors) hold 30 factions including `player_supporters_faction`, and `select_kingdom` loops to 30. See `kingdom.md` section 0. The inventory prints `CAPACITY` lines.
+1. **100 factions / 49 kingdoms maximum.** Five per-faction slot ranges (truce, provocation, war damage, sum advice, neighbors) are indexed by absolute faction id and hold 100 each; `select_kingdom` loops to 50. See `kingdom.md` section 0. The inventory prints `CAPACITY` lines.
 
 ## Per-center troop blocks
 Every town needs one master craftsman, and every walled center one seneschal and one slave trader (town entries first, then castle entries). All three blocks are complete; keep them complete when adding centers (`centers-and-scenes.md` section 2). Slave markets can be built in towns and castles, and castles use the town menu, so a castle without a slave trader shows "The slave trader is sick...".

@@ -78119,7 +78119,7 @@ scripts = scripts_hardcoded + [
     (party_set_name, "p_main_party", "@Main party"),
 
     #copy all slots over to players faction
-    (try_for_range, ":slot", 0, 400),
+    (try_for_range, ":slot", 0, faction_slots_end),
         (faction_get_slot, reg0, ":faction_no", ":slot"),
         (faction_set_slot, "fac_player_supporters_faction", ":slot", reg0),
     (try_end),
@@ -85778,7 +85778,7 @@ scripts = scripts_hardcoded + [
         (faction_set_slot, ":winner_faction", slot_faction_state, sfs_inactive),
 
         #copy all faction relations over
-        (try_for_range, ":slot", 0, 400),
+        (try_for_range, ":slot", 0, faction_slots_end),
             (neq, ":slot", slot_faction_banner),
             (faction_get_slot, reg0, ":winner_faction", ":slot"),
             (faction_set_slot, "fac_kingdom_7", ":slot", reg0),

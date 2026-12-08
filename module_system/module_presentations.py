@@ -37755,7 +37755,7 @@ presentations = presentations_wse2 + [
         (presentation_set_duration, 999999),
         (set_fixed_point_multiplier, 1000),
 
-        (try_for_range, ":slot", 1, 30),
+        (try_for_range, ":slot", 1, 50),
             (troop_set_slot, "trp_temp_array_a", ":slot", -1),
             (troop_set_slot, "trp_temp_array_b", ":slot", -1),
         (try_end),
@@ -37983,7 +37983,7 @@ presentations = presentations_wse2 + [
 
         # (assign, ":slot", 0),
         (set_container_overlay, reg1), #start scroll
-        (try_for_range, ":slot", 1, 30),
+        (try_for_range, ":slot", 1, 50),
             (troop_get_slot, ":faction", "trp_temp_array_a", ":slot"),
             (gt, ":faction", -1),
             (try_begin),
@@ -38077,7 +38077,7 @@ presentations = presentations_wse2 + [
             (jump_to_menu, "mnu_start_game_0"),
             (presentation_set_duration, 0),
         (else_try),
-            (assign, ":end", 30),
+            (assign, ":end", 50),
             (try_for_range, ":slot", 1, ":end"),
                 (troop_slot_eq, "trp_temp_array_b", ":slot", ":button_pressed_id"),
                 (troop_get_slot, ":faction", "trp_temp_array_a", ":slot"),

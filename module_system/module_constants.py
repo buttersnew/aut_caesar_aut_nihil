@@ -238,11 +238,14 @@ slot_faction_tributary_of = 68
 slot_faction_parthian_expedition            = 69
 
 #diplomacy
-slot_faction_truce_days_with_factions_begin = 70 #we have 23 factions + player so at least 18
-slot_faction_provocation_days_with_factions_begin = 100
-slot_faction_war_damage_inflicted_on_factions_begin = 130
-slot_faction_sum_advice_about_factions_begin = 160
-slot_faction_neighbors_begin = 190
+#each range is indexed by the absolute faction id (slot = begin + faction), so it must be wider than the faction count
+slot_faction_truce_days_with_factions_begin = 300
+slot_faction_provocation_days_with_factions_begin = 400
+slot_faction_war_damage_inflicted_on_factions_begin = 500
+slot_faction_sum_advice_about_factions_begin = 600
+slot_faction_neighbors_begin = 700
+slot_faction_neighbors_end = 800
+faction_slots_end = slot_faction_neighbors_end #copy loops over all faction slots stop here
 ##diplomacy start+ end-points for the ranges for iteration and range checks
 slot_faction_truce_days_with_factions_end = slot_faction_provocation_days_with_factions_begin
 slot_faction_provocation_days_with_factions_end = slot_faction_war_damage_inflicted_on_factions_begin
