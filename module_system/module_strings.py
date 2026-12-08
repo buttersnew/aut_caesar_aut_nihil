@@ -8136,8 +8136,8 @@ strings = [
 ("pic_settlement_manor_eastern", "pic_settlement_manor_eastern"),
 ("pic_settlement_manor_nomadic", "pic_settlement_manor_nomadic"),
 ("pic_settlement_manor_african", "pic_settlement_manor_african"),
-("pic_settlement_manor_arabian", "pic_settlement_manor_eastern"), # placeholder until pic_settlement_manor_arabian exists
-("pic_settlement_manor_nubian", "pic_settlement_manor_african"), # placeholder until pic_settlement_manor_nubian exists
+("pic_settlement_manor_arabian", "pic_settlement_manor_arabian"),
+("pic_settlement_manor_nubian", "pic_settlement_manor_nubian"),
 
 ("pic_settlement_mill", "pic_settlement_mill"),
 ("pic_settlement_watchtower", "pic_settlement_watchtower"),
@@ -8149,8 +8149,8 @@ strings = [
 ("pic_settlement_school_celtic", "pic_settlement_school_celtic"),
 ("pic_settlement_school_nomadic", "pic_settlement_school_nomadic"),
 ("pic_settlement_school_african", "pic_settlement_school_african"),
-("pic_settlement_school_arabian", "pic_settlement_school_eastern"), # placeholder until pic_settlement_school_arabian exists
-("pic_settlement_school_nubian", "pic_settlement_school_african"), # placeholder until pic_settlement_school_nubian exists
+("pic_settlement_school_arabian", "pic_settlement_school_arabian"),
+("pic_settlement_school_nubian", "pic_settlement_school_nubian"),
 
 ("pic_settlement_ironmine", "pic_settlement_ironmine"),
 
@@ -8161,8 +8161,8 @@ strings = [
 ("pic_settlement_changeculture_dacian", "pic_settlement_changeculture_dacian"),
 ("pic_settlement_changeculture_nomadic", "pic_settlement_changeculture_nomadic"),
 ("pic_settlement_changeculture_african", "pic_settlement_changeculture_african"),
-("pic_settlement_changeculture_arabian", "pic_settlement_changeculture_armenian"), # placeholder until pic_settlement_changeculture_arabian exists
-("pic_settlement_changeculture_nubian", "pic_settlement_changeculture_african"), # placeholder until pic_settlement_changeculture_nubian exists
+("pic_settlement_changeculture_arabian", "pic_settlement_changeculture_arabian"),
+("pic_settlement_changeculture_nubian", "pic_settlement_changeculture_nubian"),
 
 ("pic_settlement_farms", "pic_settlement_farms"),
 ("pic_settlement_farms_eastern", "pic_settlement_farms_eastern"),
@@ -8170,8 +8170,8 @@ strings = [
 ("pic_settlement_farms_germanic", "pic_settlement_farms_germanic"),
 ("pic_settlement_farms_dacian", "pic_settlement_farms_dacian"),
 ("pic_settlement_farms_african", "pic_settlement_farms_african"),
-("pic_settlement_farms_arabian", "pic_settlement_farms_eastern"), # placeholder until pic_settlement_farms_arabian exists
-("pic_settlement_farms_nubian", "pic_settlement_farms_african"), # placeholder until pic_settlement_farms_nubian exists
+("pic_settlement_farms_arabian", "pic_settlement_farms_arabian"),
+("pic_settlement_farms_nubian", "pic_settlement_farms_nubian"),
 
 ("pic_settlement_cattle", "pic_settlement_cattle"),
 
@@ -8182,8 +8182,8 @@ strings = [
 ("pic_settlement_trader_celtic", "pic_settlement_trader_celtic"),
 ("pic_settlement_trader_dacian", "pic_settlement_trader_dacian"),
 ("pic_settlement_trader_african", "pic_settlement_trader_african"),
-("pic_settlement_trader_arabian", "pic_settlement_trader_eastern"), # placeholder until pic_settlement_trader_arabian exists
-("pic_settlement_trader_nubian", "pic_settlement_trader_african"), # placeholder until pic_settlement_trader_nubian exists
+("pic_settlement_trader_arabian", "pic_settlement_trader_arabian"),
+("pic_settlement_trader_nubian", "pic_settlement_trader_nubian"),
 
 ("pic_settlement_quarry", "pic_settlement_quarry"),
 ("pic_settlement_irigation", "pic_settlement_irigation"),
@@ -8198,8 +8198,8 @@ strings = [
 ("pic_settlement_roads_dacian", "pic_settlement_roads_dacian"),
 ("pic_settlement_roads_nomadic", "pic_settlement_roads_nomadic"),
 ("pic_settlement_roads_african", "pic_settlement_roads_african"),
-("pic_settlement_roads_arabian", "pic_settlement_roads_eastern"), # placeholder until pic_settlement_roads_arabian exists
-("pic_settlement_roads_nubian", "pic_settlement_roads_african"), # placeholder until pic_settlement_roads_nubian exists
+("pic_settlement_roads_arabian", "pic_settlement_roads_arabian"),
+("pic_settlement_roads_nubian", "pic_settlement_roads_nubian"),
 
 ("pic_settlement_hospital", "pic_settlement_hospital"),
 ("pic_settlement_hospital_eastern", "pic_settlement_hospital_eastern"),
@@ -8208,8 +8208,8 @@ strings = [
 ("pic_settlement_hospital_dacian", "pic_settlement_hospital_dacian"),
 ("pic_settlement_hospital_nomadic", "pic_settlement_hospital_nomadic"),
 ("pic_settlement_hospital_african", "pic_settlement_hospital_african"),
-("pic_settlement_hospital_arabian", "pic_settlement_hospital_eastern"), # placeholder until pic_settlement_hospital_arabian exists
-("pic_settlement_hospital_nubian", "pic_settlement_hospital_african"), # placeholder until pic_settlement_hospital_nubian exists
+("pic_settlement_hospital_arabian", "pic_settlement_hospital_arabian"),
+("pic_settlement_hospital_nubian", "pic_settlement_hospital_nubian"),
 
 ("pic_settlement_prison", "pic_settlement_prison"),
 
@@ -8220,8 +8220,8 @@ strings = [
 ("pic_settlement_fire_celtic", "pic_settlement_fire_celtic"),
 ("pic_settlement_fire_dacian", "pic_settlement_fire_dacian"),
 ("pic_settlement_fire_african", "pic_settlement_fire_african"),
-("pic_settlement_fire_arabian", "pic_settlement_fire_eastern"), # placeholder until pic_settlement_fire_arabian exists
-("pic_settlement_fire_nubian", "pic_settlement_fire_african"), # placeholder until pic_settlement_fire_nubian exists
+("pic_settlement_fire_arabian", "pic_settlement_fire_arabian"),
+("pic_settlement_fire_nubian", "pic_settlement_fire_nubian"),
 
 ("pic_settlement_training", "pic_settlement_training"),
 ("pic_settlement_slavemarket", "pic_settlement_slavemarket"),
@@ -8233,8 +8233,8 @@ strings = [
 ("pic_settlement_barracks_dacian", "pic_settlement_barracks_dacian"),
 ("pic_settlement_barracks_nomadic", "pic_settlement_barracks_nomadic"),
 ("pic_settlement_barracks_african", "pic_settlement_barracks_african"),
-("pic_settlement_barracks_arabian", "pic_settlement_barracks_eastern"), # placeholder until pic_settlement_barracks_arabian exists
-("pic_settlement_barracks_nubian", "pic_settlement_barracks_african"), # placeholder until pic_settlement_barracks_nubian exists
+("pic_settlement_barracks_arabian", "pic_settlement_barracks_arabian"),
+("pic_settlement_barracks_nubian", "pic_settlement_barracks_nubian"),
 
 ("pic_settlement_sewers", "pic_settlement_sewers"),
 ("pic_settlement_sewers_eastern", "pic_settlement_sewers_eastern"),
@@ -8242,16 +8242,16 @@ strings = [
 ("pic_settlement_sewers_germanic", "pic_settlement_sewers_germanic"),
 ("pic_settlement_sewers_barbarian", "pic_settlement_sewers_barbarian"),
 ("pic_settlement_sewers_african", "pic_settlement_sewers_african"),
-("pic_settlement_sewers_arabian", "pic_settlement_sewers_eastern"), # placeholder until pic_settlement_sewers_arabian exists
-("pic_settlement_sewers_nubian", "pic_settlement_sewers_african"), # placeholder until pic_settlement_sewers_nubian exists
+("pic_settlement_sewers_arabian", "pic_settlement_sewers_arabian"),
+("pic_settlement_sewers_nubian", "pic_settlement_sewers_nubian"),
 
 ("pic_settlement_industry", "pic_settlement_industry"),
 ("pic_settlement_industry_eastern", "pic_settlement_industry_eastern"),
 ("pic_settlement_industry_barbarian", "pic_settlement_industry_barbarian"),
 ("pic_settlement_industry_grain", "pic_settlement_industry_grain"),
 ("pic_settlement_industry_african", "pic_settlement_industry_african"),
-("pic_settlement_industry_arabian", "pic_settlement_industry_eastern"), # placeholder until pic_settlement_industry_arabian exists
-("pic_settlement_industry_nubian", "pic_settlement_industry_african"), # placeholder until pic_settlement_industry_nubian exists
+("pic_settlement_industry_arabian", "pic_settlement_industry_arabian"),
+("pic_settlement_industry_nubian", "pic_settlement_industry_nubian"),
 
 ("pic_settlement_loom", "pic_settlement_loom"),
 ("pic_settlement_loom_eastern", "pic_settlement_loom_eastern"),
@@ -8259,23 +8259,23 @@ strings = [
 ("pic_settlement_loom_celtic", "pic_settlement_loom_celtic"),
 ("pic_settlement_loom_dacian", "pic_settlement_loom_dacian"),
 ("pic_settlement_loom_african", "pic_settlement_loom_african"),
-("pic_settlement_loom_arabian", "pic_settlement_loom_eastern"), # placeholder until pic_settlement_loom_arabian exists
-("pic_settlement_loom_nubian", "pic_settlement_loom_african"), # placeholder until pic_settlement_loom_nubian exists
+("pic_settlement_loom_arabian", "pic_settlement_loom_arabian"),
+("pic_settlement_loom_nubian", "pic_settlement_loom_nubian"),
 
 ("pic_settlement_smithy", "pic_settlement_smithy"),
 ("pic_settlement_smithy_generic", "pic_settlement_smithy_generic"),
 ("pic_settlement_smithy_barbarian", "pic_settlement_smithy_barbarian"),
 ("pic_settlement_smithy_african", "pic_settlement_smithy_african"),
-("pic_settlement_smithy_arabian", "pic_settlement_smithy_generic"), # placeholder until pic_settlement_smithy_arabian exists
-("pic_settlement_smithy_nubian", "pic_settlement_smithy_african"), # placeholder until pic_settlement_smithy_nubian exists
+("pic_settlement_smithy_arabian", "pic_settlement_smithy_arabian"),
+("pic_settlement_smithy_nubian", "pic_settlement_smithy_nubian"),
 
 
 ("pic_settlement_port", "pic_settlement_port"),
 ("pic_settlement_port_eastern", "pic_settlement_port_eastern"),
 ("pic_settlement_port_barbarian", "pic_settlement_port_barbarian"),
 ("pic_settlement_port_african", "pic_settlement_port_african"),
-("pic_settlement_port_arabian", "pic_settlement_port_eastern"), # placeholder until pic_settlement_port_arabian exists
-("pic_settlement_port_nubian", "pic_settlement_port_african"), # placeholder until pic_settlement_port_nubian exists
+("pic_settlement_port_arabian", "pic_settlement_port_arabian"),
+("pic_settlement_port_nubian", "pic_settlement_port_nubian"),
 
 ("pic_settlement_forum", "pic_settlement_forum"),
 ("pic_settlement_forum_celtic", "pic_settlement_forum_celtic"),
@@ -8284,8 +8284,8 @@ strings = [
 ("pic_settlement_forum_nomadic", "pic_settlement_forum_nomadic"),
 ("pic_settlement_forum_germanic", "pic_settlement_forum_germanic"),
 ("pic_settlement_forum_african", "pic_settlement_forum_african"),
-("pic_settlement_forum_arabian", "pic_settlement_forum_eastern"), # placeholder until pic_settlement_forum_arabian exists
-("pic_settlement_forum_nubian", "pic_settlement_forum_african"), # placeholder until pic_settlement_forum_nubian exists
+("pic_settlement_forum_arabian", "pic_settlement_forum_arabian"),
+("pic_settlement_forum_nubian", "pic_settlement_forum_nubian"),
 
 ("pic_settlement_theatre", "pic_settlement_theatre"),
 ("pic_settlement_theatre_eastern", "pic_settlement_theatre_eastern"),
@@ -8294,8 +8294,8 @@ strings = [
 ("pic_settlement_theatre_dacian", "pic_settlement_theatre_dacian"),
 ("pic_settlement_theatre_nomadic", "pic_settlement_theatre_nomadic"),
 ("pic_settlement_theatre_african", "pic_settlement_theatre_african"),
-("pic_settlement_theatre_arabian", "pic_settlement_theatre_eastern"), # placeholder until pic_settlement_theatre_arabian exists
-("pic_settlement_theatre_nubian", "pic_settlement_theatre_african"), # placeholder until pic_settlement_theatre_nubian exists
+("pic_settlement_theatre_arabian", "pic_settlement_theatre_arabian"),
+("pic_settlement_theatre_nubian", "pic_settlement_theatre_nubian"),
 
 ("pic_settlement_triumph", "pic_settlement_triumph"),
 ("pic_settlement_triumph_germanic", "pic_settlement_triumph_germanic"),
@@ -8304,8 +8304,8 @@ strings = [
 ("pic_settlement_triumph_dacian", "pic_settlement_triumph_dacian"),
 ("pic_settlement_triumph_nomadic", "pic_settlement_triumph_nomadic"),
 ("pic_settlement_triumph_african", "pic_settlement_triumph_african"),
-("pic_settlement_triumph_arabian", "pic_settlement_triumph_eastern"), # placeholder until pic_settlement_triumph_arabian exists
-("pic_settlement_triumph_nubian", "pic_settlement_triumph_african"), # placeholder until pic_settlement_triumph_nubian exists
+("pic_settlement_triumph_arabian", "pic_settlement_triumph_arabian"),
+("pic_settlement_triumph_nubian", "pic_settlement_triumph_nubian"),
 
 ("pic_settlement_water", "pic_settlement_water"),
 ("pic_settlement_water_eastern", "pic_settlement_water_eastern"),
@@ -8314,15 +8314,15 @@ strings = [
 ("pic_settlement_water_dacian", "pic_settlement_water_dacian"),
 ("pic_settlement_water_nomadic", "pic_settlement_water_nomadic"),
 ("pic_settlement_water_african", "pic_settlement_water_african"),
-("pic_settlement_water_arabian", "pic_settlement_water_eastern"), # placeholder until pic_settlement_water_arabian exists
-("pic_settlement_water_nubian", "pic_settlement_water_african"), # placeholder until pic_settlement_water_nubian exists
+("pic_settlement_water_arabian", "pic_settlement_water_arabian"),
+("pic_settlement_water_nubian", "pic_settlement_water_nubian"),
 
 ("pic_settlement_temple", "pic_settlement_temple"),
 ("pic_settlement_temple_barbarian", "pic_settlement_temple_barbarian"),
 ("pic_settlement_temple_eastern", "pic_settlement_temple_eastern"),
 ("pic_settlement_temple_african", "pic_settlement_temple_african"),
-("pic_settlement_temple_arabian", "pic_settlement_temple_eastern"), # placeholder until pic_settlement_temple_arabian exists
-("pic_settlement_temple_nubian", "pic_settlement_temple_african"), # placeholder until pic_settlement_temple_nubian exists
+("pic_settlement_temple_arabian", "pic_settlement_temple_arabian"),
+("pic_settlement_temple_nubian", "pic_settlement_temple_nubian"),
 
 ("pic_settlement_amphitheatre", "pic_settlement_amphitheatre"),
 
