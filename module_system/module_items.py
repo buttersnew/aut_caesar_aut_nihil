@@ -1522,6 +1522,7 @@ items = [
 ["nubian_kilt_4", "Nubian Leopard Loincloth", [("nubian_kilt_4", 0)], itp_unique|itp_type_body_armor|itp_civilian, 0,
     pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
         (call_script, "script_init_pants_long"),],),], [fac_culture_nubian, fac_culture_egyptian]],
+
 ["kilt_a", "Loincloth", [("kilt_a", 0)], itp_unique|itp_type_body_armor|itp_civilian, 0,
     pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
         (call_script, "script_init_pants_long"),],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
@@ -1532,6 +1533,19 @@ items = [
     pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
         (call_script, "script_init_pants_long"),],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
 ["kilt_d", "Loincloth", [("kilt_d", 0)], itp_unique|itp_type_body_armor|itp_civilian, 0,
+    pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
+        (call_script, "script_init_pants_long"),],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
+
+["kilt_cushitic_1", "Cushitic Loincloth", [("kilt_cushitic_1", 0)], itp_unique|itp_type_body_armor|itp_civilian, 0,
+    pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
+        (call_script, "script_init_pants_long"),],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
+["kilt_cushitic_2", "Cushitic Loincloth", [("kilt_cushitic_2", 0)], itp_unique|itp_type_body_armor|itp_civilian, 0,
+    pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
+        (call_script, "script_init_pants_long"),],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
+["kilt_cushitic_3", "Cushitic Loincloth", [("kilt_cushitic_3", 0)], itp_unique|itp_type_body_armor|itp_civilian, 0,
+    pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
+        (call_script, "script_init_pants_long"),],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
+["kilt_cushitic_4", "Cushitic Loincloth", [("kilt_cushitic_4", 0)], itp_unique|itp_type_body_armor|itp_civilian, 0,
     pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
         (call_script, "script_init_pants_long"),],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
 
@@ -1547,6 +1561,23 @@ items = [
 ["numidian_armor_mail_4", "Nubian Scale Armour", [("nubian_armor_4", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         (call_script, "script_init_roman_simple"),],),], [fac_culture_nubian, fac_culture_egyptian]],
+
+["light_cushitic_armor_01_normal", "Light Cushitic Scale Armour", [("light_cushitic_armor_01_normal", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+    bandit_armor_price, bandit_armor, imodbits_armor, [(ti_on_init_item, [
+        (call_script, "script_init_nubian_light"),],),], [fac_culture_nubian, fac_culture_egyptian]],
+
+["light_cushitic_armor_02_normal", "Cushitic Clothing", [("light_cushitic_armor_02_normal", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+    tunic_armor_price, tunic_armor_armor, imodbits_armor, [(ti_on_init_item, [
+        (call_script, "script_init_nubian_light"),],),], [fac_culture_nubian, fac_culture_egyptian]],
+
+["cushit_breastplate_1", "Cushitic Breastplate", [("cushit_breastplate_1", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+    breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
+        (call_script, "script_init_armor_merc"),],),], [fac_culture_berber,]],
+["cushit_breastplate_2", "Cushitic Breastplate", [("cushit_breastplate_2", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+    breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
+        (call_script, "script_init_armor_merc"),],),], [fac_culture_berber,]],
+
+
 
 ["light_nubian_armor_01_normal", "Light Nubian Scale Armour", [("light_nubian_armor_01_normal", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
     bandit_armor_price, bandit_armor, imodbits_armor, [(ti_on_init_item, [

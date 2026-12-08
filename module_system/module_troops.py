@@ -861,7 +861,11 @@ meroitic_standards = [itm_battle_standard]
 meroitic_horns = [itm_trumpet_eastern]
 
 #cushitic (Blemmyes)
-cushitic_tunic = [itm_nubian_kilt, itm_nubian_kilt_2, itm_kilt_a, itm_kilt_b, itm_kilt_c, itm_kilt_d]
+cushitic_tunic = [
+itm_kilt_cushitic_1, itm_kilt_cushitic_2, itm_kilt_cushitic_3, itm_kilt_cushitic_4,
+itm_nubian_kilt, itm_nubian_kilt_2, itm_kilt_a, itm_kilt_b, itm_kilt_c, itm_kilt_d
+]
+cushitic_light_armour = [itm_light_cushitic_armor_01_normal, itm_light_cushitic_armor_02_normal, itm_cushit_breastplate_1, itm_cushit_breastplate_2]
 cushitic_head = [itm_african_feather_band, itm_african_feather_band_2, itm_numidian_wig]
 cushitic_foot = [itm_caligea]
 cushitic_shield = [itm_hide_covered_round_shield, itm_african_round_shield, itm_african_round_shield_1, itm_african_round_shield_2]
