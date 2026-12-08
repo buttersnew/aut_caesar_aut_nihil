@@ -7374,6 +7374,9 @@ strings = [
 ("osreon", "Osreon"),
 ("adiabene", "Adiabene"),
 ("mauritania_tingitana", "Mauretania Tingitana"),
+("arabia_magna", "Arabia Magna"),
+("arabia_felix", "Arabia Felix"),
+("axum_province", "Axum"),
 
 ("simple_names_begin", "No region"),
 ("hispania_simple", "HS"),
@@ -7398,6 +7401,8 @@ strings = [
 ("sadinia_simple", "CS"),
 ("cyprus_simple", "CY"),
 ("persia_simple", "PR"),
+("arabia_simple", "AR"),
+("axum_simple", "AX"),
 
 ("qual_life_feature", "Quality of life feature"),
 ("immersion_feature", "Immersion Feature"),
@@ -10103,6 +10108,9 @@ strings = [
 ("subculture_parthian_iranian", "Partho-Iranian"),
 ("subculture_median", "Median"),
 ("subculture_nubian", "Nubian"),
+("subculture_arabian_magna", "Arabian"),
+("subculture_arabian_felix", "South Arabian"),
+("subculture_axumite", "Axumite"),
 ("subculture_garamantian", "Garamantian"),
 ("subculture_saka", "Saka"),
 ("subculture_unknown", "American Chungus"), # Fallback

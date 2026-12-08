@@ -4354,7 +4354,11 @@ p_adiabene = 57
 
 p_afrc_maur_ting = 58
 
-p_provinces_end = p_afrc_maur_ting + 1
+p_asia_arab_magna = 59
+p_asia_arab_felix = 60
+p_afrc_axum = 61
+
+p_provinces_end = p_afrc_axum + 1
 
 
 #new province system:
