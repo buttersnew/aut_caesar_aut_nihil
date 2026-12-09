@@ -300,12 +300,12 @@ scenes = [
 
 # Arab, Nubian and Southern Semitic villages. Each pair must stay adjacent: game_set_scenes_for_towns picks first scene + random 0..1.
 # arabian_town_1 and nubian_town_1 were the town scenes of Gerrha and the Blemmyes; the ids stay so their .sco files still match.
-("arabian_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d32023e30007d5f700004d8400003ad2000049db", [], [], "outer_terrain_desert_b"),
-("village_arabian_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001200005000005bd6e000035f600001ee200005144", [], [], "outer_terrain_desert_b"),
+("arabian_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d32023e30007d5f700004d8400003ad2000049db", [], [], "outer_terrain_desert_mountain"),
+("village_arabian_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x0000000020000c14000380e0000041ef00005ae800003c55", [], [], "outer_terrain_desert_b"),
 ("nubian_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d42005000007d1f70000194c00000c1f000067f5", [], [], "outer_terrain_desert_b"),
 ("village_nubian_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001300005000005bd6e0000242000001ee200005144", [], [], "outer_terrain_desert_b"),
-("village_south_semitic_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001200005000005bd6e000003d200001ee200005144", [], [], "outer_terrain_desert_b"),
-("village_south_semitic_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001300005000005bd6e000056a900001ee200005144", [], [], "outer_terrain_desert_b"),
+("village_south_semitic_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000500005020005a16800003f9900007d5600002a9c", [], [], "outer_terrain_desert"),
+("village_south_semitic_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001300005000005bd6e000056a900001ee200005144", [], [], "outer_terrain_desert_mountain"),
 
 
 ("field_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x000000033a059a5a0009525600002005000060e300001175", [], [], "outer_terrain_plain"),

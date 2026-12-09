@@ -60670,7 +60670,7 @@ scripts = scripts_hardcoded + [
                 (else_try),
                     (this_or_next|faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_nubian"),
                     (faction_slot_eq, ":party_faction", slot_faction_culture, "fac_culture_cushitic"),
-                    (assign, ":icon", "icon_eastern_archer"),
+                    (assign, ":icon", "icon_african_cavalry"),
                 (try_end),
             (else_try),
                 # on water
