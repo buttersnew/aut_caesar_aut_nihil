@@ -15059,6 +15059,12 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":party_type", spt_merchant_caravan),
             (party_slot_ge, ":spawn_center", slot_town_port, 1),
+            (assign, ":in_red_sea", 0), # no sea trade in the Red Sea
+            (try_begin),
+                (call_script, "script_cf_party_is_in_red_sea", ":spawn_center"),
+                (assign, ":in_red_sea", 1),
+            (try_end),
+            (eq, ":in_red_sea", 0),
             (call_script, "script_spawn_party", ":spawn_center", ":party_template"),
             (assign, ":result", reg0),
             (assign, ":continue", 1),
@@ -15563,6 +15569,76 @@ scripts = scripts_hardcoded + [
     (party_set_slot, ":village_no", slot_village_state, ":new_state"),
 ]),
 
+# script_village_get_icons
+# Input: arg1 = village_no
+# Output: reg0 = normal icon, reg1 = burnt icon, reg2 = deserted icon (by culture; harbour icons for port villages)
+("village_get_icons", [
+    (store_script_param, ":village_no", 1),
+    (try_begin),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_caledonian"),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_celtic"),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_sarmatian"),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_germanic"),
+        (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_dacian"),
+        # (is_between, ":village_no", "p_village_85", "p_village_87"), #Ismirala and Slezkh
+        (assign, reg0, "icon_village_barbarian"),
+        (assign, reg1, "icon_village_barbarian_burned"),
+        (assign, reg2, "icon_village_barbarian_deserted"),
+    (else_try),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_nubian"),
+        (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_cushitic"),
+        (assign, reg0, "icon_nubian_village"),
+        (assign, reg1, "icon_nubian_village_burned"),
+        (assign, reg2, "icon_nubian_village_burned"),
+    (else_try),
+        (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_arabian"),
+        (try_begin),
+            (party_slot_eq, ":village_no", slot_town_port, 1),
+            (assign, reg0, "icon_arabian_village_harbour"),
+            (assign, reg1, "icon_arabian_village_harbour_burned"),
+            (assign, reg2, "icon_arabian_village_harbour_burned"),
+        (else_try),
+            (assign, reg0, "icon_arabian_village"),
+            (assign, reg1, "icon_arabian_village_burned"),
+            (assign, reg2, "icon_arabian_village_burned"),
+        (try_end),
+    (else_try),
+        (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_south_semitic"),
+        (try_begin),
+            (party_slot_eq, ":village_no", slot_town_port, 1),
+            (assign, reg0, "icon_south_arabian_village_harbour"),
+            (assign, reg1, "icon_south_arabian_village_harbour_burned"),
+            (assign, reg2, "icon_south_arabian_village_harbour_burned"),
+        (else_try),
+            (assign, reg0, "icon_south_arabian_village"),
+            (assign, reg1, "icon_south_arabian_village_burned"),
+            (assign, reg2, "icon_south_arabian_village_burned"),
+        (try_end),
+    (else_try),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_berber"),
+        (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_garamantian"),
+        (assign, reg0, "icon_village_desert"),
+        (assign, reg1, "icon_village_desert_burned"),
+        (assign, reg2, "icon_village_desert_burned"),
+    (else_try),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_syrian"),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_egyptian"),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_greek"),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_caucasian"),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_judean"),
+        (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_bosporan"),
+        (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_parthian"),
+        (assign, reg0, "icon_village_greek"),
+        (assign, reg1, "icon_village_greek_burned"),
+        (assign, reg2, "icon_village_greek_deserted"),
+    (else_try),
+        # (party_slot_eq, ":village_no",slot_center_culture, "fac_culture_roman"),
+        (assign, reg0, "icon_village_roman"),
+        (assign, reg1, "icon_village_roman_burned"),
+        (assign, reg2, "icon_village_roman_deserted"),
+    (try_end),
+]),
+
 # script_process_village_raids
 # Input: none
 # Output: none
@@ -15571,45 +15647,10 @@ scripts = scripts_hardcoded + [
     (store_current_hours, ":hours"),
 
     (try_for_range, ":village_no", villages_begin, villages_end),
-        ##ICON
-        (try_begin),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_caledonian"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_celtic"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_sarmatian"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_germanic"),
-            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_dacian"),
-            # (is_between, ":village_no", "p_village_85", "p_village_87"), #Ismirala and Slezkh
-            (assign, ":normal_village_icon", "icon_village_barbarian"),
-            (assign, ":burnt_village_icon", "icon_village_barbarian_burned"),
-            (assign, ":deserted_village_icon", "icon_village_barbarian_deserted"),
-        (else_try),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_berber"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_garamantian"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_nubian"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_south_semitic"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_cushitic"),
-            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_arabian"),
-            (assign, ":normal_village_icon", "icon_village_desert"),
-            (assign, ":burnt_village_icon", "icon_village_desert_burned"),
-            (assign, ":deserted_village_icon", "icon_village_desert_burned"),
-        (else_try),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_syrian"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_egyptian"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_greek"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_caucasian"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_judean"),
-            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_bosporan"),
-            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_parthian"),
-            (assign, ":normal_village_icon", "icon_village_greek"),
-            (assign, ":burnt_village_icon", "icon_village_greek_burned"),
-            (assign, ":deserted_village_icon", "icon_village_greek_deserted"),
-        (else_try),
-            # (party_slot_eq, ":village_no",slot_center_culture, "fac_culture_roman"),
-            (assign, ":normal_village_icon", "icon_village_roman"),
-            (assign, ":burnt_village_icon", "icon_village_roman_burned"),
-            (assign, ":deserted_village_icon", "icon_village_roman_deserted"),
-        (try_end),
-        #END ICON
+        (call_script, "script_village_get_icons", ":village_no"),
+        (assign, ":normal_village_icon", reg0),
+        (assign, ":burnt_village_icon", reg1),
+        (assign, ":deserted_village_icon", reg2),
         (party_get_slot, ":village_raid_progress", ":village_no", slot_village_raid_progress),
         (try_begin), #RECOVER
             (party_slot_eq, ":village_no", slot_village_state, svs_normal), #village is normal
@@ -16566,15 +16607,15 @@ scripts = scripts_hardcoded + [
                 (call_script, "script_cf_is_port_party", ":new_ai_object"),
                 (assign, ":block", 1),
             (else_try),
-                #scenario 2: ai_object on land
+                #scenario 2: ai_object on land or on the other sea
                 (neq, ":new_ai_object", -1),
                 (party_is_active, ":new_ai_object"),
                 (neq, ":new_ai_state", spai_visiting_village), #because this means ai_bhvr_travel_to_point
                 (neq, ":new_ai_state", spai_patrolling_around_center), #because this means ai_bhvr_travel_to_point
                 (neq, ":new_ai_state", spai_besieging_center), #because this means ai_bhvr_travel_to_point
-                (party_slot_eq, ":new_ai_object", slot_party_on_water, 0),
+                (call_script, "script_cf_ship_must_land_to_reach", ":party_no", ":new_ai_object"),
                 (assign, ":block", 0),
-                (call_script, "script_get_closest_port", ":new_ai_object", ":party_no"),
+                (call_script, "script_get_closest_port", ":new_ai_object", ":party_no", -1),
                 (party_get_slot, ":port_party", reg0, slot_party_port_party),
             (else_try),
                 #scenario 3: target_position on land (this could cause lag)
@@ -16589,7 +16630,7 @@ scripts = scripts_hardcoded + [
                 (neq, ":terrain_type", 7),
                 (neq, ":terrain_type", 8),
                 (assign, ":block", 0),
-                (call_script, "script_get_closest_port", "p_temp_party", ":party_no"),
+                (call_script, "script_get_closest_port", "p_temp_party", ":party_no", -1),
                 (party_get_slot, ":port_party", reg0, slot_party_port_party),
             (else_try),
                 #scenario 4: rest
@@ -16612,21 +16653,33 @@ scripts = scripts_hardcoded + [
         (else_try),
             (party_slot_eq, ":party_no", slot_party_on_water, 0),
             (eq, ":new_ai_state", spai_accompanying_army),
-            (party_get_slot, ":ai_object", ":party_no", slot_party_ai_object),
+            # the party to follow is the new ai object, the slot still holds the old one
+            # (after landing it is the port party, which is on water)
+            (assign, ":ai_object", ":new_ai_object"),
             (gt, ":ai_object", -1),
             (party_is_active, ":ai_object"),
             (party_slot_eq, ":ai_object", slot_party_on_water, 1),
+            (assign, ":is_port", 0), # a port is no party to follow
+            (try_begin),
+                (call_script, "script_cf_is_port_party", ":ai_object"),
+                (assign, ":is_port", 1),
+            (try_end),
+            (eq, ":is_port", 0),
             (try_begin),
                 (gt, ":party_no", "p_spawn_points_end"), #VC-3204
                 (party_set_slot, ":party_no", slot_party_ai_state_backup, ":new_ai_state"),
                 (party_set_slot, ":party_no", slot_party_ai_object_backup, ":new_ai_object"),
             (try_end),
-            #
-            (call_script, "script_get_closest_port", ":party_no", ":party_no"),
+            # embark in the sea of the party we follow
+            (call_script, "script_get_party_sea_region", ":ai_object"),
+            (call_script, "script_get_closest_port", ":party_no", ":party_no", reg0),
             (party_set_slot, ":party_no", slot_party_ai_embarking_port, reg0),
             (party_get_position, pos1, reg0),
             (party_set_ai_target_position, ":party_no", pos1),
             (party_set_ai_behavior, ":party_no", ai_bhvr_travel_to_point),
+            # store whom we follow, the 3-hourly check (script_map_sea_ai_3) reads these slots
+            (party_set_slot, ":party_no", slot_party_ai_state, ":new_ai_state"),
+            (party_set_slot, ":party_no", slot_party_ai_object, ":new_ai_object"),
         (else_try),
             # #phaiak end
             (assign, ":initiative", 80), #MOTO chief change to 80 from 100 - not at peak mobilization
@@ -63074,14 +63127,14 @@ scripts = scripts_hardcoded + [
                 #     (eq, ":ai_object_template", "pt_sea_raider_lair"),
                 #     (assign, ":block", 1),
             (else_try),
-                #scenario 2: ai_object on land
+                #scenario 2: ai_object on land or on the other sea (e.g. marshal sails in the other sea)
                 (neq, ":ai_object", -1),
                 (neq, ":ai_behavior", ai_bhvr_hold),
                 (neq, ":ai_behavior", ai_bhvr_patrol_location),
                 (neq, ":ai_behavior", ai_bhvr_travel_to_point),
-                (party_slot_eq, ":ai_object", slot_party_on_water, 0),
+                (call_script, "script_cf_ship_must_land_to_reach", ":party_no", ":ai_object"),
                 (assign, ":block", 0),
-                (call_script, "script_get_closest_port", ":ai_object", ":party_no"),
+                (call_script, "script_get_closest_port", ":ai_object", ":party_no", -1),
                 (party_get_slot, ":port_party", reg0, slot_party_port_party),
             (else_try),
                 #scenario x: parties who shouldn't be on the sea
@@ -63096,7 +63149,7 @@ scripts = scripts_hardcoded + [
                 (this_or_next | eq, ":party_template_id", "pt_leaded_looters"),
                 (eq, ":party_template_id", "pt_rebels"),
                 (assign, ":block", 0),
-                (call_script, "script_get_closest_port", ":party_no", ":party_no"),
+                (call_script, "script_get_closest_port", ":party_no", ":party_no", -1),
                 (party_get_slot, ":port_party", reg0, slot_party_port_party),
             (else_try),
                 #scenario 3: target_position on land
@@ -63108,7 +63161,7 @@ scripts = scripts_hardcoded + [
                 (neq, ":terrain_type", 7),
                 (neq, ":terrain_type", 8),
                 (assign, ":block", 0),
-                (call_script, "script_get_closest_port", "p_temp_party", ":party_no"),
+                (call_script, "script_get_closest_port", "p_temp_party", ":party_no", -1),
                 (party_get_slot, ":port_party", reg0, slot_party_port_party),
             (else_try),
                 #scenario 4: rest
@@ -63158,7 +63211,8 @@ scripts = scripts_hardcoded + [
                 #(party_set_slot, ":party_no", slot_party_ai_state_backup, -1),
                 (party_set_slot, ":party_no", slot_party_ai_object_backup, ":ai_object"),
                 (party_set_slot, ":party_no", slot_party_ai_behavior_backup, ":ai_behavior"),
-                (call_script, "script_get_closest_port", ":party_no", ":party_no"),
+                (call_script, "script_get_party_sea_region", ":ai_object"), # embark in the sea of the target
+                (call_script, "script_get_closest_port", ":party_no", ":party_no", reg0),
                 (party_set_slot, ":party_no", slot_party_ai_embarking_port, reg0),
                 (party_get_position, pos1, reg0),
                 (party_set_ai_target_position, ":party_no", pos1),
@@ -63171,16 +63225,28 @@ scripts = scripts_hardcoded + [
                 (party_get_slot, ":ai_state", ":party_no", slot_party_ai_state),
                 (eq, ":ai_state", spai_accompanying_army),
                 (party_get_slot, ":ai_object", ":party_no", slot_party_ai_object),
+                (try_begin), # still the port we landed at: follow the stored party instead
+                    (call_script, "script_cf_is_port_party", ":ai_object"),
+                    (party_get_slot, ":ai_object", ":party_no", slot_party_ai_object_backup),
+                    (party_set_slot, ":party_no", slot_party_ai_object, ":ai_object"),
+                (try_end),
                 (gt, ":ai_object", -1),
                 (party_is_active, ":ai_object"),
                 (party_slot_eq, ":ai_object", slot_party_on_water, 1),
+                (assign, ":is_port", 0), # a port is no party to follow
+                (try_begin),
+                    (call_script, "script_cf_is_port_party", ":ai_object"),
+                    (assign, ":is_port", 1),
+                (try_end),
+                (eq, ":is_port", 0),
 
                 #consequences
                 (get_party_ai_behavior, ":ai_behavior", ":party_no"),
                 (party_set_slot, ":party_no", slot_party_ai_state_backup, ":ai_state"),
                 (party_set_slot, ":party_no", slot_party_ai_object_backup, ":ai_object"),
                 (party_set_slot, ":party_no", slot_party_ai_behavior_backup, ":ai_behavior"),
-                (call_script, "script_get_closest_port", ":party_no", ":party_no"),
+                (call_script, "script_get_party_sea_region", ":ai_object"), # embark in the sea of the target
+                (call_script, "script_get_closest_port", ":party_no", ":party_no", reg0),
                 (party_set_slot, ":party_no", slot_party_ai_embarking_port, reg0),
                 (party_get_position, pos1, reg0),
                 (party_set_ai_target_position, ":party_no", pos1),
@@ -63268,6 +63334,14 @@ scripts = scripts_hardcoded + [
 ("get_closest_port", [
     (store_script_param, ":target_party", 1),
     (store_script_param, ":cur_party", 2),
+    # Input 3: sea region of the ships (sea_mediterranean, sea_red_sea), -1 = sea of cur_party.
+    # Only ports of this sea are returned, ships can't sail between the seas.
+    (store_script_param, ":sea_region", 3),
+    (try_begin),
+        (lt, ":sea_region", 0),
+        (call_script, "script_get_party_sea_region", ":cur_party"),
+        (assign, ":sea_region", reg0),
+    (try_end),
     (assign, ":score_to_beat", 99999),
     (assign, reg1, ":score_to_beat"),
 
@@ -63277,8 +63351,61 @@ scripts = scripts_hardcoded + [
 
     (set_fixed_point_multiplier, 1),
 
-    # 1.islands
-    (try_begin), #is travelling from britannia away
+    (try_begin),
+        # 0.Red Sea: only the closest Red Sea port, on the shore of the target when it is on land
+        (eq, ":sea_region", sea_red_sea),
+        (assign, ":target_coast", red_sea_coast_none),
+        (try_begin),
+            (party_slot_eq, ":target_party", slot_party_on_water, 0),
+            (call_script, "script_get_red_sea_coast", ":target_party"),
+            (assign, ":target_coast", reg0),
+        (try_end),
+        (store_add, ":end", "$g_number_ports", p_port_centers_begin),
+        # pass 0: same shore and not at war with the party, pass 1: same shore, pass 2: any port.
+        # Ports of the other shore are no use: the party walks into the sea there and becomes a ship again.
+        (try_for_range, ":pass", 0, 3),
+            (eq, ":score_to_beat", 99999), # nothing found yet
+            (try_for_range, ":slot", p_port_centers_begin, ":end"),
+                (troop_get_slot, ":port_center", "trp_player_camp_chest_end", ":slot"),
+                (call_script, "script_cf_party_is_in_red_sea", ":port_center"),
+                (store_distance_to_party_from_party, ":distance", ":target_party", ":port_center"),
+                (lt, ":distance", ":score_to_beat"),
+                (assign, ":allowed", 1),
+                (try_begin), # only a port of the shore the target is on
+                    (lt, ":pass", 2),
+                    (neq, ":target_coast", red_sea_coast_none),
+                    (call_script, "script_get_red_sea_coast", ":port_center"),
+                    (neq, reg0, ":target_coast"),
+                    (assign, ":allowed", 0),
+                (try_end),
+                (try_begin), # first pass: skip ports at war with the party
+                    (eq, ":pass", 0),
+                    (call_script, "script_cf_port_is_hostile_to_party", ":port_center", ":cur_party"),
+                    (assign, ":allowed", 0),
+                (try_end),
+                (eq, ":allowed", 1),
+                (assign, reg0, ":port_center"),
+                (assign, ":score_to_beat", ":distance"),
+            (try_end),
+            (try_for_range, ":jetty_no", "p_jetty_1a", "p_jetty_end"), # landing points like the Bab el-Mandeb crossing
+                (call_script, "script_cf_party_is_in_red_sea", ":jetty_no"),
+                (store_distance_to_party_from_party, ":distance", ":target_party", ":jetty_no"),
+                (lt, ":distance", ":score_to_beat"),
+                (assign, ":allowed", 1),
+                (try_begin), # only a landing point of the shore the target is on
+                    (lt, ":pass", 2),
+                    (neq, ":target_coast", red_sea_coast_none),
+                    (call_script, "script_get_red_sea_coast", ":jetty_no"),
+                    (neq, reg0, ":target_coast"),
+                    (assign, ":allowed", 0),
+                (try_end),
+                (eq, ":allowed", 1),
+                (assign, reg0, ":jetty_no"),
+                (assign, ":score_to_beat", ":distance"),
+            (try_end),
+        (try_end),
+        # 1.islands
+    (else_try), #is travelling from britannia away
         (party_slot_ge, ":cur_party", slot_party_on_water, 1),
         (party_slot_eq, ":target_party", slot_party_on_water, 0),
         (party_get_position, pos1, ":target_party"),
@@ -63495,17 +63622,39 @@ scripts = scripts_hardcoded + [
     (else_try),
         #4.Rest
         (store_add, ":end", "$g_number_ports", p_port_centers_begin),
-        (try_for_range, ":slot", p_port_centers_begin, ":end"), # store slots for performance
-            (troop_get_slot, ":walled_center", "trp_player_camp_chest_end", ":slot"),
-            (store_distance_to_party_from_party, ":distance", ":target_party", ":walled_center"),
-            (lt, ":distance", ":score_to_beat"),
-            (assign, reg0, ":walled_center"),
-            (assign, ":score_to_beat", ":distance"),
+        (try_for_range, ":pass", 0, 2), # pass 0: only ports not at war with the party, pass 1: any port
+            (eq, ":score_to_beat", 99999), # nothing found yet
+            (try_for_range, ":slot", p_port_centers_begin, ":end"), # store slots for performance
+                (troop_get_slot, ":walled_center", "trp_player_camp_chest_end", ":slot"),
+                (store_distance_to_party_from_party, ":distance", ":target_party", ":walled_center"),
+                (lt, ":distance", ":score_to_beat"),
+                (assign, ":in_red_sea", 0), # Mediterranean ships: skip Red Sea ports
+                (try_begin),
+                    (call_script, "script_cf_party_is_in_red_sea", ":walled_center"),
+                    (assign, ":in_red_sea", 1),
+                (try_end),
+                (eq, ":in_red_sea", 0),
+                (assign, ":allowed", 1),
+                (try_begin), # first pass: skip ports at war with the party
+                    (eq, ":pass", 0),
+                    (call_script, "script_cf_port_is_hostile_to_party", ":walled_center", ":cur_party"),
+                    (assign, ":allowed", 0),
+                (try_end),
+                (eq, ":allowed", 1),
+                (assign, reg0, ":walled_center"),
+                (assign, ":score_to_beat", ":distance"),
+            (try_end),
         (try_end),
 
         (try_for_range, ":jetty_no", "p_jetty_1a", "p_jetty_end"), #VC-3494
             (store_distance_to_party_from_party, ":distance", ":target_party", ":jetty_no"),
             (lt, ":distance", ":score_to_beat"),
+            (assign, ":in_red_sea", 0), # Mediterranean ships: skip Red Sea jetties
+            (try_begin),
+                (call_script, "script_cf_party_is_in_red_sea", ":jetty_no"),
+                (assign, ":in_red_sea", 1),
+            (try_end),
+            (eq, ":in_red_sea", 0),
             (assign, ":block", 0),
             (try_begin), # fix rhodos bug
                 (eq, ":jetty_no", "p_jetty_8e"),
@@ -63532,7 +63681,7 @@ scripts = scripts_hardcoded + [
     (assign, "$g_player_icon_state", pis_normal),
     (party_set_flags, "p_main_party", pf_is_ship, 0),
 
-    (try_for_range, ":cur_center", walled_centers_begin, walled_centers_end),
+    (try_for_range, ":cur_center", centers_begin, centers_end),
         (party_slot_eq, ":cur_center", slot_town_port, 1),
         (party_set_flags, ":cur_center", pf_no_label, 0),
         (party_get_slot, ":curr_port", ":cur_center", slot_party_port_party),
@@ -63572,12 +63721,14 @@ scripts = scripts_hardcoded + [
 # script_switch_to_water_consequences
 # Component: Ships and sea (map)
 ("switch_to_water_consequences", [
-    (assign, "$players_ship", -1),
+    # the ships of the sea the player is sailing on are now with the player
+    (call_script, "script_get_party_sea_region", "p_main_party"),
+    (call_script, "script_set_player_fleet", reg0, -1),
     (party_set_slot, "p_main_party", slot_party_on_water, 1),
     (assign, "$g_player_icon_state", pis_ship),
     (party_set_flags, "p_main_party", pf_is_ship, 1),
 
-    (try_for_range, ":cur_center", walled_centers_begin, walled_centers_end),
+    (try_for_range, ":cur_center", centers_begin, centers_end),
         (party_slot_eq, ":cur_center", slot_town_port, 1),
         (party_set_flags, ":cur_center", pf_no_label, 1),
         (store_faction_of_party, ":cur_faction", ":cur_center"),
@@ -63659,6 +63810,246 @@ scripts = scripts_hardcoded + [
     (eq, ":party_no", "p_town_29"),
 ]),
 
+# script_cf_party_is_in_red_sea
+# Component: Ships and sea (map)
+# Checks by position if a party (ship, port, center, landed ships) belongs to the Red Sea
+# water body (Red Sea, Arabian Sea, Persian Gulf). Ships can not sail from there to the Mediterranean.
+# The borders were measured on map.txt: no water vertex of either sea is on the wrong side.
+# Input: party
+# Fails if the party is not in the Red Sea region.
+("cf_party_is_in_red_sea", [
+    (store_script_param, ":party_no", 1),
+    # Parties crossing a river count as on water too (Euphrates, Tigris, Nile lie inside the region),
+    # but they are no ships of the Red Sea: keep them in the Mediterranean system.
+    (party_get_current_terrain, ":terrain", ":party_no"),
+    (neq, ":terrain", rt_river),
+    (assign, ":save_fpm", 1),
+    (convert_to_fixed_point, ":save_fpm"),
+    (set_fixed_point_multiplier, 100),
+    (party_get_position, pos61, ":party_no"),
+    (position_get_x, ":x", pos61),
+    (position_get_y, ":y", pos61),
+    (set_fixed_point_multiplier, ":save_fpm"),
+    (assign, ":in_red_sea", 0),
+    (try_begin), # Red Sea, south of Sinai and east of the Nile delta
+        (ge, ":x", 6000),
+        (le, ":y", -7200),
+        (assign, ":in_red_sea", 1),
+    (else_try), # Persian Gulf and Arabian Sea, south of the Caspian Sea
+        (ge, ":x", 11000),
+        (le, ":y", 2000),
+        (assign, ":in_red_sea", 1),
+    (try_end),
+    (eq, ":in_red_sea", 1),
+]),
+
+# script_cf_passage_port_reachable
+# Component: Ships and sea (map)
+# Can a passenger ship from port center 1 reach port center 2?
+# Input: start center, target center
+# Fails if not.
+("cf_passage_port_reachable", [
+    (store_script_param, ":from_center", 1),
+    (store_script_param, ":to_center", 2),
+    (neq, ":from_center", ":to_center"),
+    (party_slot_eq, ":to_center", slot_town_port, 1),
+    (assign, ":continue", 0),
+    (try_begin),
+        (call_script, "script_cf_party_is_in_red_sea", ":from_center"),
+        (call_script, "script_cf_party_is_in_red_sea", ":to_center"),
+        (assign, ":continue", 1),
+    (else_try),
+        (call_script, "script_cf_party_is_in_red_sea", ":from_center"),
+    (else_try),
+        (call_script, "script_cf_party_is_in_red_sea", ":to_center"),
+    (else_try),
+        (eq, ":from_center", "p_town_13"), # Byzantium reaches both Mediterranean and Pontos Euxeinos
+        (assign, ":continue", 1),
+    (else_try),
+        (call_script, "script_cf_party_is_eastern_port", ":from_center"),
+        (call_script, "script_cf_party_is_eastern_port", ":to_center"),
+        (assign, ":continue", 1),
+    (else_try),
+        (call_script, "script_cf_party_is_eastern_port", ":from_center"),
+    (else_try),
+        (call_script, "script_cf_party_is_western_port", ":to_center"),
+        (assign, ":continue", 1),
+    (try_end),
+    (eq, ":continue", 1),
+]),
+
+# script_cf_ship_must_land_to_reach
+# Component: Ships and sea (map)
+# A party on water must land to reach its target if the target is on land or on the other sea
+# (e.g. a lord in the Red Sea following his marshal who sails in the Mare Nostrum).
+# Input: party on water, target party
+# Fails if the target can be reached by sailing.
+("cf_ship_must_land_to_reach", [
+    (store_script_param, ":party_no", 1),
+    (store_script_param, ":target_party", 2),
+    (assign, ":must_land", 0),
+    (try_begin),
+        (party_slot_eq, ":target_party", slot_party_on_water, 0),
+        (assign, ":must_land", 1),
+    (else_try),
+        (call_script, "script_get_party_sea_region", ":target_party"),
+        (assign, ":target_sea", reg0),
+        (call_script, "script_get_party_sea_region", ":party_no"),
+        (neq, reg0, ":target_sea"),
+        (assign, ":must_land", 1),
+    (try_end),
+    (eq, ":must_land", 1),
+]),
+
+# script_cf_port_is_hostile_to_party
+# Component: Ships and sea (map)
+# Input: port center, party
+# Fails if the faction of the center is not at war with the faction of the party.
+("cf_port_is_hostile_to_party", [
+    (store_script_param, ":center_no", 1),
+    (store_script_param, ":party_no", 2),
+    (store_faction_of_party, ":center_faction", ":center_no"),
+    (store_faction_of_party, ":party_faction", ":party_no"),
+    (store_relation, ":relation", ":center_faction", ":party_faction"),
+    (lt, ":relation", 0),
+]),
+
+# script_get_party_sea_region
+# Component: Ships and sea (map)
+# Input: party
+# Output: reg0 = sea_red_sea or sea_mediterranean
+("get_party_sea_region", [
+    (store_script_param, ":party_no", 1),
+    (try_begin),
+        (call_script, "script_cf_party_is_in_red_sea", ":party_no"),
+        (assign, reg0, sea_red_sea),
+    (else_try),
+        (assign, reg0, sea_mediterranean),
+    (try_end),
+]),
+
+# script_get_red_sea_coast
+# Component: Ships and sea (map)
+# Which shore of the Red Sea a party stands on. A ship that lands for a target on land has to
+# land on the shore of that target: the closest port by distance may lie across the water, and
+# the party then walks into the sea again, becomes a ship and loops (Blemmyes raiders of Erkwoti
+# were sent to Jeddah on the opposite shore).
+# The line was fitted to the middle of the sea on map.txt: every water vertex of the Red Sea is
+# within it, so each point on land is clearly on one shore. South of the strait the sea turns east
+# (Gulf of Aden) and a second, steeper segment follows it. North of the head of the sea (Sinai,
+# Aila, Judea) both shores are equally close and the search stays unrestricted.
+# Input: party
+# Output: reg0 = red_sea_coast_none, red_sea_coast_african or red_sea_coast_arabian
+("get_red_sea_coast", [
+    (store_script_param, ":party_no", 1),
+    (assign, reg0, red_sea_coast_none),
+    (assign, ":save_fpm", 1),
+    (convert_to_fixed_point, ":save_fpm"),
+    (set_fixed_point_multiplier, 100),
+    (assign, ":in_red_sea", 0),
+    (try_begin),
+        (call_script, "script_cf_party_is_in_red_sea", ":party_no"),
+        (assign, ":in_red_sea", 1),
+    (try_end),
+    (try_begin),
+        (eq, ":in_red_sea", 1),
+        # only a party standing on land has a shore to land on
+        (party_get_current_terrain, ":terrain", ":party_no"),
+        (neq, ":terrain", rt_water),
+        (neq, ":terrain", rt_deep_water),
+        (neq, ":terrain", rt_bridge),
+        (party_get_position, pos61, ":party_no"),
+        (position_get_x, ":x", pos61),
+        (position_get_y, ":y", pos61),
+        (le, ":y", -8000),
+        (ge, ":y", -23600),
+        # middle of the sea in centi-units (measured on map.txt, see above)
+        (assign, ":african", 0),
+        (try_begin),
+            (ge, ":y", -21500), # Red Sea: x + 1.02 * y = -10.09
+            (store_mul, ":line", ":y", 102),
+            (val_add, ":line", ":x"),
+            (lt, ":line", -1009),
+            (assign, ":african", 1),
+        (else_try), # Gulf of Aden: x + 1.95 * y = -210.7
+            (store_mul, ":line", ":y", 195),
+            (val_add, ":line", ":x"),
+            (lt, ":line", -21070),
+            (assign, ":african", 1),
+        (try_end),
+        (assign, reg0, red_sea_coast_arabian),
+        (try_begin),
+            (eq, ":african", 1), # west of the middle
+            (assign, reg0, red_sea_coast_african),
+        (try_end),
+    (try_end),
+    (set_fixed_point_multiplier, ":save_fpm"),
+]),
+
+# script_get_player_fleet
+# Component: Ships and sea (map)
+# $players_ship = mediterranean_state + (red_sea_state + 1) * red_sea_fleet_base
+# Input: sea region (sea_mediterranean or sea_red_sea)
+# Output: reg0 = fleet state (-1 no ship or sailing, 0 drawn up on the coast, >0 docked in this center)
+("get_player_fleet", [
+    (store_script_param, ":sea", 1),
+    (store_add, ":value", "$players_ship", 1),
+    (try_begin),
+        (eq, ":sea", sea_red_sea),
+        (store_div, reg0, ":value", red_sea_fleet_base),
+    (else_try),
+        (store_mod, reg0, ":value", red_sea_fleet_base),
+    (try_end),
+    (val_sub, reg0, 1),
+]),
+
+# script_set_player_fleet
+# Component: Ships and sea (map)
+# Input: sea region (sea_mediterranean or sea_red_sea), fleet state (see script_get_player_fleet)
+("set_player_fleet", [
+    (store_script_param, ":sea", 1),
+    (store_script_param, ":state", 2),
+    (store_add, ":value", "$players_ship", 1),
+    (store_div, ":red_code", ":value", red_sea_fleet_base),
+    (store_mod, ":med_code", ":value", red_sea_fleet_base),
+    (store_add, ":new_code", ":state", 1),
+    (try_begin),
+        (eq, ":sea", sea_red_sea),
+        (assign, ":red_code", ":new_code"),
+    (else_try),
+        (assign, ":med_code", ":new_code"),
+    (try_end),
+    (store_mul, "$players_ship", ":red_code", red_sea_fleet_base),
+    (val_add, "$players_ship", ":med_code"),
+    (val_sub, "$players_ship", 1),
+]),
+
+# script_store_player_fleet_string
+# Component: Ships and sea (map)
+# Input: sea region (sea_mediterranean or sea_red_sea)
+# Output: s0 = where the player's ships of this sea are
+("store_player_fleet_string", [
+    (store_script_param, ":sea", 1),
+    (call_script, "script_get_player_fleet", ":sea"),
+    (assign, ":fleet", reg0),
+    (try_begin),
+        (eq, ":sea", sea_red_sea),
+        (str_store_string, s1, "@in the Sinus Arabicus"),
+    (else_try),
+        (str_store_string, s1, "@in the Mare Nostrum"),
+    (try_end),
+    (try_begin),
+        (eq, ":fleet", -1),
+        (str_store_string, s0, "@You don't own a ship {s1}."),
+    (else_try),
+        (eq, ":fleet", 0),
+        (str_store_string, s0, "@Your ship {s1} is drawn up on the coast."),
+    (else_try),
+        (str_store_party_name, s2, ":fleet"),
+        (str_store_string, s0, "@Your ship {s1} is currently in {s2}."),
+    (try_end),
+]),
+
 # script_add_jetty_and_ferry_system
 # Component: Ships and sea (map)
 ("add_ports_jetty_and_ferry_system", [
@@ -63692,9 +64083,17 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_35", slot_town_port, 1),
     (party_set_slot, "p_town_36", slot_town_port, 1),
     (party_set_slot, "p_town_37", slot_town_port, 1),
+    # Red Sea (separate sea, see script_cf_party_is_in_red_sea)
+    (party_set_slot, "p_town_57", slot_town_port, 1), # Jeddah
+    (party_set_slot, "p_castle_86", slot_town_port, 1), # Jabal al-Ass
+    (party_set_slot, "p_village_272", slot_town_port, 1), # Adulis
+    (party_set_slot, "p_village_276", slot_town_port, 1), # Leuke Kome
+    (party_set_slot, "p_village_284", slot_town_port, 1), # Mawazaah
+    (party_set_slot, "p_village_285", slot_town_port, 1), # Al As'a
+    (party_set_slot, "p_castle_91", slot_town_port, 1), # Berenike
 
     (assign, "$g_number_ports", 0),
-    (try_for_range, ":walled_center", walled_centers_begin, walled_centers_end), # store slots for performance
+    (try_for_range, ":walled_center", centers_begin, centers_end), # store slots for performance (includes village ports)
         (party_slot_ge, ":walled_center", slot_town_port, 1),
         (store_add, ":slot", "$g_number_ports", p_port_centers_begin),
         (troop_set_slot, "trp_player_camp_chest_end", ":slot", ":walled_center"),
@@ -63705,7 +64104,7 @@ scripts = scripts_hardcoded + [
         # (display_message, "@{s10}: {reg10}, slot: {reg11}"),
     (try_end),
     # (assign, "$g_number_of_map_ports", 0),
-    (try_for_range, ":cur_center", walled_centers_begin, walled_centers_end),
+    (try_for_range, ":cur_center", centers_begin, centers_end),
         (try_begin), #map ports
             (party_slot_eq, ":cur_center", slot_town_port, 1),
             #1. port party
@@ -63786,6 +64185,35 @@ scripts = scripts_hardcoded + [
                 (eq, ":cur_center", "p_town_33"),
                 (position_set_x, pos2, -8146),
                 (position_set_y, pos2, 821),
+                # Red Sea ports: nearest Red Sea water, measured on map.txt
+            (else_try),
+                (eq, ":cur_center", "p_town_57"), # Jeddah
+                (position_set_x, pos2, 15246),
+                (position_set_y, pos2, -14829),
+            (else_try),
+                (eq, ":cur_center", "p_castle_86"), # Jabal al-Ass
+                (position_set_x, pos2, 18924),
+                (position_set_y, pos2, -17419),
+            (else_try),
+                (eq, ":cur_center", "p_village_272"), # Adulis
+                (position_set_x, pos2, 17768),
+                (position_set_y, pos2, -20603),
+            (else_try),
+                (eq, ":cur_center", "p_village_276"), # Leuke Kome
+                (position_set_x, pos2, 9145),
+                (position_set_y, pos2, -9497),
+            (else_try),
+                (eq, ":cur_center", "p_village_284"), # Mawazaah
+                (position_set_x, pos2, 21432),
+                (position_set_y, pos2, -20107),
+            (else_try),
+                (eq, ":cur_center", "p_village_285"), # Al As'a
+                (position_set_x, pos2, 22745),
+                (position_set_y, pos2, -21923),
+            (else_try),
+                (eq, ":cur_center", "p_castle_91"), # Berenike
+                (position_set_x, pos2, 11322),
+                (position_set_y, pos2, -13564),
             (else_try),
                 (party_get_position, pos1, ":cur_center"),
                 (call_script, "script_get_next_water_position", 1, ":cur_center"),
@@ -64346,6 +64774,9 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_georgian_town_1", slot_center_culture, "fac_culture_caucasian"),
     (party_set_slot, "p_dahae_town_1", slot_center_culture, "fac_culture_saka"),
     (party_set_slot, "p_ma_in_town_1", slot_center_culture, "fac_culture_south_semitic"),
+
+    (party_set_icon, "p_gerrha_town_1", "icon_arabian_town"),
+    (party_set_icon, "p_ma_in_town_1", "icon_south_arabian_town"),
 
     (faction_set_slot, "fac_baquates", slot_faction_reinforcements_a, "pt_baquates"),
     (faction_set_slot, "fac_blemmyes", slot_faction_reinforcements_a, "pt_blemmyan"),
@@ -76246,6 +76677,7 @@ scripts = scripts_hardcoded + [
 
     (party_set_slot, "p_town_20", slot_center_province, p_afrc_egyp),
     (party_set_slot, "p_town_48", slot_center_province, p_afrc_egyp),
+    (party_set_slot, "p_castle_91", slot_center_province, p_afrc_egyp), # Berenike
 
     #legionsprovinz arabia: p_castle_47
     (store_add, ":slot", slot_legion_home_begin, 10), #ferrata
@@ -91549,6 +91981,26 @@ scripts = scripts_hardcoded + [
         (else_try),
             (eq, ":culture_no", "fac_culture_berber"),
             (assign, ":icon", "icon_berber_town"),
+        (else_try),
+            (this_or_next|eq, ":culture_no", "fac_culture_nubian"),
+            (eq, ":culture_no", "fac_culture_cushitic"),
+            (assign, ":icon", "icon_nubian_town"),
+        (else_try),
+            (eq, ":culture_no", "fac_culture_arabian"),
+            (try_begin),
+                (party_slot_eq, ":center_no", slot_town_port, 1),
+                (assign, ":icon", "icon_arabian_town_harbour"),
+            (else_try),
+                (assign, ":icon", "icon_arabian_town"),
+            (try_end),
+        (else_try),
+            (eq, ":culture_no", "fac_culture_south_semitic"),
+            (try_begin),
+                (party_slot_eq, ":center_no", slot_town_port, 1),
+                (assign, ":icon", "icon_south_arabian_town_harbour"),
+            (else_try),
+                (assign, ":icon", "icon_south_arabian_town"),
+            (try_end),
         (try_end),
     (else_try),
         (party_slot_eq, ":center_no", slot_party_type, spt_castle),
@@ -91584,11 +92036,22 @@ scripts = scripts_hardcoded + [
             (eq, ":culture_no", "fac_culture_bosporan"),
             (assign, ":icon", "icon_fort_greek"),
         (else_try),
-            (this_or_next|eq, ":culture_no", "fac_culture_berber"),
-            (this_or_next|eq, ":culture_no", "fac_culture_south_semitic"),
-            (this_or_next|eq, ":culture_no", "fac_culture_arabian"),
-            (this_or_next|eq, ":culture_no", "fac_culture_cushitic"),
             (this_or_next|eq, ":culture_no", "fac_culture_nubian"),
+            (eq, ":culture_no", "fac_culture_cushitic"),
+            (assign, ":icon", "icon_nubian_castle"),
+        (else_try),
+            (eq, ":culture_no", "fac_culture_arabian"),
+            (assign, ":icon", "icon_arabian_castle"),
+        (else_try),
+            (eq, ":culture_no", "fac_culture_south_semitic"),
+            (try_begin),
+                (party_slot_eq, ":center_no", slot_town_port, 1),
+                (assign, ":icon", "icon_south_arabian_castle_harbour"),
+            (else_try),
+                (assign, ":icon", "icon_south_arabian_castle"),
+            (try_end),
+        (else_try),
+            (this_or_next|eq, ":culture_no", "fac_culture_berber"),
             (eq, ":culture_no", "fac_culture_garamantian"),
             (assign, ":icon", "icon_desert_fortress"),
         (try_end),

@@ -27,6 +27,7 @@ Load the matching skill before starting the task.
 | `warband-testing` | Testing changes: `tests/check.py`, condition checks and chances, performance, engine runs |
 | `warband-shaders` | `mb_src.fx`, `postFX.fx`, shader compilation |
 | `warband-brf` | BRF resource files: textures, materials, shaders; finding resources |
+| `warband-map-icons` | Settlement map icons built from existing mesh parts: towns, castles, villages, harbours, icon assignment |
 | `warband-companions` | Creating, changing, or balancing companions |
 | `warband-factions` | New kingdoms, minor factions, bandit factions, and cultures |
 | `ancient-linguist` | Names and titles in 1st century AD languages |

@@ -148,5 +148,26 @@ class Chances(unittest.TestCase):
         self.assertAlmostEqual(state.high, 0.1)
 
 
+class Operands(unittest.TestCase):
+    def operand_checks(self, scripts):
+        from mstest import checks as C
+        checker = C.Checker(support.program(scripts=scripts))
+        checker.operands()
+        return [(r.check, r.level, r.op) for r in checker.results]
+
+    def test_neg_on_call_script(self):
+        # module_scripts.py get_closest_port: (neg|call_script, "script_cf_party_is_in_red_sea", ...) let only
+        # Red Sea ports through, because the engine ignores neg on call_script
+        scripts = [("cf_maybe", [(o.store_script_param, ":p", 1), (o.eq, ":p", 1)]),
+                   ("s", [(o.neg | o.call_script, "script_cf_maybe", 1)])]
+        found = self.operand_checks(scripts)
+        self.assertIn(("neg-call-script", "error", '(neg|call_script, "script_cf_maybe", 1)'), found)
+
+    def test_plain_call_script_is_fine(self):
+        scripts = [("cf_maybe", [(o.store_script_param, ":p", 1), (o.eq, ":p", 1)]),
+                   ("s", [(o.call_script, "script_cf_maybe", 1)])]
+        self.assertNotIn("neg-call-script", [c for c, _, _ in self.operand_checks(scripts)])
+
+
 if __name__ == "__main__":
     unittest.main()

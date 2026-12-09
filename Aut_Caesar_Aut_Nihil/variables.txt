@@ -1173,3 +1173,13 @@ g_activate_chariot_cam
 g_player_chariot_agent
 g_feast_outcome
 g_player_dunkenness
+g_troop_tree_page
+g_troop_tree_flags
+g_troop_tree_prev
+g_troop_tree_next
+g_troop_tree_prev_mesh
+g_troop_tree_next_mesh
+g_troop_tree_name_box
+g_troop_tree_banner
+g_troop_tree_done
+g_troop_tree_num_nodes

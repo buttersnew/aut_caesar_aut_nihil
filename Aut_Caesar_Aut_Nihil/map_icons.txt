@@ -1,5 +1,5 @@
 map_icons_file version 1
-198
+216
 flagbearer_b 0 flagbearer_b 0.200000 114 0.160000 0.173000 0.000000 0
 
 
@@ -120,7 +120,61 @@ village_desert 1 icon_village_desert 0.300000 0 0 0 0 0
 village_desert_burned 1 icon_village_desert_burned 0.300000 0 0 0 0 0
 
 
-nubian_town 1 icon_nubia 0.330000 0 0 0 0 0
+nubian_town 1 icon_nubian_town 0.320000 0 0 0 0 0
+
+
+nubian_castle 1 icon_nubian_castle 0.320000 0 0 0 0 0
+
+
+nubian_village 1 icon_nubian_village 0.300000 0 0 0 0 0
+
+
+nubian_village_burned 1 icon_nubian_village_burned 0.300000 0 0 0 0 0
+
+
+arabian_town 1 icon_arabian_town 0.350000 0 0 0 0 0
+
+
+arabian_town_harbour 1 icon_arabian_town_harbour 0.350000 0 0 0 0 0
+
+
+arabian_castle 1 icon_arabian_castle 0.320000 0 0 0 0 0
+
+
+arabian_village 1 icon_arabian_village 0.300000 0 0 0 0 0
+
+
+arabian_village_burned 1 icon_arabian_village_burned 0.300000 0 0 0 0 0
+
+
+arabian_village_harbour 1 icon_arabian_village_harbour 0.300000 0 0 0 0 0
+
+
+arabian_village_harbour_burned 1 icon_arabian_village_harbour_burned 0.300000 0 0 0 0 0
+
+
+south_arabian_town 1 icon_south_arabian_town 0.350000 0 0 0 0 0
+
+
+south_arabian_town_harbour 1 icon_south_arabian_town_harbour 0.350000 0 0 0 0 0
+
+
+south_arabian_castle 1 icon_south_arabian_castle 0.320000 0 0 0 0 0
+
+
+south_arabian_castle_harbour 1 icon_south_arabian_castle_harbour 0.320000 0 0 0 0 0
+
+
+south_arabian_village 1 icon_south_arabian_village 0.300000 0 0 0 0 0
+
+
+south_arabian_village_burned 1 icon_south_arabian_village_burned 0.300000 0 0 0 0 0
+
+
+south_arabian_village_harbour 1 icon_south_arabian_village_harbour 0.300000 0 0 0 0 0
+
+
+south_arabian_village_harbour_burned 1 icon_south_arabian_village_harbour_burned 0.300000 0 0 0 0 0
 
 
 african_cavalry 0 african_cavalry 0.200000 114 0.160000 0.173000 0.000000 0

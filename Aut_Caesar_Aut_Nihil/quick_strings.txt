@@ -1,4 +1,4 @@
-6163
+6198
 qstr_Recieved_damage_from Recieved_damage_from_fire!
 qstr_{s1}_has_thrown_his_ {s1}_has_thrown_his_spear_{reg19}_units_far.
 qstr_You_rescued_Mathildi You_rescued_Mathildiz!
@@ -6162,3 +6162,38 @@ qstr_You_have_{reg22}_{reg You_have_{reg22}_{reg0?cohorts:cohort}_in_your_party.
 qstr_There_are_{reg22}_{re There_are_{reg22}_{reg0?cohorts:cohort}_stationed_in_town.
 qstr_The_task__{s0}__in_{ The_task_'{s0}'_in_{s4}_has_been_completed.
 qstr_Construction_of_{s0} Construction_of_{s0}_in_{s4}_has_been_completed.
+qstr_Dacians Dacians
+qstr_Britons Britons
+qstr_Caledonians Caledonians
+qstr_Nomads Nomads
+qstr_Germanic_Tribes Germanic_Tribes
+qstr_Judeans Judeans
+qstr_Bosporans Bosporans
+qstr_Sarmatians Sarmatians
+qstr_Britannia_Hibernia_ Britannia,_Hibernia_and_Hispania
+qstr_Germania_and_the_Nor Germania_and_the_North
+qstr_The_Baltic_and_Beyon The_Baltic_and_Beyond
+qstr_Greece_and_the_Balka Greece_and_the_Balkans
+qstr_The_Steppe The_Steppe
+qstr_Caucasus_Persia_and Caucasus,_Persia_and_India
+qstr_Syria_and_Arabia Syria_and_Arabia
+qstr_Africa Africa
+qstr_Outlaws_and_Rebels Outlaws_and_Rebels
+qstr_Italy_and_the_West Italy_and_the_West
+qstr_Germania_and_Dacia Germania_and_Dacia
+qstr_Black_Sea_and_the_St Black_Sea_and_the_Steppe
+qstr_Anatolia_Caucasus_a Anatolia,_Caucasus_and_Persia
+qstr_Judea_Syria_and_Ara Judea,_Syria_and_Arabia
+qstr_Lucius_Caecilius_Iuc Lucius_Caecilius_Iucundus,_son_of_the_freedman_Lucius_Caecilius_Felix,_was_the_auction_banker_of_Pompeii._His_archive_of_wax_tablets_records_auction_payments,_loans_and_municipal_contracts_from_AD_52_to_January_AD_62._The_bronze_portrait_from_his_house_and_the_tablets_are_among_the_best_evidence_for_the_working_life_of_a_Roman_argentarius.
+qstr_Bringing_treasury_mo Bringing_treasury_money
+qstr_Arabs Arabs
+qstr_South_Arabians_and_A South_Arabians_and_Axumites
+qstr_Meroites Meroites
+qstr_Blemmyes Blemmyes
+qstr_{s23}_{s0} {s23}_{s0}
+qstr_Travel_to_ports_in_the Travel_to_ports_in_the_Sinus_Arabicus
+qstr_in_the_Sinus_Arabicu in_the_Sinus_Arabicus
+qstr_in_the_Mare_Nostrum in_the_Mare_Nostrum
+qstr_You_don_t_own_a_ship_{ You_don't_own_a_ship_{s1}.
+qstr_Your_ship_{s1}_is_dr Your_ship_{s1}_is_drawn_up_on_the_coast.
+qstr_Your_ship_{s1}_is_cu Your_ship_{s1}_is_currently_in_{s2}.

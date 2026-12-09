@@ -48,6 +48,7 @@ Use this skill for all Warband Module System (`module_*.py`) tasks. Keep every s
   - `neg|<op>`: Inverts truth value (`(neg|eq, ":a", 0),`).
   - `this_or_next|<op>`: Logical OR with the **next** operation. Chain `this_or_next|` on every item in the OR group *except the last one*.
   - Combined: `(this_or_next|neg|eq, ":a", 1),` followed by `(eq, ":b", 2),`.
+  - **Never put `neg|` or `this_or_next|` on `call_script`.** The engine ignores `neg` there (the line still fails when the script fails), and the compiler rejects `this_or_next`. To negate a `cf_` script, set a flag inside a `try_begin` block and test the flag. `tests/check.py` reports `neg-call-script`.
 - **Loop bounds:** `(try_for_range, ":i", ":start", ":end"),` iterates `start <= i < end` (**upper bound is exclusive**). Never mutate an entity list you are iterating over unless using `try_for_range_backwards` where appropriate.
 
 ## 5. Standard ID Prefixes

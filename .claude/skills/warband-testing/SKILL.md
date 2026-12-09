@@ -35,6 +35,7 @@ Checks (level depends on how certain the result is):
 | `operands-missing` / `operands-extra` | Operand count does not match `header_operations.py` |
 | `params-missing` | `call_script` passes fewer parameters than the script reads |
 | `wse2-unguarded` | WSE2 operation without `(neg|is_vanilla_warband)` before it |
+| `neg-call-script` | `(neg|call_script, ...)`: the engine ignores `neg` there, so the line still fails when the script fails. Set a flag inside a `try_begin` block and test the flag |
 | `slot-type` | A `slot_party_*` constant used with `troop_*_slot` and similar |
 | `global-never-set` | Global is read but never assigned anywhere (always 0) |
 | `maybe-unset` | Local is read where some path has not set it (it is 0 there); the compiler only checks text order |

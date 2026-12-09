@@ -82,7 +82,27 @@ map_icons = [
 ("village_desert", mcn_no_shadow, "icon_village_desert", 0.30, 0),
 ("village_desert_burned", mcn_no_shadow, "icon_village_desert_burned", 0.30, 0),
 
-("nubian_town", mcn_no_shadow, "icon_nubia", 0.33, 0),
+("nubian_town", mcn_no_shadow, "icon_nubian_town", 0.32, 0),
+("nubian_castle", mcn_no_shadow, "icon_nubian_castle", 0.32, 0),
+("nubian_village", mcn_no_shadow, "icon_nubian_village", 0.30, 0),
+("nubian_village_burned", mcn_no_shadow, "icon_nubian_village_burned", 0.30, 0),
+
+("arabian_town", mcn_no_shadow, "icon_arabian_town", 0.35, 0),
+("arabian_town_harbour", mcn_no_shadow, "icon_arabian_town_harbour", 0.35, 0),
+("arabian_castle", mcn_no_shadow, "icon_arabian_castle", 0.32, 0),
+("arabian_village", mcn_no_shadow, "icon_arabian_village", 0.30, 0),
+("arabian_village_burned", mcn_no_shadow, "icon_arabian_village_burned", 0.30, 0),
+("arabian_village_harbour", mcn_no_shadow, "icon_arabian_village_harbour", 0.30, 0),
+("arabian_village_harbour_burned", mcn_no_shadow, "icon_arabian_village_harbour_burned", 0.30, 0),
+
+("south_arabian_town", mcn_no_shadow, "icon_south_arabian_town", 0.35, 0),
+("south_arabian_town_harbour", mcn_no_shadow, "icon_south_arabian_town_harbour", 0.35, 0),
+("south_arabian_castle", mcn_no_shadow, "icon_south_arabian_castle", 0.32, 0),
+("south_arabian_castle_harbour", mcn_no_shadow, "icon_south_arabian_castle_harbour", 0.32, 0),
+("south_arabian_village", mcn_no_shadow, "icon_south_arabian_village", 0.30, 0),
+("south_arabian_village_burned", mcn_no_shadow, "icon_south_arabian_village_burned", 0.30, 0),
+("south_arabian_village_harbour", mcn_no_shadow, "icon_south_arabian_village_harbour", 0.30, 0),
+("south_arabian_village_harbour_burned", mcn_no_shadow, "icon_south_arabian_village_harbour_burned", 0.30, 0),
 
 # ("mine",mcn_no_shadow,"mine", 0.45, 0),
 

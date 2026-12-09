@@ -442,7 +442,6 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_207", "p_town_48"),
     (call_script, "script_give_village_to_center", "p_village_206", "p_town_48"),
     (call_script, "script_give_village_to_center", "p_village_242", "p_town_48"),
-    (call_script, "script_give_village_to_center", "p_village_290", "p_town_48"),
     ##cyrene
     (call_script, "script_give_village_to_center", "p_village_102", "p_castle_41"),
     (call_script, "script_give_village_to_center", "p_village_108", "p_castle_41"),
@@ -1014,6 +1013,7 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_castle_40", "fac_kingdom_23"),
 
     (call_script, "script_give_center_to_faction_aux", "p_castle_41", "fac_kingdom_7"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_91", "fac_kingdom_7"), # Berenike
     (call_script, "script_give_center_to_faction_aux", "p_castle_42", "fac_kingdom_23"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_43", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_44", "fac_kingdom_7"),
@@ -1114,7 +1114,7 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_203", slot_center_culture, "fac_culture_egyptian"),
     (party_set_slot, "p_village_202", slot_center_culture, "fac_culture_egyptian"),
     (party_set_slot, "p_village_95", slot_center_culture, "fac_culture_egyptian"),
-    (party_set_slot, "p_village_290", slot_center_culture, "fac_culture_egyptian"),
+    (party_set_slot, "p_castle_91", slot_center_culture, "fac_culture_egyptian"),
 
     #greek
     (party_set_slot, "p_town_35", slot_center_culture, "fac_culture_greek"),
@@ -1647,6 +1647,13 @@ scripts_hardcoded = [
 
     (call_script, "script_init_desert_cities"),
     (call_script, "script_add_ports_jetty_and_ferry_system"),
+    # ports are known only now: give port towns and castles their harbour icons
+    (try_for_range, ":party", walled_centers_begin, walled_centers_end),
+        (party_slot_eq, ":party", slot_town_port, 1),
+        (store_faction_of_party, ":cur_faction", ":party"),
+        (faction_get_slot, ":culture_no", ":cur_faction", slot_faction_culture),
+        (call_script, "script_set_icon_for_walled_center", ":culture_no", ":party"),
+    (try_end),
 
     (call_script, "script_update_mercenary_units_of_towns"),
     # (call_script, "script_update_companion_candidates_in_taverns"),
@@ -2012,6 +2019,14 @@ scripts_hardcoded = [
         (else_try),
             (eq, ":faction", "fac_culture_bosporan"),
             (party_set_icon, ":party", "icon_village_greek"),
+        (else_try),
+            # Arab, South Arabian and Nubian villages, harbour icons for ports
+            (this_or_next|eq, ":faction", "fac_culture_arabian"),
+            (this_or_next|eq, ":faction", "fac_culture_south_semitic"),
+            (this_or_next|eq, ":faction", "fac_culture_nubian"),
+            (eq, ":faction", "fac_culture_cushitic"),
+            (call_script, "script_village_get_icons", ":party"),
+            (party_set_icon, ":party", reg0),
         (try_end),
     (try_end),
 
@@ -2797,6 +2812,10 @@ scripts_hardcoded = [
     (party_set_slot, "p_castle_41", slot_town_center, "scn_roman_african_castle_ex"),
     (party_set_slot, "p_castle_41", slot_town_castle, "scn_castle_bosporan_in"),
     (party_set_slot, "p_castle_41", slot_town_prison, "scn_roman_african_castle_prison"),
+
+    (party_set_slot, "p_castle_91", slot_town_center, "scn_roman_african_castle_ex"), # Berenike, same as Cyrene
+    (party_set_slot, "p_castle_91", slot_town_castle, "scn_castle_bosporan_in"),
+    (party_set_slot, "p_castle_91", slot_town_prison, "scn_roman_african_castle_prison"),
 
     (party_set_slot, "p_castle_35", slot_town_center, "scn_salona_ex"),
     (party_set_slot, "p_castle_35", slot_town_castle, "scn_salona_in"),
@@ -8237,8 +8256,8 @@ scripts_hardcoded = [
     (else_try),
         (eq, ":button_value", cmenu_landing_point),
         (try_begin),
-            (assign, ":block", walled_centers_end),
-            (try_for_range, ":curr_town", walled_centers_begin, ":block"), #avoid landing points next to ports
+            (assign, ":block", centers_end),
+            (try_for_range, ":curr_town", centers_begin, ":block"), #avoid landing points next to ports (includes village ports)
                 (party_slot_eq, ":curr_town", slot_town_port, 1),
                 (store_distance_to_party_from_party, ":dist", "p_temp_party", ":curr_town"),
                 (lt, ":dist", 7),
@@ -8830,7 +8849,7 @@ scripts_hardcoded = [
     (try_begin), # TRAVEL SYSTEM (Ferry)
         (eq, ":party_no", "p_transporter"),
         (try_begin),
-            (gt, "$travel_town", towns_end), #ferry is in use
+            (is_between, "$travel_town", "p_ferry_1a", "p_transporter"), #ferry is in use (village ports are passenger ships)
             (assign, ":speed_multiplier", 40),
         (else_try),
             (assign, ":speed_multiplier", 75),

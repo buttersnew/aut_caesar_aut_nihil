@@ -32,6 +32,9 @@ Run from the repository root; the script path is `.claude/skills/warband-brf/scr
 
 Every writing command accepts `--dry-run`. Before writing, the tool checks that the file re-encodes byte for byte; afterwards it re-reads the result. It refuses files with mesh, body or skeleton chunks.
 
+## Meshes
+`brf_tool.py` cannot write meshes. To build new meshes from parts of existing ones (e.g. map icons), use the scripts in `aux_functions/map_icons/` (see its `README.md`): they read and write mesh-only BRFs byte for byte, split meshes into parts, render previews, and compose new meshes. For map icons load the `warband-map-icons` skill.
+
 ## Which module folder
 Edit the BRFs and textures of the module folder the game loads, not a copy. In this repository that is the **export folder** (see "Binary Assets" in `AGENTS.md`): check `python aux_functions/sync_assets.py status` first, work on the export folder's `Resource/` and `Textures/`, then copy the result into the repository with `python aux_functions/sync_assets.py pull`. `<module>` below means that folder.
 

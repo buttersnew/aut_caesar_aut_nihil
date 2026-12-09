@@ -30,6 +30,7 @@ TEXT = {
     "recursion": "script calls itself without an exit condition before the call",
     "slot-type": "slot belongs to a different kind of object",
     "maybe-unset": "local variable may be unset here",
+    "neg-call-script": "neg has no effect on call_script",
 }
 REPEATED = 4  # this many identical findings in one block are one finding with a count
 
@@ -247,6 +248,11 @@ class Checker:
                     self._add("operands-extra", "error", block, op, "unknown operation code %d" % op.code)
                     continue
                 if op.code == analysis.CALL_SCRIPT:
+                    if op.neg:
+                        # The engine ignores the neg flag on call_script: the line fails when the script fails,
+                        # so (neg|call_script, "script_cf_x") does the opposite of what it says.
+                        self._add("neg-call-script", "error", block, op,
+                                  "the engine ignores neg here; set a flag in a try_begin block and test the flag")
                     self._call(block, op)
                     continue
                 count, need = len(op.args), info.required_core

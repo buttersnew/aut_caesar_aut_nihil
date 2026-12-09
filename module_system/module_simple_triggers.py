@@ -11663,6 +11663,7 @@ simple_triggers = [
             (disable_party, "p_transporter"),
             #(change_screen_return),
             (try_begin),
+                (this_or_next|is_between, "$travel_town", villages_begin, villages_end), # village ports
                 (is_between, "$travel_town", towns_begin, towns_end),
                 (store_faction_of_party, ":faction", "$travel_town"),
                 (store_relation, ":relation", ":faction", "fac_player_faction"),
@@ -11812,8 +11813,12 @@ simple_triggers = [
                 # (eq,":cur_terrain",rt_river),
                 (assign, ":minimum_distance", 200),
                 (assign, ":closest_village", -1),
+                (call_script, "script_get_party_sea_region", ":party_no"),
+                (assign, ":party_sea", reg0),
                 (try_for_range, ":town_no", towns_begin, towns_end),
                     (party_slot_eq, ":town_no", slot_town_port, 1),
+                    (call_script, "script_get_party_sea_region", ":town_no"),
+                    (eq, reg0, ":party_sea"), # ships can't sail between the seas
                     (store_distance_to_party_from_party, ":dist", ":party_no", ":town_no"),
                     (lt, ":dist", ":minimum_distance"),
                     (assign, ":minimum_distance", ":dist"),

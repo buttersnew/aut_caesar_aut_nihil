@@ -4439,6 +4439,22 @@ s_ma_in_parties_end = s_ma_in_parties_begin+5
 p_port_centers_begin = s_ma_in_parties_end
 p_port_centers_end = p_port_centers_begin + 50 # reserve 50
 
+# Seas that ships can not sail between (separate water bodies on the world map)
+sea_mediterranean = 0 # Mediterranean, Pontos Euxeinos, Atlantic coast
+sea_red_sea       = 1 # Red Sea, Arabian Sea, Persian Gulf
+
+# Shores of the Red Sea. A ship has to land at a port of the shore its land target is on,
+# because the other shore can only be reached by sailing again (see script_get_red_sea_coast).
+red_sea_coast_none    = 0 # on water, on the bridge or outside the Red Sea: any port
+red_sea_coast_african = 1 # Egypt, Eastern Desert, Nubia, Axum (west of the sea)
+red_sea_coast_arabian = 2 # Arabia, Persian Gulf, Arabian Sea (east of the sea)
+
+# $players_ship holds one fleet state per sea:
+#   $players_ship = mediterranean_state + (red_sea_state + 1) * red_sea_fleet_base
+# fleet state: -1 = no ship or sailing with the player, 0 = ships drawn up on the coast (pt_landet_ships),
+#              >0 = center where the ships are docked
+red_sea_fleet_base = 10000
+
 
 region_spain                            = 1
 region_north_africa                     = 2
