@@ -555,7 +555,7 @@ parties = [
 ("black_sea_pirates_spawn_1", "Mare Euxinum", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (44.785, 75.912), []),
 ("blemmyes_spawn", "Eastern Desert", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (105.940, -148.531), []),
 ("gerrha_spawn", "Arabia Deserta", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (183.035, -50.035), []),
-("ma_in_spawn", "Jawf", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (232.182, -147.826), []),
+("ma_in_spawn", "Jawf", pf_disabled|icon_landing_point|pf_is_static|pf_label_large|pf_hide_defenders, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (233.182, -168.826), []),
 
 ("spawn_points_end", "{!}last spawn point", pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners, 0, ai_bhvr_hold, 0, (0, 0), []),
 

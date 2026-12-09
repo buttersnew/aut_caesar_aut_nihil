@@ -63360,11 +63360,14 @@ scripts = scripts_hardcoded + [
             (call_script, "script_get_red_sea_coast", ":target_party"),
             (assign, ":target_coast", reg0),
         (try_end),
+        # The chosen port is kept in :best and only copied to reg0 at the end:
+        # script_get_red_sea_coast writes its answer to reg0 too.
+        (assign, ":best", -1),
         (store_add, ":end", "$g_number_ports", p_port_centers_begin),
         # pass 0: same shore and not at war with the party, pass 1: same shore, pass 2: any port.
         # Ports of the other shore are no use: the party walks into the sea there and becomes a ship again.
         (try_for_range, ":pass", 0, 3),
-            (eq, ":score_to_beat", 99999), # nothing found yet
+            (eq, ":best", -1), # nothing found in the passes before
             (try_for_range, ":slot", p_port_centers_begin, ":end"),
                 (troop_get_slot, ":port_center", "trp_player_camp_chest_end", ":slot"),
                 (call_script, "script_cf_party_is_in_red_sea", ":port_center"),
@@ -63384,25 +63387,38 @@ scripts = scripts_hardcoded + [
                     (assign, ":allowed", 0),
                 (try_end),
                 (eq, ":allowed", 1),
-                (assign, reg0, ":port_center"),
+                (assign, ":best", ":port_center"),
                 (assign, ":score_to_beat", ":distance"),
             (try_end),
-            (try_for_range, ":jetty_no", "p_jetty_1a", "p_jetty_end"), # landing points like the Bab el-Mandeb crossing
-                (call_script, "script_cf_party_is_in_red_sea", ":jetty_no"),
-                (store_distance_to_party_from_party, ":distance", ":target_party", ":jetty_no"),
-                (lt, ":distance", ":score_to_beat"),
-                (assign, ":allowed", 1),
-                (try_begin), # only a landing point of the shore the target is on
-                    (lt, ":pass", 2),
-                    (neq, ":target_coast", red_sea_coast_none),
-                    (call_script, "script_get_red_sea_coast", ":jetty_no"),
-                    (neq, reg0, ":target_coast"),
-                    (assign, ":allowed", 0),
+            (try_begin),
+                (gt, ":pass", 0), # the first pass is for ports only, a jetty is never preferred to a friendly port
+                (try_for_range, ":jetty_no", "p_jetty_1a", "p_jetty_end"), # landing points like the Bab el-Mandeb crossing
+                    (call_script, "script_cf_party_is_in_red_sea", ":jetty_no"),
+                    (store_distance_to_party_from_party, ":distance", ":target_party", ":jetty_no"),
+                    (lt, ":distance", ":score_to_beat"),
+                    (assign, ":allowed", 1),
+                    (try_begin), # only a landing point of the shore the target is on
+                        (lt, ":pass", 2),
+                        (neq, ":target_coast", red_sea_coast_none),
+                        (call_script, "script_get_red_sea_coast", ":jetty_no"),
+                        (neq, reg0, ":target_coast"),
+                        (assign, ":allowed", 0),
+                    (try_end),
+                    (eq, ":allowed", 1),
+                    (assign, ":best", ":jetty_no"),
+                    (assign, ":score_to_beat", ":distance"),
                 (try_end),
-                (eq, ":allowed", 1),
-                (assign, reg0, ":jetty_no"),
-                (assign, ":score_to_beat", ":distance"),
             (try_end),
+        (try_end),
+        (assign, reg0, ":best"),
+        (try_begin), # diagnostic for a test: cheat mode 2 shows where each ship lands
+            (ge, "$cheat_mode", 2),
+            (gt, ":best", 0),
+            (str_store_party_name, s1, ":cur_party"),
+            (str_store_party_name, s2, ":target_party"),
+            (str_store_party_name, s3, ":best"),
+            (assign, reg3, ":target_coast"),
+            (display_message, "@{!}INFO: Red Sea: {s1} heads for {s2} (shore {reg3}) and lands at {s3}"),
         (try_end),
         # 1.islands
     (else_try), #is travelling from britannia away
@@ -63961,19 +63977,24 @@ scripts = scripts_hardcoded + [
         (party_get_position, pos61, ":party_no"),
         (position_get_x, ":x", pos61),
         (position_get_y, ":y", pos61),
-        (le, ":y", -8000),
-        (ge, ":y", -23600),
-        # middle of the sea in centi-units (measured on map.txt, see above)
+        (store_div, ":x", ":x", 100), # positions are in centi-units, the line is in map units
+        (store_div, ":y", ":y", 100),
+        (le, ":y", -80),
+        (ge, ":y", -236),
+        # middle of the sea (measured on map.txt, see above): x + 1.02 * y = -10.09,
+        # written as whole numbers 100 * x + 102 * y < -1009
         (assign, ":african", 0),
         (try_begin),
-            (ge, ":y", -21500), # Red Sea: x + 1.02 * y = -10.09
-            (store_mul, ":line", ":y", 102),
-            (val_add, ":line", ":x"),
+            (ge, ":y", -215),
+            (store_mul, ":line", ":x", 100),
+            (store_mul, ":tmp", ":y", 102),
+            (val_add, ":line", ":tmp"),
             (lt, ":line", -1009),
             (assign, ":african", 1),
-        (else_try), # Gulf of Aden: x + 1.95 * y = -210.7
-            (store_mul, ":line", ":y", 195),
-            (val_add, ":line", ":x"),
+        (else_try), # Gulf of Aden: x + 1.95 * y = -210.7 -> 100 * x + 195 * y < -21070
+            (store_mul, ":line", ":x", 100),
+            (store_mul, ":tmp", ":y", 195),
+            (val_add, ":line", ":tmp"),
             (lt, ":line", -21070),
             (assign, ":african", 1),
         (try_end),
