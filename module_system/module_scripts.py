@@ -64247,14 +64247,14 @@ scripts = scripts_hardcoded + [
 
     (party_set_slot, "p_baquates_town_1", slot_town_center, "scn_baquates_town_1"),
     (party_set_slot, "p_nasamones_town_1", slot_town_center, "scn_nasamones_town_1"),
-    (party_set_slot, "p_gerrha_town_1", slot_town_center, "scn_arabian_town_1"),
-    (party_set_slot, "p_blemmyes_town_1", slot_town_center, "scn_nubian_town_1"),
+    (party_set_slot, "p_gerrha_town_1", slot_town_center, "scn_gerrha_town_1"),
+    (party_set_slot, "p_blemmyes_town_1", slot_town_center, "scn_blemmyes_town_1"),
     (party_set_slot, "p_irish_town_1", slot_town_center, "scn_irish_town_1"),
     (party_set_slot, "p_danish_town_1", slot_town_center, "scn_danish_town_1"),
     (party_set_slot, "p_slavic_town_1", slot_town_center, "scn_slavic_town_1"),
     (party_set_slot, "p_georgian_town_1", slot_town_center, "scn_georgian_town_1"),
     (party_set_slot, "p_dahae_town_1", slot_town_center, "scn_dahae_town_1"),
-    (party_set_slot, "p_ma_in_town_1", slot_town_center, "scn_town_berber_center"),
+    (party_set_slot, "p_ma_in_town_1", slot_town_center, "scn_ma_in_town_1"),
 
     (party_set_slot, "p_baquates_town_1", slot_town_lord, "trp_baquates_king"),
     (party_set_slot, "p_nasamones_town_1", slot_town_lord, "trp_nasamones_king"),

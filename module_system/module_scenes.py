@@ -298,6 +298,15 @@ scenes = [
 ("village_syria_2", sf_generate, "none", "none", (0, 0), (120, 120), -100, "0x00000000300000000005c577000041ef00005ae800003c55", [], [], "outer_terrain_steppe_desert"),
 ("village_syria_3", sf_generate, "none", "none", (0, 0), (120, 120), -100, "0x000000003000050000090240000017ed0000346f0000649d", [], [], "outer_terrain_steppe_desert"),
 
+# Arab, Nubian and Southern Semitic villages. Each pair must stay adjacent: game_set_scenes_for_towns picks first scene + random 0..1.
+# arabian_town_1 and nubian_town_1 were the town scenes of Gerrha and the Blemmyes; the ids stay so their .sco files still match.
+("arabian_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d32023e30007d5f700004d8400003ad2000049db", [], [], "outer_terrain_desert_b"),
+("village_arabian_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001200005000005bd6e000035f600001ee200005144", [], [], "outer_terrain_desert_b"),
+("nubian_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d42005000007d1f70000194c00000c1f000067f5", [], [], "outer_terrain_desert_b"),
+("village_nubian_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001300005000005bd6e0000242000001ee200005144", [], [], "outer_terrain_desert_b"),
+("village_south_semitic_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001200005000005bd6e000003d200001ee200005144", [], [], "outer_terrain_desert_b"),
+("village_south_semitic_2", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001300005000005bd6e000056a900001ee200005144", [], [], "outer_terrain_desert_b"),
+
 
 ("field_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x000000033a059a5a0009525600002005000060e300001175", [], [], "outer_terrain_plain"),
 ##useless
@@ -1039,8 +1048,9 @@ scenes = [
 ("triumph_marsh", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000003300000000005194a000041ef00005ae800003c55", [], [], "outer_terrain_plain"),
 ("baquates_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002dc6005088007d5f70000759c00007438000002c6", [], [], "outer_terrain_desert"),
 ("nasamones_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d32005088007d5f70000687180004e89000002c6", [], [], "outer_terrain_desert_b"),
-("arabian_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d32023e30007d5f700004d8400003ad2000049db", [], [], "outer_terrain_desert_b"),
-("nubian_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d42005000007d1f70000194c00000c1f000067f5", [], [], "outer_terrain_desert_b"),
+("gerrha_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001200005000005bd6e00000e3700001ee200005144", [], [], "outer_terrain_desert_b"),
+("blemmyes_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001300005000005bd6e0000681000001ee200005144", [], [], "outer_terrain_desert_b"),
+("ma_in_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500005000005bd6e0000242000001ee200005144", [], [], "outer_terrain_desert_b"),
 ("irish_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x000000013005213200077dda0000733300002edf000052ba", [], [], "outer_terrain_plain_1 "),
 ("slavic_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000300005000005695d00007fbc00005de100006275", [], [], "outer_terrain_plain"),
 ("danish_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000300005000005695d00007fbc00005de100006275", [], [], "outer_terrain_plain"),
