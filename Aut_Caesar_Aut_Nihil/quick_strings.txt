@@ -1,4 +1,4 @@
-6198
+6199
 qstr_Recieved_damage_from Recieved_damage_from_fire!
 qstr_{s1}_has_thrown_his_ {s1}_has_thrown_his_spear_{reg19}_units_far.
 qstr_You_rescued_Mathildi You_rescued_Mathildiz!
@@ -6197,3 +6197,4 @@ qstr_in_the_Mare_Nostrum in_the_Mare_Nostrum
 qstr_You_don_t_own_a_ship_{ You_don't_own_a_ship_{s1}.
 qstr_Your_ship_{s1}_is_dr Your_ship_{s1}_is_drawn_up_on_the_coast.
 qstr_Your_ship_{s1}_is_cu Your_ship_{s1}_is_currently_in_{s2}.
+qstr_{!}INFO:_Red_Sea:_{s {!}INFO:_Red_Sea:_{s1}_heads_for_{s2}_(shore_{reg3})_and_lands_at_{s3}

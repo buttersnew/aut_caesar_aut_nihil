@@ -807,8 +807,8 @@ scn_village_syria_3 village_syria_3 256 none none 0.000000 0.000000 120.000000 1
 scn_arabian_town_1 arabian_town_1 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002d32023e30007d5f700004d8400003ad2000049db 
   0 
   0 
- outer_terrain_desert_b 
-scn_village_arabian_2 village_arabian_2 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001200005000005bd6e000035f600001ee200005144 
+ outer_terrain_desert_mountain 
+scn_village_arabian_2 village_arabian_2 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000020000c14000380e0000041ef00005ae800003c55 
   0 
   0 
  outer_terrain_desert_b 
@@ -820,14 +820,14 @@ scn_village_nubian_2 village_nubian_2 256 none none 0.000000 0.000000 100.000000
   0 
   0 
  outer_terrain_desert_b 
-scn_village_south_semitic_1 village_south_semitic_1 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001200005000005bd6e000003d200001ee200005144 
+scn_village_south_semitic_1 village_south_semitic_1 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000500005020005a16800003f9900007d5600002a9c 
   0 
   0 
- outer_terrain_desert_b 
+ outer_terrain_desert 
 scn_village_south_semitic_2 village_south_semitic_2 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300005000005bd6e000056a900001ee200005144 
   0 
   0 
- outer_terrain_desert_b 
+ outer_terrain_desert_mountain 
 scn_field_1 field_1 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000033a059a5a0009525600002005000060e300001175 
   0 
   0 

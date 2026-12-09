@@ -2334,6 +2334,7 @@ scripts = scripts_hardcoded + [
     (call_script, "script_set_trade_route_between_centers", "p_town_19", "p_town_22"),
     (call_script, "script_set_trade_route_between_centers", "p_town_19", "p_town_27"),
     (call_script, "script_set_trade_route_between_centers", "p_town_19", "p_town_47"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_19", "p_town_57"),
 
     (call_script, "script_set_trade_route_between_centers", "p_town_20", "p_town_48"),
     (call_script, "script_set_trade_route_between_centers", "p_town_20", "p_town_19"),
@@ -2503,7 +2504,7 @@ scripts = scripts_hardcoded + [
     (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_20"),
     (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_19"),
     (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_10"),
-    #   (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_13"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_55"),
     (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_28"),
     (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_32"),
     (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_34"),
@@ -2545,20 +2546,22 @@ scripts = scripts_hardcoded + [
     (call_script, "script_set_trade_route_between_centers", "p_town_54", "p_town_29"),
 
     (call_script, "script_set_trade_route_between_centers", "p_town_55", "p_town_48"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_48", "p_town_55"),
     (call_script, "script_set_trade_route_between_centers", "p_town_55", "p_town_56"),
+
     (call_script, "script_set_trade_route_between_centers", "p_town_56", "p_town_55"),
     (call_script, "script_set_trade_route_between_centers", "p_town_56", "p_town_57"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_57", "p_town_56"),
     (call_script, "script_set_trade_route_between_centers", "p_town_56", "p_town_58"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_58", "p_town_56"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_57", "p_town_58"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_58", "p_town_57"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_57", "p_town_19"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_19", "p_town_57"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_58", "p_town_59"),
-    (call_script, "script_set_trade_route_between_centers", "p_town_59", "p_town_58"),
     (call_script, "script_set_trade_route_between_centers", "p_town_56", "p_town_59"),
+
+    (call_script, "script_set_trade_route_between_centers", "p_town_57", "p_town_56"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_57", "p_town_58"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_57", "p_town_19"),
+
+    (call_script, "script_set_trade_route_between_centers", "p_town_58", "p_town_56"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_58", "p_town_57"),
+    (call_script, "script_set_trade_route_between_centers", "p_town_58", "p_town_59"),
+
+    (call_script, "script_set_trade_route_between_centers", "p_town_59", "p_town_58"),
     (call_script, "script_set_trade_route_between_centers", "p_town_59", "p_town_56"),
 ]),
 
