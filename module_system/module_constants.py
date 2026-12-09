@@ -4422,6 +4422,10 @@ cb3_normal = 2
 cb3_dull = 3
 
 #use trp_player_camp_chest_end to store minor faction raider parties and removing a loop over all parties
+# Slot layout of trp_player_camp_chest_end (nothing else may write troop slots on this troop):
+#   1 .. p_port_centers_begin-1                  raider parties of the minor factions (script_store_party)
+#   p_port_centers_begin .. p_port_centers_end-1  port centers (script_add_ports_jetty_and_ferry_system),
+#                                                 one slot per center with slot_town_port, so at most 50 ports
 s_gerrhaean_parties_begin = 1
 s_gerrhaean_parties_end = s_gerrhaean_parties_begin+5
 s_blemmyan_parties_begin = s_gerrhaean_parties_end

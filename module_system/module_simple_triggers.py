@@ -11664,7 +11664,7 @@ simple_triggers = [
             #(change_screen_return),
             (try_begin),
                 (this_or_next|is_between, "$travel_town", villages_begin, villages_end), # village ports
-                (is_between, "$travel_town", towns_begin, towns_end),
+                (is_between, "$travel_town", walled_centers_begin, walled_centers_end), # town and castle ports
                 (store_faction_of_party, ":faction", "$travel_town"),
                 (store_relation, ":relation", ":faction", "fac_player_faction"),
                 (ge, ":relation", 0), #VC-2270
@@ -11815,8 +11815,9 @@ simple_triggers = [
                 (assign, ":closest_village", -1),
                 (call_script, "script_get_party_sea_region", ":party_no"),
                 (assign, ":party_sea", reg0),
-                (try_for_range, ":town_no", towns_begin, towns_end),
-                    (party_slot_eq, ":town_no", slot_town_port, 1),
+                (store_add, ":end", "$g_number_ports", p_port_centers_begin),
+                (try_for_range, ":slot", p_port_centers_begin, ":end"), # town, castle and village ports
+                    (troop_get_slot, ":town_no", "trp_player_camp_chest_end", ":slot"),
                     (call_script, "script_get_party_sea_region", ":town_no"),
                     (eq, reg0, ":party_sea"), # ships can't sail between the seas
                     (store_distance_to_party_from_party, ":dist", ":party_no", ":town_no"),
