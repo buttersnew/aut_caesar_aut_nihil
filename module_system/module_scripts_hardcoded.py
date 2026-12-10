@@ -32,22 +32,22 @@ scripts_hardcoded = [
 # script_game_start
 # This script is called when a new game is started
 # INPUT: none
-("game_start",[
+("game_start", [
 
     (troop_set_slot, "trp_global_variables", g_iazyges_event, 0),
 
-    (troop_set_slot, "trp_global_variables", g_iazyges_event, 0),#not triggered yet
+    (troop_set_slot, "trp_global_variables", g_iazyges_event, 0), #not triggered yet
 
     #default starting year
     (troop_set_slot, "trp_global_variables", g_starting_year, 63),
 
     #for cheats
     (troop_set_slot, "trp_global_variables", g_is_dev, 1),
-    (assign, "$g_campaign_type", g_campaign_story_rome),#campaign type
+    (assign, "$g_campaign_type", g_campaign_story_rome), #campaign type
 
-    (troop_set_slot, "trp_household_villa", slot_troop_spouse, "scn_domus_mare_interior"),#for domus mare scene upgrade
+    (troop_set_slot, "trp_household_villa", slot_troop_spouse, "scn_domus_mare_interior"), #for domus mare scene upgrade
 
-    (assign, reg62, 0),#used for script_view_party_members
+    (assign, reg62, 0), #used for script_view_party_members
     (quest_set_slot, "qst_olympic_games", slot_quest_dont_give_again_remaining_days, 204),
 
     (call_script, "script_update_party_creation_random_limits"),
@@ -78,7 +78,7 @@ scripts_hardcoded = [
     #formation
     (assign, "$form_ai_autorotate", 1),
 
-    (assign, "$g_corruption_check", ACAN_CORRUPT_SAVE_CHECK),#check if save is corrupted
+    (assign, "$g_corruption_check", ACAN_CORRUPT_SAVE_CHECK), #check if save is corrupted
     (troop_set_slot, "trp_global_variables", g_corruption_check, ACAN_CORRUPT_SAVE_CHECK),
     (troop_set_slot, "trp_global_variables", g_acan_version, ACAN_VERSION),
 
@@ -108,7 +108,7 @@ scripts_hardcoded = [
     (assign, "$reduce_factor", 1),
 
     ##moral options
-    (assign, "$moral_shock", 45),             #was 30 in vc
+    (assign, "$moral_shock", 45), #was 30 in vc
     (assign, "$battle_ratio_multiple", 6000), #was 7000
     (assign, "$agent_run_away_multiplier", 10), #was 7000
     (assign, "$dead_effect_on_killer", 1), #was 0
@@ -125,7 +125,7 @@ scripts_hardcoded = [
 
     # (assign, "$g_riddle", 0),
     (assign, "$nero_events", 0),
-   # (assign, "$FormAI_AI_no_defense", 0),
+    # (assign, "$FormAI_AI_no_defense", 0),
     (assign, "$players_ship", -1),
     (assign, "$conducted_census", -1),
     (assign, "$g_timer", -1),
@@ -134,18 +134,18 @@ scripts_hardcoded = [
     (assign, "$g_rank", 0),
     (assign, "$g_heir_of_rome", -1),
     (assign, "$jewish_revolt", 0),
-    (assign, "$edict1", 0),##das ist die abschaffen von diesen petitionen
-    (assign, "$edict2", 1),##das ist das sitten gesetz von kaiser augustus
-    (assign, "$edict3", 0),##das ist das gesetz womit es verboten wird christen zu verfolgen
-    (assign, "$edict4", 0),##das ist das gesetz womit christenverfolgung zur staatsangelegenheit wird
-    (assign, "$edict5", 0),##das ist das gesetz womit allen freien reichsbewohnern das bugerrecht verliehen wird
-    (assign, "$edict6", 0),##reichsverfassung + nachfolgegesetz
+    (assign, "$edict1", 0), ##das ist die abschaffen von diesen petitionen
+    (assign, "$edict2", 1), ##das ist das sitten gesetz von kaiser augustus
+    (assign, "$edict3", 0), ##das ist das gesetz womit es verboten wird christen zu verfolgen
+    (assign, "$edict4", 0), ##das ist das gesetz womit christenverfolgung zur staatsangelegenheit wird
+    (assign, "$edict5", 0), ##das ist das gesetz womit allen freien reichsbewohnern das bugerrecht verliehen wird
+    (assign, "$edict6", 0), ##reichsverfassung + nachfolgegesetz
     ##jetzt kommen ein paar gesetze aus republikanischer Zeit
-    (assign, "$edict7", 1),##Lex frumentaria et agraria: maximaler getreide preis: 100 denarii per unit,
-               ## this means 1000 denarii for scenter price slot,
-    (assign, "$edict8", 1),##Lex militaris minimal alter von Rekruten ist 17 Jahre
-    (assign, "$edict9", 0),##Alimenta von trajan
-    (assign, "$edict10",0),##rename month
+    (assign, "$edict7", 1), ##Lex frumentaria et agraria: maximaler getreide preis: 100 denarii per unit,
+    ## this means 1000 denarii for scenter price slot,
+    (assign, "$edict8", 1), ##Lex militaris minimal alter von Rekruten ist 17 Jahre
+    (assign, "$edict9", 0), ##Alimenta von trajan
+    (assign, "$edict10", 0), ##rename month
     (assign, "$edict11", 1), # manumisson tax
     (assign, "$g_libelli", 0),
     (assign, "$g_civil_war", 0),
@@ -158,19 +158,19 @@ scripts_hardcoded = [
     (assign, "$g_dplmc_lord_recycling", 1),
     (faction_set_slot, "fac_player_supporters_faction", slot_faction_state, sfs_inactive),
 
-    (call_script, "script_dplmc_update_info_settings"),##to display the option in game concepts
+    (call_script, "script_dplmc_update_info_settings"), ##to display the option in game concepts
 
-    (assign,"$player_ambushed",0),
+    (assign, "$player_ambushed", 0),
     (assign, "$gwenny", -1),
     (assign, "$g_last_affiliate_attempt", 0),
     (assign, "$g_player_affiliated_troop", -1),
 
-    (assign,"$g_nino_varon",0),##the children of the player
-    (assign,"$g_nina_chica",0),
+    (assign, "$g_nino_varon", 0), ##the children of the player
+    (assign, "$g_nina_chica", 0),
     (assign, "$g_spouse_embarazada", 0), #spouse prego
     (options_set_battle_size, 0),
 
-    (assign, "$first_time", 0),	#squelch compiler warnings
+    (assign, "$first_time", 0), #squelch compiler warnings
 
     (assign, "$praefectus_urbani", "trp_tigellinus"),
 
@@ -183,8 +183,8 @@ scripts_hardcoded = [
     # (assign, "$g_support", 0), #1 menas player get support form a lord, 2 means lord gets support from player. in g_who is stored who was supported
     (assign, "$form_ai_off", 0),
 
-    (assign, "$season", 1),#add game start it is summer
-    (assign, "$g_fire", 0),#create fire of roma
+    (assign, "$season", 1), #add game start it is summer
+    (assign, "$g_fire", 0), #create fire of roma
 
     #SB : default parameters for post-battle continuation
     (call_script, "script_setup_camera_keys"),
@@ -210,7 +210,7 @@ scripts_hardcoded = [
     (call_script, "script_initialize_faction_troop_types"),
 
     #set slots
-    (troop_set_slot, "trp_player", slot_troop_influence, 0),#influence test
+    (troop_set_slot, "trp_player", slot_troop_influence, 0), #influence test
     (troop_set_slot, "trp_player", slot_troop_occupation, slto_kingdom_hero),
 
     (try_for_range, ":npc", active_npcs_including_player_begin, kingdom_ladies_end),
@@ -218,9 +218,9 @@ scripts_hardcoded = [
             (eq, ":npc", "trp_kingdom_heroes_including_player_begin"),
             (assign, ":npc", "trp_player"),
         (try_end),
-        (troop_set_slot, ":npc",slot_troop_aux, -1),
-        (troop_set_slot, ":npc",slot_troop_legion, -1),
-        (troop_set_slot, ":npc",slot_troop_govern, -1),
+        (troop_set_slot, ":npc", slot_troop_aux, -1),
+        (troop_set_slot, ":npc", slot_troop_legion, -1),
+        (troop_set_slot, ":npc", slot_troop_govern, -1),
         (troop_set_slot, ":npc", slot_troop_tortured_by, -1),
         (troop_set_slot, ":npc", slot_troop_spouse, -1),
 
@@ -240,8 +240,8 @@ scripts_hardcoded = [
         (troop_set_slot, ":npc", slot_troop_assassin_attempt, 0),
         (troop_set_slot, ":npc", slot_troop_banner_scene_prop, 0),
         (store_random_in_range, ":decision_seed", 0, 10000),
-        (troop_set_slot, ":npc", slot_troop_set_decision_seed, ":decision_seed"),	#currently not used
-        (troop_set_slot, ":npc", slot_troop_temp_decision_seed, ":decision_seed"),	#currently not used, holds for at least 24 hours
+        (troop_set_slot, ":npc", slot_troop_set_decision_seed, ":decision_seed"), #currently not used
+        (troop_set_slot, ":npc", slot_troop_temp_decision_seed, ":decision_seed"), #currently not used, holds for at least 24 hours
 
         (neq, ":npc", "trp_player"),
         (troop_set_slot, ":npc", slot_troop_leaded_party, -1),
@@ -252,33 +252,33 @@ scripts_hardcoded = [
             (troop_set_slot, ":npc", slot_troop_culture, ":culture"),
         (try_end),
 
-        (neg|is_between, ":npc", companions_begin, companions_end),#not for companions
+        (neg|is_between, ":npc", companions_begin, companions_end), #not for companions
 
         ##construct normal distribution
-        (store_random_in_range, ":trade_skill", -6, 6),# -5 to 5
-        (store_random_in_range, reg0, -6, 6),# -5 to 5
+        (store_random_in_range, ":trade_skill", -6, 6), # -5 to 5
+        (store_random_in_range, reg0, -6, 6), # -5 to 5
         (val_add, ":trade_skill", reg0),
         (val_abs, ":trade_skill"),
         (troop_raise_skill, ":npc", "skl_trade", ":trade_skill"),
 
-        (store_random_in_range, ":engineer_skill", -6, 6),# -5 to 5
-        (store_random_in_range, reg0, -6, 6),# -5 to 5
+        (store_random_in_range, ":engineer_skill", -6, 6), # -5 to 5
+        (store_random_in_range, reg0, -6, 6), # -5 to 5
         (val_add, ":engineer_skill", reg0),
         (val_abs, ":engineer_skill"),
         (troop_raise_skill, ":npc", "skl_engineer", ":engineer_skill"),
     (try_end),
     #saqueo para centers. Siege warfare
     (try_for_range, ":center_no", centers_begin, centers_end),
-        (party_set_slot,":center_no",slot_center_blockaded,0),#siege stuff
-        (party_set_slot,":center_no",slot_center_blockaded_time,0),
+        (party_set_slot, ":center_no", slot_center_blockaded, 0), #siege stuff
+        (party_set_slot, ":center_no", slot_center_blockaded_time, 0),
         (party_set_slot, ":center_no", slot_center_mantlets_placed, 0),
-        (party_set_slot,":center_no",slot_center_ladder_time,0),
-        (party_set_slot,":center_no",slot_center_latrines,0),
-        (party_set_slot,":center_no",slot_center_infiltration_type,0),
-        (party_set_slot,":center_no",slot_center_pursue,0),##for christian
-        (party_set_slot,":center_no",slot_crucified_slave_icon,-1),#for christian
+        (party_set_slot, ":center_no", slot_center_ladder_time, 0),
+        (party_set_slot, ":center_no", slot_center_latrines, 0),
+        (party_set_slot, ":center_no", slot_center_infiltration_type, 0),
+        (party_set_slot, ":center_no", slot_center_pursue, 0), ##for christian
+        (party_set_slot, ":center_no", slot_crucified_slave_icon, -1), #for christian
         (try_for_range, ":buildings", village_improvements_begin, walled_center_improvements_end),
-            (party_set_slot, ":center_no",":buildings", 0),
+            (party_set_slot, ":center_no", ":buildings", 0),
         (try_end),
     (try_end),
 
@@ -328,7 +328,7 @@ scripts_hardcoded = [
     (try_for_range, ":fac", minor_kingdoms_begin, minor_kingdoms_end),
         (faction_set_slot, ":fac", slot_faction_player_tributary, -1),
     (try_end),
-# Towns:
+    # Towns:
     (try_for_range, ":item_no", trade_goods_begin, trade_goods_end),
         (store_sub, ":offset", ":item_no", trade_goods_begin),
         (val_add, ":offset", slot_town_trade_good_prices_begin),
@@ -338,7 +338,7 @@ scripts_hardcoded = [
     (try_end),
 
     (call_script, "script_initialize_trade_routes"),
-	  (call_script, "script_initialize_sea_trade_routes"), ###Seatrade Marker
+    (call_script, "script_initialize_sea_trade_routes"), ###Seatrade Marker
     (call_script, "script_initialize_town_arena_info"),
     #start some tournaments
     (try_for_range, ":town_no", towns_begin, towns_end),
@@ -706,49 +706,86 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_252", "p_town_52"),
     (call_script, "script_give_village_to_center", "p_village_251", "p_town_52"),
 
+    (call_script, "script_give_village_to_center", "p_village_258", "p_town_53"),
+    (call_script, "script_give_village_to_center", "p_village_259", "p_town_53"),
+    (call_script, "script_give_village_to_center", "p_village_260", "p_town_53"),
+
+    (call_script, "script_give_village_to_center", "p_village_261", "p_castle_81"),
+
+    (call_script, "script_give_village_to_center", "p_village_263", "p_town_54"),
+    (call_script, "script_give_village_to_center", "p_village_264", "p_town_54"),
+
+    (call_script, "script_give_village_to_center", "p_village_262", "p_castle_82"),
+    # red sea
+    (call_script, "script_give_village_to_center", "p_village_265", "p_castle_83"),
+    (call_script, "script_give_village_to_center", "p_village_266", "p_castle_84"),
+    (call_script, "script_give_village_to_center", "p_village_267", "p_castle_85"),
+    (call_script, "script_give_village_to_center", "p_village_268", "p_town_55"),
+    (call_script, "script_give_village_to_center", "p_village_269", "p_town_55"),
+    (call_script, "script_give_village_to_center", "p_village_270", "p_town_55"),
+    (call_script, "script_give_village_to_center", "p_village_271", "p_town_55"),
+    (call_script, "script_give_village_to_center", "p_village_272", "p_town_56"),
+    (call_script, "script_give_village_to_center", "p_village_273", "p_town_56"),
+    (call_script, "script_give_village_to_center", "p_village_274", "p_town_56"),
+    (call_script, "script_give_village_to_center", "p_village_275", "p_castle_86"),
+    (call_script, "script_give_village_to_center", "p_village_276", "p_castle_47"),
+    (call_script, "script_give_village_to_center", "p_village_277", "p_castle_87"),
+    (call_script, "script_give_village_to_center", "p_village_278", "p_castle_88"),
+    (call_script, "script_give_village_to_center", "p_village_279", "p_town_57"),
+    (call_script, "script_give_village_to_center", "p_village_280", "p_town_57"),
+    (call_script, "script_give_village_to_center", "p_village_281", "p_town_57"),
+    (call_script, "script_give_village_to_center", "p_village_282", "p_castle_89"),
+    (call_script, "script_give_village_to_center", "p_village_283", "p_castle_90"),
+    (call_script, "script_give_village_to_center", "p_village_284", "p_town_58"),
+    (call_script, "script_give_village_to_center", "p_village_285", "p_town_58"),
+    (call_script, "script_give_village_to_center", "p_village_286", "p_town_58"),
+    (call_script, "script_give_village_to_center", "p_village_287", "p_town_59"),
+    (call_script, "script_give_village_to_center", "p_village_288", "p_town_59"),
+    (call_script, "script_give_village_to_center", "p_village_289", "p_town_59"),
+
     (call_script, "script_give_village_to_center", "p_village_255", "p_castle_79"),
     (call_script, "script_give_village_to_center", "p_village_256", "p_castle_80"),
 
-	  ##Holy Sides
+    ##Holy Sides
     (call_script, "script_init_barbarian_holy_sides"),
-   # Towns (loop)
-    (try_for_range, ":town_no", towns_begin, towns_end),#ich verwend die selben scenen, sonst werd ich wahnsinnig
+    # Towns (loop)
+    (try_for_range, ":town_no", towns_begin, towns_end), #ich verwend die selben scenen, sonst werd ich wahnsinnig
         (store_sub, ":offset", ":town_no", towns_begin),
-        (party_set_slot,":town_no", slot_party_type, spt_town),
+        (party_set_slot, ":town_no", slot_party_type, spt_town),
         (store_add, ":cur_object_no", "trp_town_1_mayor", ":offset"),
         (try_begin),
             (neg|is_between, ":cur_object_no", mayors_begin, mayors_end),
             (display_message, "@ERROR: NOT enough mayors!!"),
         (try_end),
-        (party_set_slot,":town_no", slot_town_elder, ":cur_object_no"),
+        (party_set_slot, ":town_no", slot_town_elder, ":cur_object_no"),
         (store_add, ":cur_object_no", "trp_town_1_tavernkeeper", ":offset"),
-        (party_set_slot,":town_no", slot_town_tavernkeeper, ":cur_object_no"),
+        (party_set_slot, ":town_no", slot_town_tavernkeeper, ":cur_object_no"),
         (store_add, ":cur_object_no", "trp_town_1_weaponsmith", ":offset"),
-        (party_set_slot,":town_no", slot_town_weaponsmith, ":cur_object_no"),
+        (party_set_slot, ":town_no", slot_town_weaponsmith, ":cur_object_no"),
         (store_add, ":cur_object_no", "trp_town_1_armorer", ":offset"),
-        (party_set_slot,":town_no", slot_town_armorer, ":cur_object_no"),
+        (party_set_slot, ":town_no", slot_town_armorer, ":cur_object_no"),
         (store_add, ":cur_object_no", "trp_town_1_merchant", ":offset"),
-        (party_set_slot,":town_no", slot_town_merchant, ":cur_object_no"),
+        (party_set_slot, ":town_no", slot_town_merchant, ":cur_object_no"),
         (store_add, ":cur_object_no", "trp_town_1_horse_merchant", ":offset"),
-        (party_set_slot,":town_no", slot_town_horse_merchant, ":cur_object_no"),
+        (party_set_slot, ":town_no", slot_town_horse_merchant, ":cur_object_no"),
         (store_add, ":cur_object_no", "trp_town_1_master_craftsman", ":offset"),
-        (party_set_slot,":town_no", slot_town_mastercraftman, ":cur_object_no"),
+        (party_set_slot, ":town_no", slot_town_mastercraftman, ":cur_object_no"),
         # (party_set_slot,":town_no", slot_town_reinforcement_party_template, "pt_center_reinforcements"),
     (try_end),
     # Castles
     (try_for_range, ":castle_no", castles_begin, castles_end),
         # (party_set_slot,":castle_no", slot_town_reinforcement_party_template, "pt_center_reinforcements"),
-        (party_set_slot,":castle_no", slot_party_type, spt_castle),
-        (party_set_slot,":castle_no", slot_center_is_besieged_by, -1),
+        (party_set_slot, ":castle_no", slot_party_type, spt_castle),
+        (party_set_slot, ":castle_no", slot_center_is_besieged_by, -1),
     (try_end),
     #seneschals - dckplmc
     (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
         (store_sub, ":offset", ":center_no", walled_centers_begin),
         (store_add, ":cur_object_no", "trp_town_1_seneschal", ":offset"),
-        (party_set_slot,":center_no", slot_town_seneschal, ":cur_object_no"),
+        (party_set_slot, ":center_no", slot_town_seneschal, ":cur_object_no"),
         #(party_set_flags, ":center_no", pf_limit_members, 1),
     (try_end),
-	  # Villages characters
+    # Villages characters
     (try_for_range, ":village_no", villages_begin, villages_end),
         (store_sub, ":offset", ":village_no", villages_begin),
         (store_add, ":store_troop_no", "trp_village_1_elder", ":offset"),
@@ -756,9 +793,9 @@ scripts_hardcoded = [
             (neg|is_between, ":store_troop_no", village_elders_begin, village_elders_end),
             (display_message, "@ERROR: NOT enough village elders!!"),
         (try_end),
-        (party_set_slot,":village_no", slot_town_elder, ":store_troop_no"),
-        (party_set_slot,":village_no", slot_party_type, spt_village),
-        (party_set_slot,":village_no", slot_village_raided_by, -1),
+        (party_set_slot, ":village_no", slot_town_elder, ":store_troop_no"),
+        (party_set_slot, ":village_no", slot_party_type, spt_village),
+        (party_set_slot, ":village_no", slot_village_raided_by, -1),
     (try_end),
     (try_for_range, ":center_no", centers_begin, centers_end),
         (party_set_slot, ":center_no", slot_center_last_spotted_enemy, -1),
@@ -924,6 +961,10 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_town_51", "fac_kingdom_6"),
     (call_script, "script_give_center_to_faction_aux", "p_town_52", "fac_kingdom_6"),
 
+    (call_script, "script_give_center_to_faction_aux", "p_town_53", "fac_kingdom_28"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_54", "fac_kingdom_29"),
+
+
     (call_script, "script_give_center_to_faction_aux", "p_castle_1", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_2", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_3", "fac_kingdom_7"),
@@ -972,12 +1013,13 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_castle_40", "fac_kingdom_23"),
 
     (call_script, "script_give_center_to_faction_aux", "p_castle_41", "fac_kingdom_7"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_91", "fac_kingdom_7"), # Berenike
     (call_script, "script_give_center_to_faction_aux", "p_castle_42", "fac_kingdom_23"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_43", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_44", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_45", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_46", "fac_kingdom_7"),
-    (call_script, "script_give_center_to_faction_aux", "p_castle_47", "fac_kingdom_7"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_47", "fac_kingdom_33"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_48", "fac_kingdom_6"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_49", "fac_kingdom_4"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_50", "fac_kingdom_16"),
@@ -1015,13 +1057,30 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_castle_79", "fac_kingdom_6"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_80", "fac_kingdom_6"),
 
+    (call_script, "script_give_center_to_faction_aux", "p_castle_81", "fac_kingdom_28"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_82", "fac_kingdom_29"),
+    # red sea kingdoms
+    (call_script, "script_give_center_to_faction_aux", "p_town_55", "fac_kingdom_30"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_83", "fac_kingdom_30"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_84", "fac_kingdom_30"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_85", "fac_kingdom_30"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_57", "fac_kingdom_31"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_88", "fac_kingdom_31"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_56", "fac_kingdom_32"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_86", "fac_kingdom_32"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_87", "fac_kingdom_33"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_58", "fac_kingdom_34"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_89", "fac_kingdom_34"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_90", "fac_kingdom_34"),
+    (call_script, "script_give_center_to_faction_aux", "p_town_59", "fac_kingdom_35"),
+
     #set original factions
     (try_for_range, ":center_no", centers_begin, centers_end),
         (store_faction_of_party, ":original_faction", ":center_no"),
         (faction_get_slot, ":culture", ":original_faction", slot_faction_culture),
-        (party_set_slot, ":center_no", slot_center_culture,  ":culture"),
-        (party_set_slot, ":center_no", slot_center_original_faction,  ":original_faction"),
-        (party_set_slot, ":center_no", slot_center_ex_faction,  ":original_faction"),
+        (party_set_slot, ":center_no", slot_center_culture, ":culture"),
+        (party_set_slot, ":center_no", slot_center_original_faction, ":original_faction"),
+        (party_set_slot, ":center_no", slot_center_ex_faction, ":original_faction"),
     (try_end),
     # change culture for some occupied centers
     # arabs
@@ -1055,6 +1114,7 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_203", slot_center_culture, "fac_culture_egyptian"),
     (party_set_slot, "p_village_202", slot_center_culture, "fac_culture_egyptian"),
     (party_set_slot, "p_village_95", slot_center_culture, "fac_culture_egyptian"),
+    (party_set_slot, "p_castle_91", slot_center_culture, "fac_culture_egyptian"),
 
     #greek
     (party_set_slot, "p_town_35", slot_center_culture, "fac_culture_greek"),
@@ -1097,11 +1157,11 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_132", slot_center_culture, "fac_culture_berber"),
     (party_set_slot, "p_village_228", slot_center_culture, "fac_culture_berber"),
 
-    (party_set_slot, "p_village_134", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_village_135", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_village_137", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_village_108", slot_center_culture, "fac_culture_garmantian"),
-    (party_set_slot, "p_village_102", slot_center_culture, "fac_culture_garmantian"),
+    (party_set_slot, "p_village_134", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_village_135", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_village_137", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_village_108", slot_center_culture, "fac_culture_garamantian"),
+    (party_set_slot, "p_village_102", slot_center_culture, "fac_culture_garamantian"),
 
     #arbela, king of Adiabene, arabs as vassals of parthia
     (party_set_slot, "p_castle_30", slot_center_culture, "fac_culture_syrian"),
@@ -1134,10 +1194,10 @@ scripts_hardcoded = [
     (try_for_range, ":province", p_hisp_tarraco, p_provinces_end),
         (try_for_range, ":walled_center", walled_centers_begin, walled_centers_end),
             (store_faction_of_party, ":fac", ":walled_center"),
-            (faction_slot_eq, ":fac", slot_faction_government_type, gov_imperial),#is imperial government
+            (faction_slot_eq, ":fac", slot_faction_government_type, gov_imperial), #is imperial government
             (party_slot_eq, ":walled_center", slot_center_province, ":province"),
             (troop_get_slot, ":governor", "trp_province_array", ":province"),
-            (troop_set_slot, ":governor", slot_troop_govern, ":province"),#set slot properly
+            (troop_set_slot, ":governor", slot_troop_govern, ":province"), #set slot properly
             (call_script, "script_give_center_to_lord2", ":walled_center", ":governor", 0),
         (try_end),
     (try_end),
@@ -1163,6 +1223,15 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_lord2", "p_town_24", "trp_kingdom_2_lord", 0),
     (call_script, "script_give_center_to_lord2", "p_town_7", "trp_kingdom_3_lord", 0),
 
+    (call_script, "script_give_center_to_lord2", "p_town_53", "trp_kingdom_28_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_54", "trp_kingdom_29_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_55", "trp_kingdom_30_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_57", "trp_kingdom_31_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_56", "trp_kingdom_32_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_castle_47", "trp_kingdom_33_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_58", "trp_kingdom_34_lord", 0),
+    (call_script, "script_give_center_to_lord2", "p_town_59", "trp_kingdom_35_lord", 0),
+
     (party_set_slot, "p_town_6", slot_center_has_slave_market, 1),
     (party_set_slot, "p_town_13", slot_center_has_slave_market, 1),
     (party_set_slot, "p_town_20", slot_center_has_slave_market, 1),
@@ -1183,12 +1252,20 @@ scripts_hardcoded = [
     (troop_set_slot, "trp_kingdom_8_lord", slot_troop_home, "p_town_43"),
     (troop_set_slot, "trp_kingdom_2_lord", slot_troop_home, "p_town_24"),
     (troop_set_slot, "trp_kingdom_3_lord", slot_troop_home, "p_town_7"),
+    (troop_set_slot, "trp_kingdom_28_lord", slot_troop_home, "p_town_53"),
+    (troop_set_slot, "trp_kingdom_29_lord", slot_troop_home, "p_town_54"),
+    (troop_set_slot, "trp_kingdom_30_lord", slot_troop_home, "p_town_55"),
+    (troop_set_slot, "trp_kingdom_31_lord", slot_troop_home, "p_town_57"),
+    (troop_set_slot, "trp_kingdom_32_lord", slot_troop_home, "p_town_56"),
+    (troop_set_slot, "trp_kingdom_33_lord", slot_troop_home, "p_castle_47"),
+    (troop_set_slot, "trp_kingdom_34_lord", slot_troop_home, "p_town_58"),
+    (troop_set_slot, "trp_kingdom_35_lord", slot_troop_home, "p_town_59"),
 
     (call_script, "script_assign_lords_to_empty_centers"),
 
     ##pyramids is culutre_6
-    (party_set_slot, "p_pyramids", slot_center_culture,  "fac_culture_parthian"),
-    (party_set_slot, "p_forest", slot_center_culture,  "fac_culture_germanic"),
+    (party_set_slot, "p_pyramids", slot_center_culture, "fac_culture_parthian"),
+    (party_set_slot, "p_forest", slot_center_culture, "fac_culture_germanic"),
 
     #icons and rebellion flag
     (try_for_range, ":party", walled_centers_begin, walled_centers_end),
@@ -1239,11 +1316,11 @@ scripts_hardcoded = [
     (try_end),
 
     ##add some border conflicts at game start
-    (party_set_slot, "p_castle_21", slot_center_original_faction, "fac_kingdom_11"),#give it to the Sarmatians so they can conquer it
-    (party_set_slot, "p_castle_23", slot_center_original_faction,  "fac_kingdom_8"),#londinium
-    (party_set_slot, "p_castle_23", slot_center_ex_faction,  "fac_kingdom_8"),#londinium
-	# (party_set_slot, "p_town_47", slot_center_ex_faction, "fac_kingdom_7"), #parthia has attacked the Imperium
-	# (party_set_slot, "p_town_17", slot_center_ex_faction, "fac_kingdom_5"), #parthia has attacked armenia
+    (party_set_slot, "p_castle_21", slot_center_original_faction, "fac_kingdom_11"), #give it to the Sarmatians so they can conquer it
+    (party_set_slot, "p_castle_23", slot_center_original_faction, "fac_kingdom_8"), #londinium
+    (party_set_slot, "p_castle_23", slot_center_ex_faction, "fac_kingdom_8"), #londinium
+    # (party_set_slot, "p_town_47", slot_center_ex_faction, "fac_kingdom_7"), #parthia has attacked the Imperium
+    # (party_set_slot, "p_town_17", slot_center_ex_faction, "fac_kingdom_5"), #parthia has attacked armenia
 
     #Initialize troop classes here
     #set name of class
@@ -1269,8 +1346,8 @@ scripts_hardcoded = [
 
     (call_script, "script_update_village_market_towns"),
     (call_script, "script_find_neighbors"),
-	  ##diplomacy start+
-	  #(1) Assign plausible ancestral homes to some of the lords (not all of them) who didn't have
+    ##diplomacy start+
+    #(1) Assign plausible ancestral homes to some of the lords (not all of them) who didn't have
     #one set before.  Among other things, this is used for a sense of possessiveness.
     #(2) Assign last-transfer-times to the contested centers.
     (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
@@ -1278,7 +1355,7 @@ scripts_hardcoded = [
             #Assign last-transfer-times to the contested centers.
             (party_get_slot, ":original_faction", ":center_no", slot_center_original_faction),
             (neg|party_slot_eq, ":center_no", slot_center_ex_faction, ":original_faction"),
-            (store_random_in_range, ":transfer_time", 1, 181),#some time in the last 180 days (the length of a short game)
+            (store_random_in_range, ":transfer_time", 1, 181), #some time in the last 180 days (the length of a short game)
             (val_mul, ":transfer_time", -24),
             (party_set_slot, ":center_no", dplmc_slot_center_last_transfer_time, ":transfer_time"),
         (else_try),
@@ -1286,9 +1363,9 @@ scripts_hardcoded = [
             #we're iterating in order, lords will get set to towns they own before they get
             #set to cities.
             (party_get_slot, ":town_lord", ":center_no", slot_town_lord),
-            (ge, ":town_lord", 1),#only NPCs
+            (ge, ":town_lord", 1), #only NPCs
             (neg|troop_slot_ge, ":town_lord", slot_troop_govern, 1),
-            (neg|party_slot_ge, ":center_no", dplmc_slot_center_original_lord, 1),#If there is an original owner who is dispossessed, such as a claimant
+            (neg|party_slot_ge, ":center_no", dplmc_slot_center_original_lord, 1), #If there is an original owner who is dispossessed, such as a claimant
             (neg|troop_slot_ge, ":town_lord", slot_troop_home, 1),
             (troop_set_slot, ":town_lord", slot_troop_home, ":center_no"),
         (try_end),
@@ -1315,6 +1392,17 @@ scripts_hardcoded = [
 
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_1", "fac_kingdom_7", 0), # make peace between Rome and Dacians
 
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_28", "fac_kingdom_7", 0), # gaetulians
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_29", "fac_kingdom_7", 0), # garamantians
+
+    # red sea
+    (call_script, "script_dplmc_start_tributary_between_kingdoms", "fac_kingdom_33", "fac_kingdom_7", 0), # Nabatu pays tribute to Rome
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_30", "fac_kingdom_7", 0), # Medawi, peace since the treaty of Samos
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_32", "fac_kingdom_7", 0), # Axum, trade through Adulis
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_32", "fac_kingdom_34", 0), # Axum and Himyar
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_31", "fac_kingdom_34", 0), # incense road
+    (call_script, "script_diplomacy_start_war_between_kingdoms", "fac_kingdom_34", "fac_kingdom_35", 0), # Himyar against Hadramawt
+
     # (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_8", "fac_kingdom_7", 0),
     # (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_9", "fac_kingdom_7", 0),
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_10", "fac_kingdom_7", 0),
@@ -1324,7 +1412,7 @@ scripts_hardcoded = [
     (call_script, "script_dplmc_start_tributary_between_kingdoms", "fac_kingdom_23", "fac_kingdom_7", 0),
     (call_script, "script_dplmc_start_tributary_between_kingdoms", "fac_kingdom_5", "fac_kingdom_6", 0),
 
-    (call_script, "script_dplmc_start_nonaggression_between_kingdoms", "fac_kingdom_21", "fac_kingdom_5", 0),#daughter married to king
+    (call_script, "script_dplmc_start_nonaggression_between_kingdoms", "fac_kingdom_21", "fac_kingdom_5", 0), #daughter married to king
 
 
     (store_add, ":slot_provocation_days", "fac_kingdom_7", slot_faction_provocation_days_with_factions_begin),
@@ -1333,16 +1421,16 @@ scripts_hardcoded = [
     (val_add, ":provocation_days", 84), ##one year
     (faction_set_slot, "fac_kingdom_7", ":slot_provocation_days", ":provocation_days"),
 
-    (try_for_range, ":kingdoms",kingdoms_begin, kingdoms_end),
+    (try_for_range, ":kingdoms", kingdoms_begin, kingdoms_end),
         (store_random_in_range, ":fac", kingdoms_begin, kingdoms_end),
-        (faction_set_slot, ":kingdoms",slot_faction_ai_diplomatic_object,":fac"),
+        (faction_set_slot, ":kingdoms", slot_faction_ai_diplomatic_object, ":fac"),
     (try_end),
     # (try_for_range, ":unused", 0, 6), #was 47 # was 70, chill boys, we have all time
-        # (try_begin),
-            # (eq, "$cheat_mode", 1),
-            # (display_message, "@{!}DEBUG -- initial war/peace check begins"),
-        # (try_end),
-        # (call_script, "script_randomly_start_war_peace_new", 0),
+    # (try_begin),
+    # (eq, "$cheat_mode", 1),
+    # (display_message, "@{!}DEBUG -- initial war/peace check begins"),
+    # (try_end),
+    # (call_script, "script_randomly_start_war_peace_new", 0),
     # (try_end),
 
     #This needs to be after market towns
@@ -1378,7 +1466,7 @@ scripts_hardcoded = [
         (troop_set_slot, ":troop_id", slot_troop_wealth, ":initial_wealth"),
     (try_end),
 
-    (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),#add town garrisons
+    (try_for_range, ":center_no", walled_centers_begin, walled_centers_end), #add town garrisons
         #Add initial center wealth
         (assign, ":initial_wealth", 2500),
         (try_begin),
@@ -1395,19 +1483,19 @@ scripts_hardcoded = [
 
         (store_faction_of_party, ":faction", ":center_no"),
         (try_begin),
-            (this_or_next|faction_slot_eq, ":faction", slot_faction_culture, "fac_culture_syrian"),## to help syrians
-            (this_or_next|faction_slot_eq, ":faction", slot_faction_culture, "fac_culture_sarmatian"),###to help nomads to survive
-            (faction_slot_eq, ":faction", slot_faction_culture, "fac_culture_germanic"),##to help germans
+            (this_or_next|faction_slot_eq, ":faction", slot_faction_culture, "fac_culture_syrian"), ## to help syrians
+            (this_or_next|faction_slot_eq, ":faction", slot_faction_culture, "fac_culture_sarmatian"), ###to help nomads to survive
+            (faction_slot_eq, ":faction", slot_faction_culture, "fac_culture_germanic"), ##to help germans
             (val_add, ":garrison_strength", 25),
         (try_end),
-            ####
+        ####
 
         (call_script, "script_update_center_garrison", ":center_no", ":faction"),
 
         (try_for_range, ":party_template_slot", slot_cohort_town_begin, slot_cohort_town_end),
             (party_get_slot, ":party_template", ":center_no", ":party_template_slot"),
             (ge, ":party_template", 1),
-            (call_script, "script_cohort_refil_garrison", ":center_no", ":party_template", ":party_template_slot",0),
+            (call_script, "script_cohort_refil_garrison", ":center_no", ":party_template", ":party_template_slot", 0),
         (try_end),
         ## ADD some XP initially
         (store_div, ":xp_rounds", ":garrison_strength", 5),
@@ -1427,13 +1515,13 @@ scripts_hardcoded = [
 
         #create lord parties
         # (try_begin),
-            # (party_get_slot, ":center_lord", ":center_no", slot_town_lord),
-            # (ge, ":center_lord", 1),
-            # (troop_slot_eq, ":center_lord", slot_troop_leaded_party, 0),
-            # (assign, "$g_there_is_no_avaliable_centers", 0),
-            # (call_script, "script_create_kingdom_hero_party", ":center_lord", ":center_no"),
-            # (assign, ":lords_party", "$pout_party"),
-            # (party_attach_to_party, ":lords_party", ":center_no"),
+        # (party_get_slot, ":center_lord", ":center_no", slot_town_lord),
+        # (ge, ":center_lord", 1),
+        # (troop_slot_eq, ":center_lord", slot_troop_leaded_party, 0),
+        # (assign, "$g_there_is_no_avaliable_centers", 0),
+        # (call_script, "script_create_kingdom_hero_party", ":center_lord", ":center_no"),
+        # (assign, ":lords_party", "$pout_party"),
+        # (party_attach_to_party, ":lords_party", ":center_no"),
         # (try_end),
         (party_set_slot, ":center_no", slot_town_player_odds, 1000),
     (try_end),
@@ -1451,15 +1539,15 @@ scripts_hardcoded = [
             (display_message, "str_debug__attempting_to_spawn_s4"),
         (try_end),
         (assign, "$g_there_is_no_avaliable_centers", 0),
-        (call_script, "script_cf_select_random_walled_center_with_faction_and_owner_priority_no_siege", ":cur_faction", ":troop_no"),#Can fail
-        (is_between, reg0, walled_centers_begin, walled_centers_end),##avoid script errors
+        (call_script, "script_cf_select_random_walled_center_with_faction_and_owner_priority_no_siege", ":cur_faction", ":troop_no"), #Can fail
+        (is_between, reg0, walled_centers_begin, walled_centers_end), ##avoid script errors
         (assign, ":center_no", reg0),
 
         (call_script, "script_create_kingdom_hero_party", ":troop_no", ":center_no"),
 
         (try_begin),
             (eq, "$g_there_is_no_avaliable_centers", 0),
-            (gt, "$pout_party", 0),#just to be save
+            (gt, "$pout_party", 0), #just to be save
             (party_attach_to_party, "$pout_party", ":center_no"),
         (try_end),
         #new
@@ -1470,7 +1558,7 @@ scripts_hardcoded = [
         (troop_get_slot, ":party_no", ":troop_no", slot_troop_leaded_party),
         (call_script, "script_party_set_ai_state", ":party_no", spai_holding_center, ":center_no"),
     (try_end),
-	#More pre-Warband family structures removed here
+    #More pre-Warband family structures removed here
     #Warband changes begin - set companions relations
     (try_for_range, ":companion", companions_begin, companions_end),
         (try_for_range, ":other_companion", companions_begin, companions_end),
@@ -1481,7 +1569,7 @@ scripts_hardcoded = [
         (try_end),
     (try_end),
 
-	  #Warband changes continue -  sets relations in the same faction
+    #Warband changes continue -  sets relations in the same faction
     (try_for_range, ":lord", original_kingdom_heroes_begin, active_npcs_end),
         (troop_slot_eq, ":lord", slot_troop_occupation, slto_kingdom_hero),
         (troop_get_slot, ":lord_faction", ":lord", slot_troop_original_faction),
@@ -1501,32 +1589,32 @@ scripts_hardcoded = [
     ##diplomacy start+
     ##Initialize town "last caravan arrived" times randomly
     # (try_for_range, ":cur_town", towns_begin, towns_end),
-        # (try_for_range, ":cur_slot", dplmc_slot_town_trade_route_last_arrivals_begin, dplmc_slot_town_trade_route_last_arrivals_end),
-            # (party_slot_eq, ":cur_town", ":cur_slot", 0),
-            # (store_random_in_range, ":last_arrived", 1, (24 * 7 * 5) + 1),#some time in the last five weeks
-            # (val_mul, ":last_arrived", -1),
-            # (party_get_slot, ":prosperity_factor", ":cur_town", slot_town_prosperity),#modify plus or minus 40% based on prosperity
-            # (val_clamp, ":prosperity_factor", 0, 101),
-            # (val_add, ":prosperity_factor", 75),
-            # (val_mul, ":last_arrived", 125),
-            # (val_div, ":last_arrived", ":prosperity_factor"),#last arrival some time in the last five weeks, plus or minus 40%
-            # (party_set_slot, ":cur_town", ":cur_slot", ":last_arrived"),
-        # (try_end),
+    # (try_for_range, ":cur_slot", dplmc_slot_town_trade_route_last_arrivals_begin, dplmc_slot_town_trade_route_last_arrivals_end),
+    # (party_slot_eq, ":cur_town", ":cur_slot", 0),
+    # (store_random_in_range, ":last_arrived", 1, (24 * 7 * 5) + 1),#some time in the last five weeks
+    # (val_mul, ":last_arrived", -1),
+    # (party_get_slot, ":prosperity_factor", ":cur_town", slot_town_prosperity),#modify plus or minus 40% based on prosperity
+    # (val_clamp, ":prosperity_factor", 0, 101),
+    # (val_add, ":prosperity_factor", 75),
+    # (val_mul, ":last_arrived", 125),
+    # (val_div, ":last_arrived", ":prosperity_factor"),#last arrival some time in the last five weeks, plus or minus 40%
+    # (party_set_slot, ":cur_town", ":cur_slot", ":last_arrived"),
+    # (try_end),
     # (try_end),
     # (try_for_range, ":cur_village", villages_begin, villages_end),
-        # (party_get_slot, ":prosperity_factor", ":cur_village", slot_town_prosperity),#modify plus or minus 40% based on prosperity
-        # (val_clamp, ":prosperity_factor", 0, 101),
-        # (val_add, ":prosperity_factor", 75),#average 125, min 75, max 175
-        # (store_random_in_range, ":last_arrived", 1, (24 * 7) + 1),
-        # (val_mul, ":last_arrived", -1),#some time in the last 7 days, plus or minus 40%
-        # (val_mul, ":last_arrived", 125),
-        # (val_div, ":last_arrived", ":prosperity_factor"),
-        # (party_set_slot, ":cur_village", dplmc_slot_village_trade_last_returned_from_market, ":last_arrived"),
-        # (store_random_in_range, ":last_arrived", 1, (24 * 7) + 1),
-        # (val_mul, ":last_arrived", -1),#some time in the last 7 days
-        # (val_mul, ":last_arrived", 125),
-        # (val_div, ":last_arrived", ":prosperity_factor"),
-        # (party_set_slot, ":cur_village", dplmc_slot_village_trade_last_arrived_to_market, ":last_arrived"),
+    # (party_get_slot, ":prosperity_factor", ":cur_village", slot_town_prosperity),#modify plus or minus 40% based on prosperity
+    # (val_clamp, ":prosperity_factor", 0, 101),
+    # (val_add, ":prosperity_factor", 75),#average 125, min 75, max 175
+    # (store_random_in_range, ":last_arrived", 1, (24 * 7) + 1),
+    # (val_mul, ":last_arrived", -1),#some time in the last 7 days, plus or minus 40%
+    # (val_mul, ":last_arrived", 125),
+    # (val_div, ":last_arrived", ":prosperity_factor"),
+    # (party_set_slot, ":cur_village", dplmc_slot_village_trade_last_returned_from_market, ":last_arrived"),
+    # (store_random_in_range, ":last_arrived", 1, (24 * 7) + 1),
+    # (val_mul, ":last_arrived", -1),#some time in the last 7 days
+    # (val_mul, ":last_arrived", 125),
+    # (val_div, ":last_arrived", ":prosperity_factor"),
+    # (party_set_slot, ":cur_village", dplmc_slot_village_trade_last_arrived_to_market, ":last_arrived"),
     # (try_end),
     ##diplomacy end+
 
@@ -1559,6 +1647,13 @@ scripts_hardcoded = [
 
     (call_script, "script_init_desert_cities"),
     (call_script, "script_add_ports_jetty_and_ferry_system"),
+    # ports are known only now: give port towns and castles their harbour icons
+    (try_for_range, ":party", walled_centers_begin, walled_centers_end),
+        (party_slot_eq, ":party", slot_town_port, 1),
+        (store_faction_of_party, ":cur_faction", ":party"),
+        (faction_get_slot, ":culture_no", ":cur_faction", slot_faction_culture),
+        (call_script, "script_set_icon_for_walled_center", ":culture_no", ":party"),
+    (try_end),
 
     (call_script, "script_update_mercenary_units_of_towns"),
     # (call_script, "script_update_companion_candidates_in_taverns"),
@@ -1610,7 +1705,7 @@ scripts_hardcoded = [
         (troop_slot_eq, ":lady", slot_troop_occupation, slto_kingdom_lady),
         (troop_get_slot, ":lady_faction", ":lady", slot_troop_original_faction),
 
-        (try_for_range, ":other_hero", heroes_begin, heroes_end),
+        (try_for_range, ":other_hero", heroes_begin, kingdom_ladies_end), #lords and ladies
             (this_or_next|troop_slot_eq, ":other_hero", slot_troop_occupation, slto_kingdom_lady),
             (troop_slot_eq, ":other_hero", slot_troop_occupation, slto_kingdom_hero),
             (troop_slot_eq, ":other_hero", slot_troop_original_faction, ":lady_faction"),
@@ -1635,7 +1730,7 @@ scripts_hardcoded = [
     (try_end),
 
     #Perform initialization for autoloot / autosell.
-    (call_script, "script_dplmc_initialize_autoloot", 1),#argument "1" forces this to make changes
+    (call_script, "script_dplmc_initialize_autoloot", 1), #argument "1" forces this to make changes
     #Set the version number (this slot on this troop should never be used for anything else)
     #The lowest 7 bits of the slot are a verification code.  They should always be equal to 68,
     #  unless there is no version number set.  The rest of the slot is the version number.
@@ -1667,6 +1762,14 @@ scripts_hardcoded = [
     (faction_set_slot, "fac_kingdom_25", slot_faction_adjective, "str_kingdom_25_adjective"),
     (faction_set_slot, "fac_kingdom_26", slot_faction_adjective, "str_kingdom_26_adjective"),
     (faction_set_slot, "fac_kingdom_27", slot_faction_adjective, "str_kingdom_27_adjective"),
+    (faction_set_slot, "fac_kingdom_28", slot_faction_adjective, "str_kingdom_28_adjective"),
+    (faction_set_slot, "fac_kingdom_29", slot_faction_adjective, "str_kingdom_29_adjective"),
+    (faction_set_slot, "fac_kingdom_30", slot_faction_adjective, "str_kingdom_30_adjective"),
+    (faction_set_slot, "fac_kingdom_31", slot_faction_adjective, "str_kingdom_31_adjective"),
+    (faction_set_slot, "fac_kingdom_32", slot_faction_adjective, "str_kingdom_32_adjective"),
+    (faction_set_slot, "fac_kingdom_33", slot_faction_adjective, "str_kingdom_33_adjective"),
+    (faction_set_slot, "fac_kingdom_34", slot_faction_adjective, "str_kingdom_34_adjective"),
+    (faction_set_slot, "fac_kingdom_35", slot_faction_adjective, "str_kingdom_35_adjective"),
 
     (call_script, "script_get_player_party_morale_values"),
     (party_set_morale, "p_main_party", reg0),
@@ -1735,36 +1838,36 @@ scripts_hardcoded = [
         (troop_set_slot, "trp_array_villa_feast", ":guest", -1),
     (try_end),
 
-    (call_script, "script_troop_change_relation_with_troop", "trp_kingdom_7_lord", "trp_kingdom_7_lady_2", 55),##he loves her
+    (call_script, "script_troop_change_relation_with_troop", "trp_kingdom_7_lord", "trp_kingdom_7_lady_2", 55), ##he loves her
 
     (troop_set_slot, "trp_kingdom_7_lady_2", slot_troop_lover, "trp_kingdom_7_lord"),
-    (call_script, "script_troop_change_relation_with_troop", "trp_kingdom_7_lord", "trp_kingdom_7_lady_1", 30),##and her
+    (call_script, "script_troop_change_relation_with_troop", "trp_kingdom_7_lord", "trp_kingdom_7_lady_1", 30), ##and her
 
     (call_script, "script_init_special_npcs"),
 
     #Batava Revolt
     (faction_set_slot, "fac_kingdom_19", slot_faction_state, sfs_inactive),
-    (faction_set_note_available, "fac_kingdom_19",0),
+    (faction_set_note_available, "fac_kingdom_19", 0),
     (troop_set_slot, "trp_kingdom_19_lord", slot_troop_occupation, slto_inactive),
     (troop_set_slot, "trp_knight_19_1", slot_troop_occupation, slto_inactive),
     (troop_set_slot, "trp_knight_19_2", slot_troop_occupation, slto_inactive),
     (troop_set_slot, "trp_knight_19_3", slot_troop_occupation, slto_inactive),
     (troop_set_slot, "trp_kingdom_19_lady_1", slot_troop_occupation, slto_inactive),
-    (troop_set_note_available,"trp_kingdom_19_lord",0),
-    (troop_set_note_available,"trp_knight_19_1",0),
-    (troop_set_note_available,"trp_knight_19_2",0),
-    (troop_set_note_available,"trp_knight_19_3",0),
-    (troop_set_note_available,"trp_kingdom_19_lady_1",0),
+    (troop_set_note_available, "trp_kingdom_19_lord", 0),
+    (troop_set_note_available, "trp_knight_19_1", 0),
+    (troop_set_note_available, "trp_knight_19_2", 0),
+    (troop_set_note_available, "trp_knight_19_3", 0),
+    (troop_set_note_available, "trp_kingdom_19_lady_1", 0),
 
     #Roman civil war factions
     (faction_set_slot, "fac_kingdom_24", slot_faction_state, sfs_inactive),
-    (faction_set_note_available, "fac_kingdom_24",0),
+    (faction_set_note_available, "fac_kingdom_24", 0),
     (faction_set_slot, "fac_kingdom_25", slot_faction_state, sfs_inactive),
-    (faction_set_note_available, "fac_kingdom_25",0),
+    (faction_set_note_available, "fac_kingdom_25", 0),
     (faction_set_slot, "fac_kingdom_26", slot_faction_state, sfs_inactive),
-    (faction_set_note_available, "fac_kingdom_26",0),
+    (faction_set_note_available, "fac_kingdom_26", 0),
     (faction_set_slot, "fac_kingdom_27", slot_faction_state, sfs_inactive),
-    (faction_set_note_available, "fac_kingdom_27",0),
+    (faction_set_note_available, "fac_kingdom_27", 0),
 
     (faction_set_slot, "fac_kingdom_24", slot_faction_government_type, gov_imperial),
     (faction_set_slot, "fac_kingdom_25", slot_faction_government_type, gov_imperial),
@@ -1792,16 +1895,16 @@ scripts_hardcoded = [
     (troop_set_slot, "trp_knight_3_14", slot_troop_occupation, slto_inactive),
     (troop_set_slot, "trp_knight_3_17", slot_troop_occupation, slto_inactive),
     (troop_set_slot, "trp_knight_3_20", slot_troop_occupation, slto_inactive),
-    (faction_set_note_available, "fac_kingdom_18",0),
-    (troop_set_note_available,"trp_kingdom_18_lord",0),
-    (troop_set_note_available,"trp_knight_3_11",0),
-    (troop_set_note_available,"trp_knight_3_14",0),
-    (troop_set_note_available,"trp_knight_3_17",0),
-    (troop_set_note_available,"trp_knight_3_20",0),
-    (troop_set_note_available,"trp_kingdom_3_lady_14",0),
-    (troop_set_note_available,"trp_kingdom_3_lady_11",0),
-    (troop_set_note_available,"trp_kingdom_3_lady_17",0),
-    (troop_set_note_available,"trp_kingdom_3_lady_20",0),
+    (faction_set_note_available, "fac_kingdom_18", 0),
+    (troop_set_note_available, "trp_kingdom_18_lord", 0),
+    (troop_set_note_available, "trp_knight_3_11", 0),
+    (troop_set_note_available, "trp_knight_3_14", 0),
+    (troop_set_note_available, "trp_knight_3_17", 0),
+    (troop_set_note_available, "trp_knight_3_20", 0),
+    (troop_set_note_available, "trp_kingdom_3_lady_14", 0),
+    (troop_set_note_available, "trp_kingdom_3_lady_11", 0),
+    (troop_set_note_available, "trp_kingdom_3_lady_17", 0),
+    (troop_set_note_available, "trp_kingdom_3_lady_20", 0),
 
     #Jewish Revolt
     (faction_set_slot, "fac_kingdom_17", slot_faction_state, sfs_inactive),
@@ -1809,11 +1912,11 @@ scripts_hardcoded = [
     (troop_set_slot, "trp_knight_17_2", slot_troop_occupation, slto_inactive),
     (troop_set_slot, "trp_knight_17_3", slot_troop_occupation, slto_inactive),
     (troop_set_slot, "trp_kingdom_17_lord", slot_troop_occupation, slto_inactive),
-    (faction_set_note_available, "fac_kingdom_17",0),
-    (troop_set_note_available,"trp_knight_17_1",0),
-    (troop_set_note_available,"trp_knight_17_2",0),
-    (troop_set_note_available,"trp_knight_17_3",0),
-    (troop_set_note_available,"trp_kingdom_17_lord",0),
+    (faction_set_note_available, "fac_kingdom_17", 0),
+    (troop_set_note_available, "trp_knight_17_1", 0),
+    (troop_set_note_available, "trp_knight_17_2", 0),
+    (troop_set_note_available, "trp_knight_17_3", 0),
+    (troop_set_note_available, "trp_kingdom_17_lord", 0),
 
     #Place kingdom ladies
     (try_for_range, ":troop_id", kingdom_ladies_begin, kingdom_ladies_end),
@@ -1837,30 +1940,30 @@ scripts_hardcoded = [
     (try_end),
 
     #shader
-    (call_script, "script_game_get_date_text", 0,0),
+    (call_script, "script_game_get_date_text", 0, 0),
     (set_fixed_point_multiplier, 1),
     (try_begin),
         (is_between, "$g_cur_month", 3, 6), # spring
-        (assign, "$shader_season", 0),#we start in summer
+        (assign, "$shader_season", 0), #we start in summer
         (set_shader_param_float, "@vSeason", "$shader_season"),
     (else_try),
         (is_between, "$g_cur_month", 6, 9), # summer
-        (assign, "$shader_season", 0),#we start in summer
+        (assign, "$shader_season", 0), #we start in summer
         (set_shader_param_float, "@vSeason", "$shader_season"),
     (else_try),
         (is_between, "$g_cur_month", 9, 12), # autumn
-        (assign, "$shader_season", 0),#we start in summer
+        (assign, "$shader_season", 0), #we start in summer
         (set_shader_param_float, "@vSeason", "$shader_season"),
     (else_try),
         #(is_between, "$g_cur_month", 12, 3), # winter
-        (assign, "$shader_season", 3),#we start in summer
+        (assign, "$shader_season", 3), #we start in summer
         (set_shader_param_float, "@vSeason", "$shader_season"),
     (try_end),
     #shader
-    (set_fixed_point_multiplier,1),
+    (set_fixed_point_multiplier, 1),
     (assign, "$wind_power", 1), #value in range of 0 (no wind) to 3 (extreme wind)
     (set_shader_param_float, "@vWindStrength", "$wind_power"),
-    (set_shader_param_float, "@vWindDirection", 30),#30 degrees
+    (set_shader_param_float, "@vWindDirection", 30), #30 degrees
 
     ##finally scenes
     (call_script, "script_game_set_scenes_for_towns"),
@@ -1916,11 +2019,19 @@ scripts_hardcoded = [
         (else_try),
             (eq, ":faction", "fac_culture_bosporan"),
             (party_set_icon, ":party", "icon_village_greek"),
+        (else_try),
+            # Arab, South Arabian and Nubian villages, harbour icons for ports
+            (this_or_next|eq, ":faction", "fac_culture_arabian"),
+            (this_or_next|eq, ":faction", "fac_culture_south_semitic"),
+            (this_or_next|eq, ":faction", "fac_culture_nubian"),
+            (eq, ":faction", "fac_culture_cushitic"),
+            (call_script, "script_village_get_icons", ":party"),
+            (party_set_icon, ":party", reg0),
         (try_end),
     (try_end),
 
 
-    (try_for_range, ":town", walled_centers_begin,walled_centers_end),
+    (try_for_range, ":town", walled_centers_begin, walled_centers_end),
         (party_get_slot, ":lord", ":town", slot_town_lord),
         # (str_store_troop_name, s1, ":lord"),
         # (str_store_party_name, s2, ":town"),
@@ -1935,7 +2046,7 @@ scripts_hardcoded = [
     (try_for_range, ":center", towns_begin, towns_end),
         (store_faction_of_party, ":fac", ":center"),
         (store_random_in_range, ":random_size", 0, 3),
-        (call_script, "script_dplmc_send_patrol", ":center", ":center", ":random_size",":fac", -1),
+        (call_script, "script_dplmc_send_patrol", ":center", ":center", ":random_size", ":fac", -1),
     (try_end),
 
     #give titles to AI Rome
@@ -1985,10 +2096,12 @@ scripts_hardcoded = [
 
     (party_template_set_slot, "pt_desert_bandits", slot_party_template_lair_type, "pt_desert_bandit_lair"),
     (party_template_set_slot, "pt_egyptian_rebels", slot_party_template_lair_type, "pt_egyptian_bandit_lair"),
-    (party_template_set_slot, "pt_nubian", slot_party_template_lair_type, "pt_nubian_lair"),
-    (party_template_set_slot, "pt_nabatean", slot_party_template_lair_type, "pt_nabatean_lair"),
-    (party_template_set_slot, "pt_garamantes", slot_party_template_lair_type, "pt_numidian_bandit_lair"),
-    (party_template_set_slot, "pt_gaetuli", slot_party_template_lair_type, "pt_gaetuli_bandit_lair"),
+    (party_template_set_slot, "pt_blemmyan", slot_party_template_lair_type, "pt_blemmyan_lair"),
+    (party_template_set_slot, "pt_gerrhaean", slot_party_template_lair_type, "pt_gerrhaean_lair"),
+    (party_template_set_slot, "pt_ma_in_raiders", slot_party_template_lair_type, "pt_ma_in_lair"),
+    (party_template_set_slot, "pt_nasamones", slot_party_template_lair_type, "pt_nasamones_bandit_lair"),
+    (party_template_set_slot, "pt_baquates", slot_party_template_lair_type, "pt_baquates_bandit_lair"),
+    (party_template_set_slot, "pt_autololes", slot_party_template_lair_type, "pt_autololes_bandit_lair"),
 
     (party_template_set_slot, "pt_sakas", slot_party_template_lair_spawnpoint, "p_saka_spawn"),
     (party_template_set_slot, "pt_steppe_bandits", slot_party_template_lair_spawnpoint, "p_steppe_bandit_spawn_point"), #the stepp
@@ -1997,16 +2110,18 @@ scripts_hardcoded = [
     (party_template_set_slot, "pt_forest_bandits", slot_party_template_lair_spawnpoint, "p_forest_bandit_spawn_point"), #hispania
     (party_template_set_slot, "pt_sea_raiders", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_1"), # the coast
     (party_template_set_slot, "pt_black_sea_pirates", slot_party_template_lair_spawnpoint, "p_black_sea_pirates_spawn_1"), # the coast
-    (party_template_set_slot, "pt_garamantes", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_23"), # africa
-    (party_template_set_slot, "pt_nubian", slot_party_template_lair_spawnpoint, "p_desert_bandit_spawn_point3"), # africa
-    (party_template_set_slot, "pt_gaetuli", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_2"), # mauretania
+    (party_template_set_slot, "pt_nasamones", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_23"), # africa
+    (party_template_set_slot, "pt_blemmyan", slot_party_template_lair_spawnpoint, "p_blemmyes_spawn"), # eastern desert
+    (party_template_set_slot, "pt_baquates", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_2"), # mauretania^
+    (party_template_set_slot, "pt_autololes", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_24"), # mauretania
     (party_template_set_slot, "pt_desert_bandits", slot_party_template_lair_spawnpoint, "p_desert_bandit_spawn_point2"), #arabia
-    (party_template_set_slot, "pt_nabatean", slot_party_template_lair_spawnpoint, "p_mountain_bandit_spawn_point"), #nabatea
+    (party_template_set_slot, "pt_gerrhaean", slot_party_template_lair_spawnpoint, "p_gerrha_spawn"), #eastern arabia
+    (party_template_set_slot, "pt_ma_in_raiders", slot_party_template_lair_spawnpoint, "p_ma_in_spawn"), #jawf
     (party_template_set_slot, "pt_egyptian_rebels", slot_party_template_lair_spawnpoint, "p_egyptian_spawn"), #egypt
 
     (party_set_slot, "p_black_sea_pirates_spawn_1", slot_party_on_water, 1),
 
-    (try_for_range, ":unused", 0, 40),#was 25
+    (try_for_range, ":unused", 0, 40), #was 25
         (call_script, "script_spawn_bandits"),
     (try_end),
 
@@ -2019,11 +2134,12 @@ scripts_hardcoded = [
         (call_script, "script_create_looter_party", ":cur_village", ":random_xp"),
     (try_end),
 ]),
+
 #script_game_get_use_string
 # This script is called from the game engine for getting using information text
 # INPUT: used_scene_prop_id
 # OUTPUT: s0
-("game_get_use_string",[
+("game_get_use_string", [
     (store_script_param, ":instance_id", 1),
     (try_begin),
         (prop_instance_is_valid, ":instance_id"),
@@ -2086,30 +2202,30 @@ scripts_hardcoded = [
             (this_or_next|eq, ":scene_prop_id", "spr_wall_painting_heroglyphs2"),
             (eq, ":scene_prop_id", "spr_wall_painting_heroglyphs"),
             (str_store_string, s0, "str_hieroglyphs_use"),
-        # (else_try), #opening/closing door
-        #     (this_or_next|eq, ":effected_object", "spr_door_destructible"),
-        #     (this_or_next|eq, ":effected_object", "spr_castle_f_door_b"),
-        #     (this_or_next|eq, ":effected_object", "spr_castle_e_sally_door_a"),
-        #     (this_or_next|eq, ":effected_object", "spr_castle_f_sally_door_a"),
-        #     (this_or_next|eq, ":effected_object", "spr_earth_sally_gate_left"),
-        #     (this_or_next|eq, ":effected_object", "spr_earth_sally_gate_right"),
-        #     (this_or_next|eq, ":effected_object", "spr_viking_keep_destroy_sally_door_left"),
-        #     (this_or_next|eq, ":effected_object", "spr_viking_keep_destroy_sally_door_right"),
-        #     (eq, ":effected_object", "spr_castle_f_door_a"),
+            # (else_try), #opening/closing door
+            #     (this_or_next|eq, ":effected_object", "spr_door_destructible"),
+            #     (this_or_next|eq, ":effected_object", "spr_castle_f_door_b"),
+            #     (this_or_next|eq, ":effected_object", "spr_castle_e_sally_door_a"),
+            #     (this_or_next|eq, ":effected_object", "spr_castle_f_sally_door_a"),
+            #     (this_or_next|eq, ":effected_object", "spr_earth_sally_gate_left"),
+            #     (this_or_next|eq, ":effected_object", "spr_earth_sally_gate_right"),
+            #     (this_or_next|eq, ":effected_object", "spr_viking_keep_destroy_sally_door_left"),
+            #     (this_or_next|eq, ":effected_object", "spr_viking_keep_destroy_sally_door_right"),
+            #     (eq, ":effected_object", "spr_castle_f_door_a"),
 
-        #     (try_begin),
-        #         (eq, ":item_situation", 0),
-        #         (str_store_string, s0, "str_open_door"),
-        #     (else_try),
-        #         (str_store_string, s0, "str_close_door"),
-        #     (try_end),
-        # (else_try), #raising/dropping ladder
-        #     (try_begin),
-        #         (eq, ":item_situation", 0),
-        #         (str_store_string, s0, "str_raise_ladder"),
-        #     (else_try),
-        #         (str_store_string, s0, "str_drop_ladder"),
-        #     (try_end),
+            #     (try_begin),
+            #         (eq, ":item_situation", 0),
+            #         (str_store_string, s0, "str_open_door"),
+            #     (else_try),
+            #         (str_store_string, s0, "str_close_door"),
+            #     (try_end),
+            # (else_try), #raising/dropping ladder
+            #     (try_begin),
+            #         (eq, ":item_situation", 0),
+            #         (str_store_string, s0, "str_raise_ladder"),
+            #     (else_try),
+            #         (str_store_string, s0, "str_drop_ladder"),
+            #     (try_end),
         (try_end),
     (try_end),
 ]),
@@ -2120,12 +2236,12 @@ scripts_hardcoded = [
 # none
 # OUTPUT:
 # none
-("game_quick_start",[
+("game_quick_start", [
     (set_shader_param_float, "@vSeason", 0),
-    (set_fixed_point_multiplier,1),
+    (set_fixed_point_multiplier, 1),
     (assign, "$wind_power", 1), #value in range of 0 (no wind) to 3 (extreme wind)
     (set_shader_param_float, "@vWindStrength", "$wind_power"),
-    (set_shader_param_float, "@vWindDirection", 30),#30 degrees
+    (set_shader_param_float, "@vWindDirection", 30), #30 degrees
 
     #for quick battle mode
     (assign, "$g_is_quick_battle", 0),
@@ -2237,374 +2353,397 @@ scripts_hardcoded = [
 # Input: arg1 = missile_item_id, arg2 = launcher_item_id, arg3 =
 # shooter_agent_id, pos1 = missile_position_on_water
 # Output: none
-("game_missile_dives_into_water",[
+("game_missile_dives_into_water", [
     (copy_position, pos33, pos1),
     (particle_system_burst_no_sync, "psys_water_hit_a", pos33, 8),
     (position_move_z, pos33, 5, 1),
     (particle_system_burst_no_sync, "psys_water_hit_b", pos33, 4),
-    (play_sound_at_position,"snd_missile_dive",pos33),
+    (play_sound_at_position, "snd_missile_dive", pos33),
 ]),
 
-("game_set_scenes_for_towns",[
+("game_set_scenes_for_towns", [
     #scenen
     # Towns (loop)
-    (try_for_range, ":town_no", towns_begin, towns_end),#ich verwend die selben scenen, sonst werd ich wahnsinnig
-        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_roman"),#romer
-        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_greek"),#greek
-        (party_set_slot,":town_no", slot_town_center, "scn_town_1_center"),
-        (party_set_slot,":town_no", slot_town_castle, "scn_town_1_castle"),
-        (party_set_slot,":town_no", slot_town_prison, "scn_town_1_prison"),
-        (party_set_slot,":town_no", slot_town_walls, "scn_town_1_walls"),
-        (party_set_slot,":town_no", slot_town_tavern, "scn_town_1_tavern"),
-        (party_set_slot,":town_no", slot_town_store, "scn_town_1_store"),
-        (party_set_slot,":town_no", slot_town_arena, "scn_town_1_arena"),
+    (try_for_range, ":town_no", towns_begin, towns_end), #ich verwend die selben scenen, sonst werd ich wahnsinnig
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_roman"), #romer
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_greek"), #greek
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_1_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_1_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_1_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_1_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_1_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_1_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_1_arena"),
     (else_try),
-        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_dacian"),#dacer
-        (party_set_slot,":town_no", slot_town_center, "scn_town_15_center"),
-        (party_set_slot,":town_no", slot_town_castle, "scn_town_15_castle"),
-        (party_set_slot,":town_no", slot_town_prison, "scn_town_15_prison"),
-        (party_set_slot,":town_no", slot_town_walls, "scn_town_15_walls"),
-        (party_set_slot,":town_no", slot_town_tavern, "scn_town_15_tavern"),
-        (party_set_slot,":town_no", slot_town_store, "scn_town_15_store"),
-        (party_set_slot,":town_no", slot_town_arena, "scn_town_15_arena"),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_dacian"), #dacer
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_15_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_15_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_15_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_15_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_15_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_15_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_15_arena"),
     (else_try),
-        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_sarmatian"),#nomaden
-        (party_set_slot,":town_no", slot_town_center, "scn_town_22_center"),
-        (party_set_slot,":town_no", slot_town_castle, "scn_town_22_castle"),
-        (party_set_slot,":town_no", slot_town_prison, "scn_town_22_prison"),
-        (party_set_slot,":town_no", slot_town_walls, "scn_town_22_walls"),
-        (party_set_slot,":town_no", slot_town_tavern, "scn_town_22_tavern"),
-        (party_set_slot,":town_no", slot_town_store, "scn_town_22_store"),
-        (party_set_slot,":town_no", slot_town_arena, "scn_town_22_arena"),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_sarmatian"), #nomaden
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_22_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_22_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_22_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_22_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_22_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_22_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_22_arena"),
     (else_try),
-        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_bosporan"),#bosporian
-        (party_set_slot,":town_no", slot_town_center, "scn_town_bosporan_center"),
-        (party_set_slot,":town_no", slot_town_castle, "scn_town_bosporan_castle"),
-        (party_set_slot,":town_no", slot_town_prison, "scn_town_bosporan_prison"),
-        (party_set_slot,":town_no", slot_town_walls, "scn_town_bosporan_walls"),
-        (party_set_slot,":town_no", slot_town_tavern, "scn_town_bosporan_tavern"),
-        (party_set_slot,":town_no", slot_town_store, "scn_town_bosporan_store"),
-        (party_set_slot,":town_no", slot_town_arena, "scn_town_bosporan_arena"),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_bosporan"), #bosporian
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_bosporan_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_bosporan_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_bosporan_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_bosporan_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_bosporan_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_bosporan_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_bosporan_arena"),
     (else_try),
-        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_celtic"),#britten
-        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_caledonian"),#britten
-        (party_set_slot,":town_no", slot_town_center, "scn_town_3_center"),
-        (party_set_slot,":town_no", slot_town_castle, "scn_town_3_castle"),
-        (party_set_slot,":town_no", slot_town_prison, "scn_town_3_prison"),
-        (party_set_slot,":town_no", slot_town_walls, "scn_town_3_walls"),
-        (party_set_slot,":town_no", slot_town_tavern, "scn_town_3_tavern"),
-        (party_set_slot,":town_no", slot_town_store, "scn_town_3_store"),
-        (party_set_slot,":town_no", slot_town_arena, "scn_town_3_arena"),
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_celtic"), #britten
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_caledonian"), #britten
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_3_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_3_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_3_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_3_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_3_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_3_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_3_arena"),
     (else_try),
-        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_germanic"),#germanen
-        (party_set_slot,":town_no", slot_town_center, "scn_town_4_center"),
-        (party_set_slot,":town_no", slot_town_castle, "scn_town_4_castle"),
-        (party_set_slot,":town_no", slot_town_prison, "scn_town_4_prison"),
-        (party_set_slot,":town_no", slot_town_walls, "scn_town_4_walls"),
-        (party_set_slot,":town_no", slot_town_tavern, "scn_town_4_tavern"),
-        (party_set_slot,":town_no", slot_town_store, "scn_town_4_store"),
-        (party_set_slot,":town_no", slot_town_arena, "scn_town_4_arena"),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_germanic"), #germanen
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_4_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_4_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_4_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_4_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_4_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_4_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_4_arena"),
     (else_try),
-        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_egyptian"),#eastern
-        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_syrian"),#eastern
-        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_caucasian"),#eastern
-        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_judean"),#eastern
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_egyptian"), #eastern
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_syrian"), #eastern
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_caucasian"), #eastern
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_judean"), #eastern
         (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_parthian"),
 
-        (party_set_slot,":town_no", slot_town_center, "scn_town_2_center"),
-        (party_set_slot,":town_no", slot_town_castle, "scn_town_2_castle"),
-        (party_set_slot,":town_no", slot_town_prison, "scn_town_2_prison"),
-        (party_set_slot,":town_no", slot_town_walls, "scn_town_2_walls"),
-        (party_set_slot,":town_no", slot_town_tavern, "scn_town_2_tavern"),
-        (party_set_slot,":town_no", slot_town_store, "scn_town_2_store"),
-        (party_set_slot,":town_no", slot_town_arena, "scn_town_2_arena"),
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_2_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_2_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_2_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_2_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_2_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_2_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_2_arena"),
+    (else_try),
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_arabian"),
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_south_semitic"),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_berber"),
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_berber_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_berber_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_berber_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_berber_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_berber_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_berber_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_berber_arena"),
+    (else_try),
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_nubian"),
+        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_cushitic"),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_garamantian"),
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_garamantian_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_garamantian_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_garamantian_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_garamantian_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_garamantian_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_garamantian_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_garamantian_arena"),
     (try_end),
     #special towns
-    (party_set_slot,"p_town_43", slot_town_center, "scn_town_26_center"),
-    (party_set_slot,"p_town_43", slot_town_castle, "scn_town_26_castle"),
-    (party_set_slot,"p_town_43", slot_town_prison, "scn_town_26_prison"),
-    (party_set_slot,"p_town_43", slot_town_walls, "scn_town_26_walls"),
-    (party_set_slot,"p_town_43", slot_town_tavern, "scn_town_26_tavern"),
-    (party_set_slot,"p_town_43", slot_town_store, "scn_town_26_store"),
-    (party_set_slot,"p_town_43", slot_town_arena, "scn_town_26_arena"),
+    (party_set_slot, "p_town_43", slot_town_center, "scn_town_26_center"),
+    (party_set_slot, "p_town_43", slot_town_castle, "scn_town_26_castle"),
+    (party_set_slot, "p_town_43", slot_town_prison, "scn_town_26_prison"),
+    (party_set_slot, "p_town_43", slot_town_walls, "scn_town_26_walls"),
+    (party_set_slot, "p_town_43", slot_town_tavern, "scn_town_26_tavern"),
+    (party_set_slot, "p_town_43", slot_town_store, "scn_town_26_store"),
+    (party_set_slot, "p_town_43", slot_town_arena, "scn_town_26_arena"),
 
-    (party_set_slot,"p_town_40", slot_town_center, "scn_town_48_center"),
-    (party_set_slot,"p_town_40", slot_town_castle, "scn_town_48_castle"),
-    (party_set_slot,"p_town_40", slot_town_prison, "scn_town_48_prison"),
-    (party_set_slot,"p_town_40", slot_town_walls, "scn_town_48_walls"),
-    (party_set_slot,"p_town_40", slot_town_tavern, "scn_town_48_tavern"),
-    (party_set_slot,"p_town_40", slot_town_store, "scn_town_48_store"),
-    (party_set_slot,"p_town_40", slot_town_arena, "scn_town_48_arena"),
+    (party_set_slot, "p_town_40", slot_town_center, "scn_town_48_center"),
+    (party_set_slot, "p_town_40", slot_town_castle, "scn_town_48_castle"),
+    (party_set_slot, "p_town_40", slot_town_prison, "scn_town_48_prison"),
+    (party_set_slot, "p_town_40", slot_town_walls, "scn_town_48_walls"),
+    (party_set_slot, "p_town_40", slot_town_tavern, "scn_town_48_tavern"),
+    (party_set_slot, "p_town_40", slot_town_store, "scn_town_48_store"),
+    (party_set_slot, "p_town_40", slot_town_arena, "scn_town_48_arena"),
 
-    (party_set_slot,"p_town_14", slot_town_center, "scn_colchis_center"),
-    (party_set_slot,"p_town_14", slot_town_castle, "scn_colchis_castle"),
-    (party_set_slot,"p_town_14", slot_town_prison, "scn_colchis_prison"),
-    (party_set_slot,"p_town_14", slot_town_walls, "scn_colchis_walls"),
-    (party_set_slot,"p_town_14", slot_town_tavern, "scn_colchis_tavern"),
-    (party_set_slot,"p_town_14", slot_town_store, "scn_colchis_store"),
-    (party_set_slot,"p_town_14", slot_town_arena, "scn_colchis_arena"),
+    (party_set_slot, "p_town_14", slot_town_center, "scn_colchis_center"),
+    (party_set_slot, "p_town_14", slot_town_castle, "scn_colchis_castle"),
+    (party_set_slot, "p_town_14", slot_town_prison, "scn_colchis_prison"),
+    (party_set_slot, "p_town_14", slot_town_walls, "scn_colchis_walls"),
+    (party_set_slot, "p_town_14", slot_town_tavern, "scn_colchis_tavern"),
+    (party_set_slot, "p_town_14", slot_town_store, "scn_colchis_store"),
+    (party_set_slot, "p_town_14", slot_town_arena, "scn_colchis_arena"),
 
-    (party_set_slot,"p_town_37", slot_town_center, "scn_athen_center"),
-    (party_set_slot,"p_town_37", slot_town_castle, "scn_athen_castle"),
-    (party_set_slot,"p_town_37", slot_town_prison, "scn_athen_prison"),
-    (party_set_slot,"p_town_37", slot_town_walls, "scn_athen_walls"),
-    (party_set_slot,"p_town_37", slot_town_tavern, "scn_athen_tavern"),
-    (party_set_slot,"p_town_37", slot_town_store, "scn_athen_store"),
-    (party_set_slot,"p_town_37", slot_town_arena, "scn_athen_arena"),
+    (party_set_slot, "p_town_37", slot_town_center, "scn_athen_center"),
+    (party_set_slot, "p_town_37", slot_town_castle, "scn_athen_castle"),
+    (party_set_slot, "p_town_37", slot_town_prison, "scn_athen_prison"),
+    (party_set_slot, "p_town_37", slot_town_walls, "scn_athen_walls"),
+    (party_set_slot, "p_town_37", slot_town_tavern, "scn_athen_tavern"),
+    (party_set_slot, "p_town_37", slot_town_store, "scn_athen_store"),
+    (party_set_slot, "p_town_37", slot_town_arena, "scn_athen_arena"),
 
-    (party_set_slot,"p_town_49", slot_town_center, "scn_town_germanic_east_center"),
-    (party_set_slot,"p_town_49", slot_town_castle, "scn_town_germanic_east_castle"),
-    (party_set_slot,"p_town_49", slot_town_prison, "scn_town_germanic_east_prison"),
-    (party_set_slot,"p_town_49", slot_town_walls, "scn_town_germanic_east_walls"),
-    (party_set_slot,"p_town_49", slot_town_tavern, "scn_town_germanic_east_tavern"),
-    (party_set_slot,"p_town_49", slot_town_store, "scn_town_germanic_east_store"),
-    (party_set_slot,"p_town_49", slot_town_arena, "scn_town_germanic_east_arena"),
+    (party_set_slot, "p_town_49", slot_town_center, "scn_town_germanic_east_center"),
+    (party_set_slot, "p_town_49", slot_town_castle, "scn_town_germanic_east_castle"),
+    (party_set_slot, "p_town_49", slot_town_prison, "scn_town_germanic_east_prison"),
+    (party_set_slot, "p_town_49", slot_town_walls, "scn_town_germanic_east_walls"),
+    (party_set_slot, "p_town_49", slot_town_tavern, "scn_town_germanic_east_tavern"),
+    (party_set_slot, "p_town_49", slot_town_store, "scn_town_germanic_east_store"),
+    (party_set_slot, "p_town_49", slot_town_arena, "scn_town_germanic_east_arena"),
 
-    (party_set_slot,"p_town_50", slot_town_center, "scn_town_caucasus_center"),
-    (party_set_slot,"p_town_50", slot_town_castle, "scn_town_caucasus_castle"),
-    (party_set_slot,"p_town_50", slot_town_prison, "scn_town_caucasus_prison"),
-    (party_set_slot,"p_town_50", slot_town_walls, "scn_town_caucasus_walls"),
-    (party_set_slot,"p_town_50", slot_town_tavern, "scn_town_caucasus_tavern"),
-    (party_set_slot,"p_town_50", slot_town_store, "scn_town_caucasus_store"),
-    (party_set_slot,"p_town_50", slot_town_arena, "scn_town_caucasus_arena"),
+    (party_set_slot, "p_town_50", slot_town_center, "scn_town_caucasus_center"),
+    (party_set_slot, "p_town_50", slot_town_castle, "scn_town_caucasus_castle"),
+    (party_set_slot, "p_town_50", slot_town_prison, "scn_town_caucasus_prison"),
+    (party_set_slot, "p_town_50", slot_town_walls, "scn_town_caucasus_walls"),
+    (party_set_slot, "p_town_50", slot_town_tavern, "scn_town_caucasus_tavern"),
+    (party_set_slot, "p_town_50", slot_town_store, "scn_town_caucasus_store"),
+    (party_set_slot, "p_town_50", slot_town_arena, "scn_town_caucasus_arena"),
 
-    (party_set_slot,"p_town_24", slot_town_center, "scn_town_34_center"),
-    (party_set_slot,"p_town_24", slot_town_castle, "scn_town_34_castle"),
-    (party_set_slot,"p_town_24", slot_town_prison, "scn_town_34_prison"),
-    (party_set_slot,"p_town_24", slot_town_walls, "scn_town_34_walls"),
-    (party_set_slot,"p_town_24", slot_town_tavern, "scn_town_34_tavern"),
-    (party_set_slot,"p_town_24", slot_town_store, "scn_town_34_store"),
-    (party_set_slot,"p_town_24", slot_town_arena, "scn_town_34_arena"),
+    (party_set_slot, "p_town_24", slot_town_center, "scn_town_34_center"),
+    (party_set_slot, "p_town_24", slot_town_castle, "scn_town_34_castle"),
+    (party_set_slot, "p_town_24", slot_town_prison, "scn_town_34_prison"),
+    (party_set_slot, "p_town_24", slot_town_walls, "scn_town_34_walls"),
+    (party_set_slot, "p_town_24", slot_town_tavern, "scn_town_34_tavern"),
+    (party_set_slot, "p_town_24", slot_town_store, "scn_town_34_store"),
+    (party_set_slot, "p_town_24", slot_town_arena, "scn_town_34_arena"),
 
-    (party_set_slot,"p_town_19", slot_town_center, "scn_town_20_center"),
-    (party_set_slot,"p_town_19", slot_town_castle, "scn_town_20_castle"),
-    (party_set_slot,"p_town_19", slot_town_prison, "scn_town_20_prison"),
-    (party_set_slot,"p_town_19", slot_town_walls, "scn_town_20_walls"),
-    (party_set_slot,"p_town_19", slot_town_tavern, "scn_town_20_tavern"),
-    (party_set_slot,"p_town_19", slot_town_store, "scn_town_20_store"),
-    (party_set_slot,"p_town_19", slot_town_arena, "scn_town_20_arena"),
+    (party_set_slot, "p_town_19", slot_town_center, "scn_town_20_center"),
+    (party_set_slot, "p_town_19", slot_town_castle, "scn_town_20_castle"),
+    (party_set_slot, "p_town_19", slot_town_prison, "scn_town_20_prison"),
+    (party_set_slot, "p_town_19", slot_town_walls, "scn_town_20_walls"),
+    (party_set_slot, "p_town_19", slot_town_tavern, "scn_town_20_tavern"),
+    (party_set_slot, "p_town_19", slot_town_store, "scn_town_20_store"),
+    (party_set_slot, "p_town_19", slot_town_arena, "scn_town_20_arena"),
 
-    (party_set_slot,"p_town_27", slot_town_center, "scn_ctesiphon"),##cetesiphon
-    (party_set_slot,"p_town_27", slot_town_castle, "scn_town_19_castle"),
-    (party_set_slot,"p_town_27", slot_town_prison, "scn_town_19_prison"),
-    (party_set_slot,"p_town_27", slot_town_walls, "scn_ctesiphon_walls"),
-    (party_set_slot,"p_town_27", slot_town_tavern, "scn_town_19_tavern"),
-    (party_set_slot,"p_town_27", slot_town_store, "scn_town_19_store"),
-    (party_set_slot,"p_town_27", slot_town_arena, "scn_ctesiphon_arena"),
+    (party_set_slot, "p_town_27", slot_town_center, "scn_ctesiphon"), ##cetesiphon
+    (party_set_slot, "p_town_27", slot_town_castle, "scn_town_19_castle"),
+    (party_set_slot, "p_town_27", slot_town_prison, "scn_town_19_prison"),
+    (party_set_slot, "p_town_27", slot_town_walls, "scn_ctesiphon_walls"),
+    (party_set_slot, "p_town_27", slot_town_tavern, "scn_town_19_tavern"),
+    (party_set_slot, "p_town_27", slot_town_store, "scn_town_19_store"),
+    (party_set_slot, "p_town_27", slot_town_arena, "scn_ctesiphon_arena"),
 
-    (party_set_slot,"p_town_51", slot_town_center, "scn_nisha"),##cetesiphon
-    (party_set_slot,"p_town_51", slot_town_castle, "scn_nisha_castle"),
-    (party_set_slot,"p_town_51", slot_town_prison, "scn_nisha_prison"),
-    (party_set_slot,"p_town_51", slot_town_walls, "scn_nisha_walls"),
-    (party_set_slot,"p_town_51", slot_town_tavern, "scn_nisha_tavern"),
-    (party_set_slot,"p_town_51", slot_town_store, "scn_nisha_store"),
-    (party_set_slot,"p_town_51", slot_town_arena, "scn_nisha_arena"),
+    (party_set_slot, "p_town_51", slot_town_center, "scn_nisha"), ##cetesiphon
+    (party_set_slot, "p_town_51", slot_town_castle, "scn_nisha_castle"),
+    (party_set_slot, "p_town_51", slot_town_prison, "scn_nisha_prison"),
+    (party_set_slot, "p_town_51", slot_town_walls, "scn_nisha_walls"),
+    (party_set_slot, "p_town_51", slot_town_tavern, "scn_nisha_tavern"),
+    (party_set_slot, "p_town_51", slot_town_store, "scn_nisha_store"),
+    (party_set_slot, "p_town_51", slot_town_arena, "scn_nisha_arena"),
 
-    (party_set_slot,"p_town_20", slot_town_center, "scn_town_7_center"),
-    (party_set_slot,"p_town_20", slot_town_castle, "scn_town_7_castle"),
-    (party_set_slot,"p_town_20", slot_town_prison, "scn_town_7_prison"),
-    (party_set_slot,"p_town_20", slot_town_walls, "scn_town_7_walls"),
-    (party_set_slot,"p_town_20", slot_town_tavern, "scn_town_7_tavern"),
-    (party_set_slot,"p_town_20", slot_town_store, "scn_town_7_store"),
-    (party_set_slot,"p_town_20", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_20", slot_town_center, "scn_town_7_center"),
+    (party_set_slot, "p_town_20", slot_town_castle, "scn_town_7_castle"),
+    (party_set_slot, "p_town_20", slot_town_prison, "scn_town_7_prison"),
+    (party_set_slot, "p_town_20", slot_town_walls, "scn_town_7_walls"),
+    (party_set_slot, "p_town_20", slot_town_tavern, "scn_town_7_tavern"),
+    (party_set_slot, "p_town_20", slot_town_store, "scn_town_7_store"),
+    (party_set_slot, "p_town_20", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_10", slot_town_center, "scn_town_9_center"),
-    (party_set_slot,"p_town_10", slot_town_castle, "scn_town_9_castle"),
-    (party_set_slot,"p_town_10", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_10", slot_town_walls, "scn_town_9_walls"),
-    (party_set_slot,"p_town_10", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_10", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_10", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_10", slot_town_center, "scn_town_9_center"),
+    (party_set_slot, "p_town_10", slot_town_castle, "scn_town_9_castle"),
+    (party_set_slot, "p_town_10", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_10", slot_town_walls, "scn_town_9_walls"),
+    (party_set_slot, "p_town_10", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_10", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_10", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_45", slot_town_center, "scn_germanic_town_center"),
-    (party_set_slot,"p_town_45", slot_town_castle, "scn_germanic_town_castle"),
-    (party_set_slot,"p_town_45", slot_town_prison, "scn_germanic_town_prison"),
-    (party_set_slot,"p_town_45", slot_town_walls, "scn_germanic_town_walls"),
-    (party_set_slot,"p_town_45", slot_town_tavern,"scn_germanic_town_tavern"),
-    (party_set_slot,"p_town_45", slot_town_store, "scn_germanic_town_store"),
-    (party_set_slot,"p_town_45", slot_town_arena, "scn_germanic_town_arena"),
+    (party_set_slot, "p_town_45", slot_town_center, "scn_germanic_town_center"),
+    (party_set_slot, "p_town_45", slot_town_castle, "scn_germanic_town_castle"),
+    (party_set_slot, "p_town_45", slot_town_prison, "scn_germanic_town_prison"),
+    (party_set_slot, "p_town_45", slot_town_walls, "scn_germanic_town_walls"),
+    (party_set_slot, "p_town_45", slot_town_tavern, "scn_germanic_town_tavern"),
+    (party_set_slot, "p_town_45", slot_town_store, "scn_germanic_town_store"),
+    (party_set_slot, "p_town_45", slot_town_arena, "scn_germanic_town_arena"),
 
-    (party_set_slot,"p_town_13", slot_town_center, "scn_town_9_center"),
-    (party_set_slot,"p_town_13", slot_town_castle, "scn_town_9_castle"),
-    (party_set_slot,"p_town_13", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_13", slot_town_walls, "scn_town_9_walls"),
-    (party_set_slot,"p_town_13", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_13", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_13", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_13", slot_town_center, "scn_town_9_center"),
+    (party_set_slot, "p_town_13", slot_town_castle, "scn_town_9_castle"),
+    (party_set_slot, "p_town_13", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_13", slot_town_walls, "scn_town_9_walls"),
+    (party_set_slot, "p_town_13", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_13", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_13", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_22", slot_town_center, "scn_antiochia"),
-    (party_set_slot,"p_town_22", slot_town_walls, "scn_antiochia_wall"),
-    (party_set_slot,"p_town_22", slot_town_arena, "scn_antiochia_arena"),
-    (party_set_slot,"p_town_22", slot_town_castle, "scn_antiochia_castle"),
-    (party_set_slot,"p_town_22", slot_town_tavern, "scn_antiochia_tavern"),
+    (party_set_slot, "p_town_22", slot_town_center, "scn_antiochia"),
+    (party_set_slot, "p_town_22", slot_town_walls, "scn_antiochia_wall"),
+    (party_set_slot, "p_town_22", slot_town_arena, "scn_antiochia_arena"),
+    (party_set_slot, "p_town_22", slot_town_castle, "scn_antiochia_castle"),
+    (party_set_slot, "p_town_22", slot_town_tavern, "scn_antiochia_tavern"),
 
-    (party_set_slot,"p_town_47", slot_town_center, "scn_palmyra"),
-    (party_set_slot,"p_town_47", slot_town_walls, "scn_palmyra_wall"),
-    (party_set_slot,"p_town_47", slot_town_arena, "scn_palmyra_arena"),
-    (party_set_slot,"p_town_47", slot_town_castle, "scn_palmyra_castle"),
-    (party_set_slot,"p_town_47", slot_town_tavern, "scn_palmyra_tavern"),
-    (party_set_slot,"p_town_47", slot_town_prison, "scn_palmyra_prison"),
-    (party_set_slot,"p_town_47", slot_town_store, "scn_palmyra_store"),
+    (party_set_slot, "p_town_47", slot_town_center, "scn_palmyra"),
+    (party_set_slot, "p_town_47", slot_town_walls, "scn_palmyra_wall"),
+    (party_set_slot, "p_town_47", slot_town_arena, "scn_palmyra_arena"),
+    (party_set_slot, "p_town_47", slot_town_castle, "scn_palmyra_castle"),
+    (party_set_slot, "p_town_47", slot_town_tavern, "scn_palmyra_tavern"),
+    (party_set_slot, "p_town_47", slot_town_prison, "scn_palmyra_prison"),
+    (party_set_slot, "p_town_47", slot_town_store, "scn_palmyra_store"),
 
-    (party_set_slot,"p_town_22", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_22", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_22", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_22", slot_town_prison, "scn_town_9_prison"),
 
-    (party_set_slot,"p_town_28", slot_town_center, "scn_carthago_center"),
-    (party_set_slot,"p_town_28", slot_town_castle, "scn_carthago_castle"),
-    (party_set_slot,"p_town_28", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_28", slot_town_walls, "scn_carthago_walls"),
-    (party_set_slot,"p_town_28", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_28", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_28", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_28", slot_town_center, "scn_carthago_center"),
+    (party_set_slot, "p_town_28", slot_town_castle, "scn_carthago_castle"),
+    (party_set_slot, "p_town_28", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_28", slot_town_walls, "scn_carthago_walls"),
+    (party_set_slot, "p_town_28", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_28", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_28", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_11", slot_town_center, "scn_dacian_capital_center"),
-    (party_set_slot,"p_town_11", slot_town_castle, "scn_dacian_capital_castle"),
-    (party_set_slot,"p_town_11", slot_town_prison, "scn_dacian_capital_prison"),
-    (party_set_slot,"p_town_11", slot_town_walls, "scn_dacian_capital_walls"),
-    (party_set_slot,"p_town_11", slot_town_tavern, "scn_dacian_capital_tavern"),
-    (party_set_slot,"p_town_11", slot_town_store, "scn_dacian_capital_store"),
-    (party_set_slot,"p_town_11", slot_town_arena, "scn_dacian_capital_arena"),
+    (party_set_slot, "p_town_11", slot_town_center, "scn_dacian_capital_center"),
+    (party_set_slot, "p_town_11", slot_town_castle, "scn_dacian_capital_castle"),
+    (party_set_slot, "p_town_11", slot_town_prison, "scn_dacian_capital_prison"),
+    (party_set_slot, "p_town_11", slot_town_walls, "scn_dacian_capital_walls"),
+    (party_set_slot, "p_town_11", slot_town_tavern, "scn_dacian_capital_tavern"),
+    (party_set_slot, "p_town_11", slot_town_store, "scn_dacian_capital_store"),
+    (party_set_slot, "p_town_11", slot_town_arena, "scn_dacian_capital_arena"),
 
-    (party_set_slot,"p_town_33", slot_town_center, "scn_town_9_center"),
-    (party_set_slot,"p_town_33", slot_town_castle, "scn_town_9_castle"),
-    (party_set_slot,"p_town_33", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_33", slot_town_walls, "scn_town_9_walls"),
-    (party_set_slot,"p_town_33", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_33", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_33", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_33", slot_town_center, "scn_town_9_center"),
+    (party_set_slot, "p_town_33", slot_town_castle, "scn_town_9_castle"),
+    (party_set_slot, "p_town_33", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_33", slot_town_walls, "scn_town_9_walls"),
+    (party_set_slot, "p_town_33", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_33", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_33", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_36", slot_town_center, "scn_town_9_center"),
-    (party_set_slot,"p_town_36", slot_town_castle, "scn_town_9_castle"),
-    (party_set_slot,"p_town_36", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_36", slot_town_walls, "scn_town_9_walls"),
-    (party_set_slot,"p_town_36", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_36", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_36", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_36", slot_town_center, "scn_town_9_center"),
+    (party_set_slot, "p_town_36", slot_town_castle, "scn_town_9_castle"),
+    (party_set_slot, "p_town_36", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_36", slot_town_walls, "scn_town_9_walls"),
+    (party_set_slot, "p_town_36", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_36", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_36", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_35", slot_town_center, "scn_town_9_center"),
-    (party_set_slot,"p_town_35", slot_town_castle, "scn_town_9_castle"),
-    (party_set_slot,"p_town_35", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_35", slot_town_walls, "scn_town_9_walls"),
-    (party_set_slot,"p_town_35", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_35", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_35", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_35", slot_town_center, "scn_town_9_center"),
+    (party_set_slot, "p_town_35", slot_town_castle, "scn_town_9_castle"),
+    (party_set_slot, "p_town_35", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_35", slot_town_walls, "scn_town_9_walls"),
+    (party_set_slot, "p_town_35", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_35", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_35", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_4", slot_town_center, "scn_town_9_center"),
-    (party_set_slot,"p_town_4", slot_town_castle, "scn_town_9_castle"),
-    (party_set_slot,"p_town_4", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_4", slot_town_walls, "scn_town_9_walls"),
-    (party_set_slot,"p_town_4", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_4", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_4", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_4", slot_town_center, "scn_town_9_center"),
+    (party_set_slot, "p_town_4", slot_town_castle, "scn_town_9_castle"),
+    (party_set_slot, "p_town_4", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_4", slot_town_walls, "scn_town_9_walls"),
+    (party_set_slot, "p_town_4", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_4", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_4", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_32", slot_town_center, "scn_town_9_center"),
-    (party_set_slot,"p_town_32", slot_town_castle, "scn_town_9_castle"),
-    (party_set_slot,"p_town_32", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_32", slot_town_walls, "scn_town_9_walls"),
-    (party_set_slot,"p_town_32", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_32", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_32", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_32", slot_town_center, "scn_town_9_center"),
+    (party_set_slot, "p_town_32", slot_town_castle, "scn_town_9_castle"),
+    (party_set_slot, "p_town_32", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_32", slot_town_walls, "scn_town_9_walls"),
+    (party_set_slot, "p_town_32", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_32", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_32", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_34", slot_town_center, "scn_town_9_center"),
-    (party_set_slot,"p_town_34", slot_town_castle, "scn_town_9_castle"),
-    (party_set_slot,"p_town_34", slot_town_prison, "scn_town_9_prison"),
-    (party_set_slot,"p_town_34", slot_town_walls, "scn_town_9_walls"),
-    (party_set_slot,"p_town_34", slot_town_tavern, "scn_town_9_tavern"),
-    (party_set_slot,"p_town_34", slot_town_store, "scn_town_9_store"),
-    (party_set_slot,"p_town_34", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_34", slot_town_center, "scn_town_9_center"),
+    (party_set_slot, "p_town_34", slot_town_castle, "scn_town_9_castle"),
+    (party_set_slot, "p_town_34", slot_town_prison, "scn_town_9_prison"),
+    (party_set_slot, "p_town_34", slot_town_walls, "scn_town_9_walls"),
+    (party_set_slot, "p_town_34", slot_town_tavern, "scn_town_9_tavern"),
+    (party_set_slot, "p_town_34", slot_town_store, "scn_town_9_store"),
+    (party_set_slot, "p_town_34", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_38", slot_town_center, "scn_town_41_center"),
-    (party_set_slot,"p_town_38", slot_town_castle, "scn_town_41_castle"),
-    (party_set_slot,"p_town_38", slot_town_prison, "scn_town_41_prison"),
-    (party_set_slot,"p_town_38", slot_town_walls, "scn_town_41_walls"),
-    (party_set_slot,"p_town_38", slot_town_tavern, "scn_town_41_tavern"),
-    (party_set_slot,"p_town_38", slot_town_store, "scn_town_41_store"),
-    (party_set_slot,"p_town_38", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_38", slot_town_center, "scn_town_41_center"),
+    (party_set_slot, "p_town_38", slot_town_castle, "scn_town_41_castle"),
+    (party_set_slot, "p_town_38", slot_town_prison, "scn_town_41_prison"),
+    (party_set_slot, "p_town_38", slot_town_walls, "scn_town_41_walls"),
+    (party_set_slot, "p_town_38", slot_town_tavern, "scn_town_41_tavern"),
+    (party_set_slot, "p_town_38", slot_town_store, "scn_town_41_store"),
+    (party_set_slot, "p_town_38", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_8", slot_town_center, "scn_town_32_center"),
-    (party_set_slot,"p_town_8", slot_town_castle, "scn_town_32_castle"),
-    (party_set_slot,"p_town_8", slot_town_prison, "scn_town_32_prison"),
-    (party_set_slot,"p_town_8", slot_town_walls, "scn_town_32_walls"),
-    (party_set_slot,"p_town_8", slot_town_tavern, "scn_town_32_tavern"),
-    (party_set_slot,"p_town_8", slot_town_store, "scn_town_32_store"),
-    (party_set_slot,"p_town_8", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_8", slot_town_center, "scn_town_32_center"),
+    (party_set_slot, "p_town_8", slot_town_castle, "scn_town_32_castle"),
+    (party_set_slot, "p_town_8", slot_town_prison, "scn_town_32_prison"),
+    (party_set_slot, "p_town_8", slot_town_walls, "scn_town_32_walls"),
+    (party_set_slot, "p_town_8", slot_town_tavern, "scn_town_32_tavern"),
+    (party_set_slot, "p_town_8", slot_town_store, "scn_town_32_store"),
+    (party_set_slot, "p_town_8", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_16", slot_town_center, "scn_town_32_center"),
-    (party_set_slot,"p_town_16", slot_town_castle, "scn_town_32_castle"),
-    (party_set_slot,"p_town_16", slot_town_prison, "scn_town_32_prison"),
-    (party_set_slot,"p_town_16", slot_town_walls, "scn_town_32_walls"),
-    (party_set_slot,"p_town_16", slot_town_tavern, "scn_town_32_tavern"),
-    (party_set_slot,"p_town_16", slot_town_store, "scn_town_32_store"),
-    (party_set_slot,"p_town_16", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_16", slot_town_center, "scn_town_32_center"),
+    (party_set_slot, "p_town_16", slot_town_castle, "scn_town_32_castle"),
+    (party_set_slot, "p_town_16", slot_town_prison, "scn_town_32_prison"),
+    (party_set_slot, "p_town_16", slot_town_walls, "scn_town_32_walls"),
+    (party_set_slot, "p_town_16", slot_town_tavern, "scn_town_32_tavern"),
+    (party_set_slot, "p_town_16", slot_town_store, "scn_town_32_store"),
+    (party_set_slot, "p_town_16", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_30", slot_town_center, "scn_town_32_center"),
-    (party_set_slot,"p_town_30", slot_town_castle, "scn_town_32_castle"),
-    (party_set_slot,"p_town_30", slot_town_prison, "scn_town_32_prison"),
-    (party_set_slot,"p_town_30", slot_town_walls, "scn_town_32_walls"),
-    (party_set_slot,"p_town_30", slot_town_tavern, "scn_town_32_tavern"),
-    (party_set_slot,"p_town_30", slot_town_store, "scn_town_32_store"),
-    (party_set_slot,"p_town_30", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_30", slot_town_center, "scn_town_32_center"),
+    (party_set_slot, "p_town_30", slot_town_castle, "scn_town_32_castle"),
+    (party_set_slot, "p_town_30", slot_town_prison, "scn_town_32_prison"),
+    (party_set_slot, "p_town_30", slot_town_walls, "scn_town_32_walls"),
+    (party_set_slot, "p_town_30", slot_town_tavern, "scn_town_32_tavern"),
+    (party_set_slot, "p_town_30", slot_town_store, "scn_town_32_store"),
+    (party_set_slot, "p_town_30", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_3", slot_town_center, "scn_town_13_center"),
-    (party_set_slot,"p_town_3", slot_town_castle, "scn_town_13_castle"),
-    (party_set_slot,"p_town_3", slot_town_prison, "scn_town_13_prison"),
-    (party_set_slot,"p_town_3", slot_town_walls, "scn_town_13_walls"),
-    (party_set_slot,"p_town_3", slot_town_tavern, "scn_town_13_tavern"),
-    (party_set_slot,"p_town_3", slot_town_store, "scn_town_13_store"),
-    (party_set_slot,"p_town_3", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_3", slot_town_center, "scn_town_13_center"),
+    (party_set_slot, "p_town_3", slot_town_castle, "scn_town_13_castle"),
+    (party_set_slot, "p_town_3", slot_town_prison, "scn_town_13_prison"),
+    (party_set_slot, "p_town_3", slot_town_walls, "scn_town_13_walls"),
+    (party_set_slot, "p_town_3", slot_town_tavern, "scn_town_13_tavern"),
+    (party_set_slot, "p_town_3", slot_town_store, "scn_town_13_store"),
+    (party_set_slot, "p_town_3", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_21", slot_town_center, "scn_town_13_center"),
-    (party_set_slot,"p_town_21", slot_town_castle, "scn_town_13_castle"),
-    (party_set_slot,"p_town_21", slot_town_prison, "scn_town_13_prison"),
-    (party_set_slot,"p_town_21", slot_town_walls, "scn_town_13_walls"),
-    (party_set_slot,"p_town_21", slot_town_tavern, "scn_town_13_tavern"),
-    (party_set_slot,"p_town_21", slot_town_store, "scn_town_13_store"),
-    (party_set_slot,"p_town_21", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_21", slot_town_center, "scn_town_13_center"),
+    (party_set_slot, "p_town_21", slot_town_castle, "scn_town_13_castle"),
+    (party_set_slot, "p_town_21", slot_town_prison, "scn_town_13_prison"),
+    (party_set_slot, "p_town_21", slot_town_walls, "scn_town_13_walls"),
+    (party_set_slot, "p_town_21", slot_town_tavern, "scn_town_13_tavern"),
+    (party_set_slot, "p_town_21", slot_town_store, "scn_town_13_store"),
+    (party_set_slot, "p_town_21", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_2", slot_town_center, "scn_town_13_center"),
-    (party_set_slot,"p_town_2", slot_town_castle, "scn_town_13_castle"),
-    (party_set_slot,"p_town_2", slot_town_prison, "scn_town_13_prison"),
-    (party_set_slot,"p_town_2", slot_town_walls, "scn_town_13_walls"),
-    (party_set_slot,"p_town_2", slot_town_tavern, "scn_town_13_tavern"),
-    (party_set_slot,"p_town_2", slot_town_store, "scn_town_13_store"),
-    (party_set_slot,"p_town_2", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_2", slot_town_center, "scn_town_13_center"),
+    (party_set_slot, "p_town_2", slot_town_castle, "scn_town_13_castle"),
+    (party_set_slot, "p_town_2", slot_town_prison, "scn_town_13_prison"),
+    (party_set_slot, "p_town_2", slot_town_walls, "scn_town_13_walls"),
+    (party_set_slot, "p_town_2", slot_town_tavern, "scn_town_13_tavern"),
+    (party_set_slot, "p_town_2", slot_town_store, "scn_town_13_store"),
+    (party_set_slot, "p_town_2", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_5", slot_town_center, "scn_town_13_center"),
-    (party_set_slot,"p_town_5", slot_town_castle, "scn_town_13_castle"),
-    (party_set_slot,"p_town_5", slot_town_prison, "scn_town_13_prison"),
-    (party_set_slot,"p_town_5", slot_town_walls, "scn_town_13_walls"),
-    (party_set_slot,"p_town_5", slot_town_tavern, "scn_town_13_tavern"),
-    (party_set_slot,"p_town_5", slot_town_store, "scn_town_13_store"),
-    (party_set_slot,"p_town_5", slot_town_arena, "scn_town_7_arena"),
+    (party_set_slot, "p_town_5", slot_town_center, "scn_town_13_center"),
+    (party_set_slot, "p_town_5", slot_town_castle, "scn_town_13_castle"),
+    (party_set_slot, "p_town_5", slot_town_prison, "scn_town_13_prison"),
+    (party_set_slot, "p_town_5", slot_town_walls, "scn_town_13_walls"),
+    (party_set_slot, "p_town_5", slot_town_tavern, "scn_town_13_tavern"),
+    (party_set_slot, "p_town_5", slot_town_store, "scn_town_13_store"),
+    (party_set_slot, "p_town_5", slot_town_arena, "scn_town_7_arena"),
 
-    (party_set_slot,"p_town_6", slot_town_walls, "scn_rome_walls"),
-    (party_set_slot,"p_town_6", slot_town_center, "scn_rome_center"),
-    (party_set_slot,"p_town_6", slot_town_castle, "scn_roman_town_hall"),
-    (party_set_slot,"p_town_6", slot_town_prison, "scn_rome_prison"),
+    (party_set_slot, "p_town_6", slot_town_walls, "scn_rome_walls"),
+    (party_set_slot, "p_town_6", slot_town_center, "scn_rome_center"),
+    (party_set_slot, "p_town_6", slot_town_castle, "scn_roman_town_hall"),
+    (party_set_slot, "p_town_6", slot_town_prison, "scn_rome_prison"),
 
-    (party_set_slot,"p_town_18", slot_town_center, "scn_town_10_center"),
-    (party_set_slot,"p_town_18", slot_town_castle, "scn_town_10_castle"),
-    (party_set_slot,"p_town_18", slot_town_walls, "scn_town_10_walls"),
-    (party_set_slot,"p_town_18", slot_town_tavern, "scn_town_10_tavern"),
-    (party_set_slot,"p_town_18", slot_town_arena, "scn_town_10_arena"),
+    (party_set_slot, "p_town_18", slot_town_center, "scn_town_10_center"),
+    (party_set_slot, "p_town_18", slot_town_castle, "scn_town_10_castle"),
+    (party_set_slot, "p_town_18", slot_town_walls, "scn_town_10_walls"),
+    (party_set_slot, "p_town_18", slot_town_tavern, "scn_town_10_tavern"),
+    (party_set_slot, "p_town_18", slot_town_arena, "scn_town_10_arena"),
 
-    (party_set_slot,"p_town_48", slot_town_center, "scn_theben_center"),
-    (party_set_slot,"p_town_48", slot_town_castle, "scn_theben_castle"),
-    (party_set_slot,"p_town_48", slot_town_walls, "scn_theben_walls"),
-    (party_set_slot,"p_town_48", slot_town_tavern, "scn_theben_tavern"),
+    (party_set_slot, "p_town_48", slot_town_center, "scn_theben_center"),
+    (party_set_slot, "p_town_48", slot_town_castle, "scn_theben_castle"),
+    (party_set_slot, "p_town_48", slot_town_walls, "scn_theben_walls"),
+    (party_set_slot, "p_town_48", slot_town_tavern, "scn_theben_tavern"),
 
-    (party_set_slot,"p_town_42", slot_town_center, "scn_dacidava_center"),
-    (party_set_slot,"p_town_42", slot_town_castle, "scn_dacidava_castle"),
-    (party_set_slot,"p_town_42", slot_town_walls, "scn_dacidava_walls"),
-    (party_set_slot,"p_town_42", slot_town_tavern, "scn_dacidava_tavern"),
+    (party_set_slot, "p_town_42", slot_town_center, "scn_dacidava_center"),
+    (party_set_slot, "p_town_42", slot_town_castle, "scn_dacidava_castle"),
+    (party_set_slot, "p_town_42", slot_town_walls, "scn_dacidava_walls"),
+    (party_set_slot, "p_town_42", slot_town_tavern, "scn_dacidava_tavern"),
 
-    (party_set_slot,"p_town_12", slot_town_tavern, "scn_lugdunum_tavern"),
-    (party_set_slot,"p_town_12", slot_town_castle, "scn_lugdunum_castle"),
-    (party_set_slot,"p_town_12", slot_town_walls, "scn_lugdunum_walls"),
-    (party_set_slot,"p_town_12", slot_town_center, "scn_lugdunum_center"),
-    (party_set_slot,"p_town_12", slot_town_prison, "scn_lugdunum_prison"),
-    (party_set_slot,"p_town_12", slot_town_store, "scn_lugdunum_store"),
-    (party_set_slot,"p_town_12", slot_town_arena, "scn_lugdunum_arena"),
+    (party_set_slot, "p_town_12", slot_town_tavern, "scn_lugdunum_tavern"),
+    (party_set_slot, "p_town_12", slot_town_castle, "scn_lugdunum_castle"),
+    (party_set_slot, "p_town_12", slot_town_walls, "scn_lugdunum_walls"),
+    (party_set_slot, "p_town_12", slot_town_center, "scn_lugdunum_center"),
+    (party_set_slot, "p_town_12", slot_town_prison, "scn_lugdunum_prison"),
+    (party_set_slot, "p_town_12", slot_town_store, "scn_lugdunum_store"),
+    (party_set_slot, "p_town_12", slot_town_arena, "scn_lugdunum_arena"),
+
     #carthago: p_town_28,
     # athen p_town_37
     # alexandria p_town_20
@@ -2612,38 +2751,38 @@ scripts_hardcoded = [
     #mountain scene: town_8, town_38, town_30
     #new generic scene: town_3, town_21, town_5, town_2
     #castle scenen
-    (try_for_range, ":castle_no", castles_begin, castles_end),#ich verwend die selben scenen, sonst werd ich wahnsinnig
+    (try_for_range, ":castle_no", castles_begin, castles_end), #ich verwend die selben scenen, sonst werd ich wahnsinnig
         (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_greek"),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_roman"),
-        (party_set_slot,":castle_no", slot_town_center, "scn_castle_1_exterior"),
-        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_1_interior"),
-        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_1_prison"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_1_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_1_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_1_prison"),
     (else_try),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_dacian"),
-        (party_set_slot,":castle_no", slot_town_center, "scn_castle_2_exterior"),
-        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_2_interior"),
-        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_2_prison"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_2_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_2_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_2_prison"),
     (else_try),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_sarmatian"),
-        (party_set_slot,":castle_no", slot_town_center, "scn_castle_3_exterior"),
-        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_3_interior"),
-        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_3_prison"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_3_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_3_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_3_prison"),
     (else_try),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_bosporan"),
-        (party_set_slot,":castle_no", slot_town_center, "scn_castle_bosporan_ex"),
-        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_bosporan_in"),
-        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_bosporan_prison"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_bosporan_ex"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_bosporan_in"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_bosporan_prison"),
     (else_try),
         (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_celtic"),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_caledonian"),
-        (party_set_slot,":castle_no", slot_town_center, "scn_castle_4_exterior"),
-        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_4_interior"),
-        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_4_prison"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_4_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_4_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_4_prison"),
     (else_try),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_germanic"),
-        (party_set_slot,":castle_no", slot_town_center, "scn_castle_5_exterior"),
-        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_5_interior"),
-        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_5_prison"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_5_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_5_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_5_prison"),
     (else_try),
         (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_egyptian"),
         (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_syrian"),
@@ -2651,41 +2790,59 @@ scripts_hardcoded = [
         (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_judean"),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_parthian"),
 
-        (party_set_slot,":castle_no", slot_town_center, "scn_castle_6_exterior"),
-        (party_set_slot,":castle_no", slot_town_castle, "scn_castle_6_interior"),
-        (party_set_slot,":castle_no", slot_town_prison, "scn_castle_6_prison"),
- 	  (try_end),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_6_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_6_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_6_prison"),
+    (else_try),
+        (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_arabian"),
+        (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_south_semitic"),
+        (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_berber"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_berber_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_berber_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_berber_prison"),
+    (else_try),
+        (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_nubian"),
+        (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_cushitic"),
+        (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_garamantian"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_garamantian_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_garamantian_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_garamantian_prison"),
+    (try_end),
 
-    (party_set_slot,"p_castle_41", slot_town_center, "scn_roman_african_castle_ex"),
-    (party_set_slot,"p_castle_41", slot_town_castle, "scn_castle_bosporan_in"),
-    (party_set_slot,"p_castle_41", slot_town_prison, "scn_roman_african_castle_prison"),
+    (party_set_slot, "p_castle_41", slot_town_center, "scn_roman_african_castle_ex"),
+    (party_set_slot, "p_castle_41", slot_town_castle, "scn_castle_bosporan_in"),
+    (party_set_slot, "p_castle_41", slot_town_prison, "scn_roman_african_castle_prison"),
 
-    (party_set_slot,"p_castle_35", slot_town_center, "scn_salona_ex"),
-    (party_set_slot,"p_castle_35", slot_town_castle, "scn_salona_in"),
-    (party_set_slot,"p_castle_35", slot_town_prison, "scn_salona_prison"),
+    (party_set_slot, "p_castle_91", slot_town_center, "scn_roman_african_castle_ex"), # Berenike, same as Cyrene
+    (party_set_slot, "p_castle_91", slot_town_castle, "scn_castle_bosporan_in"),
+    (party_set_slot, "p_castle_91", slot_town_prison, "scn_roman_african_castle_prison"),
 
-    (party_set_slot,"p_castle_14", slot_town_center, "scn_castle_56_exterior"),
-    (party_set_slot,"p_castle_14", slot_town_castle, "scn_castle_56_interior"),
-    (party_set_slot,"p_castle_14", slot_town_prison, "scn_castle_56_prison"),
+    (party_set_slot, "p_castle_35", slot_town_center, "scn_salona_ex"),
+    (party_set_slot, "p_castle_35", slot_town_castle, "scn_salona_in"),
+    (party_set_slot, "p_castle_35", slot_town_prison, "scn_salona_prison"),
 
-    (party_set_slot,"p_castle_57", slot_town_center, "scn_commu_exterrior"),
-    (party_set_slot,"p_castle_57", slot_town_castle, "scn_commu_interior"),
-    (party_set_slot,"p_castle_57", slot_town_prison, "scn_commu_prison"),
+    (party_set_slot, "p_castle_14", slot_town_center, "scn_castle_56_exterior"),
+    (party_set_slot, "p_castle_14", slot_town_castle, "scn_castle_56_interior"),
+    (party_set_slot, "p_castle_14", slot_town_prison, "scn_castle_56_prison"),
 
-    (party_set_slot,"p_castle_30", slot_town_center, "scn_arbela_exterior"),
-    (party_set_slot,"p_castle_30", slot_town_castle, "scn_arbela_interior"),
+    (party_set_slot, "p_castle_57", slot_town_center, "scn_commu_exterrior"),
+    (party_set_slot, "p_castle_57", slot_town_castle, "scn_commu_interior"),
+    (party_set_slot, "p_castle_57", slot_town_prison, "scn_commu_prison"),
 
-    (party_set_slot,"p_castle_79", slot_town_center, "scn_samosata_exterior"),
-    (party_set_slot,"p_castle_79", slot_town_castle, "scn_samosata_interior"),
-    (party_set_slot,"p_castle_79", slot_town_prison, "scn_samosata_prison"),
+    (party_set_slot, "p_castle_30", slot_town_center, "scn_arbela_exterior"),
+    (party_set_slot, "p_castle_30", slot_town_castle, "scn_arbela_interior"),
 
-    (party_set_slot,"p_castle_65", slot_town_center, "scn_susa_exterior"),
-    (party_set_slot,"p_castle_65", slot_town_castle, "scn_samosata_interior"),
-    (party_set_slot,"p_castle_65", slot_town_prison, "scn_samosata_prison"),
+    (party_set_slot, "p_castle_79", slot_town_center, "scn_samosata_exterior"),
+    (party_set_slot, "p_castle_79", slot_town_castle, "scn_samosata_interior"),
+    (party_set_slot, "p_castle_79", slot_town_prison, "scn_samosata_prison"),
 
-    (party_set_slot,"p_castle_42", slot_town_center, "scn_parthian_castle_ex"),
-    (party_set_slot,"p_castle_42", slot_town_castle, "scn_parthian_castle_in"),
-    (party_set_slot,"p_castle_42", slot_town_prison, "scn_parthian_castle_pr"),
+    (party_set_slot, "p_castle_65", slot_town_center, "scn_susa_exterior"),
+    (party_set_slot, "p_castle_65", slot_town_castle, "scn_samosata_interior"),
+    (party_set_slot, "p_castle_65", slot_town_prison, "scn_samosata_prison"),
+
+    (party_set_slot, "p_castle_42", slot_town_center, "scn_parthian_castle_ex"),
+    (party_set_slot, "p_castle_42", slot_town_castle, "scn_parthian_castle_in"),
+    (party_set_slot, "p_castle_42", slot_town_prison, "scn_parthian_castle_pr"),
     ##germanic castles:
     #p_castle_60#
     #p_castle_50#
@@ -2698,45 +2855,45 @@ scripts_hardcoded = [
     #p_castle_8#
     #p_castle_36#
     #p_castle_22, only 22 uses generic castle
-    (party_set_slot,"p_castle_50", slot_town_center, "scn_castle_500_exterior"),#
-    (party_set_slot,"p_castle_50", slot_town_castle, "scn_castle_500_interior"),
-    (party_set_slot,"p_castle_50", slot_town_prison, "scn_castle_500_prison"),
+    (party_set_slot, "p_castle_50", slot_town_center, "scn_castle_500_exterior"), #
+    (party_set_slot, "p_castle_50", slot_town_castle, "scn_castle_500_interior"),
+    (party_set_slot, "p_castle_50", slot_town_prison, "scn_castle_500_prison"),
 
-    (party_set_slot,"p_castle_51", slot_town_center, "scn_castle_10_exterior"),#
-    (party_set_slot,"p_castle_51", slot_town_castle, "scn_castle_10_interior"),
-    (party_set_slot,"p_castle_51", slot_town_prison, "scn_castle_10_prison"),
+    (party_set_slot, "p_castle_51", slot_town_center, "scn_castle_10_exterior"), #
+    (party_set_slot, "p_castle_51", slot_town_castle, "scn_castle_10_interior"),
+    (party_set_slot, "p_castle_51", slot_town_prison, "scn_castle_10_prison"),
 
-    (party_set_slot,"p_castle_52", slot_town_center, "scn_castle_germanic_east_ex"),#
-    (party_set_slot,"p_castle_52", slot_town_castle, "scn_castle_germanic_east_in"),
-    (party_set_slot,"p_castle_52", slot_town_prison, "scn_castle_germanic_east_prison"),
+    (party_set_slot, "p_castle_52", slot_town_center, "scn_castle_germanic_east_ex"), #
+    (party_set_slot, "p_castle_52", slot_town_castle, "scn_castle_germanic_east_in"),
+    (party_set_slot, "p_castle_52", slot_town_prison, "scn_castle_germanic_east_prison"),
 
-    (party_set_slot,"p_castle_60", slot_town_center, "scn_castle_germanic_sea_1_ex"),#
-    (party_set_slot,"p_castle_60", slot_town_castle, "scn_castle_germanic_sea_1_in"),
-    (party_set_slot,"p_castle_60", slot_town_prison, "scn_castle_germanic_sea_1_prison"),
+    (party_set_slot, "p_castle_60", slot_town_center, "scn_castle_germanic_sea_1_ex"), #
+    (party_set_slot, "p_castle_60", slot_town_castle, "scn_castle_germanic_sea_1_in"),
+    (party_set_slot, "p_castle_60", slot_town_prison, "scn_castle_germanic_sea_1_prison"),
 
-    (party_set_slot,"p_castle_32", slot_town_center, "scn_castle_11_exterior"),#
-    (party_set_slot,"p_castle_32", slot_town_castle, "scn_castle_11_interior"),
-    (party_set_slot,"p_castle_32", slot_town_prison, "scn_castle_11_prison"),
+    (party_set_slot, "p_castle_32", slot_town_center, "scn_castle_11_exterior"), #
+    (party_set_slot, "p_castle_32", slot_town_castle, "scn_castle_11_interior"),
+    (party_set_slot, "p_castle_32", slot_town_prison, "scn_castle_11_prison"),
 
-    (party_set_slot,"p_castle_53", slot_town_center, "scn_castle_12_exterior"),#
-    (party_set_slot,"p_castle_53", slot_town_castle, "scn_castle_12_interior"),
-    (party_set_slot,"p_castle_53", slot_town_prison, "scn_castle_12_prison"),
+    (party_set_slot, "p_castle_53", slot_town_center, "scn_castle_12_exterior"), #
+    (party_set_slot, "p_castle_53", slot_town_castle, "scn_castle_12_interior"),
+    (party_set_slot, "p_castle_53", slot_town_prison, "scn_castle_12_prison"),
 
-    (party_set_slot,"p_castle_49", slot_town_center, "scn_castle_32_exterior"),#
-    (party_set_slot,"p_castle_49", slot_town_castle, "scn_castle_32_interior"),
-    (party_set_slot,"p_castle_49", slot_town_prison, "scn_castle_32_prison"),
+    (party_set_slot, "p_castle_49", slot_town_center, "scn_castle_32_exterior"), #
+    (party_set_slot, "p_castle_49", slot_town_castle, "scn_castle_32_interior"),
+    (party_set_slot, "p_castle_49", slot_town_prison, "scn_castle_32_prison"),
 
-    (party_set_slot,"p_castle_33", slot_town_center, "scn_castle_34_exterior"),#
-    (party_set_slot,"p_castle_33", slot_town_castle, "scn_castle_34_interior"),
-    (party_set_slot,"p_castle_33", slot_town_prison, "scn_castle_34_prison"),
+    (party_set_slot, "p_castle_33", slot_town_center, "scn_castle_34_exterior"), #
+    (party_set_slot, "p_castle_33", slot_town_castle, "scn_castle_34_interior"),
+    (party_set_slot, "p_castle_33", slot_town_prison, "scn_castle_34_prison"),
 
-    (party_set_slot,"p_castle_8", slot_town_center, "scn_germanic_castle_1_exterior"),#
-    (party_set_slot,"p_castle_8", slot_town_castle, "scn_germanic_castle_1_interior"),
-    (party_set_slot,"p_castle_8", slot_town_prison, "scn_germanic_castle_1_prison"),
+    (party_set_slot, "p_castle_8", slot_town_center, "scn_germanic_castle_1_exterior"), #
+    (party_set_slot, "p_castle_8", slot_town_castle, "scn_germanic_castle_1_interior"),
+    (party_set_slot, "p_castle_8", slot_town_prison, "scn_germanic_castle_1_prison"),
 
-    (party_set_slot,"p_castle_36", slot_town_center, "scn_germanic_castle_1_exterior"),#
-    (party_set_slot,"p_castle_36", slot_town_castle, "scn_germanic_castle_1_interior"),
-    (party_set_slot,"p_castle_36", slot_town_prison, "scn_germanic_castle_1_prison"),
+    (party_set_slot, "p_castle_36", slot_town_center, "scn_germanic_castle_1_exterior"), #
+    (party_set_slot, "p_castle_36", slot_town_castle, "scn_germanic_castle_1_interior"),
+    (party_set_slot, "p_castle_36", slot_town_prison, "scn_germanic_castle_1_prison"),
 
     ##parthian castles:
     #p_castle_42
@@ -2747,116 +2904,116 @@ scripts_hardcoded = [
     #p_castle_45
     #p_castle_46
     #p_castle_44
-    (party_set_slot,"p_castle_40", slot_town_center, "scn_castle_47_exterior"),
+    (party_set_slot, "p_castle_40", slot_town_center, "scn_castle_47_exterior"),
 
-    (party_set_slot,"p_castle_38", slot_town_center, "scn_castle_30_exterior"),
-    (party_set_slot,"p_castle_38", slot_town_castle, "scn_castle_30_interior"),
-    (party_set_slot,"p_castle_38", slot_town_prison, "scn_castle_30_prison"),
+    (party_set_slot, "p_castle_38", slot_town_center, "scn_castle_30_exterior"),
+    (party_set_slot, "p_castle_38", slot_town_castle, "scn_castle_30_interior"),
+    (party_set_slot, "p_castle_38", slot_town_prison, "scn_castle_30_prison"),
 
-    (party_set_slot,"p_castle_55", slot_town_center, "scn_castle_17_exterior"),
-    (party_set_slot,"p_castle_55", slot_town_castle, "scn_castle_17_interior"),
-    (party_set_slot,"p_castle_55", slot_town_prison, "scn_castle_17_prison"),
+    (party_set_slot, "p_castle_55", slot_town_center, "scn_castle_17_exterior"),
+    (party_set_slot, "p_castle_55", slot_town_castle, "scn_castle_17_interior"),
+    (party_set_slot, "p_castle_55", slot_town_prison, "scn_castle_17_prison"),
 
-    (party_set_slot,"p_castle_77", slot_town_center, "scn_castle_17_exterior"),
-    (party_set_slot,"p_castle_77", slot_town_castle, "scn_castle_17_interior"),
-    (party_set_slot,"p_castle_77", slot_town_prison, "scn_castle_17_prison"),
+    (party_set_slot, "p_castle_77", slot_town_center, "scn_castle_17_exterior"),
+    (party_set_slot, "p_castle_77", slot_town_castle, "scn_castle_17_interior"),
+    (party_set_slot, "p_castle_77", slot_town_prison, "scn_castle_17_prison"),
 
-    (party_set_slot,"p_castle_68", slot_town_center,"scn_castle_caucasus_exterior"),
-    (party_set_slot,"p_castle_68", slot_town_castle,    "scn_castle_caucasus_interior"),
-    (party_set_slot,"p_castle_68", slot_town_prison,    "scn_castle_caucasus_prison"),
+    (party_set_slot, "p_castle_68", slot_town_center, "scn_castle_caucasus_exterior"),
+    (party_set_slot, "p_castle_68", slot_town_castle, "scn_castle_caucasus_interior"),
+    (party_set_slot, "p_castle_68", slot_town_prison, "scn_castle_caucasus_prison"),
 
-    (party_set_slot,"p_castle_69", slot_town_center,"scn_castle_caucasus_exterior"),
-    (party_set_slot,"p_castle_69", slot_town_castle,    "scn_castle_caucasus_interior"),
-    (party_set_slot,"p_castle_69", slot_town_prison,    "scn_castle_caucasus_prison"),
+    (party_set_slot, "p_castle_69", slot_town_center, "scn_castle_caucasus_exterior"),
+    (party_set_slot, "p_castle_69", slot_town_castle, "scn_castle_caucasus_interior"),
+    (party_set_slot, "p_castle_69", slot_town_prison, "scn_castle_caucasus_prison"),
 
-    (party_set_slot,"p_castle_70", slot_town_center,"scn_castle_caucasus_exterior"),
-    (party_set_slot,"p_castle_70", slot_town_castle,    "scn_castle_caucasus_interior"),
-    (party_set_slot,"p_castle_70", slot_town_prison,    "scn_castle_caucasus_prison"),
+    (party_set_slot, "p_castle_70", slot_town_center, "scn_castle_caucasus_exterior"),
+    (party_set_slot, "p_castle_70", slot_town_castle, "scn_castle_caucasus_interior"),
+    (party_set_slot, "p_castle_70", slot_town_prison, "scn_castle_caucasus_prison"),
 
-    (party_set_slot,"p_castle_44", slot_town_center, "scn_castle_masada_ex"),
-    (party_set_slot,"p_castle_44", slot_town_castle, "scn_castle_masada_in"),
-    (party_set_slot,"p_castle_44", slot_town_prison, "scn_castle_masada_prison"),
+    (party_set_slot, "p_castle_44", slot_town_center, "scn_castle_masada_ex"),
+    (party_set_slot, "p_castle_44", slot_town_castle, "scn_castle_masada_in"),
+    (party_set_slot, "p_castle_44", slot_town_prison, "scn_castle_masada_prison"),
 
-    (party_set_slot,"p_castle_45", slot_town_center, "scn_jotopata_ex"),
-    (party_set_slot,"p_castle_45", slot_town_castle, "scn_jotopata_in"),
-    (party_set_slot,"p_castle_45", slot_town_prison, "scn_jotopata_prison"),
+    (party_set_slot, "p_castle_45", slot_town_center, "scn_jotopata_ex"),
+    (party_set_slot, "p_castle_45", slot_town_castle, "scn_jotopata_in"),
+    (party_set_slot, "p_castle_45", slot_town_prison, "scn_jotopata_prison"),
 
-    (party_set_slot,"p_castle_46", slot_town_center, "scn_ceasarea_ex"),
-    (party_set_slot,"p_castle_46", slot_town_castle, "scn_ceasarea_in"),
-    (party_set_slot,"p_castle_46", slot_town_prison, "scn_ceasarea_prison"),
+    (party_set_slot, "p_castle_46", slot_town_center, "scn_ceasarea_ex"),
+    (party_set_slot, "p_castle_46", slot_town_castle, "scn_ceasarea_in"),
+    (party_set_slot, "p_castle_46", slot_town_prison, "scn_ceasarea_prison"),
 
     (party_set_icon, "p_castle_46", "icon_fort_greek"),
     (party_set_icon, "p_castle_45", "icon_fort_greek"),
     (party_set_icon, "p_castle_44", "icon_fort_greek"),
 
-    (party_set_slot,"p_castle_23", slot_town_center, "scn_romanized_celt_castle_ext"),#londinium
-    (party_set_slot,"p_castle_23", slot_town_castle, "scn_romanized_celt_castle_int"),#londinium
-    (party_set_slot,"p_castle_23", slot_town_prison, "scn_romanized_celt_castle_prison"),#londinium
+    (party_set_slot, "p_castle_23", slot_town_center, "scn_romanized_celt_castle_ext"), #londinium
+    (party_set_slot, "p_castle_23", slot_town_castle, "scn_romanized_celt_castle_int"), #londinium
+    (party_set_slot, "p_castle_23", slot_town_prison, "scn_romanized_celt_castle_prison"), #londinium
 
-    (party_set_slot,"p_castle_9", slot_town_center, "scn_londinium"),#
-    (party_set_slot,"p_castle_9", slot_town_castle, "scn_londinium_castle"),#
-    (party_set_slot,"p_castle_9", slot_town_prison, "scn_londinium_prison"),#
+    (party_set_slot, "p_castle_9", slot_town_center, "scn_londinium"), #
+    (party_set_slot, "p_castle_9", slot_town_castle, "scn_londinium_castle"), #
+    (party_set_slot, "p_castle_9", slot_town_prison, "scn_londinium_prison"), #
 
 
-    (party_set_slot,"p_castle_16", slot_town_center, "scn_roman_castle_2_exterior"),#colonia aggrippina
-    (party_set_slot,"p_castle_16", slot_town_castle, "scn_roman_castle_2_interior"),#colonia aggrippina
-    (party_set_slot,"p_castle_16", slot_town_prison, "scn_londinium_prison"),#colonia aggrippina
+    (party_set_slot, "p_castle_16", slot_town_center, "scn_roman_castle_2_exterior"), #colonia aggrippina
+    (party_set_slot, "p_castle_16", slot_town_castle, "scn_roman_castle_2_interior"), #colonia aggrippina
+    (party_set_slot, "p_castle_16", slot_town_prison, "scn_londinium_prison"), #colonia aggrippina
 
-    (party_set_slot,"p_castle_24", slot_town_center, "scn_roman_castle_1_exterior"),#Mogontiacum
-    (party_set_slot,"p_castle_24", slot_town_castle, "scn_roman_castle_1_interior"),#Mogontiacum
-    (party_set_slot,"p_castle_24", slot_town_prison, "scn_londinium_prison"),#Mogontiacum
-    (party_set_slot,"p_castle_34", slot_town_center, "scn_castellum"),#?
+    (party_set_slot, "p_castle_24", slot_town_center, "scn_roman_castle_1_exterior"), #Mogontiacum
+    (party_set_slot, "p_castle_24", slot_town_castle, "scn_roman_castle_1_interior"), #Mogontiacum
+    (party_set_slot, "p_castle_24", slot_town_prison, "scn_londinium_prison"), #Mogontiacum
+    (party_set_slot, "p_castle_34", slot_town_center, "scn_castellum"), #?
 
-    (party_set_slot,"p_castle_4", slot_town_center, "scn_castellum"),#?
+    (party_set_slot, "p_castle_4", slot_town_center, "scn_castellum"), #?
 
-    (party_set_slot,"p_castle_20", slot_town_center, "scn_castellum"),#?
-    (party_set_slot,"p_castle_13", slot_town_center, "scn_castellum"),#?
-    (party_set_slot,"p_castle_27", slot_town_center, "scn_castellum"),#?
+    (party_set_slot, "p_castle_20", slot_town_center, "scn_castellum"), #?
+    (party_set_slot, "p_castle_13", slot_town_center, "scn_castellum"), #?
+    (party_set_slot, "p_castle_27", slot_town_center, "scn_castellum"), #?
 
-    (party_set_slot,"p_castle_12", slot_town_center, "scn_carnuntum_ex"),#?
-    (party_set_slot,"p_castle_12", slot_town_castle, "scn_carnuntum_in"),#?
-    (party_set_slot,"p_castle_12", slot_town_prison, "scn_carnuntum_prison"),#?
+    (party_set_slot, "p_castle_12", slot_town_center, "scn_carnuntum_ex"), #?
+    (party_set_slot, "p_castle_12", slot_town_castle, "scn_carnuntum_in"), #?
+    (party_set_slot, "p_castle_12", slot_town_prison, "scn_carnuntum_prison"), #?
 
     #brytenwalda castle 63
-    (party_set_slot,"p_castle_58", slot_town_center, "scn_castle_caledonian_ex"),#?
-    (party_set_slot,"p_castle_58", slot_town_castle, "scn_castle_caledonian_in"),#?
-    (party_set_slot,"p_castle_58", slot_town_prison, "scn_castle_caledonian_prison"),#?
+    (party_set_slot, "p_castle_58", slot_town_center, "scn_castle_caledonian_ex"), #?
+    (party_set_slot, "p_castle_58", slot_town_castle, "scn_castle_caledonian_in"), #?
+    (party_set_slot, "p_castle_58", slot_town_prison, "scn_castle_caledonian_prison"), #?
 
-    (party_set_slot,"p_castle_7", slot_town_center, "scn_dacian_castle_ex"),
-    (party_set_slot,"p_castle_7", slot_town_castle, "scn_dacian_castle_in"),
-    (party_set_slot,"p_castle_7", slot_town_prison, "scn_dacian_castle_prison"),
+    (party_set_slot, "p_castle_7", slot_town_center, "scn_dacian_castle_ex"),
+    (party_set_slot, "p_castle_7", slot_town_castle, "scn_dacian_castle_in"),
+    (party_set_slot, "p_castle_7", slot_town_prison, "scn_dacian_castle_prison"),
 
-    (party_set_slot,"p_castle_18", slot_town_center, "scn_dacian_castle_ex"),
-    (party_set_slot,"p_castle_18", slot_town_castle, "scn_dacian_castle_in"),
-    (party_set_slot,"p_castle_18", slot_town_prison, "scn_dacian_castle_prison"),
+    (party_set_slot, "p_castle_18", slot_town_center, "scn_dacian_castle_ex"),
+    (party_set_slot, "p_castle_18", slot_town_castle, "scn_dacian_castle_in"),
+    (party_set_slot, "p_castle_18", slot_town_prison, "scn_dacian_castle_prison"),
 
-    (party_set_slot,"p_castle_6", slot_town_center, "scn_castle_island_ex"),
-    (party_set_slot,"p_castle_6", slot_town_castle, "scn_castle_island_in"),
-    (party_set_slot,"p_castle_6", slot_town_prison, "scn_castle_island_prison"),
+    (party_set_slot, "p_castle_6", slot_town_center, "scn_castle_island_ex"),
+    (party_set_slot, "p_castle_6", slot_town_castle, "scn_castle_island_in"),
+    (party_set_slot, "p_castle_6", slot_town_prison, "scn_castle_island_prison"),
 
-    (party_set_slot,"p_castle_63", slot_town_center, "scn_castle_island_2_ex"),
-    (party_set_slot,"p_castle_63", slot_town_castle, "scn_castle_island_2_in"),
-    (party_set_slot,"p_castle_63", slot_town_prison, "scn_castle_island_prison"),
+    (party_set_slot, "p_castle_63", slot_town_center, "scn_castle_island_2_ex"),
+    (party_set_slot, "p_castle_63", slot_town_castle, "scn_castle_island_2_in"),
+    (party_set_slot, "p_castle_63", slot_town_prison, "scn_castle_island_prison"),
 
-    (party_set_slot,"p_castle_62", slot_town_center, "scn_castle_island_ex"),
-    (party_set_slot,"p_castle_62", slot_town_castle, "scn_castle_island_in"),
-    (party_set_slot,"p_castle_62", slot_town_prison, "scn_castle_island_prison"),
+    (party_set_slot, "p_castle_62", slot_town_center, "scn_castle_island_ex"),
+    (party_set_slot, "p_castle_62", slot_town_castle, "scn_castle_island_in"),
+    (party_set_slot, "p_castle_62", slot_town_prison, "scn_castle_island_prison"),
 
-    (party_set_slot,"p_castle_61", slot_town_center, "scn_castle_island_ex"),
-    (party_set_slot,"p_castle_61", slot_town_castle, "scn_castle_island_in"),
-    (party_set_slot,"p_castle_61", slot_town_prison, "scn_castle_island_prison"),
+    (party_set_slot, "p_castle_61", slot_town_center, "scn_castle_island_ex"),
+    (party_set_slot, "p_castle_61", slot_town_castle, "scn_castle_island_in"),
+    (party_set_slot, "p_castle_61", slot_town_prison, "scn_castle_island_prison"),
 
-    (party_set_slot,"p_castle_47", slot_town_center, "scn_petra_ex"),
-    (party_set_slot,"p_castle_47", slot_town_castle, "scn_petra_in"),
-    (party_set_slot,"p_castle_47", slot_town_prison, "scn_petra_prison"),
+    (party_set_slot, "p_castle_47", slot_town_center, "scn_petra_ex"),
+    (party_set_slot, "p_castle_47", slot_town_castle, "scn_petra_in"),
+    (party_set_slot, "p_castle_47", slot_town_prison, "scn_petra_prison"),
 
-    (party_set_slot,"p_castle_64", slot_town_center, "scn_africa_roman_castle"),
-    (party_set_slot,"p_castle_64", slot_town_castle, "scn_africa_in"),
-    (party_set_slot,"p_castle_64", slot_town_prison, "scn_africa_prison"),
+    (party_set_slot, "p_castle_64", slot_town_center, "scn_africa_roman_castle"),
+    (party_set_slot, "p_castle_64", slot_town_castle, "scn_africa_in"),
+    (party_set_slot, "p_castle_64", slot_town_prison, "scn_africa_prison"),
 
-    (party_set_slot,"p_castle_43", slot_town_center, "scn_africa_roman_castle"),
-    (party_set_slot,"p_castle_43", slot_town_castle, "scn_africa_in"),
-    (party_set_slot,"p_castle_43", slot_town_prison, "scn_africa_prison"),
+    (party_set_slot, "p_castle_43", slot_town_center, "scn_africa_roman_castle"),
+    (party_set_slot, "p_castle_43", slot_town_castle, "scn_africa_in"),
+    (party_set_slot, "p_castle_43", slot_town_prison, "scn_africa_prison"),
 
     (try_for_range, ":village_no", villages_begin, villages_end),
         (try_begin),
@@ -2867,272 +3024,319 @@ scripts_hardcoded = [
         #special scenes for this towns
         #p_town_20, p_town_48, p_town_47, p_town_40, p_town_27
         (try_begin),
-            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_47"),#palmyra
-            (party_set_slot,":village_no", slot_town_center, "scn_village_palmyra"),
+            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_47"), #palmyra
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_palmyra"),
         (else_try),
-            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_40"),#nisbis
-            (party_set_slot,":village_no", slot_town_center, "scn_village_euphrat"),
+            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_40"), #nisbis
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_euphrat"),
         (else_try),
-            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_27"),#ctesiphon
-            (party_set_slot,":village_no", slot_town_center, "scn_village_94"),
+            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_27"), #ctesiphon
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_94"),
         (else_try),
-            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_19"),#Hierosolyma
-            (party_set_slot,":village_no", slot_town_center, "scn_village_judea"),
+            (party_slot_eq, ":village_no", slot_village_market_town, "p_town_19"), #Hierosolyma
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_judea"),
         (else_try),
             (party_slot_eq, ":village_no", slot_village_bound_center, "p_town_20"),
-            (party_set_slot,":village_no", slot_town_center, "scn_village_egypt_delta"),
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_egypt_delta"),
         (else_try),
             (party_slot_eq, ":village_no", slot_village_bound_center, "p_town_48"),
-            (party_set_slot,":village_no", slot_town_center, "scn_village_egypt"),
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_egypt"),
         (else_try),
-         ##special for deserts###
+            (party_slot_eq, ":village_no", slot_village_bound_center, "p_town_54"),
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_garamantian_2"),
+        (else_try),
+            # the African villages of Axum use the Nubian villages
+            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_nubian"),
+            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_cushitic"),
+            (party_slot_eq, ":village_no", slot_village_bound_center, "p_town_56"), #axum
+            (store_random_in_range, ":scene", 0, 2),
+            (val_add, ":scene", "scn_nubian_town_1"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
+        (else_try),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_arabian"),
+            (store_random_in_range, ":scene", 0, 2),
+            (val_add, ":scene", "scn_arabian_town_1"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
+        (else_try),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_south_semitic"),
+            (store_random_in_range, ":scene", 0, 2),
+            (val_add, ":scene", "scn_village_south_semitic_1"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
+        (else_try),
+            ##special for deserts###
             (party_get_current_terrain, ":terrain", ":village_no"),
             (this_or_next|eq, ":terrain", rt_desert),
             (eq, ":terrain", rt_desert_forest),
-            (party_set_slot,":village_no", slot_town_center, "scn_village_102"),
-        # (else_try),
-        # ###else check if water is near and assign a water scene
-        #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_roman"),
-        #     (party_get_position,pos1,":village_no"),
-        #     (map_get_water_position_around_position, pos2, pos1, 2),
-        #     (party_set_position, "p_salt_mine", pos2),
-        #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
-        #     #(party_set_slot,":village_no", slot_town_center, "scn_village_41"),
-        #     (try_begin),
-        #       (le, ":distance", 2),
-        #       (party_set_slot,":village_no", slot_town_center, "scn_village_1"),#passt
-        #     (try_end),
-        # (else_try),
-        #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_dacian"),
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_102"),
+            # (else_try),
+            # ###else check if water is near and assign a water scene
+            #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_roman"),
+            #     (party_get_position,pos1,":village_no"),
+            #     (map_get_water_position_around_position, pos2, pos1, 2),
+            #     (party_set_position, "p_salt_mine", pos2),
+            #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
+            #     #(party_set_slot,":village_no", slot_town_center, "scn_village_41"),
+            #     (try_begin),
+            #       (le, ":distance", 2),
+            #       (party_set_slot,":village_no", slot_town_center, "scn_village_1"),#passt
+            #     (try_end),
+            # (else_try),
+            #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_dacian"),
 
-        #     (party_get_position,pos1,":village_no"),
-        #     (map_get_water_position_around_position, pos2, pos1, 2),
-        #     (party_set_position, "p_salt_mine", pos2),
-        #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
-        #     #(party_set_slot,":village_no", slot_town_center, "scn_village_19"),
-        #     (try_begin),
-        #         (le, ":distance", 2),
-        #         (party_set_slot,":village_no", slot_town_center, "scn_village_95"),#passt
-        #     (try_end),
-        # (else_try),
-        #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_sarmatian"),
-        #     (party_get_position,pos1,":village_no"),
-        #     (map_get_water_position_around_position, pos2, pos1, 2),
-        #     (party_set_position, "p_salt_mine", pos2),
-        #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
-        #     #(party_set_slot,":village_no", slot_town_center, "scn_village_100"),
-        #     (try_begin),
-        #         (le, ":distance", 2),
-        #         (party_set_slot,":village_no", slot_town_center, "scn_village_42"),#passt
-        #     (try_end),
-        # (else_try),
-        #     (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_celtic"),
-        #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_celtic"),
-        #     (party_get_position,pos1,":village_no"),
-        #     (map_get_water_position_around_position, pos2, pos1, 2),
-        #     (party_set_position, "p_salt_mine", pos2),
-        #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
-        #     #(party_set_slot,":village_no", slot_town_center, "scn_village_19"),
-        #     (try_begin),
-        #         (le, ":distance", 2),
-        #         (party_set_slot,":village_no", slot_town_center, "scn_village_7"),#passt
-        #     (try_end),
-        # (else_try),
-        #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_germanic"),
-        #     (party_get_position,pos1,":village_no"),
-        #     (map_get_water_position_around_position, pos2, pos1, 2),
-        #     (party_set_position, "p_salt_mine", pos2),
-        #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
-        #     #(party_set_slot,":village_no", slot_town_center, "scn_village_74"),
-        #     (try_begin),
-        #         (le, ":distance", 2),
-        #         (party_set_slot,":village_no", slot_town_center, "scn_village_98"),#passt
-        #     (try_end),
-        # (else_try),
-        #     (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_judean"),
-        #     (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_roman"),
-        #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_parthian"),
-        #     (party_get_position,pos1,":village_no"),
-        #     (map_get_water_position_around_position, pos2, pos1, 2),
-        #     (party_set_position, "p_salt_mine", pos2),
-        #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
-        #     #(party_set_slot,":village_no", slot_town_center, "scn_village_2"),
-        #     (try_begin),
-        #         (le, ":distance", 2),
-        #         (party_set_slot,":village_no", slot_town_center, "scn_village_43"),
-        #     (try_end),
-          (try_end),
+            #     (party_get_position,pos1,":village_no"),
+            #     (map_get_water_position_around_position, pos2, pos1, 2),
+            #     (party_set_position, "p_salt_mine", pos2),
+            #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
+            #     #(party_set_slot,":village_no", slot_town_center, "scn_village_19"),
+            #     (try_begin),
+            #         (le, ":distance", 2),
+            #         (party_set_slot,":village_no", slot_town_center, "scn_village_95"),#passt
+            #     (try_end),
+            # (else_try),
+            #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_sarmatian"),
+            #     (party_get_position,pos1,":village_no"),
+            #     (map_get_water_position_around_position, pos2, pos1, 2),
+            #     (party_set_position, "p_salt_mine", pos2),
+            #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
+            #     #(party_set_slot,":village_no", slot_town_center, "scn_village_100"),
+            #     (try_begin),
+            #         (le, ":distance", 2),
+            #         (party_set_slot,":village_no", slot_town_center, "scn_village_42"),#passt
+            #     (try_end),
+            # (else_try),
+            #     (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_celtic"),
+            #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_celtic"),
+            #     (party_get_position,pos1,":village_no"),
+            #     (map_get_water_position_around_position, pos2, pos1, 2),
+            #     (party_set_position, "p_salt_mine", pos2),
+            #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
+            #     #(party_set_slot,":village_no", slot_town_center, "scn_village_19"),
+            #     (try_begin),
+            #         (le, ":distance", 2),
+            #         (party_set_slot,":village_no", slot_town_center, "scn_village_7"),#passt
+            #     (try_end),
+            # (else_try),
+            #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_germanic"),
+            #     (party_get_position,pos1,":village_no"),
+            #     (map_get_water_position_around_position, pos2, pos1, 2),
+            #     (party_set_position, "p_salt_mine", pos2),
+            #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
+            #     #(party_set_slot,":village_no", slot_town_center, "scn_village_74"),
+            #     (try_begin),
+            #         (le, ":distance", 2),
+            #         (party_set_slot,":village_no", slot_town_center, "scn_village_98"),#passt
+            #     (try_end),
+            # (else_try),
+            #     (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_judean"),
+            #     (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_roman"),
+            #     (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_parthian"),
+            #     (party_get_position,pos1,":village_no"),
+            #     (map_get_water_position_around_position, pos2, pos1, 2),
+            #     (party_set_position, "p_salt_mine", pos2),
+            #     (store_distance_to_party_from_party, ":distance", "p_salt_mine", ":village_no"),
+            #     #(party_set_slot,":village_no", slot_town_center, "scn_village_2"),
+            #     (try_begin),
+            #         (le, ":distance", 2),
+            #         (party_set_slot,":village_no", slot_town_center, "scn_village_43"),
+            #     (try_end),
+        (try_end),
     (try_end),
 
     # emesa
-    (party_set_slot,"p_village_110", slot_town_center, "scn_village_emesa"),
+    (party_set_slot, "p_village_110", slot_town_center, "scn_village_emesa"),
 
     # some syrian and anatolian villages
-    (party_set_slot,"p_village_199", slot_town_center, "scn_village_syria_1"),
-    (party_set_slot,"p_village_198", slot_town_center, "scn_village_syria_2"),
-    (party_set_slot,"p_village_163", slot_town_center, "scn_village_syria_3"),
-    (party_set_slot,"p_village_201", slot_town_center, "scn_village_syria_2"),
-    (party_set_slot,"p_village_81", slot_town_center, "scn_village_syria_3"),
-    (party_set_slot,"p_village_90", slot_town_center, "scn_village_syria_1"),
+    (party_set_slot, "p_village_199", slot_town_center, "scn_village_syria_1"),
+    (party_set_slot, "p_village_198", slot_town_center, "scn_village_syria_2"),
+    (party_set_slot, "p_village_163", slot_town_center, "scn_village_syria_3"),
+    (party_set_slot, "p_village_201", slot_town_center, "scn_village_syria_2"),
+    (party_set_slot, "p_village_81", slot_town_center, "scn_village_syria_3"),
+    (party_set_slot, "p_village_90", slot_town_center, "scn_village_syria_1"),
     # romainzed celtic
 
 
-    (party_set_slot,"p_village_10", slot_town_center, "scn_romanized_celt_village"),
-    (party_set_slot,"p_village_27", slot_town_center, "scn_romanized_celt_village"),
-    (party_set_slot,"p_village_84", slot_town_center, "scn_romanized_celt_village"),
+    (party_set_slot, "p_village_10", slot_town_center, "scn_romanized_celt_village"),
+    (party_set_slot, "p_village_27", slot_town_center, "scn_romanized_celt_village"),
+    (party_set_slot, "p_village_84", slot_town_center, "scn_romanized_celt_village"),
 
     #otherwise set other special scenes
-    (party_set_slot,"p_village_189", slot_town_center, "scn_village_germanic_1"),
-    (party_set_slot,"p_village_79", slot_town_center, "scn_village_germanic_1"),
-    (party_set_slot,"p_village_16", slot_town_center, "scn_village_germanic_1"),
+    (party_set_slot, "p_village_189", slot_town_center, "scn_village_germanic_1"),
+    (party_set_slot, "p_village_79", slot_town_center, "scn_village_germanic_1"),
+    (party_set_slot, "p_village_16", slot_town_center, "scn_village_germanic_1"),
 
     #alps
-    (party_set_slot,"p_village_17", slot_town_center, "scn_roman_village_mountain"),
-    (party_set_slot,"p_village_195", slot_town_center, "scn_roman_village_mountain"),
-    (party_set_slot,"p_village_240", slot_town_center, "scn_roman_village_mountain"),
-    (party_set_slot,"p_village_241", slot_town_center, "scn_roman_village_mountain"),
-    (party_set_slot,"p_village_70", slot_town_center, "scn_roman_village_mountain"),
-    (party_set_slot,"p_village_78", slot_town_center, "scn_roman_village_mountain"),
+    (party_set_slot, "p_village_17", slot_town_center, "scn_roman_village_mountain"),
+    (party_set_slot, "p_village_195", slot_town_center, "scn_roman_village_mountain"),
+    (party_set_slot, "p_village_240", slot_town_center, "scn_roman_village_mountain"),
+    (party_set_slot, "p_village_241", slot_town_center, "scn_roman_village_mountain"),
+    (party_set_slot, "p_village_70", slot_town_center, "scn_roman_village_mountain"),
+    (party_set_slot, "p_village_78", slot_town_center, "scn_roman_village_mountain"),
 
     #african coastal villages
-    (party_set_slot,"p_village_106", slot_town_center, "scn_village_africa_coastal"),
-    (party_set_slot,"p_village_104", slot_town_center, "scn_village_africa_coastal"),
-    (party_set_slot,"p_village_103", slot_town_center, "scn_village_africa_coastal"),
-    (party_set_slot,"p_village_137", slot_town_center, "scn_village_africa_coastal"),
-    (party_set_slot,"p_village_108", slot_town_center, "scn_village_africa_coastal"),
-    (party_set_slot,"p_village_51", slot_town_center,  "scn_village_africa_coastal"),
+    (party_set_slot, "p_village_106", slot_town_center, "scn_village_africa_coastal"),
+    (party_set_slot, "p_village_104", slot_town_center, "scn_village_africa_coastal"),
+    (party_set_slot, "p_village_103", slot_town_center, "scn_village_africa_coastal"),
+    (party_set_slot, "p_village_137", slot_town_center, "scn_village_africa_coastal"),
+    (party_set_slot, "p_village_108", slot_town_center, "scn_village_africa_coastal"),
+    (party_set_slot, "p_village_51", slot_town_center, "scn_village_africa_coastal"),
 
-    (party_set_slot,"p_village_12", slot_town_center, "scn_village_bosporan"),
-    (party_set_slot,"p_village_28", slot_town_center, "scn_village_bosporan"),
-    (party_set_slot,"p_village_25", slot_town_center, "scn_village_bosporan"),
+    (party_set_slot, "p_village_12", slot_town_center, "scn_village_bosporan"),
+    (party_set_slot, "p_village_28", slot_town_center, "scn_village_bosporan"),
+    (party_set_slot, "p_village_25", slot_town_center, "scn_village_bosporan"),
 
-    (party_set_slot,"p_village_48", slot_town_center, "scn_roman_village_african"),
-    (party_set_slot,"p_village_133", slot_town_center, "scn_roman_village_african"),
-    (party_set_slot,"p_village_131", slot_town_center, "scn_roman_village_african"),
-    (party_set_slot,"p_village_132", slot_town_center, "scn_roman_village_african"),
-    (party_set_slot,"p_village_91", slot_town_center, "scn_roman_village_african"),
+    (party_set_slot, "p_village_48", slot_town_center, "scn_roman_village_african"),
+    (party_set_slot, "p_village_133", slot_town_center, "scn_roman_village_african"),
+    (party_set_slot, "p_village_131", slot_town_center, "scn_roman_village_african"),
+    (party_set_slot, "p_village_132", slot_town_center, "scn_roman_village_african"),
+    (party_set_slot, "p_village_91", slot_town_center, "scn_roman_village_african"),
 
-    (party_set_slot,"p_village_135", slot_town_center, "scn_roman_village_african"),
-    (party_set_slot,"p_village_102", slot_town_center, "scn_roman_village_african"),
+    (party_set_slot, "p_village_135", slot_town_center, "scn_roman_village_african"),
+    (party_set_slot, "p_village_102", slot_town_center, "scn_roman_village_african"),
 
-    (party_set_slot,"p_village_134", slot_town_center, "scn_village_garamantian"),
+    (party_set_slot, "p_village_134", slot_town_center, "scn_village_garamantian"),
 
-    (party_set_slot,"p_village_129", slot_town_center, "scn_village_babylon"),#special scene for babylon
+    (party_set_slot, "p_village_129", slot_town_center, "scn_village_babylon"), #special scene for babylon
 
-    (party_set_slot,"p_village_229", slot_town_center, "scn_village_palma"),
+    (party_set_slot, "p_village_229", slot_town_center, "scn_village_palma"),
 
-    (party_set_slot,"p_village_6", slot_town_center, "scn_village_spain_1"),
-    (party_set_slot,"p_village_2", slot_town_center, "scn_village_spain_1"),
-    (party_set_slot,"p_village_145", slot_town_center, "scn_village_spain_2"),
-    (party_set_slot,"p_village_23", slot_town_center, "scn_village_spain_3"),
+    (party_set_slot, "p_village_6", slot_town_center, "scn_village_spain_1"),
+    (party_set_slot, "p_village_2", slot_town_center, "scn_village_spain_1"),
+    (party_set_slot, "p_village_145", slot_town_center, "scn_village_spain_2"),
+    (party_set_slot, "p_village_23", slot_town_center, "scn_village_spain_3"),
 
-    (party_set_slot,"p_village_146", slot_town_center, "scn_village_caesar_augusta"),
-    (party_set_slot,"p_village_13", slot_town_center, "scn_village_spain_2"),
-    (party_set_slot,"p_village_139", slot_town_center, "scn_village_spain_3"),
+    (party_set_slot, "p_village_146", slot_town_center, "scn_village_caesar_augusta"),
+    (party_set_slot, "p_village_13", slot_town_center, "scn_village_spain_2"),
+    (party_set_slot, "p_village_139", slot_town_center, "scn_village_spain_3"),
 
-    (party_set_slot,"p_village_144", slot_town_center, "scn_village_spain"), #too north of spain for this scene
-    (party_set_slot,"p_village_141", slot_town_center, "scn_village_spain"),
-    (party_set_slot,"p_village_148", slot_town_center, "scn_village_spain_4"),
-    (party_set_slot,"p_village_138", slot_town_center, "scn_village_spain_5"),
-    (party_set_slot,"p_village_4", slot_town_center, "scn_village_spain_4"),
+    (party_set_slot, "p_village_144", slot_town_center, "scn_village_spain"), #too north of spain for this scene
+    (party_set_slot, "p_village_141", slot_town_center, "scn_village_spain"),
+    (party_set_slot, "p_village_148", slot_town_center, "scn_village_spain_4"),
+    (party_set_slot, "p_village_138", slot_town_center, "scn_village_spain_5"),
+    (party_set_slot, "p_village_4", slot_town_center, "scn_village_spain_4"),
 
-    (party_set_slot,"p_village_228", slot_town_center, "scn_village_spain_5"),
+    (party_set_slot, "p_village_228", slot_town_center, "scn_village_spain_5"),
 
-    (party_set_slot,"p_village_152", slot_town_center, "scn_village_152"),
-    (party_set_slot,"p_village_153", slot_town_center, "scn_village_153"),
-    (party_set_slot,"p_village_154", slot_town_center, "scn_village_154"),
-    (party_set_slot,"p_village_58", slot_town_center, "scn_village_58"),
+    (party_set_slot, "p_village_152", slot_town_center, "scn_village_152"),
+    (party_set_slot, "p_village_153", slot_town_center, "scn_village_153"),
+    (party_set_slot, "p_village_154", slot_town_center, "scn_village_154"),
+    (party_set_slot, "p_village_58", slot_town_center, "scn_village_58"),
 
-    (party_set_slot,"p_village_93", slot_town_center, "scn_village_persia_1"),
-    (party_set_slot,"p_village_169", slot_town_center, "scn_village_persia_2"),
-    (party_set_slot,"p_village_216", slot_town_center, "scn_village_persia_3"),
+    (party_set_slot, "p_village_93", slot_town_center, "scn_village_persia_1"),
+    (party_set_slot, "p_village_169", slot_town_center, "scn_village_persia_2"),
+    (party_set_slot, "p_village_216", slot_town_center, "scn_village_persia_3"),
 
-    (party_set_slot,"p_village_34", slot_town_center, "scn_village_103"),
-    (party_set_slot,"p_village_30", slot_town_center, "scn_village_104"),
-    (party_set_slot,"p_village_38", slot_town_center, "scn_village_103"),
-    (party_set_slot,"p_village_54", slot_town_center, "scn_village_104"),
-    (party_set_slot,"p_village_72", slot_town_center, "scn_village_103"),
-    (party_set_slot,"p_village_196", slot_town_center, "scn_village_104"),
-    (party_set_slot,"p_village_195", slot_town_center, "scn_village_103"),
-    (party_set_slot,"p_village_61", slot_town_center, "scn_village_104"),
+    (party_set_slot, "p_village_34", slot_town_center, "scn_village_103"),
+    (party_set_slot, "p_village_30", slot_town_center, "scn_village_104"),
+    (party_set_slot, "p_village_38", slot_town_center, "scn_village_103"),
+    (party_set_slot, "p_village_54", slot_town_center, "scn_village_104"),
+    (party_set_slot, "p_village_72", slot_town_center, "scn_village_103"),
+    (party_set_slot, "p_village_196", slot_town_center, "scn_village_104"),
+    (party_set_slot, "p_village_195", slot_town_center, "scn_village_103"),
+    (party_set_slot, "p_village_61", slot_town_center, "scn_village_104"),
 
-    (party_set_slot,"p_village_115", slot_town_center, "scn_village_caledonian"),
-    (party_set_slot,"p_village_117", slot_town_center, "scn_village_caledonian"),
-    (party_set_slot,"p_village_118", slot_town_center, "scn_village_caledonian"),
+    (party_set_slot, "p_village_115", slot_town_center, "scn_village_caledonian"),
+    (party_set_slot, "p_village_117", slot_town_center, "scn_village_caledonian"),
+    (party_set_slot, "p_village_118", slot_town_center, "scn_village_caledonian"),
 
-    (party_set_slot,"p_village_40", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_89", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_178", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_177", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_179", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_92", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_176", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_19", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_21", slot_town_center, "scn_village_dacian"),
-    (party_set_slot,"p_village_67", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_40", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_89", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_178", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_177", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_179", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_92", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_176", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_19", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_21", slot_town_center, "scn_village_dacian"),
+    (party_set_slot, "p_village_67", slot_town_center, "scn_village_dacian"),
 
-    (party_set_slot,"p_village_112", slot_town_center, "scn_village_east_germanic_coastal"),
-    (party_set_slot,"p_village_113", slot_town_center, "scn_village_east_germanic_coastal"),
-    (party_set_slot,"p_village_26", slot_town_center, "scn_village_east_germanic_coastal"),
+    (party_set_slot, "p_village_112", slot_town_center, "scn_village_east_germanic_coastal"),
+    (party_set_slot, "p_village_113", slot_town_center, "scn_village_east_germanic_coastal"),
+    (party_set_slot, "p_village_26", slot_town_center, "scn_village_east_germanic_coastal"),
 
-    (party_set_slot,"p_village_224", slot_town_center, "scn_village_east_germanic"),
-    (party_set_slot,"p_village_223", slot_town_center, "scn_village_east_germanic"),
-    (party_set_slot,"p_village_111", slot_town_center, "scn_village_east_germanic"),
-    (party_set_slot,"p_village_114", slot_town_center, "scn_village_east_germanic"),
-    (party_set_slot,"p_village_222", slot_town_center, "scn_village_east_germanic"),
-    (party_set_slot,"p_village_101", slot_town_center, "scn_village_east_germanic"),
+    (party_set_slot, "p_village_224", slot_town_center, "scn_village_east_germanic"),
+    (party_set_slot, "p_village_223", slot_town_center, "scn_village_east_germanic"),
+    (party_set_slot, "p_village_111", slot_town_center, "scn_village_east_germanic"),
+    (party_set_slot, "p_village_114", slot_town_center, "scn_village_east_germanic"),
+    (party_set_slot, "p_village_222", slot_town_center, "scn_village_east_germanic"),
+    (party_set_slot, "p_village_101", slot_town_center, "scn_village_east_germanic"),
 
-    (party_set_slot,"p_village_227", slot_town_center, "scn_village_island"),
-    (party_set_slot,"p_village_73", slot_town_center, "scn_village_island"),
-    (party_set_slot,"p_village_53", slot_town_center, "scn_village_island"),
-    (party_set_slot,"p_village_226", slot_town_center, "scn_village_island"),
+    (party_set_slot, "p_village_227", slot_town_center, "scn_village_island"),
+    (party_set_slot, "p_village_73", slot_town_center, "scn_village_island"),
+    (party_set_slot, "p_village_53", slot_town_center, "scn_village_island"),
+    (party_set_slot, "p_village_226", slot_town_center, "scn_village_island"),
 
-    (party_set_slot,"p_village_162", slot_town_center, "scn_village_patrae"),
-    (party_set_slot,"p_village_166", slot_town_center, "scn_village_ephesus"),
+    (party_set_slot, "p_village_162", slot_town_center, "scn_village_patrae"),
+    (party_set_slot, "p_village_166", slot_town_center, "scn_village_ephesus"),
 
-    (party_set_extra_icon, "p_village_166","icon_wonder_artemis",0,0,0,0),
+    (party_set_slot, "p_village_262", slot_town_center, "scn_village_garamantian_3"),
+    (party_set_slot, "p_village_258", slot_town_center, "scn_village_garamantian_3"),
 
-    (try_for_range, ":village_no", villages_begin, villages_end),#finally set all unassigned scenes yet
+    (party_set_extra_icon, "p_village_166", "icon_wonder_artemis", 0, 0, 0, 0),
+
+    (try_for_range, ":village_no", villages_begin, villages_end), #finally set all unassigned scenes yet
         (party_get_slot, ":scene", ":village_no", slot_town_center),
-        (lt, ":scene", "scn_training_ground_ranged_melee_5"),#not assigned yet
+        (lt, ":scene", "scn_training_ground_ranged_melee_5"), #not assigned yet
         (try_begin),
             # (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_greek"),
             # (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_berber"),
             # (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_roman"),
             # (store_random_in_range, ":scene", "scn_village_41", "scn_village_42"),
             # (party_set_slot,":village_no", slot_town_center, ":scene"),
-        # (else_try),
+            # (else_try),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_dacian"),
             (store_random_in_range, ":scene", "scn_village_7", "scn_village_41"),
-            (party_set_slot,":village_no", slot_town_center, ":scene"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
         (else_try),
             (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_bosporan"),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_sarmatian"),
             (store_random_in_range, ":scene", "scn_village_42", "scn_village_44"),
-            (party_set_slot,":village_no", slot_town_center, ":scene"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
         (else_try),
             (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_celtic"),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_caledonian"),
             (store_random_in_range, ":scene", "scn_village_7", "scn_village_95"),
-            (party_set_slot,":village_no", slot_town_center, ":scene"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
         (else_try),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_germanic"),
             (store_random_in_range, ":scene", "scn_village_98", "scn_village_94"),
-            (party_set_slot,":village_no", slot_town_center, ":scene"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
         (else_try),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_egyptian"),
             (store_random_in_range, ":scene", "scn_village_egypt", "scn_village_judea"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
         (else_try),
             (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_syrian"),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_parthian"),
             (store_random_in_range, ":scene", "scn_village_parthian_1", "scn_village_7"),
-            (party_set_slot,":village_no", slot_town_center, ":scene"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
         (else_try),
             (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_caucasian"),
-            (party_set_slot,":village_no", slot_town_center, "scn_village_44"),
-        (else_try),# use roman scene as fallback
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_44"),
+        (else_try),
+            (this_or_next|party_slot_eq, ":village_no", slot_center_culture, "fac_culture_nubian"),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_cushitic"),
+            (store_random_in_range, ":scene", 0, 2),
+            (val_add, ":scene", "scn_nubian_town_1"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
+        (else_try),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_garamantian"),
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_garamantian_2"),
+        (else_try),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_arabian"),
+            (store_random_in_range, ":scene", 0, 2),
+            (val_add, ":scene", "scn_arabian_town_1"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
+        (else_try),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_south_semitic"),
+            (store_random_in_range, ":scene", 0, 2),
+            (val_add, ":scene", "scn_village_south_semitic_1"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
+        (else_try),
+            (party_slot_eq, ":village_no", slot_center_culture, "fac_culture_berber"),
+            (party_set_slot, ":village_no", slot_town_center, "scn_village_berber"),
+        (else_try), # use roman scene as fallback
             (store_random_in_range, ":scene", "scn_village_41", "scn_village_42"),
-            (party_set_slot,":village_no", slot_town_center, ":scene"),
+            (party_set_slot, ":village_no", slot_town_center, ":scene"),
         (try_end),
     (try_end),
 ]),
@@ -3143,31 +3347,31 @@ scripts_hardcoded = [
 # none
 # OUTPUT:
 # none
-("game_set_multiplayer_mission_end",[]),
+("game_set_multiplayer_mission_end", []),
 
 ##to avoid warning
-("game_character_screen_requested",[]),
+("game_character_screen_requested", []),
 
-("game_troop_upgrades_button_clicked",[
+("game_troop_upgrades_button_clicked", [
     (store_script_param, ":troop", 1),
     (call_script, "script_start_customizing", ":troop"),
     # (try_begin),
     # (store_party_size_wo_prisoners, ":size", "p_follower_party"),
     # (ge, ":size", 1),
     # (try_begin),
-        # (is_between, ":troop", "trp_follower_woman", "trp_caravan_master"),
-        # (party_remove_members, "p_main_party", ":troop", 1),
-        # (party_add_members, "p_follower_party", ":troop", 1),
-        # (jump_to_menu, "mnu_auto_return"),
+    # (is_between, ":troop", "trp_follower_woman", "trp_caravan_master"),
+    # (party_remove_members, "p_main_party", ":troop", 1),
+    # (party_add_members, "p_follower_party", ":troop", 1),
+    # (jump_to_menu, "mnu_auto_return"),
     # (else_try),
-        # (display_message, "@Can't add this troop to follower party"),
+    # (display_message, "@Can't add this troop to follower party"),
     # (try_end),
     # (else_try),
     # (display_message, "@You haven't created a follower party yet."),
     # (try_end),
 ]),
 
-("game_missile_launch",[]),
+("game_missile_launch", []),
 
 #script_game_enable_cheat_menu
 # This script is called from the game engine when user enters "cheatmenu from command console (ctrl+~).
@@ -3175,54 +3379,54 @@ scripts_hardcoded = [
 # none
 # OUTPUT:
 # none
-("game_enable_cheat_menu",[
-      (store_script_param, ":input", 1),
-      (try_begin),
+("game_enable_cheat_menu", [
+    (store_script_param, ":input", 1),
+    (try_begin),
         (eq, ":input", 0),
         (assign, "$cheat_mode", 0),
-      (else_try),
+    (else_try),
         (eq, ":input", 1),
         (assign, "$cheat_mode", 1),
         #SB : flavour text
         (call_script, "script_objectionable_action", tmt_honest, "str_stop_cheating"),
-      (try_end),
-      (try_begin),
+    (try_end),
+    (try_begin),
         (troop_slot_eq, "trp_global_variables", g_is_dev, 1),
         (neg|is_presentation_active, "prsnt_modify_slots"),
         # (assign, "$g_talk_troop", ":input"),
         (assign, "$g_presentation_state", 0),
         (assign, "$g_presentation_input", rename_companion),
         (start_presentation, "prsnt_modify_slots"),
-      (else_try),
+    (else_try),
         (troop_get_slot, ":cheats", "trp_global_variables", g_used_cheats),
         (val_add, ":cheats", 1),
         (troop_set_slot, "trp_global_variables", g_used_cheats, ":cheats"),
         (display_message, "@GAME HAS NOTICED: You are using CHEATS!", color_terrible_news),
         (display_message, "@GAME HAS NOTICED: You are using CHEATS!", color_terrible_news),
         (display_message, "@GAME HAS NOTICED: You are using CHEATS!", color_terrible_news),
-      (try_end),
-      ]),
+    (try_end),
+]),
 
 #script_game_get_console_command
 # This script is called from the game engine when a console command is entered from the dedicated server.
 # INPUT: anything
 # OUTPUT: s0 = result text
-("game_get_console_command",[]),
+("game_get_console_command", []),
 
 # script_game_event_party_encounter:
 # This script is called from the game engine whenever player party encounters another party or a battle on the world map
 # INPUT:
 # param1: encountered_party
 # param2: second encountered_party (if this was a battle
-("game_event_party_encounter",[
+("game_event_party_encounter", [
     (store_script_param_1, "$g_encountered_party"),
-    (store_script_param_2, "$g_encountered_party_2"),# encountered_party2 is set when we come across a battle or siege, otherwise it's a negative value
+    (store_script_param_2, "$g_encountered_party_2"), # encountered_party2 is set when we come across a battle or siege, otherwise it's a negative value
     #       (store_encountered_party, "$g_encountered_party"),
     #       (store_encountered_party2,"$g_encountered_party_2"), # encountered_party2 is set when we come across a battle or siege, otherwise it's a minus value
-    (store_faction_of_party, "$g_encountered_party_faction","$g_encountered_party"),
+    (store_faction_of_party, "$g_encountered_party_faction", "$g_encountered_party"),
     (store_relation, "$g_encountered_party_relation", "$g_encountered_party_faction", "fac_player_faction"),
     (party_get_slot, "$g_encountered_party_type", "$g_encountered_party", slot_party_type),
-    (party_get_template_id,"$g_encountered_party_template","$g_encountered_party"),
+    (party_get_template_id, "$g_encountered_party_template", "$g_encountered_party"),
     #       (try_begin),
     #         (gt, "$g_encountered_party_2", 0),
     #         (store_faction_of_party, "$g_encountered_party_2_faction","$g_encountered_party_2"),
@@ -3245,9 +3449,9 @@ scripts_hardcoded = [
     #NPC companion changes end
     (assign, "$g_last_rest_center", -1),
     (assign, "$talk_context", 0),
-    (assign, "$g_player_surrenders",0),
-    (assign, "$g_enemy_surrenders",0),
-    (assign, "$g_leave_encounter",0),
+    (assign, "$g_player_surrenders", 0),
+    (assign, "$g_enemy_surrenders", 0),
+    (assign, "$g_leave_encounter", 0),
     (assign, "$g_engaged_enemy", 0),
     #       (assign,"$waiting_for_arena_fight_result", 0),
     #       (assign,"$arena_bet_amount",0),
@@ -3257,15 +3461,15 @@ scripts_hardcoded = [
         (rest_for_hours, 0), #stop waiting
         (assign, "$g_infinite_camping", 0),
     (try_end),
-        #       (assign, "$g_permitted_to_center",0),
-        #SB : do cheat here before other menus are accessed
+    #       (assign, "$g_permitted_to_center",0),
+    #SB : do cheat here before other menus are accessed
     (try_begin),
         (eq, "$new_encounter", 2),
         (jump_to_menu, "mnu_party_cheat"),
     (else_try),
         (assign, "$new_encounter", 1), #check this in the menu.
         (try_begin),
-            (lt, "$g_encountered_party_2",0), #Normal encounter. Not battle or siege.
+            (lt, "$g_encountered_party_2", 0), #Normal encounter. Not battle or siege.
             (try_begin),
                 (party_slot_eq, "$g_encountered_party", slot_party_type, spt_town),
                 (jump_to_menu, "mnu_castle_outside"),
@@ -3307,9 +3511,9 @@ scripts_hardcoded = [
             (else_try),
                 (eq, "$g_encountered_party", "p_underworld"),
                 (jump_to_menu, "mnu_underworld"),
-            #  (else_try),
-            #    (is_between, "$g_encountered_party", "p_african_holy_side_1", "p_forest"),
-            #    (jump_to_menu, "mnu_test_holyside"),
+                #  (else_try),
+                #    (is_between, "$g_encountered_party", "p_african_holy_side_1", "p_forest"),
+                #    (jump_to_menu, "mnu_test_holyside"),
             (else_try),
                 (eq, "$g_encountered_party", "p_forest"),
                 (jump_to_menu, "mnu_forest"),
@@ -3414,7 +3618,7 @@ scripts_hardcoded = [
                 (jump_to_menu, "mnu_simple_encounter"),
             (try_end),
         (else_try), #Battle or siege
-		    #  (neg|is_between, "$g_encountered_party", "p_german_temple_1", "p_end_temple"),
+            #  (neg|is_between, "$g_encountered_party", "p_german_temple_1", "p_end_temple"),
             (try_begin),
                 (this_or_next|party_slot_eq, "$g_encountered_party", slot_party_type, spt_town),
                 (party_slot_eq, "$g_encountered_party", slot_party_type, spt_castle),
@@ -3432,8 +3636,8 @@ scripts_hardcoded = [
             (try_end),
         (try_end),
     (try_end),
-    (assign,"$auto_enter_town",0),
-    (assign,"$auto_besiege_town",0),
+    (assign, "$auto_enter_town", 0),
+    (assign, "$auto_besiege_town", 0),
 ]),
 
 #script_game_event_simulate_battle:
@@ -3441,7 +3645,7 @@ scripts_hardcoded = [
 # INPUT:
 # param1: Defender Party
 # param2: Attacker Party
-("game_event_simulate_battle",[
+("game_event_simulate_battle", [
     (store_script_param_1, ":root_defender_party"),
     (store_script_param_2, ":root_attacker_party"),
 
@@ -3499,714 +3703,714 @@ scripts_hardcoded = [
             (assign, "$auto_enter_town", "$g_battle_simulation_auto_enter_town_after_battle"),
             (assign, ":trigger_result", 1),
         (else_try),
-        (try_begin),
-            (this_or_next|party_slot_eq, ":root_defender_party", slot_party_retreat_flag, 1),
-            (party_slot_eq, ":root_attacker_party", slot_party_retreat_flag, 1),
-            (assign, ":trigger_result", 1), #End battle!
-        (try_end),
-        (party_set_slot, ":root_attacker_party", slot_party_retreat_flag, 0),
-
-        (party_collect_attachments_to_party, ":root_defender_party", "p_collective_ally"),
-        (party_collect_attachments_to_party, ":root_attacker_party", "p_collective_enemy"),
-
-        ##diplomacy start+
-        (assign, ":terrain_code", dplmc_terrain_code_none),#defined in header_terrain.py
-        (try_begin),
-            (eq, "$g_dplmc_terrain_advantage", DPLMC_TERRAIN_ADVANTAGE_ENABLE),
-            (call_script, "script_dplmc_get_terrain_code_for_battle", ":root_attacker_party", ":root_defender_party"),
-            (assign, ":terrain_code", reg0),
-            #
-            (call_script, "script_dplmc_party_calculate_strength_in_terrain", "p_collective_ally", ":terrain_code", 0, 1),
-            (assign, ":defender_strength", reg0),
-            (call_script, "script_dplmc_party_calculate_strength_in_terrain", "p_collective_enemy", ":terrain_code", 0, 1),
-            (assign, ":attacker_strength", reg0),
-        (else_try),
-            (call_script, "script_party_calculate_strength", "p_collective_ally", 0),
-            (assign, ":defender_strength", reg0),
-            #(call_script, "script_party_count_fit_for_battle", "p_collective_enemy"),
-            (call_script, "script_party_calculate_strength", "p_collective_enemy", 0),
-            (assign, ":attacker_strength", reg0),
-        (try_end),
-        ##diplomacy end+
-
-        (store_div, ":defender_strength", ":defender_strength", 20),
-        (val_min, ":defender_strength", 50),
-        (val_max, ":defender_strength", 1),
-        (store_div, ":attacker_strength", ":attacker_strength", 20),
-        (val_min, ":attacker_strength", 50),
-        (val_add, ":attacker_strength", 1),
-        (try_begin),
-            #For sieges increase attacker casualties and reduce defender casualties.
-            (this_or_next|party_slot_eq, ":root_defender_party", slot_party_type, spt_castle),
-            (party_slot_eq, ":root_defender_party", slot_party_type, spt_town),
-            (val_mul, ":defender_strength", 125), #it was 1.5 in old version, now it is only 1.25
-            (val_div, ":defender_strength", 100),
-
-            (val_mul, ":attacker_strength", 100), #it was 0.5 in old version, now it is only 1 / 1.25
-            (val_div, ":attacker_strength", 125),
-        (try_end),
-
-        ##defender
-        (assign, ":defender_percent", 100),
-        (try_begin),##I make judeans more powerful to withstand Roman attacks better#
-            (neg|is_between, ":root_defender_party", walled_centers_begin, walled_centers_end),
-            (faction_slot_eq, ":defender_faction", slot_faction_culture, "fac_culture_judean"),
-            (val_add, ":defender_percent", 8),
-        (try_end),
-        # (try_begin),
-        #     (faction_get_slot, ":serfdom", ":defender_faction", dplmc_slot_faction_serfdom),
-        #     (neq, ":serfdom", 0),
-        #     (val_mul, ":serfdom", -2),
-        #     (val_add, ":defender_percent", ":serfdom"),
-        # (try_end),
-        (try_begin),
-            (faction_get_slot, ":quality", ":defender_faction", dplmc_slot_faction_quality),
-            (neq, ":quality", 0),
-            (val_mul, ":quality", 4),
-            (val_add, ":defender_percent", ":quality"),
-        (try_end),
-        (val_mul, ":defender_strength", ":defender_percent"),
-        (val_div, ":defender_strength", 100),
-        ##attacker
-        (assign, ":attacker_percent", 100),
-        (try_begin),##I make judeans more powerful to withstand Roman attacks better
-            (neg|is_between, ":root_attacker_party", walled_centers_begin, walled_centers_end),
-            (faction_slot_eq, ":attacker_faction", slot_faction_culture, "fac_culture_judean"),
-            (val_add, ":attacker_percent", 8),
-        (try_end),
-        # (try_begin),
-        #     (faction_get_slot, ":serfdom", ":attacker_faction", dplmc_slot_faction_serfdom),
-        #     (neq, ":serfdom", 0),
-        #     (val_mul, ":serfdom", -2),
-        #     (val_add, ":attacker_percent", ":serfdom"),
-        # (try_end),
-        (try_begin),
-            (faction_get_slot, ":quality", ":attacker_faction", dplmc_slot_faction_quality),
-            (neq, ":quality", 0),
-            (val_mul, ":quality", 4),
-            (val_add, ":attacker_percent", ":quality"),
-        (try_end),
-        (val_mul, ":attacker_strength", ":attacker_percent"),
-        (val_div, ":attacker_strength", 100),
-
-        (call_script, "script_party_count_fit_for_battle", "p_collective_ally", 0),
-        (assign, ":old_defender_strength", reg0),
-
-        (try_begin),
-            # (neg|is_currently_night), #Don't fight at night
             (try_begin),
-                (eq, ":root_attacker_party", "p_main_party"),
-                (display_message, "@ERROR in script_game_event_simulate_battle: player party was damaged as attacker!", color_bad_news),
+                (this_or_next|party_slot_eq, ":root_defender_party", slot_party_retreat_flag, 1),
+                (party_slot_eq, ":root_attacker_party", slot_party_retreat_flag, 1),
+                (assign, ":trigger_result", 1), #End battle!
             (try_end),
-            (inflict_casualties_to_party_group, ":root_attacker_party", ":defender_strength", "p_temp_casualties"),
-            (party_collect_attachments_to_party, ":root_attacker_party", "p_collective_enemy"),
-        (try_end),
-        (call_script, "script_party_count_fit_for_battle", "p_collective_enemy", 0),
-        (assign, ":new_attacker_strength", reg0),
+            (party_set_slot, ":root_attacker_party", slot_party_retreat_flag, 0),
 
-        (try_begin),
-            (gt, ":new_attacker_strength", 0),
-            # (neg|is_currently_night), #Don't fight at night
-            (try_begin),
-                (eq, ":root_defender_party", "p_main_party"),
-                (display_message, "@ERROR in script_game_event_simulate_battle: player party was damaged as defender!", color_bad_news),
-            (try_end),
-            (inflict_casualties_to_party_group, ":root_defender_party", ":attacker_strength", "p_temp_casualties"),
             (party_collect_attachments_to_party, ":root_defender_party", "p_collective_ally"),
-        (try_end),
-        (call_script, "script_party_count_fit_for_battle", "p_collective_ally", 0),
-        (assign, ":new_defender_strength", reg0),
+            (party_collect_attachments_to_party, ":root_attacker_party", "p_collective_enemy"),
 
-        (try_begin),
-            (this_or_next|eq, ":new_attacker_strength", 0),
-            (eq, ":new_defender_strength", 0),
-            # Battle concluded! determine winner
-
-            (assign, ":do_not_end_battle", 0),
+            ##diplomacy start+
+            (assign, ":terrain_code", dplmc_terrain_code_none), #defined in header_terrain.py
             (try_begin),
-                (neg|troop_is_wounded, "trp_player"),
-                (eq, ":new_defender_strength", 0),
-                (eq, "$auto_enter_town", "$g_encountered_party"),
-                (eq, ":old_defender_strength", ":new_defender_strength"),
-                (assign, ":do_not_end_battle", 1),
-            (try_end),
-            (eq, ":do_not_end_battle", 0),
-
-            (try_begin),
-                (eq, ":new_attacker_strength", 0),
-                (eq, ":new_defender_strength", 0),
-                (assign, ":root_winner_party", -1),
-                (assign, ":root_defeated_party", -1),
-                (assign, ":collective_casualties", -1),
+                (eq, "$g_dplmc_terrain_advantage", DPLMC_TERRAIN_ADVANTAGE_ENABLE),
+                (call_script, "script_dplmc_get_terrain_code_for_battle", ":root_attacker_party", ":root_defender_party"),
+                (assign, ":terrain_code", reg0),
+                #
+                (call_script, "script_dplmc_party_calculate_strength_in_terrain", "p_collective_ally", ":terrain_code", 0, 1),
+                (assign, ":defender_strength", reg0),
+                (call_script, "script_dplmc_party_calculate_strength_in_terrain", "p_collective_enemy", ":terrain_code", 0, 1),
+                (assign, ":attacker_strength", reg0),
             (else_try),
-                (eq, ":new_attacker_strength", 0),
-                (assign, ":root_winner_party", ":root_defender_party"),
-                (assign, ":root_defeated_party", ":root_attacker_party"),
-                (assign, ":collective_casualties", "p_collective_enemy"),
-            (else_try),
-                (assign, ":root_winner_party", ":root_attacker_party"),
-                (assign, ":root_defeated_party", ":root_defender_party"),
-                (assign, ":collective_casualties", "p_collective_ally"),
+                (call_script, "script_party_calculate_strength", "p_collective_ally", 0),
+                (assign, ":defender_strength", reg0),
+                #(call_script, "script_party_count_fit_for_battle", "p_collective_enemy"),
+                (call_script, "script_party_calculate_strength", "p_collective_enemy", 0),
+                (assign, ":attacker_strength", reg0),
+            (try_end),
+            ##diplomacy end+
+
+            (store_div, ":defender_strength", ":defender_strength", 20),
+            (val_min, ":defender_strength", 50),
+            (val_max, ":defender_strength", 1),
+            (store_div, ":attacker_strength", ":attacker_strength", 20),
+            (val_min, ":attacker_strength", 50),
+            (val_add, ":attacker_strength", 1),
+            (try_begin),
+                #For sieges increase attacker casualties and reduce defender casualties.
+                (this_or_next|party_slot_eq, ":root_defender_party", slot_party_type, spt_castle),
+                (party_slot_eq, ":root_defender_party", slot_party_type, spt_town),
+                (val_mul, ":defender_strength", 125), #it was 1.5 in old version, now it is only 1.25
+                (val_div, ":defender_strength", 100),
+
+                (val_mul, ":attacker_strength", 100), #it was 0.5 in old version, now it is only 1 / 1.25
+                (val_div, ":attacker_strength", 125),
             (try_end),
 
+            ##defender
+            (assign, ":defender_percent", 100),
+            (try_begin), ##I make judeans more powerful to withstand Roman attacks better#
+                (neg|is_between, ":root_defender_party", walled_centers_begin, walled_centers_end),
+                (faction_slot_eq, ":defender_faction", slot_faction_culture, "fac_culture_judean"),
+                (val_add, ":defender_percent", 8),
+            (try_end),
+            # (try_begin),
+            #     (faction_get_slot, ":serfdom", ":defender_faction", dplmc_slot_faction_serfdom),
+            #     (neq, ":serfdom", 0),
+            #     (val_mul, ":serfdom", -2),
+            #     (val_add, ":defender_percent", ":serfdom"),
+            # (try_end),
             (try_begin),
-                (gt, ":root_defeated_party", -1),
-                (assign, ":minimum_distance", 1000000),
-                (try_for_range, ":center", centers_begin, centers_end),
-                    (store_distance_to_party_from_party, ":dist", ":root_defeated_party", ":center"),
-                    (try_begin),
-                        (lt, ":dist", ":minimum_distance"),
-                        (assign, ":minimum_distance", ":dist"),
-                        (assign, ":nearest_center", ":center"),
+                (faction_get_slot, ":quality", ":defender_faction", dplmc_slot_faction_quality),
+                (neq, ":quality", 0),
+                (val_mul, ":quality", 4),
+                (val_add, ":defender_percent", ":quality"),
+            (try_end),
+            (val_mul, ":defender_strength", ":defender_percent"),
+            (val_div, ":defender_strength", 100),
+            ##attacker
+            (assign, ":attacker_percent", 100),
+            (try_begin), ##I make judeans more powerful to withstand Roman attacks better
+                (neg|is_between, ":root_attacker_party", walled_centers_begin, walled_centers_end),
+                (faction_slot_eq, ":attacker_faction", slot_faction_culture, "fac_culture_judean"),
+                (val_add, ":attacker_percent", 8),
+            (try_end),
+            # (try_begin),
+            #     (faction_get_slot, ":serfdom", ":attacker_faction", dplmc_slot_faction_serfdom),
+            #     (neq, ":serfdom", 0),
+            #     (val_mul, ":serfdom", -2),
+            #     (val_add, ":attacker_percent", ":serfdom"),
+            # (try_end),
+            (try_begin),
+                (faction_get_slot, ":quality", ":attacker_faction", dplmc_slot_faction_quality),
+                (neq, ":quality", 0),
+                (val_mul, ":quality", 4),
+                (val_add, ":attacker_percent", ":quality"),
+            (try_end),
+            (val_mul, ":attacker_strength", ":attacker_percent"),
+            (val_div, ":attacker_strength", 100),
+
+            (call_script, "script_party_count_fit_for_battle", "p_collective_ally", 0),
+            (assign, ":old_defender_strength", reg0),
+
+            (try_begin),
+                # (neg|is_currently_night), #Don't fight at night
+                (try_begin),
+                    (eq, ":root_attacker_party", "p_main_party"),
+                    (display_message, "@ERROR in script_game_event_simulate_battle: player party was damaged as attacker!", color_bad_news),
+                (try_end),
+                (inflict_casualties_to_party_group, ":root_attacker_party", ":defender_strength", "p_temp_casualties"),
+                (party_collect_attachments_to_party, ":root_attacker_party", "p_collective_enemy"),
+            (try_end),
+            (call_script, "script_party_count_fit_for_battle", "p_collective_enemy", 0),
+            (assign, ":new_attacker_strength", reg0),
+
+            (try_begin),
+                (gt, ":new_attacker_strength", 0),
+                # (neg|is_currently_night), #Don't fight at night
+                (try_begin),
+                    (eq, ":root_defender_party", "p_main_party"),
+                    (display_message, "@ERROR in script_game_event_simulate_battle: player party was damaged as defender!", color_bad_news),
+                (try_end),
+                (inflict_casualties_to_party_group, ":root_defender_party", ":attacker_strength", "p_temp_casualties"),
+                (party_collect_attachments_to_party, ":root_defender_party", "p_collective_ally"),
+            (try_end),
+            (call_script, "script_party_count_fit_for_battle", "p_collective_ally", 0),
+            (assign, ":new_defender_strength", reg0),
+
+            (try_begin),
+                (this_or_next|eq, ":new_attacker_strength", 0),
+                (eq, ":new_defender_strength", 0),
+                # Battle concluded! determine winner
+
+                (assign, ":do_not_end_battle", 0),
+                (try_begin),
+                    (neg|troop_is_wounded, "trp_player"),
+                    (eq, ":new_defender_strength", 0),
+                    (eq, "$auto_enter_town", "$g_encountered_party"),
+                    (eq, ":old_defender_strength", ":new_defender_strength"),
+                    (assign, ":do_not_end_battle", 1),
+                (try_end),
+                (eq, ":do_not_end_battle", 0),
+
+                (try_begin),
+                    (eq, ":new_attacker_strength", 0),
+                    (eq, ":new_defender_strength", 0),
+                    (assign, ":root_winner_party", -1),
+                    (assign, ":root_defeated_party", -1),
+                    (assign, ":collective_casualties", -1),
+                (else_try),
+                    (eq, ":new_attacker_strength", 0),
+                    (assign, ":root_winner_party", ":root_defender_party"),
+                    (assign, ":root_defeated_party", ":root_attacker_party"),
+                    (assign, ":collective_casualties", "p_collective_enemy"),
+                (else_try),
+                    (assign, ":root_winner_party", ":root_attacker_party"),
+                    (assign, ":root_defeated_party", ":root_defender_party"),
+                    (assign, ":collective_casualties", "p_collective_ally"),
+                (try_end),
+
+                (try_begin),
+                    (gt, ":root_defeated_party", -1),
+                    (assign, ":minimum_distance", 1000000),
+                    (try_for_range, ":center", centers_begin, centers_end),
+                        (store_distance_to_party_from_party, ":dist", ":root_defeated_party", ":center"),
+                        (try_begin),
+                            (lt, ":dist", ":minimum_distance"),
+                            (assign, ":minimum_distance", ":dist"),
+                            (assign, ":nearest_center", ":center"),
+                        (try_end),
                     (try_end),
-                (try_end),
 
-                (str_clear, s10),
-                (try_begin),
-                    (gt, ":nearest_center", 0),
-                    (str_store_party_name, s10, ":nearest_center"),
-                    (str_store_string, s10, "@ near {s10}"),
-                (try_end),
-
-                #SB : reformat loop
-                (party_get_slot, ":type", ":root_defeated_party", slot_party_type),
-                (try_begin),
-                    # (eq, ":type", dplmc_spt_recruiter),
-                    # (party_get_slot, reg10, ":root_defeated_party", dplmc_slot_party_recruiter_needed_recruits),
-                    # (party_get_slot, ":party_origin", ":root_defeated_party", dplmc_slot_party_recruiter_origin),
-                    # (str_store_party_name_link, s13, ":party_origin"),
-                    # (display_log_message, "@Your recruiter who was commissioned to recruit {reg10} recruits to {s13} has been defeated{s10}!", message_defeated),
-                # (else_try),
-                    (eq,":type", dplmc_spt_gift_caravan),
-                    (party_get_slot, ":target_troop", ":root_defeated_party", slot_party_orders_object),
-                    (party_get_slot, ":target_party", ":root_defeated_party", slot_party_ai_object),
+                    (str_clear, s10),
                     (try_begin),
-                        (gt, ":target_troop", 0),
-                        (str_store_troop_name, s13, ":target_troop"),
+                        (gt, ":nearest_center", 0),
+                        (str_store_party_name, s10, ":nearest_center"),
+                        (str_store_string, s10, "@ near {s10}"),
+                    (try_end),
+
+                    #SB : reformat loop
+                    (party_get_slot, ":type", ":root_defeated_party", slot_party_type),
+                    (try_begin),
+                        # (eq, ":type", dplmc_spt_recruiter),
+                        # (party_get_slot, reg10, ":root_defeated_party", dplmc_slot_party_recruiter_needed_recruits),
+                        # (party_get_slot, ":party_origin", ":root_defeated_party", dplmc_slot_party_recruiter_origin),
+                        # (str_store_party_name_link, s13, ":party_origin"),
+                        # (display_log_message, "@Your recruiter who was commissioned to recruit {reg10} recruits to {s13} has been defeated{s10}!", message_defeated),
+                        # (else_try),
+                        (eq, ":type", dplmc_spt_gift_caravan),
+                        (party_get_slot, ":target_troop", ":root_defeated_party", slot_party_orders_object),
+                        (party_get_slot, ":target_party", ":root_defeated_party", slot_party_ai_object),
+                        (try_begin),
+                            (gt, ":target_troop", 0),
+                            (str_store_troop_name, s13, ":target_troop"),
+                        (else_try),
+                            (str_store_party_name, s13, ":target_party"),
+                        (try_end),
+                        (party_get_slot, ":gift", ":root_defeated_party", dplmc_slot_party_mission_diplomacy),
+                        (str_store_item_name, s12, ":gift"),
+                        #SB : defeated -> looted
+                        (display_log_message, "@Your caravan sending {s12} to {s13} has been looted{s10}!", message_defeated),
                     (else_try),
+                        (eq, ":type", spt_messenger),
+                        (party_get_slot, ":target_party", ":root_defeated_party", slot_party_orders_object),
+                        (party_stack_get_troop_id, ":party_leader", ":target_party", 0),
+                        (str_store_troop_name, s13, ":party_leader"),
+                        #SB : defeated -> intercepted
+                        (display_log_message, "@Your messenger on the way to {s13} has been ambushed{s10}!", message_defeated),
+                    (else_try),
+                        (eq, ":type", spt_patrol),
+                        (party_get_slot, ":home_town", ":root_defeated_party", slot_party_home_center),
+                        (party_set_slot, ":home_town", slot_town_patrol_party, 0), #clear slot
+                        (party_slot_eq, ":root_defeated_party", dplmc_slot_party_mission_diplomacy, "trp_player"),
+                        (party_get_slot, ":target_party", ":root_defeated_party", slot_party_ai_object),
                         (str_store_party_name, s13, ":target_party"),
+                        (display_log_message, "@Your soldiers patrolling {s13} have been defeated{s10}!", message_defeated),
+                    (else_try),
+                        (eq, ":type", spt_scout),
+                        (store_faction_of_party, ":party_faction", ":root_defeated_party"),
+                        (eq, ":party_faction", "$players_kingdom"),
+                        (party_get_slot, ":target_party", ":root_defeated_party", slot_party_orders_object),
+                        (str_store_party_name, s13, ":target_party"),
+                        (display_log_message, "@A scout trying to gather information about {s13} has been slain{s10}!", message_defeated),
+                        # (else_try), #SB : reinforcements
+                        # (eq, ":type", spt_reinforcement),
+                        # (store_faction_of_party, ":party_faction", ":root_defeated_party"),
+                        # (eq, ":party_faction", "$players_kingdom"), #show only if relevant
+                        # (party_get_slot, ":home_village", ":root_defeated_party", slot_party_home_center),
+                        # (party_get_slot, ":target_party", ":home_village", slot_village_bound_center),
+                        # (str_store_party_name_link, s12, ":home_village"),
+                        # (str_store_party_name_link, s13, ":target_party"),
+                        # (display_log_message, "@Reinforcements from {s12} intended for {s13} have been intercepted{s10}!", message_defeated),
+                    (else_try), #nero rebellion changes
+                        (eq, ":type", spt_rebellion),
+                        (str_store_party_name, s44, ":root_defeated_party"),
+                        (display_log_message, "@The {s44} was defeated!", message_defeated),
+                        (party_get_slot, ":target", ":root_defeated_party", slot_rebellion_target),
+                        (party_set_slot, ":target", slot_center_ongoing_rebellion, 0),
+                        (store_faction_of_party, ":party_faction", ":root_defeated_party"),
+                        (faction_set_slot, ":party_faction", slot_faction_rebelling_against, 0), # rebellion has end
+                    (else_try), #nero companion parties changes
+                        (eq, ":type", spt_companion_raider),
+                        (party_get_slot, ":leader", ":root_defeated_party", slot_pcamp_camp_commander),
+                        (troop_set_slot, ":leader", slot_troop_leaded_party, -1),
+                        (troop_set_slot, ":leader", slot_troop_current_mission, npc_mission_rejoin_when_possible),
+                        (str_store_troop_name, s44, ":leader"),
+                        (display_log_message, "@Your companion {s44} was defeated.", message_defeated),
+                    (else_try), #nero quest grain supply changes
+                        (check_quest_active, "qst_grain_supply"),
+                        (quest_slot_eq, "qst_grain_supply", slot_quest_target_party, ":root_defeated_party"),
+                        (quest_set_slot, "qst_grain_supply", slot_quest_target_party, -1),
+                        (quest_set_slot, "qst_grain_supply", slot_quest_current_state, 0),
+                        (display_log_message, "@Your grain transport has been defeated! You must organize a new one.", message_defeated),
+                    (else_try), #nero rebellion changes
+                        (party_get_template_id, ":template", ":root_defeated_party"),
+                        (eq, ":template", "pt_rebels"),
+                        (val_sub, "$g_unrest", 3),
+                        (val_max, "$g_unrest", 0),
+                        (display_message, "@Rebels were defeated. Stability of the Empire increases", color_good_news),
                     (try_end),
-                    (party_get_slot, ":gift", ":root_defeated_party", dplmc_slot_party_mission_diplomacy),
-                    (str_store_item_name, s12, ":gift"),
-                    #SB : defeated -> looted
-                    (display_log_message, "@Your caravan sending {s12} to {s13} has been looted{s10}!", message_defeated),
-                (else_try),
-                    (eq, ":type", spt_messenger),
-                    (party_get_slot, ":target_party", ":root_defeated_party", slot_party_orders_object),
-                    (party_stack_get_troop_id, ":party_leader", ":target_party", 0),
-                    (str_store_troop_name, s13, ":party_leader"),
-                    #SB : defeated -> intercepted
-                    (display_log_message, "@Your messenger on the way to {s13} has been ambushed{s10}!", message_defeated),
-                (else_try),
-                    (eq, ":type", spt_patrol),
-                    (party_get_slot, ":home_town", ":root_defeated_party", slot_party_home_center),
-                    (party_set_slot, ":home_town", slot_town_patrol_party, 0),#clear slot
-                    (party_slot_eq, ":root_defeated_party", dplmc_slot_party_mission_diplomacy, "trp_player"),
-                    (party_get_slot, ":target_party", ":root_defeated_party", slot_party_ai_object),
-                    (str_store_party_name, s13, ":target_party"),
-                    (display_log_message, "@Your soldiers patrolling {s13} have been defeated{s10}!", message_defeated),
-                (else_try),
-                    (eq, ":type", spt_scout),
-                    (store_faction_of_party, ":party_faction", ":root_defeated_party"),
-                    (eq, ":party_faction", "$players_kingdom"),
-                    (party_get_slot, ":target_party", ":root_defeated_party", slot_party_orders_object),
-                    (str_store_party_name, s13, ":target_party"),
-                    (display_log_message, "@A scout trying to gather information about {s13} has been slain{s10}!", message_defeated),
-                # (else_try), #SB : reinforcements
-                    # (eq, ":type", spt_reinforcement),
-                    # (store_faction_of_party, ":party_faction", ":root_defeated_party"),
-                    # (eq, ":party_faction", "$players_kingdom"), #show only if relevant
-                    # (party_get_slot, ":home_village", ":root_defeated_party", slot_party_home_center),
-                    # (party_get_slot, ":target_party", ":home_village", slot_village_bound_center),
-                    # (str_store_party_name_link, s12, ":home_village"),
-                    # (str_store_party_name_link, s13, ":target_party"),
-                    # (display_log_message, "@Reinforcements from {s12} intended for {s13} have been intercepted{s10}!", message_defeated),
-                (else_try), #nero rebellion changes
-                    (eq, ":type", spt_rebellion),
-                    (str_store_party_name, s44, ":root_defeated_party"),
-                    (display_log_message, "@The {s44} was defeated!", message_defeated),
-                    (party_get_slot, ":target", ":root_defeated_party", slot_rebellion_target),
-                    (party_set_slot, ":target", slot_center_ongoing_rebellion, 0),
-                    (store_faction_of_party, ":party_faction", ":root_defeated_party"),
-                    (faction_set_slot, ":party_faction", slot_faction_rebelling_against, 0), # rebellion has end
-                (else_try), #nero companion parties changes
-                    (eq, ":type", spt_companion_raider),
-                    (party_get_slot, ":leader", ":root_defeated_party", slot_pcamp_camp_commander),
-                    (troop_set_slot, ":leader", slot_troop_leaded_party, -1),
-                    (troop_set_slot, ":leader", slot_troop_current_mission, npc_mission_rejoin_when_possible),
-                    (str_store_troop_name, s44, ":leader"),
-                    (display_log_message, "@Your companion {s44} was defeated.", message_defeated),
-                (else_try), #nero quest grain supply changes
-                    (check_quest_active, "qst_grain_supply"),
-                    (quest_slot_eq, "qst_grain_supply", slot_quest_target_party, ":root_defeated_party"),
-                    (quest_set_slot, "qst_grain_supply", slot_quest_target_party, -1),
-                    (quest_set_slot, "qst_grain_supply", slot_quest_current_state, 0),
-                    (display_log_message, "@Your grain transport has been defeated! You must organize a new one.", message_defeated),
-                (else_try), #nero rebellion changes
-                    (party_get_template_id, ":template", ":root_defeated_party"),
-                    (eq, ":template", "pt_rebels"),
-                    (val_sub, "$g_unrest", 3),
-                    (val_max, "$g_unrest", 0),
-                    (display_message, "@Rebels were defeated. Stability of the Empire increases", color_good_news),
-                (try_end),
-            (try_end),
-
-            (try_begin),
-                (ge, ":root_winner_party", 0),
-                (call_script, "script_get_nonempty_party_in_group", ":root_winner_party"),
-                (assign, ":nonempty_winner_party", reg0),
-                (store_faction_of_party, ":faction_receiving_prisoners", ":nonempty_winner_party"),
-                (store_faction_of_party, ":defeated_faction", ":root_defeated_party"),
-            (else_try),
-                (assign, ":nonempty_winner_party", -1),
-            (try_end),
-
-            (try_begin),
-                (ge, ":collective_casualties", 0),
-                (party_get_num_companion_stacks, ":num_stacks", ":collective_casualties"),
-            (else_try),
-                (assign, ":num_stacks", 0),
-            (try_end),
-
-            #depending on war status we can enforce either message_positive or message_negative
-            (try_for_range, ":troop_iterator", 0, ":num_stacks"),
-                (party_stack_get_troop_id, ":cur_troop_id", ":collective_casualties", ":troop_iterator"),
-                ##for freelancer to avoid player to be taken prisoner
-                (gt, ":cur_troop_id", 0),##not the player
-                (troop_is_hero, ":cur_troop_id"),
-
-                #for freelancer, avoid companions taken prison
-                (assign, ":c", 0),
-                (try_begin),
-                    (gt, "$enlisted_party", 0),#is freelancing
-                    (main_party_has_troop, ":cur_troop_id"),#main party has troop
-                    (str_store_troop_name, s1, ":cur_troop_id"),
-                    (display_message, "@{s1} escapes together with you."),
-                    (party_add_members,"p_underworld", ":cur_troop_id", 1),
-                    (assign, ":c", 1),
-                (try_end),
-                (eq, ":c", 0),
-
-                (try_begin),
-                    #abort quest if troop loses a battle during rest time
-                    (check_quest_active, "qst_lend_surgeon"),
-                    (quest_slot_eq, "qst_lend_surgeon", slot_quest_giver_troop, ":cur_troop_id"),
-                    (call_script, "script_abort_quest", "qst_lend_surgeon", 0),
                 (try_end),
 
-                (call_script, "script_remove_troop_from_prison", ":cur_troop_id"),
-                (troop_set_slot, ":cur_troop_id", slot_troop_leaded_party, -1),
-
-                (store_random_in_range, ":rand", 0, 100),
-                (str_store_troop_name_link, s1, ":cur_troop_id"),
-                (str_store_faction_name_link, s2, ":faction_receiving_prisoners"),
-                (store_troop_faction, ":defeated_troop_faction", ":cur_troop_id"),
-                (str_store_faction_name_link, s3, ":defeated_troop_faction"),
-                #SB : colorize
-                (faction_get_color, ":color", ":defeated_troop_faction"),
                 (try_begin),
-                    (neg|party_slot_eq, ":root_defeated_party", slot_party_type, spt_companion_raider),#not for companion parties
-                    (neg|party_slot_eq, ":root_defeated_party", slot_party_type, spt_player_camp),
-                    (ge, ":rand", hero_escape_after_defeat_chance),
-                    #dckplmc
-                    (party_get_template_id, ":party_template", ":root_defeated_party"),
+                    (ge, ":root_winner_party", 0),
+                    (call_script, "script_get_nonempty_party_in_group", ":root_winner_party"),
+                    (assign, ":nonempty_winner_party", reg0),
+                    (store_faction_of_party, ":faction_receiving_prisoners", ":nonempty_winner_party"),
+                    (store_faction_of_party, ":defeated_faction", ":root_defeated_party"),
+                (else_try),
+                    (assign, ":nonempty_winner_party", -1),
+                (try_end),
+
+                (try_begin),
+                    (ge, ":collective_casualties", 0),
+                    (party_get_num_companion_stacks, ":num_stacks", ":collective_casualties"),
+                (else_try),
+                    (assign, ":num_stacks", 0),
+                (try_end),
+
+                #depending on war status we can enforce either message_positive or message_negative
+                (try_for_range, ":troop_iterator", 0, ":num_stacks"),
+                    (party_stack_get_troop_id, ":cur_troop_id", ":collective_casualties", ":troop_iterator"),
+                    ##for freelancer to avoid player to be taken prisoner
+                    (gt, ":cur_troop_id", 0), ##not the player
+                    (troop_is_hero, ":cur_troop_id"),
+
+                    #for freelancer, avoid companions taken prison
+                    (assign, ":c", 0),
                     (try_begin),
-                        (eq, ":party_template", "pt_hero_party"),
-                        (is_between, ":cur_troop_id", companions_begin, companions_end),
-                        (troop_set_slot, ":cur_troop_id", slot_troop_playerparty_history, pp_history_scattered),
-                        (troop_set_slot, ":cur_troop_id", slot_troop_turned_down_twice, 0),
-                        (troop_set_slot, ":cur_troop_id", slot_troop_occupation, 0),
-                        # (assign, ":continue", 1),
-                        # (assign, ":minimum_distance", 99999),
-                        # (assign, ":prison_center", -1),
-                          # (try_for_range, ":center", walled_centers_begin, walled_centers_end),
+                        (gt, "$enlisted_party", 0), #is freelancing
+                        (main_party_has_troop, ":cur_troop_id"), #main party has troop
+                        (str_store_troop_name, s1, ":cur_troop_id"),
+                        (display_message, "@{s1} escapes together with you."),
+                        (party_add_members, "p_underworld", ":cur_troop_id", 1),
+                        (assign, ":c", 1),
+                    (try_end),
+                    (eq, ":c", 0),
+
+                    (try_begin),
+                        #abort quest if troop loses a battle during rest time
+                        (check_quest_active, "qst_lend_surgeon"),
+                        (quest_slot_eq, "qst_lend_surgeon", slot_quest_giver_troop, ":cur_troop_id"),
+                        (call_script, "script_abort_quest", "qst_lend_surgeon", 0),
+                    (try_end),
+
+                    (call_script, "script_remove_troop_from_prison", ":cur_troop_id"),
+                    (troop_set_slot, ":cur_troop_id", slot_troop_leaded_party, -1),
+
+                    (store_random_in_range, ":rand", 0, 100),
+                    (str_store_troop_name_link, s1, ":cur_troop_id"),
+                    (str_store_faction_name_link, s2, ":faction_receiving_prisoners"),
+                    (store_troop_faction, ":defeated_troop_faction", ":cur_troop_id"),
+                    (str_store_faction_name_link, s3, ":defeated_troop_faction"),
+                    #SB : colorize
+                    (faction_get_color, ":color", ":defeated_troop_faction"),
+                    (try_begin),
+                        (neg|party_slot_eq, ":root_defeated_party", slot_party_type, spt_companion_raider), #not for companion parties
+                        (neg|party_slot_eq, ":root_defeated_party", slot_party_type, spt_player_camp),
+                        (ge, ":rand", hero_escape_after_defeat_chance),
+                        #dckplmc
+                        (party_get_template_id, ":party_template", ":root_defeated_party"),
+                        (try_begin),
+                            (eq, ":party_template", "pt_hero_party"),
+                            (is_between, ":cur_troop_id", companions_begin, companions_end),
+                            (troop_set_slot, ":cur_troop_id", slot_troop_playerparty_history, pp_history_scattered),
+                            (troop_set_slot, ":cur_troop_id", slot_troop_turned_down_twice, 0),
+                            (troop_set_slot, ":cur_troop_id", slot_troop_occupation, 0),
+                            # (assign, ":continue", 1),
+                            # (assign, ":minimum_distance", 99999),
+                            # (assign, ":prison_center", -1),
+                            # (try_for_range, ":center", walled_centers_begin, walled_centers_end),
                             # (store_distance_to_party_from_party, ":dist", ":center", ":root_defeated_party"),
                             # (lt, ":dist", ":minimum_distance"),
                             # (assign, ":minimum_distance", ":dist"),
                             # (assign, ":prison_center", ":center"),
-                          # (try_end),
-                          # (assign, reg1, ":prison_center"),
-                          # #(display_message, "@{!}DEBUG : prison center is {reg1}"),
-                          # (try_begin),
+                            # (try_end),
+                            # (assign, reg1, ":prison_center"),
+                            # #(display_message, "@{!}DEBUG : prison center is {reg1}"),
+                            # (try_begin),
                             # (ge, ":prison_center", 0),
                             # (party_add_prisoners, ":prison_center", ":cur_troop_id", 1),
                             # (troop_set_slot, ":cur_troop_id", slot_troop_prisoner_of_party, ":prison_center"),
-                          # (else_try),
+                            # (else_try),
                             # (store_random_in_range, ":town_no", towns_begin, towns_end),
                             # (troop_set_slot, ":cur_troop_id", slot_troop_cur_center, ":town_no"),
-                          # (try_end),
+                            # (try_end),
+                        (try_end),
+                        #(neq, ":party_template", "pt_hero_party"), #end
+
+                        (party_stack_get_troop_id, ":leader_troop_id", ":nonempty_winner_party", 0),
+                        ##diplomacy start+ kingdom ladies might lead kingdom parties
+                        (this_or_next|is_between, ":leader_troop_id", kingdom_ladies_begin, kingdom_ladies_end),
+                        (is_between, ":leader_troop_id", active_npcs_begin, active_npcs_end),
+
+                        (this_or_next|troop_slot_eq, ":leader_troop_id", slot_troop_occupation, slto_kingdom_hero),
+                        ##diplomacy end+
+                        (is_between, ":leader_troop_id", active_npcs_begin, active_npcs_end), #disable non-kingdom parties capturing enemy lords
+
+                        (party_add_prisoners, ":nonempty_winner_party", ":cur_troop_id", 1),
+                        (gt, reg0, 0),
+                        #(troop_set_slot, ":cur_troop_id", slot_troop_is_prisoner, 1),
+                        (troop_set_slot, ":cur_troop_id", slot_troop_prisoner_of_party, ":nonempty_winner_party"),
+
+                        (display_log_message, "str_hero_taken_prisoner", ":color"),
+
+                        (try_begin),
+                            (eq, "$cheat_mode", 1),
+                            (display_message, "@{!}DEBUG : Prisoner not offered parole"),
+                        (try_end),
+
+                        (call_script, "script_troop_change_relation_with_troop", ":leader_troop_id", ":cur_troop_id", -5),
+                        (val_add, "$total_battle_enemy_changes", -5),
+
+                        (store_faction_of_party, ":capturer_faction", ":nonempty_winner_party"),
+                        (call_script, "script_update_troop_location_notes_prisoned", ":cur_troop_id", ":capturer_faction"),
+                    (else_try),
+                        #dckplmc
+                        (try_begin),
+                            (party_get_template_id, ":party_template", ":root_defeated_party"),
+                            (eq, ":party_template", "pt_hero_party"),
+                            (is_between, ":cur_troop_id", companions_begin, companions_end),
+                            (store_random_in_range, ":town_no", towns_begin, towns_end),
+                            (troop_set_slot, ":cur_troop_id", slot_troop_cur_center, ":town_no"),
+                            (troop_set_slot, ":cur_troop_id", slot_troop_playerparty_history, pp_history_scattered),
+                            (troop_set_slot, ":cur_troop_id", slot_troop_turned_down_twice, 0),
+                            (troop_set_slot, ":cur_troop_id", slot_troop_occupation, 0),
+                        (try_end),
+                        (display_message, "@{s1} of {s3} was defeated in battle but managed to escape.", ":color"),
                     (try_end),
-                    #(neq, ":party_template", "pt_hero_party"), #end
-
-                    (party_stack_get_troop_id, ":leader_troop_id", ":nonempty_winner_party", 0),
-                    ##diplomacy start+ kingdom ladies might lead kingdom parties
-                    (this_or_next|is_between,":leader_troop_id", kingdom_ladies_begin, kingdom_ladies_end),
-                    (is_between, ":leader_troop_id", active_npcs_begin, active_npcs_end),
-
-                    (this_or_next|troop_slot_eq, ":leader_troop_id", slot_troop_occupation, slto_kingdom_hero),
-                    ##diplomacy end+
-                    (is_between, ":leader_troop_id", active_npcs_begin, active_npcs_end), #disable non-kingdom parties capturing enemy lords
-
-                    (party_add_prisoners, ":nonempty_winner_party", ":cur_troop_id", 1),
-                    (gt, reg0, 0),
-                    #(troop_set_slot, ":cur_troop_id", slot_troop_is_prisoner, 1),
-                    (troop_set_slot, ":cur_troop_id", slot_troop_prisoner_of_party, ":nonempty_winner_party"),
-
-                    (display_log_message, "str_hero_taken_prisoner", ":color"),
 
                     (try_begin),
-                        (eq, "$cheat_mode", 1),
-                        (display_message, "@{!}DEBUG : Prisoner not offered parole"),
+                        (store_troop_faction, ":cur_troop_faction", ":cur_troop_id"),
+                        (is_between, ":cur_troop_faction", kingdoms_begin, kingdoms_end),
+                        (faction_slot_eq, ":cur_troop_faction", slot_faction_marshall, ":cur_troop_id"),
+                        (is_between, ":cur_troop_faction", kingdoms_begin, kingdoms_end),
+                        (assign, "$marshall_defeated_in_battle", ":cur_troop_id"),
+                        #Marshall is defeated, refresh ai.
+                        (assign, "$g_recalculate_ais", 1),
                     (try_end),
 
-                    (call_script, "script_troop_change_relation_with_troop", ":leader_troop_id", ":cur_troop_id", -5),
-                    (val_add, "$total_battle_enemy_changes", -5),
+                    ##diplomacy begin
+                    (try_begin),
+                        (call_script, "script_dplmc_is_affiliated_family_member", ":cur_troop_id"),
+                        (eq, reg0, 1),
+                        ##diplomacy start+ skip relationship decay for defeat when the player himself is imprisoned or wounded
+                        (eq, "$g_player_is_captive", 0),
+                        (neg|troop_slot_ge, "trp_player", slot_troop_prisoner_of_party, 1),
+                        (neg|troop_is_wounded, "trp_player"),
+                        ##diplomacy end+
+                        (assign, ":mitigating_factors", 0),
+                        (try_begin),
+                            #Being at war with the troop's faction is a mitigating factor, unless the player leads his faction.
+                            (store_relation, reg0, "$players_kingdom", ":cur_troop_faction"),
+                            (lt, reg0, 0),
+                            (neq, "$players_kingdom", "fac_player_supporters_faction"),
+                            (neg|faction_slot_eq, "$players_kingdom", slot_faction_leader, "trp_player"),
+                            (assign, ":mitigating_factors", 1),
+                        (try_end),
+                        (try_for_range, ":family_member", lords_begin, kingdom_ladies_end),
+                            ##diplomacy start+
+                            #The dead, exiled, and retired don't participate in this
+                            (neg|troop_slot_ge, ":family_member", slot_troop_occupation, slto_retirement),
+                            #Members of factions at war with the defeated affiliate's faction don't have
+                            #any relation loss either: it would be nonsensical for them to be willing to
+                            #battle him themselves, but become enraged at his defeat.
+                            (store_troop_faction, ":family_member_faction", ":family_member"),
+                            (store_relation, reg0, ":family_member_faction", ":cur_troop_faction"),
+                            (this_or_next|eq, ":family_member_faction", ":cur_troop_faction"),
+                            (ge, reg0, 0),
+                            ##(call_script, "script_troop_get_family_relation_to_troop", ":family_member", "$g_player_affiliated_troop"),
+                            (call_script, "script_dplmc_is_affiliated_family_member", ":family_member"),
+                            (gt, reg0, 0),
 
-                    (store_faction_of_party, ":capturer_faction", ":nonempty_winner_party"),
-                    (call_script, "script_update_troop_location_notes_prisoned", ":cur_troop_id", ":capturer_faction"),
+                            (store_random_in_range, ":relation_los", -2, 1),
+
+                            (val_add, ":relation_los", ":mitigating_factors"),
+                            (lt, ":relation_los", 0),
+                            (call_script, "script_change_player_relation_with_troop", ":family_member", ":relation_los"),
+                            ##diplomacy end+
+                        (try_end),
+                    (try_end),
+                    ##diplomacy end
+                (try_end),
+
+                (try_begin),
+                    (ge, ":collective_casualties", 0),
+                    (party_get_num_prisoner_stacks, ":num_stacks", ":collective_casualties"),
                 (else_try),
-                    #dckplmc
-                    (try_begin),
-                        (party_get_template_id, ":party_template", ":root_defeated_party"),
-                        (eq, ":party_template", "pt_hero_party"),
+                    (assign, ":num_stacks", 0),
+                (try_end),
+
+                (try_for_range, ":troop_iterator", 0, ":num_stacks"),
+                    (party_prisoner_stack_get_troop_id, ":cur_troop_id", ":collective_casualties", ":troop_iterator"),
+                    (troop_is_hero, ":cur_troop_id"),
+                    (call_script, "script_remove_troop_from_prison", ":cur_troop_id"),
+                    (store_troop_faction, ":cur_troop_faction", ":cur_troop_id"),
+                    (str_store_troop_name_link, s1, ":cur_troop_id"),
+                    (str_store_faction_name_link, s2, ":faction_receiving_prisoners"),
+                    (str_store_faction_name_link, s3, ":cur_troop_faction"),
+
+                    (faction_get_color, ":faction_color", ":faction_receiving_prisoners"), ##color
+                    (display_log_message, "str_hero_freed", ":faction_color"),
+
+                    (try_begin), #dckplmc
                         (is_between, ":cur_troop_id", companions_begin, companions_end),
+                        (neg|troop_slot_eq, ":cur_troop_id", slot_troop_playerparty_history, dplmc_pp_history_granted_fief),
+                        (neg|troop_slot_eq, ":cur_troop_id", slot_troop_playerparty_history, dplmc_pp_history_lord_rejoined),
+                        (neg|troop_slot_eq, ":cur_troop_id", slot_troop_occupation, slto_kingdom_hero),
                         (store_random_in_range, ":town_no", towns_begin, towns_end),
                         (troop_set_slot, ":cur_troop_id", slot_troop_cur_center, ":town_no"),
                         (troop_set_slot, ":cur_troop_id", slot_troop_playerparty_history, pp_history_scattered),
                         (troop_set_slot, ":cur_troop_id", slot_troop_turned_down_twice, 0),
                         (troop_set_slot, ":cur_troop_id", slot_troop_occupation, 0),
                     (try_end),
-                    (display_message,"@{s1} of {s3} was defeated in battle but managed to escape.", ":color"),
                 (try_end),
 
                 (try_begin),
-                    (store_troop_faction, ":cur_troop_faction", ":cur_troop_id"),
-                    (is_between, ":cur_troop_faction", kingdoms_begin, kingdoms_end),
-                    (faction_slot_eq, ":cur_troop_faction", slot_faction_marshall, ":cur_troop_id"),
-                    (is_between, ":cur_troop_faction", kingdoms_begin, kingdoms_end),
-                    (assign, "$marshall_defeated_in_battle", ":cur_troop_id"),
-                    #Marshall is defeated, refresh ai.
-                    (assign, "$g_recalculate_ais", 1),
+                    (ge, ":collective_casualties", 0),
+                    (party_clear, "p_temp_party"),
+                    (assign, "$g_move_heroes", 0), #heroes are already processed above. Skip them here.
+                    (call_script, "script_party_prisoners_add_party_prisoners", "p_temp_party", ":collective_casualties"),
+                    (call_script, "script_party_prisoners_add_party_companions", "p_temp_party", ":collective_casualties"),
+                    (distribute_party_among_party_group, "p_temp_party", ":root_winner_party"),
+
+                    (call_script, "script_battle_political_consequences", ":root_defeated_party", ":root_winner_party"),
+
+                    (call_script, "script_clear_party_group", ":root_defeated_party"),
                 (try_end),
+                (assign, ":trigger_result", 1), #End battle!
 
-                ##diplomacy begin
-                (try_begin),
-                    (call_script, "script_dplmc_is_affiliated_family_member", ":cur_troop_id"),
-                    (eq, reg0, 1),
-                    ##diplomacy start+ skip relationship decay for defeat when the player himself is imprisoned or wounded
-                    (eq, "$g_player_is_captive", 0),
-                    (neg|troop_slot_ge, "trp_player", slot_troop_prisoner_of_party, 1),
-                    (neg|troop_is_wounded, "trp_player"),
-                    ##diplomacy end+
-                    (assign, ":mitigating_factors", 0),
-                    (try_begin),
-                        #Being at war with the troop's faction is a mitigating factor, unless the player leads his faction.
-                        (store_relation, reg0, "$players_kingdom", ":cur_troop_faction"),
-                        (lt, reg0, 0),
-                        (neq, "$players_kingdom", "fac_player_supporters_faction"),
-                        (neg|faction_slot_eq, "$players_kingdom", slot_faction_leader, "trp_player"),
-                        (assign, ":mitigating_factors", 1),
-                    (try_end),
-                    (try_for_range, ":family_member", lords_begin, kingdom_ladies_end),
-                        ##diplomacy start+
-                        #The dead, exiled, and retired don't participate in this
-                        (neg|troop_slot_ge, ":family_member", slot_troop_occupation, slto_retirement),
-                        #Members of factions at war with the defeated affiliate's faction don't have
-                        #any relation loss either: it would be nonsensical for them to be willing to
-                        #battle him themselves, but become enraged at his defeat.
-                        (store_troop_faction, ":family_member_faction", ":family_member"),
-                        (store_relation, reg0, ":family_member_faction", ":cur_troop_faction"),
-                        (this_or_next|eq, ":family_member_faction", ":cur_troop_faction"),
-                        (ge, reg0, 0),
-                        ##(call_script, "script_troop_get_family_relation_to_troop", ":family_member", "$g_player_affiliated_troop"),
-                        (call_script, "script_dplmc_is_affiliated_family_member", ":family_member"),
-                        (gt, reg0, 0),
-
-                        (store_random_in_range, ":relation_los", -2, 1),
-
-                        (val_add, ":relation_los", ":mitigating_factors"),
-                        (lt, ":relation_los", 0),
-                        (call_script, "script_change_player_relation_with_troop", ":family_member", ":relation_los"),
-                        ##diplomacy end+
-                    (try_end),
-                (try_end),
-                ##diplomacy end
-            (try_end),
-
-            (try_begin),
-                (ge, ":collective_casualties", 0),
-                (party_get_num_prisoner_stacks, ":num_stacks", ":collective_casualties"),
-            (else_try),
-                (assign, ":num_stacks", 0),
-            (try_end),
-
-            (try_for_range, ":troop_iterator", 0, ":num_stacks"),
-                (party_prisoner_stack_get_troop_id, ":cur_troop_id", ":collective_casualties", ":troop_iterator"),
-                (troop_is_hero, ":cur_troop_id"),
-                (call_script, "script_remove_troop_from_prison", ":cur_troop_id"),
-                (store_troop_faction, ":cur_troop_faction", ":cur_troop_id"),
-                (str_store_troop_name_link, s1, ":cur_troop_id"),
-                (str_store_faction_name_link, s2, ":faction_receiving_prisoners"),
-                (str_store_faction_name_link, s3, ":cur_troop_faction"),
-
-                (faction_get_color, ":faction_color", ":faction_receiving_prisoners"),   ##color
-                (display_log_message, "str_hero_freed", ":faction_color"),
-
-                (try_begin), #dckplmc
-                    (is_between, ":cur_troop_id", companions_begin, companions_end),
-                    (neg|troop_slot_eq, ":cur_troop_id", slot_troop_playerparty_history, dplmc_pp_history_granted_fief),
-                    (neg|troop_slot_eq, ":cur_troop_id", slot_troop_playerparty_history, dplmc_pp_history_lord_rejoined),
-                    (neg|troop_slot_eq, ":cur_troop_id", slot_troop_occupation, slto_kingdom_hero),
-                    (store_random_in_range, ":town_no", towns_begin, towns_end),
-                    (troop_set_slot, ":cur_troop_id", slot_troop_cur_center, ":town_no"),
-                    (troop_set_slot, ":cur_troop_id", slot_troop_playerparty_history, pp_history_scattered),
-                    (troop_set_slot, ":cur_troop_id", slot_troop_turned_down_twice, 0),
-                    (troop_set_slot, ":cur_troop_id", slot_troop_occupation, 0),
-                (try_end),
-            (try_end),
-
-            (try_begin),
-                (ge, ":collective_casualties", 0),
-                (party_clear, "p_temp_party"),
-                (assign, "$g_move_heroes", 0), #heroes are already processed above. Skip them here.
-                (call_script, "script_party_prisoners_add_party_prisoners", "p_temp_party", ":collective_casualties"),
-                (call_script, "script_party_prisoners_add_party_companions", "p_temp_party", ":collective_casualties"),
-                (distribute_party_among_party_group, "p_temp_party", ":root_winner_party"),
-
-                (call_script, "script_battle_political_consequences", ":root_defeated_party", ":root_winner_party"),
-
-                (call_script, "script_clear_party_group", ":root_defeated_party"),
-            (try_end),
-            (assign, ":trigger_result", 1), #End battle!
-
-            ##prevent errors with texts were bandit parties are called "governor" or other shit
-            #it seems that the error is caused when a party is spawned:
-            #e.g. party number 500 was the emperors party, and had extra text
-            ## then it is destroyed
-            ## then a new party is spawned, which reuses the old party number 500
-            ## and it still has an extra text
-            # (try_begin),
-            # (ge, ":root_winner_party", "p_vally_of_kings"),
-            # (neg|party_slot_eq, ":root_winner_party", slot_party_type, spt_kingdom_hero_party),
-            # (party_set_extra_text, ":root_winner_party", "str_empty_string"),
-            # (try_end),
-            ################
-            ################
-            ################
-            #Center captured
-            (try_begin),#check if the faction surrenders as puppet state
-                (ge, ":collective_casualties", 0),
-                (this_or_next|party_slot_eq,  ":root_defeated_party", slot_party_type, spt_town),
-                (party_slot_eq,  ":root_defeated_party", slot_party_type, spt_castle),
-
-                (store_faction_of_party, ":winner_faction", ":root_winner_party"),
-                (store_faction_of_party, ":defeated_faction", ":root_defeated_party"),
-
-                (neq, ":defeated_faction", "fac_kingdom_19"),# not a rebel faction
-                (neq, ":defeated_faction", "fac_kingdom_17"),# not a rebel faction
-
-                (neg|faction_slot_eq, ":defeated_faction", slot_faction_government_type, gov_imperial),# not roman empire
-
-                (neg|faction_slot_eq, ":winner_faction", slot_faction_leader, "trp_player"),# player cannot force puppet states
-                (neg|faction_slot_eq, ":defeated_faction", slot_faction_leader, "trp_player"),# player cannot force puppet states
-
-                (faction_get_slot, ":centers_defeated", ":defeated_faction", slot_faction_num_towns),
-                (faction_get_slot, ":castles", ":defeated_faction", slot_faction_num_castles),
-                (val_add, ":centers_defeated", ":castles"),
-                (le, ":centers_defeated", 2),
-
-                (store_add, ":slot_war_damage_inflicted_on_winner_faction", ":defeated_faction", slot_faction_war_damage_inflicted_on_factions_begin),
-                (val_sub, ":slot_war_damage_inflicted_on_winner_faction", kingdoms_begin),
-                (faction_get_slot, ":war_damage_inflicted_by_winner", ":winner_faction", ":slot_war_damage_inflicted_on_winner_faction"),
-                (try_begin),
-                    (is_between, ":root_defeated_party", towns_begin, towns_end),
-                    (val_add, ":war_damage_inflicted_by_winner", 40),
-                (else_try),
-                    (val_add, ":war_damage_inflicted_by_winner", 20),
-                (try_end),
-                (ge, ":war_damage_inflicted_by_winner", 150),
-
-                (store_add, ":slot_war_damage_inflicted_on_defeated_faction", ":winner_faction", slot_faction_war_damage_inflicted_on_factions_begin),
-                (val_sub, ":slot_war_damage_inflicted_on_defeated_faction", kingdoms_begin),
-                (faction_get_slot, ":war_damage_inflicted_by_defeated", ":defeated_faction", ":slot_war_damage_inflicted_on_defeated_faction"),
-
-                (val_mul, ":war_damage_inflicted_by_defeated", 2),
-
-                (gt, ":war_damage_inflicted_by_winner", ":war_damage_inflicted_by_defeated"),
-
-                (faction_get_slot, ":centers_winner", ":winner_faction", slot_faction_num_towns),
-                (faction_get_slot, ":castles", ":winner_faction", slot_faction_num_castles),
-                (val_add, ":centers_winner", ":castles"),
-                (ge, ":centers_winner", 2),
-                (assign, ":c", 0),
-                (try_begin),
-                    (ge, ":centers_winner", 5),
-                    (assign, ":c", 1),
-                (else_try),
-                    (gt, ":war_damage_inflicted_by_winner", 400),
-                    (assign, ":c", 1),
-                (else_try),
-                    (ge, ":centers_winner", 5),
-                    (eq, ":centers_defeated", 1),
-                    (assign, ":c", 1),
-                    (val_add, ":war_damage_inflicted_by_winner", 100),
-                (try_end),
-                (eq, ":c", 1),
-
-                (val_div, ":war_damage_inflicted_by_winner", 20),
-                (store_add, ":probability", ":war_damage_inflicted_by_winner", 1),
+                ##prevent errors with texts were bandit parties are called "governor" or other shit
+                #it seems that the error is caused when a party is spawned:
+                #e.g. party number 500 was the emperors party, and had extra text
+                ## then it is destroyed
+                ## then a new party is spawned, which reuses the old party number 500
+                ## and it still has an extra text
                 # (try_begin),
-                #     (this_or_next|faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_dacian"),
-                #     (this_or_next|faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_celtic"),
-                #     (this_or_next|faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_sarmatian"),
-                #     (faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_germanic"),
-                #     (val_add, ":probability", 20),
+                # (ge, ":root_winner_party", "p_vally_of_kings"),
+                # (neg|party_slot_eq, ":root_winner_party", slot_party_type, spt_kingdom_hero_party),
+                # (party_set_extra_text, ":root_winner_party", "str_empty_string"),
                 # (try_end),
-                (store_random_in_range, ":rand", 0, 40),
-                (le, ":rand", ":probability"),
+                ################
+                ################
+                ################
+                #Center captured
+                (try_begin), #check if the faction surrenders as puppet state
+                    (ge, ":collective_casualties", 0),
+                    (this_or_next|party_slot_eq, ":root_defeated_party", slot_party_type, spt_town),
+                    (party_slot_eq, ":root_defeated_party", slot_party_type, spt_castle),
 
-                (call_script, "script_dplmc_start_tributary_between_kingdoms", ":defeated_faction", ":winner_faction", 1),
+                    (store_faction_of_party, ":winner_faction", ":root_winner_party"),
+                    (store_faction_of_party, ":defeated_faction", ":root_defeated_party"),
 
-                (try_for_range, ":party_template_slot", slot_cohort_town_begin, slot_cohort_town_3),
-                    (party_get_slot, ":party_template", ":root_defeated_party", ":party_template_slot"),
-                    (ge, ":party_template", 1),
-                    (call_script, "script_cohort_refil_garrison", ":root_defeated_party", ":party_template", ":party_template_slot",0),
-                (try_end),
-            (else_try),#looting
-                (ge, ":collective_casualties", 0),
+                    (neq, ":defeated_faction", "fac_kingdom_19"), # not a rebel faction
+                    (neq, ":defeated_faction", "fac_kingdom_17"), # not a rebel faction
 
-                (neg|party_slot_ge, ":root_defeated_party", slot_party_looted_left_days, 1), # is not already looted
+                    (neg|faction_slot_eq, ":defeated_faction", slot_faction_government_type, gov_imperial), # not roman empire
 
-                (party_get_slot, ":cur_party_type", ":root_defeated_party", slot_party_type),
-                (this_or_next|eq, ":cur_party_type", spt_town),
-                (eq, ":cur_party_type", spt_castle),
+                    (neg|faction_slot_eq, ":winner_faction", slot_faction_leader, "trp_player"), # player cannot force puppet states
+                    (neg|faction_slot_eq, ":defeated_faction", slot_faction_leader, "trp_player"), # player cannot force puppet states
 
-                (store_faction_of_party, ":winner_faction", ":root_winner_party"),
-                (store_faction_of_party, ":defeated_faction", ":root_defeated_party"),
+                    (faction_get_slot, ":centers_defeated", ":defeated_faction", slot_faction_num_towns),
+                    (faction_get_slot, ":castles", ":defeated_faction", slot_faction_num_castles),
+                    (val_add, ":centers_defeated", ":castles"),
+                    (le, ":centers_defeated", 2),
 
-                # (party_get_slot, ":original_faction", ":root_defeated_party", slot_center_original_faction),
-                # this code checks if a party will be sacked or captured
-                (try_begin),
-                    (faction_get_slot, ":culture33", ":winner_faction", slot_faction_culture),
-                    (party_get_slot, ":original_faction", ":root_defeated_party", slot_center_original_faction),
-                    (is_between, ":culture33", "fac_culture_dacian", "fac_culture_caucasian"),
+                    (store_add, ":slot_war_damage_inflicted_on_winner_faction", ":defeated_faction", slot_faction_war_damage_inflicted_on_factions_begin),
+                    (val_sub, ":slot_war_damage_inflicted_on_winner_faction", kingdoms_begin),
+                    (faction_get_slot, ":war_damage_inflicted_by_winner", ":winner_faction", ":slot_war_damage_inflicted_on_winner_faction"),
                     (try_begin),
-                        (is_between, ":original_faction", npc_kingdoms_begin, npc_kingdoms_end),
-                        (faction_slot_eq, ":original_faction", slot_faction_culture, ":culture33"),
-                        (neq, ":original_faction", ":winner_faction"),
-                        (faction_slot_eq, ":original_faction", slot_faction_state, sfs_defeated),
-                        (assign, ":erobern", 2),
+                        (is_between, ":root_defeated_party", towns_begin, towns_end),
+                        (val_add, ":war_damage_inflicted_by_winner", 40),
                     (else_try),
-                        (eq, ":original_faction", ":winner_faction"),
-                        # (party_slot_eq, ":root_defeated_party", slot_center_culture, ":culture33"),
-                        #(eq, ":winner_faction", ":original_faction"),
-                        (assign, ":erobern", 1),
-                    (else_try),
-                        (assign, ":erobern", 0),
+                        (val_add, ":war_damage_inflicted_by_winner", 20),
                     (try_end),
-                (else_try),
-                    (eq, ":winner_faction", "fac_kingdom_18"),
+                    (ge, ":war_damage_inflicted_by_winner", 150),
+
+                    (store_add, ":slot_war_damage_inflicted_on_defeated_faction", ":winner_faction", slot_faction_war_damage_inflicted_on_factions_begin),
+                    (val_sub, ":slot_war_damage_inflicted_on_defeated_faction", kingdoms_begin),
+                    (faction_get_slot, ":war_damage_inflicted_by_defeated", ":defeated_faction", ":slot_war_damage_inflicted_on_defeated_faction"),
+
+                    (val_mul, ":war_damage_inflicted_by_defeated", 2),
+
+                    (gt, ":war_damage_inflicted_by_winner", ":war_damage_inflicted_by_defeated"),
+
+                    (faction_get_slot, ":centers_winner", ":winner_faction", slot_faction_num_towns),
+                    (faction_get_slot, ":castles", ":winner_faction", slot_faction_num_castles),
+                    (val_add, ":centers_winner", ":castles"),
+                    (ge, ":centers_winner", 2),
+                    (assign, ":c", 0),
                     (try_begin),
-                        (this_or_next|party_slot_eq, ":root_defeated_party", slot_center_original_faction, ":winner_faction"),
-                        (party_slot_eq, ":root_defeated_party", slot_center_culture, ":culture33"),
-                        #(eq, ":winner_faction", ":original_faction"),
-                        (assign, ":erobern", 1),
+                        (ge, ":centers_winner", 5),
+                        (eq, ":centers_defeated", 1),
+                        (assign, ":c", 1),
+                        (val_add, ":war_damage_inflicted_by_winner", 100),
                     (else_try),
-                        (neg|faction_slot_ge, ":winner_faction", slot_faction_num_castles, 6),
-                        (neg|faction_slot_ge, ":winner_faction", slot_faction_num_towns, 4),
-                        (assign, ":erobern", 1),
+                        (ge, ":centers_winner", 5),
+                        (assign, ":c", 1),
                     (else_try),
-                        (assign, ":erobern", 0),
+                        (gt, ":war_damage_inflicted_by_winner", 400),
+                        (assign, ":c", 1),
                     (try_end),
-                (else_try),
-                    (faction_slot_eq, ":winner_faction", slot_faction_culture, "fac_culture_roman"),
-                    (faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_roman"),
-                    (assign, ":erobern", 1),
-                (else_try),
-                    (party_slot_eq, ":root_defeated_party", slot_center_original_faction, ":winner_faction"),
-                    (assign, ":erobern", 1),
-                (else_try),
-                    (store_random_in_range, ":r", 0, 11),
-                    (le, ":r", 1),
-                    (assign, ":erobern", 0),
-                (else_try),
-                    (assign, ":erobern", 1),
-                (try_end),
-                ###end check
-                (ge, ":erobern", 1),
-                # (str_store_party_name, s44, ":winner_party"),
-                # (str_store_party_name, s45, ":defeated_party"),
-                # (display_message, "@{s44} wants to conquere {s45}"),
-                #free all captive ladies
-                (try_for_range, ":lady", kingdom_ladies_begin, kingdom_ladies_end),
-                    (troop_get_slot, ":center", ":lady", slot_troop_prisoner_of_party),
-                    (neg|troop_slot_eq, ":lady", slot_troop_occupation, slto_kingdom_hero),
-                    (eq, ":root_defeated_party", ":center"),
-                    (call_script, "script_remove_troop_from_prison", ":lady"),
-                    (store_faction_of_troop, ":lady_faction", ":lady"),
-                    (store_faction_of_party, ":rescue_faction", ":root_winner_party"),
-                    (faction_get_color, ":lady_faction_color", ":lady_faction"),
-                    (str_store_troop_name_link, s1, ":lady"),
-                    (str_store_faction_name_link, s2, ":rescue_faction"),
-                    (str_store_faction_name_link, s3, ":lady_faction"),
-                    (display_log_message, "str_hero_freed", ":lady_faction_color"),
-                (try_end),
-                (assign, "$g_recalculate_ais", 1),
-                (str_store_party_name, s1, ":root_defeated_party"),
-                (str_store_faction_name, s2, ":winner_faction"),
-                (str_store_faction_name, s3, ":defeated_faction"),
-                ## CC
-                (faction_get_color, ":faction_color", ":winner_faction"),
-                (display_log_message, "str_center_captured", ":faction_color"),
-                ## CC
+                    (eq, ":c", 1),
 
-                (store_current_hours, ":hours"),
-                (faction_set_slot, ":winner_faction", slot_faction_ai_last_decisive_event, ":hours"),
+                    (val_div, ":war_damage_inflicted_by_winner", 20),
+                    (store_add, ":probability", ":war_damage_inflicted_by_winner", 1),
+                    # (try_begin),
+                    #     (this_or_next|faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_dacian"),
+                    #     (this_or_next|faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_celtic"),
+                    #     (this_or_next|faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_sarmatian"),
+                    #     (faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_germanic"),
+                    #     (val_add, ":probability", 20),
+                    # (try_end),
+                    (store_random_in_range, ":rand", 0, 40),
+                    (le, ":rand", ":probability"),
 
-                (try_begin),
-                    (eq, "$g_encountered_party", ":root_defeated_party"),
-                    (call_script, "script_add_log_entry", logent_player_participated_in_siege, "trp_player",  "$g_encountered_party", 0, "$g_encountered_party_faction"),
-                (try_end),
+                    (call_script, "script_dplmc_start_tributary_between_kingdoms", ":defeated_faction", ":winner_faction", 1),
 
-                (try_begin),
-                    (party_get_num_companion_stacks, ":num_stacks", ":root_winner_party"),
-                    (gt, ":num_stacks", 0),
-                    (party_stack_get_troop_id, ":leader_troop_no", ":root_winner_party", 0),
-                    ##diplomacy start+ support for promoted kingdom ladies
-                    # (is_between, ":leader_troop_no", heroes_begin, heroes_end),#<- dplmc+ added
-                    # (this_or_next|troop_slot_eq, ":leader_troop_no", slot_troop_occupation, slto_kingdom_hero),#<- dplmc+ addded
-                    (is_between, ":leader_troop_no", active_npcs_begin, active_npcs_end),
-                    ##diplomacy end+
-                    (party_set_slot, ":root_defeated_party", slot_center_last_taken_by_troop, ":leader_troop_no"),
-                (else_try),
-                    (party_set_slot, ":root_defeated_party", slot_center_last_taken_by_troop, -1),
-                (try_end),
+                    (try_for_range, ":party_template_slot", slot_cohort_town_begin, slot_cohort_town_3),
+                        (party_get_slot, ":party_template", ":root_defeated_party", ":party_template_slot"),
+                        (ge, ":party_template", 1),
+                        (call_script, "script_cohort_refil_garrison", ":root_defeated_party", ":party_template", ":party_template_slot", 0),
+                    (try_end),
+                (else_try), #looting
+                    (ge, ":collective_casualties", 0),
 
-                (call_script, "script_lift_siege", ":root_defeated_party", 0),
-                (call_script, "script_spawn_looters", ":root_defeated_party", 5), #SB : spawn some looters
-                (store_faction_of_party, ":fortress_faction", ":root_defeated_party"),
+                    (neg|party_slot_ge, ":root_defeated_party", slot_party_looted_left_days, 1), # is not already looted
 
-                (try_begin),
-                    (is_between, ":root_defeated_party", towns_begin, towns_end),
-                    (assign, ":damage", 40),
-                (else_try),
-                    (assign, ":damage", 20),
-                (try_end),
-                (call_script, "script_faction_inflict_war_damage_on_faction", ":winner_faction", ":fortress_faction", ":damage"),
+                    (party_get_slot, ":cur_party_type", ":root_defeated_party", slot_party_type),
+                    (this_or_next|eq, ":cur_party_type", spt_town),
+                    (eq, ":cur_party_type", spt_castle),
 
-                #we do this in a simple_trigger "PROVINCE SYSTEM"
-                #if there is a governor of a province, check if he lost the last center of his province and remove him from office
-                # (party_get_slot, ":center_lord", ":root_defeated_party", slot_town_lord),
-                # (try_begin),
+                    (store_faction_of_party, ":winner_faction", ":root_winner_party"),
+                    (store_faction_of_party, ":defeated_faction", ":root_defeated_party"),
+
+                    # (party_get_slot, ":original_faction", ":root_defeated_party", slot_center_original_faction),
+                    # this code checks if a party will be sacked or captured
+                    (try_begin),
+                        (faction_get_slot, ":culture33", ":winner_faction", slot_faction_culture),
+                        (party_get_slot, ":original_faction", ":root_defeated_party", slot_center_original_faction),
+                        (is_between, ":culture33", "fac_culture_dacian", "fac_culture_caucasian"),
+                        (try_begin),
+                            (is_between, ":original_faction", npc_kingdoms_begin, npc_kingdoms_end),
+                            (faction_slot_eq, ":original_faction", slot_faction_culture, ":culture33"),
+                            (neq, ":original_faction", ":winner_faction"),
+                            (faction_slot_eq, ":original_faction", slot_faction_state, sfs_defeated),
+                            (assign, ":erobern", 2),
+                        (else_try),
+                            (eq, ":original_faction", ":winner_faction"),
+                            # (party_slot_eq, ":root_defeated_party", slot_center_culture, ":culture33"),
+                            #(eq, ":winner_faction", ":original_faction"),
+                            (assign, ":erobern", 1),
+                        (else_try),
+                            (assign, ":erobern", 0),
+                        (try_end),
+                    (else_try),
+                        (eq, ":winner_faction", "fac_kingdom_18"),
+                        (try_begin),
+                            (this_or_next|party_slot_eq, ":root_defeated_party", slot_center_original_faction, ":winner_faction"),
+                            (party_slot_eq, ":root_defeated_party", slot_center_culture, ":culture33"),
+                            #(eq, ":winner_faction", ":original_faction"),
+                            (assign, ":erobern", 1),
+                        (else_try),
+                            (neg|faction_slot_ge, ":winner_faction", slot_faction_num_castles, 6),
+                            (neg|faction_slot_ge, ":winner_faction", slot_faction_num_towns, 4),
+                            (assign, ":erobern", 1),
+                        (else_try),
+                            (assign, ":erobern", 0),
+                        (try_end),
+                    (else_try),
+                        (faction_slot_eq, ":winner_faction", slot_faction_culture, "fac_culture_roman"),
+                        (faction_slot_eq, ":defeated_faction", slot_faction_culture, "fac_culture_roman"),
+                        (assign, ":erobern", 1),
+                    (else_try),
+                        (party_slot_eq, ":root_defeated_party", slot_center_original_faction, ":winner_faction"),
+                        (assign, ":erobern", 1),
+                    (else_try),
+                        (store_random_in_range, ":r", 0, 11),
+                        (le, ":r", 1),
+                        (assign, ":erobern", 0),
+                    (else_try),
+                        (assign, ":erobern", 1),
+                    (try_end),
+                    ###end check
+                    (ge, ":erobern", 1),
+                    # (str_store_party_name, s44, ":winner_party"),
+                    # (str_store_party_name, s45, ":defeated_party"),
+                    # (display_message, "@{s44} wants to conquere {s45}"),
+                    #free all captive ladies
+                    (try_for_range, ":lady", kingdom_ladies_begin, kingdom_ladies_end),
+                        (troop_get_slot, ":center", ":lady", slot_troop_prisoner_of_party),
+                        (neg|troop_slot_eq, ":lady", slot_troop_occupation, slto_kingdom_hero),
+                        (eq, ":root_defeated_party", ":center"),
+                        (call_script, "script_remove_troop_from_prison", ":lady"),
+                        (store_faction_of_troop, ":lady_faction", ":lady"),
+                        (store_faction_of_party, ":rescue_faction", ":root_winner_party"),
+                        (faction_get_color, ":lady_faction_color", ":lady_faction"),
+                        (str_store_troop_name_link, s1, ":lady"),
+                        (str_store_faction_name_link, s2, ":rescue_faction"),
+                        (str_store_faction_name_link, s3, ":lady_faction"),
+                        (display_log_message, "str_hero_freed", ":lady_faction_color"),
+                    (try_end),
+                    (assign, "$g_recalculate_ais", 1),
+                    (str_store_party_name, s1, ":root_defeated_party"),
+                    (str_store_faction_name, s2, ":winner_faction"),
+                    (str_store_faction_name, s3, ":defeated_faction"),
+                    ## CC
+                    (faction_get_color, ":faction_color", ":winner_faction"),
+                    (display_log_message, "str_center_captured", ":faction_color"),
+                    ## CC
+
+                    (store_current_hours, ":hours"),
+                    (faction_set_slot, ":winner_faction", slot_faction_ai_last_decisive_event, ":hours"),
+
+                    (try_begin),
+                        (eq, "$g_encountered_party", ":root_defeated_party"),
+                        (call_script, "script_add_log_entry", logent_player_participated_in_siege, "trp_player", "$g_encountered_party", 0, "$g_encountered_party_faction"),
+                    (try_end),
+
+                    (try_begin),
+                        (party_get_num_companion_stacks, ":num_stacks", ":root_winner_party"),
+                        (gt, ":num_stacks", 0),
+                        (party_stack_get_troop_id, ":leader_troop_no", ":root_winner_party", 0),
+                        ##diplomacy start+ support for promoted kingdom ladies
+                        # (is_between, ":leader_troop_no", heroes_begin, heroes_end),#<- dplmc+ added
+                        # (this_or_next|troop_slot_eq, ":leader_troop_no", slot_troop_occupation, slto_kingdom_hero),#<- dplmc+ addded
+                        (is_between, ":leader_troop_no", active_npcs_begin, active_npcs_end),
+                        ##diplomacy end+
+                        (party_set_slot, ":root_defeated_party", slot_center_last_taken_by_troop, ":leader_troop_no"),
+                    (else_try),
+                        (party_set_slot, ":root_defeated_party", slot_center_last_taken_by_troop, -1),
+                    (try_end),
+
+                    (call_script, "script_lift_siege", ":root_defeated_party", 0),
+                    (call_script, "script_spawn_looters", ":root_defeated_party", 5), #SB : spawn some looters
+                    (store_faction_of_party, ":fortress_faction", ":root_defeated_party"),
+
+                    (try_begin),
+                        (is_between, ":root_defeated_party", towns_begin, towns_end),
+                        (assign, ":damage", 40),
+                    (else_try),
+                        (assign, ":damage", 20),
+                    (try_end),
+                    (call_script, "script_faction_inflict_war_damage_on_faction", ":winner_faction", ":fortress_faction", ":damage"),
+
+                    #we do this in a simple_trigger "PROVINCE SYSTEM"
+                    #if there is a governor of a province, check if he lost the last center of his province and remove him from office
+                    # (party_get_slot, ":center_lord", ":root_defeated_party", slot_town_lord),
+                    # (try_begin),
                     # (gt, ":center_lord", -1),
                     # (troop_slot_ge, ":center_lord", slot_troop_govern, 1),
                     # (assign, ":end", walled_centers_end),
                     # (party_get_slot, ":province", ":root_defeated_party", slot_center_province),
                     # (try_for_range, ":center", walled_centers_begin, ":end"),
-                        # (neq, ":center", ":root_defeated_party"),
-                        # (party_slot_eq, ":center", slot_center_province, ":province"),
-                        # (party_slot_eq, ":center", slot_town_lord), ":center_lord"),
-                        # (assign, ":end", -1),
+                    # (neq, ":center", ":root_defeated_party"),
+                    # (party_slot_eq, ":center", slot_center_province, ":province"),
+                    # (party_slot_eq, ":center", slot_town_lord), ":center_lord"),
+                    # (assign, ":end", -1),
                     # (try_end),
                     # (neq, ":end", -1),
                     # (str_store_string, s5, ":center_lord"),
@@ -4214,304 +4418,304 @@ scripts_hardcoded = [
                     # (display_log_message, "@The province {s6} was lost. {s5} is no longer a governor."),
                     # (call_script, "script_troop_set_rank", ":center_lord", slot_troop_govern, -1),
                     # (try_begin),
-                        # (gt, ":center_lord", 0),#not player
-                        # (troop_get_slot, ":party", ":center_lord", slot_troop_leaded_party),
-                        # (try_begin),
-                            # (party_is_active, ":party"),
-                            # (try_for_range, ":unused", 0, 9999),
-                                # (store_party_size_wo_prisoners, ":size", ":party"),
-                                # (gt, ":size", 1),
-                                # (party_get_num_companion_stacks,":l", ":party"),
-                                # (try_for_range, ":r", 0, ":l"),
-                                    # (party_stack_get_troop_id, ":t", ":party", ":r"),
-                                    # (neg|troop_is_hero, ":t"),
-                                    # (party_stack_get_size, ":s", ":party", ":r"),
-                                    # (party_remove_members, ":party", ":t", ":s"),
-                                # (try_end),
-                            # (try_end),
-                            # (party_set_extra_text, ":party", "str_empty_string"),
-                            # (call_script, "script_hire_men_to_kingdom_hero_party", ":center_lord"),
-                        # (try_end),
+                    # (gt, ":center_lord", 0),#not player
+                    # (troop_get_slot, ":party", ":center_lord", slot_troop_leaded_party),
+                    # (try_begin),
+                    # (party_is_active, ":party"),
+                    # (try_for_range, ":unused", 0, 9999),
+                    # (store_party_size_wo_prisoners, ":size", ":party"),
+                    # (gt, ":size", 1),
+                    # (party_get_num_companion_stacks,":l", ":party"),
+                    # (try_for_range, ":r", 0, ":l"),
+                    # (party_stack_get_troop_id, ":t", ":party", ":r"),
+                    # (neg|troop_is_hero, ":t"),
+                    # (party_stack_get_size, ":s", ":party", ":r"),
+                    # (party_remove_members, ":party", ":t", ":s"),
                     # (try_end),
-                # (try_end),
-                #end province system
-                (try_begin),
-                    (eq, ":erobern", 2),
-                    (is_between, ":original_faction", npc_kingdoms_begin, npc_kingdoms_end),
-                    (call_script, "script_give_center_to_faction", ":root_defeated_party", ":original_faction"),
-                    (call_script, "script_reactivate_kingdom", ":original_faction", ":winner_faction", ":root_defeated_party"),
-                (else_try),
-                    (call_script, "script_give_center_to_faction", ":root_defeated_party", ":winner_faction"),
-                (try_end),
-
-                (try_begin),#perform genocid on conquest
-                    (is_between, ":original_faction", npc_kingdoms_begin, npc_kingdoms_end),
-                    (faction_get_slot, ":culture33", ":winner_faction", slot_faction_culture),
-                    (is_between, ":culture33", "fac_culture_dacian", "fac_culture_caucasian"),
-                    (faction_get_slot, ":original_faction_culture", ":original_faction", slot_faction_culture),
-                    (is_between, ":original_faction_culture", "fac_culture_dacian", "fac_culture_caucasian"),
-                    (neg|party_slot_eq, ":root_defeated_party", slot_center_culture, ":original_faction_culture"),
-                    (call_script, "script_change_culture_of_center", ":root_defeated_party", ":original_faction_culture"),
-                    (call_script, "script_add_notification_menu", "mnu_notification_center_genocid", ":root_defeated_party", ":winner_faction"),
-                (try_end),
-
-                (try_begin),
-                    ##diplomacy start+ Handle player is co-ruler of faction
-                    (assign, ":is_defeated_faction_coruler", 0),
-                    (try_begin),
-                        ##zerilius changes begin
-                        (eq, ":defeated_faction", "$players_kingdom"),
-                        # (eq, ":is_defeated_faction_coruler", "$players_kingdom"),
-                        ##zerilius changes end
-                        (is_between, "$players_kingdom", npc_kingdoms_begin, npc_kingdoms_end),
-                        (call_script, "script_dplmc_get_troop_standing_in_faction", "trp_player", "$players_kingdom"),
-                        (ge, reg0, DPLMC_FACTION_STANDING_LEADER_SPOUSE),
-                        (assign, ":is_defeated_faction_coruler", 1),
-                    (try_end),
-                    (this_or_next|eq, ":is_defeated_faction_coruler", 1),
-                    ##diplomacy end+
-                    (eq, ":defeated_faction", "fac_player_supporters_faction"),
+                    # (try_end),
+                    # (party_set_extra_text, ":party", "str_empty_string"),
+                    # (call_script, "script_hire_men_to_kingdom_hero_party", ":center_lord"),
+                    # (try_end),
+                    # (try_end),
+                    # (try_end),
+                    #end province system
                     (try_begin),
                         (eq, ":erobern", 2),
                         (is_between, ":original_faction", npc_kingdoms_begin, npc_kingdoms_end),
-                        (call_script, "script_add_notification_menu", "mnu_notification_center_lost", ":root_defeated_party", ":original_faction"),
+                        (call_script, "script_give_center_to_faction", ":root_defeated_party", ":original_faction"),
+                        (call_script, "script_reactivate_kingdom", ":original_faction", ":winner_faction", ":root_defeated_party"),
                     (else_try),
-                        (call_script, "script_add_notification_menu", "mnu_notification_center_lost", ":root_defeated_party", ":winner_faction"),
+                        (call_script, "script_give_center_to_faction", ":root_defeated_party", ":winner_faction"),
                     (try_end),
-                (try_end),
 
-                (try_begin),
-                    (neg|party_slot_eq, ":root_winner_party", slot_party_type, spt_rebellion),
-                    #
-                    (call_script, "script_calculate_loot_for_troop", ":root_winner_party", ":root_defeated_party", 0),
+                    (try_begin), #perform genocid on conquest
+                        (is_between, ":original_faction", npc_kingdoms_begin, npc_kingdoms_end),
+                        (faction_get_slot, ":culture33", ":winner_faction", slot_faction_culture),
+                        (is_between, ":culture33", "fac_culture_dacian", "fac_culture_caucasian"),
+                        (faction_get_slot, ":original_faction_culture", ":original_faction", slot_faction_culture),
+                        (is_between, ":original_faction_culture", "fac_culture_dacian", "fac_culture_caucasian"),
+                        (neg|party_slot_eq, ":root_defeated_party", slot_center_culture, ":original_faction_culture"),
+                        (call_script, "script_change_culture_of_center", ":root_defeated_party", ":original_faction_culture"),
+                        (call_script, "script_add_notification_menu", "mnu_notification_center_genocid", ":root_defeated_party", ":winner_faction"),
+                    (try_end),
 
-                    (party_get_num_attached_parties, ":num_attached_parties",  ":root_attacker_party"),
-                    (try_for_range, ":attached_party_rank", 0, ":num_attached_parties"),
-                        (party_get_attached_party_with_rank, ":attached_party", ":root_attacker_party", ":attached_party_rank"),
-                        #add troops to garrison
-                        (party_get_num_companion_stacks, ":num_stacks", ":attached_party"),
-                        (assign, ":total_size", 0),
-                        (try_for_range, ":i_stack", 0, ":num_stacks"),
-                            (party_stack_get_size, ":stack_size", ":attached_party", ":i_stack"),
-                            (val_add, ":total_size", ":stack_size"),
-                        (try_end),
+                    (try_begin),
+                        ##diplomacy start+ Handle player is co-ruler of faction
+                        (assign, ":is_defeated_faction_coruler", 0),
                         (try_begin),
-                            (ge, ":total_size", 50),
-                            (assign, ":stacks_added", 0),
-                            (assign, ":last_random_stack", -1),
-                            (assign, ":end_condition", 10),
-                            (try_for_range, ":unused", 0, ":end_condition"),
-                                (store_random_in_range, ":random_stack", 1, ":num_stacks"),
-                                (party_stack_get_troop_id, ":random_stack_troop", ":attached_party", ":random_stack"),
-                                (party_stack_get_size, ":stack_size", ":attached_party", ":random_stack"),
-                                (ge, ":stack_size", 4),
-                                (neq, ":random_stack", ":last_random_stack"),
+                            ##zerilius changes begin
+                            (eq, ":defeated_faction", "$players_kingdom"),
+                            # (eq, ":is_defeated_faction_coruler", "$players_kingdom"),
+                            ##zerilius changes end
+                            (is_between, "$players_kingdom", npc_kingdoms_begin, npc_kingdoms_end),
+                            (call_script, "script_dplmc_get_troop_standing_in_faction", "trp_player", "$players_kingdom"),
+                            (ge, reg0, DPLMC_FACTION_STANDING_LEADER_SPOUSE),
+                            (assign, ":is_defeated_faction_coruler", 1),
+                        (try_end),
+                        (this_or_next|eq, ":is_defeated_faction_coruler", 1),
+                        ##diplomacy end+
+                        (eq, ":defeated_faction", "fac_player_supporters_faction"),
+                        (try_begin),
+                            (eq, ":erobern", 2),
+                            (is_between, ":original_faction", npc_kingdoms_begin, npc_kingdoms_end),
+                            (call_script, "script_add_notification_menu", "mnu_notification_center_lost", ":root_defeated_party", ":original_faction"),
+                        (else_try),
+                            (call_script, "script_add_notification_menu", "mnu_notification_center_lost", ":root_defeated_party", ":winner_faction"),
+                        (try_end),
+                    (try_end),
 
-                                (store_mul, ":total_size_mul_2", ":total_size", 2),
-                                (assign, ":percentage", ":total_size_mul_2"),
-                                (val_min, ":percentage", 100),
+                    (try_begin),
+                        (neg|party_slot_eq, ":root_winner_party", slot_party_type, spt_rebellion),
+                        #
+                        (call_script, "script_calculate_loot_for_troop", ":root_winner_party", ":root_defeated_party", 0),
 
-                                (val_mul, ":stack_size", ":percentage"),
-                                (val_div, ":stack_size", 100),
+                        (party_get_num_attached_parties, ":num_attached_parties", ":root_attacker_party"),
+                        (try_for_range, ":attached_party_rank", 0, ":num_attached_parties"),
+                            (party_get_attached_party_with_rank, ":attached_party", ":root_attacker_party", ":attached_party_rank"),
+                            #add troops to garrison
+                            (party_get_num_companion_stacks, ":num_stacks", ":attached_party"),
+                            (assign, ":total_size", 0),
+                            (try_for_range, ":i_stack", 0, ":num_stacks"),
+                                (party_stack_get_size, ":stack_size", ":attached_party", ":i_stack"),
+                                (val_add, ":total_size", ":stack_size"),
+                            (try_end),
+                            (try_begin),
+                                (ge, ":total_size", 50),
+                                (assign, ":stacks_added", 0),
+                                (assign, ":last_random_stack", -1),
+                                (assign, ":end_condition", 10),
+                                (try_for_range, ":unused", 0, ":end_condition"),
+                                    (store_random_in_range, ":random_stack", 1, ":num_stacks"),
+                                    (party_stack_get_troop_id, ":random_stack_troop", ":attached_party", ":random_stack"),
+                                    (party_stack_get_size, ":stack_size", ":attached_party", ":random_stack"),
+                                    (ge, ":stack_size", 4),
+                                    (neq, ":random_stack", ":last_random_stack"),
 
-                                (party_stack_get_troop_id, ":party_leader", ":attached_party", 0),
-                                (try_begin),
-                                    ##diplomacy start+ add lady personality
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_conventional),
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_otherworldly),
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_adventurous),
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_hedonistic),
-                                    ##diplomacy end+
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_goodnatured),
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_upstanding),
-                                    (troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_martial),
-                                    (assign, reg2, 0),
-                                    (store_random_in_range, ":random_percentage", 40, 51), #average 45%
-                                (else_try),
-                                    ##diplomacy start+ add lady personality
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_ambitious),
-                                    ##diplmoacy end+
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_quarrelsome),
-                                    (troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_cunning),
-                                    (assign, reg2, 1),
-                                    (store_random_in_range, ":random_percentage", 30, 41), #average 35%
-                                (else_try),
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_selfrighteous),
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_roguish),
-                                    (troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_debauched),
-                                    (assign, reg2, 2),
-                                    (store_random_in_range, ":random_percentage", 20, 31), #average 25%
-                                (else_try),
-                                    ##diplomacy start+ add lady personality
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_moralist),
-                                    ##diplomacy end+
-                                    (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_benefactor),
-                                    (troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_custodian),
-                                    (assign, reg2, 3),
-                                    (store_random_in_range, ":random_percentage", 50, 61), #average 55%
-                                (try_end),
+                                    (store_mul, ":total_size_mul_2", ":total_size", 2),
+                                    (assign, ":percentage", ":total_size_mul_2"),
+                                    (val_min, ":percentage", 100),
 
-                                (val_min, ":random_percentage", 100),
-                                (val_mul, ":stack_size", ":random_percentage"),
-                                (val_div, ":stack_size", 100),
+                                    (val_mul, ":stack_size", ":percentage"),
+                                    (val_div, ":stack_size", 100),
 
-                                (party_add_members, ":root_defender_party", ":random_stack_troop", ":stack_size"),
-                                (party_remove_members, ":attached_party", ":random_stack_troop", ":stack_size"),
+                                    (party_stack_get_troop_id, ":party_leader", ":attached_party", 0),
+                                    (try_begin),
+                                        ##diplomacy start+ add lady personality
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_conventional),
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_otherworldly),
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_adventurous),
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_hedonistic),
+                                        ##diplomacy end+
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_goodnatured),
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_upstanding),
+                                        (troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_martial),
+                                        (assign, reg2, 0),
+                                        (store_random_in_range, ":random_percentage", 40, 51), #average 45%
+                                    (else_try),
+                                        ##diplomacy start+ add lady personality
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_ambitious),
+                                        ##diplmoacy end+
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_quarrelsome),
+                                        (troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_cunning),
+                                        (assign, reg2, 1),
+                                        (store_random_in_range, ":random_percentage", 30, 41), #average 35%
+                                    (else_try),
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_selfrighteous),
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_roguish),
+                                        (troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_debauched),
+                                        (assign, reg2, 2),
+                                        (store_random_in_range, ":random_percentage", 20, 31), #average 25%
+                                    (else_try),
+                                        ##diplomacy start+ add lady personality
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_moralist),
+                                        ##diplomacy end+
+                                        (this_or_next|troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_benefactor),
+                                        (troop_slot_eq, ":party_leader", slot_lord_reputation_type, lrep_custodian),
+                                        (assign, reg2, 3),
+                                        (store_random_in_range, ":random_percentage", 50, 61), #average 55%
+                                    (try_end),
 
-                                (val_add, ":stacks_added", 1),
-                                (assign, ":last_random_stack", ":random_stack"),
+                                    (val_min, ":random_percentage", 100),
+                                    (val_mul, ":stack_size", ":random_percentage"),
+                                    (val_div, ":stack_size", 100),
 
-                                (try_begin),
-                                    #if troops from three different stack is already added then break
-                                    (eq, ":stacks_added", 3),
-                                    (assign, ":end_condition", 0),
+                                    (party_add_members, ":root_defender_party", ":random_stack_troop", ":stack_size"),
+                                    (party_remove_members, ":attached_party", ":random_stack_troop", ":stack_size"),
+
+                                    (val_add, ":stacks_added", 1),
+                                    (assign, ":last_random_stack", ":random_stack"),
+
+                                    (try_begin),
+                                        #if troops from three different stack is already added then break
+                                        (eq, ":stacks_added", 3),
+                                        (assign, ":end_condition", 0),
+                                    (try_end),
                                 (try_end),
                             (try_end),
                         (try_end),
                     (try_end),
-                (try_end),
 
-                #now done in script_calculate_loot_for_troop
-                # #Reduce prosperity of the center by 5
-                # (try_begin),
+                    #now done in script_calculate_loot_for_troop
+                    # #Reduce prosperity of the center by 5
+                    # (try_begin),
                     # #(neg|is_between, ":root_defeated_party", castles_begin, castles_end),
                     # (call_script, "script_change_center_prosperity", ":root_defeated_party", -5),
                     # (val_add, "$newglob_total_prosperity_from_townloot", -5),
-                # (try_end),
+                    # (try_end),
 
-                (call_script, "script_order_best_besieger_party_to_guard_center", ":root_defeated_party", ":winner_faction"),
+                    (call_script, "script_order_best_besieger_party_to_guard_center", ":root_defeated_party", ":winner_faction"),
 
-                (try_for_range, ":party_template_slot", slot_cohort_town_begin, slot_cohort_town_3),
-                    (party_get_slot, ":party_template", ":root_defeated_party", ":party_template_slot"),
-                    (ge, ":party_template", 1),
-                    (call_script, "script_cohort_refil_garrison", ":root_defeated_party", ":party_template", ":party_template_slot",0),
-                (try_end),
-                ##nero rebellion##hier her
-                (try_begin),
-                    (party_slot_eq, ":root_winner_party", slot_party_type, spt_rebellion),
-                    (party_set_ai_behavior, ":root_winner_party", ai_bhvr_hold),
-                    (call_script, "script_party_add_party", ":root_defeated_party", ":root_winner_party"),
-
-                    (try_for_range, ":party_template_slot", slot_cohort_town_3, slot_cohort_town_5),
+                    (try_for_range, ":party_template_slot", slot_cohort_town_begin, slot_cohort_town_3),
                         (party_get_slot, ":party_template", ":root_defeated_party", ":party_template_slot"),
                         (ge, ":party_template", 1),
-                        (call_script, "script_cohort_refil_garrison", ":root_defeated_party", ":party_template", ":party_template_slot",0),
+                        (call_script, "script_cohort_refil_garrison", ":root_defeated_party", ":party_template", ":party_template_slot", 0),
+                    (try_end),
+                    ##nero rebellion##hier her
+                    (try_begin),
+                        (party_slot_eq, ":root_winner_party", slot_party_type, spt_rebellion),
+                        (party_set_ai_behavior, ":root_winner_party", ai_bhvr_hold),
+                        (call_script, "script_party_add_party", ":root_defeated_party", ":root_winner_party"),
+
+                        (try_for_range, ":party_template_slot", slot_cohort_town_3, slot_cohort_town_5),
+                            (party_get_slot, ":party_template", ":root_defeated_party", ":party_template_slot"),
+                            (ge, ":party_template", 1),
+                            (call_script, "script_cohort_refil_garrison", ":root_defeated_party", ":party_template", ":party_template_slot", 0),
+                        (try_end),
+
+                        (str_store_party_name, s67, ":root_defeated_party"),
+                        (party_set_slot, ":root_defeated_party", slot_center_ongoing_rebellion, 0),
+                        #(party_set_slot, ":root_defeated_party", slot_center_has_recently_rebelled, 60),#move to simple trigger
+                        (display_message, "@The rebellion in {s67}  was successful!", message_alert),
+
+                        (store_faction_of_party, ":party_faction", ":root_winner_party"),
+                        (faction_set_slot, ":party_faction", slot_faction_rebelling_against, 0), # rebellion has end
+                    (try_end),
+                    ##end
+                    ############
+                (else_try), #stop barbarian empires
+                    (ge, ":collective_casualties", 0),
+
+                    (neg|party_slot_ge, ":root_defeated_party", slot_party_looted_left_days, 1), # is not already looted
+
+                    (party_get_slot, ":cur_party_type", ":root_defeated_party", slot_party_type),
+                    (this_or_next|eq, ":cur_party_type", spt_town),
+                    (eq, ":cur_party_type", spt_castle),
+
+                    #free all captive ladies
+                    (try_for_range, ":lady", kingdom_ladies_begin, kingdom_ladies_end),
+                        (troop_get_slot, ":center", ":lady", slot_troop_prisoner_of_party),
+                        (neg|troop_slot_eq, ":lady", slot_troop_occupation, slto_kingdom_hero),
+                        (eq, ":root_defeated_party", ":center"),
+                        (call_script, "script_remove_troop_from_prison", ":lady"),
+                        (store_faction_of_troop, ":lady_faction", ":lady"),
+                        (store_faction_of_party, ":rescue_faction", ":root_winner_party"),
+                        (faction_get_color, ":lady_faction_color", ":lady_faction"),
+                        (str_store_troop_name_link, s1, ":lady"),
+                        (str_store_faction_name_link, s2, ":rescue_faction"),
+                        (str_store_faction_name_link, s3, ":lady_faction"),
+                        (display_log_message, "str_hero_freed", ":lady_faction_color"),
                     (try_end),
 
-                    (str_store_party_name, s67, ":root_defeated_party"),
-                    (party_set_slot, ":root_defeated_party", slot_center_ongoing_rebellion, 0),
-                    #(party_set_slot, ":root_defeated_party", slot_center_has_recently_rebelled, 60),#move to simple trigger
-                    (display_message, "@The rebellion in {s67}  was successful!", message_alert),
+                    (assign, "$g_recalculate_ais", 1),
 
-                    (store_faction_of_party, ":party_faction", ":root_winner_party"),
-                    (faction_set_slot, ":party_faction", slot_faction_rebelling_against, 0), # rebellion has end
+                    (store_faction_of_party, ":winner_faction", ":root_winner_party"),
+                    (store_faction_of_party, ":defeated_faction", ":root_defeated_party"),
+
+                    (str_store_party_name, s1, ":root_defeated_party"),
+                    (str_store_faction_name, s2, ":winner_faction"),
+                    (str_store_faction_name, s3, ":defeated_faction"),
+                    ## CC
+                    (faction_get_color, ":faction_color", ":winner_faction"),
+                    (display_log_message, "str_center_looted", ":faction_color"),
+                    ## CC
+
+                    (store_current_hours, ":hours"),
+                    (faction_set_slot, ":winner_faction", slot_faction_ai_last_decisive_event, ":hours"),
+
+                    (try_begin),
+                        (eq, "$g_encountered_party", ":root_defeated_party"),
+                        (call_script, "script_add_log_entry", logent_player_participated_in_siege, "trp_player", "$g_encountered_party", 0, "$g_encountered_party_faction"),
+                    (try_end),
+
+                    # (try_begin),
+                    # (party_get_num_companion_stacks, ":num_stacks", ":root_winner_party"),
+                    # (gt, ":num_stacks", 0),
+                    # (party_stack_get_troop_id, ":leader_troop_no", ":root_winner_party", 0),
+                    # ##diplomacy start+ support for promoted kingdom ladies
+                    # (is_between, ":leader_troop_no", heroes_begin, heroes_end),#<- dplmc+ added
+                    # (this_or_next|troop_slot_eq, ":leader_troop_no", slot_troop_occupation, slto_kingdom_hero),#<- dplmc+ addded
+                    # (is_between, ":leader_troop_no", active_npcs_begin, active_npcs_end),
+                    # ##diplomacy end+
+                    # (party_set_slot, ":root_defeated_party", slot_center_last_taken_by_troop, ":leader_troop_no"),
+                    # (else_try),
+                    # (party_set_slot, ":root_defeated_party", slot_center_last_taken_by_troop, -1),
+                    # (try_end),
+
+                    (call_script, "script_lift_siege", ":root_defeated_party", 0),
+                    (call_script, "script_spawn_looters", ":root_defeated_party", 8), #SB : spawn some looters
+                    (store_faction_of_party, ":fortress_faction", ":root_defeated_party"),
+                    (try_begin),
+                        (is_between, ":root_defeated_party", towns_begin, towns_end),
+                        (assign, ":damage", 40),
+                    (else_try),
+                        (assign, ":damage", 20),
+                    (try_end),
+                    (call_script, "script_faction_inflict_war_damage_on_faction", ":winner_faction", ":fortress_faction", ":damage"),
+
+                    (call_script, "script_calculate_loot_for_troop", ":root_winner_party", ":root_defeated_party", 1),
+                    ###loot it !!! burn it !!! enslave them all!
+                    (call_script, "script_destroy_center", ":root_defeated_party"),
+                    (try_begin),
+                        ##diplomacy start+ Handle player is co-ruler of faction
+                        (assign, ":is_defeated_faction_coruler", 0),
+                        (try_begin),
+                            ##zerilius changes begin
+                            (eq, ":defeated_faction", "$players_kingdom"),
+                            # (eq, ":is_defeated_faction_coruler", "$players_kingdom"),
+                            ##zerilius changes end
+                            (is_between, "$players_kingdom", npc_kingdoms_begin, npc_kingdoms_end),
+                            (call_script, "script_dplmc_get_troop_standing_in_faction", "trp_player", "$players_kingdom"),
+                            (ge, reg0, DPLMC_FACTION_STANDING_LEADER_SPOUSE),
+                            (assign, ":is_defeated_faction_coruler", 1),
+                        (try_end),
+                        (this_or_next|eq, ":is_defeated_faction_coruler", 1),
+                        ##diplomacy end+
+                        (eq, ":defeated_faction", "fac_player_supporters_faction"),
+                        (call_script, "script_add_notification_menu", "mnu_notification_center_sacked", ":root_defeated_party", ":winner_faction"),
+                    (try_end),
+
+                    #lass es brennen
+                    (party_add_particle_system, ":root_defeated_party", "psys_map_village_fire"),
+                    (party_add_particle_system, ":root_defeated_party", "psys_map_village_fire_smoke"),
+                    #there is already prosperity change in #calculate loot for troop, this here
+                    #Reduce prosperity of the center by 15
+                    # (try_begin),
+                    # #(neg|is_between, ":root_defeated_party", castles_begin, castles_end),
+                    # (call_script, "script_change_center_prosperity", ":root_defeated_party", -15),
+                    # (val_add, "$newglob_total_prosperity_from_townloot", -15),
+                    # (try_end),
                 (try_end),
-                ##end
-        ############
-        (else_try), #stop barbarian empires
-            (ge, ":collective_casualties", 0),
-
-            (neg|party_slot_ge, ":root_defeated_party", slot_party_looted_left_days, 1), # is not already looted
-
-            (party_get_slot, ":cur_party_type", ":root_defeated_party", slot_party_type),
-            (this_or_next|eq, ":cur_party_type", spt_town),
-            (eq, ":cur_party_type", spt_castle),
-
-            #free all captive ladies
-            (try_for_range, ":lady", kingdom_ladies_begin, kingdom_ladies_end),
-                (troop_get_slot, ":center", ":lady", slot_troop_prisoner_of_party),
-                (neg|troop_slot_eq, ":lady", slot_troop_occupation, slto_kingdom_hero),
-                (eq, ":root_defeated_party", ":center"),
-                (call_script, "script_remove_troop_from_prison", ":lady"),
-                (store_faction_of_troop, ":lady_faction", ":lady"),
-                (store_faction_of_party, ":rescue_faction", ":root_winner_party"),
-                (faction_get_color, ":lady_faction_color", ":lady_faction"),
-                (str_store_troop_name_link, s1, ":lady"),
-                (str_store_faction_name_link, s2, ":rescue_faction"),
-                (str_store_faction_name_link, s3, ":lady_faction"),
-                (display_log_message, "str_hero_freed", ":lady_faction_color"),
             (try_end),
-
-            (assign, "$g_recalculate_ais", 1),
-
-            (store_faction_of_party, ":winner_faction", ":root_winner_party"),
-            (store_faction_of_party, ":defeated_faction", ":root_defeated_party"),
-
-            (str_store_party_name, s1, ":root_defeated_party"),
-            (str_store_faction_name, s2, ":winner_faction"),
-            (str_store_faction_name, s3, ":defeated_faction"),
-            ## CC
-            (faction_get_color, ":faction_color", ":winner_faction"),
-            (display_log_message, "str_center_looted", ":faction_color"),
-            ## CC
-
-            (store_current_hours, ":hours"),
-            (faction_set_slot, ":winner_faction", slot_faction_ai_last_decisive_event, ":hours"),
-
-            (try_begin),
-                (eq, "$g_encountered_party", ":root_defeated_party"),
-                (call_script, "script_add_log_entry", logent_player_participated_in_siege, "trp_player",  "$g_encountered_party", 0, "$g_encountered_party_faction"),
-            (try_end),
-
-            # (try_begin),
-            # (party_get_num_companion_stacks, ":num_stacks", ":root_winner_party"),
-            # (gt, ":num_stacks", 0),
-            # (party_stack_get_troop_id, ":leader_troop_no", ":root_winner_party", 0),
-            # ##diplomacy start+ support for promoted kingdom ladies
-            # (is_between, ":leader_troop_no", heroes_begin, heroes_end),#<- dplmc+ added
-            # (this_or_next|troop_slot_eq, ":leader_troop_no", slot_troop_occupation, slto_kingdom_hero),#<- dplmc+ addded
-                # (is_between, ":leader_troop_no", active_npcs_begin, active_npcs_end),
-            # ##diplomacy end+
-            # (party_set_slot, ":root_defeated_party", slot_center_last_taken_by_troop, ":leader_troop_no"),
-            # (else_try),
-            # (party_set_slot, ":root_defeated_party", slot_center_last_taken_by_troop, -1),
-            # (try_end),
-
-            (call_script, "script_lift_siege", ":root_defeated_party", 0),
-            (call_script, "script_spawn_looters", ":root_defeated_party", 8), #SB : spawn some looters
-            (store_faction_of_party, ":fortress_faction", ":root_defeated_party"),
-            (try_begin),
-                (is_between, ":root_defeated_party", towns_begin, towns_end),
-                (assign, ":damage", 40),
-            (else_try),
-                (assign, ":damage", 20),
-            (try_end),
-            (call_script, "script_faction_inflict_war_damage_on_faction", ":winner_faction", ":fortress_faction", ":damage"),
-
-            (call_script, "script_calculate_loot_for_troop", ":root_winner_party", ":root_defeated_party", 1),
-            ###loot it !!! burn it !!! enslave them all!
-            (call_script, "script_destroy_center", ":root_defeated_party"),
-            (try_begin),
-                ##diplomacy start+ Handle player is co-ruler of faction
-                (assign, ":is_defeated_faction_coruler", 0),
-                (try_begin),
-                    ##zerilius changes begin
-                    (eq, ":defeated_faction", "$players_kingdom"),
-                    # (eq, ":is_defeated_faction_coruler", "$players_kingdom"),
-                    ##zerilius changes end
-                    (is_between, "$players_kingdom", npc_kingdoms_begin, npc_kingdoms_end),
-                    (call_script, "script_dplmc_get_troop_standing_in_faction", "trp_player", "$players_kingdom"),
-                    (ge, reg0, DPLMC_FACTION_STANDING_LEADER_SPOUSE),
-                    (assign, ":is_defeated_faction_coruler", 1),
-                (try_end),
-                (this_or_next|eq, ":is_defeated_faction_coruler", 1),
-                ##diplomacy end+
-                (eq, ":defeated_faction", "fac_player_supporters_faction"),
-                (call_script, "script_add_notification_menu", "mnu_notification_center_sacked", ":root_defeated_party", ":winner_faction"),
-            (try_end),
-
-            #lass es brennen
-            (party_add_particle_system, ":root_defeated_party", "psys_map_village_fire"),
-            (party_add_particle_system, ":root_defeated_party", "psys_map_village_fire_smoke"),
-            #there is already prosperity change in #calculate loot for troop, this here
-            #Reduce prosperity of the center by 15
-            # (try_begin),
-                # #(neg|is_between, ":root_defeated_party", castles_begin, castles_end),
-                # (call_script, "script_change_center_prosperity", ":root_defeated_party", -15),
-                # (val_add, "$newglob_total_prosperity_from_townloot", -15),
-            # (try_end),
-        (try_end),
-    (try_end),
 
             #ADD XP
             (try_begin),
@@ -4550,7 +4754,7 @@ scripts_hardcoded = [
             (try_begin),
                 #ozan - do not randomly end battles aganist towns or castles.
                 (neg|party_slot_eq, ":root_defender_party", slot_party_type, spt_castle), #added by ozan
-                (neg|party_slot_eq, ":root_defender_party", slot_party_type, spt_town),   #added by ozan
+                (neg|party_slot_eq, ":root_defender_party", slot_party_type, spt_town), #added by ozan
                 #end ozan
 
                 (party_get_slot, ":attacker_root_strength", ":root_attacker_party", slot_party_cached_strength),
@@ -4599,8 +4803,8 @@ scripts_hardcoded = [
                     (assign, "$g_recalculate_ais", 1), #added new
 
                     (try_begin),
-                      (eq, "$cheat_mode", 1),
-                      (display_message, "@{!}DEBUG : Siege attackers are running away"),
+                        (eq, "$cheat_mode", 1),
+                        (display_message, "@{!}DEBUG : Siege attackers are running away"),
                     (try_end),
                 (try_end),
             (try_end),
@@ -4614,156 +4818,156 @@ scripts_hardcoded = [
 # INPUT:
 # param1: Defender Party
 # param2: Attacker Party
-("game_event_battle_end",[
+("game_event_battle_end", [
     # (store_script_param_1, ":root_defender_party"),
     #(store_script_param_2, ":root_attacker_party"),
 
-      #Fixing deleted heroes
-      ##diplomacy start+ kingdom ladies may also potentially lead parties
-      (try_for_range, ":cur_troop", heroes_begin, heroes_end),#<- changed active_npcs to heroes
-      #diplomacy end+
+    #Fixing deleted heroes
+    ##diplomacy start+ kingdom ladies may also potentially lead parties
+    (try_for_range, ":cur_troop", heroes_begin, heroes_end), #<- changed active_npcs to heroes
+        #diplomacy end+
         (this_or_next|troop_slot_eq, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
         (is_between, ":cur_troop", companions_begin, companions_end),
         (troop_get_slot, ":cur_party", ":cur_troop", slot_troop_leaded_party),
         (troop_get_slot, ":cur_prisoner_of_party", ":cur_troop", slot_troop_prisoner_of_party),
         (try_begin),
-          (ge, ":cur_party", 0),
-          (assign, ":continue", 0),
-          (try_begin),
-            (neg|party_is_active, ":cur_party"),
-            (assign, ":continue", 1),
-          (else_try),
-            (party_count_companions_of_type, ":amount", ":cur_party", ":cur_troop"),
-            (le, ":amount", 0),
-            (assign, ":continue", 1),
-          (try_end),
-          (eq, ":continue", 1),
-          (try_begin),
-            (eq, "$cheat_mode", 1),
-            (str_store_troop_name, s1, ":cur_troop"),
-            (display_message, "@{!}DEBUG: {s1} no longer leads a party."),
-          (try_end),
+            (ge, ":cur_party", 0),
+            (assign, ":continue", 0),
+            (try_begin),
+                (neg|party_is_active, ":cur_party"),
+                (assign, ":continue", 1),
+            (else_try),
+                (party_count_companions_of_type, ":amount", ":cur_party", ":cur_troop"),
+                (le, ":amount", 0),
+                (assign, ":continue", 1),
+            (try_end),
+            (eq, ":continue", 1),
+            (try_begin),
+                (eq, "$cheat_mode", 1),
+                (str_store_troop_name, s1, ":cur_troop"),
+                (display_message, "@{!}DEBUG: {s1} no longer leads a party."),
+            (try_end),
 
-          (troop_set_slot, ":cur_troop", slot_troop_leaded_party, -1),
-          #(str_store_troop_name, s5, ":cur_troop"),
-          #(display_message, "@{!}DEBUG : {s5}'s troop_leaded_party set to -1"),
+            (troop_set_slot, ":cur_troop", slot_troop_leaded_party, -1),
+            #(str_store_troop_name, s5, ":cur_troop"),
+            #(display_message, "@{!}DEBUG : {s5}'s troop_leaded_party set to -1"),
         (try_end),
         (try_begin),
-          (ge, ":cur_prisoner_of_party", 0),
-          (assign, ":continue", 0),
-          (try_begin),
-            (neg|party_is_active, ":cur_prisoner_of_party"),
-            (assign, ":continue", 1),
-          (else_try),
-            (party_count_prisoners_of_type, ":amount", ":cur_prisoner_of_party", ":cur_troop"),
-            (le, ":amount", 0),
-            (assign, ":continue", 1),
-          (try_end),
-          (eq, ":continue", 1),
-          (try_begin),
-            (eq, "$cheat_mode", 1),
-            (str_store_troop_name, s1, ":cur_troop"),
-            (display_message, "@{!}DEBUG: {s1} is no longer a prisoner."),
-          (try_end),
-          (call_script, "script_remove_troop_from_prison", ":cur_troop"),
-          #searching player
-          (try_begin),
-            (party_count_prisoners_of_type, ":amount", "p_main_party", ":cur_troop"),
-            (gt, ":amount", 0),
-            (troop_set_slot, ":cur_troop", slot_troop_prisoner_of_party, "p_main_party"),
+            (ge, ":cur_prisoner_of_party", 0),
             (assign, ":continue", 0),
             (try_begin),
-              (eq, "$cheat_mode", 1),
-              (str_store_troop_name, s1, ":cur_troop"),
-              (display_message, "@{!}DEBUG: {s1} is now a prisoner of player."),
+                (neg|party_is_active, ":cur_prisoner_of_party"),
+                (assign, ":continue", 1),
+            (else_try),
+                (party_count_prisoners_of_type, ":amount", ":cur_prisoner_of_party", ":cur_troop"),
+                (le, ":amount", 0),
+                (assign, ":continue", 1),
             (try_end),
-          (try_end),
-          (eq, ":continue", 1),
-		  ##diplomacy start+
-		  #Add increased information for affiliates.
-		  (call_script, "script_dplmc_store_troop_is_eligible_for_affiliate_messages", ":cur_troop"),
-		  (assign, ":is_affiliated", reg0),
-		  ##diplomacy end+
-          #searching kingdom heroes
-	  ##diplomacy start+ support for promoted kingdom ladies
-          (try_for_range, ":cur_troop_2", heroes_begin, heroes_end),#<-- changed active_npcs to heroes
-          ##diplomacy end+
-			(this_or_next|troop_slot_eq, ":cur_troop_2", slot_troop_occupation, slto_kingdom_hero),
-            (is_between, ":cur_troop_2", companions_begin, companions_end),
-			(eq, ":continue", 1),
-            (troop_get_slot, ":cur_prisoner_of_party_2", ":cur_troop_2", slot_troop_leaded_party),
-            (party_is_active, ":cur_prisoner_of_party_2"),
-            (party_count_prisoners_of_type, ":amount", ":cur_prisoner_of_party_2", ":cur_troop"),
-            (gt, ":amount", 0),
-            (troop_set_slot, ":cur_troop", slot_troop_prisoner_of_party, ":cur_prisoner_of_party_2"),
-            (assign, ":continue", 0),
-            (try_begin),
-			##diplomacy start+ Show for affiliates
-			  (ge, ":is_affiliated", 1),
-			  (str_store_troop_name, s1, ":cur_troop"),
-			  (str_store_party_name, s2, ":cur_prisoner_of_party_2"),
-			  (display_message, "@{s1} is now a prisoner of {s2}."),
-			(else_try),
-			##diplomacy end+
-              (eq, "$cheat_mode", 1),
-              (str_store_troop_name, s1, ":cur_troop"),
-              (str_store_party_name, s2, ":cur_prisoner_of_party_2"),
-              (display_message, "@{!}DEBUG: {s1} is now a prisoner of {s2}."),
-            (try_end),
-          (try_end),
-          #searching walled centers
-          (try_for_range, ":cur_prisoner_of_party_2", walled_centers_begin, walled_centers_end),
             (eq, ":continue", 1),
-            (party_count_prisoners_of_type, ":amount", ":cur_prisoner_of_party_2", ":cur_troop"),
-            (gt, ":amount", 0),
-            (troop_set_slot, ":cur_troop", slot_troop_prisoner_of_party, ":cur_prisoner_of_party_2"),
-            (assign, ":continue", 0),
             (try_begin),
-			##diplomacy start+ Show for affiliates
-			  (ge, ":is_affiliated", 1),
-			  (str_store_troop_name, s1, ":cur_troop"),
-			  (str_store_party_name, s2, ":cur_prisoner_of_party_2"),
-			  (display_message, "@{s1} is now a prisoner of {s2}."),
-			(else_try),
-			##diplomacy end+
-              (eq, "$cheat_mode", 1),
-              (str_store_troop_name, s1, ":cur_troop"),
-              (str_store_party_name, s2, ":cur_prisoner_of_party_2"),
-              (display_message, "@{!}DEBUG: {s1} is now a prisoner of {s2}."),
+                (eq, "$cheat_mode", 1),
+                (str_store_troop_name, s1, ":cur_troop"),
+                (display_message, "@{!}DEBUG: {s1} is no longer a prisoner."),
             (try_end),
-          (try_end),
+            (call_script, "script_remove_troop_from_prison", ":cur_troop"),
+            #searching player
+            (try_begin),
+                (party_count_prisoners_of_type, ":amount", "p_main_party", ":cur_troop"),
+                (gt, ":amount", 0),
+                (troop_set_slot, ":cur_troop", slot_troop_prisoner_of_party, "p_main_party"),
+                (assign, ":continue", 0),
+                (try_begin),
+                    (eq, "$cheat_mode", 1),
+                    (str_store_troop_name, s1, ":cur_troop"),
+                    (display_message, "@{!}DEBUG: {s1} is now a prisoner of player."),
+                (try_end),
+            (try_end),
+            (eq, ":continue", 1),
+            ##diplomacy start+
+            #Add increased information for affiliates.
+            (call_script, "script_dplmc_store_troop_is_eligible_for_affiliate_messages", ":cur_troop"),
+            (assign, ":is_affiliated", reg0),
+            ##diplomacy end+
+            #searching kingdom heroes
+            ##diplomacy start+ support for promoted kingdom ladies
+            (try_for_range, ":cur_troop_2", heroes_begin, heroes_end), #<-- changed active_npcs to heroes
+                ##diplomacy end+
+                (this_or_next|troop_slot_eq, ":cur_troop_2", slot_troop_occupation, slto_kingdom_hero),
+                (is_between, ":cur_troop_2", companions_begin, companions_end),
+                (eq, ":continue", 1),
+                (troop_get_slot, ":cur_prisoner_of_party_2", ":cur_troop_2", slot_troop_leaded_party),
+                (party_is_active, ":cur_prisoner_of_party_2"),
+                (party_count_prisoners_of_type, ":amount", ":cur_prisoner_of_party_2", ":cur_troop"),
+                (gt, ":amount", 0),
+                (troop_set_slot, ":cur_troop", slot_troop_prisoner_of_party, ":cur_prisoner_of_party_2"),
+                (assign, ":continue", 0),
+                (try_begin),
+                    ##diplomacy start+ Show for affiliates
+                    (ge, ":is_affiliated", 1),
+                    (str_store_troop_name, s1, ":cur_troop"),
+                    (str_store_party_name, s2, ":cur_prisoner_of_party_2"),
+                    (display_message, "@{s1} is now a prisoner of {s2}."),
+                (else_try),
+                    ##diplomacy end+
+                    (eq, "$cheat_mode", 1),
+                    (str_store_troop_name, s1, ":cur_troop"),
+                    (str_store_party_name, s2, ":cur_prisoner_of_party_2"),
+                    (display_message, "@{!}DEBUG: {s1} is now a prisoner of {s2}."),
+                (try_end),
+            (try_end),
+            #searching walled centers
+            (try_for_range, ":cur_prisoner_of_party_2", walled_centers_begin, walled_centers_end),
+                (eq, ":continue", 1),
+                (party_count_prisoners_of_type, ":amount", ":cur_prisoner_of_party_2", ":cur_troop"),
+                (gt, ":amount", 0),
+                (troop_set_slot, ":cur_troop", slot_troop_prisoner_of_party, ":cur_prisoner_of_party_2"),
+                (assign, ":continue", 0),
+                (try_begin),
+                    ##diplomacy start+ Show for affiliates
+                    (ge, ":is_affiliated", 1),
+                    (str_store_troop_name, s1, ":cur_troop"),
+                    (str_store_party_name, s2, ":cur_prisoner_of_party_2"),
+                    (display_message, "@{s1} is now a prisoner of {s2}."),
+                (else_try),
+                    ##diplomacy end+
+                    (eq, "$cheat_mode", 1),
+                    (str_store_troop_name, s1, ":cur_troop"),
+                    (str_store_party_name, s2, ":cur_prisoner_of_party_2"),
+                    (display_message, "@{!}DEBUG: {s1} is now a prisoner of {s2}."),
+                (try_end),
+            (try_end),
         (try_end),
-      (try_end),
-	(try_for_range, ":chest", pcamp_chests_begin, pcamp_chests_end),
-		(troop_get_slot, ":party", ":chest", slot_pcamp_chest_party),
-		(gt, ":party", 0),
-		(neg|party_is_active, ":party"),
+    (try_end),
+    (try_for_range, ":chest", pcamp_chests_begin, pcamp_chests_end),
+        (troop_get_slot, ":party", ":chest", slot_pcamp_chest_party),
+        (gt, ":party", 0),
+        (neg|party_is_active, ":party"),
 
-		(str_store_troop_name, s0, ":chest"),
-		(display_message, "str_pcamp_s0_destroyed", 0xFFFF2222),
+        (str_store_troop_name, s0, ":chest"),
+        (display_message, "str_pcamp_s0_destroyed", 0xFFFF2222),
 
-		(try_begin),
-			(eq, "$auto_enter_town", ":party"),
-			(assign, "$auto_enter_town", 0),
-		(try_end),
+        (try_begin),
+            (eq, "$auto_enter_town", ":party"),
+            (assign, "$auto_enter_town", 0),
+        (try_end),
 
-		(troop_get_slot, ":commander", ":chest", slot_pcamp_chest_commander),
-		(call_script, "script_cleanup_player_camp_slot", ":chest"),
-		(call_script, "script_cleanup_player_camp_commander", ":party", ":commander"),
-	(try_end),
-	# #####new icon script
-      # (store_script_param_1, ":root_defender_party"),
-      # (try_begin),
-        # (ge, ":root_defender_party", 0),
-        # (party_is_active, ":root_defender_party"),
-        # (call_script, "script_update_party_icon", ":root_defender_party"),
-      # (try_end),
-      # (store_script_param_2, ":root_attacker_party"),
-      # (try_begin),
-        # (ge, ":root_attacker_party", 0),
-        # (party_is_active, ":root_attacker_party"),
-        # (call_script, "script_update_party_icon", ":root_attacker_party"),
-      # (try_end),
+        (troop_get_slot, ":commander", ":chest", slot_pcamp_chest_commander),
+        (call_script, "script_cleanup_player_camp_slot", ":chest"),
+        (call_script, "script_cleanup_player_camp_commander", ":party", ":commander"),
+    (try_end),
+    # #####new icon script
+    # (store_script_param_1, ":root_defender_party"),
+    # (try_begin),
+    # (ge, ":root_defender_party", 0),
+    # (party_is_active, ":root_defender_party"),
+    # (call_script, "script_update_party_icon", ":root_defender_party"),
+    # (try_end),
+    # (store_script_param_2, ":root_attacker_party"),
+    # (try_begin),
+    # (ge, ":root_attacker_party", 0),
+    # (party_is_active, ":root_attacker_party"),
+    # (call_script, "script_update_party_icon", ":root_attacker_party"),
+    # (try_end),
 ]),
 
 #script_game_get_item_buy_price_factor:
@@ -4772,7 +4976,7 @@ scripts_hardcoded = [
 # param1: item_kind_id
 # OUTPUT:
 # trigger_result and reg0 = price_factor
-("game_get_item_buy_price_factor",[
+("game_get_item_buy_price_factor", [
     (store_script_param_1, ":item_kind_id"),
     (assign, ":price_factor", 100),
 
@@ -4813,7 +5017,7 @@ scripts_hardcoded = [
         (store_faction_of_party, ":fac", "$g_encountered_party"),
         (faction_slot_eq, ":fac", slot_faction_culture, "fac_culture_roman"),
         (eq, ":item_kind_id", "itm_grain"),
-        (val_clamp, ":price_factor", 50, 101),##grain price limits
+        (val_clamp, ":price_factor", 50, 101), ##grain price limits
     (try_end),
     ##nero claudius chances end
 
@@ -4827,7 +5031,7 @@ scripts_hardcoded = [
 # param1: item_kind_id
 # OUTPUT:
 # trigger_result and reg0 = price_factor
-("game_get_item_sell_price_factor",[
+("game_get_item_sell_price_factor", [
     (store_script_param_1, ":item_kind_id"),
     (assign, ":price_factor", 100),
 
@@ -4840,7 +5044,7 @@ scripts_hardcoded = [
         (store_sub, ":item_slot_no", ":item_kind_id", trade_goods_begin),
         (val_add, ":item_slot_no", slot_town_trade_good_prices_begin),
         (party_get_slot, ":price_factor", "$g_encountered_party", ":item_slot_no"),
-        (val_mul, ":price_factor", 100),#normalize price factor to range 0..100
+        (val_mul, ":price_factor", 100), #normalize price factor to range 0..100
         (val_div, ":price_factor", average_price_factor),
     (else_try),
         #increase trade penalty while selling weapons, armor, and horses
@@ -4872,48 +5076,48 @@ scripts_hardcoded = [
     (try_end),
 
     (try_begin), #If economic changes are enabled, increase food prices in a town under siege.
-		(is_between, "$g_encountered_party", centers_begin, centers_end),
-		#Check selling food
-		(is_between, ":item_kind_id", food_begin, food_end),
-		#Check at a town or castle under siege for at least 48 hours
-		(this_or_next|party_slot_eq, "$g_encountered_party", slot_party_type, spt_town),
+        (is_between, "$g_encountered_party", centers_begin, centers_end),
+        #Check selling food
+        (is_between, ":item_kind_id", food_begin, food_end),
+        #Check at a town or castle under siege for at least 48 hours
+        (this_or_next|party_slot_eq, "$g_encountered_party", slot_party_type, spt_town),
         (party_slot_eq, "$g_encountered_party", slot_party_type, spt_castle),
-		(party_slot_eq, "$g_encountered_party", slot_village_state, svs_under_siege),
+        (party_slot_eq, "$g_encountered_party", slot_village_state, svs_under_siege),
 
-		(party_slot_ge, "$g_encountered_party", slot_center_is_besieged_by, 1),
-		(party_get_slot, ":siege_start", "$g_encountered_party", slot_center_siege_begin_hours),
-		(store_current_hours, ":cur_hours"),
-		(store_sub, reg0, ":cur_hours", ":siege_start"),
-		(ge, reg0, 48),
-		#Check last caravan or village trading party arrival (default to eight weeks ago)
-		# (store_sub, ":last_arrival", ":cur_hours", 8 * 7 * 24),
-		# (val_min, ":last_arrival", ":siege_start"),
-		# (try_for_range, ":village_no", villages_begin, villages_end),
-			# (party_slot_eq, ":village_no", slot_village_market_town, "$g_encountered_party"),
-			# (party_get_slot, reg0, ":village_no", dplmc_slot_village_trade_last_arrived_to_market),
-			# (val_min, reg0, ":cur_hours"),
-			# (val_max, ":last_arrival", reg0),
-		# (try_end),
-		# (try_for_range, ":slot_no", dplmc_slot_town_trade_route_last_arrivals_begin, dplmc_slot_town_trade_route_last_arrivals_end),
-			# #Not all of these slots correspond to towns, but that doesn't
-			# #matter since their arrival times won't update after the start
-			# #of the game.
-			# (party_get_slot, reg0, "$g_encountered_party", ":slot_no"),
-			# (val_min, reg0, ":cur_hours"),
-			# (val_max, ":last_arrival", reg0),
-		# (try_end),
-		##Increase food prices by 10% for every 3 days the siege has been going on,
-		#or a minimum of 5%.
-		#TODO: Make use of the last caravan arrival time.
-		(store_sub, ":hours_since", ":cur_hours", ":siege_start"),
-		(store_mul, ":siege_percent", ":hours_since", 10),
-		(val_add, ":siege_percent", (3 * 24) // 2),
-		(val_div, ":siege_percent", 3 * 24),
-		(val_max, ":siege_percent", 5),
-		(val_add, ":siege_percent", 100),
-		(val_mul, ":price_factor", ":siege_percent"),
-		(val_add, ":price_factor", 50),
-		(val_div, ":price_factor", 100),
+        (party_slot_ge, "$g_encountered_party", slot_center_is_besieged_by, 1),
+        (party_get_slot, ":siege_start", "$g_encountered_party", slot_center_siege_begin_hours),
+        (store_current_hours, ":cur_hours"),
+        (store_sub, reg0, ":cur_hours", ":siege_start"),
+        (ge, reg0, 48),
+        #Check last caravan or village trading party arrival (default to eight weeks ago)
+        # (store_sub, ":last_arrival", ":cur_hours", 8 * 7 * 24),
+        # (val_min, ":last_arrival", ":siege_start"),
+        # (try_for_range, ":village_no", villages_begin, villages_end),
+        # (party_slot_eq, ":village_no", slot_village_market_town, "$g_encountered_party"),
+        # (party_get_slot, reg0, ":village_no", dplmc_slot_village_trade_last_arrived_to_market),
+        # (val_min, reg0, ":cur_hours"),
+        # (val_max, ":last_arrival", reg0),
+        # (try_end),
+        # (try_for_range, ":slot_no", dplmc_slot_town_trade_route_last_arrivals_begin, dplmc_slot_town_trade_route_last_arrivals_end),
+        # #Not all of these slots correspond to towns, but that doesn't
+        # #matter since their arrival times won't update after the start
+        # #of the game.
+        # (party_get_slot, reg0, "$g_encountered_party", ":slot_no"),
+        # (val_min, reg0, ":cur_hours"),
+        # (val_max, ":last_arrival", reg0),
+        # (try_end),
+        ##Increase food prices by 10% for every 3 days the siege has been going on,
+        #or a minimum of 5%.
+        #TODO: Make use of the last caravan arrival time.
+        (store_sub, ":hours_since", ":cur_hours", ":siege_start"),
+        (store_mul, ":siege_percent", ":hours_since", 10),
+        (val_add, ":siege_percent", (3 * 24) // 2),
+        (val_div, ":siege_percent", 3 * 24),
+        (val_max, ":siege_percent", 5),
+        (val_add, ":siege_percent", 100),
+        (val_mul, ":price_factor", ":siege_percent"),
+        (val_add, ":price_factor", 50),
+        (val_div, ":price_factor", 100),
     (try_end),
     ##diplomacy end+
 
@@ -4924,7 +5128,7 @@ scripts_hardcoded = [
     (try_begin),
         (gt, ":penalty_divisor", 0),
         (store_div, reg0, ":penalty_divisor", 2),
-        (val_add, ":price_factor", reg0),#round correctly
+        (val_add, ":price_factor", reg0), #round correctly
     (try_end),
 
     (val_div, ":price_factor", ":penalty_divisor"),
@@ -4936,18 +5140,19 @@ scripts_hardcoded = [
         (store_faction_of_party, ":fac", "$g_encountered_party"),
         (faction_slot_eq, ":fac", slot_faction_culture, "fac_culture_roman"),
         (eq, ":item_kind_id", "itm_grain"),
-        (val_clamp, ":price_factor", 50, 101),##grain price limits
+        (val_clamp, ":price_factor", 50, 101), ##grain price limits
     (try_end),
     ##nero claudius chances end
 
     (assign, reg0, ":price_factor"),
     (set_trigger_result, reg0),
 ]),
+
 #script_game_event_buy_item:
 # This script is called from the game engine when player buys an item.
 # INPUT:
 # param1: item_kind_id
-("game_event_buy_item",[
+("game_event_buy_item", [
     (store_script_param_1, ":item_kind_id"),
     (store_script_param_2, ":reclaim_mode"),
     (try_begin),
@@ -4973,51 +5178,52 @@ scripts_hardcoded = [
     (try_end),
 ]),
 
-  #script_game_event_sell_item:
-  # This script is called from the game engine when player sells an item.
-  # INPUT:
-  # param1: item_kind_id
-  ("game_event_sell_item",
+#script_game_event_sell_item:
+# This script is called from the game engine when player sells an item.
+# INPUT:
+# param1: item_kind_id
+("game_event_sell_item",
     [
-      (store_script_param_1, ":item_kind_id"),
-      (store_script_param_2, ":return_mode"),
-      (try_begin),
-        (is_between, ":item_kind_id", trade_goods_begin, trade_goods_end),
-        (store_sub, ":item_slot_no", ":item_kind_id", trade_goods_begin),
-        (val_add, ":item_slot_no", slot_town_trade_good_prices_begin),
-        (party_get_slot, ":multiplier", "$g_encountered_party", ":item_slot_no"),
+        (store_script_param_1, ":item_kind_id"),
+        (store_script_param_2, ":return_mode"),
         (try_begin),
-          (eq, ":return_mode", 0),
-          (val_sub, ":multiplier", 30),
-        (else_try),
-          (val_sub, ":multiplier", 20),
-        (try_end),
+            (is_between, ":item_kind_id", trade_goods_begin, trade_goods_end),
+            (store_sub, ":item_slot_no", ":item_kind_id", trade_goods_begin),
+            (val_add, ":item_slot_no", slot_town_trade_good_prices_begin),
+            (party_get_slot, ":multiplier", "$g_encountered_party", ":item_slot_no"),
+            (try_begin),
+                (eq, ":return_mode", 0),
+                (val_sub, ":multiplier", 30),
+            (else_try),
+                (val_sub, ":multiplier", 20),
+            (try_end),
 
-        (store_item_value, ":item_value", ":item_kind_id"),
-        (try_begin),
-          (ge, ":item_value", 100),
-          (store_sub, ":item_value_sub_100", ":item_value", 100),
-          (store_div, ":item_value_sub_100_div_8", ":item_value_sub_100", 8),
-          (val_sub, ":multiplier", ":item_value_sub_100_div_8"),
-        (try_end),
-        (val_max, ":multiplier", minimum_price_factor),
+            (store_item_value, ":item_value", ":item_kind_id"),
+            (try_begin),
+                (ge, ":item_value", 100),
+                (store_sub, ":item_value_sub_100", ":item_value", 100),
+                (store_div, ":item_value_sub_100_div_8", ":item_value_sub_100", 8),
+                (val_sub, ":multiplier", ":item_value_sub_100_div_8"),
+            (try_end),
+            (val_max, ":multiplier", minimum_price_factor),
 
-        (party_set_slot, "$g_encountered_party", ":item_slot_no", ":multiplier"),
-      (try_end),
-  ]),
+            (party_set_slot, "$g_encountered_party", ":item_slot_no", ":multiplier"),
+        (try_end),
+    ]),
+
 # script_game_get_troop_wage
 # This script is called from the game engine for calculating troop wages.
 # Input:
 # param1: troop_id, param2: party-id
 # Output: reg0: weekly wage
-("game_get_troop_wage",[
+("game_get_troop_wage", [
     (store_script_param_1, ":troop_id"),
     (store_script_param_2, ":party_no"), #party id
-    (assign,":wage", 0),
+    (assign, ":wage", 0),
 
     (try_begin),
         (party_stack_get_troop_id, ":leader", ":party_no", 0),
-        (this_or_next|is_between, ":leader", active_npcs_begin,active_npcs_end),
+        (this_or_next|is_between, ":leader", active_npcs_begin, active_npcs_end),
         (eq, ":leader", "trp_player"),
         (store_skill_level, ":leadership_level", "skl_leadership", ":leader"), #good leadership mean pay a lot less
         (store_skill_level, ":persuasion", "skl_persuasion", ":leader"),
@@ -5033,9 +5239,9 @@ scripts_hardcoded = [
     (try_begin),
         (this_or_next|eq, ":troop_id", "trp_player"),
         (this_or_next|is_between, ":troop_id", kings_begin, kingdom_ladies_end),
-        (this_or_next|troop_slot_eq, ":troop_id", slot_troop_playerparty_history,dplmc_pp_history_lord_rejoined),
+        (this_or_next|troop_slot_eq, ":troop_id", slot_troop_playerparty_history, dplmc_pp_history_lord_rejoined),
         (this_or_next|troop_slot_eq, ":troop_id", slot_troop_occupation, slto_kingdom_hero),
-        (this_or_next|troop_slot_eq, ":troop_id",slot_troop_occupation, slto_kingdom_lady),
+        (this_or_next|troop_slot_eq, ":troop_id", slot_troop_occupation, slto_kingdom_lady),
         (eq, ":troop_id", "trp_kidnapped_girl"),
     (else_try),
         ##OLD:
@@ -5090,21 +5296,21 @@ scripts_hardcoded = [
     (try_begin), #mounted troops cost more than the normal cost
         (neg|is_between, ":troop_id", companions_begin, companions_end),
         (troop_is_mounted, ":troop_id"),
-        (try_begin),#parthia
+        (try_begin), #parthia
             (store_faction_of_troop, ":troop_culture", ":troop_id"),
             (eq, ":troop_culture", "fac_culture_parthian"),
             (eq, ":culture", "fac_culture_parthian"),
             (val_mul, ":wage", 2),
-        (else_try),#nomads do not pay additional wages
+        (else_try), #nomads do not pay additional wages
             (eq, ":troop_culture", "fac_culture_sarmatian"),
             (eq, ":culture", "fac_culture_sarmatian"),
             (val_mul, ":wage", 3),
             (val_div, ":wage", 2),
-        (else_try),#armenians
+        (else_try), #armenians
             (eq, ":culture", "fac_culture_caucasian"),
             (eq, ":troop_culture", "fac_culture_caucasian"),
             (val_mul, ":wage", 3),
-        (else_try),#syrians
+        (else_try), #syrians
             (eq, ":culture", "fac_culture_syrian"),
             (eq, ":troop_culture", "fac_culture_syrian"),
             (val_mul, ":wage", 3),
@@ -5126,8 +5332,8 @@ scripts_hardcoded = [
         (val_mul, ":wage", 5),
     (try_end),
 
-    (try_begin),#-25% wage for judeans
-        (eq, ":culture", "fac_culture_judean"),#judeans
+    (try_begin), #-25% wage for judeans
+        (eq, ":culture", "fac_culture_judean"), #judeans
         (val_mul, ":wage", 3),
         (val_div, ":wage", 4),
     (try_end),
@@ -5142,7 +5348,7 @@ scripts_hardcoded = [
         (neq, ":troop_id", "trp_kidnapped_girl"),
         #(neg|is_between, ":troop_id", pretenders_begin, pretenders_end),
         ##diplomacy start+ For temporarily rejoined lords, and temporarily joined ladies
-        (neg|troop_slot_eq, ":troop_id", slot_troop_playerparty_history,dplmc_pp_history_lord_rejoined),
+        (neg|troop_slot_eq, ":troop_id", slot_troop_playerparty_history, dplmc_pp_history_lord_rejoined),
         (neg|troop_slot_eq, ":troop_id", slot_troop_occupation, slto_kingdom_hero),
         (neg|is_between, ":troop_id", kingdom_ladies_begin, kingdom_ladies_end),
         ##diplomacy end+
@@ -5160,7 +5366,7 @@ scripts_hardcoded = [
 # This script is called from the game engine for calculating total wage of the player party which is shown at the party window.
 # Input: none
 # Output: reg0: weekly wage
-("game_get_total_wage",[
+("game_get_total_wage", [
     (assign, ":total_wage", 0),
     (party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
     (try_for_range, ":i_stack", 0, ":num_stacks"),
@@ -5191,7 +5397,7 @@ scripts_hardcoded = [
         (eq, "$players_kingdom", "fac_player_supporters_faction"),
         (faction_slot_eq, "$players_kingdom", slot_faction_state, sfs_active),
 
-		  #Apply centralization, but limit it for nascent kingdoms
+        #Apply centralization, but limit it for nascent kingdoms
         (val_clamp, ":centralization", -3, 4),
         (faction_get_slot, ":policy_limit", "$players_kingdom", slot_faction_num_towns),
         (faction_get_slot, reg0, "$players_kingdom", slot_faction_num_castles),
@@ -5206,21 +5412,22 @@ scripts_hardcoded = [
         (store_mul, reg0, ":centralization", -5),
         (val_add, reg0, 100),
         (val_mul, reg0, ":total_wage"),
-        (val_add, reg0, 50),#rounding
+        (val_add, reg0, 50), #rounding
         (val_div, reg0, 100),
     (try_end),
     ##diplomacy end+
     (assign, reg0, ":total_wage"),
     (set_trigger_result, reg0),
 ]),
+
 # script_game_get_join_cost
 # This script is called from the game engine for calculating troop join cost.
 # Input:
 # param1: troop_id,
 # Output: reg0: weekly wage
-("game_get_join_cost",[
+("game_get_join_cost", [
     (store_script_param_1, ":troop_id"),
-    (assign,":join_cost", 0),
+    (assign, ":join_cost", 0),
     (try_begin),
         (troop_is_hero, ":troop_id"),
     (else_try),
@@ -5246,12 +5453,13 @@ scripts_hardcoded = [
     (assign, reg0, ":join_cost"),
     (set_trigger_result, reg0),
 ]),
+
 # script_game_get_upgrade_xp
 # This script is called from game engine for calculating needed troop upgrade exp
 # Input:
 # param1: troop_id,
 # Output: reg0 = needed exp for upgrade
-("game_get_upgrade_xp",[
+("game_get_upgrade_xp", [
     (store_script_param_1, ":troop_id"),
     (assign, ":x", 0),
     #formula : int needed_upgrade_xp = 2 * (30 + 0.006f * level_boundaries[troops[troop_id].level + 3]);
@@ -5287,18 +5495,19 @@ scripts_hardcoded = [
     (assign, reg0, ":x"),
     (set_trigger_result, reg0),
 ]),
+
 # script_game_get_upgrade_cost
 # This script is called from game engine for calculating needed troop upgrade exp
 # Input:
 # param1: troop_id,
 # Output: reg0 = needed cost for upgrade
-("game_get_upgrade_cost",[
+("game_get_upgrade_cost", [
     (store_script_param_1, ":troop_id"),
     (store_character_level, ":troop_level", ":troop_id"),
     (try_begin),
         (le, ":troop_level", 23),
         (assign, ":cost", ":troop_level"),
-        (val_mul, ":cost", 12),# was 4 - simplified calculations + expensive. Upgrading is expensive.
+        (val_mul, ":cost", 12), # was 4 - simplified calculations + expensive. Upgrading is expensive.
     (else_try),
         (assign, ":cost", ":troop_level"),
         (val_mul, ":cost", 36),
@@ -5317,7 +5526,7 @@ scripts_hardcoded = [
 # Input:
 # param1: troop_id,
 # Output: reg0
-("game_get_prisoner_price",[
+("game_get_prisoner_price", [
     (store_script_param_1, ":troop_id"),
 
     (store_character_level, ":troop_level", ":troop_id"),
@@ -5332,8 +5541,8 @@ scripts_hardcoded = [
         (this_or_next|eq, "$g_talk_troop", "trp_slave_trader_sea_raiders"),
         (eq, "$g_talk_troop", "trp_slave_trader_black_sea"),
         (val_div, ":ransom_amount", 2),
-    # (else_try),
-    #     (eq, "$g_talk_troop", "trp_slave_trader"),
+        # (else_try),
+        #     (eq, "$g_talk_troop", "trp_slave_trader"),
     (else_try),
         (this_or_next|eq, "$g_talk_troop", "trp_ramun_the_slave_trader"),
         (eq, "$g_talk_troop", "trp_galeas"),
@@ -5342,11 +5551,12 @@ scripts_hardcoded = [
     (assign, reg0, ":ransom_amount"),
     (set_trigger_result, reg0),
 ]),
+
 # script_game_get_prisoner_price_buy
 # Input:
 # param1: troop_id,
 # Output: reg0
-("game_get_prisoner_price_buy",[
+("game_get_prisoner_price_buy", [
     (store_script_param_1, ":troop_id"),
 
     (store_character_level, ":troop_level", ":troop_id"),
@@ -5361,8 +5571,8 @@ scripts_hardcoded = [
         (this_or_next|eq, "$g_talk_troop", "trp_slave_trader_sea_raiders"),
         (eq, "$g_talk_troop", "trp_slave_trader_black_sea"),
         (val_mul, ":ransom_amount", 2),
-    # (else_try),
-    #     (eq, "$g_talk_troop", "trp_slave_trader"),
+        # (else_try),
+        #     (eq, "$g_talk_troop", "trp_slave_trader"),
     (else_try),
         (this_or_next|eq, "$g_talk_troop", "trp_ramun_the_slave_trader"),
         (eq, "$g_talk_troop", "trp_galeas"),
@@ -5381,7 +5591,7 @@ scripts_hardcoded = [
 # Input:
 # param1: troop_id,
 # Output: reg0: 1= can be sold; 0= cannot be sold.
-("game_check_prisoner_can_be_sold",[
+("game_check_prisoner_can_be_sold", [
     (store_script_param_1, ":troop_id"),
     (assign, reg0, 0),
     (try_begin),
@@ -5407,12 +5617,12 @@ scripts_hardcoded = [
 # Input:
 # param1: faction_no,
 # Output: reg0: extra morale x 100
-("game_get_morale_of_troops_from_faction",[
+("game_get_morale_of_troops_from_faction", [
     (store_script_param_1, ":troop_no"),
     (store_troop_faction, ":faction_no", ":troop_no"),
     (try_begin),
         (is_between, ":faction_no", npc_kingdoms_begin, npc_kingdoms_end),
-        (faction_get_slot, reg0, ":faction_no",  slot_faction_morale_of_player_troops),
+        (faction_get_slot, reg0, ":faction_no", slot_faction_morale_of_player_troops),
         #(assign, reg1, ":faction_no"),
         #(assign, reg2, ":troop_no"),
         #(assign, reg3, reg0),
@@ -5431,7 +5641,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when player party inspects another party.
 # INPUT:
 # param1: Party-id
-("game_event_detect_party",[
+("game_event_detect_party", [
     (store_script_param_1, ":party_id"),
     (try_begin),
         (party_slot_eq, ":party_id", slot_party_type, spt_kingdom_hero_party),
@@ -5444,7 +5654,7 @@ scripts_hardcoded = [
         (call_script, "script_update_troop_location_notes", ":leader", 0),
     (else_try),
         (is_between, ":party_id", walled_centers_begin, walled_centers_end),
-        (party_get_num_attached_parties, ":num_attached_parties",  ":party_id"),
+        (party_get_num_attached_parties, ":num_attached_parties", ":party_id"),
         (try_for_range, ":attached_party_rank", 0, ":num_attached_parties"),
             (party_get_attached_party_with_rank, ":attached_party", ":party_id", ":attached_party_rank"),
             (party_stack_get_troop_id, ":leader", ":attached_party", 0),
@@ -5458,30 +5668,30 @@ scripts_hardcoded = [
     (try_end),
 ]),
 
-  #script_game_event_undetect_party:
-  # This script is called from the game engine when player party inspects another party.
-  # INPUT:
-  # param1: Party-id
-  ("game_event_undetect_party",
+#script_game_event_undetect_party:
+# This script is called from the game engine when player party inspects another party.
+# INPUT:
+# param1: Party-id
+("game_event_undetect_party",
     [
-    (store_script_param_1, ":party_id"),
-    (try_begin),
-      (party_slot_eq, ":party_id", slot_party_type, spt_kingdom_hero_party),
-      (party_stack_get_troop_id, ":leader", ":party_id", 0),
-      ##diplomacy start+ support for promoted kingdom ladies
-      #(is_between, ":leader", heroes_begin, heroes_end),
-      #(this_or_next|troop_slot_eq, ":leader", slot_troop_occupation, slto_kingdom_hero),
-      ##diplomacy end+
-      (is_between, ":leader", active_npcs_begin, active_npcs_end),
-      (call_script, "script_update_troop_location_notes", ":leader", 0),
-    (try_end),
-  ]),
+        (store_script_param_1, ":party_id"),
+        (try_begin),
+            (party_slot_eq, ":party_id", slot_party_type, spt_kingdom_hero_party),
+            (party_stack_get_troop_id, ":leader", ":party_id", 0),
+            ##diplomacy start+ support for promoted kingdom ladies
+            #(is_between, ":leader", heroes_begin, heroes_end),
+            #(this_or_next|troop_slot_eq, ":leader", slot_troop_occupation, slto_kingdom_hero),
+            ##diplomacy end+
+            (is_between, ":leader", active_npcs_begin, active_npcs_end),
+            (call_script, "script_update_troop_location_notes", ":leader", 0),
+        (try_end),
+    ]),
 
 #script_game_get_statistics_line:
 # This script is called from the game engine when statistics page is opened.
 # INPUT:
 # param1: line_no
-("game_get_statistics_line",[
+("game_get_statistics_line", [
     (store_script_param_1, ":line_no"),
     (try_begin),
         (eq, ":line_no", 0),
@@ -5585,7 +5795,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when an amount of money needs to be displayed.
 # INPUT: arg1 = amount in units
 # OUTPUT: result string = money in text
-("game_get_money_text",[
+("game_get_money_text", [
     (store_script_param_1, ":amount"),
     (try_begin),
         (eq, ":amount", 1),
@@ -5601,7 +5811,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when the companion limit is needed for a party.
 # INPUT: arg1 = none
 # OUTPUT: reg0 = companion_limit
-("game_get_party_companion_limit",[
+("game_get_party_companion_limit", [
     (store_script_param_1, ":party"),
     (assign, ":limit", 0),
     (try_begin),
@@ -5609,12 +5819,12 @@ scripts_hardcoded = [
         (call_script, "script_party_get_ideal_size", ":party"),
         (assign, ":limit", reg0),
     (else_try),
-        (party_is_active, ":party"),#to be on the save side
+        (party_is_active, ":party"), #to be on the save side
         (neq, ":party", "p_main_party"),
         (try_begin),
             (eq, reg62, 1),
             (assign, ":limit", 0),
-        # patrols and players camp
+            # patrols and players camp
         (else_try),
             (this_or_next|eq, "$g_encountered_party_template", "pt_patrols_end"),
             (eq, "$g_encountered_party_template", "pt_player_camp"),
@@ -5630,7 +5840,7 @@ scripts_hardcoded = [
             (val_mul, ":charisma", pcamp_commander_charisma_size_bonus),
             (val_add, ":limit", ":skill"),
             (val_add, ":limit", ":charisma"),
-        # player latifundia
+            # player latifundia
         (else_try),
             (eq, "$g_encountered_party_template", "pt_latifundium"),
             (party_slot_eq, ":party", slot_party_type, spt_latifundium),
@@ -5639,7 +5849,7 @@ scripts_hardcoded = [
                 (party_slot_ge, ":party", slot_lat_guards, 1),
                 (val_add, ":limit", 10),
             (try_end),
-        # castles (if enabled flag to limit garrision)
+            # castles (if enabled flag to limit garrision)
         (else_try),
             (party_slot_eq, ":party", slot_party_type, spt_castle),
             (assign, ":limit", 1000),
@@ -5647,7 +5857,7 @@ scripts_hardcoded = [
                 (party_slot_ge, ":party", slot_center_has_barracks, 1),
                 (val_add, ":limit", 500),
             (try_end),
-        # towns, if enabled flag to limit garrision
+            # towns, if enabled flag to limit garrision
         (else_try),
             (party_slot_eq, ":party", slot_party_type, spt_town),
             (assign, ":limit", 2500),
@@ -5665,17 +5875,17 @@ scripts_hardcoded = [
 # This script is called from the game engine when the player name is changed.
 # INPUT: none
 # OUTPUT: none
-("game_reset_player_party_name",[
+("game_reset_player_party_name", [
     (str_store_troop_name, s5, "trp_player"),
     (party_set_name, "p_main_party", s5),
-     (troop_set_plural_name, "trp_player", s5),
+    (troop_set_plural_name, "trp_player", s5),
 ]),
 
 #script_game_get_troop_note
 # This script is called from the game engine when the notes of a troop is needed.
 # INPUT: arg1 = troop_no, arg2 = note_index
 # OUTPUT: s0 = note
-("game_get_troop_note",[
+("game_get_troop_note", [
     (store_script_param_1, ":troop_no"),
     (store_script_param_2, ":note_index"),
     (set_trigger_result, 0),
@@ -5699,7 +5909,7 @@ scripts_hardcoded = [
         #(neg|is_between, ":troop_no", pretenders_begin, pretenders_end),
 
         (this_or_next|eq, ":troop_no", "trp_player"),
-        (this_or_next|is_between, ":troop_no", lords_begin, kingdom_ladies_end),#includes pretenders
+        (this_or_next|is_between, ":troop_no", lords_begin, kingdom_ladies_end), #includes pretenders
         (is_between, ":troop_no", kings_begin, kings_end),
 
         ##The following would only show relations for kings and claimants if they are married.
@@ -5718,7 +5928,7 @@ scripts_hardcoded = [
         (try_end),
         ##diplomacy start+
         (try_for_range, ":aristocrat", active_npcs_begin, kingdom_ladies_end),
-            (this_or_next|is_between, ":aristocrat", lords_begin, kingdom_ladies_end),#includes pretenders
+            (this_or_next|is_between, ":aristocrat", lords_begin, kingdom_ladies_end), #includes pretenders
             (is_between, ":aristocrat", kings_begin, kings_end),
             (call_script, "script_troop_get_family_relation_to_troop", ":aristocrat", ":troop_no"),
             (gt, reg0, 0),
@@ -5749,7 +5959,7 @@ scripts_hardcoded = [
             (try_end),
             # #diplomacy start+
             (try_for_range, ":aristocrat", active_npcs_begin, kingdom_ladies_end),
-                (this_or_next|is_between, ":aristocrat", lords_begin, kingdom_ladies_end),#includes pretenders
+                (this_or_next|is_between, ":aristocrat", lords_begin, kingdom_ladies_end), #includes pretenders
                 (is_between, ":aristocrat", kings_begin, kings_end),
                 (call_script, "script_troop_get_family_relation_to_troop", ":aristocrat", ":troop_no"),
                 (gt, reg0, 0),
@@ -5806,12 +6016,12 @@ scripts_hardcoded = [
             (try_end),
             (try_begin),
                 (str_is_empty, s11),
-                (str_store_string, s11, "str_none"),
+                (str_store_string, s11, "str_dplmc_none"),
             (try_end),
             (str_store_string, s49, "@{s49} {s11}."),
         (try_end),
     (try_end),
-    (try_begin),#minor factions
+    (try_begin), #minor factions
         (is_between, ":troop_faction", minor_kingdoms_begin, minor_kingdoms_end),
         (neq, ":troop_no", "trp_player"),
         (try_begin),
@@ -5826,7 +6036,7 @@ scripts_hardcoded = [
             (eq, ":note_index", 2),
             (set_trigger_result, 1),
         (try_end),
-    (else_try),#other guys, non lords
+    (else_try), #other guys, non lords
         (neq, ":troop_no", "trp_player"),
         (neg|is_between, ":troop_faction", kingdoms_begin, kingdoms_end),
         (neg|is_between, ":troop_no", companions_begin, companions_end),
@@ -5863,7 +6073,7 @@ scripts_hardcoded = [
             (eq, ":note_index", 2),
             (set_trigger_result, 1),
         (try_end),
-    (else_try),#dead people
+    (else_try), #dead people
         (neq, ":troop_no", "trp_player"),
         (troop_slot_eq, ":troop_no", slot_troop_occupation, dplmc_slto_dead),
         (try_begin),
@@ -5876,7 +6086,7 @@ scripts_hardcoded = [
             (eq, ":note_index", 2),
             (set_trigger_result, 1),
         (try_end),
-    (else_try),#companions
+    (else_try), #companions
         (is_between, ":troop_no", companions_begin, companions_end),
         (neg|troop_slot_eq, ":troop_no", slot_troop_occupation, slto_kingdom_hero),
         (eq, ":note_index", 0),
@@ -5891,15 +6101,15 @@ scripts_hardcoded = [
             (eq, "$g_player_minister", ":companion"),
             #SB : replace the call
             (call_script, "script_companion_get_mission_string", ":companion"),
-        ##diplomacy start+
-        #Check for explicit "exiled" and "dead" settings
+            ##diplomacy start+
+            #Check for explicit "exiled" and "dead" settings
         (else_try),
             (troop_slot_eq, ":troop_no", slot_troop_occupation, dplmc_slto_heir),
             (str_store_string, s0, "str_s54_is_heir"),
         (else_try),
             (troop_slot_eq, ":troop_no", slot_troop_occupation, dplmc_slto_exile),
             (str_store_string, s0, "str_s54_has_left_the_realm"),
-        ##diplomacy end+
+            ##diplomacy end+
         (else_try),
             (str_store_string, s0, "str_whereabouts_unknown"),
         (try_end),
@@ -5908,12 +6118,12 @@ scripts_hardcoded = [
 
         (str_store_string, s0, "@{s0}^^Age: {reg20}. Renown: {reg21}."),
 
-        (try_begin),#overwrite if deceased
+        (try_begin), #overwrite if deceased
             (troop_slot_eq, ":troop_no", slot_troop_occupation, dplmc_slto_dead),
             (str_store_string, s0, "str_s54_is_deceased"),
         (try_end),
 
-    (else_try),#lords and stuff
+    (else_try), #lords and stuff
         (try_begin),
             (eq, ":note_index", 0),
             (faction_get_slot, ":faction_leader", ":troop_faction", slot_faction_leader),
@@ -5987,7 +6197,7 @@ scripts_hardcoded = [
                 (val_add, ":normalized_relation", 5),
                 (store_div, ":str_offset", ":normalized_relation", 10),
                 (val_clamp, ":str_offset", 0, 20),
-                (store_add, ":str_id", "str_relation_mnus_100_ns",  ":str_offset"),
+                (store_add, ":str_id", "str_relation_mnus_100_ns", ":str_offset"),
                 (neq, ":str_id", "str_relation_plus_0_ns"),
                 (str_store_string, s60, "@{reg3?She:He}"),
                 (str_store_string, s59, ":str_id"),
@@ -6008,12 +6218,12 @@ scripts_hardcoded = [
             # (try_end),
             (str_clear, s26),
             (try_begin),
-                (troop_get_slot,reg49, ":troop_no", slot_troop_loses),
-                (troop_get_slot,reg50, ":troop_no", slot_troop_loses_wife),
-                (troop_get_slot,reg51, ":troop_no", slot_troop_loses_lover),
-                (troop_get_slot,reg52, ":troop_no", slot_troop_paid_taxes),
-                (troop_get_slot,reg53, ":troop_no", slot_troop_money_to_center),
-                (troop_get_slot,":title", ":troop_no", slot_troop_honorary_title),
+                (troop_get_slot, reg49, ":troop_no", slot_troop_loses),
+                (troop_get_slot, reg50, ":troop_no", slot_troop_loses_wife),
+                (troop_get_slot, reg51, ":troop_no", slot_troop_loses_lover),
+                (troop_get_slot, reg52, ":troop_no", slot_troop_paid_taxes),
+                (troop_get_slot, reg53, ":troop_no", slot_troop_money_to_center),
+                (troop_get_slot, ":title", ":troop_no", slot_troop_honorary_title),
                 (try_begin),
                     (gt, ":title", 0),
                     (val_add, ":title", "str_title_begin"),
@@ -6099,7 +6309,7 @@ scripts_hardcoded = [
                 (str_store_string, s27, "@noblewoman"),
             (try_end),
             (try_begin),
-                (troop_get_slot, ":legion", ":troop_no",slot_troop_legion),
+                (troop_get_slot, ":legion", ":troop_no", slot_troop_legion),
                 (ge, ":legion", 1),
                 (try_begin),
                     (eq, ":legion", 13),
@@ -6126,7 +6336,7 @@ scripts_hardcoded = [
                     (troop_get_slot, ":aux_comander", "trp_province_array", ":aux_commander_slot"),
                     (is_between, ":aux_comander", active_npcs_begin, active_npcs_end),
 
-                    (troop_get_slot, ":aux", ":aux_comander",slot_troop_aux),
+                    (troop_get_slot, ":aux", ":aux_comander", slot_troop_aux),
                     (ge, ":aux", 1),
                     (try_begin),
                         (eq, ":aux", "pt_player_aux_inf"),
@@ -6144,13 +6354,13 @@ scripts_hardcoded = [
                 (try_end),
                 (try_begin),
                     (str_is_empty, s29),
-                    (str_store_string, s29, "str_none"),
+                    (str_store_string, s29, "str_dplmc_none"),
                 (try_end),
                 (str_store_string, s53, "@{s53}^{s29}"),
                 (troop_get_slot, reg18, ":troop_no", slot_troop_triumph_points),
                 (str_store_string, s0, "str_lord_info_string_legion"),
             (else_try),
-                (troop_get_slot, ":aux", ":troop_no",slot_troop_aux),
+                (troop_get_slot, ":aux", ":troop_no", slot_troop_aux),
                 (ge, ":aux", 1),
                 (val_sub, ":aux", "pt_cohors_aux"),
                 (store_add, ":slot", slot_aux_legion_begin, ":aux"),
@@ -6217,7 +6427,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when the notes of a center is needed.
 # INPUT: arg1 = center_no, arg2 = note_index
 # OUTPUT: s0 = note
-("game_get_center_note",[
+("game_get_center_note", [
     (store_script_param_1, ":center_no"),
     (store_script_param_2, ":note_index"),
 
@@ -6247,17 +6457,17 @@ scripts_hardcoded = [
     (else_try),
         (eq, ":note_index", 0),
         (eq, ":center_no", "p_royal_tombs"),
-        (str_store_string, s0,"str_note_aigai_tombs"),
+        (str_store_string, s0, "str_note_aigai_tombs"),
         (set_trigger_result, 1),
     (else_try),
         (eq, ":note_index", 0),
         (eq, ":center_no", "p_delphi"),
-        (str_store_string, s0,"str_note_delphi"),
+        (str_store_string, s0, "str_note_delphi"),
         (set_trigger_result, 1),
     (else_try),
         (eq, ":note_index", 0),
         (eq, ":center_no", "p_hanging_gardens"),
-        (str_store_string, s0,"str_note_hanging_gardens"),
+        (str_store_string, s0, "str_note_hanging_gardens"),
         (set_trigger_result, 1),
     (else_try),
         (eq, ":note_index", 0),
@@ -6292,8 +6502,8 @@ scripts_hardcoded = [
             (else_try),
                 (str_store_string, s51, "@{!}{s50}"),
             (try_end),
-                ##diplomacy start+ Show when the city is the home of a lord or is a court
-            (assign, ":bound_center", reg0),#Save reg0 to avoid having it randomly change
+            ##diplomacy start+ Show when the city is the home of a lord or is a court
+            (assign, ":bound_center", reg0), #Save reg0 to avoid having it randomly change
             (try_begin),
                 (eq, "$g_player_court", ":center_no"),
                 (store_and, reg1, "$players_kingdom_name_set", rename_center), #SB : specify capitals
@@ -6312,12 +6522,12 @@ scripts_hardcoded = [
                     (call_script, "script_dplmc_store_troop_is_female", ":lord_troop"),
                     (str_store_string, s2, "@{s51} belongs to {s1} of {s2}, and is where {reg0?she:he} makes {reg0?her:his} home.^"),
                 (try_end),
-            (else_try),#Fall through to normal behavior
+            (else_try), #Fall through to normal behavior
                 ##diplomacy end+
                 (str_store_string, s2, "@{s51} belongs to {s1} of {s2}.^"),
                 ##diplomacy start+
             (try_end),
-            (assign, reg0, ":bound_center"),#Revert reg0 to avoid having it randomly change
+            (assign, reg0, ":bound_center"), #Revert reg0 to avoid having it randomly change
             ##diplomacy end+
         (else_try),
             (str_clear, s2),
@@ -6403,10 +6613,10 @@ scripts_hardcoded = [
         (str_store_string, s2, "@{s2}^Its wealth is: {reg1}", 0),
 
         (try_begin),
-            (is_between, ":center_no", centers_begin, centers_end),#not for minor towns
+            (is_between, ":center_no", centers_begin, centers_end), #not for minor towns
             (str_store_string, s2, "@{s2}^^The following buildings have been constructed:"),
             (try_for_range, ":buildings", village_improvements_begin, slot_center_has_forum),
-                (party_slot_ge, ":center_no",":buildings", 1),
+                (party_slot_ge, ":center_no", ":buildings", 1),
                 (call_script, "script_get_improvement_details", ":buildings", ":center_no"),
                 (str_store_string, s2, "@{s2} {s0},"),
             (try_end),
@@ -6425,7 +6635,7 @@ scripts_hardcoded = [
             (try_end),
         (try_end),
 
-        (try_begin),#not for minor towns
+        (try_begin), #not for minor towns
             (is_between, ":center_no", centers_begin, centers_end),
             (party_get_slot, ":province", ":center_no", slot_center_province),
             (val_add, ":province", "str_province_begin"),
@@ -6443,7 +6653,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when the notes of a faction is needed.
 # INPUT: arg1 = faction_no, arg2 = note_index
 # OUTPUT: s0 = note
-("game_get_faction_note",[
+("game_get_faction_note", [
     (store_script_param_1, ":faction_no"),
     (store_script_param_2, ":note_index"),
     (set_trigger_result, 0),
@@ -6496,7 +6706,7 @@ scripts_hardcoded = [
             (str_store_string, s32, "@noone"),
 
             #faction members
-            (try_for_range_backwards, ":loop_var", "trp_kingdom_heroes_including_player_begin", heroes_end),#<- changed active_npcs_end to heroes_end
+            (try_for_range_backwards, ":loop_var", "trp_kingdom_heroes_including_player_begin", heroes_end), #<- changed active_npcs_end to heroes_end
                 (assign, ":cur_troop", ":loop_var"),
                 (try_begin),
                     (eq, ":loop_var", "trp_kingdom_heroes_including_player_begin"),
@@ -6628,7 +6838,7 @@ scripts_hardcoded = [
                         (else_try),
                             (eq, ":war_cause", logent_faction_declares_war_to_regain_territory),
                             (str_store_string, s21, "str_s21_the_s8_declared_war_to_regain_lost_territory"),
-                        ##diplomacy begin
+                            ##diplomacy begin
                         (else_try),
                             (eq, ":war_cause", logent_faction_declares_war_to_fulfil_pact),
                             (str_store_string, s21, "str_dplmc_s21_the_s8_declared_war_to_fulfil_pact"),
@@ -6638,7 +6848,7 @@ scripts_hardcoded = [
                         (else_try),
                             (eq, ":war_cause", logent_faction_declares_war_to_declare_independence),
                             (str_store_string, s21, "str_dplmc_s21_the_s8_declared_war_to_declare_independence"),
-                        ##diplomacy end
+                            ##diplomacy end
                         (else_try),
                             (eq, ":war_cause", logent_player_faction_declares_war),
                             (neq, ":attacker", "fac_player_supporters_faction"),
@@ -6788,6 +6998,7 @@ scripts_hardcoded = [
         (try_end),
     (else_try),
         (is_between, ":faction_no", minor_kingdoms_begin, minor_kingdoms_end),
+
         (eq, ":note_index", 0),
 
         (faction_get_slot, ":lord", ":faction_no", slot_faction_leader),
@@ -6801,9 +7012,49 @@ scripts_hardcoded = [
         (str_store_string, s0, "@The {s48} are ruled by {s49}^^Your relation with them: {reg33}^", 0),
 
         (store_sub, ":string", ":faction_no", minor_kingdoms_begin),
-        (val_add, ":string", "str_minor_faction_description_garamantes"),
+        (val_add, ":string", "str_minor_faction_description_nasamones"),
         (str_store_string, s48, ":string"),
-        (str_store_string, s0, "@{s0}^{s48}"),
+        (str_store_string, s0, "@{s0}^{s48}^^Foreign relations:"),
+
+        (str_clear, s48),
+        (try_for_range, ":cur_faction", kingdoms_begin, kingdoms_end),
+            (faction_slot_eq, ":cur_faction", slot_faction_state, sfs_active),
+
+            (store_relation, reg33, ":cur_faction", ":faction_no"),
+            (str_store_faction_name_link, s49, ":cur_faction"),
+
+            (str_clear, s48),
+            (try_begin),
+                (eq, ":cur_faction", "fac_player_supporters_faction"),
+                (faction_slot_eq, ":faction_no", slot_faction_player_tributary, 1),
+                (try_begin),
+                    (neg|faction_slot_eq, ":cur_faction", slot_faction_leader, "trp_player"),
+                    (str_store_string, s49, "str_you"),
+                (try_end),
+                (str_store_string, s48, "@They are tributary of {s49}."),
+            (else_try),
+                (eq, ":cur_faction", "fac_player_supporters_faction"),
+                (lt, reg33, 0),
+                (str_store_string, s48, "@They are hostile towards you."),
+            (else_try),
+                (eq, ":cur_faction", "fac_player_supporters_faction"),
+                (gt, reg33, 0),
+                (str_store_string, s48, "@They are friendly towards you."),
+            (else_try),
+                (lt, reg33, 0),
+                (str_store_string, s48, "@{s49} is hostile towards them."),
+            (else_try),
+                (gt, reg33, 0),
+                (str_store_string, s48, "@{s49} is friendly towards them."),
+            (try_end),
+
+            (try_begin),
+                (neg|str_is_empty, s48),
+                (str_store_string, s0, "@{s0}^^{s48}"),
+            (try_end),
+
+        (try_end),
+
         (set_trigger_result, 1),
     (else_try),
         (this_or_next|eq, ":note_index", 0),
@@ -6817,7 +7068,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when the notes of a quest is needed.
 # INPUT: arg1 = quest_no, arg2 = note_index
 # OUTPUT: s0 = note
-("game_get_quest_note",[
+("game_get_quest_note", [
     (store_script_param, ":quest", 1),
     (store_script_param, ":note_index", 2),
     (try_begin),
@@ -6860,7 +7111,7 @@ scripts_hardcoded = [
                 (str_store_party_name_link, s1, ":next_target"),
                 (str_store_string, s0, "@{s0}^^Now, inspired by his victory, Nero wishes to see {s1}. You have {reg5} {reg5?day:days} ({reg7} {reg6?hour:hours}) to reach the target location."),
             (else_try),
-                (quest_slot_eq, "qst_nero_greece_tour", slot_quest_current_state, 9),
+                (quest_slot_eq, "qst_nero_greece_tour", slot_quest_current_state, 11),
                 (quest_get_slot, ":next_target", "qst_nero_greece_tour", slot_quest_target_center),
                 (str_store_party_name_link, s1, ":next_target"),
                 (str_store_string, s0, "@{s0}^^The journey continues to {s1}. You have {reg5} {reg5?day:days} ({reg7} {reg6?hour:hours}) to reach the target location."),
@@ -7002,7 +7253,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when the notes of a info_page is needed.
 # INPUT: arg1 = info_page_no, arg2 = note_index
 # OUTPUT: s0 = note
-("game_get_info_page_note",[
+("game_get_info_page_note", [
     (store_script_param_1, ":info_page_no"),
     (store_script_param_2, ":note_index"),
     #(display_message, "@game_get_info_page_note triggered"),
@@ -7057,7 +7308,7 @@ scripts_hardcoded = [
         ),
         (try_for_range, ":province", p_hisp_tarraco, p_provinces_end),
             (assign, ":count", 0),
-            (str_store_string, s9, "str_none"),
+            (str_store_string, s9, "str_dplmc_none"),
             (try_for_range, ":walled_center", walled_centers_begin, walled_centers_end),
                 (party_slot_eq, ":walled_center", slot_center_province, ":province"),
                 (str_store_party_name_link, s10, ":walled_center"),
@@ -7094,7 +7345,7 @@ scripts_hardcoded = [
                     (ge, ":num_recruitable_cohorts", 1),
                     (str_store_string, s2, "@{s2}, {s1}"),
                 (else_try),
-                    (str_store_string, s2, "@{s1}"),
+                    (str_store_string, s2, "str_s1"),
                 (try_end),
                 (val_add, ":num_recruitable_cohorts", 1),
             (try_end),
@@ -7105,7 +7356,7 @@ scripts_hardcoded = [
                     (ge, ":num_recruitable_cohorts", 1),
                     (str_store_string, s2, "@{s2}, {s1}"),
                 (else_try),
-                    (str_store_string, s2, "@{s1}"),
+                    (str_store_string, s2, "str_s1"),
                 (try_end),
                 (val_add, ":num_recruitable_cohorts", 1),
             (try_end),
@@ -7210,7 +7461,7 @@ scripts_hardcoded = [
                     (troop_get_slot, ":aux_comander", "trp_province_array", ":aux_commander_slot"),
                     (is_between, ":aux_comander", active_npcs_begin, active_npcs_end),
 
-                    (troop_get_slot, ":aux", ":aux_comander",slot_troop_aux),
+                    (troop_get_slot, ":aux", ":aux_comander", slot_troop_aux),
                     (ge, ":aux", 1),
                     (try_begin),
                         (eq, ":aux", "pt_player_aux_inf"),
@@ -7242,13 +7493,13 @@ scripts_hardcoded = [
 # This script is called from the game engine when a name for the scene is needed.
 # INPUT: arg1 = scene_no
 # OUTPUT: s0 = name
-("game_get_scene_name",[]),
+("game_get_scene_name", []),
 
 #script_game_get_mission_template_name
 # This script is called from the game engine when a name for the mission template is needed.
 # INPUT: arg1 = mission_template_no
 # OUTPUT: s0 = name
-("game_get_mission_template_name",[]),
+("game_get_mission_template_name", []),
 
 #script_game_receive_url_response
 #response format should be like this:
@@ -7258,42 +7509,44 @@ scripts_hardcoded = [
 # INPUT: arg1 = num_integers, arg2 = num_strings
 # reg0, reg1, reg2, ... up to 128 registers contain the integer values
 # s0, s1, s2, ... up to 128 strings contain the string values
-("game_receive_url_response",[]),
+("game_receive_url_response", []),
 
-("game_get_cheat_mode",[
+("game_get_cheat_mode", [
     (assign, reg0, "$cheat_mode"),
 ]),
 
 #script_game_receive_network_message
 # This script is called from the game engine when a new network message is received.
 # INPUT: arg1 = player_no, arg2 = event_type, arg3 = value, arg4 = value_2, arg5 = value_3, arg6 = value_4
-("game_receive_network_message",[]),
+("game_receive_network_message", []),
 
-("game_get_multiplayer_server_option_for_mission_template",[]),
+("game_get_multiplayer_server_option_for_mission_template", []),
 
 # script_game_multiplayer_server_option_for_mission_template_to_string
 # Input: arg1 = mission_template_id, arg2 = option_index, arg3 = option_value
 # Output: s0 = option_text
-("game_multiplayer_server_option_for_mission_template_to_string",[]),
+("game_multiplayer_server_option_for_mission_template_to_string", []),
+
 # script_game_multiplayer_event_duel_offered
 # Input: arg1 = agent_no
 # Output: none
-("game_multiplayer_event_duel_offered",[]),
+("game_multiplayer_event_duel_offered", []),
+
 # script_game_get_multiplayer_game_type_enum
 # Input: none
 # Output: reg0:first type, reg1:type count
-("game_get_multiplayer_game_type_enum",[]),
+("game_get_multiplayer_game_type_enum", []),
 
 # script_game_multiplayer_get_game_type_mission_template
 # Input: arg1 = game_type
 # Output: mission_template
-("game_multiplayer_get_game_type_mission_template",[]),
+("game_multiplayer_get_game_type_mission_template", []),
 
 #script_game_get_party_prisoner_limit:
 # This script is called from the game engine when the prisoner limit is needed for a party.
 # INPUT: arg1 = party_no
 # OUTPUT: reg0 = prisoner_limit
-("game_get_party_prisoner_limit",[
+("game_get_party_prisoner_limit", [
     (store_script_param_1, ":party_id"),
     (assign, ":troop_no", "trp_player"),
 
@@ -7380,7 +7633,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when an item's properties are displayed.
 # INPUT: arg1 = item_no, arg2 = extra_text_id (this can be between 0-7 (7 included)), arg3 = item_modifier
 # OUTPUT: result_string = item extra text, trigger_result = text color (0 for default)
-("game_get_item_extra_text",[
+("game_get_item_extra_text", [
     (store_script_param, ":item_no", 1),
     (store_script_param, ":extra_text_id", 2),
     (store_script_param, ":item_modifier", 3),
@@ -7522,9 +7775,9 @@ scripts_hardcoded = [
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string,
-            "@Art of poop, by Poopienus, is a humorous collection of jokes and witty observations,^"
-            +" all centered around the universal yet comical theme of toilet humor. Playfully irreverent,^"
-            +" this lighthearted book turns everyday toilet experiences into laugh-out-loud moments."),
+                "@Art of poop, by Poopienus, is a humorous collection of jokes and witty observations,^"
+                +" all centered around the universal yet comical theme of toilet humor. Playfully irreverent,^"
+                +" this lighthearted book turns everyday toilet experiences into laugh-out-loud moments."),
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
@@ -7687,42 +7940,42 @@ scripts_hardcoded = [
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-        (eq, ":item_no",  "itm_holy_lance"),
+        (eq, ":item_no", "itm_holy_lance"),
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string, "@Longinus pierced Christ's side with this lance."),
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-        (eq, ":item_no",  "itm_aslans_fur"),
+        (eq, ":item_no", "itm_aslans_fur"),
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string, "@Fur of the mighty lion Aslan."),
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-        (eq, ":item_no",  "itm_cupid_arrow"),
+        (eq, ":item_no", "itm_cupid_arrow"),
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string, "@Someone stung will fall in love with the first person they see."),
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-        (eq, ":item_no",  "itm_alexanders_helm"),
+        (eq, ":item_no", "itm_alexanders_helm"),
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string, "@The helm of Megas Alexandros. (+1 to leadership)"),
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-        (eq, ":item_no",  "itm_sling_david"),
+        (eq, ":item_no", "itm_sling_david"),
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string, "@The sling with which David killed Goliat."),
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-        (eq, ":item_no",  "itm_jupiters_throwing_spear"),
+        (eq, ":item_no", "itm_jupiters_throwing_spear"),
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string, "@This throwing spear surrounds a powerful aura.^According to legend, Rhodogune used this spear to crush a revolt in Media.^Braided hair is tied just below the head."),
@@ -7736,21 +7989,21 @@ scripts_hardcoded = [
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-        (eq, ":item_no",  "itm_linothorax_alexander"),
+        (eq, ":item_no", "itm_linothorax_alexander"),
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string, "@The armor of Megas Alexandros. (+1 to leadership)"),
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-        (eq, ":item_no",  "itm_gallic_spear_4"),
+        (eq, ":item_no", "itm_gallic_spear_4"),
         (try_begin),
             (eq, ":extra_text_id", 0),
             (set_result_string, "@The magical silver spear of Olyndicus, sent by the gods from the sky."),
             (set_trigger_result, 0xFFEEDD),
         (try_end),
     (else_try),
-      # sb : debug
+        # sb : debug
         (try_begin),
             (ge, "$cheat_mode", 1),
             (eq, ":extra_text_id", 4),
@@ -7773,7 +8026,7 @@ scripts_hardcoded = [
             (try_begin), #doesn't need it, Native item type already shows
                 # (eq, ":meta_type", dplmc_itp_morningstar),
                 # (assign, ":string", "str_dplmc_hero_wpn_slot_two_handed_one_handed"),
-            # (else_try),
+                # (else_try),
                 (eq, ":meta_type", dplmc_itp_lance),
                 (assign, ":string", "str_dplmc_hero_wpn_slot_lance"),
             (else_try),
@@ -7794,15 +8047,15 @@ scripts_hardcoded = [
 # This script is called from the game engine when the player reaches the shore with a ship.
 # INPUT: pos0 = disembark position
 # OUTPUT: none
-("game_on_disembark",[
-   #(jump_to_menu, "mnu_disembark"),
+("game_on_disembark", [
+    #(jump_to_menu, "mnu_disembark"),
 ]),
 
 #script_game_context_menu_get_buttons:
 # This script is called from the game engine when the player clicks the right mouse button over a party on the map.
 # INPUT: arg1 = party_no
 # OUTPUT: none, fills the menu buttons
-("game_context_menu_get_buttons",[
+("game_context_menu_get_buttons", [
     (store_script_param, ":party_no", 1),
     (try_begin),
         (eq, ":party_no", "p_main_party"),
@@ -7915,13 +8168,13 @@ scripts_hardcoded = [
             (party_is_active, ":other_party"),
             (context_menu_add_item, "@Win Battle", cmenu_winbattle),
             (context_menu_add_item, "@Lose Battle", cmenu_losebattle),
-        # (else_try),
+            # (else_try),
             # (context_menu_add_item, "@Wound All", cmenu_wound),
             # (context_menu_add_item, "@Heal All", cmenu_heal),
         (try_end),
         # (try_begin),
-          # (is_between, ":party_no", centers_begin, centers_end),
-          # (context_menu_add_item, "@Spawn Bandits", cmenu_spawnbandit),
+        # (is_between, ":party_no", centers_begin, centers_end),
+        # (context_menu_add_item, "@Spawn Bandits", cmenu_spawnbandit),
         # (try_end),
     (try_end),
 ]),
@@ -7930,7 +8183,7 @@ scripts_hardcoded = [
 # This script is called from the game engine when the player clicks on a button at the right mouse menu.
 # INPUT: arg1 = party_no, arg2 = button_value
 # OUTPUT: none
-("game_event_context_menu_button_clicked",[
+("game_event_context_menu_button_clicked", [
     (store_script_param, ":party_no", 1),
     (store_script_param, ":button_value", 2),
     (try_begin),
@@ -8003,8 +8256,8 @@ scripts_hardcoded = [
     (else_try),
         (eq, ":button_value", cmenu_landing_point),
         (try_begin),
-            (assign, ":block", walled_centers_end),
-            (try_for_range, ":curr_town", walled_centers_begin, ":block"),#avoid landing points next to ports
+            (assign, ":block", centers_end),
+            (try_for_range, ":curr_town", centers_begin, ":block"), #avoid landing points next to ports (includes village ports)
                 (party_slot_eq, ":curr_town", slot_town_port, 1),
                 (store_distance_to_party_from_party, ":dist", "p_temp_party", ":curr_town"),
                 (lt, ":dist", 7),
@@ -8022,8 +8275,8 @@ scripts_hardcoded = [
         (eq, ":button_value", cmenu_party_stance),
         (val_add, "$g_stance", 1),
         (try_begin),
-          (ge, "$g_stance", 3),
-          (assign, "$g_stance", 0),
+            (ge, "$g_stance", 3),
+            (assign, "$g_stance", 0),
         (try_end),
         (call_script, "script_game_get_party_speed_multiplier", "p_main_party"),
         (store_add, ":string", "str_party_stance_default", "$g_stance"),
@@ -8036,18 +8289,18 @@ scripts_hardcoded = [
 # This script is called from the game engine when a skill's modifiers are needed
 # INPUT: arg1 = troop_no, arg2 = skill_no
 # OUTPUT: trigger_result = modifier_value
-("game_get_skill_modifier_for_troop",[
+("game_get_skill_modifier_for_troop", [
     (store_script_param, ":troop_no", 1),
     (store_script_param, ":skill_no", 2),
     (assign, ":modifier_value", 0),
-    (troop_get_inventory_slot,":cur_armor",":troop_no",ek_body),
-    (troop_get_inventory_slot,":cur_helmet",":troop_no",ek_head),
+    (troop_get_inventory_slot, ":cur_armor", ":troop_no", ek_body),
+    (troop_get_inventory_slot, ":cur_helmet", ":troop_no", ek_head),
 
     #VC-2404 (Use second outfit in second outfit situations)
     (try_begin),
         (eq, ":troop_no", "trp_player"),
-        (is_between, "$g_encountered_party",  centers_begin, centers_end),
-        (party_get_battle_opponent,":opponent","p_main_party"),
+        (is_between, "$g_encountered_party", centers_begin, centers_end),
+        (party_get_battle_opponent, ":opponent", "p_main_party"),
         (lt, ":opponent", 0), #party is not itself involved in a battle
         (call_script, "script_cf_player_use_second_outfit"),
         (troop_get_inventory_slot, ":cur_armor", "trp_pseudo_troop_end", ek_body),
@@ -8055,13 +8308,13 @@ scripts_hardcoded = [
     (try_end),
 
     (try_begin),
-       (this_or_next|eq, ":cur_helmet", "itm_crown_shah"),
-       (this_or_next|eq, ":cur_helmet", "itm_laurel_gold"),
-       (this_or_next|eq, ":cur_helmet", "itm_pharaoh_crown"),
-       (eq, ":cur_helmet", "itm_laurel_silver"),
-       (this_or_next|eq, ":skill_no", "skl_leadership"),
-       (eq, ":skill_no", "skl_persuasion"),
-       (val_add, ":modifier_value", 1),
+        (this_or_next|eq, ":cur_helmet", "itm_crown_shah"),
+        (this_or_next|eq, ":cur_helmet", "itm_laurel_gold"),
+        (this_or_next|eq, ":cur_helmet", "itm_pharaoh_crown"),
+        (eq, ":cur_helmet", "itm_laurel_silver"),
+        (this_or_next|eq, ":skill_no", "skl_leadership"),
+        (eq, ":skill_no", "skl_persuasion"),
+        (val_add, ":modifier_value", 1),
     (try_end),
 
     (try_begin),
@@ -8172,7 +8425,7 @@ scripts_hardcoded = [
                 (assign, ":size_threshold", 0),
             (try_end),
             (assign, ":total_valor", 0),
-            (party_get_num_companion_stacks, ":num_of_stacks", ":party"),##now p_follower_party
+            (party_get_num_companion_stacks, ":num_of_stacks", ":party"), ##now p_follower_party
 
             (try_for_range, ":i", 0, ":num_of_stacks"),
                 (party_stack_get_troop_id, ":stack_troop", ":party", ":i"),
@@ -8189,10 +8442,10 @@ scripts_hardcoded = [
                 (val_max, ":total_valor", -2),
                 (val_add, ":modifier_value", ":total_valor"),
             (try_end),
-          # (assign, reg1, ":modifier_value"),
-          # (assign, reg2, ":total_valor"),
-          # (assign, reg3, ":size_threshold"),
-          # (display_message, "@modifier: {reg1}, total_valor: {reg2} threshold: {reg3}"),
+            # (assign, reg1, ":modifier_value"),
+            # (assign, reg2, ":total_valor"),
+            # (assign, reg3, ":size_threshold"),
+            # (display_message, "@modifier: {reg1}, total_valor: {reg2} threshold: {reg3}"),
         (else_try),
             (eq, ":skill_no", "skl_leadership"),
             (assign, ":total_valor", 0),
@@ -8220,7 +8473,7 @@ scripts_hardcoded = [
             (eq, ":party", "p_main_party"),
 
             (assign, ":total_valor", 0),
-            (party_get_num_companion_stacks, ":num_of_stacks", "p_follower_party"),##now p_follower_party
+            (party_get_num_companion_stacks, ":num_of_stacks", "p_follower_party"), ##now p_follower_party
 
             (try_for_range, ":i", 0, ":num_of_stacks"),
                 (party_stack_get_troop_id, ":stack_troop", "p_follower_party", ":i"),
@@ -8247,7 +8500,7 @@ scripts_hardcoded = [
             (eq, ":party", "p_main_party"),
 
             (assign, ":total_valor", 0),
-            (party_get_num_companion_stacks, ":num_of_stacks", "p_follower_party"),##now p_follower_party
+            (party_get_num_companion_stacks, ":num_of_stacks", "p_follower_party"), ##now p_follower_party
 
             (try_for_range, ":i", 0, ":num_of_stacks"),
                 (party_stack_get_troop_id, ":stack_troop", "p_follower_party", ":i"),
@@ -8280,12 +8533,12 @@ scripts_hardcoded = [
 # This script is called from the game engine when a party is inside the range of another party
 # INPUT: arg1 = party_no_seer, arg2 = party_no_seen
 # OUTPUT: trigger_result = true or false (1 = true, 0 = false)
-("game_check_party_sees_party",[
-	(store_script_param_1, ":party_no_seer"),
-	(store_script_param_2, ":party_no_seen"),
+("game_check_party_sees_party", [
+    (store_script_param_1, ":party_no_seer"),
+    (store_script_param_2, ":party_no_seen"),
 
-	(assign, ":trigger_result", 1),
-	(assign, ":save_reg0", reg0),
+    (assign, ":trigger_result", 1),
+    (assign, ":save_reg0", reg0),
 
     #bandits wont attack a raiding player from now on
     (try_begin),
@@ -8293,28 +8546,28 @@ scripts_hardcoded = [
         (eq, ":party_no_seen", "p_main_party"),
         (neg|party_slot_eq, ":party_no_seer", slot_party_type, spt_kingdom_hero_party),
         (neg|party_slot_eq, ":party_no_seer", slot_party_type, spt_patrol),
-        (assign, ":trigger_result",0),
+        (assign, ":trigger_result", 0),
     (try_end),
 
     (try_begin),
-		#Only apply this when the "seer" is a kingdom hero party
-		(party_slot_eq, ":party_no_seer", slot_party_type, spt_kingdom_hero_party),
+        #Only apply this when the "seer" is a kingdom hero party
+        (party_slot_eq, ":party_no_seer", slot_party_type, spt_kingdom_hero_party),
 
-		#Only needed if the seen party is of a hostile faction
-		(call_script, "script_get_relation_between_parties", ":party_no_seer", ":party_no_seen"),
-		(lt, reg0, 0),
+        #Only needed if the seen party is of a hostile faction
+        (call_script, "script_get_relation_between_parties", ":party_no_seer", ":party_no_seen"),
+        (lt, reg0, 0),
 
-		#Only apply this when the seen party is a merchant caravan or villagers
+        #Only apply this when the seen party is a merchant caravan or villagers
         (party_get_num_companion_stacks, ":num_stacks", ":party_no_seer"),
         (ge, ":num_stacks", 1),
         (party_stack_get_troop_id, ":leader", ":party_no_seer", 0),
         (ge, ":leader", 1),
         (troop_is_hero, ":leader"),
-		(party_get_template_id, ":template", ":party_no_seen"),
+        (party_get_template_id, ":template", ":party_no_seen"),
         (try_begin),
             (this_or_next|party_slot_eq, ":party_no_seen", slot_party_type, spt_kingdom_caravan),
-            (this_or_next|party_slot_eq,":party_no_seen", slot_party_type, dplmc_spt_gift_caravan),#custom diplomacy caravan
-            (this_or_next|eq,":template", "pt_refugees"),
+            (this_or_next|party_slot_eq, ":party_no_seen", slot_party_type, dplmc_spt_gift_caravan), #custom diplomacy caravan
+            (this_or_next|eq, ":template", "pt_refugees"),
             (party_slot_eq, ":party_no_seen", slot_party_type, spt_village_farmer),
             #Never apply this when the seen party is engaging in hostile actions
             (party_get_battle_opponent, reg0, ":party_no_seen"),
@@ -8330,7 +8583,7 @@ scripts_hardcoded = [
 
             (assign, ":trigger_result", 0),
         (else_try),
-        # do not attack
+            # do not attack
             (this_or_next|party_slot_eq, ":party_no_seer", slot_party_ai_state, spai_besieging_center),
             (this_or_next|party_slot_eq, ":party_no_seer", slot_party_ai_state, spai_engaging_army),
             (this_or_next|party_slot_eq, ":party_no_seer", slot_party_ai_state, spai_accompanying_army),
@@ -8343,27 +8596,28 @@ scripts_hardcoded = [
 
             (assign, ":trigger_result", 0),
         (try_end),
-	(try_end),
-	(assign, reg0, ":save_reg0"),
-	(set_trigger_result, ":trigger_result"),
+    (try_end),
+    (assign, reg0, ":save_reg0"),
+    (set_trigger_result, ":trigger_result"),
 ]),
+
 ##diplomacy end+
 
 #script_game_get_party_speed_multiplier
 # This script is called from the game engine when a skill's modifiers are needed
 # INPUT: arg1 = party_no
 # OUTPUT: trigger_result = multiplier (scaled by 100, meaning that giving 100 as the trigger result does not change the party speed)
-("game_get_party_speed_multiplier",[
+("game_get_party_speed_multiplier", [
     (store_script_param_1, ":party_no"),
 
     (party_get_current_terrain, ":cur_terrain", ":party_no"), ##set variables
-    (assign,":speed_multiplier",speed_modifier_campaign),     ##set variables
-    (try_begin),##start with player
-        (eq, ":party_no", "p_main_party"),# player
+    (assign, ":speed_multiplier", speed_modifier_campaign), ##set variables
+    (try_begin), ##start with player
+        (eq, ":party_no", "p_main_party"), # player
         (try_begin), #on water
-            (this_or_next|eq,":cur_terrain",rt_bridge),
-            (this_or_next|eq,":cur_terrain",rt_water),
-            (eq,":cur_terrain",rt_river),
+            (this_or_next|eq, ":cur_terrain", rt_bridge),
+            (this_or_next|eq, ":cur_terrain", rt_water),
+            (eq, ":cur_terrain", rt_river),
             (try_begin), #but no ship
                 (party_slot_eq, ":party_no", slot_party_on_water, 0),
                 (display_message, "@Player on water without ship", message_alert),
@@ -8382,7 +8636,7 @@ scripts_hardcoded = [
                 (try_begin),
                     # (eq, "$wind_power", 0),
                     # (val_sub, ":speed_multiplier", 1),
-                # (else_try),
+                    # (else_try),
                     (eq, "$wind_power", 1),
                     (val_add, ":speed_multiplier", 20),
                 (else_try),
@@ -8411,19 +8665,19 @@ scripts_hardcoded = [
 
                     (val_mul, ":num_sailors", 80),
                     (store_div, ":troop_speed_percent", ":num_sailors", ":party_size"),
-                    (val_min, ":troop_speed_percent", 40),	# troop speed bonus limit cap of 40% VC-2124
-                    (assign, reg6, ":troop_speed_percent"),					#for presentation
+                    (val_min, ":troop_speed_percent", 40), # troop speed bonus limit cap of 40% VC-2124
+                    (assign, reg6, ":troop_speed_percent"), #for presentation
                     (store_mul, ":troop_speed_bonus", ":troop_speed_percent", ":speed_multiplier"),
                     (val_div, ":troop_speed_bonus", 100),
                 (try_end),
                 (val_add, ":speed_multiplier", ":troop_speed_bonus"),
             (try_end),
         (else_try), #on land
-            (try_begin),##normal
+            (try_begin), ##normal
                 (party_slot_eq, ":party_no", slot_party_on_water, 0),
                 (party_get_skill_level, ":speed_multiplier_additio", ":party_no", skl_pathfinding), #skills is important now
-                (val_mul,":speed_multiplier_additio",2),
-                (val_add,":speed_multiplier",":speed_multiplier_additio"),
+                (val_mul, ":speed_multiplier_additio", 2),
+                (val_add, ":speed_multiplier", ":speed_multiplier_additio"),
             (else_try),
                 #with ship
                 (party_slot_eq, ":party_no", slot_party_on_water, 1),
@@ -8432,7 +8686,7 @@ scripts_hardcoded = [
                 (call_script, "script_get_next_water_position", 1, ":party_no"),
                 (party_set_position, "p_main_party", pos2),
                 (rest_for_hours, 0, 0, 0),
-            #  (display_message, "@Relocated player: reason: on land but with ship"),
+                #  (display_message, "@Relocated player: reason: on land but with ship"),
             (try_end),
             #stance
             (try_begin),
@@ -8451,7 +8705,7 @@ scripts_hardcoded = [
             (try_end),
         (try_end),
     (else_try), ##now AI
-        (try_begin),    #AI on water
+        (try_begin), #AI on water
             # (eq,":cur_terrain",rt_river),
             # (call_script, "script_get_next_land_position", 2),
             # (party_set_position, ":party_no", pos2),
@@ -8459,22 +8713,22 @@ scripts_hardcoded = [
             # (call_script, "script_get_closest_center", ":party_no"),
             # (str_store_party_name, s23, reg0),
             # (display_message, "@Relocated {s22} near {s23}, it was on a river!"),
-        # (else_try),
-            (this_or_next|eq,":cur_terrain",rt_bridge),
-            (this_or_next|eq,":cur_terrain",rt_river),
-            (eq,":cur_terrain",rt_water),		# maybe remove line later...
+            # (else_try),
+            (this_or_next|eq, ":cur_terrain", rt_bridge),
+            (this_or_next|eq, ":cur_terrain", rt_river),
+            (eq, ":cur_terrain", rt_water), # maybe remove line later...
 
             (try_begin),
-                (party_slot_eq, ":party_no", slot_party_on_water, 0),	#PARTY IS SWITCHING FROM LAND TO WATER
+                (party_slot_eq, ":party_no", slot_party_on_water, 0), #PARTY IS SWITCHING FROM LAND TO WATER
                 (party_set_slot, ":party_no", slot_party_on_water, 1),
                 (party_set_flags, ":party_no", pf_is_ship, 1),
-                (try_begin),	#free player if he is captive
+                (try_begin), #free player if he is captive
                     (eq, "$g_player_is_captive", 1),
-                    (eq, "$travel_town", 0),	#VC-2283
+                    (eq, "$travel_town", 0), #VC-2283
                     (eq, ":party_no", "$capturer_party"),
-                    (jump_to_menu,"mnu_captivity_end_wilderness_escape"),
+                    (jump_to_menu, "mnu_captivity_end_wilderness_escape"),
                 (try_end),
-                (call_script, "script_update_party_icon", ":party_no"),#update icon
+                (call_script, "script_update_party_icon", ":party_no"), #update icon
             (try_end),
             ##if party is on water speed is determnied by wind
             (try_begin),
@@ -8483,7 +8737,7 @@ scripts_hardcoded = [
                 (try_begin),
                     # (eq, "$wind_power", 0),
                     # (val_sub, ":speed_multiplier", 1),
-                # (else_try),
+                    # (else_try),
                     (eq, "$wind_power", 1),
                     (val_add, ":speed_multiplier", 20),
                 (else_try),
@@ -8503,8 +8757,8 @@ scripts_hardcoded = [
 
                     (val_mul, ":num_sailors", 80),
                     (store_div, ":troop_speed_percent", ":num_sailors", ":party_size"),
-                    (val_min, ":troop_speed_percent", 40),	# troop speed bonus limit cap of 40% VC-2124
-                    (assign, reg6, ":troop_speed_percent"),					#for presentation
+                    (val_min, ":troop_speed_percent", 40), # troop speed bonus limit cap of 40% VC-2124
+                    (assign, reg6, ":troop_speed_percent"), #for presentation
                     (store_mul, ":troop_speed_bonus", ":troop_speed_percent", ":speed_multiplier"),
                     (val_div, ":troop_speed_bonus", 100),
                 (try_end),
@@ -8526,30 +8780,30 @@ scripts_hardcoded = [
         (else_try), #on land
 
             (try_begin),
-                (party_slot_eq, ":party_no", slot_party_on_water, 1),	#PARTY IS SWITCHING FROM WATER TO LAND
+                (party_slot_eq, ":party_no", slot_party_on_water, 1), #PARTY IS SWITCHING FROM WATER TO LAND
                 (party_set_slot, ":party_no", slot_party_on_water, 0),
-                (party_set_flags, ":party_no", pf_is_ship, 0),#I think this should still be necessary
-                (call_script, "script_update_party_icon", ":party_no"),#update icon
+                (party_set_flags, ":party_no", pf_is_ship, 0), #I think this should still be necessary
+                (call_script, "script_update_party_icon", ":party_no"), #update icon
             (try_end),
             # AI
             (try_begin), #lords
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1),##not on water
+                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
                 (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
                 (party_get_skill_level, ":speed_multiplier_additio", ":party_no", skl_pathfinding), #skills is important now
-                (val_mul,":speed_multiplier_additio",2),
-                (val_add,":speed_multiplier",":speed_multiplier_additio"),
+                (val_mul, ":speed_multiplier_additio", 2),
+                (val_add, ":speed_multiplier", ":speed_multiplier_additio"),
             (else_try),
-                (party_get_template_id,":party_template",":party_no"),#get variables
-                (eq,":party_template","pt_kingdom_caravan_party"),
-                (val_sub,":speed_multiplier", 5),
+                (party_get_template_id, ":party_template", ":party_no"), #get variables
+                (eq, ":party_template", "pt_kingdom_caravan_party"),
+                (val_sub, ":speed_multiplier", 5),
             (else_try),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1),##not on water
-                (eq,":party_template","pt_messenger_party"),
-                (val_add,":speed_multiplier", 40),
-            (else_try),#to make this quest easier
-                (eq,":party_template","pt_spy"),
-                (val_mul,":speed_multiplier", 2),
-                (val_div,":speed_multiplier", 5),
+                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
+                (eq, ":party_template", "pt_messenger_party"),
+                (val_add, ":speed_multiplier", 40),
+            (else_try), #to make this quest easier
+                (eq, ":party_template", "pt_spy"),
+                (val_mul, ":speed_multiplier", 2),
+                (val_div, ":speed_multiplier", 5),
             (else_try),
                 (this_or_next|eq, ":party_template", "pt_hord_siraken"),
                 (eq, ":party_template", "pt_hord_roxolanen"),
@@ -8561,33 +8815,33 @@ scripts_hardcoded = [
                     (assign, ":speed_multiplier", 50),
                 (try_end),
             (else_try),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1),##not on water
-                (eq, ":party_template", "pt_routed_warriors"),#smal bonus for
-                (val_add,":speed_multiplier", 10),
+                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
+                (eq, ":party_template", "pt_routed_warriors"), #smal bonus for
+                (val_add, ":speed_multiplier", 10),
             (try_end),
             ##if a slow lords follow a fast marshall he may get lost, this helps
             (try_begin),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1),##not on water
+                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
                 (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
                 (get_party_ai_behavior, ":behavior", ":party_no"),
                 (this_or_next|eq, ":behavior", ai_bhvr_driven_by_party),
                 (eq, ":behavior", ai_bhvr_driven_by_party),
-                (val_add,":speed_multiplier",20),
+                (val_add, ":speed_multiplier", 20),
             (try_end),
             (try_begin),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1),##not on water
+                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
                 (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
                 (get_party_ai_behavior, ":behavior", ":party_no"),
-                (eq, ":behavior", ai_bhvr_escort_party),##if party follows party it will get a speed bonus,needs testing
-                (val_add,":speed_multiplier",20),
+                (eq, ":behavior", ai_bhvr_escort_party), ##if party follows party it will get a speed bonus,needs testing
+                (val_add, ":speed_multiplier", 20),
             (try_end),
             (try_begin),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1),##not on water
+                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
                 (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
                 (party_stack_get_troop_id, ":commander", ":party_no", 0),
                 (this_or_next|troop_slot_ge, ":commander", slot_troop_legion, 1),
                 (troop_slot_ge, ":commander", slot_troop_aux, 1),
-                (val_add,":speed_multiplier",10),
+                (val_add, ":speed_multiplier", 10),
             (try_end),
         (try_end),
     (try_end),
@@ -8595,10 +8849,10 @@ scripts_hardcoded = [
     (try_begin), # TRAVEL SYSTEM (Ferry)
         (eq, ":party_no", "p_transporter"),
         (try_begin),
-            (gt, "$travel_town", towns_end),	#ferry is in use
-            (assign,":speed_multiplier", 40),
+            (is_between, "$travel_town", "p_ferry_1a", "p_transporter"), #ferry is in use (village ports are passenger ships)
+            (assign, ":speed_multiplier", 40),
         (else_try),
-            (assign,":speed_multiplier", 75),
+            (assign, ":speed_multiplier", 75),
         (try_end),
     (try_end),
     (try_begin), ##permanent player camps
@@ -8608,11 +8862,12 @@ scripts_hardcoded = [
     (val_max, ":speed_multiplier", 0),
     (set_trigger_result, ":speed_multiplier"),
 ]),
-("update_prisoner_slot",[
+
+("update_prisoner_slot", [
     (store_script_param, ":party_id", 1),
-    (party_get_num_prisoner_stacks, ":num_stacks",":party_id"),
+    (party_get_num_prisoner_stacks, ":num_stacks", ":party_id"),
     (try_for_range, ":stack_no", 0, ":num_stacks"),
-        (party_prisoner_stack_get_troop_id, ":stack_troop",":party_id",":stack_no"),
+        (party_prisoner_stack_get_troop_id, ":stack_troop", ":party_id", ":stack_no"),
         (troop_is_hero, ":stack_troop"),
         (is_between, ":stack_troop", active_npcs_begin, active_npcs_end),
         (troop_get_slot, ":imprisoned_in_party", ":stack_troop", slot_troop_prisoner_of_party),
@@ -8631,4 +8886,4 @@ scripts_hardcoded = [
         (try_end),
     (try_end),
 ]),
-]#end of file
+] #end of file

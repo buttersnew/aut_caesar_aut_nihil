@@ -1,6 +1,6 @@
 # Aut Caesar Aut Nihil
 
-![Aut Caesar Aut Nihil](https://raw.githubusercontent.com/buttersnew/aut_caesar_aut_nihil/main/website/acan_logo_gold.png)
+![Aut Caesar Aut Nihil](https://raw.githubusercontent.com/buttersnew/aut_caesar_aut_nihil/main/website_content/images/acan_logo_gold.png)
 
 **Aut Caesar Aut Nihil** (Latin for "Either Caesar or Nothing") is a comprehensive modification for Mount & Blade: Warband set in the Roman Empire as of 68 A.D. This mod offers a deeply immersive experience, allowing players to navigate the intricate political, economic, and military landscape of the era.
 
@@ -52,7 +52,7 @@ Engage in deep political intrigue within the Roman Senate, manage your own latif
 
 ## Official Handbook
 
-For a complete and detailed guide to every feature in the mod, please refer to the **[Official Handbook](./handbook/aut_ceasar_aut_nihil_handbook.pdf)**. This document covers everything from game concepts and politics to a full list of quests and special NPCs.
+For a complete and detailed guide to every feature in the mod, please refer to the **[Official Handbook](./docs/handbook/aut_ceasar_aut_nihil_handbook.pdf)**. This document covers everything from game concepts and politics to a full list of quests and special NPCs.
 
 ## Official Website
 
@@ -159,41 +159,48 @@ This mod utilizes various Open Source Projects and assets from the community:
 
 ## For Developers
 
-This section provides guidance for developers and contributors working on the repository. The mod is built using [W.R.E.C.K version 1.14](https://forums.taleworlds.com/index.php?threads/warband-refined-enhanced-compiler-kit-v1-0-0-mar-01-2015.325102/post-9791153), a Python-based enhancement of the native module system.
+This section provides guidance for developers and contributors working on the repository. The mod is built using [W.R.E.C.K. version 1.1.4](https://forums.taleworlds.com/index.php?threads/warband-refined-enhanced-compiler-kit-v1-0-0-mar-01-2015.325102/post-9791153), a Python-based enhancement of the native module system.
 
 ### Repository Structure
 
 The repository is organized into several key directories:
--   `Aut_Caesar_Aut_Nihil/`: Contains the compiled module data and game assets (text files, textures, shaders, music, etc.). This is the output folder for the compiler.
+-   `Aut_Caesar_Aut_Nihil/`: Contains the compiled module data and game assets (text files, textures, shaders, music, etc.). The compiler does not write here directly: it exports to the Warband `Modules` folder set in `module_system/compile_config.ini`, and the result is copied here (see `copy_folders_to_github`).
 -   `module_system/`: The heart of the mod's development. It contains the Python 3-compatible compiler scripts (`compile.py`, `compiler.py`), data definitions (`module_*.py`), and constants (`header_*.py`).
--   `handbook/`: Source for the official handbook PDF.
+-   `docs/handbook/`: Source for the official handbook PDF.
 -   `data_sourcefiles/`: Definitions for flora and skyboxes.
--   `website/`: Source code for the official mod website.
+-   `website_code/`: Source code for the official mod website (pages, styles, CI snippets, vendored JS).
+-   `website_content/`: Website assets (images, gallery screenshots, data files).
+-   `aux_functions`: python auxiliary functions, like generating companion visualizations for the website.
 
 ### Build Process
 
 **Environment Requirements:**
 *   **Python 3.x:** The module system is compatible with Python 3. A modern version (3.8+) is recommended.
-*   **fxc.exe:** On Windows, the DirectX HLSL compiler (`fxc.exe`) is required for compiling shaders. It is part of the Windows SDK. Ensure it is available in your system's PATH.
+*   **fxc.exe:** On Windows, the DirectX HLSL compiler (`fxc.exe`) is required for compiling shaders. A copy is included in `Aut_Caesar_Aut_Nihil/`.
 
 **Compiling the mod**
-*   **Compile Module:** To compile the module system, run the following batch script from the repository root:
+*   **Export folder:** Set the `[main]` and `[dev]` paths in `module_system/compile_config.ini` to your own Warband `Modules` folders. `profile = auto` follows the git branch: `main` exports to the release module, every other branch to the dev module; set `profile` to `main` or `dev` to force one. With `sync = true`, a successful compile also mirrors the whole export folder to the Steam installation configured in `sync_target`. A failed sync only prints a warning and the compilation still succeeds.
+*   **Compile Module:** Run the compiler from `module_system/`:
     ```sh
-    module_system\compile.bat
+    cd module_system
+    python compile.py tag nested_loops
     ```
-*   **Compile Shaders:** To compile shaders, navigate to the module directory and run the script:
+    Compile twice after adding, removing, or reordering entries, because some constants use the IDs of the previous compile. `compile.bat` (run from the same folder) is an interactive wrapper that recompiles on every key press.
+*   **Compile Shaders:** Run the shader compiler from the mod folder:
     ```sh
     cd Aut_Caesar_Aut_Nihil
-    compile_fx.bat
+    .\fxc.exe /nologo /D PS_2_X=ps_2_b /Tfx_2_0 /Fomb.fx mb_src.fx
     ```
+    `compile_fx.bat` is the interactive wrapper for this.
 
 ### Typical Edit Cycle
 
 1.  **Edit Data:** Modify the Python files in `module_system/` (e.g., `module_items.py`, `module_dialogs.py`).
-2.  **Compile Module:** Run `module_system\compile.bat` to export your changes into the text files in `Aut_Caesar_Aut_Nihil/`.
-3.  **Fix Errors:** Address any errors reported by the compiler. The output often provides helpful hints about file names and line numbers for issues like missing commas or parentheses.
-4.  **Compile Shaders (if needed):** If you've edited `mb_src.fx`, run `Aut_Caesar_Aut_Nihil\compile_fx.bat`.
+2.  **Compile Module:** Run the module compiler to export your changes as text files to the folder selected in `compile_config.ini` (and, with `sync = true`, mirror them to the Steam module folder).
+3.  **Fix Errors:** Address any errors reported by the compiler, even if it also prints `COMPILATION SUCCESSFUL`. The output often provides helpful hints about file names and line numbers for issues like missing commas or parentheses.
+4.  **Compile Shaders (if needed):** If you've edited `mb_src.fx`, run the shader compiler.
 5.  **Test:** Launch the mod in Warband to test your changes.
+6.  **Commit:** A commit that changes the game carries a player-facing `Changelog:` trailer; the `.githooks/commit-msg` hook blocks it otherwise. See `AGENTS.md` and `.claude/skills/changelog/SKILL.md`.
 
 ### Deployment (GitHub Actions)
 
@@ -207,6 +214,10 @@ This repository uses GitHub Actions to automate releases and website deployment.
     *   **Trigger:** Pushing a change to `version.txt` on the `main` branch.
     *   **Action:** Automatically creates a zipped archive of the `Aut_Caesar_Aut_Nihil` folder, drafts a new stable release on GitHub, and uploads the mod zip and the handbook PDF as assets.
 
+*   **`update-release-notes.yml`:**
+    *   **Trigger:** A push to `docs/changelog/*.md` on `develop` or `main`.
+    *   **Action:** Copies the changelog into the matching GitHub release (`v<version>`). Both release workflows also use `docs/changelog/<version>.md` as the release body when the file exists.
+
 *   **`static.yml`:**
-    *   **Trigger:** A push to the `website/` directory, the completion of the `create-release`/`create-pre-release` workflow, or manual dispatch.
-    *   **Action:** Deploys the `website/` folder to GitHub Pages. It dynamically generates download links on the website based on the latest GitHub releases (one for pre-releases, one for stable releases).
+    *   **Trigger:** A push to `website_code/` or `website_content/`, the completion of the `create-release`/`create-pre-release` workflow, or manual dispatch.
+    *   **Action:** Assembles both folders into a `_site/` directory and deploys that to GitHub Pages. It dynamically generates download links on the website based on the latest GitHub releases (one for pre-releases, one for stable releases).

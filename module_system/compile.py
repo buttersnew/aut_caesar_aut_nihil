@@ -558,6 +558,20 @@ try:
 	else:
 		print('{3}SKIPPED.{0}'.format(*COLORAMA))
 
+	# Optional project hook: mirror the whole exported module folder to the game
+	# installation (see compile_config.ini). A failed sync is only a notification;
+	# it must never fail the compilation.
+	if export_done and globals().get('sync_enabled'):
+		try:
+			from compile_config import sync_module
+			synced, sync_message = sync_module(export_dir, sync_target)
+		except Exception as e:
+			synced, sync_message = False, str(e)
+		if synced:
+			print('{2}Module folder synced to game installation: {target}{0}'.format(*COLORAMA, target=sync_target))
+		else:
+			print('{3}Module sync warning (compilation continues): {message}{0}'.format(*COLORAMA, message=sync_message))
+
 # |
 # +
 #  \
