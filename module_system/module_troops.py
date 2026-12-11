@@ -4746,7 +4746,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     [itm_celtic_boots, itm_female_3_barb],
     attrib_common_lady, wp(100), knows_common_lady, 0x000000018000405a0b9b6ca6db4ab6dd00000000001c65ca0000000000000000],
 
-["npc40", "Kara Boga", "Kara Boga", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
+["npc40", "Nakhtmontu ", "Nakhtmontu ", tf_hero|tf_unmoveable_in_party_window, no_scene, reserved, fac_commoners,
     [itm_graves_simple_2, itm_roman_hammer, itm_judean_tunic_6],
     str_14|agi_14|int_10|cha_12|level(8), wp(125), knows_warrior_npc|knows_riding_3, 0x000000003f00c1806dcb3503dd492ea500000000001f27180000000000000000],
 
@@ -4874,9 +4874,9 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["kingdom_30_lord", "Tarekeniwal", "Tarekeniwal", tf_hero, no_scene, reserved, fac_kingdom_30,
     [itm_numidian_armor_mail_1, itm_nubian_helm_3, itm_nubian_short_sword_noble, itm_nubian_spear_4, itm_nubian_kite_shield_4, itm_caligea, itm_nubian_kilt_4, itm_arabian_horse_b, itm_ring_1],
     knight_attrib_4, wp(270), knight_skills_4|knows_trainer_5, 0x000000030000e0d16d6c118cdb8a489400000000000999730000000000000000],
-["kingdom_31_lord", "Taym'il bar Aws", "Taym'il bar Aws", tf_hero, no_scene, reserved, fac_kingdom_31,
+["kingdom_31_lord", "Ghawth bin Sa'd", "Ghawth bin Sa'd", tf_hero, no_scene, reserved, fac_kingdom_31,
     [itm_arabian_lamellar_armor_2, itm_desert_tunic_9, itm_sarranid_helmet1, itm_arabian_sword_d, itm_war_spear, itm_arabian_oval_shield_2, itm_centurio_east_graves, itm_camel, itm_arabian_horse_c, itm_ring_1],
-    knight_attrib_4, wp(270), knight_skills_4|knows_trainer_5, 0x0000000a1d0020414c8c4e4c9255a29d000000000015cd610000000000000000],
+    knight_attrib_4, wp(270), knight_skills_4|knows_trainer_5, 0x00000000180cc14965e3b1469ca9dd0a00000000001dc69c0000000000000000],
 ["kingdom_32_lord", "Zoskales", "Zoskales", tf_hero, no_scene, reserved, fac_kingdom_32,
     [itm_sarranid_mail_shirt, itm_desert_tunic_9, itm_sarranid_helmet1, itm_arabian_sword_a, itm_eastern_spear_149, itm_arabian_oval_shield_2, itm_eastern_shoe_r, itm_arabian_horse_a, itm_ring_1],
     knight_attrib_4, wp(270), knight_skills_4|knows_trainer_5, 0x0000000b4001510b25a4853db696d09b000000000001b6f60000000000000000],
@@ -5738,7 +5738,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 #Garamantes ladies
 ["kingdom_29_lady_1", "Garamantian Lady", "Dihya", tf_hero|tf_female|tf_unmoveable_in_party_window, 0, reserved, fac_kingdom_29, [itm_caligea], attrib_common_lady, wp(50), knows_common_lady, 0x000000018700a194245b90d4ac9097630000000000053b4d0000000000000000],
 ["kingdom_29_lady_2", "Garamantian Lady", "Tamurt", tf_hero|tf_female|tf_unmoveable_in_party_window, 0, reserved, fac_kingdom_29, [itm_caligea], attrib_common_lady, wp(50), knows_common_lady, 0x00000001830080c55aab4e3adace6974000000000005d8e60000000000000000],
-["kingdom_30_lady_1", "Meroitic Lady", "Amanikhatashan", tf_hero|tf_female|tf_unmoveable_in_party_window, 0, reserved, fac_kingdom_30, [itm_caligea], attrib_common_lady|str_15|agi_15, wp(150), knows_common_lady|knows_leadership_9|knows_tactics_6, 0x00000008c000e0d5389c864cab2a164d00000000000dc9120000000000000000],
+["kingdom_30_lady_1", "Meroitic Lady", "Amanikhatashan", tf_hero|tf_female|tf_unmoveable_in_party_window, 0, reserved, fac_kingdom_30, [itm_caligea], attrib_common_lady|str_15|agi_15, wp(150), knows_common_lady|knows_leadership_9|knows_tactics_6, 0x00000001bf00e30d2a8a5212719944db00000000001e35630000000000000000],
 ["kingdom_30_lady_2", "Meroitic Lady", "Nahirqo", tf_hero|tf_female|tf_unmoveable_in_party_window, 0, reserved, fac_kingdom_30, [itm_caligea], attrib_common_lady, wp(50), knows_common_lady, 0x000000044000d208195bd66b53a4c4b100000000000a7ce70000000000000000],
 ["kingdom_30_lady_3", "Meroitic Lady", "Tameye", tf_hero|tf_female|tf_unmoveable_in_party_window, 0, reserved, fac_kingdom_30, [itm_caligea], attrib_common_lady, wp(50), knows_common_lady, 0x000000008000d24b3aa395e2ac4a4cea000000000016cad90000000000000000],
 ["kingdom_31_lady_1", "Bedouin Lady", "Raqush", tf_hero|tf_female|tf_unmoveable_in_party_window, 0, reserved, fac_kingdom_31, [itm_caligea], attrib_common_lady, wp(50), knows_common_lady, 0x000000070200914338e67a471b482add00000000000f285e0000000000000000],

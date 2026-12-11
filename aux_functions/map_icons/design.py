@@ -142,6 +142,109 @@ designs["icon_nubian_village"] = nubian_huts + [
     p(V, 2, 2.6, 0.9, 0.8), p(B, 15, 2.4, -1.2, 0.9),
 ]
 
+# ---------------------------------------------------------------- Berenike (castle_91, Red Sea port of Egypt)
+# Ptolemaic foundation, Roman trade port to India: houses of coral stone and gypsum on a slope, a temple of
+# Serapis in Egyptian style on the hill, a landward wall and a harbour with a mole and a beacon.
+# The site falls 1.8 mesh units (0.6 map units) to the sea, so every building stands on its own terrace.
+# Terrain under the icon in mesh units relative to the party position, read from map.txt at icon scale 0.32
+# and party direction 330 (mesh +x = world bearing 330, towards the harbour party). Water level -1.81.
+BERENIKE_X0, BERENIKE_Y0 = -5, -5   # grid origin, 1 mesh unit per cell
+BERENIKE_GROUND = [  # rows y = -5 .. 4, columns x = -5 .. 9
+    [1.17, 1.21, 1.25, 1.30, 1.34, 1.38, 1.42, 1.24, 0.78, 0.33, -0.13, -0.58, -1.04, -1.41, -1.75],
+    [1.04, 1.07, 1.11, 1.16, 1.20, 1.24, 1.26, 0.82, 0.42, 0.02, -0.38, -0.78, -1.24, -1.67, -1.81],
+    [0.91, 0.93, 0.97, 1.02, 1.06, 1.10, 0.83, 0.39, -0.01, -0.41, -0.82, -1.22, -1.62, -1.81, -1.81],
+    [0.78, 0.80, 0.83, 0.88, 0.92, 0.86, 0.40, -0.05, -0.45, -0.85, -1.25, -1.65, -1.81, -1.81, -1.81],
+    [0.65, 0.67, 0.70, 0.74, 0.78, 0.43, -0.03, -0.48, -0.88, -1.28, -1.69, -1.81, -1.81, -1.81, -1.81],
+    [0.52, 0.55, 0.57, 0.60, 0.46, 0.00, -0.46, -0.92, -1.32, -1.72, -1.81, -1.81, -1.81, -1.81, -1.81],
+    [0.24, 0.28, 0.32, 0.36, 0.16, -0.43, -0.89, -1.35, -1.75, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81],
+    [-0.07, -0.03, 0.01, 0.03, -0.00, -0.54, -1.15, -1.77, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81],
+    [-0.37, -0.34, -0.30, -0.31, -0.34, -0.61, -1.23, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81],
+    [-0.68, -0.65, -0.63, -0.65, -0.68, -0.71, -1.31, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81, -1.81],
+]
+BERENIKE_WATER = -1.81
+
+def berenike_ground(x, y):  # bilinear terrain height (mesh units) at a mesh position
+    g = BERENIKE_GROUND
+    fx = min(max(x - BERENIKE_X0, 0), len(g[0]) - 1.001); fy = min(max(y - BERENIKE_Y0, 0), len(g) - 1.001)
+    i, j = int(fx), int(fy); u, v = fx - i, fy - j
+    return (g[j][i] * (1 - u) * (1 - v) + g[j][i + 1] * u * (1 - v) + g[j + 1][i] * (1 - u) * v + g[j + 1][i + 1] * u * v)
+
+def berenike_high(x0, x1, y0, y1):  # highest ground on a rectangle
+    n = 6
+    return max(berenike_ground(x0 + (x1 - x0) * a / n, y0 + (y1 - y0) * b / n) for a in range(n + 1) for b in range(n + 1))
+
+def terrace(x, y, r, lift=0.03):
+    """Stone terrace of half size r under a building at (x, y): top at the highest ground of the footprint
+    (the downhill side shows a terrace wall), reaching deep down. Returns (top, [box])."""
+    top = berenike_high(x - r, x + r, y - r, y + r) + lift
+    return top, [box(x - r, x + r, y - r, y + r, -3.0, top, STONE)]
+
+def house(src, part, x, y, r, rot=0, h=1.0, s=1.0):  # building on its own terrace
+    top, out = terrace(x, y, r)
+    if h == 1.0 and s == 1.0:
+        out.append(dict(src=src, parts=[part], at=[x, y], rot=rot, dz=top + 0.03))
+    else:
+        out.append(dict(src=src, parts=[part], at=[x, y], rot=rot, scale=[s, s, s * h], dz=top + 0.03))
+    return out
+
+def berenike_wall(x0, x1, y0, y1, height=0.5):  # landward wall segment standing on the highest ground
+    return box(x0, x1, y0, y1, -3.0, berenike_high(x0, x1, y0, y1) + height, STONE)
+
+def berenike_tower(x, y):
+    t = berenike_high(x - 0.4, x + 0.4, y - 0.4, y + 0.4)
+    return dict(src=F, parts=[1], at=[x, y], scale=[0.7, 0.7, 0.55], dz=t + 0.1)
+
+def berenike():
+    out = []
+    # temple of Serapis on the hill: podium, cella and a pylon facing the harbour
+    pod = berenike_high(-3.3, -1.0, -3.2, -1.3) + 0.12
+    out += [box(-3.3, -1.0, -3.2, -1.3, -3.0, pod, STONE),
+            box(-3.1, -1.85, -2.75, -1.75, pod - 0.1, pod + 0.8, PLASTER),
+            box(-1.75, -1.35, -3.05, -2.42, pod - 0.1, pod + 1.2, STONE),
+            box(-1.75, -1.35, -2.08, -1.45, pod - 0.1, pod + 1.2, STONE),
+            box(-1.7, -1.4, -2.42, -2.08, pod + 0.75, pod + 0.95, STONE)]
+    # landward wall with towers (Ptolemaic circuit)
+    for y0 in (-3.9, -2.9, -1.9, -0.9, 0.1, 1.1):
+        out.append(berenike_wall(-4.45, -4.15, y0, y0 + 1.0))
+    for x0 in (-4.45, -3.45, -2.45, -1.45):
+        out.append(berenike_wall(x0, x0 + 1.0, -4.2, -3.9))
+    out += [berenike_tower(-4.3, -4.05), berenike_tower(-4.3, -1.2), berenike_tower(-4.3, 2.1), berenike_tower(-0.45, -4.05)]
+    # town on the slope
+    out += house(B, 5, -0.55, 0.25, 0.78)
+    out += house(B, 11, -2.55, 0.05, 0.62)
+    out += house(B, 6, -2.3, 1.75, 0.85, rot=90)
+    out += house(A, 1, -0.25, -2.25, 0.68)
+    out += house(B, 8, 0.95, -1.15, 0.52, h=1.3)
+    out += house(B, 10, 1.05, 1.0, 0.8, rot=90)
+    out += house(B, 12, -0.6, 1.9, 0.72, rot=90)
+    out += house(B, 9, 2.25, -0.55, 0.72)
+    out += house(B, 7, 1.55, -2.65, 0.68)
+    out += house(V, 0, -3.35, 2.9, 0.55, s=0.8)
+    out += house(B, 17, 3.1, -1.75, 0.68, rot=90)
+    out += house(B, 19, 2.6, -3.45, 0.7)
+    # harbour: quay at the foot of the slope, mole to the anchorage, second jetty, beacon on the mole head
+    q = -1.45
+    m = BERENIKE_WATER + 0.16
+    out += [box(3.0, 4.4, -0.95, 1.25, -4.0, q, STONE),
+            box(4.4, 7.6, -0.22, 0.22, -4.0, m, STONE),
+            box(7.3, 7.8, -1.0, 1.0, -4.0, m, STONE),
+            box(4.4, 5.9, 0.78, 1.1, -4.0, m - 0.02, STONE),
+            p(B, 16, 3.55, -0.45, 0.85, top=q + 0.45), p(V, 2, 3.75, 0.65, 0.7, 90, top=q + 0.42),
+            dict(src=F, parts=[2], at=[7.55, 0.0], scale=[0.4, 0.4, 0.5], top=m + 0.95)]
+    return out
+
+designs["icon_berenike"] = berenike()
+
+def berenike_terrain():  # preview: the map terrain under the icon (land and water)
+    g, out = BERENIKE_GROUND, []
+    for j in range(len(g) - 1):
+        for i in range(len(g[0]) - 1):
+            P = [(BERENIKE_X0 + i + a, BERENIKE_Y0 + j + b, g[j + b][i + a] - 0.01) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]
+            wet = max(z for _, _, z in P) < BERENIKE_WATER + 0.02
+            col = (50, 90, 130) if wet else (120, 105, 70)
+            out += [((P[0], P[1], P[2]), col), ((P[0], P[2], P[3]), col)]
+    return out
+
 VILLAGES = [n for n in designs if "_village" in n]
 # quay start of each harbour icon (preview: sea begins shortly after the quay)
 HARBOUR_X = {"icon_arabian_town_harbour": 2.3, "icon_arabian_village_harbour": 1.6, "icon_south_arabian_town_harbour": 2.5,
@@ -171,5 +274,6 @@ if __name__ == "__main__":
             continue
         t = mesh_tris(m)
         sea = HARBOUR_X.get(m["name"])
-        cells.append((t, m["name"].replace("icon_", ""), planes(t, None if sea is None else sea + 1.6), mesh_uvs(m)))
+        ground = berenike_terrain() if m["name"] == "icon_berenike" else planes(t, None if sea is None else sea + 1.6)
+        cells.append((t, m["name"].replace("icon_", ""), ground, mesh_uvs(m)))
     sheet(cells, preview, cols=3, tex=tex)

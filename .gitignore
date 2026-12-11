@@ -1,4 +1,5 @@
 copy_folders_to_github
 _site/
 *.pyc
+Aut_Caesar_Aut_Nihil/sco_backups/
 .claude/settings.local.json

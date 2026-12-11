@@ -1050,7 +1050,7 @@ scenes = [
 ("nasamones_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002d32005088007d5f70000687180004e89000002c6", [], [], "outer_terrain_desert_b"),
 ("gerrha_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001200005000005bd6e00000e3700001ee200005144", [], [], "outer_terrain_desert_b"),
 ("blemmyes_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001300005000005bd6e0000681000001ee200005144", [], [], "outer_terrain_desert_b"),
-("ma_in_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500005000005bd6e0000242000001ee200005144", [], [], "outer_terrain_desert_b"),
+("ma_in_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000500005000006759e0000146200001b6a00007052", [], [], "outer_terrain_desert_b"),
 ("irish_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x000000013005213200077dda0000733300002edf000052ba", [], [], "outer_terrain_plain_1 "),
 ("slavic_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000300005000005695d00007fbc00005de100006275", [], [], "outer_terrain_plain"),
 ("danish_town_1", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000300005000005695d00007fbc00005de100006275", [], [], "outer_terrain_plain"),
@@ -1279,6 +1279,11 @@ scenes = [
 ("cotini_castle_interior_1", sf_indoors, "interior_castle_j", "bo_interior_castle_j", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 
 ("cotini_town_prison_1", sf_indoors, "interior_prison_cell_a", "bo_interior_prison_cell_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+
+# Berenike, copy of roman_african_castle_ex (Cyrene)
+("berenike_castle_ex", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000000500005000004fd3f0000315e0000201a0000697b",
+    [], [], "outer_terrain_beach_desert"),
+("berenike_castle_in", sf_indoors, "egy_throneroom", "bo_egy_throneroom", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 
 ] #end of file
 #

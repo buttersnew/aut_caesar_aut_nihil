@@ -40279,6 +40279,7 @@ presentations = presentations_wse2 + [
                 (dialog_box, "@A servant of {s58} approaches you and informs you that {reg4?she:he} is unwilling to speak with you at the moment.^^Hint: Your relationship is too strained. Try speaking with {reg4?her:him} directly by entering the hall.", "@Information"),
             (else_try), # visit lady
                 (troop_slot_eq, "$castle_meeting_selected_troop", slot_troop_spouse, -1),
+                (troop_slot_eq, "$castle_meeting_selected_troop", slot_troop_occupation, slto_kingdom_lady),
                 (call_script, "script_get_kingdom_lady_social_determinants", "$castle_meeting_selected_troop"),
                 (assign, ":lady_guardian", reg0),
                 (ge, ":lady_guardian", 0),

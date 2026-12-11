@@ -943,4 +943,6 @@ scn_cotini_castle_exterior_1 = 940
 scn_cotini_castle_exterior_2 = 941
 scn_cotini_castle_interior_1 = 942
 scn_cotini_town_prison_1 = 943
+scn_berenike_castle_ex = 944
+scn_berenike_castle_in = 945
 scn_exit = 100000

@@ -1,5 +1,5 @@
 scenesfile version 1
- 944
+ 946
 scn_random_scene random_scene 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
@@ -3120,7 +3120,7 @@ scn_blemmyes_town_1 blemmyes_town_1 256 none none 0.000000 0.000000 100.000000 1
   0 
   0 
  outer_terrain_desert_b 
-scn_ma_in_town_1 ma_in_town_1 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500005000005bd6e0000242000001ee200005144 
+scn_ma_in_town_1 ma_in_town_1 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000500005000006759e0000146200001b6a00007052 
   0 
   0 
  outer_terrain_desert_b 
@@ -3773,6 +3773,14 @@ scn_cotini_castle_interior_1 cotini_castle_interior_1 1 interior_castle_j bo_int
   0 
  0 
 scn_cotini_town_prison_1 cotini_town_prison_1 1 interior_prison_cell_a bo_interior_prison_cell_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+  1  100000 
+  0 
+ 0 
+scn_berenike_castle_ex berenike_castle_ex 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000500005000004fd3f0000315e0000201a0000697b 
+  0 
+  0 
+ outer_terrain_beach_desert 
+scn_berenike_castle_in berenike_castle_in 1 egy_throneroom bo_egy_throneroom -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 

@@ -9978,10 +9978,12 @@ game_menus = [
 ###siege warfare chief cambia
 ("castle_taken", mnf_disable_all_keys,
     "The battle for {s60} is almost over. Your troops are eager to start plundering the {reg2?town:fort}. {s10}^" +
-    "You may decide to forbid your troops to harm the {reg2?town:fort} if you want to conquer it for your faction, but your troops may lose morale. " +
+    "You may decide to forbid your troops to harm the {reg2?town:fort} if you want to conquer it for your realm, but your troops may lose morale. " +
     "You can allow some plundering and keep the {reg2?town:fort}, or you may want to just fill your purse a bit and leave the plundered place for the enemy. " +
     "Finally, you could also decide to devastate the place completely in order to gain as much loot as possible, " +
-    "enslave the inhabitants, and make it worthless for its owner.",
+    "enslave the inhabitants, and make it worthless for its owner. " +
+    "Only the first two choices bring the {reg2?town:fort} under the control of your realm. " +
+    "The last two leave it with its current owner, so it cannot become your court.",
     "none", [
         (play_sound, "snd_cow_moo"), #ambient sound chief
         (set_background_mesh, "mesh_pic_victory"),
@@ -10130,22 +10132,22 @@ game_menus = [
             (try_end),
         (try_end),
     ], [
-        ("saqueo_noallowed", [], "Conquer the {reg2?town:fort}, but forbid plundering.", [
+        ("saqueo_noallowed", [], "Conquer the {reg2?town:fort} and keep it (forbid plundering).", [
             (assign, "$loot_option", 0),
             (assign, "$g_loot_decide", 1),
             (jump_to_menu, "mnu_castle_taken"),
         ]),
-        ("keep_plunder", [], "Conquer and plunder the {reg2?town:fort}.", [
+        ("keep_plunder", [], "Conquer and plunder the {reg2?town:fort}, then keep it.", [
             (assign, "$loot_option", 3),
             (assign, "$g_loot_decide", 1),
             (jump_to_menu, "mnu_castle_taken"),
         ]),
-        ("saqueo_normal", [], "Plunder the {reg2?town:fort} and leave.", [
+        ("saqueo_normal", [], "Plunder the {reg2?town:fort}, then leave it to the enemy.", [
             (assign, "$g_loot_decide", 1),
             (assign, "$loot_option", 1),
             (jump_to_menu, "mnu_castle_taken"),
         ]),
-        ("saqueo_total", [], "Devastate the place and leave.", [
+        ("saqueo_total", [], "Devastate the {reg2?town:fort}, then leave it to the enemy.", [
             (assign, "$g_loot_decide", 1),
             (assign, "$loot_option", 2),
             (jump_to_menu, "mnu_castle_taken"),
@@ -10153,9 +10155,10 @@ game_menus = [
     ]),
 
 ("castle_taken_plunder", mnf_disable_all_keys,
-    "The {reg2?town:fort} is plundered. You have collected {reg7} denarii.",
+    "The {reg2?town:fort} is plundered. You have collected {reg7} denarii. Your troops withdraw, and {s60} remains in the hands of its old owners.",
     "none", [
         (set_background_mesh, "mesh_pic_victory"),
+        (str_store_party_name, s60, "$g_encountered_party"),
         (troop_clear_inventory, "trp_temp_troop"),
         (try_begin),
             (eq, "$plunder_battle_shown", 0),
@@ -10500,6 +10503,18 @@ game_menus = [
             (try_begin),
                 (faction_slot_eq, "fac_player_supporters_faction", slot_faction_leader, "trp_player"),
                 (assign, reg1, 1),
+                #the first walled center of a ruler without a valid court becomes that court
+                (assign, ":has_player_court", 0),
+                (try_begin),
+                    (is_between, "$g_player_court", centers_begin, centers_end),
+                    (store_faction_of_party, ":court_faction", "$g_player_court"),
+                    (eq, ":court_faction", "fac_player_supporters_faction"),
+                    (assign, ":has_player_court", 1),
+                (try_end),
+                (eq, ":has_player_court", 0),
+                (assign, "$g_player_court", "$g_encountered_party"),
+                (str_store_party_name, s14, "$g_player_court"),
+                (display_message, "@Your court is now at {s14}.", message_alert),
             (try_end),
             #(party_set_slot, "$g_encountered_party", slot_town_lord, stl_unassigned),
         (try_end),
@@ -10758,6 +10773,18 @@ game_menus = [
                 (try_begin),
                     (faction_slot_eq, "fac_player_supporters_faction", slot_faction_leader, "trp_player"),
                     (assign, reg1, 1),
+                    #the first walled center of a ruler without a valid court becomes that court
+                    (assign, ":has_player_court", 0),
+                    (try_begin),
+                        (is_between, "$g_player_court", centers_begin, centers_end),
+                        (store_faction_of_party, ":court_faction", "$g_player_court"),
+                        (eq, ":court_faction", "fac_player_supporters_faction"),
+                        (assign, ":has_player_court", 1),
+                    (try_end),
+                    (eq, ":has_player_court", 0),
+                    (assign, "$g_player_court", "$g_encountered_party"),
+                    (str_store_party_name, s14, "$g_player_court"),
+                    (display_message, "@Your court is now at {s14}.", message_alert),
                 (try_end),
                 #(party_set_slot, "$g_encountered_party", slot_town_lord, stl_unassigned),
             (try_end),

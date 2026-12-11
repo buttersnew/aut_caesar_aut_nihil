@@ -311,4 +311,6 @@ map_icons = [
 ("map_legion_vexilium_galbiana_vii", 0, "map_legion_vexilium_galbiana_vii", banner_scale, 0),
 
 ("banners_end", 0, "map_flag_42", banner_scale, 0),
+
+("berenike", mcn_no_shadow, "icon_berenike", 0.32, 0),
 ]

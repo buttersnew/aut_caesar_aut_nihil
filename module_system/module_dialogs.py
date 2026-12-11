@@ -56430,24 +56430,49 @@ What you ask for makes even less sense now than it did before. Don't waste my ti
 #no permission
 [anyone, "lord_marriage_permission", [
     (neg|troop_slot_eq, "$g_talk_troop", slot_lord_granted_courtship_permission, 1),
+    (quest_get_slot, ":bride", "qst_formal_marriage_proposal", slot_quest_giver_troop),
+    (str_store_troop_name, s10, ":bride"),
+    (call_script, "script_troop_get_family_relation_to_troop", ":bride", "$g_talk_troop"),
 ],
-"By the gods, {man/woman} -- if I haven't given you permission to see her, do you think I'm going to give you permission to marry her?", "lord_pretalk", [
+"By the gods, {man/woman} -- I have not granted you leave to court my {s11} {s10}, and already you ask for her hand? First settle that matter with me; only then may we speak of marriage.", "lord_pretalk", [
     (call_script, "script_fail_quest", "qst_formal_marriage_proposal"),
     (call_script, "script_end_quest", "qst_formal_marriage_proposal"),
 ]],
 
-#unwilling bride -- failed due to lord personality
+#unwilling bride -- the player tried to force the match
 [anyone, "lord_marriage_permission", [
     (troop_slot_eq, "$g_talk_troop", slot_lord_granted_courtship_permission, 1),
+    (quest_slot_eq, "qst_formal_marriage_proposal", slot_quest_current_state, 1),
     (quest_get_slot, ":bride", "qst_formal_marriage_proposal", slot_quest_giver_troop),
     (call_script, "script_troop_get_relation_with_troop", "trp_player", ":bride"),
     (lt, reg0, 50),
     (neg|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_debauched),
     (neg|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_selfrighteous),
     (neg|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_quarrelsome),
+    (str_store_troop_name, s10, ":bride"),
     (call_script, "script_troop_get_family_relation_to_troop", ":bride", "$g_talk_troop"),
 ],
-"It is not my way to push my {s11} to marry against her will or her better judgment",
+"You would have me order my {s11} {s10} to wed a man she has refused? No. I will not force her, and I would think the less of you for asking it. Win her heart first; when she herself wishes the match, we may speak of it again.",
+"lord_pretalk", [
+    (call_script, "script_fail_quest", "qst_formal_marriage_proposal"),
+    (call_script, "script_end_quest", "qst_formal_marriage_proposal"),
+]],
+
+#unwilling bride -- the lady is fond of him, but not yet deeply enough
+[anyone, "lord_marriage_permission", [
+    (troop_slot_eq, "$g_talk_troop", slot_lord_granted_courtship_permission, 1),
+    (quest_get_slot, ":bride", "qst_formal_marriage_proposal", slot_quest_giver_troop),
+    (call_script, "script_troop_get_relation_with_troop", "trp_player", ":bride"),
+    (assign, ":lady_rel", reg0),
+    (lt, ":lady_rel", 50),
+    (neg|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_debauched),
+    (neg|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_selfrighteous),
+    (neg|troop_slot_eq, "$g_talk_troop", slot_lord_reputation_type, lrep_quarrelsome),
+    (str_store_troop_name, s10, ":bride"),
+    (call_script, "script_troop_get_family_relation_to_troop", ":bride", "$g_talk_troop"),
+    (assign, reg10, ":lady_rel"),
+],
+"It is true that my {s11} {s10} speaks well of you, and I do not doubt she gave you fair words. But fondness is not love, and I will not give her to a man whose suit she does not yet truly wish to accept. Win her heart first, {playername}, and then come back to me.^^(Hint: you need at least 50 relation with the lady, current relation with her: {reg10}.)",
 "lord_pretalk", [
     (call_script, "script_fail_quest", "qst_formal_marriage_proposal"),
     (call_script, "script_end_quest", "qst_formal_marriage_proposal"),
@@ -67429,23 +67454,35 @@ But the peope here are either drunk or busy with other things, you know. Tell me
 
     (try_for_range, ":lord", active_npcs_begin, kingdom_ladies_end), #use this as the basis for "troop_describe_relation_with_troop"
         (call_script, "script_troop_get_family_relation_to_troop", "$g_talk_troop", ":lord"), #The normal order is reversed, because the lady is describing herself
+        (assign, ":lord_of_center", 0),
+        (try_begin),
+            (is_between, "$g_encountered_party", centers_begin, centers_end),
+            (party_slot_eq, "$g_encountered_party", slot_town_lord, ":lord"),
+            (assign, ":lord_of_center", 1),
+        (try_end),
+        #close relatives are always mentioned, distant ones only if they own this center
         (this_or_next|gt, reg0, 5),
-        (is_between, "$g_encountered_party", centers_begin, centers_end),
-        (party_slot_eq, "$g_encountered_party", slot_town_lord, ":lord"),
+        (eq, ":lord_of_center", 1),
         (gt, reg0, 0),
 
         (str_store_troop_name, s14, ":lord"),
         (try_begin),
             (eq, ":relation_found", 1),
-            (str_store_string, s12, "str_s12"),
+            (str_store_string, s12, "@{!}{s12},"),
         (try_end),
         (str_store_string, s12, "str_s12_s11_to_s14"),
         (assign, ":relation_found", 1),
 
         (try_begin),
-            (party_slot_eq, "$g_encountered_party", slot_town_lord, ":lord"),
+            (eq, ":lord_of_center", 1),
             (assign, ":in_castle_of_relative", 1),
         (try_end),
+    (try_end),
+
+    (try_begin),
+        (eq, ":relation_found", 0),
+        (str_store_troop_name, s14, "$g_talk_troop"),
+        (str_store_string, s12, "@{s12} {s14}"),
     (try_end),
 
     (try_begin),
@@ -67896,6 +67933,32 @@ But the peope here are either drunk or busy with other things, you know. Tell me
 [anyone, "lady_marriage_discussion", [
     (call_script, "script_get_kingdom_lady_social_determinants", "$g_talk_troop"),
     (assign, ":guardian", reg0),
+    (lt, "$g_talk_troop_relation", 50),
+    (call_script, "script_troop_get_family_relation_to_troop", ":guardian", "$g_talk_troop"),
+    (str_store_troop_name, s4, ":guardian"),
+], "Oh {playername}, how happy that would make me! Go ask my {s11} {s4} for permission... but I fear my {s11} will not consent until my heart is wholly yours. Do not be discouraged if you are sent away; let us know each other better, and ask again.", "close_window", [
+    (call_script, "script_get_kingdom_lady_social_determinants", "$g_talk_troop"),
+    (assign, ":guardian", reg0),
+    (str_store_troop_name, s12, ":guardian"),
+    (str_store_troop_name, s15, "$g_talk_troop"),
+
+    (setup_quest_text, "qst_formal_marriage_proposal"),
+    (str_store_string, s2, "str_you_intend_to_ask_s12_for_permission_to_marry_s15_win_her_heart_first"),
+
+    (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_target_troop, ":guardian"),
+    (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_expiration_days, 30),
+    (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_current_state, 0),
+
+    (call_script, "script_start_quest", "qst_formal_marriage_proposal", "$g_talk_troop"),
+    (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_giver_troop, "$g_talk_troop"),
+    #Repeated to ensure strings work correctly
+    (call_script, "script_troop_get_family_relation_to_troop", ":guardian", "$g_talk_troop"),
+    (str_store_troop_name, s4, ":guardian"),
+]],
+
+[anyone, "lady_marriage_discussion", [
+    (call_script, "script_get_kingdom_lady_social_determinants", "$g_talk_troop"),
+    (assign, ":guardian", reg0),
     (call_script, "script_troop_get_family_relation_to_troop", ":guardian", "$g_talk_troop"),
     (str_store_troop_name, s4, ":guardian"),
 ], "Oh {playername}, how happy that would make me! Go ask my {s11} {s4} for permission!", "close_window", [
@@ -67999,7 +68062,7 @@ But the peope here are either drunk or busy with other things, you know. Tell me
         (assign, ":guardian", reg0),
         (call_script, "script_troop_get_family_relation_to_troop", ":guardian", "$g_talk_troop"),
         (str_store_troop_name, s4, ":guardian"),
-    ], "Oh {playername}, I could never allow that to happen! Go ask my {s11} {s4} {reg4?her:his} permission for us to be wed!",
+    ], "Oh {playername}, I could never allow that to happen! Go ask my {s11} {s4} {reg4?her:his} permission for us to be wed... though I fear my {s11} will not consent until my heart is wholly yours. Do not be discouraged if you are sent away; let us know each other better, and ask again.",
     "close_window", [
         (call_script, "script_troop_change_relation_with_troop", "$g_talk_troop", "trp_player", 5),
         (call_script, "script_get_kingdom_lady_social_determinants", "$g_talk_troop"),
@@ -68008,7 +68071,7 @@ But the peope here are either drunk or busy with other things, you know. Tell me
         (str_store_troop_name, s15, "$g_talk_troop"),
 
         (setup_quest_text, "qst_formal_marriage_proposal"),
-        (str_store_string, s2, "str_you_intend_to_ask_s12_for_permission_to_marry_s15"),
+        (str_store_string, s2, "str_you_intend_to_ask_s12_for_permission_to_marry_s15_win_her_heart_first"),
         (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_target_troop, ":guardian"),
         (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_expiration_days, 30),
         (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_current_state, 0),
@@ -68053,7 +68116,7 @@ But the peope here are either drunk or busy with other things, you know. Tell me
 
     (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_target_troop, ":guardian"),
     (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_expiration_days, 30),
-    (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_current_state, 0),
+    (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_current_state, 1), #1 = the player threatened to have her family compel her
 
     (call_script, "script_start_quest", "qst_formal_marriage_proposal", "$g_talk_troop"),
     (quest_set_slot, "qst_formal_marriage_proposal", slot_quest_giver_troop, "$g_talk_troop"),
@@ -105848,7 +105911,7 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 
         (str_store_string, s5, "str_s12i_want_to_have_s1_for_myself"),
     ],
-    "My idea is just to sack the place and leave.", "sack",
+    "My idea is just to sack the place and leave it to the enemy.", "sack",
     [
         (assign, "$loot_option", 1),
     ]],
@@ -105867,7 +105930,7 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 
         (str_store_string, s5, "str_s12i_want_to_have_s1_for_myself"),
     ],
-    "My idea is to devastate the place completely and leave.", "sack",
+    "My idea is to devastate the place completely and leave it to the enemy.", "sack",
     [
         (assign, "$loot_option", 2),
     ]],

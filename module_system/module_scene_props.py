@@ -3596,4 +3596,74 @@ scene_props = [
 ("mud_wall_tower_1", 0, "mud_wall_tower_1", "bo_egy_wall_tower2", []),
 ("mud_wall_tower_2", 0, "mud_wall_tower_2", "bo_egy_wall_tower1", []),
 
+# from 'props_acan.brf' (aux_functions/scene_props/design.py): market stands on the village_stand collision
+("market_stand_cloth", 0, "market_stand_cloth", "bovillage_stand", []),
+("market_stand_food", 0, "market_stand_food", "bovillage_stand", []),
+("market_stand_spices", 0, "market_stand_spices", "bovillage_stand", []),
+
+# Weapon stand: place only "weapon_stand" in scenes (it shows the Roman goods in the editor).
+# script_set_weapon_stands replaces it at mission start with the stand of the town's culture.
+# The culture stands must stay in the order of the cultures in module_factions.py (cultures_begin...).
+("weapon_stand", 0, "weapon_stand_roman", "bovillage_stand", []),
+("weapon_stand_dacian", 0, "weapon_stand_dacian", "bovillage_stand", []),
+("weapon_stand_celtic", 0, "weapon_stand_celtic", "bovillage_stand", []),
+("weapon_stand_caledonian", 0, "weapon_stand_caledonian", "bovillage_stand", []),
+("weapon_stand_sarmatian", 0, "weapon_stand_sarmatian", "bovillage_stand", []),
+("weapon_stand_germanic", 0, "weapon_stand_germanic", "bovillage_stand", []),
+("weapon_stand_caucasian", 0, "weapon_stand_caucasian", "bovillage_stand", []),
+("weapon_stand_parthian", 0, "weapon_stand_parthian", "bovillage_stand", []),
+("weapon_stand_roman", 0, "weapon_stand_roman", "bovillage_stand", []),
+("weapon_stand_judean", 0, "weapon_stand_judean", "bovillage_stand", []),
+("weapon_stand_bosporan", 0, "weapon_stand_bosporan", "bovillage_stand", []),
+("weapon_stand_arabian", 0, "weapon_stand_arabian", "bovillage_stand", []),
+("weapon_stand_berber", 0, "weapon_stand_berber", "bovillage_stand", []),
+("weapon_stand_garamantian", 0, "weapon_stand_garamantian", "bovillage_stand", []),
+("weapon_stand_nubian", 0, "weapon_stand_nubian", "bovillage_stand", []),
+("weapon_stand_saka", 0, "weapon_stand_saka", "bovillage_stand", []),
+("weapon_stand_syrian", 0, "weapon_stand_syrian", "bovillage_stand", []),
+("weapon_stand_egyptian", 0, "weapon_stand_egyptian", "bovillage_stand", []),
+("weapon_stand_greek", 0, "weapon_stand_greek", "bovillage_stand", []),
+("weapon_stand_south_semitic", 0, "weapon_stand_south_semitic", "bovillage_stand", []),
+("weapon_stand_cushitic", 0, "weapon_stand_cushitic", "bovillage_stand", []),
+
+# market stand variations (props_acan.brf): b/c with other stands and tables
+("market_stand_cloth_b", 0, "market_stand_cloth_b", "bo_stand_thatched", []),
+("market_stand_cloth_c", 0, "market_stand_cloth_c", "bowooden_stand", []),
+("market_stand_food_b", 0, "market_stand_food_b", "bo_stand_thatched", []),
+("market_stand_food_c", 0, "market_stand_food_c", "bovillage_stand", []),
+("market_stand_spices_b", 0, "market_stand_spices_b", "bowooden_stand", []),
+("market_stand_spices_c", 0, "market_stand_spices_c", "bovillage_stand", []),
+
+# tavern tables with a meal (props_acan.brf), same position and collision as the plain tables
+("table_tavern_meal_a", 0, "table_tavern_meal_a", "botable_tavern", []),
+("table_tavern_meal_b", 0, "table_tavern_meal_b", "botable_tavern", []),
+("tavern_table_a_meal_a", 0, "tavern_table_a_meal_a", "bo_tavern_table_a", []),
+("tavern_table_a_meal_b", 0, "tavern_table_a_meal_b", "bo_tavern_table_a", []),
+("tavern_table_b_meal_a", 0, "tavern_table_b_meal_a", "bo_tavern_table_b", []),
+("tavern_table_b_meal_b", 0, "tavern_table_b_meal_b", "bo_tavern_table_b", []),
+
+# noble tables with food (props_acan.brf), same position and collision as the plain palace tables
+("roman_palace_table_large_meal_a", 0, "roman_palace_table_large_meal_a", "bo_table_round_a", []),
+("roman_palace_table_large_meal_b", 0, "roman_palace_table_large_meal_b", "bo_table_round_a", []),
+("roman_palace_table_large_meal_c", 0, "roman_palace_table_large_meal_c", "bo_table_round_a", []),
+("roman_palace_table_small_meal_a", 0, "roman_palace_table_small_meal_a", "bo_end_table_a", []),
+
+("egy_throneroom", 0, "egy_throneroom", "bo_egy_throneroom", []),
+
+
+("arabian_castle_house_c", 0, "arabian_castle_house_c", "bo_arabian_castle_house_a", []),
+("arabian_castle_house_d", 0, "arabian_castle_house_d", "bo_arabian_castle_house_b", []),
+("arabian_house_a2_2", 0, "arabian_house_a2_2", "bo_arabian_house_a2", []),
+("arabian_house_a_2", 0, "arabian_house_a_2", "bo_arabian_house_a", []),
+("arabian_house_b_2", 0, "arabian_house_b_2", "bo_arabian_house_b", []),
+("arabian_house_c_2", 0, "arabian_house_c_2", "bo_arabian_house_c", []),
+("arabian_house_d_2", 0, "arabian_house_d_2", "bo_arabian_house_d", []),
+("arabian_house_e_2", 0, "arabian_house_e_2", "bo_arabian_house_e", []),
+("arabian_house_f_2", 0, "arabian_house_f_2", "bo_arabian_house_f", []),
+("arabian_house_g_2", 0, "arabian_house_g_2", "bo_arabian_house_g", []),
+("arabian_house_h_2", 0, "arabian_house_h_2", "bo_arabian_house_h", []),
+("arabian_house_i_2", 0, "arabian_house_i_2", "bo_arabian_house_i", []),
+("arabian_passage_house_b", 0, "arabian_passage_house_b", "bo_arabian_passage_house_a", []),
+("arabian_square_keep_b", 0, "arabian_square_keep_b", "bo_arabian_square_keep_a", []),
+("arabian_wall_d", 0, "arabian_wall_d", "bo_arabian_wall_a", []),
 ]

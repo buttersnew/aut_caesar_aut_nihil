@@ -2813,8 +2813,8 @@ scripts_hardcoded = [
     (party_set_slot, "p_castle_41", slot_town_castle, "scn_castle_bosporan_in"),
     (party_set_slot, "p_castle_41", slot_town_prison, "scn_roman_african_castle_prison"),
 
-    (party_set_slot, "p_castle_91", slot_town_center, "scn_roman_african_castle_ex"), # Berenike, same as Cyrene
-    (party_set_slot, "p_castle_91", slot_town_castle, "scn_castle_bosporan_in"),
+    (party_set_slot, "p_castle_91", slot_town_center, "scn_berenike_castle_ex"), # Berenike
+    (party_set_slot, "p_castle_91", slot_town_castle, "scn_berenike_castle_in"),
     (party_set_slot, "p_castle_91", slot_town_prison, "scn_roman_african_castle_prison"),
 
     (party_set_slot, "p_castle_35", slot_town_center, "scn_salona_ex"),

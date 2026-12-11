@@ -24389,6 +24389,31 @@ scripts = scripts_hardcoded + [
         (neq, ":cur_leader", "trp_player"),
         (replace_scene_props, "spr_player_chest", "spr_locked_player_chest"),
     (try_end),
+    (call_script, "script_set_weapon_stands"),
+]),
+
+# script_set_weapon_stands
+# Replaces every "weapon_stand" of the scene with the stand of the current center's culture
+# (the player's culture outside centers, Roman as the last fallback). Call before the mission starts.
+# Input: none
+# Output: none
+("set_weapon_stands", [
+    (assign, ":culture", -1),
+    (try_begin),
+        (is_between, "$g_encountered_party", centers_begin, centers_end),
+        (party_get_slot, ":culture", "$g_encountered_party", slot_center_culture),
+    (try_end),
+    (try_begin),
+        (neg|is_between, ":culture", cultures_begin, cultures_end),
+        (troop_get_slot, ":culture", "trp_player", slot_troop_culture),
+    (try_end),
+    (try_begin),
+        (neg|is_between, ":culture", cultures_begin, cultures_end),
+        (assign, ":culture", "fac_culture_roman"),
+    (try_end),
+    (store_sub, ":stand", ":culture", cultures_begin),
+    (val_add, ":stand", "spr_weapon_stand_dacian"),
+    (replace_scene_props, "spr_weapon_stand", ":stand"),
 ]),
 
 # script_remove_siege_objects
@@ -24436,6 +24461,7 @@ scripts = scripts_hardcoded + [
     (replace_scene_props, "spr_cow_c", "spr_empty"),
     (replace_scene_props, "spr_cow_d", "spr_empty"),
     (replace_scene_props, "spr_dacian_wall_destroyed", "spr_dacian_wall"),
+    (call_script, "script_set_weapon_stands"),
 ]),
 
 # script_remove_easter_eggs
@@ -76703,11 +76729,10 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_48", slot_center_province, p_afrc_egyp),
     (party_set_slot, "p_castle_91", slot_center_province, p_afrc_egyp), # Berenike
 
-    #legionsprovinz arabia: p_castle_47
+    #legionsprovinz arabia: p_castle_47 (Petra belongs to the Nabataeans, so no Roman governor)
     (store_add, ":slot", slot_legion_home_begin, 10), #ferrata
     (troop_set_slot, "trp_province_array", ":slot", "p_town_22"), # move to Antiochia
     # (troop_set_slot, "trp_province_array", ":slot", "p_castle_47"),
-    (troop_set_slot, "trp_province_array", p_asia_arab, "trp_statthalter_new_3"),
 
     (party_set_slot, "p_castle_47", slot_center_province, p_asia_arab),
 
@@ -79574,7 +79599,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_head, "itm_kush_crown"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_egyptian_noble_dress_4"),
-    (else_try), # Taym'il bar Aws
+    (else_try), # Ghawth bin Sa'd
         (eq, ":king", "trp_kingdom_31_lord"),
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_b"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_2"),
@@ -89135,6 +89160,15 @@ scripts = scripts_hardcoded + [
         (eq, "$g_campaign_type", g_campaign_story_rome),
         (assign, ":c", 0),
     (try_end),
+    (try_begin),
+        # rival Caesars are needed to end the civil war by annexation, not execution
+        (ge, "$g_civil_war", 1),
+        (is_between, "$players_kingdom", fac_kingdom_24, fac_kingdom_27+1),
+        (store_troop_faction, ":troop_faction", ":troop"),
+        (is_between, ":troop_faction", fac_kingdom_24, fac_kingdom_27+1),
+        (faction_slot_eq, ":troop_faction", slot_faction_leader, ":troop"),
+        (assign, ":c", 0),
+    (try_end),
     (eq, ":c", 1),
 ]),
 
@@ -92029,6 +92063,9 @@ scripts = scripts_hardcoded + [
     (else_try),
         (party_slot_eq, ":center_no", slot_party_type, spt_castle),
         (try_begin),
+            (eq, ":center_no", "p_castle_91"), # Berenike: built for its slope and harbour, party direction 330
+            (assign, ":icon", "icon_berenike"),
+        (else_try),
             (eq, ":culture_no", "fac_culture_dacian"),
             (assign, ":icon", "icon_opidumn_rock1_Reduced"),
         (else_try),

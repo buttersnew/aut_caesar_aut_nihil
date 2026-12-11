@@ -142,7 +142,7 @@ Strabo (cited on the Blemmyes page) places the Blemmyes south of Syene in the 1s
 
 | Name | Used as | Status | Period | Source | Note |
 |------|---------|--------|--------|--------|------|
-| Taym'il bar Aws | `kingdom_31_lord` | unverified | - | Gerrha article (Hoyland 2002, pp. 24-25): "Taymallat of Gerrha" made offerings on Delos | tm'l and 'ws not found. Attested alternative: Taym-Allat (a Gerrhaean). |
+| Ghawth bin Sa'd | `kingdom_31_lord` | constructed (epigraphic) | - | Constructed from Hismaic/ANA epigraphy: Ġṯ ("Ghawth", Wadi Ramm Hismaic, Zayadine & Farès-Drappeau 1998) + bn ("bin") + S¹ʿd ("Sa'd", Hismaic, Hayajneh 2009) |
 | Wahb'il | `knight_31_1` | attested | yes | Al-Jallad, An Outline of the Grammar of the Safaitic Inscriptions (WH 1861), https://www.academia.edu/53492951; Al-Jallad, "The One God in a Safaitic inscription", https://almuslih.org/wp-content/uploads/2014/12/Jallad-A-al-The-One-God-in-a-Safaitic-inscription.pdf | Safaitic whb'l. Nabataean form Wahballahi. |
 | Zayd'il | `knight_31_2` | attested | yes | Al-Jallad 2016, "An ancient Arabian zodiac", AAE, https://onlinelibrary.wiley.com/doi/10.1111/aae.12042 | Safaitic zd'l. |
 | Raqush | `kingdom_31_lady_1` | attested | no, 267 AD | JSNab 17, https://en.wikipedia.org/wiki/JSNab_17; https://www.islamic-awareness.org/history/islam/inscriptions/raqush | Raqosh daughter of Abd-Manat. Contemporary alternatives: Kamkam daughter of Wa'ilat (https://hegraconservation.com/tombs/ign39; Hegra's inscribed tombs date to 1-75 AD, https://archeologie.culture.gouv.fr/proche-orient/en/hegra) or Hinat daughter of Wahbu (https://www.nationalgeographic.com/travel/article/paid-content-meeting-hinat). |

@@ -214,7 +214,7 @@ parties = [
 ("castle_88", "Dadan", icon_desert_fortress|pf_castle, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (146.705, -113.73), []),
 ("castle_89", "Toba", icon_desert_fortress|pf_castle, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (218.276, -160.329), []),
 ("castle_90", "Ma'rib", icon_desert_fortress|pf_castle, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (237.437, -176.897), []),
-("castle_91", "Berenike", icon_landing_point|pf_castle, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (111.159, -134.411), [], 260),
+("castle_91", "Berenike", icon_landing_point|pf_castle, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (111.159, -134.411), [], 330),
 ("village_1", "Pengwern", icon_landing_point|pf_is_static|pf_always_visible, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-227.3, 129), [], 100),
 ("village_2", "Seria Fama Iulia", icon_landing_point|pf_is_static|pf_always_visible, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-274.1, -3.34), [], 110),
 ("village_3", "Lindum", icon_landing_point|pf_is_static|pf_always_visible, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-206.52, 146.67), [], 130),

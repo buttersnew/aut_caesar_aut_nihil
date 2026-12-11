@@ -28,6 +28,8 @@ Load the matching skill before starting the task.
 | `warband-shaders` | `mb_src.fx`, `postFX.fx`, shader compilation |
 | `warband-brf` | BRF resource files: textures, materials, shaders; finding resources |
 | `warband-map-icons` | Settlement map icons built from existing mesh parts: towns, castles, villages, harbours, icon assignment |
+| `warband-scene-props` | New scene props combined from existing meshes as submeshes (max 5000 vertices, all in `props_acan.brf`) |
+| `warband-aimesh` | Automatic AI meshes for scenes, replacing props in `.sco` files, scene terrain from the terrain code |
 | `warband-companions` | Creating, changing, or balancing companions |
 | `warband-factions` | New kingdoms, minor factions, bandit factions, and cultures |
 | `ancient-linguist` | Names and titles in 1st century AD languages |

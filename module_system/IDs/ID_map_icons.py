@@ -214,3 +214,4 @@ icon_map_legion_vexilium_macedonica_v = 212
 icon_map_legion_vexilium_gemina_xiii = 213
 icon_map_legion_vexilium_galbiana_vii = 214
 icon_banners_end = 215
+icon_berenike = 216

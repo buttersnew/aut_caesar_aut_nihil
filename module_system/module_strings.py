@@ -2953,7 +2953,7 @@ strings = [
 ("npc31_kingsupport_objection", "{!}."),
 ("npc32_kingsupport_objection", "Dominus, this has to be slander! Did you really promise the vile Modia to take their side against my ancient family?! Dominus, I told you, they are evil and decietful. They have no love for the Empire and will betray you first chance they get. How could you, Dominus?"),
 ("npc33_kingsupport_objection", "Dominus, this has to be slander! Did you really promise the vile Lemonia to take their side against my family?! Dominus, I told you, they are evil and decietful. They have no love for the Empire and will betray you first chance they get. How could you, Dominus?"),
-("npc34_kingsupport_objection", "{Dominus/Domina}, I just want to mention that it bothers me that you send Kara Boga on a mission to spread false rumors that you are the Messiah. Christus was the Messiah, its a sin to claim it!"),
+("npc34_kingsupport_objection", "{Dominus/Domina}, I just want to mention that it bothers me that you send Nakhtmontu  on a mission to spread false rumors that you are the Messiah. Christus was the Messiah, its a sin to claim it!"),
 ("npc35_kingsupport_objection", "{!}"),
 ("npc36_kingsupport_objection", "{!}"),
 ("npc37_kingsupport_objection", "Commander -- you've given leave to Secundus Minor so he can spread about that supposed 'sign of the gods', let me tell you one thing, there is only one G-D, you shall not base your legacy in useless superstitions about divine signs that never happened."),
@@ -5659,6 +5659,7 @@ strings = [
 ##diplomacy end+
 ("_do_come_and_see_me_again_soon", " Do come and see me again soon."),
 ("you_intend_to_ask_s12_for_permission_to_marry_s15", "You intend to ask {s12} for permission to marry {s15}."),
+("you_intend_to_ask_s12_for_permission_to_marry_s15_win_her_heart_first", "You intend to ask {s12} for permission to marry {s15}. Win her affection truly first; no one will force her to wed you."),
 ("you_intend_to_ask_s12_to_pressure_s10_to_marry_you", "You intend to ask {s12} to pressure {s10} to marry you."),
 ("do_be_careful_i_am_so_much_endebted_to_you_for_this", "Do be careful! I am so much endebted to you for this..."),
 ("go_then__we_shall_see_which_of_you_triumphs", "Go, then -- we shall see which of you triumphs..."),
