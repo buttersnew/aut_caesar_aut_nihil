@@ -47743,8 +47743,8 @@ Everyone said that you were a capable warrior, but appearently, they were wrong.
 [anyone|plyr, "lord_deliver_cattle_to_army_thank", [],
     "Mere child's play.", "lord_pretalk", []],
 
-[anyone, "lord_start", [(store_partner_quest, ":lords_quest"),
-    (eq, ":lords_quest", "qst_scout_waypoints"),
+[anyone, "lord_start", [(check_quest_active, "qst_scout_waypoints"),
+    (quest_slot_eq, "qst_scout_waypoints", slot_quest_giver_troop, "$g_talk_troop"),
     (check_quest_succeeded, "qst_scout_waypoints"),
     (str_store_party_name, s13, "$qst_scout_waypoints_wp_1"),
     (str_store_party_name, s14, "$qst_scout_waypoints_wp_2"),
@@ -58144,10 +58144,11 @@ What you ask for makes even less sense now than it did before. Don't waste my ti
     (troop_set_slot, "$g_talk_troop", slot_troop_betrothed, "trp_player"),
     (troop_set_slot, "trp_player", slot_troop_betrothed, "$g_talk_troop"),
 
-    (assign, "$g_other_quest", 0),
+    (assign, "$g_other_quest", -1),
     (try_begin),
         (store_partner_quest, ":other_quest"),
-        (gt, ":other_quest", 0),
+        (this_or_next|is_between, ":other_quest", lord_quests_begin, lord_quests_end),
+        (is_between, ":other_quest", lord_quests_begin_2, lord_quests_end_2),
         (assign, "$g_other_quest", ":other_quest"),
     (try_end),
 
@@ -58172,7 +58173,7 @@ What you ask for makes even less sense now than it did before. Don't waste my ti
 
     (str_clear, s12),
     (try_begin),
-        (gt, "$g_other_quest", 0),
+        (ge, "$g_other_quest", 0),
         (call_script, "script_succeed_quest", "$g_other_quest"),
         (call_script, "script_end_quest", "$g_other_quest"),
         (str_store_string, s12, "str_cancel_fiancee_quest"),
