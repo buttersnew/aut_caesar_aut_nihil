@@ -63509,6 +63509,7 @@ I will leave now.", "sporus_talk_5", []],
 
 [anyone, "sporus_talk_finally2",
     [
+        (agent_set_no_death_knock_down_only, "$g_talk_agent", 1),
         (get_player_agent_no, ":player"),
         (agent_deliver_damage_to_agent, ":player", "$g_talk_agent", 10000),
         (play_sound, "snd_aaa_scream"),
