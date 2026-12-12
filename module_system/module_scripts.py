@@ -50094,26 +50094,50 @@ scripts = scripts_hardcoded + [
 
 ("change_player_right_to_rule", [
     (store_script_param_1, ":right_to_rule_dif"),
+    (assign, ":old_right_to_rule", "$player_right_to_rule"),
     (val_add, "$player_right_to_rule", ":right_to_rule_dif"),
 
     (try_begin),
         (ge, "$g_is_emperor", 1),
         (eq, "$g_has_senat_sup", 0),
-        (assign, ":max", 41),
+        (assign, ":max", 41), #40, the senate has not legitimised the rule yet
+        (assign, ":cap_reason", 1),
     (else_try),
         (neg|faction_slot_eq, "$players_kingdom", slot_faction_leader, "trp_player"), # player is not faction leader
-        (assign, ":max", 31),
+        (assign, ":max", 31), #30
+        (assign, ":cap_reason", 2),
     (else_try),
-        (assign, ":max", 101),
+        (assign, ":max", 101), #100
+        (assign, ":cap_reason", 0),
     (try_end),
 
     (val_clamp, "$player_right_to_rule", 0, ":max"),
+    (store_sub, reg50, ":max", 1), #highest value the player can reach
+
     (try_begin),
-        (gt, ":right_to_rule_dif", 0),
+        (gt, "$player_right_to_rule", ":old_right_to_rule"),
         (display_message, "@You gain right to rule.", message_positive),
     (else_try),
-        (lt, ":right_to_rule_dif", 0),
-        (display_message, "@You lose right to rule.", message_negative),
+        (lt, "$player_right_to_rule", ":old_right_to_rule"),
+        (try_begin),
+            (eq, ":cap_reason", 1), #clamped down because the senate has not legitimised the rule
+            (display_message, "@Without the senate's recognition, your right to rule falls to {reg50}.", message_negative),
+        (else_try),
+            (display_message, "@You lose right to rule.", message_negative),
+        (try_end),
+    (else_try),
+        (gt, ":right_to_rule_dif", 0), #gain blocked by the cap, tell the player why (at most once per day)
+        (store_current_day, ":day"),
+        (troop_get_slot, ":notice_day", "trp_global_variables", g_right_to_rule_notice_day),
+        (gt, ":day", ":notice_day"),
+        (troop_set_slot, "trp_global_variables", g_right_to_rule_notice_day, ":day"),
+        (try_begin),
+            (eq, ":cap_reason", 1),
+            (display_message, "@Your right to rule cannot rise above {reg50} until you legitimise your rule with the senate.", message_alert),
+        (else_try),
+            (eq, ":cap_reason", 2),
+            (display_message, "@Your right to rule cannot rise above {reg50} while you serve another as a vassal.", message_alert),
+        (try_end),
     (try_end),
 ]),
 

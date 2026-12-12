@@ -81,6 +81,7 @@ scripts_hardcoded = [
     (assign, "$g_corruption_check", ACAN_CORRUPT_SAVE_CHECK), #check if save is corrupted
     (troop_set_slot, "trp_global_variables", g_corruption_check, ACAN_CORRUPT_SAVE_CHECK),
     (troop_set_slot, "trp_global_variables", g_acan_version, ACAN_VERSION),
+    (troop_set_slot, "trp_global_variables", g_right_to_rule_notice_day, -1),
 
     (assign, "$g_dancers", 0),
     #new special quests
