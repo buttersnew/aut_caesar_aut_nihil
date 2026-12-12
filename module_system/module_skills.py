@@ -42,7 +42,7 @@ from header_skills import *
 
 skills = [
 ("trade", "Trade & Management", sf_base_att_int|sf_effects_party, 10, "Each point in this skill reduces trade penalties by 5%%, ensuring better prices at market. This skill is also crucial for efficient administration of estates, workshops, and settlements. (Party&Personal Skill)"),
-("leadership", "Leadership", sf_base_att_cha, 10, "Every point increases maximum number of troops you can command by 5, increases your party morale and reduces troop wages by 5%%. (Leader skill)"),
+("leadership", "Leadership", sf_base_att_cha, 10, "Every point increases maximum number of troops you can command by 5, increases your party morale and reduces troop wages by 2%%. (Leader skill)"),
 ("prisoner_management", "Prisoner Management", sf_base_att_cha, 10, "Every level of this skill increases maximum number of prisoners by %d. (Leader skill)"),
 ("reserved_1", "Reserved Skill 1", sf_base_att_cha|sf_inactive, 10, "This is a reserved skill."),
 ("reserved_2", "Reserved Skill 2", sf_base_att_cha|sf_inactive, 10, "This is a reserved skill."),

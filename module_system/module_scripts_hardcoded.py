@@ -5256,18 +5256,15 @@ scripts_hardcoded = [
         (try_begin),
             (le, ":troop_level", 23), #26 are good troops and cheap -- too cheap
             (val_add, ":wage", 6), #chief cambia
-            (val_sub, ":wage", ":leadership_level"), #chief cambia
         (else_try),
             (le, ":troop_level", 26),
             (val_add, ":wage", 12), #chief cambia
-            (val_sub, ":wage", ":leadership_level"), #chief cambia
             (val_sub, ":wage", ":persuasion"),
             (val_mul, ":wage", 6),
             (val_div, ":wage", 5),
         (else_try),
             #       (gt, ":troop_level", 23), #27 or higher level expensive
             (val_add, ":wage", 22), #chief cambia
-            (val_sub, ":wage", ":leadership_level"), #chief cambia
             (val_sub, ":wage", ":persuasion"),
             (val_mul, ":wage", 4), #chief cambia
             (val_div, ":wage", 3),
@@ -5337,11 +5334,12 @@ scripts_hardcoded = [
         (val_mul, ":wage", 3),
         (val_div, ":wage", 4),
     (try_end),
-    # (store_skill_level, ":leadership_level", "skl_leadership", "trp_player"),
-    # (store_mul, ":leadership_bonus", 4, ":leadership_level"),
-    # (store_sub, ":leadership_factor", 100, ":leadership_bonus"),
-    # (val_mul, ":wage", ":leadership_factor"),  #wage = wage * (100 - 4*leadership)/100
-    # (val_div, ":wage", 100),
+    # Leadership reduces troop wages by 2% per level, applied to the final wage.
+    (store_mul, ":leadership_bonus", 2, ":leadership_level"),
+    (store_sub, ":leadership_factor", 100, ":leadership_bonus"),
+    (val_mul, ":wage", ":leadership_factor"),
+    (val_add, ":wage", 50), #round correctly
+    (val_div, ":wage", 100),
 
     (try_begin),
         (neq, ":troop_id", "trp_player"),
