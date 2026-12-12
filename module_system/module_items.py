@@ -435,10 +435,10 @@ items = [
     9, weight(3.5)|spd_rtng(120) | weapon_length(115)|swing_damage(16, blunt) | thrust_damage(16, blunt), imodbits_none],
 
 ["tutorial_sword", "Wooden Gladius", [("training_gladius", 0)], itp_type_one_handed_wpn|itp_primary|itp_wooden_parry|itp_wooden_attack|itp_next_item_as_melee, itc_gladius,
-    10, weight(3.0)|difficulty(9)|spd_rtng(100) | weapon_length(55)|swing_damage(20, blunt) | thrust_damage(20, blunt), imodbits_none],
+    10, weight(3.0)|spd_rtng(100) | weapon_length(55)|swing_damage(20, blunt) | thrust_damage(20, blunt), imodbits_none],
 ["tutorial_sword_2", "Wooden Gladius", [("training_gladius", 0)], itp_type_one_handed_wpn|itp_primary|itp_wooden_parry|itp_wooden_attack,
     itc_gladius_2,
-    10, weight(3.0)|difficulty(9)|spd_rtng(100) | weapon_length(55)|swing_damage(25, blunt) | thrust_damage(20, blunt), imodbits_none],
+    10, weight(3.0)|spd_rtng(100) | weapon_length(55)|swing_damage(25, blunt) | thrust_damage(20, blunt), imodbits_none],
 
 # #####
 ["tutorial_dagger", "Dagger", [("dagger_b", 0), ("dagger_b_scabbard", ixmesh_carry)], itp_type_one_handed_wpn|itp_primary|itp_secondary|itp_no_parry, itc_dagger|itcf_carry_dagger_front_left|itcf_show_holster_when_drawn,
