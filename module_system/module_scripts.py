@@ -75059,7 +75059,7 @@ scripts = scripts_hardcoded + [
 #spawn spectators in Roman arenas
 ("spawn_specators", [
     (try_begin), #this only works in arenas of Roman towns, else its bugged
-        (party_slot_eq, "$current_town", slot_center_original_faction, "fac_kingdom_7"),
+        (party_slot_eq, "$current_town", slot_center_culture, "fac_culture_roman"),
         (set_visitors, 41, "trp_guest", 7),
         (set_visitors, 42, "trp_guest_female", 7),
         (set_visitors, 45, "trp_guest", 7),
