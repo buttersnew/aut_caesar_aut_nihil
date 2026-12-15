@@ -1022,14 +1022,7 @@ scene_props = [
 # ("banner_g09", 0, "banner_f09", "0", []),
 # ("banner_g10", 0, "banner_f10", "0", []),
 
-("banner_kingdom_a", 0, "question_mark", "0", []),
-("banner_kingdom_b", 0, "question_mark", "0", []),
-("banner_kingdom_c", 0, "question_mark", "0", []),
-("banner_kingdom_d", 0, "question_mark", "0", []),
-("banner_kingdom_e", 0, "question_mark", "0", []),
-("banner_kingdom_f", 0, "question_mark", "0", []),
-("banner_kingdom_g", 0, "question_mark", "0", []),
-("banner_f21", 0, "question_mark", "0", []),
+("banner_f21", 0, "question_mark", "0", []), # end of the banners; must stay at the same offset as mesh_banner_f21 and mesh_arms_f21
 
 ("tavern_chair_a", 0, "tavern_chair_a", "bo_tavern_chair_a", []),
 ("tavern_chair_b", 0, "tavern_chair_b", "bo_tavern_chair_b", []),
