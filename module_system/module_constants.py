@@ -281,7 +281,7 @@ dplmc_slot_faction_policies_end   = dplmc_slot_faction_mercantilism + 1
 slot_faction_d0_mem_formation           = 231
 slot_faction_d0_mem_formation_space     = 241
 slot_faction_d0_mem_relative_x_flag     = 251
-slot_faction_d0_mem_relative_y          = 261
+slot_faction_d0_mem_relative_y          = 280 #each array holds divisions 0-8; 261-269 ran into slot_faction_hire and the other budget slots
 
 slot_faction_hire               = 262
 slot_faction_wages              = 263
