@@ -245,3 +245,7 @@ always|module_simple_triggers.py|simple_trigger every 0.705882h|(is_between, :sl
 always|module_simple_triggers.py|simple_trigger every 0.705882h|(gt, :rebel_party_tem, -1)	Intended (review round 2): Every branch at lines 9522-9538 assigns a valid template, so the check at line 9540 is a leftover guard.
 never|module_triggers.py|trigger every 0.1h|(eq, $g_move_fast, 1)	Intended (review round 2): All assignments of $g_move_fast to 1 are commented out (module_game_menus.py:4574, 20365), so the trigger at module_triggers.py:1127 is a harmless leftover.
 always|module_scripts.py|script_decide_faction_ai|(this_or_next|is_between, :winning_candidate, "trp_npc1", "trp_knight_1_1_wife")	Intended: Diplomacy safety check, line 17880 already requires an NPC lord
+slot-overlap|module_scripts.py|script_initialize_npcs|(store_add, :slot, :slot_addition, 101)	intro dialog slots are used on companions, the slave slots on other troops
+slot-overlap|module_scripts.py|script_refill_slave_trader_town|(val_add, :female_slot, 127)	slave slots are used on other troops than the home/honorific slots
+slot-overlap|module_scripts.py|script_apply_changes_to_slave_trader|(store_add, :slave_slot, 102, :offset)	slave slots are used on other troops than the intro/backstory slots
+slot-overlap|module_scripts_hardcoded.py|script_game_start|(val_add, :offset, 196)	trade good prices are on towns, slot_lat_* on estates
