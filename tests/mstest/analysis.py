@@ -27,6 +27,8 @@ RESULT_KIND = {
     "store_encountered_party": "p", "store_encountered_party2": "p", "agent_get_party_id": "p",
     "party_get_battle_opponent": "p", "party_get_attached_to": "p", "party_get_cur_town": "p",
     "party_get_template_id": "pt", "party_get_attached_party_with_rank": "p",
+    # -1 when there is none
+    "store_partner_quest": "qst", "store_partner_faction": "fac", "store_random_quest_in_range": "qst",
 }
 LOOP_KIND = {"try_for_parties": "p", "try_for_agents": "agent", "try_for_prop_instances": "prop",
              "try_for_players": "player"}
@@ -107,8 +109,10 @@ def passed_rest(nodes, i):
 
 
 class State:
-    """assigned: locals that are set on every path to this point."""
-    __slots__ = ("loc", "reg", "glo", "slot", "pred", "rel", "ver", "low", "high", "wse2", "assigned", "why")
+    """assigned: locals that are set on every path to this point.
+    off: variables that hold an offset into an entity list, (kind, base, values before the subtraction), from
+         (store_sub, ":offset", ":center", "p_town_1")."""
+    __slots__ = ("loc", "reg", "glo", "slot", "pred", "rel", "ver", "low", "high", "wse2", "assigned", "why", "off")
 
     def __init__(self):
         self.loc, self.reg, self.glo = {}, {}, {}
@@ -117,6 +121,7 @@ class State:
         self.wse2 = None
         self.assigned = frozenset()
         self.why = {}
+        self.off = {}
 
     def copy(self):
         new = State.__new__(State)
@@ -126,6 +131,7 @@ class State:
         new.low, new.high, new.wse2 = self.low, self.high, self.wse2
         new.assigned = self.assigned
         new.why = self.why.copy()
+        new.off = self.off.copy() if self.off else {}
         return new
 
 
@@ -231,9 +237,16 @@ class Analyzer:
         self.depth = 0
         self.alternative = 0
         self.switched = self.exhausted = False
+        # collect: record additions of an entity or slot base and an offset (module-wide pass of checks.py)
+        self.collect = False
+        self.index_uses = []
         by_name = self.operations.by_name
         self.names = {info.code: info.name for info in self.operations.by_code.values()}
         self.eq, self.ge, self.gt = by_name["eq"].code, by_name["ge"].code, by_name["gt"].code
+        self.assign_code = by_name["assign"].code
+        self.adds = {by_name[n].code for n in ("store_add", "val_add") if n in by_name}
+        self.subs = {by_name[n].code for n in ("store_sub", "val_sub") if n in by_name}
+        self.stores = {by_name[n].code for n in ("store_add", "store_sub") if n in by_name}
         self.between = by_name["is_between"].code
         self.slot_ops = {by_name[n].code: spec for n, spec in SLOT_OPS.items() if n in by_name}
         self.vanilla = by_name["is_vanilla_warband"].code if "is_vanilla_warband" in by_name else -1
@@ -410,7 +423,10 @@ class Analyzer:
                 st.why[key] = (known + (here,))[-8:]
 
     def set(self, st, arg, value):
-        self._note_set(st, self._why_key(arg))
+        key = self._why_key(arg)
+        self._note_set(st, key)
+        if st.off and key in st.off:
+            del st.off[key]
         if arg.__class__ is Local:
             st.loc[arg.name] = value
             st.ver["l", arg.name] = self.fresh()
@@ -485,6 +501,7 @@ class Analyzer:
             if second is not None:
                 why[key] = first if first == second else _merge_why(first, second)
         new.why = why
+        new.off = {k: v for k, v in a.off.items() if b.off.get(k) == v} if a.off and b.off else {}
         return new
 
     @staticmethod
@@ -757,8 +774,42 @@ class Analyzer:
             yes, no, low, high = no, yes, 1.0 - high, 1.0 - low
         return verdict, yes, no, low, high, left, right
 
+    def _sentinel(self, op, a):
+        """(gt, ":quest", 0) on a value that is -1 for "none": 0 is a real quest, so the test drops it.
+        Only for kinds whose entry 0 is a real entity; ge/gt/eq with 0 or 1 as the other operand."""
+        right = op.args[1] if len(op.args) > 1 else None
+        if right is None or right.__class__ is not Const or right.kind is not None or a.kind is None:
+            return
+        limit = 1 if op.code == self.ge else 0
+        if right.value != limit or a.empty or a.lo > -1 or not a.contains(0) or not a.contains(-1):
+            return
+        first = self.zero_entity(a.kind)
+        if first is None:
+            return
+        text = {self.eq: ("neq" if op.neg else "eq"), self.ge: ("lt" if op.neg else "ge"),
+                self.gt: ("le" if op.neg else "gt")}[op.code]
+        self.findings.append(Finding("zero-sentinel", op, "%s can be -1 (none) or 0 (%s_%s, a real one); (%s, ..., %d) "
+                                     "treats %s_%s like none, test with -1 instead (ge 0 / lt 0)"
+                                     % (op.args[0], a.kind, first, text, limit, a.kind, first)))
+
+    def zero_entity(self, kind):
+        """Name of entry 0 of an entity list, or None when it is a placeholder (no_item, none...). Troop 0 (the
+        player) and party 0 (the main party) are left out: (gt, ":troop", 0) excludes them on purpose, and
+        troop_get_upgrade_troop returns 0 for "no upgrade"."""
+        table = getattr(self, "_zero_names", None)
+        if table is None:
+            table = self._zero_names = {}
+            for prefix, names in self.program.index.items():
+                zero = next((n for n, i in names.items() if i == 0), None)
+                if zero is not None and prefix not in ("trp", "p") and not (
+                        zero in ("none", "invalid", "dummy") or zero.startswith(("no_", "none_"))):
+                    table[prefix] = zero
+        return table.get(kind)
+
     def _compare(self, op, st):
         a, b = self.arg(st, op, 0), self.arg(st, op, 1)
+        if self.collect and self.reporting:
+            self._sentinel(op, a)
         func = V.compare_eq if op.code == self.eq else V.compare_ge if op.code == self.ge else V.compare_gt
         verdict, ta, tb, fa, fb, low, high = func(a, b)
         wanted = 2 if op.code == self.eq else 6 if op.code == self.ge else 4  # 1: a<b, 2: a==b, 4: a>b
@@ -1037,13 +1088,21 @@ class Analyzer:
         if handler is not None:
             value = handler(st, op)
             if op.args:
-                if code == self.operations.by_name["assign"].code and len(op.args) > 1:
+                if code == self.assign_code and len(op.args) > 1:
                     source = self.argkey(st, op, 1)
+                    tag = st.off.get(self._why_key(op.args[1])) if st.off else None
                     self.set(st, op.args[0], value)
+                    if tag is not None and self._why_key(op.args[0]) is not None:
+                        st.off[self._why_key(op.args[0])] = tag
                     if source[0] in "lgr":
                         mine = self.key(st, op.args[0])
                         if mine != source:
                             st.rel[(source, mine) if source < mine else (mine, source)] = 2
+                elif code in self.adds or code in self.subs:
+                    operands = self._offset_operands(op, st, code)
+                    self.set(st, op.args[0], value)
+                    if operands is not None:
+                        self._offset(op, st, code, operands)
                 else:
                     self.set(st, op.args[0], value)
             return
@@ -1077,6 +1136,41 @@ class Analyzer:
             self._drop_predicates(st)
         if info.wse_only and st.wse2 is not True and self.reporting:
             self.findings.append(Finding("wse2-unguarded", op, "needs (neg|is_vanilla_warband) before it"))
+
+    # -- offsets into entity lists and slot arrays ----------------------------------------------------------
+
+    def _offset_operands(self, op, st, code):
+        """The two operands of an addition or subtraction with their values and offset tags, read before the
+        destination changes. None when an operand is missing."""
+        args = op.args[1:3] if code in self.stores else op.args[0:2]
+        if len(args) < 2:
+            return None
+        out = []
+        for arg in args:
+            key = self._why_key(arg)
+            out.append((arg, self.value(st, arg), st.off.get(key) if st.off and key is not None else None))
+        return out
+
+    def _offset(self, op, st, code, operands):
+        """(store_sub, ":offset", ":center", "p_town_1") tags :offset; (store_add, ":trader", "trp_x", ":offset")
+        is recorded for the indexing checks, and so is (store_add, ":slot", slot_x_begin, ":faction")."""
+        (a, va, ta), (b, vb, tb) = operands
+        dest = self._why_key(op.args[0])
+        if code in self.subs:
+            if dest is not None and b.__class__ is Const and b.kind is not None and a.__class__ is not Const:
+                st.off[dest] = (b.kind, b.value, va.iv)
+            return
+        if not (self.collect and self.reporting):
+            return
+        for (x, vx, tx), (base, _, _) in (((a, va, ta), (b, vb, tb)), ((b, vb, tb), (a, va, ta))):
+            if base.__class__ is not Const or x.__class__ is Const:
+                continue
+            if base.kind is not None:
+                self.index_uses.append(("map" if tx is not None else "offset", self.block, op, base.kind,
+                                        base.value, tx if tx is not None else vx))
+            else:
+                self.index_uses.append(("slot", self.block, op, None, base.value, vx))
+            return
 
     def _slot_access(self, op, st, spec):
         action, kind = spec

@@ -58,8 +58,46 @@ def compile_sandbox(box, max_passes=3):
     result["passes"] = number
     result["ids"] = before
     result["stale_ids"] = sorted(k for k in before if before[k] != repo_ids.get(k)) if result["successful"] else []
+    result["moved_ids"] = {k: sorted(n for n, v in repo_ids.get(k, {}).items() if before[k].get(n, v) != v)
+                           for k in result["stale_ids"]}
     result["messages"] = _messages(result, box)
     return result
+
+
+_IMPORT = re.compile(r"^from\s+IDs\.ID_(\w+)\s+import\s+\*", re.M)
+
+
+def stale_id_uses(ms, moved):
+    """Module files that use numbers from IDs/ID_*.py which moved in this build, by their bare names.
+
+    The compiler reads IDs/ before it writes the new ones, so a single real compile exports the old numbers
+    there (the tomb chest held the wrong items after items were inserted). Names in quotes are resolved by
+    the compiler and are safe. Returns [(file, line of the import, table, [names])]."""
+    import io
+    import tokenize
+    moved = {table: set(names) for table, names in moved.items() if names}
+    if not moved:
+        return []
+    out = []
+    for path in sorted(Path(ms).glob("module_*.py")):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        imports = {m.group(1): text.count("\n", 0, m.start()) + 1 for m in _IMPORT.finditer(text)}
+        tables = [t for t in imports if t in moved]
+        if not tables:
+            continue
+        used = {t: set() for t in tables}
+        try:
+            for token in tokenize.generate_tokens(io.StringIO(text).readline):
+                if token.type == tokenize.NAME:
+                    for table in tables:
+                        if token.string in moved[table]:
+                            used[table].add(token.string)
+        except (tokenize.TokenError, SyntaxError):
+            continue
+        for table in tables:
+            if used[table]:
+                out.append((path.name, imports[table], table, sorted(used[table])))
+    return out
 
 
 def _messages(result, box):

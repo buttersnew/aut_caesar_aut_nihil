@@ -43,6 +43,14 @@ It runs twice: once with only what each block shows ("proven"), once with the va
 assigns to each global, slot and script parameter ("module-wide"). Findings are compared with the base
 commit by a fingerprint of check, file, block and operation text, so moved code is not reported as new.
 
+**Computed indexes.** During the module-wide pass the interpreter tags a variable that holds an offset into
+an entity list (`(store_sub, ":offset", ":center", "p_town_1")`) and records every addition of a base constant
+and an offset. `indexing.py` then checks that slot arrays (`slot_x_begin + faction`) do not reach named slots
+of the same object type, that `"trp_x" + offset` stays inside its list and its block of matching names, and
+that two lists indexed by the same offset line up by name. `layout.py` checks the begin/end groups of
+`module_constants.py`. After the sandbox compile, `compiling.stale_id_uses` lists module files that use moved
+IDs as bare names.
+
 **Cost.** A coarse worst-case count of operations per game day or battle second per block; `check` reports
 only blocks whose cost grew a lot. The real numbers come from the engine runs.
 
@@ -80,6 +88,7 @@ The game folder is found through the `[dev]` export folder in `module_info.py` /
 | `mstest/sandbox.py`, `compile_driver.py`, `compiling.py` | Sandbox compile |
 | `mstest/loader.py`, `blocks.py`, `opinfo.py` | Loading the module with source lines; operation metadata |
 | `mstest/values.py`, `analysis.py`, `checks.py`, `explain.py`, `cost.py` | Static analysis |
+| `mstest/indexing.py`, `layout.py` | Computed slot and entity indexes; begin/end groups of the constants |
 | `mstest/runner.py`, `worker.py`, `tasks.py` | Working tree vs. base, analysis process |
 | `mstest/engine.py`, `counters.py`, `profile.py` | Engine runs, condition counters, profiler reader |
 | `selftest/` | Tests of the framework |

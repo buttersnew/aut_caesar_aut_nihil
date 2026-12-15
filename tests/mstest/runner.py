@@ -60,6 +60,12 @@ def analyse(box, label):
     out["messages"] = result["messages"]
     for key in ("findings", "structure", "cost"):
         out[key] = result[key]
+    for file, line, table, names in compiling.stale_id_uses(box.ms, build.get("moved_ids", {})):
+        shown = ", ".join(names[:6]) + (" ..." if len(names) > 6 else "")
+        item = checks.Result("stale-id-import", "warning", file, line, "", "from IDs.ID_%s import *" % table,
+                             "%d numbers from IDs/ID_%s.py moved in this build and %s uses them by name (%s): compile "
+                             "twice, or write them as strings" % (len(names), table, file, shown))
+        out["findings"].append(item.as_dict() | {"count": 1})
     return out
 
 

@@ -38,7 +38,7 @@ class Integration(unittest.TestCase):
         folder, ms = _copy()
         try:
             script = ms / "module_scripts.py"
-            line = _plant(script, '("spawn_quick_battle_army",[', [
+            line = _plant(script, '("spawn_quick_battle_army", [', [
                 "    (store_random_in_range, \":acan_t\", 0, 10),",
                 "    (try_begin),",
                 "      (eq, \":acan_t\", 3),",
@@ -59,7 +59,7 @@ class Integration(unittest.TestCase):
     def test_compile_errors_point_to_the_line(self):
         folder, ms = _copy()
         try:
-            line = _plant(ms / "module_scripts.py", '("spawn_quick_battle_army",[', [
+            line = _plant(ms / "module_scripts.py", '("spawn_quick_battle_army", [', [
                 "    (assign, \":acan_x\", \"trp_does_not_exist_acan\"),",
             ])
             report = runner.run_check("HEAD", with_base=False, source=ms, name="selftest")
@@ -74,7 +74,7 @@ class Integration(unittest.TestCase):
     def test_python_syntax_error(self):
         folder, ms = _copy()
         try:
-            line = _plant(ms / "module_scripts.py", '("spawn_quick_battle_army",[', [
+            line = _plant(ms / "module_scripts.py", '("spawn_quick_battle_army", [', [
                 "    (assign, \":a\", 1)",
                 "    (assign, \":b\", 2),",
             ])

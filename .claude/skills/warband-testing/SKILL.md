@@ -39,6 +39,12 @@ Checks (level depends on how certain the result is):
 | `slot-type` | A `slot_party_*` constant used with `troop_*_slot` and similar |
 | `global-never-set` | Global is read but never assigned anywhere (always 0) |
 | `maybe-unset` | Local is read where some path has not set it (it is 0 there); the compiler only checks text order |
+| `slot-overlap` | `slot_x_begin + <faction/troop/number>` reaches slots that have their own name: the array overwrites them. Error when the offset is an entity reference, warning for plain numbers |
+| `id-out-of-block` | `"trp_x" + offset` runs past the end of the list, or past the block of matching names (`p_town_50` lands on an unrelated troop) |
+| `parallel-order` | An offset from one list is used on another (`pt_` -> `str_`, `p_` -> `trp_`) and the names do not line up: an entry was inserted or moved in one list only |
+| `zero-sentinel` | `(gt, ":quest", 0)` on a value that is -1 for none: entry 0 is a real quest/faction/template. Test with `(ge, x, 0)`. Troop 0 and party 0 are left out (excluding them is intended) |
+| `range-end` | In `module_constants.py`, a numbered constant is not below the `_end` of its group (or not inside `_begin`..`_end`) |
+| `stale-id-import` | IDs moved in this build and a module file uses them as bare names from `from IDs.ID_x import *`: a single real compile exports the old numbers there. Compile twice, or write them as strings |
 
 `(module-wide)` after a finding means it relies on what the whole module assigns (all values ever stored in
 a global, slot or script parameter). Everything not set is 0, as in the engine.

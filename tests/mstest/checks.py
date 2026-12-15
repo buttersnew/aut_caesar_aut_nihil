@@ -31,6 +31,12 @@ TEXT = {
     "slot-type": "slot belongs to a different kind of object",
     "maybe-unset": "local variable may be unset here",
     "neg-call-script": "neg has no effect on call_script",
+    "slot-overlap": "computed slot array runs into named slots",
+    "id-out-of-block": "computed reference reaches past the end of its list",
+    "parallel-order": "two lists indexed by the same offset do not line up",
+    "zero-sentinel": "0 is a real entity here, -1 means none",
+    "range-end": "constant lies outside the begin/end range of its group",
+    "stale-id-import": "a single real compile exports outdated numbers here",
 }
 REPEATED = 4  # this many identical findings in one block are one finding with a count
 
@@ -81,7 +87,21 @@ class Checker:
         self.globals()
         self.unused()
         self.slot_types()
+        self.indexing()
+        self.layout()
         return self.results
+
+    # -- computed indexes and constant layout -------------------------------------------------------------
+
+    def indexing(self):
+        from .indexing import Indexing
+        Indexing(self).run(self.analyzer.index_uses)
+
+    def layout(self):
+        from . import layout
+        for line, end, member, detail in layout.check(self.program):
+            self.results.append(Result("range-end", "error", "module_constants.py", line, "", "%s / %s" % (end, member),
+                                       detail, source=self.source("module_constants.py", line)))
 
     # -- paths, conditions, loops ---------------------------------------------------------------------------
 
@@ -112,7 +132,9 @@ class Checker:
         second = analysis.Domains()
         self._sweep(second, False)
         an.domains = self.domains = second
+        an.collect = True
         module = self._sweep(None, True)
+        an.collect = False
         proven = set()
         for block, f in local:
             proven.add((id(f.op), f.check))
