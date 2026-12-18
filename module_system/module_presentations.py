@@ -25577,7 +25577,7 @@ presentations = presentations_wse2 + [
                     (party_is_active, ":enemy"),
                     (display_message, "@Can't disband the auxiliary unit as it is in battle!", message_alert),
                 (else_try),
-                    (call_script, "script_troop_set_rank", ":aux_commander", slot_troop_legion, -1),
+                    (call_script, "script_troop_set_rank", ":aux_commander", slot_troop_aux, -1),
                     (try_begin),
                         (troop_slot_eq, ":aux_commander", slot_lord_reputation_type, lrep_martial),
                         (call_script, "script_change_player_relation_with_troop", ":aux_commander", -30),
