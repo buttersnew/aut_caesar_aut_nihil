@@ -1,4 +1,4 @@
-6202
+6205
 qstr_Recieved_damage_from Recieved_damage_from_fire!
 qstr_{s1}_has_thrown_his_ {s1}_has_thrown_his_spear_{reg19}_units_far.
 qstr_You_rescued_Mathildi You_rescued_Mathildiz!
@@ -6201,3 +6201,6 @@ qstr_{!}INFO:_Red_Sea:_{s {!}INFO:_Red_Sea:_{s1}_heads_for_{s2}_(shore_{reg3})_a
 qstr_Your_court_is_now_at Your_court_is_now_at_{s14}.
 qstr_{!}{s12} {!}{s12},
 qstr_{s12}_{s14} {s12}_{s14}
+qstr_Without_the_senate_s Without_the_senate's_recognition,_your_right_to_rule_falls_to_{reg50}.
+qstr_Your_right_to_rule_c Your_right_to_rule_cannot_rise_above_{reg50}_until_you_legitimise_your_rule_with_the_senate.
+qstr_Your_right_to_rule_ca Your_right_to_rule_cannot_rise_above_{reg50}_while_you_serve_another_as_a_vassal.

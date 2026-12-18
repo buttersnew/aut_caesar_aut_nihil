@@ -1,5 +1,5 @@
 scene_propsfile version 1
- 1718
+ 1711
 spr_invalid_object 0 0 question_mark 0 0
 
 
@@ -994,27 +994,6 @@ spr_banner_legion_vexilium_gemina_xiii 0 0 banner_legion_vexilium_gemina_xiii 0 
 
 
 spr_banner_legion_vexilium_galbiana_vii 0 0 banner_legion_vexilium_galbiana_vii 0 0
-
-
-spr_banner_kingdom_a 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_b 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_c 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_d 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_e 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_f 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_g 0 0 question_mark 0 0
 
 
 spr_banner_f21 0 0 question_mark 0 0
@@ -5015,7 +4994,7 @@ spr_alexandria_lighthouse_icon 0 0 town_alexandria_lighthouse bo_town_alexandria
 spr_basic_chariot 1933312 1 basic_chariot_unified_nohorse bo_basic_chariot_unified_nohorse 3
 -40.000000  11 2071 1 1224979098644774912 1814 2 1224979098644774912 500 2124 1 1000 731 2 10 0 730 2 10 15 729 2 10 5000 1871 2 1224979098644774912 10 4 0 550 3 1224979098644774912 4 0 510 3 1224979098644774912 3 -1 3 0 
 -42.000000  3 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
--43.000000  1 1 2 936748722493064164 1080863910568920682 
+-43.000000  1 1 2 936748722493064164 1080863910568920675 
 
 
 spr_basic_chariot_destroyed 851968 0 basic_chariot_unified_destroyed bo_basic_chariot_unified_destroyed 2
@@ -5026,7 +5005,7 @@ spr_basic_chariot_destroyed 851968 0 basic_chariot_unified_destroyed bo_basic_ch
 spr_basic_chariot_b 1933312 1 basic_chariot_unified_nohorse_b bo_basic_chariot_unified_nohorse 3
 -40.000000  11 2071 1 1224979098644774912 1814 2 1224979098644774912 500 2124 1 1000 731 2 10 0 730 2 10 15 729 2 10 5000 1871 2 1224979098644774912 10 4 0 550 3 1224979098644774912 4 0 510 3 1224979098644774912 3 -1 3 0 
 -42.000000  3 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
--43.000000  1 1 2 936748722493064164 1080863910568920684 
+-43.000000  1 1 2 936748722493064164 1080863910568920677 
 
 
 spr_basic_chariot_b_destroyed 851968 0 basic_chariot_unified_destroyed_b bo_basic_chariot_unified_destroyed 2
@@ -5037,7 +5016,7 @@ spr_basic_chariot_b_destroyed 851968 0 basic_chariot_unified_destroyed_b bo_basi
 spr_quadriga_chariot 1933312 1 quadriga_chariot_unified_nohorse bo_basic_chariot_unified_nohorse 3
 -40.000000  11 2071 1 1224979098644774912 1814 2 1224979098644774912 750 2124 1 1000 731 2 10 0 730 2 10 15 729 2 10 5000 1871 2 1224979098644774912 10 4 0 550 3 1224979098644774912 4 0 510 3 1224979098644774912 3 -1 3 0 
 -42.000000  3 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
--43.000000  1 1 2 936748722493064164 1080863910568920686 
+-43.000000  1 1 2 936748722493064164 1080863910568920679 
 
 
 spr_quadriga_chariot_destroyed 851968 0 quadriga_chariot_unified_destroyed bo_basic_chariot_unified_destroyed 2

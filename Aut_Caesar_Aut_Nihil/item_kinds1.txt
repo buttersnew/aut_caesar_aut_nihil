@@ -52,11 +52,11 @@ itemsfile version 3
  0
 0
 
- itm_tutorial_sword Wooden_Gladius Wooden_Gladius 1  training_gladius 0  541458434 9277431725082804224 10 0 3.000000 100 0 0 0 9 0 100 0 55 0 532 532
+ itm_tutorial_sword Wooden_Gladius Wooden_Gladius 1  training_gladius 0  541458434 9277431725082804224 10 0 3.000000 100 0 0 0 0 0 100 0 55 0 532 532
  0
 0
 
- itm_tutorial_sword_2 Wooden_Gladius Wooden_Gladius 1  training_gladius 0  4587522 9259417326573322254 10 0 3.000000 100 0 0 0 9 0 100 0 55 0 532 537
+ itm_tutorial_sword_2 Wooden_Gladius Wooden_Gladius 1  training_gladius 0  4587522 9259417326573322254 10 0 3.000000 100 0 0 0 0 0 100 0 55 0 532 537
  0
 0
 
@@ -495,17 +495,17 @@ itemsfile version 3
  itm_basic_chariot_horse Biga_Russata_(Red_two-horse_chariot) Biga_Russata_(Red_two-horse_chariot) 1  basic_chariot 0  4097 0 75000 41876193280 0.000000 70 0 0 0 0 200 40 50 105 0 80 0
  0
 1
--50.000000  1 1 2 936748722493064166 1080863910568920681 
+-50.000000  1 1 2 936748722493064166 1080863910568920674 
 
  itm_basic_chariot_b_horse Biga_Veneta_(Blue_Two-Horse_Chariot) Biga_Veneta_(Blue_Two-Horse_Chariot) 1  basic_chariot_2 0  4097 0 75000 41876193280 0.000000 70 0 0 0 0 200 40 50 105 0 80 0
  0
 1
--50.000000  1 1 2 936748722493064166 1080863910568920683 
+-50.000000  1 1 2 936748722493064166 1080863910568920676 
 
  itm_quadriga_chariot_horse Currus_Triumphalis_(Rich_Four_Horse_Chariot) Currus_Triumphalis_(Rich_Four_Horse_Chariot) 1  quadriga_chariot 0  4097 0 150000 41876193280 0.000000 70 0 0 0 0 200 40 50 105 0 80 0
  0
 1
--50.000000  1 1 2 936748722493064166 1080863910568920685 
+-50.000000  1 1 2 936748722493064166 1080863910568920678 
 
  itm_sumpter_horse Packhorse Packhorse 1  sumpter_horse 0  65537 0 1034 41876193280 0.000000 90 0 14 0 1 100 39 35 100 0 9 0
  0

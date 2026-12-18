@@ -1,5 +1,5 @@
 scenesfile version 1
- 946
+ 947
 scn_random_scene random_scene 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
@@ -3784,3 +3784,7 @@ scn_berenike_castle_in berenike_castle_in 1 egy_throneroom bo_egy_throneroom -10
   1  100000 
   0 
  0 
+scn_village_red_sea_port village_red_sea_port 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002300005000008c22e000059ad00002f4b00005564 
+  0 
+  0 
+ outer_terrain_beach_desert 

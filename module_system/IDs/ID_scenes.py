@@ -945,4 +945,5 @@ scn_cotini_castle_interior_1 = 942
 scn_cotini_town_prison_1 = 943
 scn_berenike_castle_ex = 944
 scn_berenike_castle_in = 945
+scn_village_red_sea_port = 946
 scn_exit = 100000

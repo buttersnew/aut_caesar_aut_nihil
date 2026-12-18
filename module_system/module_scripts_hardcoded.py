@@ -3143,6 +3143,12 @@ scripts_hardcoded = [
         (try_end),
     (try_end),
 
+    # Red Sea harbour villages
+    (party_set_slot, "p_village_272", slot_town_center, "scn_village_red_sea_port"), # Adulis
+    (party_set_slot, "p_village_276", slot_town_center, "scn_village_red_sea_port"), # Leuke Kome
+    (party_set_slot, "p_village_284", slot_town_center, "scn_village_red_sea_port"), # Mawazaah
+    (party_set_slot, "p_village_285", slot_town_center, "scn_village_red_sea_port"), # Al As'a
+
     # emesa
     (party_set_slot, "p_village_110", slot_town_center, "scn_village_emesa"),
 
