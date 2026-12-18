@@ -403,11 +403,11 @@ class Checker:
     # -- slot naming (the existing helper script) ------------------------------------------------------------
 
     def slot_types(self):
-        """aux_functions/check_slot_operations.py, cached per file content."""
+        """tools/check_slot_operations.py, cached per file content."""
         import hashlib
         import json
         from . import paths
-        script = paths.REPO / "aux_functions" / "check_slot_operations.py"
+        script = paths.REPO / "tools" / "check_slot_operations.py"
         if not script.exists():
             return
         module = None

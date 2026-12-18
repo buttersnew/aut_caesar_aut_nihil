@@ -6,10 +6,10 @@ The export folder from module_system/compile_config.ini is the source of truth f
 OpenBRF and the in-game editors work on the module the game loads. The repository copy in
 Aut_Caesar_Aut_Nihil/ follows it.
 
-    python aux_functions/sync_assets.py status          # differences, nothing is changed
-    python aux_functions/sync_assets.py pull            # copy new and changed files export -> repository
-    python aux_functions/sync_assets.py pull --delete   # also delete repository files missing in the export folder
-    python aux_functions/sync_assets.py status --profile main
+    python tools/sync_assets.py status          # differences, nothing is changed
+    python tools/sync_assets.py pull            # copy new and changed files export -> repository
+    python tools/sync_assets.py pull --delete   # also delete repository files missing in the export folder
+    python tools/sync_assets.py status --profile main
 
 The export folder follows compile_config.ini like the compiler (profile auto: main branch -> [main],
 every other branch -> [dev]). Covered: Textures/, Resource/, SceneObj/, Music/, Sounds/ and *.brf

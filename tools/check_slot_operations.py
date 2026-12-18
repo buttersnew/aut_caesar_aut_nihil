@@ -17,8 +17,8 @@ Unknown slot identifiers (e.g. bare numeric expressions or exotic aliases
 that can't be categorised) are silently skipped – no false positives.
 
 Usage:
-    python aux_functions/check_slot_operations.py
-    python aux_functions/check_slot_operations.py --verbose   # also show skipped unknowns
+    python tools/check_slot_operations.py
+    python tools/check_slot_operations.py --verbose   # also show skipped unknowns
 """
 
 import ast

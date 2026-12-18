@@ -12,10 +12,13 @@ API:
     t.height(x, y)                         # height at world positions (arrays), on the game's triangles
 """
 import math
+import os
 import struct
 import sys
 
 import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 F = np.float32
 PI = F(3.14159265)
@@ -679,9 +682,11 @@ def _norm2(v):
 
 def read_ground_layers(path):
     """{layer name: (width, height, values)} of the ground paint section of a .sco (after the AI mesh)."""
-    d = open(path, "rb").read()
-    sys.path.insert(0, __file__.rsplit("\\", 1)[0].rsplit("/", 1)[0])
-    from sco_replace import read_sco
+    if HERE not in sys.path:
+        sys.path.insert(1, HERE)
+    from sco_replace import read_sco   # here, so the generator itself needs no BRF readers
+    with open(path, "rb") as fh:
+        d = fh.read()
     tail = read_sco(d)[2]
     if len(tail) < 8:
         return {}

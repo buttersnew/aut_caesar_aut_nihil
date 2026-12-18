@@ -12,13 +12,8 @@ Builds new scene prop meshes by placing copies of existing meshes (moved, rotate
 | `counts.py` | Vertex and triangle counts of meshes: `python counts.py <brf>... [--grep REGEX]` |
 | `design.py` | The props of this mod (`market_stand_cloth`, `market_stand_food`, `market_stand_spices`, `weapon_stand_<culture>`, `table_tavern_meal_*` / `tavern_table_*_meal_*`, `roman_palace_table_large_meal_*` / `roman_palace_table_small_meal_a`). `python design.py <module> <module>/Resource/props_acan.brf <preview folder> [names, "weapon_stand_*"]`; also writes `_overview_N.png` sheets. |
 | `weapons.py` | Shields, blades, spears and extras per culture for the weapon stands. |
-| `sco_replace.py` | Replace props in a scene and fit the new prop into the old one's bounding box: `python sco_replace.py <module> <file.sco> old=new ... [--dry-run]` |
-| `sco_aimesh.py` | Move an existing AI mesh onto the walkways of wall props (quick fit after `sco_replace.py`). |
-| `sco_aibuild.py` | Build a complete new AI mesh for a scene: `python sco_aibuild.py <module> <scene id or .sco> [--dry-run] [--png preview.png] [--zoom x0,x1,y0,y1] [--dump x0,x1,y0,y1] [--force]`. Refuses to write if a quality check fails. Details in its docstring. |
-| `aimesh_geom.py` | Mesh part of `sco_aibuild.py`: welding, vertex merging with checks, convex pieces and quad strips, ladder edges, T-junction repair, cleanup, checks, preview. |
-| `terraingen.py` | The game's terrain generator (Python port of cmpxchg8b's TerrainGen, recovered by Swyter): terrain code + painted elevation of a `.sco` -> heights. `python terraingen.py <code> [--sco file.sco]` |
 
-Backups: every script that writes a `.sco` first copies it to `<module>/sco_backups/<scene>/<date_time>_<step>.sco` (outside `SceneObj`). AI mesh vertices lie 0.25 m above the surface, as in meshes made in the game's editor; `sco_aibuild.py` matches this.
+AI meshes and `.sco` scene files (prop replacement in scenes, terrain heights, AI mesh builders) are in `tools/aimesh/` (see its `README.md`).
 
 Rules (see `.claude/skills/warband-scene-props/SKILL.md`):
 - At most **5000 vertices per prop** (all submeshes together); `design.py` refuses to write a prop over the limit.

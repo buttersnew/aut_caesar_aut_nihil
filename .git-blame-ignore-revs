@@ -1,4 +1,4 @@
-# Whitespace-only formatting commits (aux_functions/format_module.py). Hide them in blame with:
+# Whitespace-only formatting commits (tools/format_module.py). Hide them in blame with:
 #   git config blame.ignoreRevsFile .git-blame-ignore-revs
 # GitHub and VS Code (GitLens) pick this file up automatically.
 

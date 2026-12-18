@@ -1,4 +1,4 @@
-"""The commit-msg trailer check (aux_functions/check_commit_message.py)."""
+"""The commit-msg trailer check (tools/check_commit_message.py)."""
 import subprocess
 import sys
 import tempfile
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from mstest import paths
 
-sys.path.insert(0, str(paths.REPO / "aux_functions"))
+sys.path.insert(0, str(paths.REPO / "tools"))
 import check_commit_message as cc  # noqa: E402
 
 GOOD = "Changelog: Fixed: Senate events 6 to 9 never appeared; the event chain stopped after the fifth event."
@@ -103,7 +103,7 @@ class HookScript(unittest.TestCase):
     def run_hook(self, message):
         message_file = self.repo / "message.txt"
         message_file.write_text(message, encoding="utf-8")
-        return subprocess.run([sys.executable, str(paths.REPO / "aux_functions" / "check_commit_message.py"),
+        return subprocess.run([sys.executable, str(paths.REPO / "tools" / "check_commit_message.py"),
                                "--message-file", str(message_file)], cwd=self.repo, capture_output=True, text=True)
 
     def stage(self, path, text):

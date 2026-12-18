@@ -22,7 +22,7 @@ Every town needs one master craftsman, and every walled center one seneschal and
 3. **Cultures with gaps:** `arabian`, `nubian`, `saka` have no town/castle scene branch and miss building name, picture and icon branches. Building names follow the builder's culture, so players who choose these cultures get no building names. Their centers are covered by overrides (Petra) and by `init_desert_cities` (minor towns). Never use them as templates.
 4. **Darta** (`trp_baquates_princess`) belongs to `fac_nasamones` although her parents are the Baquates rulers; possibly intended (a commented-out marriage to the Nasamones king).
 
-New hero faces must stay inside their skin's lists: `python aux_functions/face_keys.py check` reports 0 problems.
+New hero faces must stay inside their skin's lists: `python tools/face_keys.py check` reports 0 problems.
 
 ## Design choices that look like bugs
 - Alans, Teutones, Piktoi and Autololes get no formation in `get_default_formation` ("riffraff don't use formations"); rebels and minor factions use the shield formation.

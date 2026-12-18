@@ -9,7 +9,9 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 |------|---------|
 | `module_system/` | Module system source (`module_*.py`, `header_*.py`) and the compiler |
 | `Aut_Caesar_Aut_Nihil/` | Mod folder: assets, exported data, and shaders (`mb_src.fx`, `postFX.fx`, `fx_configuration.h`) |
-| `aux_functions/` | Python helper and check scripts, the module formatter, and `companion_dialogues_input/` drafts |
+| `tools/` | Python helper and check scripts, the module formatter, and `companion_dialogues_input/` drafts |
+| `tools/aimesh/` | AI mesh builders and `.sco` scene file tools |
+| `tools/scene_gen/` | Scene generator: scenes from heightmaps, colour maps and real-world data |
 | `data_sourcefiles/` | Flora and skybox definitions |
 | `docs/` | Documentation: `companions.md`, changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
 | `quest_summaries/` | Summaries of quests, equipment types, and troop types |
@@ -30,6 +32,7 @@ Load the matching skill before starting the task.
 | `warband-map-icons` | Settlement map icons built from existing mesh parts: towns, castles, villages, harbours, icon assignment |
 | `warband-scene-props` | New scene props combined from existing meshes as submeshes (max 5000 vertices, all in `props_acan.brf`) |
 | `warband-aimesh` | Automatic AI meshes for scenes, replacing props in `.sco` files, scene terrain from the terrain code |
+| `warband-scene-gen` | Generated scenes from heightmaps, colour maps and real-world data; the `--demo` test kinds |
 | `warband-companions` | Creating, changing, or balancing companions |
 | `warband-factions` | New kingdoms, minor factions, bandit factions, and cultures |
 | `ancient-linguist` | Names and titles in 1st century AD languages |
@@ -51,7 +54,7 @@ This is a **Warband Module System**, not a standard Python application. The `mod
 6. **Avoid editing `header_*.py`** unless a new constant is required; it affects the whole build.
 
 ## Code Style
-All `module_system/module_*.py` files are formatted by `aux_functions/format_module.py`. It changes whitespace only and verifies that the code stays identical, so it is always safe to run.
+All `module_system/module_*.py` files are formatted by `tools/format_module.py`. It changes whitespace only and verifies that the code stays identical, so it is always safe to run.
 
 - **4 spaces, no tabs, no trailing whitespace.** CRLF line endings and UTF-8 without BOM stay as they are.
 - **Top-level list entries start in column 0**, and so does the closing `]` of the list. Continuation lines of an entry are indented one level (animations, items, troops, menus). Exception: when a block opened on the entry's first line closes at the start of a line (dialogs `], "text",`, triggers `], [`), the rest of that entry stays in column 0.
@@ -63,11 +66,11 @@ All `module_system/module_*.py` files are formatted by `aux_functions/format_mod
 - **Spacing:** `, ` after commas, no space before commas or inside brackets, one space before a trailing comment.
 - **Comments:** commented-out code keeps its text and is indented like the surrounding code.
 
-After editing module files, run `python aux_functions/format_module.py --write` (optionally with file names). `python tests/check.py` reports unformatted files as errors. Patterns for every entry type are in `.claude/skills/warband-core/references/dsl-syntax.md`.
+After editing module files, run `python tools/format_module.py --write` (optionally with file names). `python tests/check.py` reports unformatted files as errors. Patterns for every entry type are in `.claude/skills/warband-core/references/dsl-syntax.md`.
 
 A pre-commit hook (`.githooks/pre-commit`) checks the staged module files. If any is not formatted, it formats the file in the working tree and blocks the commit; review, `git add` and commit again. A commit-msg hook (`.githooks/commit-msg`) blocks a commit that changes game code or assets without a valid Changelog trailer (see below). Enable both once per clone with `git config core.hooksPath .githooks`. Do not bypass them with `--no-verify` unless the user asks.
 
-To prove that a change left the build untouched (formatting, refactoring), run `python aux_functions/compare_build.py [git-ref]`. It compiles a commit and the working tree in sandboxes and compares every exported file byte for byte.
+To prove that a change left the build untouched (formatting, refactoring), run `python tools/compare_build.py [git-ref]`. It compiles a commit and the working tree in sandboxes and compares every exported file byte for byte.
 
 ## Conventions
 - Follow the naming and layout of surrounding entries: lowercase identifiers with underscores.
@@ -121,7 +124,7 @@ python compile.py tag nested_loops
 Covered: `Textures/`, `Resource/` (`.brf`), `SceneObj/` (`.sco`), `Music/`, `Sounds/`, and `.brf` files in the module root. Shaders (`.fx`), `Data/` and the exported `.txt` files come from the repository and the compiler.
 
 - Create or change binary assets **in the export folder** (e.g. run the `warband-brf` tool on the export folder's BRF, put new `.dds` files into its `Textures/`), never only in the repository.
-- Then copy them into the repository: `python aux_functions/sync_assets.py pull`. Check with `python aux_functions/sync_assets.py status` (exit code 0 = in sync).
+- Then copy them into the repository: `python tools/sync_assets.py pull`. Check with `python tools/sync_assets.py status` (exit code 0 = in sync).
 - Before changing an asset, run `status`. If the repository has files or newer changes the export folder lacks, ask the user before overwriting anything.
 - Never delete files in the export folder; `pull --delete` removes repository files only when the user removed them in the export folder on purpose.
 - The compiler's `sync` mirrors the export folder to the Steam installation and deletes files that exist only there, so assets must live in the export folder.

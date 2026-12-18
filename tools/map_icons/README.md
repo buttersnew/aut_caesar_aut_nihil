@@ -18,8 +18,8 @@ Pass `steppe_fake_houses.dds` as fourth argument to `design.py` for a textured p
 Rebuild after changing `design.py` (export folder = the module the game loads):
 
 ```powershell
-python aux_functions/map_icons/design.py "<export>/Resource/icon_settlements.brf" "<export>/Resource/icon_settlements_acan.brf" preview.png
-python aux_functions/sync_assets.py pull
+python tools/map_icons/design.py "<export>/Resource/icon_settlements.brf" "<export>/Resource/icon_settlements_acan.brf" preview.png
+python tools/sync_assets.py pull
 ```
 
 Part numbers are those shown by `render.py` (parts sorted by triangle count). Only scale rotated parts uniformly or in height; stretch in x/y only axis-aligned parts (`icon_berber_town` part 13, used by `box`).

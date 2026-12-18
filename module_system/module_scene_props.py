@@ -3589,7 +3589,7 @@ scene_props = [
 ("mud_wall_tower_1", 0, "mud_wall_tower_1", "bo_egy_wall_tower2", []),
 ("mud_wall_tower_2", 0, "mud_wall_tower_2", "bo_egy_wall_tower1", []),
 
-# from 'props_acan.brf' (aux_functions/scene_props/design.py): market stands on the village_stand collision
+# from 'props_acan.brf' (tools/scene_props/design.py): market stands on the village_stand collision
 ("market_stand_cloth", 0, "market_stand_cloth", "bovillage_stand", []),
 ("market_stand_food", 0, "market_stand_food", "bovillage_stand", []),
 ("market_stand_spices", 0, "market_stand_spices", "bovillage_stand", []),

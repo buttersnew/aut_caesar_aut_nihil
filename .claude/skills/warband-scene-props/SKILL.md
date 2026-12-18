@@ -5,7 +5,7 @@ description: Create new scene props (market stands, decorated variants, clutter 
 
 # Scene props from existing meshes
 
-New props are built without OpenBRF: the scripts in `aux_functions/scene_props/` place copies of existing meshes (move, rotate, scale) and write the result into a BRF. Read `aux_functions/scene_props/README.md` for the script list; load `warband-brf` for BRF basics and `warband-map-icons` for the shared mesh helpers (`aux_functions/map_icons/compose.py`).
+New props are built without OpenBRF: the scripts in `tools/scene_props/` place copies of existing meshes (move, rotate, scale) and write the result into a BRF. Read `tools/scene_props/README.md` for the script list; load `warband-brf` for BRF basics and `warband-map-icons` for the shared mesh helpers (`tools/map_icons/compose.py`).
 
 `<export>` is the export folder from `module_system/compile_config.ini` (dev branch: the `dev` module).
 
@@ -32,19 +32,19 @@ New props are built without OpenBRF: the scripts in `aux_functions/scene_props/`
 
 ## Props that change with the culture
 One placeable prop swaps itself at mission start for a culture variant (example: the weapon stand).
-- Build one variant per culture, named `<prop>_<culture>` (`weapon_stand_*`, items per culture in `aux_functions/scene_props/weapons.py`, chosen from what that culture's troops carry).
+- Build one variant per culture, named `<prop>_<culture>` (`weapon_stand_*`, items per culture in `tools/scene_props/weapons.py`, chosen from what that culture's troops carry).
 - In `module_scene_props.py`: the placeable prop (`weapon_stand`, mesh of one variant for the editor), then the variants **in the order of the cultures in `module_factions.py`** (`cultures_begin` ... `cultures_end`), so `variant = spr_<prop>_dacian + culture - cultures_begin`.
 - `script_set_weapon_stands` does the `replace_scene_props`: culture of `$g_encountered_party` if it is a center, otherwise the player's culture (`slot_troop_culture` of `trp_player`), otherwise Roman. It runs from `script_change_banners_and_chest` (town, castle, village and most center missions) and `script_remove_siege_objects` (sieges). A mission that calls neither shows the editor variant.
 - Item meshes lie along +y with the grip at the origin; shields face +z with their upright axis along x. `place_item()` moves all submeshes of an item together (`rz0`, `rx`, `rz`).
 
 ## Workflow
 Run from the repository root.
-1. **Look:** `python aux_functions/scene_props/look.py <export> <tmp>\a.png village_stand table_trestle_small` (textured, all submeshes). `brfany.py <brf> --grep X` lists meshes with bounding boxes; `counts.py` lists vertex counts.
-2. **Design** in `aux_functions/scene_props/design.py` (add to `PROPS`).
+1. **Look:** `python tools/scene_props/look.py <export> <tmp>\a.png village_stand table_trestle_small` (textured, all submeshes). `brfany.py <brf> --grep X` lists meshes with bounding boxes; `counts.py` lists vertex counts.
+2. **Design** in `tools/scene_props/design.py` (add to `PROPS`).
 3. **No items stuck in each other:** `design.py` prints `OVERLAP a and b` for placed items whose bounding boxes intersect (apple in a cup, jug in a bowl, bolts in a counter). Fix every one before installing. Pieces that belong together get the same `group` (food on its plate, a heap in its bowl, bolts on their counter with the drape, spears in the rack); `setting()`, `basket_of()` and `bolts()` set it. A heap marked `inside` (set by `fruit()` / `basket_of()`) is checked against the real surface of its container: every heap vertex must lie in the open cavity, with nothing of the container above it, or `design.py` reports `x clips through y: n of m vertices`. `fit_heaps()` gets there automatically: `prop.fit_heap()` picks the largest scale and lowest lift at which the heap lies in the cavity and rises at most `ABOVE_RIM` (0.03) over the rim. Bounding boxes are conservative: for tilted or diagonal items, reason about the real shape before grouping them.
-4. **Preview:** `python aux_functions/scene_props/design.py <export> <tmp>\props_acan.brf <tmp>\pv [names]` and read the PNGs (views from the open side, front, top, back). Show the user before installing.
+4. **Preview:** `python tools/scene_props/design.py <export> <tmp>\props_acan.brf <tmp>\pv [names]` and read the PNGs (views from the open side, front, top, back). Show the user before installing.
 5. **Install:** run the same command with `<export>\Resource\props_acan.brf`, then copy that file to `Aut_Caesar_Aut_Nihil\Resource\` (or `sync_assets.py pull` when nothing else is pending).
-6. **Module system:** append `("name", 0, "name", "<collision body>", [])` at the end of `module_scene_props.py` (never in the middle: scene files refer to props by index), run `python aux_functions/format_module.py --write module_system/module_scene_props.py` and `python tests/check.py`.
+6. **Module system:** append `("name", 0, "name", "<collision body>", [])` at the end of `module_scene_props.py` (never in the middle: scene files refer to props by index), run `python tools/format_module.py --write module_system/module_scene_props.py` and `python tests/check.py`.
 7. The user compiles and places the props in the scene editor.
 
 The preview ignores alpha, so alpha-tested planes (fruit, leaves) look more solid than in game.

@@ -14,14 +14,14 @@ Hair, beard and face textures are indices into the lists of the troop's skin in 
 The skin follows the troop flags: tf_male = man, tf_female = woman, tf_male_barbarian,
 tf_male_black, tf_male_eastern, tf_male_north_african (see header_troops.py).
 
-    python aux_functions/face_keys.py decode 0x000000000a110407586588b6d5b0b6da00000000000a985c0000000000000000
-    python aux_functions/face_keys.py decode trp_kingdom_29_lord
-    python aux_functions/face_keys.py skin man_barbarian
-    python aux_functions/face_keys.py random --skin man --like culture_germanic --age 40 --count 3
-    python aux_functions/face_keys.py random --skin woman --like culture_garamantian --age 10 --seed 7
-    python aux_functions/face_keys.py encode --skin man --face manface_white2 --hair longshoulder \
+    python tools/face_keys.py decode 0x000000000a110407586588b6d5b0b6da00000000000a985c0000000000000000
+    python tools/face_keys.py decode trp_kingdom_29_lord
+    python tools/face_keys.py skin man_barbarian
+    python tools/face_keys.py random --skin man --like culture_germanic --age 40 --count 3
+    python tools/face_keys.py random --skin woman --like culture_garamantian --age 10 --seed 7
+    python tools/face_keys.py encode --skin man --face manface_white2 --hair longshoulder \
         --beard beard_e --hair-color 20 --age 35 --morph chin_size=5 --morph nose_size=2
-    python aux_functions/face_keys.py set 0x... --age 50 --beard 0
+    python tools/face_keys.py set 0x... --age 50 --beard 0
 
 Paste the printed code as the troop's face key in module_troops.py (heroes use one key).
 For strings (male_face_culture_*), drop the 0x.

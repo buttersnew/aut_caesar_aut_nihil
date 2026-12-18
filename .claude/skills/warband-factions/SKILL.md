@@ -82,7 +82,7 @@ Rules:
 - Guard WSE2-only operations as `warband-core` describes.
 
 ### 5. Verify
-1. `python aux_functions/format_module.py --write`
+1. `python tools/format_module.py --write`
 2. `python .claude/skills/warband-factions/scripts/faction_inventory.py --check --culture <c> --kingdom <k>`: compare with the baseline. No new errors.
 3. `python tests/check.py`: `RESULT: OK`.
 4. Faction, troop, party, scene and string IDs shifted. Tell the user that **old savegames will not work**. If they compile for real, compile **twice**, because `IDs/` feeds constants like `number_of_factions`.

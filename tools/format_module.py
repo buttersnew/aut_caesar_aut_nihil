@@ -4,11 +4,11 @@ It only changes whitespace: indentation, the gaps between tokens and blank lines
 Strings, comment text, token order and line breaks inside code are never touched, and every file is verified
 before it is written (same tokens, same comments, no lines joined or split, formatting again changes nothing).
 
-  python aux_functions/format_module.py --check              list files that are not formatted (exit 1 if any)
-  python aux_functions/format_module.py --write              format all module_*.py files in place
-  python aux_functions/format_module.py --write FILE ...     format only these files
-  python aux_functions/format_module.py --diff FILE          show what would change
-  python aux_functions/format_module.py --staged             pre-commit hook (.githooks/pre-commit)
+  python tools/format_module.py --check              list files that are not formatted (exit 1 if any)
+  python tools/format_module.py --write              format all module_*.py files in place
+  python tools/format_module.py --write FILE ...     format only these files
+  python tools/format_module.py --diff FILE          show what would change
+  python tools/format_module.py --staged             pre-commit hook (.githooks/pre-commit)
 
 Style (see AGENTS.md):
   * 4 spaces per level, no tabs, no trailing whitespace. CRLF line endings and the encoding (UTF-8, no BOM)
@@ -350,7 +350,7 @@ def main(argv):
         print("%d file(s) failed verification and were left unchanged." % failed)
         return 2
     if args.check and changed:
-        print("%d file(s) are not formatted. Run: python aux_functions/format_module.py --write" % changed)
+        print("%d file(s) are not formatted. Run: python tools/format_module.py --write" % changed)
         return 1
     return 0
 

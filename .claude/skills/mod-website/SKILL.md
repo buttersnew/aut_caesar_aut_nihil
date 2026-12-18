@@ -41,7 +41,7 @@ The website is split into code and content. `static.yml` assembles both into a `
    - Update `website_code/style.css` for visual changes. Preserve the "dark mode" aesthetic by reusing the colors already defined there.
 3. **Build Process**:
    - The website is deployed via the `.github/workflows/static.yml` workflow.
-   - For local preview, run `python aux_functions/build_website.py`, which assembles `_site/` the same way (with placeholder download blocks).
+   - For local preview, run `python tools/build_website.py`, which assembles `_site/` the same way (with placeholder download blocks).
    - Triggers: Push to `develop` or `main` touching `website_code/**` or `website_content/**`, completion of the release workflows, or manual dispatch.
    - The workflow copies `website_code/` to `_site/`, copies the content folders into `_site/images`, `_site/gallery` and `_site/data`, generates `index.html`, and publishes `_site/` to the `github-pages` environment.
 

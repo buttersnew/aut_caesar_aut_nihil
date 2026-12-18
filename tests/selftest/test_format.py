@@ -1,10 +1,10 @@
-"""The module formatter (aux_functions/format_module.py)."""
+"""The module formatter (tools/format_module.py)."""
 import sys
 import unittest
 
 from mstest import paths
 
-sys.path.insert(0, str(paths.REPO / "aux_functions"))
+sys.path.insert(0, str(paths.REPO / "tools"))
 import format_module as fm  # noqa: E402
 
 

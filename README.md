@@ -170,7 +170,7 @@ The repository is organized into several key directories:
 -   `data_sourcefiles/`: Definitions for flora and skyboxes.
 -   `website_code/`: Source code for the official mod website (pages, styles, CI snippets, vendored JS).
 -   `website_content/`: Website assets (images, gallery screenshots, data files).
--   `aux_functions`: python auxiliary functions, like generating companion visualizations for the website.
+-   `tools`: python auxiliary functions, like generating companion visualizations for the website.
 
 ### Build Process
 

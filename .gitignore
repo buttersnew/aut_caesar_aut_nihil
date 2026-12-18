@@ -3,3 +3,4 @@ _site/
 *.pyc
 Aut_Caesar_Aut_Nihil/sco_backups/
 .claude/settings.local.json
+tools/scene_gen/out/

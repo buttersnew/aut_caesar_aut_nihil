@@ -40,10 +40,22 @@ How it works (a small Recast-style navmesh):
    nearly straight border where every changed face stays convex, flat and on walkable columns; points
    on straight borders removed, triangles paired into quads. Checks: one connected mesh, every face
    on a surface and convex with 3 or 4 vertices, no unconnected neighbours (T-junctions are repaired
-   after meshing), no tiny faces; the length of open borders not over a floor is reported.
+   after meshing), no tiny faces, no piece cut off from the main mesh (its columns were reachable,
+   so a connection was lost in meshing); the length of open borders not over a floor is reported.
+Walls along the ground are exact cuts of the collision bodies in the person band (gates, arches and
+rooms stay open), merged over small gaps and simplified. Sloped prop surfaces that lead nowhere
+(tent roofs, heaps: no flat floor beyond them, ground contact at one level) are left out.
 AI vertices lie 0.25 m above the surface, as in meshes made in the game's editor.
-Set the environment variable AIDEBUG=1 to print every patch outline and the T-junctions per step,
-AINOGEO=1 to build prop floors from the columns only (for comparison).
+Props, the command line, backup (<date_time>_before_aibuild.sco) and writing are shared with
+sco_aivec.py (aimesh_common.py).
+
+Diagnostics:
+    --dump x0,x1,y0,y1   print patch number and height of the top floor of every column in the box
+    AIDEBUG=1            print every patch outline and the T-junctions per step
+    AIDUMPLOW=1          --dump shows the lowest floor of a column instead of the top one
+    AINOGEO=1            build prop floors from the columns only (for comparison)
+    AINOWALLS=1          ground edges along walls from the columns, not from the walls' bodies
+    AIKEEP=1             keep mesh pieces cut off from the main mesh (to look at them)
 """
 import collections
 import math
@@ -55,28 +67,24 @@ import shapely
 import shapely.affinity
 import shapely.validation
 from scipy.ndimage import distance_transform_edt
-from scipy.spatial import ConvexHull, cKDTree
+from scipy.spatial import cKDTree
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import aimesh_geom as G  # noqa: E402
-import brfany  # noqa: E402
-import terraingen  # noqa: E402
-from sco_aimesh import body_polys, read_ai, write_ai  # noqa: E402
-from sco_replace import backup, read_sco, write_sco  # noqa: E402
+import aimesh_geom as G
+import terraingen
+from aimesh_common import (BORDER, CELL, CLEAR_HI, CLEAR_LO, GRID, MAX_SLOPE, OFFSET,
+                           SF_GENERATE, STEP, TOP_NZ, WADE, WATER, load_props, main, mesh_boxes,
+                           overlay, polygons_in, prop_table, world)
+from sco_aimesh import read_ai
+from sco_replace import read_sco
 
-CELL = 0.5                       # column size (metres)
-GRID = 6.0                       # terrain grid (metres)
-OFFSET = 0.25                    # AI vertices above the surface (as the game's editor places them)
-CLEAR_LO, CLEAR_HI = 0.45, 1.8   # free space needed above a floor
-STEP = 0.6                       # max height difference between neighbouring columns
+# CELL is the column size; STEP the largest height difference between neighbouring columns
 MERGE = 0.35                     # floors closer than this in one column are one floor
-TOP_NZ = 0.6                     # upward faces steeper than ~53 degrees are not floors
-BORDER = 8.0                     # no ground this close to the terrain edge
-WATER, WADE = 0.0, 1.0           # water level and the depth agents still walk through
-MAX_SLOPE = 1.0                  # terrain steeper than 45 degrees is not walkable
 GAP = 2                          # columns left out below drops
 PLANE_TOL = 0.2                  # a flat patch deviates at most this much from its plane
-MIN_PATCH = 8                    # smaller flat patches join a neighbour (columns)
+SLOPE_TOL, SLOPE_SPAN = 0.5, 10   # a column's local slope matches its patch's after this many columns
+MIN_PATCH = 16                   # smaller flat patches join a neighbour (columns; = MIN_ISLAND, else their outline
+                                 # is dropped as an island and a connection between two floors can be lost)
+DEAD_SLOPE, DEAD_FLAT = 0.1, 8.0  # sloped prop surfaces without a flat floor (this slope, m2) beyond them ...
 SMALL_FLOOR, ON_GROUND = 60, 0.35  # prop floors under 60 columns within 0.35 m of the ground join it
 SIMPLIFY = 0.35                  # tolerance for borders shared by two patches
 TOL_ROOM, TOL_MIN, TOL_MAX = 0.4, 0.25, 1.2  # outline tolerance: 40 % of the room, 0.25 .. 1.2 m
@@ -97,10 +105,9 @@ GEO_CLIP = 0.3                   # prop floors are cut to the walkable columns g
 GEO_SIMPLIFY = 0.25              # tolerance for prop floor outlines (joints between wall pieces)
 GEO_UNEXPLAINED = 0.15           # more walkable area than this share outside the faces: use the columns
 GEO_GAP = 0.45                   # gaps narrower than twice this between neighbouring floors are closed
-CLUTTER_LOW = 0.55               # props lower than this are minor clutter (ignored) ...
-CLUTTER_SIZE = 1.2               # ... and so are props smaller and lower than this
-CLUTTER_FLOOR = 2.0              # ... unless they have this much standing surface (m2)
 WALL_CLEAR = 0.3                 # the ground ends this far from walls (exact, from their bodies)
+FOOT_GAP = 0.4                   # props closer than twice this form one obstacle
+FOOT_SIMPLIFY = 0.2              # tolerance for the obstacle outlines
 WALL_REACH = 0.8                 # ... where the columns end within this distance of the wall
 NOTCH = 0.4                      # beside walls, ground narrower than twice this is left out
 MAX_EDGE = 15.0                  # longest walkway quad
@@ -111,47 +118,9 @@ CUT_SNAP = 1.0                   # ... ending at a point of the other side this 
 BEND = 2.5                       # grid points this close to an outline move onto it (grid bends to walls)
 MIN_FACE = 0.05                  # smallest allowed face (m2)
 MIN_PART = 20                    # separate pieces with fewer faces are removed
-LADDER = 0xB
-SKIP_TYPES = {0xD}               # player limiters do not stop the AI
-EXTRA = b"\x01\x00\x00\x00\x00\x00\x00\x00"
-SF_INDOORS, SF_GENERATE = 0x1, 0x100
 
 
-# ---- scene and props --------------------------------------------------------------------------
-
-def scene_info(module, scene):
-    if scene.lower().endswith(".sco"):
-        sco = scene
-        sid = os.path.splitext(os.path.basename(scene))[0]
-    else:
-        sid = scene if scene.startswith("scn_") else "scn_" + scene
-        sco = os.path.join(module, "SceneObj", sid + ".sco")
-    info = {"id": sid, "sco": sco, "code": None, "flags": 0, "body": None}
-    path = os.path.join(module, "scenes.txt")
-    if os.path.exists(path):
-        for line in open(path, encoding="latin-1"):
-            p = line.split()
-            if p and p[0] == sid and len(p) >= 11:
-                info["flags"] = int(p[2])
-                info["body"] = p[4] if p[4] != "none" else None
-                info["code"] = p[10] if p[10] not in ("0", "0x0") else None
-                break
-    return info
-
-
-def prop_table(module):
-    res = {}
-    for line in open(os.path.join(module, "scene_props.txt"), encoding="latin-1"):
-        p = line.split()
-        if len(p) >= 5 and p[0].startswith("spr_"):
-            res[p[0]] = (int(p[1]), p[3], p[4])
-    return res
-
-
-def world(ob, pts):
-    ax = np.array([ob["rot"][0:3], ob["rot"][3:6], ob["rot"][6:9]])
-    return np.asarray(ob["pos"]) + (np.asarray(pts) * np.asarray(ob["scale"])) @ ax
-
+# ---- helpers ------------------------------------------------------------------------------------
 
 _bary = {}
 
@@ -164,142 +133,6 @@ def sample_triangle(a, b, c, step):
     return a + ij[:, :1] * (b - a) + ij[:, 1:] * (c - a)
 
 
-def mesh_boxes(module, names):
-    """Bounding boxes of meshes (all submeshes) from the module's BRFs and CommonRes."""
-    folders = [os.path.join(module, "Resource"),
-               os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(module))), "CommonRes")]
-    pts = {n: [] for n in names}
-    seen = set()
-    for d in folders:
-        if not os.path.isdir(d):
-            continue
-        for f in sorted(os.listdir(d)):
-            if not f.lower().endswith(".brf"):
-                continue
-            try:
-                ms = brfany.read_meshes(os.path.join(d, f))
-            except Exception:
-                continue
-            for m in ms:
-                base = m["name"].split(".")[0]
-                if base in pts and m["name"] not in seen:
-                    seen.add(m["name"])
-                    pts[base] += [m["pos"][v[0]] for v in m["verts"]]
-    return {n: (np.min(p, 0), np.max(p, 0)) for n, p in pts.items() if p}
-
-
-def overlay(op, a, b):
-    """a.op(b) for shapely geometries; on a GEOS robustness error retried on a 0.1 mm grid."""
-    try:
-        return getattr(a, op)(b)
-    except shapely.errors.GEOSException:
-        pass
-    for grid in (1e-4, 1e-3):
-        try:
-            a2 = shapely.set_precision(shapely.make_valid(a), grid)
-            b2 = shapely.set_precision(shapely.make_valid(b), grid)
-            return getattr(a2, op)(b2)
-        except shapely.errors.GEOSException:
-            continue
-    a2 = shapely.set_precision(a.buffer(0), 1e-3).buffer(0)
-    b2 = shapely.set_precision(b.buffer(0), 1e-3).buffer(0)
-    return getattr(a2, op)(b2)
-
-
-def polygons_in(geom):
-    """All polygons in a geometry (also inside multi-polygons and collections)."""
-    if geom.geom_type == "Polygon":
-        return [geom]
-    if hasattr(geom, "geoms"):
-        return [p for g in geom.geoms for p in polygons_in(g)]
-    return []
-
-
-# ---- main -------------------------------------------------------------------------------------
-
-def main():
-    args = sys.argv[1:]
-    flags = {a for a in args if a in ("--dry-run", "--force")}
-    args = [a for a in args if a not in flags]
-    opts = collections.defaultdict(list)
-    rest = []
-    i = 0
-    while i < len(args):
-        if args[i] in ("--png", "--zoom", "--dump"):
-            opts[args[i]].append(args[i + 1])
-            i += 2
-        else:
-            rest.append(args[i])
-            i += 1
-    module, scene = rest[0], rest[1]
-    info = scene_info(module, scene)
-    sco = info["sco"]
-    report = build(module, info, opts)
-    mesh, errors = report["mesh"], report["errors"]
-
-    print(f"new AI mesh: {len(mesh.verts)} vertices, {len(mesh.faces)} faces "
-          f"(old: {report['old_faces']} faces)")
-    if errors:
-        print("CHECKS FAILED:")
-        for e in errors:
-            print("   " + e)
-    else:
-        print("checks: OK")
-
-    edges, eidx, efaces, out_faces = [], {}, [], []
-    for fi, f in enumerate(mesh.faces):
-        es = []
-        for k in range(len(f)):
-            a, b = f[k], f[(k + 1) % len(f)]
-            key = (min(a, b), max(a, b))
-            if key not in eidx:
-                eidx[key] = len(edges)
-                edges.append([0, a, b, -10000, -10000])
-                efaces.append([])
-            ei = eidx[key]
-            efaces[ei].append(fi)
-            es.append(ei)
-        out_faces.append([f, es, EXTRA])
-    for ei, fs in enumerate(efaces):
-        edges[ei][0] = len(fs)
-        edges[ei][3] = fs[0] if len(fs) >= 1 else -10000
-        edges[ei][4] = fs[1] if len(fs) >= 2 else -10000
-
-    if opts["--png"]:
-        png = opts["--png"][0]
-        G.draw(png, mesh.verts, mesh.faces, highlight=report["ladder_faces"], marks=report["marks"])
-        for n, zs in enumerate(opts["--zoom"]):
-            G.draw(png.replace(".png", f"_zoom{n + 1}.png"), mesh.verts, mesh.faces, scale=16,
-                   highlight=report["ladder_faces"], marks=report["marks"], box=[float(a) for a in zs.split(",")])
-        for n, p in enumerate(report["marks"][:8]):
-            G.draw(png.replace(".png", f"_problem{n + 1}.png"), mesh.verts, mesh.faces, scale=16,
-                   highlight=report["ladder_faces"], marks=report["marks"], box=[p[0] - 12, p[0] + 12, p[1] - 12, p[1] + 12])
-        print(f"preview {png}")
-    if "--dry-run" in flags:
-        return 1 if errors else 0
-    if errors and "--force" not in flags:
-        print("not written (fix the problems or use --force)")
-        return 1
-    start, objs, tail = read_sco(open(sco, "rb").read())
-    rest_tail = read_ai(tail)[3] if tail else b""
-    edges, eidx, out_faces = [], {}, []
-    for f in mesh.faces:
-        es = []
-        for k in range(len(f)):
-            a, b = f[k], f[(k + 1) % len(f)]
-            key = (min(a, b), max(a, b))
-            if key not in eidx:
-                eidx[key] = len(edges)
-                edges.append([-1, a, b, -1, -1])
-            es.append(eidx[key])
-        out_faces.append([f, es, EXTRA])
-    data = write_sco(start, objs, write_ai(mesh.verts, edges, out_faces, rest_tail))
-    bak = backup(sco, "before_aibuild")
-    open(sco, "wb").write(data)
-    print(f"written {sco} (backup {bak})")
-    return 0
-
-
 def build(module, info, opts):
     sco = info["sco"]
     start, objs, tail = read_sco(open(sco, "rb").read())
@@ -307,67 +140,12 @@ def build(module, info, opts):
     table = prop_table(module)
 
     # ---- props ----------------------------------------------------------------------------------
-    use, ladders = [], []
-    for ob in objs:
-        if ob["type"] != 0 or ob["name"] not in table:
-            continue
-        pflags, mesh_name, body = table[ob["name"]]
-        if (pflags & 0xFF) in SKIP_TYPES or body in ("0", "none"):
-            continue
-        use.append((ob, body, mesh_name))
-    if info["body"]:  # indoor scenes: the scene body is the floor and walls
-        ident = {"rot": [1, 0, 0, 0, 1, 0, 0, 0, 1], "pos": [0, 0, 0], "scale": [1, 1, 1], "name": "scene"}
-        use.append((ident, info["body"], None))
-    body_parts = {}
-    bodies = body_polys(module, {b for _, b, _ in use}, body_parts)
-
-    # minor clutter (low or small props: stones, debris, jugs, statues) does not block the AI mesh;
-    # barriers, AI limiters, ladders and stairs, the scene body and props one can stand on stay
-    kept_, clutter = [], collections.Counter()
-    for ob, body, mesh_name in use:
-        kind = (table[ob["name"]][0] & 0xFF) if ob.get("name") in table else None
-        polys_ = bodies.get(body, [])
-        if kind in (8, 9, LADDER) or ob.get("name") == "scene" or not polys_:
-            kept_.append((ob, body, mesh_name))
-            continue
-        W = np.concatenate([world(ob, p) for p in polys_])
-        dx, dy, dz = W.max(0) - W.min(0)
-        floor_area = 0.0
-        for p in polys_:
-            w = world(ob, p)
-            nrm = np.cross(w[1] - w[0], w[2] - w[0])
-            if np.linalg.norm(nrm) > 1e-9 and nrm[2] / np.linalg.norm(nrm) > TOP_NZ:
-                floor_area += abs(G.signed_area(w[:, :2]))
-        small = dz < CLUTTER_LOW or (max(dx, dy) < CLUTTER_SIZE and dz < CLUTTER_SIZE)
-        if small and floor_area < CLUTTER_FLOOR:
-            clutter[ob["name"]] += 1
-            continue
-        kept_.append((ob, body, mesh_name))
-    use = kept_
-    if clutter:
-        print(f"{sum(clutter.values())} minor props ignored: "
-              + ", ".join(f"{n[4:]} x{c}" for n, c in clutter.most_common()))
-
-    def has_floor(body):
-        for poly in bodies.get(body, []):
-            n = np.cross(np.subtract(poly[1], poly[0]), np.subtract(poly[2], poly[0]))
-            if np.linalg.norm(n) > 1e-9 and n[2] / np.linalg.norm(n) > TOP_NZ:
-                return True
-        return False
-    keep_use = []
-    for ob, body, mesh_name in use:
-        if ob.get("name") in table and (table[ob["name"]][0] & 0xFF) == LADDER and not has_floor(body):
-            ladders.append((ob, mesh_name))
-        else:
-            keep_use.append((ob, body))
-    use_parts = list(keep_use)   # for the wall footprints
-    use = keep_use
-    print(f"{len(use)} props with collision, {len(ladders)} siege ladders")
+    props, ladders, bodies, body_parts = load_props(module, info, objs, table)
 
     tops, solids = [], []
     top_faces = []   # upward faces of the props in world coordinates: (prop number, (n, 3) array)
     step = CELL * 0.4
-    for pn, (ob, body) in enumerate(use):
+    for pn, (ob, body) in enumerate(props):
         for poly in bodies.get(body, []):
             w = world(ob, poly)
             nrm = np.cross(w[1] - w[0], w[2] - w[0])
@@ -402,7 +180,7 @@ def build(module, info, opts):
     if terr:
         tz = terr.height(gx, gy)
         sx, sy = float(terr.size[0]), float(terr.size[1])
-        ground = (gx >= BORDER) & (gy >= BORDER) & (gx <= sx - BORDER) & (gy <= sy - BORDER) & (tz >= WATER - WADE)
+        ground = (gx >= BORDER) & (gy >= BORDER) & (gx <= sx - BORDER) & (gy <= sy - BORDER) & (tz >= info.get("water", WATER) - WADE)
         # slope from neighbouring cells
         dzx = np.abs(np.diff(tz, axis=0, append=tz[-1:, :]))
         dzy = np.abs(np.diff(tz, axis=1, append=tz[:, -1:]))
@@ -656,6 +434,13 @@ def build(module, info, opts):
                 mx, my = xy(m)
                 if abs(coef @ [mx - sx_, my - sy_, 1.0] - cz[m]) > PLANE_TOL:
                     continue
+                # A growing patch's plane bends towards surfaces of another slope (a landing takes
+                # the first steps of a staircase that happen to lie near its plane). Once it spans
+                # enough columns, only take a column whose own slope agrees with the patch.
+                if added >= SLOPE_SPAN:
+                    gx, gy = slope_at(m)
+                    if abs(gx - coef[0]) > SLOPE_TOL or abs(gy - coef[1]) > SLOPE_TOL:
+                        continue
                 patch[m] = pid
                 A.append([mx - sx_, my - sy_, 1.0])
                 Z.append(cz[m])
@@ -698,18 +483,60 @@ def build(module, info, opts):
             for m in same_layer_nb(n):
                 if patch[m] != pid:
                     cand[patch[m]] += 1
-        if planes[pid] is None:
-            # tiny terrain pieces (beside a prop floor) only join a plane they lie on
-            def fits(p):
-                if planes[p] is None:
-                    return True
-                return all(abs(planes[p] @ [*xy(n), 1.0] - cz[n]) <= PLANE_TOL for n in members)
-            cand = collections.Counter({p: c for p, c in cand.items() if fits(p)})
+        # Tiny pieces prefer a neighbouring patch whose plane they lie on. A prop piece that fits
+        # none keeps the old choice, so a bridge between two floors is never lost; a terrain piece
+        # beside a prop floor only joins a plane it lies on.
+        def fits(p):
+            if planes[p] is None:
+                return True
+            return all(abs(planes[p] @ [*xy(n), 1.0] - cz[n]) <= PLANE_TOL for n in members)
+        fitting = collections.Counter({p: c for p, c in cand.items() if fits(p)})
+        if planes[pid] is None or fitting:
+            cand = fitting
         if cand:
             target = max(cand, key=lambda p: (psize[p] >= MIN_PATCH, cand[p]))
             patch[members] = target
             psize[target] += cnt
             psize[pid] = 0
+    # slopes that lead nowhere (tent roofs, heaps): prop patches connected with each other that have
+    # no flat floor (DEAD_FLAT m2) and touch the ground only at one level are not walkable
+    members_of = collections.defaultdict(list)
+    for n in np.nonzero(alive)[0]:
+        members_of[int(patch[n])].append(n)
+    prop_p = [p for p in members_of if planes[p] is not None]
+    link, contact = collections.defaultdict(set), collections.defaultdict(list)
+    for p in prop_p:
+        for n in members_of[p]:
+            for m in neighbours(n, alive):
+                q = int(patch[m])
+                if q == p:
+                    continue
+                if planes[q] is None:
+                    contact[p].append(cz[m])
+                else:
+                    link[p].add(q)
+    seen_p, dead = set(), []
+    for p in prop_p:
+        if p in seen_p:
+            continue
+        group, q_ = [], [p]
+        seen_p.add(p)
+        while q_:
+            a = q_.pop()
+            group.append(a)
+            for b in link[a]:
+                if b not in seen_p:
+                    seen_p.add(b)
+                    q_.append(b)
+        flat = any(math.hypot(planes[a][0], planes[a][1]) < DEAD_SLOPE
+                   and len(members_of[a]) * CELL * CELL >= DEAD_FLAT for a in group)
+        hs = [h for a in group for h in contact[a]]
+        if not flat and hs and max(hs) - min(hs) <= 2 * STEP:
+            dead += group
+    if dead:
+        gone = np.isin(patch, dead) & alive
+        alive &= ~gone
+        print(f"{len(dead)} sloped prop surfaces leading nowhere left out (tents, heaps; {int(gone.sum())} columns)")
     pids = sorted({int(p) for p in patch[alive]})
     print(f"{nl} layers, {len(pids)} patches ({sum(planes[p] is None for p in pids)} terrain)")
 
@@ -1051,26 +878,71 @@ def build(module, info, opts):
         return res, invalid
 
     # ---- wall footprints from the props' bodies ----------------------------------------------------
-    def band_slice(P, lo, hi):
-        """2D outline of the part of a convex solid (corner points P) between heights lo and hi."""
-        P = np.asarray(P, float)
-        if P[:, 2].max() < lo or P[:, 2].min() > hi:
+    def band_slice(faces, lo, hi):
+        """2D outline of the part of a solid (its polygons in world coordinates, any shape: gates,
+        arches and rooms stay open) between heights lo and hi: horizontal cuts at three heights,
+        closed cuts filled, open ones kept as thin strips, plus its sloped and flat faces clipped
+        to the band (table tops, roofs at head height)."""
+        faces = [np.asarray(w, float) for w in faces]
+        zs = np.concatenate([w[:, 2] for w in faces])
+        if zs.max() < lo or zs.min() > hi:
             return None
-        pts = [p[:2] for p in P if lo <= p[2] <= hi]
-        try:
-            hull = ConvexHull(P)
-            edges = {tuple(sorted((s[i], s[(i + 1) % 3]))) for s in hull.simplices for i in range(3)}
-        except Exception:
-            edges = {(i, j) for i in range(len(P)) for j in range(i + 1, len(P))}
-        for i, j in edges:
-            a, b = P[i], P[j]
-            for z in (lo, hi):
-                if (a[2] - z) * (b[2] - z) < 0:
-                    t = (z - a[2]) / (b[2] - a[2])
-                    pts.append((a + t * (b - a))[:2])
-        if len(pts) < 2:
+        parts_ = []
+        for z in (lo + 0.05, (lo + hi) / 2, hi - 0.05):
+            segs = []
+            for w in faces:
+                d = w[:, 2] - z
+                cross = []
+                for k in range(len(w)):
+                    da, db = d[k], d[(k + 1) % len(w)]
+                    if (da < 0) != (db < 0):
+                        a, b = w[k], w[(k + 1) % len(w)]
+                        cross.append((a + da / (da - db) * (b - a))[:2])
+                if len(cross) >= 2:
+                    c = np.array(cross)
+                    dirn = c[-1] - c[0]
+                    c = c[np.argsort(c @ dirn)]
+                    for k in range(0, len(c) - 1, 2):
+                        if np.hypot(*(c[k + 1] - c[k])) > 1e-4:
+                            segs.append((c[k], c[k + 1]))
+            if not segs:
+                continue
+            S = np.array(segs)
+            lines = shapely.union_all([shapely.LineString(s) for s in segs])
+            filled = []
+            for poly in shapely.get_parts(shapely.polygonize(shapely.get_parts(lines))):
+                q = poly.representative_point()
+                y1, y2 = S[:, 0, 1], S[:, 1, 1]
+                hit = (y1 > q.y) != (y2 > q.y)
+                xs_ = S[hit, 0, 0] + (q.y - y1[hit]) / (y2[hit] - y1[hit]) * (S[hit, 1, 0] - S[hit, 0, 0])
+                if int((xs_ > q.x).sum()) % 2 == 1:   # inside the solid (odd number of crossings)
+                    filled.append(poly)
+            parts_ += filled + [lines.buffer(0.05)]
+        for w in faces:
+            nrm = np.cross(w[1] - w[0], w[2] - w[0])
+            ln = np.linalg.norm(nrm)
+            if ln < 1e-9 or abs(nrm[2]) / ln < 0.2 or w[:, 2].max() < lo or w[:, 2].min() > hi:
+                continue
+            clip = list(w)
+            for z, keep_below in ((hi, True), (lo, False)):
+                out_ = []
+                for k in range(len(clip)):
+                    a, b = clip[k], clip[(k + 1) % len(clip)]
+                    ia, ib = (a[2] <= z) == keep_below, (b[2] <= z) == keep_below
+                    if ia:
+                        out_.append(a)
+                    if ia != ib:
+                        out_.append(a + (z - a[2]) / (b[2] - a[2]) * (b - a))
+                clip = out_
+                if len(clip) < 3:
+                    break
+            if len(clip) >= 3:
+                g = shapely.Polygon([p[:2] for p in clip])
+                if g.is_valid and g.area > 0.01:
+                    parts_.append(g)
+        if not parts_:
             return None
-        g = shapely.MultiPoint(pts).convex_hull
+        g = shapely.union_all(parts_)
         return g if g.area > 0.01 else g.buffer(0.05)
 
     footprint_cache = {}
@@ -1102,10 +974,10 @@ def build(module, info, opts):
             if p is not None and (is_ground(p) or any(is_ground(q) for q in adj[p])):
                 joins_ground.add(pn)
         shapes_ = []
-        for pn, (ob, body) in enumerate(use_parts):
+        for pn, (ob, body) in enumerate(props):
             if pn in joins_ground:
                 continue
-            for kind, pts in body_parts.get(body, []):
+            for kind, pts, polys_ in body_parts.get(body, []):
                 W = world(ob, pts)
                 c = W[:, :2].mean(0)
                 h = float(terr.height(np.array([c[0]]), np.array([c[1]]))[0]) if terr else W[:, 2].min()
@@ -1113,11 +985,15 @@ def build(module, info, opts):
                     nrm = np.cross(W[1] - W[0], W[2] - W[0])
                     if np.linalg.norm(nrm) > 1e-9 and nrm[2] / np.linalg.norm(nrm) > TOP_NZ:
                         continue
-                g = band_slice(W, h + CLEAR_LO, h + CLEAR_HI)
+                g = band_slice([world(ob, p) for p in polys_], h + CLEAR_LO, h + CLEAR_HI)
                 if g is not None and not g.is_empty:
                     shapes_.append(g)
         F = shapely.union_all(shapes_) if shapes_ else shapely.Polygon()
-        F = F.buffer(WALL_CLEAR, join_style="mitre", mitre_limit=2.0)
+        # one outline for neighbouring props: gaps nobody passes through are closed, details
+        # (round pillars, joints between wall pieces) simplified, then grown by the clearance
+        F = F.buffer(FOOT_GAP, join_style="mitre", mitre_limit=2.0).buffer(-FOOT_GAP, join_style="mitre", mitre_limit=2.0)
+        F = F.simplify(FOOT_SIMPLIFY, preserve_topology=True)
+        F = F.buffer(WALL_CLEAR, join_style="mitre", mitre_limit=2.0).simplify(FOOT_SIMPLIFY / 2, preserve_topology=True)
         footprint_cache["all"] = F
         print(f"wall footprints from {len(shapes_)} solid pieces")
         return F
@@ -1664,8 +1540,9 @@ def build(module, info, opts):
     for g in parts[1:]:
         if len(g) >= MIN_PART:
             P = V[[v for k in g for v in faces[k]]]
-            print(f"WARNING: separate area of {len(g)} faces around ({P[:, 0].mean():.1f}, {P[:, 1].mean():.1f}, "
-                  f"{P[:, 2].mean():.1f}) removed (not reachable from the main area; missing stairs or ladder?)")
+            # all kept columns are reachable, so a separate piece of mesh is a connection lost in meshing
+            errors.append(f"separate area of {len(g)} faces around ({P[:, 0].mean():.1f}, {P[:, 1].mean():.1f}, "
+                          f"{P[:, 2].mean():.1f}): reachable in the columns, but cut off in the mesh (removed)")
             marks.append(P.mean(0))
     mesh.faces = [f for k, f in enumerate(faces) if k not in drop]
     mesh.compact()
@@ -1689,6 +1566,12 @@ def build(module, info, opts):
         errors.append(f"{len(tj)} places where neighbouring faces do not share an edge, at "
                       + ", ".join(f"({p[0]:.1f}, {p[1]:.1f})" for p in tj[:5]))
         marks += tj[:5]
+    over = G.overused_edges(mesh.faces, [k for k, f in enumerate(mesh.faces) if is_ladder(f)])
+    if over:
+        P = [V[list(e)].mean(0) for e, _ in over]
+        errors.append(f"{len(over)} edges with more than two faces (crashes the game), at "
+                      + ", ".join(f"({p[0]:.1f}, {p[1]:.1f})" for p in P[:5]))
+        marks += P[:5]
     # borders in the air: open edges that do not lie over a walkable floor (ladders excepted)
     ladder_e = {(min(f[k], f[k - 1]), max(f[k], f[k - 1])) for f in mesh.faces if is_ladder(f) for k in range(len(f))}
     air, air_marks, total = 0.0, [], 0.0
@@ -1742,4 +1625,4 @@ def build(module, info, opts):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(build, "before_aibuild", extra=("--dump",)))

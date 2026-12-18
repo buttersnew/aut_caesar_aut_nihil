@@ -2,7 +2,7 @@
 
 Always cross-check exact opcodes and flags against the local `header_operations.py` and `header_*.py` files.
 
-All examples use the repository's code style (enforced by `aux_functions/format_module.py`, see section 0). Entries
+All examples use the repository's code style (enforced by `tools/format_module.py`, see section 0). Entries
 of the top-level list start in column 0. Everything else is indented 4 spaces per level.
 
 ## 0. Code Style (enforced)
@@ -23,7 +23,7 @@ of the top-level list start in column 0. Everything else is indented 4 spaces pe
 - **Spacing:** `, ` after commas, no space before commas or inside brackets, one space before a trailing
   comment (`(op), # note`). Spacing around operators such as `|` and `*` is left as written.
 - **Comments:** commented-out code keeps its text and is indented like the code around it.
-- **Format after editing:** `python aux_functions/format_module.py --write` (all files) or with file names. Always
+- **Format after editing:** `python tools/format_module.py --write` (all files) or with file names. Always
   safe: it only changes whitespace and checks that the code stays identical. `python tests/check.py` reports files
   that are not formatted.
 

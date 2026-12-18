@@ -13,8 +13,11 @@ import re
 import shutil
 import struct
 import sys
+import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+SCENE_PROPS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scene_props")
+if SCENE_PROPS not in sys.path:
+    sys.path.insert(1, SCENE_PROPS)   # brfany (BRF meshes)
 import brfany  # noqa: E402
 
 MAGIC = 0xFFFFFD33
@@ -40,7 +43,6 @@ def read_sco(d):
 
 def backup(sco, tag):
     """Copy a .sco to <module>/sco_backups/<scene>/<date_time>_<tag>.sco (outside SceneObj)."""
-    import time
     module = os.path.dirname(os.path.dirname(os.path.abspath(sco)))
     scene = os.path.splitext(os.path.basename(sco))[0]
     folder = os.path.join(module, "sco_backups", scene)

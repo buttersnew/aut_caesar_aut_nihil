@@ -19,10 +19,10 @@ SHOWN = 4
 
 
 def slot_prefixes():
-    """[(prefix, object type)], longest first, from aux_functions/check_slot_operations.py."""
+    """[(prefix, object type)], longest first, from tools/check_slot_operations.py."""
     from . import paths
     import importlib.util
-    script = paths.REPO / "aux_functions" / "check_slot_operations.py"
+    script = paths.REPO / "tools" / "check_slot_operations.py"
     spec = importlib.util.spec_from_file_location("check_slot_operations", script)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

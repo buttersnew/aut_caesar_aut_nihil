@@ -19,12 +19,15 @@ blue, vertices left in the air (too far from a floor) magenta.
 import math
 import os
 import re
-import shutil
 import struct
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import brfany  # noqa: E402,F401  (puts brf_tool on the path)
+HERE = os.path.dirname(os.path.abspath(__file__))
+for _p in (os.path.join(os.path.dirname(HERE), "scene_props"),    # brfany (puts brf_tool on the path)
+           os.path.join(os.path.dirname(HERE), "map_icons")):     # render (previews)
+    if _p not in sys.path:
+        sys.path.insert(1, _p)
+import brfany  # noqa: E402,F401
 import brf_tool  # noqa: E402
 from sco_replace import backup, read_sco, write_sco  # noqa: E402
 
@@ -76,10 +79,8 @@ def compact(verts, edges, faces):
     for e in used_e:
         x = list(edges[e])
         x[1], x[2] = vmap[x[1]], vmap[x[2]]
-        # and on each edge x:
-        fmap = {fi: ni for ni, fi in enumerate(kept_indices)}
-        x[3] = fmap[x[3]] if x[3] in fmap else -10000
-        x[4] = fmap[x[4]] if x[4] in fmap else -10000
+        # the faces of an edge are recomputed by the engine on loading (as the builders write them)
+        x[0], x[3], x[4] = -1, -1, -1
         nedges.append(x)
     nfaces = [[[vmap[v] for v in vs], [emap[e] for e in es], extra] for vs, es, extra in faces]
     return [verts[v] for v in used_v], nedges, nfaces
@@ -89,7 +90,7 @@ def compact(verts, edges, faces):
 
 def _polys(r, out, parts=None):
     """Polygons of a body into out; with parts, also every solid piece: ("manifold", corner
-    points) for convex hulls, ("face", polygon) for single faces."""
+    points, its polygons) or ("face", polygon, [polygon]) for single faces."""
     kind = r.tag()
     if kind == "composite":
         for _ in range(r.u32()):
@@ -103,19 +104,21 @@ def _polys(r, out, parts=None):
         poly = [struct.unpack_from("<3f", r.d, r.p + 12 * i) for i in range(n)]
         out.append(poly)
         if parts is not None:
-            parts.append(("face", poly))
+            parts.append(("face", poly, [poly]))
         r.skip(12 * n + 4)
     elif kind == "manifold":
         n = r.u32()
         pts = [struct.unpack_from("<3f", r.d, r.p + 12 * i) for i in range(n)]
         r.skip(12 * n)
-        if parts is not None:
-            parts.append(("manifold", pts))
+        faces = []
         for _ in range(r.u32()):
             r.skip(8)
             m = r.u32()
-            out.append([pts[i] for i in struct.unpack_from(f"<{m}I", r.d, r.p)])
+            faces.append([pts[i] for i in struct.unpack_from(f"<{m}I", r.d, r.p)])
             r.skip(4 * m)
+        out += faces
+        if parts is not None:
+            parts.append(("manifold", pts, faces))
     else:
         raise ValueError(kind)
 
@@ -307,7 +310,6 @@ def main():
 
 
 def draw(path, floors, verts, old, keep, dropped, moved, stranded, min_z, scale=10):
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "map_icons"))
     import numpy as np
     from render import png
     pts = [p for _, poly in floors for p in poly] + [old[v] for v in moved | stranded]

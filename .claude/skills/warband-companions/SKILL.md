@@ -17,7 +17,7 @@ Always read `docs/companions.md` first. It is the overview of all existing compa
 | Companion slots initialization | `module_system/module_scripts.py` → script `initialize_npcs` |
 | Tavern / town placement | `module_system/module_scripts.py` → script `spawn_companion` |
 | Companion ID range | `module_system/module_constants.py` → `companions_begin`, `companions_end` |
-| Dialog string drafts | `aux_functions/companion_dialogues_input/npcN.py` |
+| Dialog string drafts | `tools/companion_dialogues_input/npcN.py` |
 | Dialog strings (intro, backstory, signup, morality speeches) | `module_system/module_strings.py` |
 | Troop definitions (name, faction, stats, equipment) | `module_system/module_troops.py` |
 | Slot constants | `module_system/module_constants.py` |
@@ -96,20 +96,20 @@ Derive the current state from `docs/companions.md` before applying these.
 5. **No duplicate backstory text** — do not reuse another companion's backstory.
 
 ## Dialog String Workflow
-`aux_functions/update_companion_dialogues.py` inserts the strings from `aux_functions/companion_dialogues_input/npcN.py` into `module_system/module_strings.py`. It rewrites that file, so review the diff afterwards. Run from the repository root, replacing `npcN` with the companion's string number:
+`tools/update_companion_dialogues.py` inserts the strings from `tools/companion_dialogues_input/npcN.py` into `module_system/module_strings.py`. It rewrites that file, so review the diff afterwards. Run from the repository root, replacing `npcN` with the companion's string number:
 
 ```powershell
-python aux_functions/update_companion_dialogues.py npcN
+python tools/update_companion_dialogues.py npcN
 ```
 
-`aux_functions/visualize_companions.py` (needs `pyvis`) regenerates the relationship graph in `website_content/data/companion_graph.html`. Cultures and their node colors are read from the `culture_*` factions in `module_factions.py`, so a new culture needs no script change.
+`tools/visualize_companions.py` (needs `pyvis`) regenerates the relationship graph in `website_content/data/companion_graph.html`. Cultures and their node colors are read from the `culture_*` factions in `module_factions.py`, so a new culture needs no script change.
 
 ## Face Key
-Generate the companion's face key with `aux_functions/face_keys.py` (skin from the troop flags: plain `tf_hero` → `man`, `tf_female` → `woman`, `tf_male_north_african` → `man_north_african`, etc.):
+Generate the companion's face key with `tools/face_keys.py` (skin from the troop flags: plain `tf_hero` → `man`, `tf_female` → `woman`, `tf_male_north_african` → `man_north_african`, etc.):
 
 ```powershell
-python aux_functions/face_keys.py random --skin man --like culture_celtic --age 30 --count 3
-python aux_functions/face_keys.py decode trp_npc12
+python tools/face_keys.py random --skin man --like culture_celtic --age 30 --count 3
+python tools/face_keys.py decode trp_npc12
 ```
 
 `--like` samples face texture and hair color from existing heroes of the culture; `--age` is 0–63 (look, not years). `encode` and `set` change single fields (hair, beard, face texture, hair color, age, `--morph slider=0..7`).

@@ -244,6 +244,18 @@ fauna_kinds = [
   ["crusader_big_bush_b_2","0"],
   ["crusader_big_bush_b_3","0"],
   ]),
+  ("rock_floor",fkf_plain|fkf_steppe|fkf_snow|fkf_desert|fkf_realtime_ligting|fkf_align_with_ground|fkf_rock|density(10),[
+  ["sa_grass_rock_1","bo_sa_grass_rock_1"],
+  ["sa_grass_rock_2","bo_sa_grass_rock_2"],
+  ["sa_grass_rock_3","bo_sa_grass_rock_3"],
+  ["sa_grass_rock_6","bo_sa_grass_rock_6"],
+  ["sa_grass_rock_9","bo_sa_grass_rock_9"],
+  ["sa_grass_rock_10","bo_sa_grass_rock_10"],
+  ["rock2","bo_rock2"],
+  ["rock3","bo_rock3"],
+  ["rock4","bo_rock4"],
+  ["rock5","bo_rock5"],
+  ]),
 
 ]
 

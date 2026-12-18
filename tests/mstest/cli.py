@@ -110,8 +110,8 @@ def _sort(items):
 # -- check ------------------------------------------------------------------------------------------------------
 
 def _unformatted_files():
-    """Module files that aux_functions/format_module.py would change: [(file name, (first line, lines))]."""
-    sys.path.insert(0, str(paths.REPO / "aux_functions"))
+    """Module files that tools/format_module.py would change: [(file name, (first line, lines))]."""
+    sys.path.insert(0, str(paths.REPO / "tools"))
     try:
         import format_module
     finally:
@@ -154,7 +154,7 @@ def cmd_check(args):
     unformatted = _unformatted_files()
     if unformatted:
         ok = False
-        lines.append("Format: %d module file(s) are not formatted. Fix with: python aux_functions/format_module.py --write"
+        lines.append("Format: %d module file(s) are not formatted. Fix with: python tools/format_module.py --write"
                      % len(unformatted))
         for name, (line, count) in unformatted[:args.limit]:
             lines.append("  error   %s:%d  %d line(s) with wrong indentation or spacing" % (name, line, count))

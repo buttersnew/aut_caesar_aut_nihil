@@ -5,7 +5,7 @@ description: Create new world map icons for towns, castles and villages by rearr
 
 # Map icons from existing mesh parts
 
-New settlement icons are built without OpenBRF or new art: the scripts in `aux_functions/map_icons/` split existing icon meshes into their separate buildings, place copies of them (move, rotate, scale), and write the result into a BRF byte for byte. The icons of this mod are defined in `aux_functions/map_icons/design.py` and live in `Resource/icon_settlements_acan.brf`. Read `aux_functions/map_icons/README.md` for the script list; load the `warband-brf` skill for BRF basics and the export-folder rules.
+New settlement icons are built without OpenBRF or new art: the scripts in `tools/map_icons/` split existing icon meshes into their separate buildings, place copies of them (move, rotate, scale), and write the result into a BRF byte for byte. The icons of this mod are defined in `tools/map_icons/design.py` and live in `Resource/icon_settlements_acan.brf`. Read `tools/map_icons/README.md` for the script list; load the `warband-brf` skill for BRF basics and the export-folder rules.
 
 `<export>` below is the export folder from `module_system/compile_config.ini` (dev branch: the `dev` module). Assets are made there and then copied into the repository (see "Binary Assets" in `AGENTS.md`).
 
@@ -35,14 +35,14 @@ New settlement icons are built without OpenBRF or new art: the scripts in `aux_f
 - **Savegames:** adding map icons before existing entries moves their indices; `tests/check.py` reports it. Changes to icons, scales and directions show only in a new game.
 
 ## Workflow
-Run from the repository root; `M = aux_functions\map_icons`.
+Run from the repository root; `M = tools\map_icons`.
 
 1. **Look at the parts:** `python M\render.py <export>\Resource\icon_settlements.brf parts.png icon_berber_town icon_nubia` and read the PNG. `python M\brfmesh.py <brf>` lists meshes with material and part count.
 2. **Find the site:** `python M\mapinfo.py <export>\map.txt <x> <y>` with the party positions from `module_parties.py`: ground height, shore distance and bearing, sea and river distance per 30 degrees. For harbours also note which centers are ports (`slot_town_port` in `script_add_ports_jetty_and_ferry_system`).
 3. **Design** in `M\design.py`: helpers `p()` (a part at a position), `tall()`, `tower()`, `wall()`, `box()`, `stela()`, `pyramid()`, `harbour()`. Give each culture its own character (layout, height, walls, special features) and fit it to the period (c. 50-70 AD). Use a new mesh name that no loaded BRF uses (`brf_tool.py find`).
 4. **Preview:** `python M\design.py <export>\Resource\icon_settlements.brf <tmp>\out.brf <tmp>\preview.png <export>\Textures\steppe_fake_houses.dds` (textured contact sheet; harbours drawn with a sea plane), or `python M\preview.py <tmp>\pv.png --tex <dds> <tmp>\out.brf -- <mesh>...` for single meshes. Show the user the preview before installing.
 5. **Install:** copy the BRF to `<export>\Resource\icon_settlements_acan.brf` (only that file is generated; never overwrite other BRFs), then copy it into `Aut_Caesar_Aut_Nihil\Resource\`. `sync_assets.py pull` would also copy unrelated pending edits of the user, so copy single files when the user has such edits (`sync_assets.py status`).
-6. **Module system:** add map icons with a scale, extend the scripts in the table above (harbour by `slot_town_port`), set party directions, then `python aux_functions/format_module.py --write <files>` and `python tests/check.py` (load `warband-testing`).
+6. **Module system:** add map icons with a scale, extend the scripts in the table above (harbour by `slot_town_port`), set party directions, then `python tools/format_module.py --write <files>` and `python tests/check.py` (load `warband-testing`).
 7. **In game:** the user compiles twice (new map icons change IDs) and starts a new game. Ask for a screenshot when something looks wrong: compare it with the textured preview, which uses the same texture and lighting-independent colours.
 
 ## Typical complaints

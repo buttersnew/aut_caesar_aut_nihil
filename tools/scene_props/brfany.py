@@ -2,7 +2,7 @@
 
     python brfany.py <file.brf>... [--grep REGEX]     list meshes with material, size and bounding box
 
-Meshes are returned in the dict format of aux_functions/map_icons/brfmesh.py, so compose.py and
+Meshes are returned in the dict format of tools/map_icons/brfmesh.py, so compose.py and
 render.py work on them. Other chunks are skipped with the readers of the warband-brf skill.
 """
 import os
@@ -11,7 +11,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, "aux_functions", "map_icons"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "map_icons"))
 sys.path.insert(0, os.path.join(ROOT, ".claude", "skills", "warband-brf", "scripts"))
 
 import brfmesh  # noqa: E402

@@ -90,7 +90,7 @@ Changelog: Fixed: ...
 ```
 
 `Changelog: none` is for refactoring, formatting, tests, docs and tooling. The blocking hook
-`.githooks/commit-msg` calls `aux_functions/check_commit_message.py`; it only checks commits that stage real
+`.githooks/commit-msg` calls `tools/check_commit_message.py`; it only checks commits that stage real
 changes to `module_system/module_*.py` or to mod assets. The convention is documented in `AGENTS.md`.
 
 ## Fixing an already published release

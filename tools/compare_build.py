@@ -4,8 +4,8 @@ Compiles a git commit and the working tree in separate sandboxes (nothing is wri
 the game folder or the live module) and compares every exported file and every generated ID file byte for byte.
 Used to verify formatting runs: the output of both builds has to be identical.
 
-  python aux_functions/compare_build.py              compare HEAD with the working tree
-  python aux_functions/compare_build.py <git-ref>    compare that commit with the working tree
+  python tools/compare_build.py              compare HEAD with the working tree
+  python tools/compare_build.py <git-ref>    compare that commit with the working tree
 """
 import sys
 from pathlib import Path
