@@ -96205,6 +96205,24 @@ scripts = scripts_hardcoded + [
 
     (assign, reg0, ":new_limit"),
 ]),
+
+# script_add_troop_portrait_to_cur_tableau
+# Draws a troop portrait into the current tableau through a sub-tableau that renders the troop on a
+# transparent background. A troop rendered directly into a top-level tableau comes out pale and
+# washed out on its first render, so portraits always go through the sub-tableau.
+# INPUT: arg1 = sub-tableau (tableau_troop_*_color), arg2 = its parameter (troop, or retirement type)
+# OUTPUT: none
+("add_troop_portrait_to_cur_tableau", [
+    (store_script_param, ":sub_tableau", 1),
+    (store_script_param, ":param", 2),
+    (set_fixed_point_multiplier, 100),
+    (cur_tableau_set_camera_parameters, 0, 40, 40, 0, 100000),
+    (init_position, pos1),
+    (position_set_z, pos1, 100),
+    (position_set_x, pos1, -20),
+    (position_set_y, pos1, -20),
+    (cur_tableau_add_tableau_mesh, ":sub_tableau", ":param", pos1, 0, 0),
+]),
 ] + scripts_wse2 + scripts_dplmc
 
 #end of file

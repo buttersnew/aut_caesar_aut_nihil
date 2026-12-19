@@ -34,14 +34,14 @@ tableaus = [
 
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
-    (call_script, "script_add_troop_to_cur_tableau_for_character", ":troop_no"),
+    (call_script, "script_add_troop_portrait_to_cur_tableau", "tableau_troop_character_color", ":troop_no"),
 ]),
 
 ("game_inventory_window", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 180, 270, [
     (store_script_param, ":troop_no", 1),
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
-    (call_script, "script_add_troop_to_cur_tableau_for_inventory", ":troop_no"),
+    (call_script, "script_add_troop_portrait_to_cur_tableau", "tableau_troop_inventory_color", ":troop_no"),
 ]),
 
 ("game_profile_window", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 320, 480, [
@@ -57,14 +57,14 @@ tableaus = [
     (troop_set_face_key_from_current_profile, ":troop_no"),
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
-    (call_script, "script_add_troop_to_cur_tableau_for_profile", ":troop_no"),
+    (call_script, "script_add_troop_portrait_to_cur_tableau", "tableau_troop_profile_color", ":troop_no"),
 ]),
 
 ("game_party_window", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 300, 300, [
     (store_script_param, ":troop_no", 1),
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
-    (call_script, "script_add_troop_to_cur_tableau_for_party", ":troop_no"),
+    (call_script, "script_add_troop_portrait_to_cur_tableau", "tableau_troop_party_color", ":troop_no"),
 ]),
 
 ("game_troop_label_banner", 0, "tableau_with_transparency", 256, 256, -128, 0, 128, 256, [
@@ -100,10 +100,10 @@ tableaus = [
     (call_script, "script_add_troop_to_cur_tableau_for_troop_detail_dummy", ":troop_no"),
 ]),
 
-("troop_note_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
+("troop_note_color", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 400, 400,
     [
         (store_script_param, ":troop_no", 1),
-        (cur_tableau_set_background_color, 0xFFC6BB94),
+        (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
         (call_script, "script_add_troop_to_cur_tableau", ":troop_no", 0),
     ]),
@@ -117,10 +117,10 @@ tableaus = [
         (call_script, "script_add_troop_to_cur_tableau", ":troop_no", 0),
     ]),
 
-("troop_kingdom_selection_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
+("troop_kingdom_selection_color", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 400, 400,
     [
         (store_script_param, ":troop_no", 1),
-        (cur_tableau_set_background_color, 0xFFC6BB94),
+        (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
         (call_script, "script_add_troop_to_cur_tableau", ":troop_no", 1),
     ]),
@@ -143,10 +143,10 @@ tableaus = [
         (call_script, "script_add_troop_to_cur_tableau_for_character", ":troop_no"),
     ]),
 
-("troop_character_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
+("troop_character_color", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 400, 400,
     [
         (store_script_param, ":troop_no", 1),
-        (cur_tableau_set_background_color, 0xFFE0CFB1),
+        (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
         (call_script, "script_add_troop_to_cur_tableau_for_character", ":troop_no"),
     ]),
@@ -160,10 +160,10 @@ tableaus = [
         (call_script, "script_add_troop_to_cur_tableau_for_inventory", ":troop_no"),
     ]),
 
-("troop_inventory_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
+("troop_inventory_color", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 400, 400,
     [
         (store_script_param, ":troop_no", 1),
-        (cur_tableau_set_background_color, 0xFF6A583A),
+        (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
         (call_script, "script_add_troop_to_cur_tableau_for_inventory", ":troop_no"),
 
@@ -188,10 +188,10 @@ tableaus = [
 
     ]),
 
-("troop_profile_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
+("troop_profile_color", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 400, 400,
     [
         (store_script_param, ":troop_no", 1),
-        (cur_tableau_set_background_color, 0xFFF9E7A8),
+        (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
         #SB : redirect script call
         (try_begin),
@@ -215,10 +215,10 @@ tableaus = [
 
     ]),
 
-("troop_party_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
+("troop_party_color", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 400, 400,
     [
         (store_script_param, ":troop_no", 1),
-        (cur_tableau_set_background_color, 0xFFBE9C72),
+        (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
         (call_script, "script_add_troop_to_cur_tableau_for_party", ":troop_no"),
 
@@ -229,7 +229,7 @@ tableaus = [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
-        (call_script, "script_add_troop_to_cur_tableau", ":troop_no", 0),
+        (call_script, "script_add_troop_portrait_to_cur_tableau", "tableau_troop_note_color", ":troop_no"),
     ]),
 
 ("kingdom_selection_mesh", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 350, 350,
@@ -237,7 +237,7 @@ tableaus = [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
-        (call_script, "script_add_troop_to_cur_tableau", ":troop_no", 1),
+        (call_script, "script_add_troop_portrait_to_cur_tableau", "tableau_troop_kingdom_selection_color", ":troop_no"),
     ]),
 
 ("center_note_mesh", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 200, 200, [
@@ -601,10 +601,10 @@ tableaus = [
         (call_script, "script_add_troop_to_cur_tableau_for_retirement", ":type"),
     ]),
 
-("retired_troop_color", 0, "mat_troop_portrait_color", 2048, 2048, 0, 0, 600, 600,
+("retired_troop_color", 0, "tableau_with_transparency", 2048, 2048, 0, 0, 600, 600,
     [
         (store_script_param, ":type", 1),
-        (cur_tableau_set_background_color, 0xFFe7d399),
+        (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
         (call_script, "script_add_troop_to_cur_tableau_for_retirement", ":type"),
     ]),
@@ -614,7 +614,7 @@ tableaus = [
         (store_script_param, ":type", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
-        (call_script, "script_add_troop_to_cur_tableau_for_retirement", ":type"),
+        (call_script, "script_add_troop_portrait_to_cur_tableau", "tableau_retired_troop_color", ":type"),
     ]),
 
 ("dplmc_lord_profile", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 320, 480, [
@@ -623,13 +623,7 @@ tableaus = [
     (store_script_param, ":troop_no", 1),
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
-    (try_begin),
-        (this_or_next|eq, ":troop_no", "trp_multiplayer_profile_troop_male"),
-        (eq, ":troop_no", "trp_multiplayer_profile_troop_female"),
-        (call_script, "script_add_troop_to_cur_tableau_for_profile", ":troop_no"),
-    (else_try),
-        (call_script, "script_add_troop_to_cur_tableau_for_presentation", ":troop_no"),
-    (try_end),
+    (call_script, "script_add_troop_portrait_to_cur_tableau", "tableau_troop_profile_color", ":troop_no"),
 ]),
 
 ("flag_pole_new", 0, "sample_roman_spears_banner", 1024, 1024, 0, 0, 0, 0,
