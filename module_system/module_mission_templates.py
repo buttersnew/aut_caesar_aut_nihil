@@ -1900,102 +1900,9 @@ nero_lyre_playing =  (0, 0, 0, [
     (try_end),
 ])
 
-improved_lightning =  (ti_before_mission_start, 0, 0, [], [
-    (party_get_current_terrain, ":terrain", "p_main_party"),
-    (call_script, "script_get_region_of_pos22", "p_main_party"),
-    (assign, ":cur_region", reg1),
-    (get_global_cloud_amount, ":clouds"),
-
-    (try_begin),
-        (this_or_next|eq, ":terrain", rt_forest),
-        (eq, ":terrain", rt_plain),
-        (try_begin), #winter
-            (this_or_next|eq, "$g_cur_month", 1),
-            (this_or_next|eq, "$g_cur_month", 2),
-            (this_or_next|eq, "$g_cur_month", 11),
-            (eq, "$g_cur_month", 12),
-            (call_script, "script_change_scene_fog", 300, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #sommer
-            (this_or_next|eq, "$g_cur_month", 5),
-            (this_or_next|eq, "$g_cur_month", 6),
-            (this_or_next|eq, "$g_cur_month", 7),
-            (eq, "$g_cur_month", 8),
-            (call_script, "script_change_scene_fog", 600, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #else
-            (call_script, "script_change_scene_fog", 450, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (try_end),
-    (else_try),
-        (this_or_next|eq, ":terrain", rt_water),
-        (this_or_next|eq, ":terrain", rt_river),
-        (eq, ":terrain", rt_bridge),
-        (try_begin), #winter
-            (this_or_next|eq, "$g_cur_month", 1),
-            (this_or_next|eq, "$g_cur_month", 2),
-            (this_or_next|eq, "$g_cur_month", 11),
-            (eq, "$g_cur_month", 12),
-            (call_script, "script_change_scene_fog", 400, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #sommer
-            (this_or_next|eq, "$g_cur_month", 5),
-            (this_or_next|eq, "$g_cur_month", 6),
-            (this_or_next|eq, "$g_cur_month", 7),
-            (eq, "$g_cur_month", 8),
-            (call_script, "script_change_scene_fog", 700, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #else
-            (call_script, "script_change_scene_fog", 550, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (try_end),
-    (else_try),
-        (this_or_next|eq, ":terrain", rt_snow),
-        (eq, ":terrain", rt_snow_forest),
-        (try_begin), #winter
-            (this_or_next|eq, "$g_cur_month", 1),
-            (this_or_next|eq, "$g_cur_month", 2),
-            (this_or_next|eq, "$g_cur_month", 11),
-            (eq, "$g_cur_month", 12),
-            (call_script, "script_change_scene_fog", 350, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #sommer
-            (this_or_next|eq, "$g_cur_month", 5),
-            (this_or_next|eq, "$g_cur_month", 6),
-            (this_or_next|eq, "$g_cur_month", 7),
-            (eq, "$g_cur_month", 8),
-            (call_script, "script_change_scene_fog", 650, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #else
-            (call_script, "script_change_scene_fog", 500, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (try_end),
-    (else_try),
-        (this_or_next|eq, ":terrain", rt_desert),
-        (eq, ":terrain", rt_desert_forest),
-        (try_begin), #winter
-            (this_or_next|eq, "$g_cur_month", 1),
-            (this_or_next|eq, "$g_cur_month", 2),
-            (this_or_next|eq, "$g_cur_month", 11),
-            (eq, "$g_cur_month", 12),
-            (call_script, "script_change_scene_fog", 375, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #sommer
-            (this_or_next|eq, "$g_cur_month", 5),
-            (this_or_next|eq, "$g_cur_month", 6),
-            (this_or_next|eq, "$g_cur_month", 7),
-            (eq, "$g_cur_month", 8),
-            (call_script, "script_change_scene_fog", 675, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #else
-            (call_script, "script_change_scene_fog", 525, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (try_end),
-    (else_try),
-        (try_begin), #winter
-            (this_or_next|eq, "$g_cur_month", 1),
-            (this_or_next|eq, "$g_cur_month", 2),
-            (this_or_next|eq, "$g_cur_month", 11),
-            (eq, "$g_cur_month", 12),
-            (call_script, "script_change_scene_fog", 365, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #sommer
-            (this_or_next|eq, "$g_cur_month", 5),
-            (this_or_next|eq, "$g_cur_month", 6),
-            (this_or_next|eq, "$g_cur_month", 7),
-            (eq, "$g_cur_month", 8),
-            (call_script, "script_change_scene_fog", 665, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (else_try), #else
-            (call_script, "script_change_scene_fog", 515, ":clouds", 0xA6A6A6, ":terrain", ":cur_region"),
-        (try_end),
-    (try_end),
+# fog, haze and clouds of the day at the player's position
+improved_lightning = (ti_before_mission_start, 0, 0, [], [
+    (call_script, "script_apply_scene_weather"),
 ])
 
 weather = [
@@ -2058,37 +1965,31 @@ nero_lyre_playing,
 
 (ti_before_mission_start, 0, 0, [
 ], [
-    ## remove plants from fields during winter
+    ## clouds of the day at the player's position (deserts and the Mediterranean stay almost cloudless)
+    (call_script, "script_get_local_weather", "p_main_party"),
+    (assign, ":clouds", reg2),
+    (set_global_cloud_amount, ":clouds"),
+
     (try_begin),
-        (call_script, "script_cf_snow_on_scene", "p_main_party"),
-        (replace_scene_props, "spr_cabbage_b", "spr_empty"), #fields are empty now
-        (replace_scene_props, "spr_squash_plant", "spr_empty"),
-        (replace_scene_props, "spr_bean", "spr_empty"),
-    (else_try),
-        ## let deserts and mediterreanian be sunny as fuck
+        ## let deserts and mediterreanian be sunny
         (call_script, "script_cf_is_desert_or_mediterreanian", "p_main_party"),
-        (store_random_in_range, ":clouds", 0, 5),
-        (set_global_cloud_amount, ":clouds"),
         (set_rain, 2, 0),
         (set_rain, 1, 0),
         (set_rain, 0, 100),
         ##shader, disable seasons in deserts or mediterrainian
         (set_fixed_point_multiplier, 1),
         (set_shader_param_float, "@vSeason", 0), #no snow in deserts, 0 means spring
-    (try_end),
-
-    (try_begin),
-        (call_script, "script_cf_is_desert_or_mediterreanian", "p_main_party"),
     (else_try),
-        ## add rain and snow effects to non-desert or med region
-        (get_global_cloud_amount, ":wolken"),
-        (is_between, ":wolken", 90, 101),
-        (try_begin),
-            (call_script, "script_cf_snow_on_scene", "p_main_party"),
-            (set_rain, 2, 250), #let it snow
-        (else_try),
-            (set_rain, 1, 250),
-        (try_end),
+        (call_script, "script_cf_snow_on_scene", "p_main_party"),
+        ## remove plants from fields during winter
+        (replace_scene_props, "spr_cabbage_b", "spr_empty"), #fields are empty now
+        (replace_scene_props, "spr_squash_plant", "spr_empty"),
+        (replace_scene_props, "spr_bean", "spr_empty"),
+        (ge, ":clouds", 90),
+        (set_rain, 2, 250), #let it snow
+    (else_try),
+        (ge, ":clouds", 90),
+        (set_rain, 1, 250),
     (try_end),
 
     # weather for special quests

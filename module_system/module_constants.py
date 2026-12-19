@@ -4503,6 +4503,28 @@ color_region_mountain_europe_romania          = 0x296850
 color_region_mountain_europe_bohemia          = 0x486660
 color_africa_green                            = 0xFFFF99
 
+# Seasons (script_get_season). Winter = months 11 to 2, the months with snow.
+season_spring = 0 # months 3 and 4
+season_summer = 1 # months 5 to 8
+season_autumn = 2 # months 9 and 10
+season_winter = 3
+
+# Local weather (script_get_local_weather), used by the world map and by scenes.
+# Map coordinates are read with fixed point multiplier 100 (Roma y = 2030, Deva y = 14520).
+# Visibility is a percentage: lower values give shorter fog distance in scenes and more haze on the map.
+weather_fog_colour            = 0xA6A6A6
+weather_fog_min_distance      = 100 # metres
+weather_min_visibility        = 40
+weather_dry_visibility        = 120 # deserts and the Mediterranean
+weather_north_begin_y         = 4000 # fog starts to grow north of here (Cisalpine Gaul)
+weather_north_end_y           = 16000 # full northern fog from here on (Caledonia)
+weather_north_max_reduction   = 45
+weather_isles_max_x           = -19000 # British Isles: west of this and north of weather_isles_min_y
+weather_isles_min_y           = 11000
+weather_isles_reduction       = 15
+weather_mountain_min_z        = 250 # map height of mountains
+weather_mountain_reduction    = 10 # applied twice in winter
+
 color_rt_water = 0x0000FF
 color_rt_mountain = 0x646464
 color_rt_steppe = 0x649632

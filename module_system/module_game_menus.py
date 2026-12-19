@@ -2232,43 +2232,42 @@ game_menus = [
 ),
 
 ("cheat_change_weather", 0,
-    "{!}Current cloud amount: {reg5}^Current Fog Strength: {reg6}",
+    "{!}Current cloud amount: {reg5} (weather of the day: {reg7})^Current Fog Strength: {reg6} (weather of the day: {reg8})",
     "none",
     [
         (get_global_cloud_amount, reg5),
         (get_global_haze_amount, reg6),
+        (assign, reg7, "$g_weather_clouds"),
+        (assign, reg8, "$g_weather_haze"),
     ],
     [
+        # these change the weather of the day; the map shows it with the local modifiers
         ("cheat_increase_cloud", [], "{!}Increase Cloud Amount.",
             [
-                (get_global_cloud_amount, ":cur_cloud_amount"),
-                (val_add, ":cur_cloud_amount", 5),
-                (val_min, ":cur_cloud_amount", 100),
-                (set_global_cloud_amount, ":cur_cloud_amount"),
+                (val_add, "$g_weather_clouds", 5),
+                (val_min, "$g_weather_clouds", 100),
+                (call_script, "script_apply_map_weather"),
             ]
         ),
         ("cheat_decrease_cloud", [], "{!}Decrease Cloud Amount.",
             [
-                (get_global_cloud_amount, ":cur_cloud_amount"),
-                (val_sub, ":cur_cloud_amount", 5),
-                (val_max, ":cur_cloud_amount", 0),
-                (set_global_cloud_amount, ":cur_cloud_amount"),
+                (val_sub, "$g_weather_clouds", 5),
+                (val_max, "$g_weather_clouds", 0),
+                (call_script, "script_apply_map_weather"),
             ]
         ),
         ("cheat_increase_fog", [], "{!}Increase Fog Amount.",
             [
-                (get_global_haze_amount, ":cur_fog_amount"),
-                (val_add, ":cur_fog_amount", 5),
-                (val_min, ":cur_fog_amount", 100),
-                (set_global_haze_amount, ":cur_fog_amount"),
+                (val_add, "$g_weather_haze", 5),
+                (val_min, "$g_weather_haze", 100),
+                (call_script, "script_apply_map_weather"),
             ]
         ),
         ("cheat_decrease_fog", [], "{!}Decrease Fog Amount.",
             [
-                (get_global_haze_amount, ":cur_fog_amount"),
-                (val_sub, ":cur_fog_amount", 5),
-                (val_max, ":cur_fog_amount", 0),
-                (set_global_haze_amount, ":cur_fog_amount"),
+                (val_sub, "$g_weather_haze", 5),
+                (val_max, "$g_weather_haze", 0),
+                (call_script, "script_apply_map_weather"),
             ]
         ),
 
