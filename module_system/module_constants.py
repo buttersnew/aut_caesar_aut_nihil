@@ -4737,3 +4737,24 @@ household_mod_cook_quality      = 3
 household_mod_admin_eff         = 4
 household_mod_engineering_eff   = 5
 household_mod_ends              = 6
+
+# Skin meshes added by item init triggers (script_item_init_skin_meshes).
+# Each mesh family in module_strings.py lists its strings in tone order, so family + tone is the string to add.
+# Body tones (men and women's armour): base, midage2, rugged, african, black3
+skin_tone_set_body  = 0
+# Dress tones (women's dresses, by face texture only): base, brown, black, very_black
+skin_tone_set_dress = 1
+
+skin_tone_base     = 0
+skin_tone_midage2  = 1
+skin_tone_rugged   = 2
+skin_tone_african  = 3
+skin_tone_black3   = 4
+skin_tone_brown      = 1
+skin_tone_black      = 2
+skin_tone_very_black = 3
+
+# Snow modes: when the snow mesh replaces the main mesh
+skin_snow_none          = 0
+skin_snow_closed_boots  = 1 # snow and closed Roman boots: only the snow mesh, no other skin mesh
+skin_snow_winter        = 2 # snow: the snow mesh replaces the main mesh, the feet stay

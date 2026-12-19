@@ -30,10 +30,6 @@ tableaus = [
 
 ##character displayed on the screen for selecting the skills and attributes
 ("game_character_sheet", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 266, 532, [
-
-    (assign, "$tableau_active", 2),
-    (assign, "$character_sheet_is_active", 1),
-
     (store_script_param, ":troop_no", 1),
 
     (cur_tableau_set_background_color, 0x00888888),
@@ -42,7 +38,6 @@ tableaus = [
 ]),
 
 ("game_inventory_window", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 180, 270, [
-    (assign, "$tableau_active", 1),
     (store_script_param, ":troop_no", 1),
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -50,9 +45,6 @@ tableaus = [
 ]),
 
 ("game_profile_window", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 320, 480, [
-
-    (assign, "$tableau_active", 1),
-
     (store_script_param, ":profile_no", 1),
     (assign, ":gender", ":profile_no"),
     (val_mod, ":gender", 2),
@@ -69,7 +61,6 @@ tableaus = [
 ]),
 
 ("game_party_window", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 300, 300, [
-    (assign, "$tableau_active", 1),
     (store_script_param, ":troop_no", 1),
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -77,7 +68,6 @@ tableaus = [
 ]),
 
 ("game_troop_label_banner", 0, "tableau_with_transparency", 256, 256, -128, 0, 128, 256, [
-    (assign, "$tableau_active", 1),
     #(store_script_param, ":banner_mesh", 1),
     (store_script_param, ":banner_troop", 1),
     (cur_tableau_set_background_color, 0xFF888888),
@@ -97,7 +87,6 @@ tableaus = [
 ]),
 
 ("troop_tree_pic", 0, "tableau_with_transparency", 1024, 1024, 0, 0, Troop_Tree_Tableau_Width, Troop_Tree_Tableau_Height, [
-    (assign, "$tableau_active", 1),
     (store_script_param, ":troop_no", 1),
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -105,7 +94,6 @@ tableaus = [
 ]),
 
 ("troop_detail_dummy_pic", 0, "tableau_with_transparency", 1024, 1024, 0, 0, Troop_Tree_Tableau_Width, Troop_Tree_Tableau_Height, [
-    (assign, "$tableau_active", 1),
     (store_script_param, ":troop_no", 1),
     (cur_tableau_set_background_color, 0x00888888),
     (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -113,7 +101,7 @@ tableaus = [
 ]),
 
 ("troop_note_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0xFFC6BB94),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -121,7 +109,7 @@ tableaus = [
     ]),
 
 ("troop_note_alpha_mask", 0, "mat_troop_portrait_mask", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -130,7 +118,7 @@ tableaus = [
     ]),
 
 ("troop_kingdom_selection_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0xFFC6BB94),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -138,7 +126,7 @@ tableaus = [
     ]),
 
 ("troop_kingdom_selection_alpha_mask", 0, "mat_troop_portrait_mask", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -147,7 +135,7 @@ tableaus = [
     ]),
 
 ("troop_character_alpha_mask", 0, "mat_troop_portrait_mask", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -156,7 +144,7 @@ tableaus = [
     ]),
 
 ("troop_character_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0xFFE0CFB1),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -164,7 +152,7 @@ tableaus = [
     ]),
 
 ("troop_inventory_alpha_mask", 0, "mat_troop_portrait_mask", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -173,7 +161,7 @@ tableaus = [
     ]),
 
 ("troop_inventory_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0xFF6A583A),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -183,7 +171,7 @@ tableaus = [
     ]),
 
 ("troop_profile_alpha_mask", 0, "mat_troop_portrait_mask", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -201,7 +189,7 @@ tableaus = [
     ]),
 
 ("troop_profile_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0xFFF9E7A8),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -218,7 +206,7 @@ tableaus = [
 
 
 ("troop_party_alpha_mask", 0, "mat_troop_portrait_mask", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -228,7 +216,7 @@ tableaus = [
     ]),
 
 ("troop_party_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0xFFBE9C72),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -237,7 +225,7 @@ tableaus = [
     ]),
 
 ("troop_note_mesh", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 350, 350,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -245,7 +233,7 @@ tableaus = [
     ]),
 
 ("kingdom_selection_mesh", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 350, 350,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":troop_no", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -253,7 +241,6 @@ tableaus = [
     ]),
 
 ("center_note_mesh", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 200, 200, [
-    (assign, "$tableau_active", 1),
     (store_script_param, ":center_no", 1),
     (set_fixed_point_multiplier, 100),
     (cur_tableau_set_background_color, 0x00888888),
@@ -314,7 +301,6 @@ tableaus = [
 ]),
 
 ("faction_note_mesh_for_menu", 0, "pic_arms_rom", 1024, 512, 0, 0, 450, 225, [
-    (assign, "$tableau_active", 1),
     (store_script_param, ":faction_no", 1),
     (cur_tableau_set_background_color, 0xFFFFFFFF),
     (set_fixed_point_multiplier, 100),
@@ -331,7 +317,6 @@ tableaus = [
 
 
 ("faction_note_mesh", 0, "pic_arms_garamantes", 1024, 512, 0, 0, 500, 250, [
-    (assign, "$tableau_active", 1),
     (store_script_param, ":faction_no", 1),
     (cur_tableau_set_background_color, 0xFFFFFFFF),
     (set_fixed_point_multiplier, 100),
@@ -346,7 +331,7 @@ tableaus = [
 ]),
 
 ("minor_faction_note_mesh", 0, "pic_arms_nabataea", 1024, 512, 0, 0, 500, 250,
-    [(assign, "$tableau_active", 1),
+    [
         (store_script_param, ":faction_no", 1),
         (cur_tableau_set_background_color, 0xFFFFFFFF),
         (set_fixed_point_multiplier, 100),
@@ -366,7 +351,6 @@ tableaus = [
 
 ("faction_note_mesh_banner", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 200, 200,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":faction_no", 1),
         (set_fixed_point_multiplier, 100),
         (try_begin),
@@ -388,7 +372,6 @@ tableaus = [
 
 ("2_factions_mesh", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 200, 200,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":faction_no", 1),
         (store_mod, ":faction_no_2", ":faction_no", 128),
         (val_div, ":faction_no", 128),
@@ -425,7 +408,6 @@ tableaus = [
     ]),
 
 ("civil_war_factions", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 300, 300, [
-    (assign, "$tableau_active", 1),
     (set_fixed_point_multiplier, 100),
     (try_begin),
         (try_begin),
@@ -520,7 +502,6 @@ tableaus = [
 
 ("color_picker", 0, "objects", 32, 32, 0, 0, 0, 0,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":color", 1),
         (set_fixed_point_multiplier, 100),
         (init_position, pos1),
@@ -534,7 +515,6 @@ tableaus = [
 
 ("custom_banner_square_no_mesh", 0, "objects", 512, 512, 0, 0, 300, 300,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":troop_no", 1),
         #(val_max, ":troop_no", 0),
         (set_fixed_point_multiplier, 100),
@@ -544,7 +524,6 @@ tableaus = [
 
 ("custom_banner_default", 0, "objects", 512, 256, 0, 0, 0, 0,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":troop_no", 1),
         #(val_max, ":troop_no", 0),
         (set_fixed_point_multiplier, 100),
@@ -557,7 +536,6 @@ tableaus = [
 
 ("custom_banner_tall", 0, "objects", 512, 256, 0, 0, 0, 0,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":troop_no", 1),
         #(val_max, ":troop_no", 0),
         (set_fixed_point_multiplier, 100),
@@ -570,7 +548,6 @@ tableaus = [
 
 ("custom_banner_square", 0, "objects", 256, 256, 0, 0, 0, 0,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":troop_no", 1),
         #(val_max, ":troop_no", 0),
         (set_fixed_point_multiplier, 100),
@@ -583,7 +560,6 @@ tableaus = [
 
 ("custom_banner_short", 0, "objects", 256, 512, 0, 0, 0, 0,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":troop_no", 1),
         #(val_max, ":troop_no", 0),
         (set_fixed_point_multiplier, 100),
@@ -596,7 +572,6 @@ tableaus = [
 
 ("background_selection", 0, "objects", 512, 512, 0, 0, 100, 100,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":banner_bg", 1),
         (troop_get_slot, ":old_bg", "trp_player", slot_troop_custom_banner_bg_type),
         (troop_set_slot, "trp_player", slot_troop_custom_banner_bg_type, ":banner_bg"),
@@ -608,7 +583,6 @@ tableaus = [
 
 ("positioning_selection", 0, "objects", 512, 512, 0, 0, 100, 100,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":positioning", 1),
         (troop_get_slot, ":old_positioning", "trp_player", slot_troop_custom_banner_positioning),
         (troop_set_slot, "trp_player", slot_troop_custom_banner_positioning, ":positioning"),
@@ -620,7 +594,6 @@ tableaus = [
 
 ("retired_troop_alpha_mask", 0, "mat_troop_portrait_mask", 2048, 2048, 0, 0, 600, 600,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":type", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -630,7 +603,6 @@ tableaus = [
 
 ("retired_troop_color", 0, "mat_troop_portrait_color", 2048, 2048, 0, 0, 600, 600,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":type", 1),
         (cur_tableau_set_background_color, 0xFFe7d399),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -639,7 +611,6 @@ tableaus = [
 
 ("retirement_troop", 0, "tableau_with_transparency", 2048, 2048, 0, 0, 600, 600,
     [
-        (assign, "$tableau_active", 1),
         (store_script_param, ":type", 1),
         (cur_tableau_set_background_color, 0x00888888),
         (cur_tableau_set_ambient_light, 10, 11, 15),
@@ -648,7 +619,6 @@ tableaus = [
 
 ("dplmc_lord_profile", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 320, 480, [
 
-    (assign, "$tableau_active", 1),
 
     (store_script_param, ":troop_no", 1),
     (cur_tableau_set_background_color, 0x00888888),
@@ -687,7 +657,6 @@ tableaus = [
     ]),
 
 ("draw_info_page_legion_banner", 0, "tableau_with_transparency", 256, 256, -128, 0, 128, 256, [
-    (assign, "$tableau_active", 1),
     (store_script_param, ":page_number", 1),
     (store_sub, ":legion", ":page_number", ip_legio_1 - 1),
     (call_script, "script_get_legion_banner", ":legion"),
