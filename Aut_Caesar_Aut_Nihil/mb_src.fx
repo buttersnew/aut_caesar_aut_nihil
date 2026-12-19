@@ -1397,9 +1397,22 @@ static const float FRESNEL_BASE = 0.0204h;
 static const float FRESNEL_SCALE = 0.9796h;
 static const float3 MUD_REFLECTION_TINT = float3(0.105h, 0.175h, 0.160h);
 static const float3 MUD_FRESNEL_ADDITIVE = float3(0.022h, 0.02h, 0.005h);
-static const float DEPTH_ALPHA_SCALE = 2048.0h;
-static const float DEEP_WATER_ALPHA_SCALE = 32.0h;
 static const float REFRACTION_NORMAL_SCALE = 0.1h;
+
+// Depth-based water opacity (only with "Depth Effects" on). The depth texture and In.Depth hold
+// view depth divided by the far plane (module.ini far_plane_distance), so the vanilla scales
+// (2048, 32 and 0.0005, tuned for the default far plane of 1250) are given here per metre and
+// converted with far_clip_Inv. Otherwise a larger far plane makes water nearly transparent.
+static const float WATER_EDGE_FADE_PER_METRE = 1.6384f;	// 2048 / 1250: opaque from ~0.6 m water depth
+static const float DEEP_WATER_ALPHA_PER_METRE = 0.0256f;	// 32 / 1250
+static const float WATER_OCCLUSION_TOLERANCE_M = 0.625f;	// 0.0005 * 1250
+
+half get_water_depth_alpha(half alpha, float scene_depth, float water_depth)
+{
+	float thickness = (scene_depth - water_depth) / far_clip_Inv; // metres behind the water surface
+	half alpha_factor = (thickness < -WATER_OCCLUSION_TOLERANCE_M) ? 1.0h : saturate(thickness * WATER_EDGE_FADE_PER_METRE);
+	return alpha * alpha_factor + saturate(thickness * DEEP_WATER_ALPHA_PER_METRE);
+}
 
 struct VS_OUTPUT_WATER
 {
@@ -1545,9 +1558,7 @@ PS_OUTPUT ps_main_water( VS_OUTPUT_WATER In, uniform const bool use_high, unifor
 
 	if(apply_depth && use_depth_effects) {
 		float depth = tex2Dproj(DepthTextureSampler, In.projCoord).r;
-		half alpha_factor = (depth + 0.0005f < In.Depth.x) ? 1.0h : saturate((depth - In.Depth.x) * DEPTH_ALPHA_SCALE);
-		Output.RGBColor.w *= alpha_factor;
-		Output.RGBColor.w += saturate((depth - In.Depth.x) * DEEP_WATER_ALPHA_SCALE);
+		Output.RGBColor.w = get_water_depth_alpha(Output.RGBColor.w, depth, In.Depth.x);
 
 		static const bool use_refraction = false;
 		if(use_refraction && use_high) {
@@ -1810,9 +1821,7 @@ PS_OUTPUT ps_parallax_water( VS_OUTPUT_PARALLAX_WATER In, uniform const bool use
 
 	if(apply_depth && use_depth_effects) {
 		float depth = tex2Dproj(DepthTextureSampler, In.projCoord).r;
-		half alpha_factor = (depth + 0.0005f < In.Depth.x) ? 1.0h : saturate((depth - In.Depth.x) * DEPTH_ALPHA_SCALE);
-		Output.RGBColor.w *= alpha_factor;
-		Output.RGBColor.w += saturate((depth - In.Depth.x) * DEEP_WATER_ALPHA_SCALE);
+		Output.RGBColor.w = get_water_depth_alpha(Output.RGBColor.w, depth, In.Depth.x);
 
 		static const bool use_refraction = false;
 		if(use_refraction && use_high) {
@@ -2012,9 +2021,7 @@ PS_OUTPUT ps_parallax_water2( VS_OUTPUT_PARALLAX_WATER In, uniform const bool us
 
 	if(apply_depth && use_depth_effects) {
 		float depth = tex2Dproj(DepthTextureSampler, In.projCoord).r;
-		half alpha_factor = (depth + 0.0005f < In.Depth.x) ? 1.0h : saturate((depth - In.Depth.x) * DEPTH_ALPHA_SCALE);
-		Output.RGBColor.w *= alpha_factor;
-		Output.RGBColor.w += saturate((depth - In.Depth.x) * DEEP_WATER_ALPHA_SCALE);
+		Output.RGBColor.w = get_water_depth_alpha(Output.RGBColor.w, depth, In.Depth.x);
 
 		static const bool use_refraction = false;
 		if(use_refraction && use_high) {
@@ -7745,7 +7752,8 @@ technique map_water_river_new_high
 #ifdef SOFT_PARTICLE_SHADERS
 
 // --- Named Constants for Soft Particle & Flare Effects ---
-static const float SOFT_PARTICLE_FADE_SCALE = 4096.0h;
+// Soft particle fade per metre: vanilla 4096 at the default far plane of 1250 (see get_water_depth_alpha).
+static const float SOFT_PARTICLE_FADE_PER_METRE = 3.2768f;
 static const float SUN_FLARE_FOG_SCALE = 10.0h;
 
 struct VS_DEPTHED_FLARE
@@ -7803,7 +7811,7 @@ PS_OUTPUT ps_main_depthed_flare(VS_DEPTHED_FLARE In, uniform const bool sun_like
 		}
 		else {
 			// For standard soft particles, fade based on intersection with scene geometry.
-			alpha_factor = saturate((depth - In.Depth) * SOFT_PARTICLE_FADE_SCALE);
+			alpha_factor = saturate((depth - In.Depth) / far_clip_Inv * SOFT_PARTICLE_FADE_PER_METRE);
 		}
 
 		if(blend_adding)  {
