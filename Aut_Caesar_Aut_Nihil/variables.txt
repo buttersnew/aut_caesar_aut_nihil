@@ -1183,3 +1183,7 @@ g_troop_tree_name_box
 g_troop_tree_banner
 g_troop_tree_done
 g_troop_tree_num_nodes
+g_weather_clouds
+g_weather_haze
+g_weather_rolled
+g_skin_tableau_troop

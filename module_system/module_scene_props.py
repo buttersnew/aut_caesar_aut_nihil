@@ -3061,7 +3061,7 @@ scene_props = [
 ("triumphal_arch02_statue", 0, "triumphal_arch02_statue", "0", []),
 ("colosseum_full_outside", 0, "colosseum_full_outside", "bo_colosseum_full_o", []),
 ("artemis_temple", 0, "artemis_temple", "bo_artemis_temple", []),
-("artemis_statue", 0, "artemis_statue", "0", []),
+("artemis_statue", 0, "artemis_statue", "bo_artemis_statue", []),
 ("wall_painting_heroglyphs", 0, "wall_painting_heroglyphs", "bo_wall_painting_heroglyphs", [
     (ti_on_scene_prop_use,
         [
@@ -3669,5 +3669,11 @@ scene_props = [
 ("egy_wall_tower3_b", 0, "egy_wall_tower3_b", "bo_egy_wall_tower3", []),
 ("egy_wall_tower4_b", 0, "egy_wall_tower4_b", "bo_egy_wall_tower4", []),
 ("egy_wall_tower5_b", 0, "egy_wall_tower5_b", "bo_egy_wall_tower5", []),
+
+("arabian_castle_stairs_2", sokf_type_ladder, "arabian_castle_stairs_2", "bo_arabian_castle_stairs", []),
+("arabian_castle_stairs_2_b", sokf_type_ladder, "arabian_castle_stairs_2_b", "bo_arabian_castle_stairs_b", []),
+("arabian_castle_stairs_2_c", sokf_type_ladder, "arabian_castle_stairs_2_c", "bo_arabian_castle_stairs_c", []),
+
+("Sabean_Temple_Main_closed", 0, "Sabean_Temple_Main_closed", "bo_Sabean_Temple_Main_closed", []),
 
 ]

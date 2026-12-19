@@ -1717,3 +1717,7 @@ spr_egy_wall_tower2_b = 1715
 spr_egy_wall_tower3_b = 1716
 spr_egy_wall_tower4_b = 1717
 spr_egy_wall_tower5_b = 1718
+spr_arabian_castle_stairs_2 = 1719
+spr_arabian_castle_stairs_2_b = 1720
+spr_arabian_castle_stairs_2_c = 1721
+spr_sabean_temple_main_closed = 1722
