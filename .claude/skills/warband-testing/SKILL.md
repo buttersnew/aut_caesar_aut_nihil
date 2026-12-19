@@ -75,6 +75,7 @@ It counts, for every condition, how often it was reached and how often it held.
 |---------|-----------|------|
 | `python tests/check.py engine campaign [--hours 24] [--save path]` | Headless campaign server on a copy of the newest dev savegame, ~1 game hour per second | 1-2 min |
 | `python tests/check.py engine battle [--seconds 60] [--size 60]` | Game client starts a quick battle (~600 agents) by itself | 2-3 min |
+| `python tests/check.py engine shot [--at 8,12] [--camera x,y,z,pitch,yaw] [--time 6] [--scene scn_x]` | Quick battle with the armies standing still; PNG screenshots at the given seconds | 1-2 min |
 | `python tests/check.py record` | The user plays normally with the profiler on | as long as the user plays |
 | `python tests/check.py profile <file.wseprfb>` | Reads a recording | seconds |
 
@@ -89,6 +90,40 @@ committed version instead of the working tree, e.g. to compare before and after 
   common battle triggers with field battles. The armies barely engage (the mod's deployment AI holds them
   despite charge orders), so it measures formation and AI triggers with ~600 agents, not melee and hit
   triggers. For melee and other missions use `record`.
+
+## Screenshots (visual checks such as shaders and lighting)
+
+`python tests/check.py engine shot` builds the test module, starts the quick battle in the test window (tell
+the user first, as for `battle`), and saves the engine's own frame as PNG. It prints the paths; the files are in
+`%LOCALAPPDATA%\acan_test\screenshots\`. Read them to look at the result.
+
+- `--camera x,y,z,pitch,yaw` (metres, degrees) fixes the mission camera; without it the shot shows the player's
+  view at the edge of the field. Use the same camera, `--time`, `--scene` and `--at` for before/after
+  comparisons, and `--ref <commit>` for the "before" build. Graphics settings are the user's (`rgl_config.ini`).
+- `--scene` needs a scene with the quick battle entry points 0 and 16. `--resolution 1280x720` is the default.
+- The shot hides the main menu, the edit-mode bar, the frame rate and `display_message` texts; script errors
+  are still reported.
+
+How it works, so it is not rediscovered (tested December 2026):
+
+- **WSE2 bug:** `(make_screenshot, <format>, <file>)` ignores `<file>` and takes the file name from string register
+  `s<format>`. Use `(str_store_string, s3, "@name"), (make_screenshot, 3, s3)` (PNG). With `s3` empty it fails with
+  "invalid empty file path". Files go to `Documents\Mount&Blade Warband WSE2\Screenshots\<module>\`; the
+  harness moves them away.
+- A mission started from `wse_initial_window_start` is drawn under the initial window: the mod's main menu
+  presentation `prsnt_game_start` (duration 999999, full screen dust mesh) and the engine's initial menu buttons
+  stay on top. The shot run blocks that `presentation_set_duration` in Lua until the battle runs and moves the
+  `initial_*` widgets off screen in the test module's copy of `game_variables.txt` (restored after the run).
+  `presentation_activate` + `presentation_set_duration, 0` from the mission does not close it, nor does a second
+  `change_screen_mission`; a presentation started in `wse_initial_window_start` never gets `ti_on_presentation_run`,
+  and `finish_mission` in that mission does nothing.
+- `PrintWindow` on the game window returns stale or black frames (D3D9 window).
+- A screen grab of the window area (`ImageGrab`) captures whatever covers the game window, even when the
+  window is set to topmost. This leaks private content: never use it.
+
+`make_screenshot` only captures the game's frame. If a capture ever shows anything other than the game, delete it
+at once without looking further, and tell the user. For views the shot run cannot reach (world map, towns, menus),
+ask the user to play and send screenshots.
 
 ## Rules
 

@@ -4,6 +4,8 @@ campaign  mb_warband_wse2_dedicated_campaign_x64.exe, headless, on a copy of a s
           one game hour per second; simple triggers, party AI and battles between lords all happen.
 battle    the game client starts the mod's quick battle by itself (script wse_initial_window_start in the
           test build) in a small window that does not take focus.
+shot      like battle, with the armies standing still, then takes screenshots (WSE2 make_screenshot) at given
+          seconds, optionally at a fixed camera position and time of day.
 
 Everything runs in an isolated game folder in the scratch directory: executables are copies, asset folders
 are directory junctions (read only use), the module is called acan_test. The game writes nothing into the
@@ -149,7 +151,27 @@ scripts = [
     (change_screen_mission),
   (try_end),
 ]),
-]
+%(extra)s]
+'''
+
+# Shot runs: fixed mission camera. Position in cm, angles in degrees.
+SHOT_SCRIPTS = '''("acan_shot_camera", [
+  (store_script_param, ":x", 1),
+  (store_script_param, ":y", 2),
+  (store_script_param, ":z", 3),
+  (store_script_param, ":pitch", 4),
+  (store_script_param, ":yaw", 5),
+  (mission_cam_set_mode, 1, 0, 0),
+  (set_fixed_point_multiplier, 100),
+  (init_position, pos1),
+  (position_set_x, pos1, ":x"),
+  (position_set_y, pos1, ":y"),
+  (position_set_z, pos1, ":z"),
+  (set_fixed_point_multiplier, 1),
+  (position_rotate_z, pos1, ":yaw"),
+  (position_rotate_x, pos1, ":pitch"),
+  (mission_cam_set_position, pos1),
+]),
 '''
 
 
@@ -170,8 +192,9 @@ def build(kind, count=None, battle=None, ref=None):
         plan = result["plan"]
         (systems / "acan_counters.json").write_text(json.dumps(plan), encoding="utf-8")
         (systems / "acan_counters.py").write_text(counters.PLUGIN, encoding="utf-8")
-    if kind == "battle":
-        (systems / "acan_battle.py").write_text(BATTLE_PLUGIN % battle, encoding="utf-8")
+    if kind in ("battle", "shot"):
+        values = dict(battle, extra=SHOT_SCRIPTS if kind == "shot" else "")
+        (systems / "acan_battle.py").write_text(BATTLE_PLUGIN % values, encoding="utf-8")
     try:
         result = compiling.compile_sandbox(box)
     finally:
@@ -187,7 +210,16 @@ def build(kind, count=None, battle=None, ref=None):
     intervals = [b["event"] for b in blocks if b["kind"] == "simple_trigger" and isinstance(b.get("event"), (int, float))
                  and b["event"] > 0]
     step = max(0.004, min(intervals)) if intervals else 0.05
-    return {"box": box, "plan": plan, "blocks": blocks, "step": step}
+    return {"box": box, "plan": plan, "blocks": blocks, "step": step, "script_ids": _script_ids(box)}
+
+
+def _script_ids(box):
+    """script name (without script_) -> number, from the IDs the sandbox compile wrote."""
+    path = box.ms / "IDs" / "ID_scripts.py"
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return {m.group(1): int(m.group(2)) for m in re.finditer(r"(?m)^script_(\w+)\s*=\s*(\d+)", text)}
 
 
 # -- running ------------------------------------------------------------------------------------------------------
@@ -256,6 +288,78 @@ end)
 '''
 
 
+# WSE2 make_screenshot ignores its <file> operand and takes the file name from string register s<format>
+# (tested December 2026): put the name into s3 and call it with format 3 (PNG).
+# The mod's main menu presentation (prsnt_game_start, duration 999999) stays drawn over the mission when the
+# battle is started from the initial window; blocking that duration lets it close before the battle.
+LUA_SHOT = r'''
+local times, day_time, camera, camera_script = {%(times)s}, %(day_time)s, %(camera)s, %(camera_script)d
+local last, n, in_battle, done = times[#times], 0, false, false
+for _, name in ipairs({"tutorial_box", "dialog_box", "question_box", "display_message", "display_log_message"}) do
+  pcall(game.hookOperation, name, function() return false end)
+end
+pcall(game.hookOperation, "presentation_set_duration", function(d)
+  if not in_battle and d == 999999 then return false end
+  return true
+end)
+if day_time then
+  game.addTrigger("mst_quick_battle_battle", %(before_start)s, 0, 0, function()
+    acan_try("scene_set_day_time", game.scene_set_day_time, day_time)
+    return false
+  end)
+end
+game.addTrigger("mst_quick_battle_battle", 1, 0, 0, function()
+  in_battle = true
+  n = n + 1
+  if camera then
+    acan_try("camera", game.call_script, camera_script, camera[1], camera[2], camera[3], camera[4], camera[5])
+  end
+  for i, t in ipairs(times) do
+    if n == t then
+      local name = "acan_shot_" .. i
+      game.sreg[3] = name
+      acan_try("make_screenshot", game.make_screenshot, 3, name)
+      acan_log("shot " .. i .. " at second " .. n)
+    end
+  end
+  if n >= last + 2 and not done then
+    done = true
+    acan_finish()
+  end
+  return false
+end)
+'''
+
+SHOT_PREFIX = "acan_shot_"
+
+
+def parse_camera(text):
+    """'x,y,z,pitch,yaw' in metres and degrees -> integer cm and degrees for acan_shot_camera."""
+    if not text:
+        return None
+    parts = [float(p) for p in text.split(",")]
+    if len(parts) != 5:
+        raise EngineError("--camera needs x,y,z,pitch,yaw (metres, degrees), e.g. 60,10,40,-30,0")
+    return [int(round(v * 100)) for v in parts[:3]] + [int(round(v)) for v in parts[3:]]
+
+
+def parse_times(text):
+    times = sorted({int(t) for t in str(text).split(",") if t.strip()})
+    if not times or times[0] < 1:
+        raise EngineError("--at needs whole seconds >= 1, e.g. 8 or 8,12")
+    return times
+
+
+def hide_initial_menu(text):
+    """game_variables.txt with the initial window's buttons, logo and version text moved off screen. The engine
+    keeps drawing them over a mission started from the initial window."""
+    return re.sub(r"(?m)^(initial_\w*position_x\s*=\s*).*$", lambda m: m.group(1) + "9.0", text)
+
+
+def screenshot_dir():
+    return documents() / "Screenshots" / MODULE
+
+
 def _set(text, key, value):
     pattern = re.compile(r"(?m)^%s=.*$" % re.escape(key))
     line = "%s=%s" % (key, value)
@@ -281,14 +385,20 @@ def _server_config():
     return text
 
 
-def _client_config():
+def _client_config(shot=None):
+    """Client settings for test runs, based on the user's rgl_config.ini (graphics settings stay theirs).
+    shot = (width, height) for screenshot runs: that window size, no edit bar or frame rate."""
     text = (documents() / "rgl_config.ini").read_text(encoding="utf-8", errors="replace")
-    width, height, x, y = _corner(800, 600)
-    for key, value in {"bWindowed": "true", "bMaximized": "false", "iWindowedDisplayWidth": width,
-                       "iWindowedDisplayHeight": height, "iWindowedDisplayX": x, "iWindowedDisplayY": y,
-                       "bSound": "false", "bMusic": "false", "bMainMenuScene": "true", "bEnableAltF4": "false",
-                       "bPauseWhenMinimized": "false", "iMaxFrameRate": 60, "sIntroVideos": "",
-                       "bForceVSync": "false"}.items():
+    width, height, x, y = _corner(*(shot or (800, 600)))
+    values = {"bWindowed": "true", "bMaximized": "false", "iWindowedDisplayWidth": width,
+              "iWindowedDisplayHeight": height, "iWindowedDisplayX": x, "iWindowedDisplayY": y,
+              "bSound": "false", "bMusic": "false", "bMainMenuScene": "true", "bEnableAltF4": "false",
+              "bPauseWhenMinimized": "false", "iMaxFrameRate": 60, "sIntroVideos": "",
+              "bForceVSync": "false"}
+    if shot:
+        values.update({"bEditMode": "false", "bShowFrameRate": "false", "bShowRenderStats": "false",
+                       "bShowSimulationStats": "false", "bShowScreenshotPath": "false"})
+    for key, value in values.items():
         text = _set(text, key, value)
     return _section(text, "Profiling", {"bEnabled": "false"})
 
@@ -322,11 +432,51 @@ def _cleanup_documents():
 
 
 def run(kind, hours=24.0, seconds=60, warmup=5, save=None, count=None, profile_on=True, size=60,
-        factions=("fac_kingdom_7", "fac_kingdom_1"), scene="scn_quick_battle_scene_1", ref=None, timeout=None):
+        factions=("fac_kingdom_7", "fac_kingdom_1"), scene="scn_quick_battle_scene_1", ref=None, timeout=None,
+        shots="8", camera=None, day_time=None, resolution=(1280, 720)):
+    if kind == "shot":
+        times, camera, profile_on, count = parse_times(shots), parse_camera(camera), False, None
     base = prepare_root()
     battle = {"faction1": factions[0], "faction2": factions[1], "size": size, "scene": scene}
-    made = build(kind, count=count, battle=battle if kind == "battle" else None, ref=ref)
+    made = build(kind, count=count, battle=battle if kind in ("battle", "shot") else None, ref=ref)
     module = base / "Modules" / MODULE
+    if kind != "shot":
+        return _run(kind, base, made, module, hours, seconds, warmup, save, profile_on, timeout)
+    variables = module / "game_variables.txt"
+    original = variables.read_bytes() if variables.exists() else None
+    folder = screenshot_dir()
+    for old in folder.glob(SHOT_PREFIX + "*") if folder.exists() else []:
+        old.unlink()
+    try:
+        if original is not None:
+            variables.write_text(hide_initial_menu(original.decode("utf-8", "replace")), encoding="utf-8")
+        report = _run(kind, base, made, module, hours, seconds, warmup, save, profile_on, timeout,
+                      shot={"times": times, "camera": camera, "day_time": day_time, "resolution": resolution})
+    finally:
+        if original is not None:
+            variables.write_bytes(original)
+    report["screenshots"] = _collect_shots(folder, len(times))
+    return report
+
+
+def _collect_shots(folder, expected):
+    """Move the shots out of the user's Screenshots folder into the scratch directory."""
+    keep = paths.work_root() / "screenshots"
+    keep.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    found = []
+    for i in range(1, expected + 1):
+        source = folder / ("%s%d.png" % (SHOT_PREFIX, i))
+        if source.exists():
+            target = keep / ("%s_%d.png" % (stamp, i))
+            shutil.move(str(source), target)
+            found.append(str(target))
+    if folder.exists() and not any(folder.iterdir()):
+        folder.rmdir()
+    return found
+
+
+def _run(kind, base, made, module, hours, seconds, warmup, save, profile_on, timeout, shot=None):
     lua = module / "lua"
     (lua / "msfiles").mkdir(parents=True, exist_ok=True)
     for name in ("header_operations.py", "header_triggers.py"):  # Lua maps operation names with these
@@ -346,6 +496,17 @@ def run(kind, hours=24.0, seconds=60, warmup=5, save=None, count=None, profile_o
         exe, args, show = SERVER_EXE, ["--config-path", "acan_server.ini", "--module", MODULE, "--load-game",
                                        "--save-no", "0"], 0
         limit = timeout or (90 + hours * 8)
+    elif kind == "shot":
+        camera = shot["camera"]
+        code += LUA_SHOT % {
+            "times": ", ".join(str(t) for t in shot["times"]),
+            "day_time": "nil" if shot["day_time"] is None else repr(float(shot["day_time"])),
+            "camera": "{%s}" % ", ".join(str(v) for v in camera) if camera else "nil",
+            "camera_script": made["script_ids"].get("acan_shot_camera", -1),
+            "before_start": _trigger_constant("ti_before_mission_start")}
+        (base / "acan_client.ini").write_text(_client_config(shot=shot["resolution"]), encoding="utf-8")
+        exe, args, show = CLIENT_EXE, ["--config-path", "acan_client.ini", "--module", MODULE, "--no-intro"], 4
+        limit = timeout or (100 + shot["times"][-1] * 1.5)
     else:
         constants = _mission_constants()
         code += LUA_BATTLE % {"seconds": seconds, "warmup": warmup, "profile": flag,
@@ -400,6 +561,14 @@ def run(kind, hours=24.0, seconds=60, warmup=5, save=None, count=None, profile_o
     for old in base.glob("*.wseprfb"):
         old.unlink(missing_ok=True)
     return report
+
+
+def _trigger_constant(name):
+    text = (paths.MODULE_SYSTEM / "header_triggers.py").read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"(?m)^%s\s*=\s*(-?[\d.]+)" % re.escape(name), text)
+    if not m:
+        raise EngineError("%s not found in header_triggers.py" % name)
+    return m.group(1)
 
 
 def _mission_constants():

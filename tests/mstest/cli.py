@@ -36,11 +36,18 @@ def main(argv):
     p.add_argument("--limit", type=int, default=200)
 
     p = sub.add_parser("engine", help="run the real game engine (WSE2) on a test build")
-    p.add_argument("kind", choices=["campaign", "battle"])
+    p.add_argument("kind", choices=["campaign", "battle", "shot"])
     p.add_argument("--hours", type=float, default=24.0, help="campaign: game hours to simulate (default 24)")
     p.add_argument("--save", help="campaign: savegame to load (default: newest of the dev module)")
     p.add_argument("--seconds", type=int, default=60, help="battle: seconds to measure (default 60)")
-    p.add_argument("--size", type=int, default=60, help="battle: army size slider (default 60, about 600 agents)")
+    p.add_argument("--size", type=int, help="battle/shot: army size slider (default 60, about 600 agents; "
+                   "shot: 10)")
+    p.add_argument("--scene", default="scn_quick_battle_scene_1",
+                   help="battle/shot: scene with quick battle entry points 0 and 16 (default scn_quick_battle_scene_1)")
+    p.add_argument("--at", default="8", help="shot: seconds after the battle start, comma separated (default 8)")
+    p.add_argument("--camera", help="shot: fixed camera x,y,z,pitch,yaw in metres and degrees (default: player view)")
+    p.add_argument("--time", type=float, help="shot: time of day in hours (default: the mission's, 15)")
+    p.add_argument("--resolution", default="1280x720", help="shot: window size (default 1280x720)")
     p.add_argument("--count", nargs="?", const="auto", help="count how often conditions hold: auto, campaign, "
                    "battle, mt_<template>, block names or module files (comma separated)")
     p.add_argument("--no-profile", action="store_true")
@@ -285,14 +292,24 @@ def cmd_engine(args):
     count = args.count
     if count == "auto":
         count = "campaign" if args.kind == "campaign" else "battle"
+    size = args.size if args.size is not None else (10 if args.kind == "shot" else 60)
     try:
+        width, height = (int(v) for v in args.resolution.lower().split("x"))
         report = engine.run(args.kind, hours=args.hours, seconds=args.seconds, save=args.save, count=count,
-                            profile_on=not args.no_profile, size=args.size, ref=args.ref)
+                            profile_on=not args.no_profile, size=size, ref=args.ref, scene=args.scene,
+                            shots=args.at, camera=args.camera, day_time=args.time, resolution=(width, height))
+    except ValueError:
+        print("--resolution needs WIDTHxHEIGHT, e.g. 1280x720")
+        return 2
     except engine.EngineError as e:
         print("Engine run not possible: %s" % e)
         return 2
     lines = ["Engine %s run: %s in %.0f s" % (args.kind, "finished" if report["finished"] else "DID NOT FINISH",
                                               report["seconds"])]
+    if args.kind == "shot":
+        shots = report.get("screenshots", [])
+        lines.append("Screenshots: %d of %d" % (len(shots), len(engine.parse_times(args.at))))
+        lines.extend("  " + path for path in shots)
     if report["user_files_changed"]:
         lines.append("WARNING: your WSE2 settings changed during the run: %s" % report["user_files_changed"])
     if report["lua_log"].strip():
@@ -342,6 +359,8 @@ def cmd_engine(args):
             lines.append("  all rates: --json <file>, or --count <block name> for one block")
     print("\n".join(lines))
     _dump(args.json, report)
+    if args.kind == "shot" and len(report.get("screenshots", [])) < len(engine.parse_times(args.at)):
+        return 2
     return 0 if report["finished"] else 2
 
 
