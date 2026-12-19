@@ -589,6 +589,7 @@ parties = [
 ("african_holy_side_1", "Holy cave of Ifri", icon_map_bandit_lair|pf_village, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-195.79, -55.24), [], 120),
 ("african_holy_side_2", "Temple of Ammon", icon_map_temple|pf_village, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-17.92, -128.97), [], 100),
 ("african_holy_side_3", "Jebel Barkal Sanctuary", icon_map_temple|pf_village, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (93.57, -197.18), [], 152),
+("south_semitic_holy_side_1", "Temple of Almaqah", icon_map_temple|pf_village, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (239.6, -178.9), [], 135),
 
 ("end_temple", "Sandlerland", icon_village_barbarian|pf_village|pf_disabled, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (4.8, -39.599998), []),
 ("pyramids", "Pyramids of Giza", icon_wonder_pyramids_egy|pf_village, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (45.57, -87.08), []),

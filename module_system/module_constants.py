@@ -1253,6 +1253,9 @@ worships_ammon      = 25
 #nubian
 worships_apedemak   = 26
 
+#south semitic
+worships_almaqah    = 27
+
 small_sacrifice_percentage = 2
 medium_sacrifice_percentage = 5
 large_sacrifice_percentage = 10

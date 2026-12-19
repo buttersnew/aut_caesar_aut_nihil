@@ -13,7 +13,8 @@
 // ### 3. Code Quality & Readability
 // *   **Elimination of "Magic Numbers":** Hardcoded numerical constants were replaced with named `static const half` variables inside the `FinalScenePassPS` function. This makes the effects self-documenting and easy to tweak. Key examples include:
 //     *   `VIGNETTE_BLUR_INNER_RADIUS` and `VIGNETTE_BLUR_STRENGTH` for the vignette effect.
-//     *   `WARMTH_LERP` and `CONTRAST_POWER` for the color correction.
+//     *   `CONTRAST_POWER` for the color correction (the warmth strength is now `WarmthLerp`, postfxParams3.z).
+//     *   Per preset tuning in postfxParams3: x = highlight shoulder knee, y = midtone lift, z = warmth, w = palette.
 //     *   `SATURATION_MULTIPLIER` for the final palette adjustment.
 // *   **Code Reorganization and Commenting:** The main `FinalScenePassPS` function was restructured into a clean, numbered pipeline with comments explaining each step:
 //     1.  Sample Scene & Apply Gamma
@@ -136,6 +137,9 @@ float g_DOF_Range = 5.19876;
 #define BrightpassPostPower (postfxParams2.y)
 #define BlurStrenght 		(postfxParams2.z)
 #define BlurAmount 			(postfxParams2.w)
+#define ShoulderKnee 		(postfxParams3.x)	// highlights above this roll off softly instead of clipping at 1.0
+#define MidtoneLift 		(postfxParams3.y)	// 1.0 = off; above 1.0 brightens the midtones, 0.0 and 1.0 stay fixed
+#define WarmthLerp 			(postfxParams3.z)	// strength of the warm "Antique/Roman" colour shift
 #define Palette 			(postfxParams3.w)
 #define HDRRangeInv 		(1.0f / HDRRange)
 
@@ -144,6 +148,26 @@ half vignette(half2 pos, half inner, half outer)
 {
   half r = dot(pos,pos);
   return 1.0h - smoothstep(inner, outer, r);
+}
+
+// Soft highlight shoulder. Values below the knee are untouched; above it the brightest
+// channel approaches 1.0 asymptotically instead of clipping. All channels are scaled by the
+// same factor, so the hue is kept (a bright blue sky stays blue instead of bleaching to white).
+// Branch-free because ps_2_b has no dynamic branching; the max() guards keep a knee of 1.0
+// (room 0) and black pixels (m 0) away from a division by zero.
+half3 highlight_shoulder(half3 c, half knee)
+{
+	half m = max(max(c.r, c.g), max(c.b, 1e-4h));
+	half room = max(1.0h - knee, 1e-3h);
+	half over = max(m - knee, 0.0h);
+	return c * ((min(m, knee) + room * over / (over + room)) / m);
+}
+
+// Midtone lift: a gamma curve that keeps 0.0 and 1.0 fixed. Gives back the overall brightness
+// that the highlight shoulder takes away. lift 1.0 leaves the colour unchanged.
+half3 midtone_lift(half3 c, half lift)
+{
+	return pow(max(c, 0.0h), 1.0h / lift);
 }
 
 half3 tonemapping(const half3 scene_color, const half2 luminanceAvgMax, const int tonemapOp)
@@ -493,7 +517,6 @@ half4 FinalScenePassPS(uniform const bool use_dof, uniform const int use_hdr, un
 		color = scene;
 
 		// 4. COLOR CORRECTION for "Antique/Roman" Look
-        static const half WARMTH_LERP = 0.20h;
         static const half CONTRAST_POWER = 1.325h;
 
 		half3 AlteredColor;
@@ -501,12 +524,15 @@ half4 FinalScenePassPS(uniform const bool use_dof, uniform const int use_hdr, un
 		half HighTones = greyscale * greyscale;
 		half LowTones = (1.0h - greyscale) * (1.0h - greyscale);
 
-		// Boost reds and greens in highlights and mid-tones to create warmth.
-		AlteredColor.b = color.b * (1.0h + HighTones * 0.1h);
+		// Boost reds and greens in the darker tones to create warmth, and blue in the brighter
+		// tones. The blue boost fades out again towards the very brightest pixels, so bright
+		// skies keep their colour instead of being pushed to white.
+		half HighToneFade = saturate(1.0h - HighTones);
+		AlteredColor.b = color.b * (1.0h + HighTones * HighToneFade * 0.1h);
 		AlteredColor.g = color.g * (1.0h + LowTones * 0.05h);
 		AlteredColor.r = color.r * (1.0h + LowTones * 0.09h);
 
-		color.rgb = lerp(color.rgb, AlteredColor.rgb, WARMTH_LERP);
+		color.rgb = lerp(color.rgb, AlteredColor.rgb, WarmthLerp);
 		color.rgb = pow(color.rgb, CONTRAST_POWER); // Add a gentle contrast curve.
 
 		// Add bloom back in.
@@ -514,13 +540,18 @@ half4 FinalScenePassPS(uniform const bool use_dof, uniform const int use_hdr, un
 
 		// 5. TONEMAPPING
 		color.rgb = tonemapping(color.rgb, luminanceAvgMax, postfxTonemapOp);
+
+		// 6. HIGHLIGHT SHOULDER & MIDTONE LIFT
+		// After the exposure, so neither the exposure nor the bloom can push anything past 1.0.
+		color.rgb = highlight_shoulder(color.rgb, ShoulderKnee);
+		color.rgb = midtone_lift(color.rgb, MidtoneLift);
 	}
 	else
 	{
 		color = scene;
 	}
 
-	// 6. FINAL GAMMA & PALETTE CORRECTION
+	// 7. FINAL GAMMA & PALETTE CORRECTION
 	color.rgb = pow(color.rgb, (half3)output_gamma_inv.rgb);
 
 	int paletteChoice = Palette;

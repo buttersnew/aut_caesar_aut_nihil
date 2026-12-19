@@ -90427,6 +90427,28 @@ I will need 500 denarii.", "bardo_sing2", []],
     (party_get_slot, "$temp3", "$g_encountered_party", slot_center_has_temple_god),
 ], "How can I serve you today?", "pagano1_action", []],
 
+[anyone, "start", [
+    (store_conversation_troop, ":talk_troop"),
+    (eq, ":talk_troop", "trp_south_semitic_priest"),
+    (party_slot_eq, "$g_encountered_party", slot_party_type, spt_paganholyside),
+    (party_get_slot, "$temp3", "$g_encountered_party", slot_paganside_god),
+], "Welcome to Awwam, stranger, the house of Almaqah, lord of Saba. I am one of his priests. Kings come here to give thanks for their victories,"
++" and farmers to pray for the rains that fill the great dam. Whatever you bring to Almaqah, bring it with an honest heart.^^How can I help you?", "pagano1_action", []],
+
+[anyone, "start", [
+    (store_conversation_troop, ":talk_troop"),
+    (eq, ":talk_troop", "trp_south_semitic_priest"),
+    (party_slot_eq, "$g_encountered_party", slot_party_type, spt_latifundium),
+    (party_get_slot, "$temp3", "$g_encountered_party", slot_lat_deity),
+], "How can I serve you?", "pagano1_action", []],
+
+[anyone, "start", [
+    (store_conversation_troop, ":talk_troop"),
+    (eq, ":talk_troop", "trp_south_semitic_priest"),
+    (is_between, "$g_encountered_party", walled_centers_begin, walled_centers_end),
+    (party_get_slot, "$temp3", "$g_encountered_party", slot_center_has_temple_god),
+], "How can I serve you today?", "pagano1_action", []],
+
 [trp_arabian_priest, "start", [
     (party_slot_eq, "$g_encountered_party", slot_party_type, spt_paganholyside),
     (party_get_slot, "$temp3", "$g_encountered_party", slot_paganside_god),

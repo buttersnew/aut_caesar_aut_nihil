@@ -44862,6 +44862,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_mazda),
                     (assign, ":hero", "trp_persian_myth_hero_1"),
                 (else_try), # arabian
+                    (this_or_next|troop_slot_eq, "trp_player", slot_troop_religion, worships_almaqah),
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_allat),
                     (assign, ":hero", "trp_arabian_myth_hero_1"),
                 (else_try), # judean
@@ -44903,6 +44904,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_mazda),
                     (assign, ":hero", "trp_persian_myth_hero_2"),
                 (else_try), # arabian
+                    (this_or_next|troop_slot_eq, "trp_player", slot_troop_religion, worships_almaqah),
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_allat),
                     (assign, ":hero", "trp_arabian_myth_hero_2"),
                 (else_try), # judean
@@ -44912,7 +44914,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
                     (this_or_next|troop_slot_eq, "trp_player", slot_troop_religion, worships_ifri),
                     (this_or_next|troop_slot_eq, "trp_player", slot_troop_religion, worships_ammon),
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_apedemak),
-                    (assign, ":hero", "trp_african_myth_hero_1"),
+                    (assign, ":hero", "trp_african_myth_hero_2"),
                 (else_try),
                     (assign, ":hero", "trp_agamemnon"),
                 (try_end),
@@ -44944,6 +44946,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_mazda),
                     (assign, ":hero", "trp_persian_myth_hero_3"),
                 (else_try), # arabian
+                    (this_or_next|troop_slot_eq, "trp_player", slot_troop_religion, worships_almaqah),
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_allat),
                     (assign, ":hero", "trp_arabian_myth_hero_3"),
                 (else_try), # judean
@@ -44985,6 +44988,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_mazda),
                     (assign, ":hero", "trp_persian_myth_hero_4"),
                 (else_try), # arabian
+                    (this_or_next|troop_slot_eq, "trp_player", slot_troop_religion, worships_almaqah),
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_allat),
                     (assign, ":hero", "trp_arabian_myth_hero_4"),
                 (else_try), # judean
@@ -44994,7 +44998,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
                     (this_or_next|troop_slot_eq, "trp_player", slot_troop_religion, worships_ifri),
                     (this_or_next|troop_slot_eq, "trp_player", slot_troop_religion, worships_ammon),
                     (troop_slot_eq, "trp_player", slot_troop_religion, worships_apedemak),
-                    (assign, ":hero", "trp_african_myth_hero_1"),
+                    (assign, ":hero", "trp_african_myth_hero_4"),
                 (else_try),
                     (assign, ":hero", "trp_achilleus"),
                 (try_end),

@@ -3659,4 +3659,15 @@ scene_props = [
 ("arabian_passage_house_b", 0, "arabian_passage_house_b", "bo_arabian_passage_house_a", []),
 ("arabian_square_keep_b", 0, "arabian_square_keep_b", "bo_arabian_square_keep_a", []),
 ("arabian_wall_d", 0, "arabian_wall_d", "bo_arabian_wall_a", []),
+
+("Sabean_Sidehall_1_a", 0, "Sabean_Sidehall_1_a", "bo_Sabean_Sidehall_1_a", []),
+("Sabean_Sidehall_1_b", 0, "Sabean_Sidehall_1_b", "bo_Sabean_Sidehall_1_a", []),
+("Sabean_Temple_Main", 0, "Sabean_Temple_Main", "bo_Sabean_Temple_Main", []),
+
+("egy_wall_tower1_b", 0, "egy_wall_tower1_b", "bo_egy_wall_tower1", []),
+("egy_wall_tower2_b", 0, "egy_wall_tower2_b", "bo_egy_wall_tower2", []),
+("egy_wall_tower3_b", 0, "egy_wall_tower3_b", "bo_egy_wall_tower3", []),
+("egy_wall_tower4_b", 0, "egy_wall_tower4_b", "bo_egy_wall_tower4", []),
+("egy_wall_tower5_b", 0, "egy_wall_tower5_b", "bo_egy_wall_tower5", []),
+
 ]

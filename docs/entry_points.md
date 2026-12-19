@@ -14,6 +14,7 @@
 - [Town arenas](#town-arenas)
 - [Town and castle prisons](#town-and-castle-prisons)
 - [Villages](#villages)
+- [Pagan holy sites](#pagan-holy-sites)
 
 ## Minor faction capitals
 
@@ -199,3 +200,33 @@ Notes:
 - `set_jump_entry` chooses the scene entry point where the player starts, not a spawn record: 2 for the night ambush and 11 for peasant training.
 - `mt_village_raid` is used both when you defend a village, when you raid one and when you put down a village insurgency. When you raid the village during `qst_hunt_down_fugitive`, `trp_fugitive` is added to the village party and fights on the opposing side at entry 1.
 - Bandit lairs use `mt_visit_bandit_lair` and separate `scn_lair_*` scenes, so they do not use these entry points.
+
+## Pagan holy sites
+
+Pagan holy sites are the 19 parties from `p_german_temple_1` to `p_end_temple`: the three Germanic sanctuaries, Sleza (`p_slavic_holy_side_1`), the two stone circles, the Dacian, Sarmatian, Caucasian and Persian sites, the three African sites, the Arabian temple and the South Semitic temple. `script_init_barbarian_holy_sides` assigns each party its scene. Visits use `mnu_paganholysites_visit` with `mt_paganholysite` (48 spawn records, entry points 0–47); raids use `mnu_are_you_sure` with `mt_paganholysites_atacado`.
+
+| Entry point | Visiting (`mt_paganholysite`) | Raiding (`mt_paganholysites_atacado`) |
+|-------------|------------------------------|--------------------------------------|
+| 0 | Player (default entry); bodyguards from the shared bodyguard triggers | Nobody |
+| 1 | Priest of the site | Player side (team 0), records 0 and 3 |
+| 2, 4–7 | Priests of the site | Nobody |
+| 3 | Scene source, unused by the menu | Defender spawn record (team 1, record 2), left empty by the menu |
+| 10–17 | Priests of the site | Nobody |
+| 11, 12 | Culture's male town walker, in addition to the priest placed there by the 10–17 range | Nobody |
+| 13 | Culture's tier 5 troop (guard), in addition to the priest placed there by the 10–17 range | Nobody |
+| 19–24 | Culture's tier 1 troops (guards) | Nobody |
+| 26–31 | Women (female peasants of the nearest center's subculture) | Nobody |
+| 30 | Visitor source, unused by the menu | Defenders (team 1, record 1): culture's tier 5, tier 4 and tier 3 troops, each `5 + player level / 5` (player level capped at 63, minimum 1 additional) |
+| 33 | Rich merchant | Nobody |
+| 34 | Poor merchant | Nobody |
+| 41 | Leaving door | Nobody |
+
+Notes:
+
+- On a visit, visitors are only placed by day; at night (`$all_doors_locked` is set) the sanctuary is empty.
+- Records 0–7 and 41 of `mt_paganholysite` are scene sources; the rest are visitor sources. Records 8, 9, 35–40 and 42–47 are never filled by the menu.
+- `mt_paganholysite` lets agents placed on entries 2–18 and 25–32 walk: every 8 seconds each of them has a 40% chance to head for a random destination on entries 4–18 or 25–32.
+- At the Temple of Al-Lat (`p_arabian_holy_side_1`), once its goddess statue has been stolen (`slot_holy_side_event` is 1), the scene prop `spr_x_goddess_of_fertility` is replaced with `spr_empty` before the mission starts.
+- At the Altar of Armazi (`p_caucasian_holy_side_2`), the menu also offers "Visit the holy forest of Seraca". That opens `scn_sacred_forests_seraca` with `mt_explore_secret_place`: entry point 0 is the player and entry point 1 holds the ascetic (`trp_ascetic`), unless his `slot_troop_age` is 1. Entries 2–5 are unused.
+- On a raid, `mt_paganholysites_atacado` has four spawn records: records 0 and 3 are team 0 at entry point 1, record 1 is a team 1 visitor source at entry point 30, and record 2 is a team 1 visitor source at entry point 3.
+- `mnu_raid_delphi` uses the same raid mission template on `scn_delphi` and fills record 1 (entry point 30) with Greek peasants twice and hired blades once, each in the same count.

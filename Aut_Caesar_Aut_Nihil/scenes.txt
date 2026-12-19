@@ -1,5 +1,5 @@
 scenesfile version 1
- 947
+ 948
 scn_random_scene random_scene 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
@@ -3788,3 +3788,7 @@ scn_village_red_sea_port village_red_sea_port 256 none none 0.000000 0.000000 10
   0 
   0 
  outer_terrain_beach_desert 
+scn_south_semitic_holy_side_1 south_semitic_holy_side_1 256 none none 0.000000 0.000000 400.000000 400.000000 -100.000000 0x000000025000000000064190000034560000234500001234 
+  0 
+  0 
+ outer_terrain_desert 

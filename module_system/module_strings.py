@@ -7041,6 +7041,16 @@ strings = [
     +"^May I always remember your name and honor your legacy, and may I live my life in accordance with your divine will."
     +"^Apedemak, hear my prayer and bless me with your grace and your mercy."),
 
+("worships_almaqah_prayer", "Almaqah, lord of Awwam and lord of Saba, hear me!"
+    +"^I come to your house with an offering, as my fathers came before me."
+    +"^You who send the rains to the mountains and fill the great dam of Ma'rib,"
+    +"^let the water flow onto our fields, and let the vines and the date palms bear fruit."
+    +"^Bull of the heavens, give strength to my arm and wisdom to my words,"
+    +"^so that my people follow me and my enemies bow before me."
+    +"^Keep me safe on the roads of the incense, and bring me home in health."
+    +"^As I have honoured you, honour me; as I have given to you, give to me."
+    +"^May Almaqah be pleased, and may his favour rest upon me and my house."),
+
 ("gods_begin", "Gods begin"),
 ("worships_baduhenna", "Baduhenna"),
 ("worships_mars", "Mars"),
@@ -7068,6 +7078,7 @@ strings = [
 ("worships_ifri", "Ifri"),
 ("worships_ammon", "Ammon"),
 ("worships_apedemak", "Apedemak"),
+("worships_almaqah", "Almaqah"),
 
 ("gods_intro_begin", "Gods Intro begin"),
 ("worships_baduhenna_intro", "She is the mighty goddess of war. She loves when you bring her human sacrifices. Yes human sacrifics! She is brutal, cruel and ruthless and when you want to become her most loved favorite kill as many people as possible, especially men. Remember my words and she will gift you with strength in battle."),
@@ -7096,6 +7107,7 @@ strings = [
 ("worships_ifri_intro", "Ifri is a great god, living in the mountains of our lands. Ifri is powerful, strong and unkillable. Ifri is god of fertility, prosperity and protection. Ifri created the humans using clay, he is the father of us all. Ifri is also the god of nature and wild-life. To worship Ifri you need to respect nature and the lands. But, do not exploit the land and nature. Otherwise Ifri will punish you."),
 ("worships_ammon_intro", "Ammon is the god of creation and wind. He created the world and a living beings in it. Thus also us humans. he is the god of rule and order. A god who should be appeased by a good king with plenty of sacrifices! You best worship him by donating to our temple. We will then use the money to make proper sacrifices, following the Ancient rituals."),
 ("worships_apedemak_intro", "Apedemak is the lion-god, yielding a spear and a bow. He is the god of war and every good leader should honor him and praise his name before a battle. He gifts victory to the strong and punishes the weak. But he is also the god of sun and sky. If you make him angry he will punish you by destroying your harvest with drought. Worship him by making animal sacrifices, in particular lions!"),
+("worships_almaqah_intro", "Almaqah is the lord of Saba. His holy animals are the bull and the ibex, and his house is Awwam, the great temple at Ma'rib. The kings of Saba rule in his name, and he gives the rains that fill the dam and water the fields. He loves those who lead their people well and keep their word. Bring him offerings of incense and bronze statues, and he will give you the voice and bearing of a ruler, so that men follow you."),
 
 ("offense_of_empress_1", "It is said she has a sadistic character. She likes to see blood and pain! It is said that she whipes her slaves and then rape them."),
 ("offense_of_empress_2", "It is said she tortures her slaves. She likes the sound of their screams. Befor sex, she stimulates herself with whipping the slaves."),
@@ -10824,6 +10836,7 @@ strings = [
 ("holy_side_desc_african_holy_side_1", "The Holy Cave of Ifri. A sacred cave in the lands of the Berbers, considered a dwelling of the gods and a place of ancient rituals."),
 ("holy_side_desc_african_holy_side_2", "The Temple of Ammon at Siwa. An ancient and famous oracle in the deep desert, once visited by Alexander the Great, who was declared the son of the god here."),
 ("holy_side_desc_african_holy_side_3", "The Lion-Temple of Apedemak. A grand temple in the Kushite kingdom of Meroe, dedicated to their fierce lion-headed god of war."),
+("holy_side_desc_south_semitic_holy_side_1", "The Temple of Almaqah at Awwam. The great sanctuary of Saba outside Ma'rib, with its oval wall and its hall of pillars. Pilgrims from all over Arabia Felix come here to bring incense and bronze statues to Almaqah, the lord of Saba."),
 ("holy_site_end", "placeholder"),
 
 ("note_olympia_active", "The sacred grove of Olympia. The Olympic Games are currently in celebration! Athletes from across the Hellenic world have gathered to compete for glory and the coveted olive wreath. The air is alive with the roar of the crowd and the spirit of competition."),

@@ -37,6 +37,14 @@ Sources for names, titles and place names used in the mod. Status is `attested` 
 | Sana'a | village | unverified | - | - | 1st c. AD attestation not confirmed. |
 | Toba, Al As'a | places | unverified | - | - | No ancient source found. |
 
+#### Religion (checked 2026-12-19)
+
+| Name | Used as | Status | Period | Source | Note |
+|------|---------|--------|--------|--------|------|
+| Almaqah | god `worships_almaqah` | attested | yes | DASI site 32 (ancient name ʾwm), https://dasi.cnr.it/project/1/sites/32; https://en.wikipedia.org/wiki/Temple_of_Awwam | Sabaic ʾlmqh, national god of Saba, often called "Lord of Awwam" (b'l ʾwm). The older reading "Ilumquh" is out of use. |
+| Temple of Almaqah (Awwam) | `south_semitic_holy_side_1` | attested | yes | DASI site 32; Maraqten, Athirat 1 (2025), https://doi.org/10.1163/30504880-12340017 | The main temple of Almaqah outside Ma'rib, in use until the late 4th c. AD. Today Mahram Bilqis, a later Arabic name, so it is not used in the mod. |
+| Rashaw | `south_semitic_priest` | attested | yes | Britannica, "Arabian religion", priestly titles (rshw), https://www.britannica.com/topic/Arabian-religion/Sanctuaries-cultic-objects-and-religious-practices-and-institutions; SabaWeb and Sabaic Dictionary s.v. ršw/y | Sabaic word for priest. The vowels are a modern reading. No plural was confirmed, so the plural is the same as the singular. |
+
 ### Hadramawt
 
 | Name | Used as | Status | Period | Source | Note |
