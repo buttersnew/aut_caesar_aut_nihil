@@ -7217,7 +7217,7 @@ strings = [
 ("damage_to_player", "Player damage"),
 ("damage_to_friends", "Friends damage"),
 ("combat_ai", "Combat AI"),
-("campaign_ai", "Bandit Party Size"),
+("campaign_ai", "Campaign Difficulty"),
 ("movement_and_combat_speed", "Tactical Speed"),
 ("battle_size", "Battle size"),
 

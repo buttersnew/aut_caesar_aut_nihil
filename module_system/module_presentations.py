@@ -19543,7 +19543,7 @@ presentations = presentations_wse2 + [
             (eq, ":object", "$g_presentation_obj_28"),
             (str_store_string, s2, "str_campaign_ai"),
             (str_store_string, s3, "str_difficulty_setting"),
-            (str_store_string, s4, "@Effects size of bandit parties:^^-) Poor: 50% Size.^^-) Average: 75% Size.^^-) Good: 100% Size. THIS DOES NOT EFFECT EXISTING PARTIES!"),
+            (str_store_string, s4, "@Effects of Campaign Difficulty:^^-) Bandit party size: Good 100%, Average 75%, Poor 50%. This does not affect existing parties.^^-) Desert heat attrition: Good 3%, Average 2%, Poor 1% every 3 days for soldiers not used to deserts.^^-) Sea storms: every 4 days, Good 9%, Average 7%, Poor 5%, increased by wind strength."),
             (overlay_set_display, "$g_presentation_obj_4", 0),
         (else_try),
             (this_or_next|eq, ":object_plus_one", "$g_presentation_obj_29"),
