@@ -14621,9 +14621,9 @@ game_menus = [
             (eq, "$g_encountered_party_faction", "$players_kingdom"),
             (eq, "$g_civil_war", -1),
             (eq, "$g_is_emperor", 1),
+            (eq, "$sneaked_into_town", 0), #Skip if sneaked
             (troop_slot_eq, "trp_global_variables", g_lord_event_possible, 0),
             (troop_set_slot, "trp_global_variables", g_lord_event_possible, 1), #possible each 90 hours. Only possible once when player enter to town, no while move around menus.
-            (eq, "$sneaked_into_town", 0), #Skip if sneaked
             (jump_to_menu, "mnu_emperor_event_superbus"),
         (else_try), ##start event, begger
             (eq, "$g_campaign_type", g_campaign_story_rome),
@@ -14649,6 +14649,7 @@ game_menus = [
         (else_try), ###new quest
             (check_quest_active, "qst_elusive_bandits"),
             (quest_slot_eq, "qst_elusive_bandits", slot_quest_target_center, "$current_town"),
+            (eq, "$sneaked_into_town", 0), #Skip if sneaked
             #
             (quest_get_slot, ":gold", "qst_elusive_bandits", slot_quest_target_troop),
             (quest_get_slot, ":state", "qst_elusive_bandits", slot_quest_current_state),
@@ -14656,7 +14657,6 @@ game_menus = [
             (eq, ":gold", ":state"),
             (val_add, ":gold", 1),
             (quest_set_slot, "qst_elusive_bandits", slot_quest_target_troop, ":gold"),
-            (eq, "$sneaked_into_town", 0), #Skip if sneaked
             (jump_to_menu, "mnu_pick_up_gold"),
         (else_try), ###if christians are killed
             (ge, "$g_encountered_party_relation", 0),
