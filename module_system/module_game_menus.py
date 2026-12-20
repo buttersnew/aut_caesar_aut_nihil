@@ -14468,6 +14468,10 @@ game_menus = [
         (str_clear, s16),
         (str_clear, s44),
         (str_clear, s43),
+        # First event wins: the engine shows the LAST jump_to_menu queued in this block,
+        # so every event jump below must check that :event_menu is 0 and set it to 1.
+        # A branch of the special event chain needs nothing: the chain sets it itself.
+        (assign, ":event_menu", 0),
         ##set variables
         (store_encountered_party, "$current_town"), #set variable properly
         (troop_set_slot, "trp_global_variables", start_town_conversation, 0), #this is to store if the conversation was started from the menu or the scene
@@ -14477,6 +14481,7 @@ game_menus = [
             (is_between, "$current_town", minor_towns_begin, minor_towns_end),
         (else_try),
             (jump_to_menu, "mnu_auto_return_map"),
+            (assign, ":event_menu", 1),
             (display_log_message, "@A bug occured on town menu", message_negative),
         (try_end),
 
@@ -14513,8 +14518,29 @@ game_menus = [
         (call_script, "script_whos_in_the_hall", "$current_town"),
         #Who's in the hall? - Dj_FRedy
 
+        #if siege
+        (assign, "$g_defending_against_siege", 0),
+        (str_clear, s3),
+        (party_get_battle_opponent, ":besieger_party", "$current_town"),
+        (store_faction_of_party, ":encountered_faction", "$g_encountered_party"),
+        (store_relation, ":faction_relation", ":encountered_faction", "fac_player_supporters_faction"),
+
         ##first do all special events in correct order
-        (try_begin), # main story other goy battle of bedriacum
+        (assign, ":special_event", 1),
+        (try_begin),
+            (eq, ":event_menu", 1), #a menu is already queued: skip the special events
+        (else_try), #siege comes first, so no special event fires underneath it
+            (gt, ":besieger_party", 0),
+            (ge, ":faction_relation", 0),
+            (store_faction_of_party, ":besieger_party_faction", ":besieger_party"),
+
+            (store_relation, ":besieger_party_relation", ":besieger_party_faction", "fac_player_supporters_faction"),
+            (lt, ":besieger_party_relation", 0),
+
+            (assign, "$g_defending_against_siege", 1),
+            (assign, "$g_siege_first_encounter", 1),
+            (jump_to_menu, "mnu_siege_started_defender"),
+        (else_try), # main story other goy battle of bedriacum
             (eq, "$current_town", "p_town_6"),
             (check_quest_active, "qst_four_emperors"),
             (quest_slot_eq, "qst_four_emperors", slot_quest_current_state, 12),
@@ -14669,12 +14695,16 @@ game_menus = [
             (neg|troop_slot_eq, "trp_global_variables", g_controlled, 1),
             (jump_to_menu, "mnu_control"),
             (troop_set_slot, "trp_global_variables", g_controlled, 1),
+        (else_try),
+            (assign, ":special_event", 0), #no special event matched
         (try_end),
+        (val_max, ":event_menu", ":special_event"),
 
         ### all special events end, now come more generic repetative evens:
         ##emperor events
         (party_get_slot, ":lord", "$current_town", slot_town_lord),
         (try_begin), ###events for tournaments = games
+            (eq, ":event_menu", 0),
             (eq, "$g_encountered_party_faction", "$players_kingdom"),
             (eq, "$g_is_emperor", 1),
             (eq, "$sneaked_into_town", 0), #Skip if sneaked
@@ -14693,6 +14723,7 @@ game_menus = [
                 (neq, ":lord", "trp_player"),
                 (jump_to_menu, "mnu_event_2_games"),
             (try_end),
+            (assign, ":event_menu", 1),
         (try_end),
 
         (try_begin), ##governor/lord events
@@ -14702,6 +14733,7 @@ game_menus = [
             ####random events when player is lord - juices chief, riots, etc...
             (neg|is_currently_night),
             (try_begin),
+                (eq, ":event_menu", 0),
                 (eq, "$g_defending_against_siege", 0), #Skip if the center is under siege (because of resting)
                 (party_slot_eq, "$current_town", slot_center_is_besieged_by, -1),
                 (store_party_size_wo_prisoners, ":num_men", "p_main_party"),
@@ -14844,11 +14876,13 @@ game_menus = [
                     (store_random_in_range, ":event_juice", "mnu_event_01_juicio", "mnu_event_juicio_end"),
                 (try_end),
                 (jump_to_menu, ":event_juice"),
+                (assign, ":event_menu", 1),
             (try_end),
 
             ##if player is lord and people hate him
             (party_get_slot, ":center_relation", "$current_town", slot_center_player_relation),
             (try_begin),
+                (eq, ":event_menu", 0),
                 # (gt, ":num_men", 40), #40 men necesary for events.
                 (lt, ":center_relation", -30), #negative relations = possible riots
                 (troop_slot_eq, "trp_global_variables", g_lord_event_possible, 0),
@@ -14857,10 +14891,12 @@ game_menus = [
                 (try_begin),
                     (lt, ":ratio_event", 5), #5%, people fear fight againts his lord, break laws
                     (jump_to_menu, "mnu_riots_01"),
+                    (assign, ":event_menu", 1),
                     (troop_set_slot, "trp_global_variables", g_lord_event_possible, 1), #possible each 90 hours
                 (else_try),
                     (lt, ":ratio_event", 15), #7%, people fear fight againts his lord, break laws
                     (jump_to_menu, "mnu_riots_02"),
+                    (assign, ":event_menu", 1),
                     (troop_set_slot, "trp_global_variables", g_lord_event_possible, 1), #possible each 90 hours
                 (else_try),
                     (display_message, "@People aren't very happy with your presence in their home."),
@@ -14877,37 +14913,25 @@ game_menus = [
 
         #notes
         (call_script, "script_update_center_recon_notes", "$current_town"),
-        #if siege
-        (assign, "$g_defending_against_siege", 0),
-        (str_clear, s3),
-        (party_get_battle_opponent, ":besieger_party", "$current_town"),
-        (store_faction_of_party, ":encountered_faction", "$g_encountered_party"),
-        (store_relation, ":faction_relation", ":encountered_faction", "fac_player_supporters_faction"),
-        (try_begin),
-            (gt, ":besieger_party", 0),
-            (ge, ":faction_relation", 0),
-            (store_faction_of_party, ":besieger_party_faction", ":besieger_party"),
-
-            (store_relation, ":besieger_party_relation", ":besieger_party_faction", "fac_player_supporters_faction"),
-            (lt, ":besieger_party_relation", 0),
-
-            (assign, "$g_defending_against_siege", 1),
-            (assign, "$g_siege_first_encounter", 1),
-            (jump_to_menu, "mnu_siege_started_defender"),
-        (try_end),
 
         #Quest menus for tax quest
         (assign, "$qst_collect_taxes_currently_collecting", 0),
         (try_begin),
+            (eq, ":event_menu", 0), #if another event wins, it stays armed for the next visit
             (gt, "$quest_auto_menu", 0),
+            (this_or_next|neq, "$quest_auto_menu", "mnu_kill_local_merchant_begin"),
+            (eq, "$current_town", "$qst_kill_local_merchant_center"), #its alley belongs to that town
             (jump_to_menu, "$quest_auto_menu"),
+            (assign, ":event_menu", 1),
             (assign, "$quest_auto_menu", 0),
         (try_end),
 
         (try_begin),
             (eq, "$g_town_assess_trade_goods_after_rest", "$current_town"), #SB : loop fix
-            (assign, "$g_town_assess_trade_goods_after_rest", 0),
+            (assign, "$g_town_assess_trade_goods_after_rest", 0), #cleared even if another event wins
+            (eq, ":event_menu", 0),
             (jump_to_menu, "mnu_town_trade_assessment"),
+            (assign, ":event_menu", 1),
         (try_end),
 
         (assign, "$talk_context", 0),
@@ -15203,6 +15227,7 @@ game_menus = [
         #			(assign, "$last_town_log_entry_checked", "$num_log_entries"),
         #		(try_end),
         (try_begin),
+            (eq, ":event_menu", 0),
             (neg|check_quest_active, "qst_usurp_province"),
             (ge, ":lord", 1),
             (ge, "$g_encountered_party_relation", 0),
@@ -15261,6 +15286,7 @@ game_menus = [
             (else_try),
                 (jump_to_menu, "mnu_ask_for_help"),
             (try_end),
+            (assign, ":event_menu", 1),
         (try_end),
         (try_begin),
             (eq, "$current_town", "p_town_6"),
@@ -15289,7 +15315,11 @@ game_menus = [
             #(party_get_slot, ":statue_time", "$current_town", slot_center_statues),
             (try_begin),
                 (le, reg0, 0),
-                (jump_to_menu, "mnu_statue_finished"),
+                (try_begin),
+                    (eq, ":event_menu", 0), #otherwise shown on a later visit
+                    (jump_to_menu, "mnu_statue_finished"),
+                    (assign, ":event_menu", 1),
+                (try_end),
             (else_try),
                 (str_store_string, s43, "@{s43}^Statues finished in {reg0} days"),
             (try_end),
