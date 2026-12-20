@@ -27520,6 +27520,17 @@ scripts = scripts_hardcoded + [
             (try_end),
         (try_end),
 
+        #Moving a walled center to the player faction leaves its bound villages without a lord; they follow their center
+        (try_for_range, ":cur_village", villages_begin, villages_end),
+            (party_slot_eq, ":cur_village", slot_town_lord, stl_unassigned),
+            (store_faction_of_party, ":cur_village_faction", ":cur_village"),
+            (eq, ":cur_village_faction", "fac_player_supporters_faction"),
+            (party_get_slot, ":cur_bound_center", ":cur_village", slot_village_bound_center),
+            (is_between, ":cur_bound_center", walled_centers_begin, walled_centers_end),
+            (party_slot_eq, ":cur_bound_center", slot_town_lord, "trp_player"),
+            (party_set_slot, ":cur_village", slot_town_lord, "trp_player"),
+        (try_end),
+
         (try_for_range, ":cur_center", villages_begin, villages_end),
             (party_get_slot, ":cur_bound_center", ":cur_center", slot_village_bound_center),
             (party_slot_eq, ":cur_center", slot_town_lord, "trp_player"),
