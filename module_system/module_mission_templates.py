@@ -2750,9 +2750,14 @@ improved_horse_archer_ai = [
             (agent_get_ammo, ":ammo_left", ":agent"),
             (gt, ":ammo_left", 0),
             (assign, ":ranged", 0),
-            (try_for_range, ":r", "itm_javelin", "itm_sling"),
-                (neg|is_between, ":r", "itm_pilum", "itm_hunting_bow"),
-                (agent_has_item_equipped, ":agent", ":r"),
+            (try_for_range, ":slot", ek_item_0, ek_head),
+                (agent_get_item_slot, ":item", ":agent", ":slot"),
+                (gt, ":item", 0),
+                (neg|is_between, ":item", "itm_pilum", "itm_hunting_bow"), #pilums, stones and knives: no skirmishing
+                (neq, ":item", "itm_jupiters_throwing_spear"), #single-shot legendary javelin
+                (item_get_type, ":type", ":item"),
+                (this_or_next|eq, ":type", itp_type_bow),
+                (eq, ":type", itp_type_thrown),
                 (assign, ":ranged", 1),
             (try_end),
 
