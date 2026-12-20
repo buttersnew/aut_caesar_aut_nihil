@@ -3058,6 +3058,13 @@ simple_triggers = [
             (eq, ":cur_faction", "fac_commoners"), #Do nothing
         (else_try),
             (neg|troop_slot_ge, ":troop_no", slot_troop_leaded_party, 1),
+            #a lord who is still held somewhere only lost his prisoner slot: repair it instead of spawning him
+            (call_script, "script_search_troop_prisoner_of_party", ":troop_no"),
+            (try_begin),
+                (ge, reg0, 0),
+                (troop_set_slot, ":troop_no", slot_troop_prisoner_of_party, reg0),
+            (try_end),
+            (lt, reg0, 0),
             (try_begin),
                 (eq, "$cheat_mode", 2),
                 (str_store_troop_name, s4, ":troop_no"),
@@ -3091,6 +3098,7 @@ simple_triggers = [
             (troop_get_slot, ":party_no", ":troop_no", slot_troop_leaded_party),
             (call_script, "script_party_set_ai_state", ":party_no", spai_holding_center, ":center_no"),
         (else_try),
+            (neg|troop_slot_ge, ":troop_no", slot_troop_prisoner_of_party, 0), #the spawn branch may have found him in prison
             (store_current_hours, ":hours"),
             (gt, ":hours", 72),
             (assign, ":c", 0),

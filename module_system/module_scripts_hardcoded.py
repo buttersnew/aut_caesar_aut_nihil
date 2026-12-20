@@ -7602,6 +7602,9 @@ scripts_hardcoded = [
             (val_div, ":limit", 10),
         (try_end),
     (else_try),
+        (eq, ":party_id", "p_follower_party"),
+        (assign, ":limit", 0), # follower party can't hold prisoners
+    (else_try),
         (party_is_active, ":party_id"),
         (neq, ":party_id", "p_main_party"),
         (try_begin),
