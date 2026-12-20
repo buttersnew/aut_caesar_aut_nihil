@@ -5094,7 +5094,7 @@ str_have_formations_face_enemy Auto_turn_army_to_face_enemy
 str_damage_to_player Player_damage
 str_damage_to_friends Friends_damage
 str_combat_ai Combat_AI
-str_campaign_ai Bandit_Party_Size
+str_campaign_ai Campaign_Difficulty
 str_movement_and_combat_speed Tactical_Speed
 str_battle_size Battle_size
 str_difficulty_setting Difficulty_Setting

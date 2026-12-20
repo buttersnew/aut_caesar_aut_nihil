@@ -1,4 +1,4 @@
-6227
+6231
 qstr_Recieved_damage_from Recieved_damage_from_fire!
 qstr_{s1}_has_thrown_his_ {s1}_has_thrown_his_spear_{reg19}_units_far.
 qstr_You_rescued_Mathildi You_rescued_Mathildiz!
@@ -6226,3 +6226,7 @@ qstr_Speak_with_other_guest Speak_with_other_guests_to_conclude_the_feast!^^[Hin
 qstr_Speak_with_other_guests Speak_with_other_guests_to_conclude_the_feast!^^[Hint:_{s69}_is_gone_now._Flirt_with_a_Roman_Noble_Lady_to_escape.]
 qstr_Speak_with_{s70} Speak_with_{s70}
 qstr_New_objective:_Follow New_objective:_Follow_{s69}_to_battle_and_conquer_the_fortress!
+qstr_The_desert_heat_take The_desert_heat_takes_its_toll:_{reg0}_of_your_soldiers_are_wounded.
+qstr_Effects_of_Campaign_ Effects_of_Campaign_Difficulty:^^-)_Bandit_party_size:_Good_100%,_Average_75%,_Poor_50%._This_does_not_affect_existing_parties.^^-)_Desert_heat_attrition:_Good_3%,_Average_2%,_Poor_1%_per_day_for_soldiers_not_used_to_deserts.
+qstr_Effects_of_Campaign_D Effects_of_Campaign_Difficulty:^^-)_Bandit_party_size:_Good_100%,_Average_75%,_Poor_50%._This_does_not_affect_existing_parties.^^-)_Desert_heat_attrition:_Good_3%,_Average_2%,_Poor_1%_per_day_for_soldiers_not_used_to_deserts.^^-)_Sea_storms:_Good_9%,_Average_7%,_Poor_5%,_increased_by_wind_strength.
+qstr_Effects_of_Campaign_Di Effects_of_Campaign_Difficulty:^^-)_Bandit_party_size:_Good_100%,_Average_75%,_Poor_50%._This_does_not_affect_existing_parties.^^-)_Desert_heat_attrition:_Good_3%,_Average_2%,_Poor_1%_every_3_days_for_soldiers_not_used_to_deserts.^^-)_Sea_storms:_every_4_days,_Good_9%,_Average_7%,_Poor_5%,_increased_by_wind_strength.

@@ -21359,6 +21359,11 @@ dialogs =[
 ###END PETRUS
 
 #Lucius Caecilius Iucundus, the historical banker of Pompeii (scriptorium of Neapolis)
+# Deliberate departures from the record for Iucundus:
+# - The campaign begins in AD 63 or 68, after his tablets stop. The game assumes he survived the earthquake of 5 February AD 62; his archive breaks off, not his life. A dialogue option addresses this.
+# - Pompeii is not a settlement on the map, so he keeps an office in Neapolis. His house and business in Pompeii are described in dialogue.
+# - The bronze bust is traditionally identified as Iucundus, though some scholars argue it depicts his father. The game uses the traditional identification.
+
 [trp_argentarius_iucundus, "start", [(eq, "$g_talk_troop_met", 0),
 ],
 "Ave. Lucius Caecilius Iucundus, argentarius of Neapolis, at your service. You may have heard my name in the forum: I stand surety at auction, pay the seller at once, and give the buyer his months to settle.^^I keep an office here in Neapolis now. My house in Pompeii was destroyed, when the earth shook it hard enough to crack the plaster.^^If you have money to keep safe, or money to lend out at interest, you have come to the right man.", "argentarius_talk", []],

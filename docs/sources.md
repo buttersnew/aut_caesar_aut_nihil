@@ -2,6 +2,28 @@
 
 Sources for names, titles and place names used in the mod. Status is `attested` (found in a source), `reconstructed` (built from attested elements) or `unverified` (no source found). "Period" tells whether the attested person or word fits c. 50-70 AD.
 
+## Contents
+
+- [South Arabia and Axum](#south-arabia-and-axum-checked-2026-12-09)
+  - [Axum](#axum)
+  - [Himyar (Saba and dhu-Raydan)](#himyar-saba-and-dhu-raydan)
+    - [Religion](#religion-checked-2026-12-19)
+  - [Hadramawt](#hadramawt)
+  - [Ma'in](#main)
+  - [Titles](#titles)
+- [Meroe and the Blemmyes](#meroe-and-the-blemmyes-checked-2026-12-09)
+  - [Rulers and nobles](#rulers-and-nobles)
+  - [Places](#places)
+  - [Titles](#titles-1)
+  - [Blemmyes](#blemmyes)
+- [Nabataeans, Bedouins and Gerrha](#nabataeans-bedouins-and-gerrha-checked-2026-12-09)
+  - [Nabatu](#nabatu)
+  - [Ahl al-Badiyah (Hejaz)](#ahl-al-badiyah-hejaz)
+  - [Gerrha](#gerrha)
+  - [Titles](#titles-2)
+- [Adventure quest characters](#adventure-quest-characters-checked-2026-12-20)
+- [Other Historical NPCs](#other-historical-npcs)
+
 ## South Arabia and Axum (checked 2026-12-09)
 
 ### Axum
@@ -197,3 +219,11 @@ Characters of the special quests "The Adventure of Verritus" (I-IV), renamed in 
 | Wahballah | `ali` (plural, used in texts) | attested | yes | Nabataean whb'lhy (DiCoNab, https://diconab.huma-num.fr/words/index?ag=15&p=1); Greek Ouaballas (Petrantoni, p. 45 n. 71, after Wuthnow 1930, https://books.edizionicafoscari.it/10.30687/978-88-6969-507-0.pdf); Safaitic whblh read /wahballah/ (Al-Jallad, Outline, WH 1860) | "Gift of God (Allah)". Not Palmyrene Wahballat (Vaballathus, "gift of Allat"). |
 | Quintus Favonius Varus | `varus` (name) | attested | no, AD 101-150 | CIL XIII 7381 (Nida, Frankfurt-Heddernheim), https://edh.ub.uni-heidelberg.de/edh/inschrift/HD059878 | Soldier of cohors XXXII voluntariorum on the Germanic frontier; an obscure real person. "Aemilius Varus" was not found (EDH and web; EDCS not reachable). Avoided: Arrius Varus and Alfenus Varus (contemporary officers in Tacitus). |
 | Varus | `varus` (plural, used in texts) | attested | yes | as above; Tacitus, Annals 13.9 (Arrius Varus) | Common cognomen; recalls the Varian disaster of AD 9, which the dialogue jokes about. |
+
+## Other Historical NPCs
+
+Named historical characters who are not companions.
+
+| Name | Used as | Status | Period | Source | Note |
+|------|---------|--------|--------|--------|------|
+| Lucius Caecilius Iucundus | `trp_argentarius_iucundus` (banker in the scriptorium of Neapolis) | attested | yes, tablets AD 52 to January AD 62 | Wax tablets from his house, Pompeii, Regio V, Insula 1, 26 (CIL IV 3340); the bronze portrait from the house; the standard treatments of the house and archive | Pompeian *argentarius* (auction banker). About 153 tablets record auction payments, loans and municipal contracts. His father Lucius Caecilius Felix appears in the two earliest tablets (AD 15 and 27) and was probably a freedman. The family name comes from the *gens Caecilia*, not from the Caecilii Metelli. He gave his son Sextus the cognomen *Metellus*. |
