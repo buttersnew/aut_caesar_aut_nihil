@@ -57409,9 +57409,9 @@ It is said, that she lives now together with the goat.",
             (quest_set_slot, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 6),
             (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@You returned from the lands East of the river Indus.", 0),
 
-            (call_script, "script_change_player_relation_with_troop", "trp_mancinellus", 100),
-            (call_script, "script_change_player_relation_with_troop", "trp_hadrianus", 100),
-            (call_script, "script_change_player_relation_with_troop", "trp_wlodowiecus", 100),
+            (call_script, "script_change_player_relation_with_troop", "trp_mancinellus", 25),
+            (call_script, "script_change_player_relation_with_troop", "trp_hadrianus", 25),
+            (call_script, "script_change_player_relation_with_troop", "trp_wlodowiecus", 25),
 
             (str_store_party_name, s22, "p_town_6"),
             (str_store_troop_name, s68, "trp_olivarius"),

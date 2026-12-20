@@ -6966,7 +6966,7 @@ dialogs =[
     (str_store_troop_name_plural, s59, "trp_hadrianus"),
 ], "[Grin] Off you go, {s59}! Give Incontinentia my regards.",
 "wlodowiecus_4_party_hadrian_help_mocked", [
-    (call_script, "script_change_player_relation_with_troop", "trp_hadrianus", -25),
+    (call_script, "script_change_player_relation_with_troop", "trp_hadrianus", -40),
 ]],
 [anyone|other(trp_hadrianus), "wlodowiecus_4_party_hadrian_help_mocked", [
 ], "You too, {playername}? I thought you were my friend...^^-- Biggus drags him away into the crowd. --",
@@ -7985,7 +7985,7 @@ dialogs =[
     (str_store_troop_name_plural, s59, "trp_hadrianus"),
 ], "[Laugh] {s59}! That name suits him.",
 "wlodowiecus_3_stop_2_16_mocked", [
-    (call_script, "script_change_player_relation_with_troop", "trp_hadrianus", -25),
+    (call_script, "script_change_player_relation_with_troop", "trp_hadrianus", -20),
 ]],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_stop_2_16", [
@@ -101536,7 +101536,7 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 [anyone, "oliver_ask_finished", [
 ], "Perfect. I will make a statue for you and one for the Mithras cultists. Thank you very much {playername}. You saved my business.",
 "close_window", [
-    (call_script, "script_change_player_relation_with_troop", "trp_olivarius", 75),
+    (call_script, "script_change_player_relation_with_troop", "trp_olivarius", 25),
     (call_script, "script_succeed_quest", "qst_wlodowiecus_adventure_1"),
     (call_script, "script_end_quest", "qst_wlodowiecus_adventure_1"),
     (troop_add_item, "trp_player", "itm_mithras"),
@@ -102178,7 +102178,7 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 "Be nice {s70}. It's a good name.",
 "wlodowiecus_2_intro_38", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
-    (call_script, "script_change_player_relation_with_troop", "trp_varus", 100),
+    (call_script, "script_change_player_relation_with_troop", "trp_varus", 25),
 ]],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_38", [],
@@ -102189,7 +102189,7 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Don't worry about me young man. I'm just an old warrior always looking for a new adventure.",
     "wlodowiecus_2_intro_40", [
         (call_script, "script_set_conversation_troop", "trp_old_mercenary"),
-        (call_script, "script_change_player_relation_with_troop", "trp_old_mercenary", 100),
+        (call_script, "script_change_player_relation_with_troop", "trp_old_mercenary", 25),
     ]],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_2_intro_40", [
