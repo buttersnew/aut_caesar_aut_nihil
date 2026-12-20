@@ -12045,21 +12045,34 @@ game_menus = [
         ]),
         ("village_manage", [
             (call_script, "script_cf_village_normal_cond", "$current_town"), #SB : script condition
-            (assign, reg0, 0),
-            (try_begin),
-                (store_faction_of_party, ":fac", "$current_town"),
-                (faction_slot_eq, ":fac", slot_faction_leader, "trp_player"),
-                (faction_slot_ge, ":fac", dplmc_slot_faction_centralization, 1),
-                (assign, reg0, 1),
-            (else_try),
-                (party_slot_eq, "$current_town", slot_town_lord, "trp_player"),
-                (assign, reg0, 1),
-            (try_end),
-            (eq, reg0, 1),
+            (call_script, "script_cf_player_can_manage_center", "$current_town"),
         ], "Manage this village.", [
             (assign, "$g_next_menu", "mnu_village"),
             (assign, reg63, 1),
             (jump_to_menu, "mnu_center_manage_2"),
+        ]),
+        ("village_manage_denied", [
+            #Shown greyed out instead of "Manage this village." while the village cannot be managed
+            (call_script, "script_cf_player_can_manage_center", "$current_town"),
+            (assign, ":can_manage", 1),
+            (try_begin),
+                (party_slot_eq, "$current_town", slot_village_state, svs_being_raided),
+                (str_store_string, s50, "@You cannot manage this village while it is being raided."),
+            (else_try),
+                (party_slot_eq, "$current_town", slot_village_state, svs_looted),
+                (str_store_string, s50, "@You cannot manage this village until it has recovered from the looting."),
+            (else_try),
+                (party_slot_eq, "$current_town", slot_village_state, svs_deserted),
+                (str_store_string, s50, "@You cannot manage this village while it is deserted."),
+            (else_try),
+                (party_slot_ge, "$current_town", slot_village_infested_by_bandits, 1),
+                (str_store_string, s50, "@You cannot manage this village while bandits hold it."),
+            (else_try),
+                (assign, ":can_manage", 0), #normal village: the regular option is shown
+            (try_end),
+            (eq, ":can_manage", 1),
+            (disable_menu_option),
+        ], "{s50}", [
         ]),
         ("recruit_volunteers", [
             (call_script, "script_cf_village_recruit_volunteers_cond"),
@@ -16661,17 +16674,8 @@ game_menus = [
 
         ("walled_center_manage", [
             (neg|party_slot_eq, "$current_town", slot_village_state, svs_under_siege),
-            (assign, reg0, 0),
-            (try_begin),
-                (faction_slot_eq, "$g_encountered_party_faction", slot_faction_leader, "trp_player"),
-                (faction_slot_ge, "$g_encountered_party_faction", dplmc_slot_faction_centralization, 1),
-                (assign, reg0, 1),
-            (else_try),
-                (party_slot_eq, "$current_town", slot_town_lord, "trp_player"),
-                (assign, reg0, 1),
-            (try_end),
-            (eq, reg0, 1),
-            #(assign, reg0, 1),
+            (call_script, "script_cf_player_can_manage_center", "$current_town"),
+            (assign, reg0, 1),
             (try_begin),
                 (party_slot_eq, "$current_town", slot_party_type, spt_castle),
                 (assign, reg0, 0),
@@ -16680,6 +16684,19 @@ game_menus = [
             (assign, "$g_next_menu", "mnu_town"),
             (assign, reg63, 1),
             (jump_to_menu, "mnu_center_manage_2"),
+        ]),
+
+        ("walled_center_manage_under_siege", [
+            #Shown greyed out instead of "Manage this town." while the center is under siege
+            (party_slot_eq, "$current_town", slot_village_state, svs_under_siege),
+            (call_script, "script_cf_player_can_manage_center", "$current_town"),
+            (assign, reg0, 1),
+            (try_begin),
+                (party_slot_eq, "$current_town", slot_party_type, spt_castle),
+                (assign, reg0, 0),
+            (try_end),
+            (disable_menu_option),
+        ], "You cannot manage this {reg0?town:fortress} while it is under siege.", [
         ]),
 
         ("walled_center_move_court", [

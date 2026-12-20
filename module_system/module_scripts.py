@@ -96329,6 +96329,26 @@ scripts = scripts_hardcoded + [
         (assign, reg0, ":total_wounded"),
     (try_end),
 ]),
+
+# script_cf_player_can_manage_center
+# Input: arg1 = center_no
+# Output: none, fails if the player may not manage the center
+# The player manages the centers they hold, and every center of their own kingdom from centralization 1 on.
+# The state of the center (siege, raid, looting) is not checked here.
+("cf_player_can_manage_center", [
+    (store_script_param, ":center_no", 1),
+    (assign, ":can_manage", 0),
+    (try_begin),
+        (party_slot_eq, ":center_no", slot_town_lord, "trp_player"),
+        (assign, ":can_manage", 1),
+    (else_try),
+        (store_faction_of_party, ":center_faction", ":center_no"),
+        (faction_slot_eq, ":center_faction", slot_faction_leader, "trp_player"),
+        (faction_slot_ge, ":center_faction", dplmc_slot_faction_centralization, 1),
+        (assign, ":can_manage", 1),
+    (try_end),
+    (eq, ":can_manage", 1),
+]),
 ] + scripts_wse2 + scripts_dplmc
 
 #end of file
