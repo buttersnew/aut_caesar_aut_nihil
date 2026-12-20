@@ -50,7 +50,7 @@ factions = [
 ("culture_cushitic", "Cushitic", 0, 0.9, [], [], 0x8C6A3F),
 
 ("player_faction", "Player Faction", 0, 0.9, [], [], 0xED1C24),
-("player_supporters_faction", "Player's Supporters", 0, 0.9, [("furor_teutonicus", -0.15), ("egypt", -0.15), ("roman_rebells", -0.9), ("picton", -0.20), ("player_faction", 1.00), ("outlaws", -0.15), ("deserters", -0.15), ("judean_rebels", -0.15), ("forest_bandits", -0.15), ("illyrian_bandits", -0.15), ("arabian_bandits", -0.15), ("autololes", -0.30)], [], 0xED1C24), #changed name so that can tell difference if shows up on map
+("player_supporters_faction", "Player's Supporters", 0, 0.9, [("furor_teutonicus", -0.15), ("egypt", -0.15), ("roman_rebells", -0.9), ("picton", -0.20), ("player_faction", 1.00), ("outlaws", -0.15), ("alans", -0.15), ("deserters", -0.15), ("judean_rebels", -0.15), ("forest_bandits", -0.15), ("illyrian_bandits", -0.15), ("arabian_bandits", -0.15), ("autololes", -0.30)], [], 0xED1C24), #changed name so that can tell difference if shows up on map
 
 ("kingdom_1", "Getai", 0, 0.9, [("furor_teutonicus", -0.10), ("egypt", -0.10), ("alans", -0.10), ("roman_rebells", -0.10), ("picton", -0.20), ("outlaws", -0.15), ("deserters", -0.10), ("judean_rebels", -0.20), ("forest_bandits", -0.20), ("illyrian_bandits", -0.20), ("arabian_bandits", -0.20), ("autololes", -0.30)], [], 0xCE9246),
 ("kingdom_2", "Kaledonoi", 0, 0.9, [("furor_teutonicus", -0.10), ("egypt", -0.10), ("alans", -0.10), ("roman_rebells", -0.10), ("picton", 0.5), ("outlaws", -0.15), ("deserters", -0.10), ("judean_rebels", -0.20), ("forest_bandits", -0.20), ("illyrian_bandits", -0.20), ("arabian_bandits", -0.20), ("autololes", -0.30)], [], 0x6AB2FF),
