@@ -125,10 +125,10 @@ qst_nero_special_quest Special_Quest:_Nero's_Wishes 2 {!}placeholder
 qst_elephant_hunt Generic_Quest:_Dangerous_Hunt 2 {!}placeholder 
 qst_gardens_of_pleasure Special_Quest:_Gardens_of_Pleasure 2 {!}placeholder 
 qst_amor_quest Special_Quest:_Te_amo,_tu_me_non_amare 2 {!}placeholder 
-qst_wlodowiecus_adventure_1 Special_Quest:_The_Adventure_of_Wlodowiecus_(I) 2 {!}placeholder 
-qst_wlodowiecus_adventure_2 Special_Quest:_The_Adventure_of_Wlodowiecus_(II) 2 {!}placeholder 
-qst_wlodowiecus_adventure_3 Special_Quest:_The_Adventure_of_Wlodowiecus_(III) 2 {!}placeholder 
-qst_wlodowiecus_adventure_4 Special_Quest:_The_Adventure_of_Wlodowiecus_(IV) 2 {!}placeholder 
+qst_wlodowiecus_adventure_1 Special_Quest:_The_Adventure_of_Verritus_(I) 2 {!}placeholder 
+qst_wlodowiecus_adventure_2 Special_Quest:_The_Adventure_of_Verritus_(II) 2 {!}placeholder 
+qst_wlodowiecus_adventure_3 Special_Quest:_The_Adventure_of_Verritus_(III) 2 {!}placeholder 
+qst_wlodowiecus_adventure_4 Special_Quest:_The_Adventure_of_Verritus_(IV) 2 {!}placeholder 
 qst_bacchhus_quest Special_Quest:_Dionysus_Rege! 2 {!}placeholder 
 qst_hadrian_letter Special_Quest:_Lugian_Forests 2 {!}placeholder 
 qst_arminius_sword Special_Quest:_Arminius'_Tomb 2 {!}placeholder 
