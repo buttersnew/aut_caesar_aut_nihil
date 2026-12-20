@@ -52,6 +52,12 @@ af_castle_lord = af_override_horse | af_override_weapons| af_require_civilian
 can_spawn_commoners = (ti_before_mission_start, 0, 0, [], [(assign, "$can_spawn_commoners", 1)])
 cannot_spawn_commoners = (ti_before_mission_start, 0, 0, [], [(assign, "$can_spawn_commoners", 0)])
 
+# fights: -1 also blocks courtiers, dancers etc. from z_entry props (e.g. the castle hall during a siege),
+# which otherwise spawn when $talk_context is still left over from the last visit.
+# Set back to 0 after the props are initialised so -1 never carries over to the next mission.
+cannot_spawn_anyone = (ti_before_mission_start, 0, 0, [], [(assign, "$can_spawn_commoners", -1)])
+cannot_spawn_anyone_end = (ti_after_mission_start, 0, 0, [], [(assign, "$can_spawn_commoners", 0)])
+
 remove_banners = (ti_before_mission_start, 0, 0, [], [
     (try_for_range, ":prop", banner_scene_props_begin, banner_scene_props_end_minus_one),
         (replace_scene_props, ":prop", "spr_empty"),
@@ -10119,7 +10125,8 @@ mission_templates = [
         (20, mtef_defenders|mtef_use_exact_number|mtef_team_0, af_override_horse, aif_start_alarmed, 1, []),
     ], p_wetter +
     [
-        cannot_spawn_commoners,
+        cannot_spawn_anyone,
+        cannot_spawn_anyone_end,
         (ti_before_mission_start, 0, 0, [], [(call_script, "script_change_banners_and_chest")]),
         common_battle_player_fallen_renown_lose,
         common_battle_tab_press,
@@ -10206,7 +10213,8 @@ mission_templates = [
         (28, mtef_defenders|mtef_use_exact_number|mtef_team_0, af_override_horse, aif_start_alarmed, 6, []),
     ], p_wetter + storms +
     [
-        cannot_spawn_commoners,
+        cannot_spawn_anyone,
+        cannot_spawn_anyone_end,
         improved_lightning,
         (ti_before_mission_start, 0, 0, [], [(call_script, "script_change_banners_and_chest")]),
         common_battle_player_fallen_renown_lose,
@@ -10290,7 +10298,8 @@ mission_templates = [
         (3, mtef_defenders|mtef_team_0, 0, aif_start_alarmed, 0, []),
     ], p_wetter + storms +
     [
-        cannot_spawn_commoners,
+        cannot_spawn_anyone,
+        cannot_spawn_anyone_end,
         improved_lightning,
 
         (ti_before_mission_start, 0, 0, [], [
@@ -10519,7 +10528,8 @@ mission_templates = [
         #3 and 0 for sally
     ], p_wetter + storms +
     [
-        cannot_spawn_commoners,
+        cannot_spawn_anyone,
+        cannot_spawn_anyone_end,
         (ti_on_agent_spawn, 0, 0, [], [
             (store_trigger_param_1, ":agent_no"),
             (agent_is_active, ":agent_no"),
@@ -11944,7 +11954,8 @@ mission_templates = [
         (64, mtef_visitor_source|mtef_team_1, af_override_horse, aif_start_alarmed, 1, []),
     ], p_wetter + storms +
     [
-        cannot_spawn_commoners,
+        cannot_spawn_anyone,
+        cannot_spawn_anyone_end,
         improved_lightning,
         (ti_before_mission_start, 0, 0, [],
             [
@@ -13084,7 +13095,8 @@ tournament_triggers
         (127, mtef_visitor_source, af_override_horse, 0, 1, []), #spectators
     ], p_wetter +
     [
-        cannot_spawn_commoners,
+        cannot_spawn_anyone,
+        cannot_spawn_anyone_end,
         improved_lightning,
         (ti_on_agent_spawn, 1, 0, [], [
             (try_for_agents, ":agent"),
@@ -13860,7 +13872,8 @@ tournament_triggers
         (47, mtef_visitor_source|mtef_team_1, af_override_horse, aif_start_alarmed, 1, []),
     ], p_wetter + storms +
     [
-        cannot_spawn_commoners,
+        cannot_spawn_anyone,
+        cannot_spawn_anyone_end,
         improved_lightning,
         common_battle_init_banner,
 

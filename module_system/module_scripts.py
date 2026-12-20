@@ -86899,6 +86899,7 @@ scripts = scripts_hardcoded + [
 ("cf_prop_spawn_agent", [
     #(store_script_param,":type",1),
     (neq, "$talk_context", tc_garden), #not during secret meetings with ladies
+    (neq, "$can_spawn_commoners", -1), #not during sieges and fights ($talk_context is left over from the last visit)
     (this_or_next|eq, "$can_spawn_commoners", 1), #arena
     (this_or_next|eq, "$talk_context", tc_tavern_talk),
     (this_or_next|eq, "$talk_context", tc_court_talk),
