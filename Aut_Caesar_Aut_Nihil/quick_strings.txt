@@ -1,4 +1,4 @@
-6231
+6237
 qstr_Recieved_damage_from Recieved_damage_from_fire!
 qstr_{s1}_has_thrown_his_ {s1}_has_thrown_his_spear_{reg19}_units_far.
 qstr_You_rescued_Mathildi You_rescued_Mathildiz!
@@ -6230,3 +6230,9 @@ qstr_The_desert_heat_take The_desert_heat_takes_its_toll:_{reg0}_of_your_soldier
 qstr_Effects_of_Campaign_ Effects_of_Campaign_Difficulty:^^-)_Bandit_party_size:_Good_100%,_Average_75%,_Poor_50%._This_does_not_affect_existing_parties.^^-)_Desert_heat_attrition:_Good_3%,_Average_2%,_Poor_1%_per_day_for_soldiers_not_used_to_deserts.
 qstr_Effects_of_Campaign_D Effects_of_Campaign_Difficulty:^^-)_Bandit_party_size:_Good_100%,_Average_75%,_Poor_50%._This_does_not_affect_existing_parties.^^-)_Desert_heat_attrition:_Good_3%,_Average_2%,_Poor_1%_per_day_for_soldiers_not_used_to_deserts.^^-)_Sea_storms:_Good_9%,_Average_7%,_Poor_5%,_increased_by_wind_strength.
 qstr_Effects_of_Campaign_Di Effects_of_Campaign_Difficulty:^^-)_Bandit_party_size:_Good_100%,_Average_75%,_Poor_50%._This_does_not_affect_existing_parties.^^-)_Desert_heat_attrition:_Good_3%,_Average_2%,_Poor_1%_every_3_days_for_soldiers_not_used_to_deserts.^^-)_Sea_storms:_every_4_days,_Good_9%,_Average_7%,_Poor_5%,_increased_by_wind_strength.
+qstr_Lord_events_are_poss Lord_events_are_possible.
+qstr_You_cannot_manage_th You_cannot_manage_this_village_while_it_is_being_raided.
+qstr_You_cannot_manage_thi You_cannot_manage_this_village_until_it_has_recovered_from_the_looting.
+qstr_You_cannot_manage_this You_cannot_manage_this_village_while_it_is_deserted.
+qstr_You_cannot_manage_this_ You_cannot_manage_this_village_while_bandits_hold_it.
+qstr_Your_follower_party_c Your_follower_party_can't_guard_prisoners!_They_stay_with_your_army.
