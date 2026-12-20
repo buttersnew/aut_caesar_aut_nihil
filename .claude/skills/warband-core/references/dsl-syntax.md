@@ -107,6 +107,11 @@ Standard 6-element tuple:
 ]],
 ```
 
+**Player options (`plyr`) share a small selection box.** When a state has more than one `plyr` line, the engine lists them as choices in a box with little room:
+- No line breaks (`^`) in their text. Put stage directions inline in brackets: `"[Grin] Off you go!"`, not `"-- You grin. --^^Off you go!"`.
+- Keep each option short, about one line. Move narration or long speech into the next NPC line.
+- `^` and long text are fine in NPC lines, and in a `plyr` line that is the only option for its state.
+
 ## 7. Game Menu (`module_game_menus.py`)
 ```python
 ("example_menu", 0,

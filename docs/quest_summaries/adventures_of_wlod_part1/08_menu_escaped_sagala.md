@@ -10,9 +10,9 @@ Quest state:
 
 Extracted menu text:
 
-"The guards soon give up on chasing you and return to their town. You managed to escape from Sagala with Hadrianus and Wlodowiecus.
+"The guards soon give up on chasing you and return to their town. You managed to escape from Sagala with Theodoros and Verritus.
 
-You wander through thick forests until you come across a cave next to a waterfall. You decide to set up camp there and try to find a way back west. But eventually, several days pass and you can't find a way out of the jungle. If no divine miracle happens, you will probably die out starvation. Out of despair Hadrianus starts to pray to Christus, while Wlodowiecus makes small sacrifices to his Germanic gods. You are also making prayers and sacrifices to the deities you believe in.
+You wander through thick forests until you come across a cave next to a waterfall. You decide to set up camp there and try to find a way back west. But eventually, several days pass and you can't find a way out of the jungle. If no divine miracle happens, you will probably die out starvation. Out of despair Theodoros starts to pray to Christus, while Verritus makes small sacrifices to his Germanic gods. You are also making prayers and sacrifices to the deities you believe in.
 
 One day, something rustles in the bushes outside the cave, fearing the wrath of Sagala's army or worse, a hungry beast, you and your friends prepare for a fight until a man dressed in Roman arms enters the cave, giving you all a sly smile."
 
@@ -20,9 +20,9 @@ Menu option:
 - "Continue."
 
 Quest notes added in this block:
-- "You found Wlodowiecus and escaped from Sagala."
+- "You found Verritus and escaped from Sagala."
 - "Now you need to find the special marble and a way back."
 
 Mechanical outcome in this block:
 - Awards 1500 XP.
-- Opens the cave reunion scene with Hadrianus, Wlodowiecus, and Mancinellus.
+- Opens the cave reunion scene with Theodoros, Verritus, and Reburrus.

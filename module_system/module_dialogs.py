@@ -4651,7 +4651,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
 [anyone|other(trp_hadrianus), "wlodowiecus_4_lybian_final_talk_9", [
-], "-- He laughs, the only one in the room who seems to understand Wlodowiecus. --",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "-- He laughs, the only one in the room who seems to understand {s70}. --",
 "wlodowiecus_4_lybian_final_talk_10", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -4679,7 +4680,8 @@ dialogs =[
 "wlodowiecus_4_lybian_final_talk_14", [
 ]],
 [anyone|other(trp_ali), "wlodowiecus_4_lybian_final_talk_14", [
-], "Call me a madman Libycus but I think I may have found permanent friends. I haven't faced such glorious battles for years until I met those crazy bastards.^^-- He looks at Mancinellus. --^^ This one? I'd like to cave his head in, but at the same time I can say that it's an honor for me to have fought beside him. And Emamne? I think the two of us can relate to each other more than any stinking Romans, meaning no offense of course.^^-- He smiles slyly. --",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Call me a madman Libycus but I think I may have found permanent friends. I haven't faced such glorious battles for years until I met those crazy bastards.^^-- He looks at {s71}. --^^ This one? I'd like to cave his head in, but at the same time I can say that it's an honor for me to have fought beside him. And Emamne? I think the two of us can relate to each other more than any stinking Romans, meaning no offense of course.^^-- He smiles slyly. --",
 "wlodowiecus_4_lybian_final_talk_15", [
     (call_script, "script_set_conversation_troop", "trp_ali"),
 ]],
@@ -4748,7 +4750,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 [anyone|other(trp_mancinellus), "wlodowiecus_4_lybian_final_talk_21", [
-], "-- He whispers to you --^^ You've got yourself a bold one! Will you and our new desert friend Ali compete for her affections?",
+    (str_store_troop_name_plural, s56, "trp_ali"),
+], "-- He whispers to you --^^ You've got yourself a bold one! Will you and our new desert friend {s56} compete for her affections?",
 "wlodowiecus_4_lybian_final_talk_22_1", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -4883,7 +4886,8 @@ dialogs =[
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 10),
     (agent_slot_eq, "$g_talk_agent", slot_agent_already_begg, 1),
-], "I think Wlodowiecus wants to talk with you.",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "I think {s70} wants to talk with you.",
 "close_window", [
 ]],
 [trp_mancinellus, "start", [
@@ -4907,7 +4911,8 @@ dialogs =[
 "wlodowiecus_4_kashar_manc_talk_3", [
 ]],
 [anyone, "wlodowiecus_4_kashar_manc_talk_3", [
-], "Sadly true, but let us hope someday we will see Serica for what it really is. Oh the girls, the women and hehe other pleasures. Imagine what it would be like... I think I'll have a lot of pleasant dreams in the coming nights, if Wlodowiecus doesn't slit my throat. ",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Sadly true, but let us hope someday we will see Serica for what it really is. Oh the girls, the women and hehe other pleasures. Imagine what it would be like... I think I'll have a lot of pleasant dreams in the coming nights, if {s70} doesn't slit my throat. ",
 "close_window", [
 ]],
 
@@ -4921,35 +4926,40 @@ dialogs =[
 [trp_gaetuli_horseman_merc, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 10),
-], "Chief, Wlodowiecus wants to talk with you.",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Chief, {s70} wants to talk with you.",
 "close_window", [
 ]],
 
 [trp_lombard_vetran, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 10),
-], "Warlord, Wlodowiecus wants to talk with you.",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Warlord, {s70} wants to talk with you.",
 "close_window", [
 ]],
 
 [trp_old_mercenary, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 10),
-], "Go look for Wlodowiecus, friend.",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Go look for {s70}, friend.",
 "close_window", [
 ]],
 
 [trp_ali, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 10),
-], "Go look for Wlodowiecus, friend.",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Go look for {s70}, friend.",
 "close_window", [
 ]],
 
 [trp_hadrianus, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 10),
-], "Go look for Wlodowiecus, friend.",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Go look for {s70}, friend.",
 "close_window", [
 ]],
 
@@ -4990,8 +5000,9 @@ dialogs =[
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 9),
     (eq, "$temp3", 2),
+    (str_store_troop_name, s69, "trp_hadrianus"),
 ], "-- You and your companions fight like wild beasts, overwhelming the guards who are thrown into panic, completely unprepared for such ferocious opponents. --"
-+"^^-- In desperation, the guards retreat and barricade themselves in the northeastern tower, cutting off your pursuit. Hadrianus, eyes blazing with rage, stands breathless, his chest heaving as he struggles to regain control. --"
++"^^-- In desperation, the guards retreat and barricade themselves in the northeastern tower, cutting off your pursuit. {s69}, eyes blazing with rage, stands breathless, his chest heaving as he struggles to regain control. --"
 +"^^-- Moments later, the once-arrogant captain appears on the rampart, his face pale with fear. Trembling, he pleads with you, his voice desperate, as he begs for a chance to negotiate and save his life. --",
 "wlodowiecus_4_chinese_commander_talk_surrender_1", [
 ]],
@@ -5025,7 +5036,8 @@ dialogs =[
 ]],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_4_chinese_commander_talk_surrender_5", [
-], "You even managed to push poor Hadrianus to the edge, who normally is the epitome of calm and benevolence. I don't know how we still didn't manage to kill you. You coward!^^Translate what I said, fellow Xiongnu warrior.",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "You even managed to push poor {s69} to the edge, who normally is the epitome of calm and benevolence. I don't know how we still didn't manage to kill you. You coward!^^Translate what I said, fellow Xiongnu warrior.",
 "wlodowiecus_4_chinese_commander_talk_surrender_6", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -5064,11 +5076,13 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
 [anyone|plyr, "wlodowiecus_4_chinese_commander_talk_surrender_12", [
-], "Hadrianus! Hadrianus! [Try to calm him down by hugging him.]",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "{s69}! {s69}! [Try to calm him down by hugging him.]",
 "wlodowiecus_4_chinese_commander_talk_surrender_13", [
 ]],
 [anyone|plyr, "wlodowiecus_4_chinese_commander_talk_surrender_12", [
-], "Come to me Hadrianus! [Take his hands.]",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Come to me {s69}! [Take his hands.]",
 "wlodowiecus_4_chinese_commander_talk_surrender_13", [
 ]],
 [anyone|plyr, "wlodowiecus_4_chinese_commander_talk_surrender_13", [
@@ -5081,15 +5095,18 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
 [anyone|other(trp_wlodowiecus), "wlodowiecus_4_chinese_commander_talk_surrender_15", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ], "Nothing to apologize for! It's not your fault - that damned idiot wouldn't let us pass regardless!"
 +" And honestly, we went through so many harsh days and nights during this and past expeditions. We all were on edge."
-+" If you didn't break, then maybe I would and who'd know what I'd do? Maybe I would have killed Mancinellus here."
++" If you didn't break, then maybe I would and who'd know what I'd do? Maybe I would have killed {s71} here."
 +" I myself couldn't stop my rage several times during this trip. Someone should thank {playername}.",
 "wlodowiecus_4_chinese_commander_talk_surrender_16", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
 [anyone|other(trp_old_mercenary), "wlodowiecus_4_chinese_commander_talk_surrender_16", [
-], "Wlodowiecus is right, Hadrianus! Calm down and don't worry! You are a good, young man, don't feel disturbed by this failure. It's not your fault, not really.",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "{s70} is right, {s69}! Calm down and don't worry! You are a good, young man, don't feel disturbed by this failure. It's not your fault, not really.",
 "wlodowiecus_4_chinese_commander_talk_surrender_17", [
     (call_script, "script_set_conversation_troop", "trp_old_mercenary"),
 ]],
@@ -5104,7 +5121,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 [anyone|plyr, "wlodowiecus_4_chinese_commander_talk_surrender_19", [
-], "Heh, I guess you were, Mancinellus Khan.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Heh, I guess you were, {s71} Khan.",
 "wlodowiecus_4_chinese_commander_talk_surrender_20", [
 ]],
 [anyone|plyr, "wlodowiecus_4_chinese_commander_talk_surrender_19", [
@@ -5112,7 +5130,8 @@ dialogs =[
 "wlodowiecus_4_chinese_commander_talk_surrender_20", [
 ]],
 [anyone, "wlodowiecus_4_chinese_commander_talk_surrender_20", [
-], "-- Everyone, including Hadrianus erupts with laughter, with Hadrianus' mood visibly improved by these stupid jokes. -- ^^-- Meanwhile, the fort commander is still yalling around while the Xiongnu are mocking him. --",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "-- Everyone, including {s69} erupts with laughter, with {s69}' mood visibly improved by these stupid jokes. -- ^^-- Meanwhile, the fort commander is still yalling around while the Xiongnu are mocking him. --",
 "close_window", [
     (jump_to_menu, "mnu_wlodowiecus_adventure_1_4_journey_end_1"),
     (mission_disable_talk),
@@ -5375,7 +5394,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 [anyone|other(trp_wlodowiecus), "wlodowiecus_4_prisoner_talk_16_3", [
-], "Mancinellus! Shut your fuck...",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "{s71}! Shut your fuck...",
 "wlodowiecus_4_prisoner_talk_16_4", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
@@ -5410,7 +5430,8 @@ dialogs =[
 "wlodowiecus_4_prisoner_talk_21", [
 ]],
 [anyone|other(trp_mancinellus), "wlodowiecus_4_prisoner_talk_21", [
-], "-- Mancinellus tries to imitate what the Xiongnu singers did a few nights ago, while he's not good at it, his performance captivates the Xiongnu leader. --",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "-- {s71} tries to imitate what the Xiongnu singers did a few nights ago, while he's not good at it, his performance captivates the Xiongnu leader. --",
 "wlodowiecus_4_prisoner_talk_22", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -5424,7 +5445,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
 [anyone|other(trp_old_mercenary), "wlodowiecus_4_prisoner_talk_23_2", [
-], "-- The old mercenary also joins. --",
+    (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+], "-- Then {s57} joins in, too. --",
 "wlodowiecus_4_prisoner_talk_23_3", [
     (call_script, "script_set_conversation_troop", "trp_old_mercenary"),
 ]],
@@ -5434,7 +5456,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_ali"),
 ]],
 [anyone|other(trp_hadrianus), "wlodowiecus_4_prisoner_talk_23_4", [
-], "-- Only Hadrianus remains silent, still shaken. --",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "-- Only {s69} remains silent, still shaken. --",
 "wlodowiecus_4_prisoner_talk_24_1", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -5443,7 +5466,8 @@ dialogs =[
 "wlodowiecus_4_prisoner_talk_24_2", [
 ]],
 [anyone, "wlodowiecus_4_prisoner_talk_24_1", [
-], "Heh. You guys are bad at singing the way we do, but you are trying with great spirit. ^^-- He points at Mancinellus. -- ^^You started singing. Tell me your name!",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Heh. You guys are bad at singing the way we do, but you are trying with great spirit. ^^-- He points at {s71}. -- ^^You started singing. Tell me your name!",
 "wlodowiecus_4_prisoner_talk_24", [
 ]],
 [anyone, "wlodowiecus_4_prisoner_talk_24_2", [
@@ -5451,7 +5475,8 @@ dialogs =[
 "wlodowiecus_4_prisoner_talk_24", [
 ]],
 [anyone|other(trp_mancinellus), "wlodowiecus_4_prisoner_talk_24", [
-], "I am Mancinellus, oh worthy prince. I am an adventurer, I've been to India, Africa and Germania. Places I am sure you must have heard about, and I would be honored to tell you about these places!",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "I am {s71}, oh worthy prince. I am an adventurer, I've been to India, Africa and Germania. Places I am sure you must have heard about, and I would be honored to tell you about these places!",
 "wlodowiecus_4_prisoner_talk_25", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -5567,7 +5592,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
 [anyone|plyr, "wlodowiecus_4_mancinellus_steppe_talk_7", [
-], "Are you fine, Hadrianus?",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Are you fine, {s69}?",
 "wlodowiecus_4_mancinellus_steppe_talk_8", [
 ]],
 [anyone|plyr, "wlodowiecus_4_mancinellus_steppe_talk_7", [
@@ -5676,8 +5702,10 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_old_mercenary"),
 ]],
 [anyone|other(trp_old_mercenary), "wlodowiecus_4_mancinellus_steppe_talk_28", [
-], "-- There's a pause, and the Old Mercenary looks at Hadrianus, his eyes softening slightly. --^^"
-+"Just remember, Hadrianus, it's all cycles. We seek comfort wherever we can find it, even if it's a new god or an old one. And maybe... just maybe, that's not so wrong.",
+    (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "-- There's a pause, and {s57} looks at {s69}, his eyes softening slightly. --^^"
++"Just remember, {s69}, it's all cycles. We seek comfort wherever we can find it, even if it's a new god or an old one. And maybe... just maybe, that's not so wrong.",
 "wlodowiecus_4_mancinellus_steppe_talk_29", [
     (call_script, "script_set_conversation_troop", "trp_old_mercenary"),
 ]],
@@ -5754,12 +5782,14 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_old_mercenary"),
 ]],
 [anyone|other(trp_mancinellus), "wlodowiecus_4_mancinellus_steppe_talk_44", [
-], "Indeed, you should all rest, I'll take the first watch with the Garamantians, as I am responsible for us being chased out, but before we go... Hadrianus, do not lose hope, amicus.",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Indeed, you should all rest, I'll take the first watch with the Garamantians, as I am responsible for us being chased out, but before we go... {s69}, do not lose hope, amicus.",
 "wlodowiecus_4_mancinellus_steppe_talk_45", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 [anyone|other(trp_hadrianus), "wlodowiecus_4_mancinellus_steppe_talk_45", [
-], "Thank you, Mancinellus. Good night everyone.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Thank you, {s71}. Good night everyone.",
 "close_window", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 
@@ -5778,7 +5808,9 @@ dialogs =[
     (quest_set_slot, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 5),
 ]],
 [anyone|plyr, "wlodowiecus_4_mancinellus_cosmic_temple_love_1", [
-], "I do not like your tone, Mancinellus...Wlodowiecus might even make true of his promise. I can't protect you forever you know?",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "I do not like your tone, {s71}...{s70} might even make true of his promise. I can't protect you forever you know?",
 "wlodowiecus_4_mancinellus_cosmic_temple_love_2", []],
 [anyone, "wlodowiecus_4_mancinellus_cosmic_temple_love_2", [
 ], "How rude! I simply wanted to ask my friend if he's interested in experiencing new experiences. You see, I worked my charms on some of these effeminate priests and the other priestesses too..."
@@ -5802,7 +5834,8 @@ dialogs =[
 ], "That is a great sin! We shouldn't offend their gods!",
 "wlodowiecus_4_mancinellus_cosmic_temple_love_b", []],
 [anyone, "wlodowiecus_4_mancinellus_cosmic_temple_love_b", [
-], "Bah, you are so boring! You are almost as prudish as Hadrianus himself! Fine then, sit alone and sulk instead, maybe you prefer getting yourself off alone instead of real action! ",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Bah, you are so boring! You are almost as prudish as {s69} himself! Fine then, sit alone and sulk instead, maybe you prefer getting yourself off alone instead of real action! ",
 "close_window", [
     (quest_set_slot, "qst_wlodowiecus_adventure_4", slot_quest_target_dna, 2),
     (jump_to_menu, "mnu_wlodowiecus_adventure_1_4_journey_temple_outcome"),
@@ -6036,25 +6069,33 @@ dialogs =[
 ]],
 
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_detail", [
-], "It all began when I randomly met Olivarius, whom you might know. He's a famous sculptor in Rome, known for creating high-quality works for many prominent families. He was worried because he hadn't heard any news from an expedition he sent to India to find the finest marble for a project for the Mithras cult, which was building its first temple in Rome. I volunteered to search for the lost expedition.",
+    (str_store_troop_name, s68, "trp_olivarius"),
+], "It all began when I randomly met {s68}, whom you might know. He's a famous sculptor in Rome, known for creating high-quality works for many prominent families. He was worried because he hadn't heard any news from an expedition he sent to India to find the finest marble for a project for the Mithras cult, which was building its first temple in Rome. I volunteered to search for the lost expedition.",
 "wlodowiecus_4_intro_roman_lady_detail_1", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_detail_1", [
 ], "You went alone? So you traveled all the way to India! I've only read about it in books.",
 "wlodowiecus_4_intro_roman_lady_detail_2", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_detail_2", [
-], "Yes! First, I traveled to Ctesiphon and joined a caravan led by a merchant named Phamanus, who was heading toward India. After a long and exhausting journey, I finally reached Sagala, the destination of the expedition. I found the members-Hadrianus and Wlodowiecus-all in chains! They had been imprisoned because Mancinellus, one of the companions, killed a cow, which is sacred in India.",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Yes! First, I traveled to Ctesiphon and joined a caravan led by a merchant named Phamanus, who was heading toward India. After a long and exhausting journey, I finally reached Sagala, the destination of the expedition. I found the members-{s69} and {s70}-all in chains! They had been imprisoned because {s71}, one of the companions, killed a cow, which is sacred in India.",
 "wlodowiecus_4_intro_roman_lady_detail_3", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_detail_3", [
 ], "No wonder they were angry! Our gods also have sacred animals.",
 "wlodowiecus_4_intro_roman_lady_detail_4", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_detail_4", [
-], "Here's where it gets interesting: Somehow, Mancinellus managed to become the queen's lover, while his companions remained imprisoned.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Here's where it gets interesting: Somehow, {s71} managed to become the queen's lover, while his companions remained imprisoned.",
 "wlodowiecus_4_intro_roman_lady_detail_5", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_detail_5", [
 ], "That's hilarious! But how did you get them out?",
 "wlodowiecus_4_intro_roman_lady_detail_6", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_detail_6", [
-], "A good old-fashioned prison break. I killed the guards, and we escaped just in time. Sagala was under siege by Emperor Kujula Kadphise. Mancinellus played his cards right and managed to become an agent of the Emperor. After the prison break, they stormed Sagala, and Mancinellus walked away freely while the queen was imprisoned. As for me, Hadrianus, and Wlodowiecus, we hid in the jungles until Mancinellus found us. Then, we all made it home safely.",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "A good old-fashioned prison break. I killed the guards, and we escaped just in time. Sagala was under siege by Emperor Kujula Kadphise. {s71} played his cards right and managed to become an agent of the Emperor. After the prison break, they stormed Sagala, and {s71} walked away freely while the queen was imprisoned. As for me, {s69}, and {s70}, we hid in the jungles until {s71} found us. Then, we all made it home safely.",
 "wlodowiecus_4_intro_roman_lady_7", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_7", [
 ], "Incredible! You fought alone against dozens of guards and survived a land filled with foreign gods.",
@@ -6066,7 +6107,9 @@ dialogs =[
 ], "Please, tell me more!",
 "wlodowiecus_4_intro_roman_lady_10", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_10", [
-], "Our second adventure began with the idea to travel deep into Africa to find the cities of Tombouze and Gao, and establish trade routes for spices, gold, and ivory-things we could sell for high profit back in Rome. We were foolish enough to believe Mancinellus, and we agreed. Two more joined our expedition: an old British mercenary and a veteran named Varus.",
+    (str_store_troop_name_plural, s58, "trp_varus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Our second adventure began with the idea to travel deep into Africa to find the cities of Tombouze and Gao, and establish trade routes for spices, gold, and ivory-things we could sell for high profit back in Rome. We were foolish enough to believe {s71}, and we agreed. Two more joined our expedition: an old British mercenary and a veteran named {s58}.",
 "wlodowiecus_4_intro_roman_lady_11", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_11", [
 ], "Hahaha! There are already plenty of spice traders in Rome. I would've known right away it wouldn't work.",
@@ -6078,7 +6121,8 @@ dialogs =[
 ], "Hahaha! I wish I could've seen your faces!",
 "wlodowiecus_4_intro_roman_lady_14", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_14", [
-], "We were furious with Mancinellus. But that village wasn't Gao; it was Tombouze. Mancinellus insisted we continue, and eventually, we found Gao. It was larger, but practically deserted-only a few elders and women remained. They told us only the king knew the location of the gold mines. Fed up, we decided to head back. The Garamantians suggested we travel to a place called Djenne Djano before returning to Roman Africa. When we reached it, we were attacked by Gaetulians, but we drove them off and earned the locals' trust. They gifted us African rice, I received a strong bow, and Mancinellus returned with a girl... and an angry woman named Yaaba.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "We were furious with {s71}. But that village wasn't Gao; it was Tombouze. {s71} insisted we continue, and eventually, we found Gao. It was larger, but practically deserted-only a few elders and women remained. They told us only the king knew the location of the gold mines. Fed up, we decided to head back. The Garamantians suggested we travel to a place called Djenne Djano before returning to Roman Africa. When we reached it, we were attacked by Gaetulians, but we drove them off and earned the locals' trust. They gifted us African rice, I received a strong bow, and {s71} returned with a girl... and an angry woman named Yaaba.",
 "wlodowiecus_4_intro_roman_lady_15", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_15", [
 ], "You brought back African rice? I've heard of it, but never tasted it.",
@@ -6090,22 +6134,28 @@ dialogs =[
 ], "I heard there was a third adventure?",
 "wlodowiecus_4_intro_roman_lady_18", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_18", [
-], "Yes, indeed. This time, Mancinellus had the brilliant idea to travel north to trade in amber.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Yes, indeed. This time, {s71} had the brilliant idea to travel north to trade in amber.",
 "wlodowiecus_4_intro_roman_lady_19", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_19", [
-], "Hahaha! Mancinellus will never be a good trader.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Hahaha! {s71} will never be a good trader.",
 "wlodowiecus_4_intro_roman_lady_20", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_20", [
-], "That's certain. This journey was similar to the first, but this time we faced the cold-snow and hostile Germanic tribes. We had warriors from the Winnilli tribe as our guards, since they were friends of Wlodowiecus, who, by the way, is German. There were moments when I thought we wouldn't survive, either due to the cold or Germanic raiders. We even lost Varus in a skirmish. But finally, we reached a settlement of the Sciri tribe, and they invited us to a feast.",
+    (str_store_troop_name_plural, s58, "trp_varus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "That's certain. This journey was similar to the first, but this time we faced the cold-snow and hostile Germanic tribes. We had warriors from the Winnilli tribe as our guards, since they were friends of {s70}, who, by the way, is German. There were moments when I thought we wouldn't survive, either due to the cold or Germanic raiders. We even lost {s58} in a skirmish. But finally, we reached a settlement of the Sciri tribe, and they invited us to a feast.",
 "wlodowiecus_4_intro_roman_lady_21", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_21", [
 ], "A feast with barbarians! What did they serve? Deer meat on wooden plates and beer in wooden cups?",
 "wlodowiecus_4_intro_roman_lady_22", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_22", [
-], "The food and drink were nothing special, but after braving the coldest winter I've ever experienced, we were just happy to have warmth. The feast, however, quickly turned into a nightmare. Their king, Hludwig, had two sons, Ekkebert and Egino, and a daughter, Mathildiz. Somehow, Mancinellus seduced Egino...",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "The food and drink were nothing special, but after braving the coldest winter I've ever experienced, we were just happy to have warmth. The feast, however, quickly turned into a nightmare. Their king, Hludwig, had two sons, Ekkebert and Egino, and a daughter, Mathildiz. Somehow, {s71} seduced Egino...",
 "wlodowiecus_4_intro_roman_lady_23", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_23", [
-], "Wait, really?^^--She giggles. --^^ Was Mancinellus the rider or the mount?",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Wait, really?^^--She giggles. --^^ Was {s71} the rider or the mount?",
 "wlodowiecus_4_intro_roman_lady_24", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_24", [
 ], "Haha, I'm not sure! It doesn't really matter. But they planned to kill us. Mathildiz even tried to seduce me, hoping to escape her harsh life and flee with us.",
@@ -6114,8 +6164,9 @@ dialogs =[
 ], "I can't blame her! Was she beautiful? Did you... sleep with her?^^--She giggles. --",
 "wlodowiecus_4_intro_roman_lady_26", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_26", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
 ], "Hahaha! Barbarians have neither fancy clothes nor makeup, but she had a natural beauty. Still, the situation was dire."
-+" Wlodowiecus and the Briton mercenary rescued us, and a brutal battle ensued. Hludwig was killed, and Mathildiz"
++" {s70} and the Briton mercenary rescued us, and a brutal battle ensued. Hludwig was killed, and Mathildiz"
 +" {s22}"
 +" In the end, we won, and I {s24}"
 +" Thankfully, the journey home was uneventful and we returned with plenty of amber.",
@@ -6129,9 +6180,11 @@ dialogs =[
     (try_end),
     (try_begin),
         (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 12),
-        (str_store_string, s24, "@ordered to raze their settlement, killing Ekkebert while Egino became Mancinellus' companion."),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
+        (str_store_string, s24, "@ordered to raze their settlement, killing Ekkebert while Egino became {s71}' companion."),
     (else_try),
-        (str_store_string, s24, "@demanded a high tribute, installed Ekkebert as king, and Egino joined Mancinellus."),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
+        (str_store_string, s24, "@demanded a high tribute, installed Ekkebert as king, and Egino joined {s71}."),
     (try_end),
 ]],
 [anyone, "wlodowiecus_4_intro_roman_lady_27", [
@@ -6140,38 +6193,46 @@ dialogs =[
 "wlodowiecus_4_intro_roman_lady_flirt_1", []],
 
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_exag_summary", [
-], "It all started when I met Olivarius, the famous sculptor. His expedition to India vanished, so I volunteered to track them down. After crossing deserts and fighting off bandits, I found the group imprisoned-because Mancinellus killed a sacred cow!",
+    (str_store_troop_name, s68, "trp_olivarius"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "It all started when I met {s68}, the famous sculptor. His expedition to India vanished, so I volunteered to track them down. After crossing deserts and fighting off bandits, I found the group imprisoned-because {s71} killed a sacred cow!",
 "wlodowiecus_4_intro_roman_lady_exag_summary_1", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_exag_summary_1", [
 ], "Of course he did! And how did you get them out?",
 "wlodowiecus_4_intro_roman_lady_exag_summary_2", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_exag_summary_2", [
-], "A good old prison break! I fought off guards, and just as we escaped, the city was besieged by an Emperor. Mancinellus, somehow, became an agent of the Emperor while we fled through the jungle.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "A good old prison break! I fought off guards, and just as we escaped, the city was besieged by an Emperor. {s71}, somehow, became an agent of the Emperor while we fled through the jungle.",
 "wlodowiecus_4_intro_roman_lady_exag_summary_3", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_exag_summary_3", [
 ], "You've been through some wild adventures. What else?",
 "wlodowiecus_4_intro_roman_lady_exag_summary_4", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_exag_summary_4", [
-], "Next, Mancinellus dragged us deep into Africa, promising riches in legendary cities. We barely survived the desert, fighting Berbers and wild exotic animals, only to find nothing but a handful of huts. On the way back, we fought off a large army of warriors and received gifts, but the whole trip was a failure.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Next, {s71} dragged us deep into Africa, promising riches in legendary cities. We barely survived the desert, fighting Berbers and wild exotic animals, only to find nothing but a handful of huts. On the way back, we fought off a large army of warriors and received gifts, but the whole trip was a failure.",
 "wlodowiecus_4_intro_roman_lady_exag_summary_5", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_exag_summary_5", [
 ], "I'm not surprised. His ideas seem to be foolish.",
 "wlodowiecus_4_intro_roman_lady_exag_summary_6", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_exag_summary_6", [
-], "And lastly, we went north, into barbarian lands. More fights, this time with Germanic warriors as large as trees and bitter cold. And Mancinellus seduced the wrong man, the son of a king. A bloody battle broke out, and we barely survived. But somehow, we managed to get back to Roman lands together with plenty of amber.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "And lastly, we went north, into barbarian lands. More fights, this time with Germanic warriors as large as trees and bitter cold. And {s71} seduced the wrong man, the son of a king. A bloody battle broke out, and we barely survived. But somehow, we managed to get back to Roman lands together with plenty of amber.",
 "wlodowiecus_4_intro_roman_lady_exag_summary_7", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_exag_summary_7", [
 ], "You really live the life of legends!^^-- She entwines a strand of her hair around her finger, a gentle dance of silk and shadow.  -- ^^By the way, I love amber. Whenever I wear it I feel like I make the whole room shimmer.",
 "wlodowiecus_4_intro_roman_lady_flirt_1", []],
 
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_summary", [
-], "It all began when I met Olivarius, the sculptor. His expedition to India had gone missing, so I volunteered to find them. I traveled through deserts and discovered the group imprisoned because Mancinellus killed a sacred cow.",
+    (str_store_troop_name, s68, "trp_olivarius"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "It all began when I met {s68}, the sculptor. His expedition to India had gone missing, so I volunteered to find them. I traveled through deserts and discovered the group imprisoned because {s71} killed a sacred cow.",
 "wlodowiecus_4_intro_roman_lady_summary_1", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_summary_1", [
 ], "That's unfortunate. How did you manage to rescue them?",
 "wlodowiecus_4_intro_roman_lady_summary_2", []],
 [anyone|plyr, "wlodowiecus_4_intro_roman_lady_summary_2", [
-], "I organized a prison break, fought off the guards, and we escaped just before the city was besieged. Mancinellus somehow gained favor with the Emperor while we fled.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "I organized a prison break, fought off the guards, and we escaped just before the city was besieged. {s71} somehow gained favor with the Emperor while we fled.",
 "wlodowiecus_4_intro_roman_lady_summary_3", []],
 [anyone, "wlodowiecus_4_intro_roman_lady_summary_3", [
 ], "What happened next?",
@@ -6397,16 +6458,21 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
 [anyone, "wlodowiecus_4_intro_lybian_5", [
-], "A group of adventurers meeting in Rome, sponsored by a certain Oliverus, led by their hot headed ba-.. Germanic leader, accompanied by the calm and collected hellenophile Lugian, the brave and stalwart {playername}, and later joined by the mysterious and wily mercenary from Britannia, and of course we cannot forget the about charming Romano-Hispanic warrior and scoundrel, Mancinellus.",
+    (str_store_troop_name, s68, "trp_olivarius"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "A group of adventurers meeting in Rome, sponsored by a certain {s68}, led by their hot headed ba-.. Germanic leader, accompanied by the calm and collected hellenophile Lugian, the brave and stalwart {playername}, and later joined by the mysterious and wily mercenary from Britannia, and of course we cannot forget the about charming Romano-Hispanic warrior and scoundrel, {s71}.",
 "wlodowiecus_4_intro_lybian_6", [
 ]],
 [anyone|other(trp_wlodowiecus), "wlodowiecus_4_intro_lybian_6", [
-], "-- Wlodowiecus stares pugios at Mancinellus, whose smile is as wide as the hips of the woman he's holding. --",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "-- {s70} stares pugios at {s71}, whose smile is as wide as the hips of the woman he's holding. --",
 "wlodowiecus_4_intro_lybian_7", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
 [anyone|other(trp_mancinellus), "wlodowiecus_4_intro_lybian_7", [
-], "You are too kind with your words, my friend! I am but a simple warrior, Wlodowiecus and {playername} are the real reason why we have been as successful as we have been.",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "You are too kind with your words, my friend! I am but a simple warrior, {s70} and {playername} are the real reason why we have been as successful as we have been.",
 "wlodowiecus_4_intro_lybian_8", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -6415,11 +6481,14 @@ dialogs =[
 "wlodowiecus_4_intro_lybian_9", [
 ]],
 [anyone|plyr, "wlodowiecus_4_intro_lybian_8", [
-], "By the gods, how can you, Mancinellus, know him?",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "By the gods, how can you, {s71}, know him?",
 "wlodowiecus_4_intro_lybian_9", [
 ]],
 [anyone|other(trp_mancinellus), "wlodowiecus_4_intro_lybian_9", [
-], "Before I joined Wlodowicus and Hadrianus in their expedition to the lands beyond the Indus, I had traveled across Aegyptus using my savings I earned as a guard in Augusta.",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Before I joined {s70} and {s69} in their expedition to the lands beyond the Indus, I had traveled across Aegyptus using my savings I earned as a guard in Augusta.",
 "wlodowiecus_4_intro_lybian_10", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -6448,7 +6517,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 [anyone|other(trp_hadrianus), "wlodowiecus_4_intro_lybian_15", [
-], "Please, let us go back to the topic at hand. While I'm glad that Mancinellus has spoken fondly of us, I am wondering as to the reason why we are here to begin with.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Please, let us go back to the topic at hand. While I'm glad that {s71} has spoken fondly of us, I am wondering as to the reason why we are here to begin with.",
 "wlodowiecus_4_intro_lybian_16", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -6499,12 +6569,14 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
 [anyone|other(trp_mancinellus), "wlodowiecus_4_intro_lybian_24", [
-], "Be optimistic, Hadrian! Have we ever lost? Have I ever disappointed you?",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Be optimistic, {s69}! Have we ever lost? Have I ever disappointed you?",
 "wlodowiecus_4_intro_lybian_25", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 [anyone|other(trp_wlodowiecus), "wlodowiecus_4_intro_lybian_25", [
-], "-- Gives Mancilleus a very grim look, as if he was going to tell him to shut up. --",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "-- Gives {s71} a very grim look, as if he was going to tell him to shut up. --",
 "wlodowiecus_4_intro_lybian_26", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
@@ -6514,7 +6586,8 @@ dialogs =[
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 [anyone, "wlodowiecus_4_intro_lybian_27", [
-], "I can help with all that. Let me present an old friend of mine, Ali.",
+    (str_store_troop_name_plural, s56, "trp_ali"),
+], "I can help with all that. Let me present an old friend of mine, {s56}.",
 "wlodowiecus_4_intro_lybian_28", [
 ]],
 [anyone|other(trp_ali), "wlodowiecus_4_intro_lybian_28", [
@@ -6556,7 +6629,8 @@ dialogs =[
 "wlodowiecus_4_intro_lybian_36", [
 ]],
 [anyone|other(trp_mancinellus), "wlodowiecus_4_intro_lybian_36", [
-], "What can you tell me of the women over there, Ali?",
+    (str_store_troop_name_plural, s56, "trp_ali"),
+], "What can you tell me of the women over there, {s56}?",
 "wlodowiecus_4_intro_lybian_37", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -6620,7 +6694,8 @@ dialogs =[
 "close_window", [
     (str_store_party_name_link, s22, "p_town_13"),
     (quest_set_slot, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 3),
-    (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_4", 3, "@At the party, The Libyan told you about his desire to establish trade relations with silk merchants from China, as he loves working with silk. He presented to the group a new member to join, an Arab caravan guard named Ali, who will also serve as guide on your way to Bactria."
+    (str_store_troop_name_plural, s56, "trp_ali"),
+    (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_4", 3, "@At the party, The Libyan told you about his desire to establish trade relations with silk merchants from China, as he loves working with silk. He presented to the group a new member to join, an Arab caravan guard named {s56}, who will also serve as guide on your way to Bactria."
         +" Travell to {s22} and meet one of The Lybian's associates in a local tavern.", 0),
     (display_message, "str_quest_updated", message_alert),
     (jump_to_menu, "mnu_wlodowiecus_adventure_1_4_lybicus_feast_2"),
@@ -6632,7 +6707,8 @@ dialogs =[
 [trp_olivarius, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 3),
-], "I can't believe Mancinellus actually knows him - and they're friends! Unbelievable. Anyway, {playername}, now's the time to enjoy the night with wine and good company! Let's raise our cups in honor of Bacchus!",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "I can't believe {s71} actually knows him - and they're friends! Unbelievable. Anyway, {playername}, now's the time to enjoy the night with wine and good company! Let's raise our cups in honor of Bacchus!",
 "wlodowiecus_4_party_oliver_1", [
 ]],
 [anyone|plyr, "wlodowiecus_4_party_oliver_1", [
@@ -6684,7 +6760,8 @@ dialogs =[
 "wlodowiecus_4_party_hadrian_help_1", [
 ]],
 [anyone|plyr, "wlodowiecus_4_party_hadrian_3", [
-], "Maybe ask Olivarius if he can accompany you to your lodgings.",
+    (str_store_troop_name, s68, "trp_olivarius"),
+], "Maybe ask {s68} if he can accompany you to your lodgings.",
 "wlodowiecus_4_party_hadrian_4", [
 ]],
 [anyone, "wlodowiecus_4_party_hadrian_4", [
@@ -6767,11 +6844,13 @@ dialogs =[
 "close_window", [
 ]],
 [anyone, "wlodowiecus_4_party_diggus_2", [
-], " -- He whispers into your ear. --^^It's that Hadrianus guy, he seems to be suspicious to me... he rejected my offer... but enough talk. Less talking, more drinking. That's the motto of the Bacchants!",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], " -- He whispers into your ear. --^^It's that {s69} guy, he seems to be suspicious to me... he rejected my offer... but enough talk. Less talking, more drinking. That's the motto of the Bacchants!",
 "wlodowiecus_4_party_diggus_3", [
 ]],
 [anyone|plyr, "wlodowiecus_4_party_diggus_3", [
-], "Leave Hadrianus alone. He's not interested in your kind of fun.",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Leave {s69} alone. He's not interested in your kind of fun.",
 "wlodowiecus_4_party_diggus_4", [
 ]],
 [anyone|plyr, "wlodowiecus_4_party_diggus_3", [
@@ -6790,7 +6869,8 @@ dialogs =[
 
     (store_current_scene, ":scene"),
     (eq, ":scene", "scn_lybian_villa"),
-], "Hey, I have seen you talking with that lovely boy over there.^^--She is pointing in the direction of Hadrianus. --^^You know him?",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Hey, I have seen you talking with that lovely boy over there.^^--She is pointing in the direction of {s69}. --^^You know him?",
 "wlodowiecus_4_party_incon_1", [
     (agent_set_slot, "$g_talk_agent", slot_agent_already_begg, 1),
 ]],
@@ -6817,7 +6897,8 @@ dialogs =[
 "wlodowiecus_4_party_incon_2", [
 ]],
 [anyone, "wlodowiecus_4_party_incon_2", [
-], "Perfect! I could use your help... I'm quite fond of your friend Hadrianus. He has such a charming smile and is simply adorable. I'd love to get a taste of him...",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Perfect! I could use your help... I'm quite fond of your friend {s69}. He has such a charming smile and is simply adorable. I'd love to get a taste of him...",
 "wlodowiecus_4_party_incon_3", [
 ]],
 [anyone|plyr, "wlodowiecus_4_party_incon_3", [
@@ -6838,7 +6919,8 @@ dialogs =[
 ]],
 
 [anyone|other(trp_diggus), "wlodowiecus_4_party_hadrian_help_1", [
-], "-- You try to lead Hadrianus through the crowd towards a door, but you stumble into Biggus Dickus. -- Hey {playername}! Want some drinks?",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "-- You try to lead {s69} through the crowd towards a door, but you stumble into Biggus Dickus. -- Hey {playername}! Want some drinks?",
 "wlodowiecus_4_party_hadrian_help_2", [
     (call_script, "script_set_conversation_troop", "trp_diggus"),
 ]],
@@ -6847,7 +6929,8 @@ dialogs =[
 "wlodowiecus_4_party_hadrian_help_3", [
 ]],
 [anyone|plyr, "wlodowiecus_4_party_hadrian_help_2", [
-], "Sure. [Gesture to Hadrian to leave through the door.]",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Sure. [Gesture to {s69} to leave through the door.]",
 "wlodowiecus_4_party_hadrian_help_finished", [
 ]],
 [anyone|other(trp_diggus), "wlodowiecus_4_party_hadrian_help_finished", [
@@ -6861,21 +6944,45 @@ dialogs =[
 ]],
 
 [anyone|other(trp_diggus), "wlodowiecus_4_party_hadrian_help_3", [
-], "Hey isn't that not Pavel? My wife Incontinentia is searching for you.^^-- He snatches Hadrian from you. --",
-"wlodowiecus_4_party_hadrian_help_4", [
+    (str_store_troop_name_plural, s59, "trp_hadrianus"),
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "Hey isn't that not {s59}? My wife Incontinentia is searching for you.^^-- He snatches {s69} from you. --",
+"wlodowiecus_4_party_hadrian_help_3_name", [
     (call_script, "script_set_conversation_troop", "trp_diggus"),
 ]],
+[anyone|other(trp_hadrianus), "wlodowiecus_4_party_hadrian_help_3_name", [
+    (str_store_troop_name_plural, s59, "trp_hadrianus"),
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "-- Struggling in Biggus' grip. --^^It is {s69}! My name is {s69}, not {s59}!",
+"wlodowiecus_4_party_hadrian_help_4", [
+    (call_script, "script_set_conversation_troop", "trp_hadrianus"),
+]],
 [anyone|plyr, "wlodowiecus_4_party_hadrian_help_4", [
-], "No wait! I wanted to talk with Hadrianus!",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "No wait! I wanted to talk with {s69}!",
 "wlodowiecus_4_party_hadrian_help_5", [
 ]],
+[anyone|plyr, "wlodowiecus_4_party_hadrian_help_4", [
+    (str_store_troop_name_plural, s59, "trp_hadrianus"),
+], "[Grin] Off you go, {s59}! Give Incontinentia my regards.",
+"wlodowiecus_4_party_hadrian_help_mocked", [
+    (call_script, "script_change_player_relation_with_troop", "trp_hadrianus", -25),
+]],
+[anyone|other(trp_hadrianus), "wlodowiecus_4_party_hadrian_help_mocked", [
+], "You too, {playername}? I thought you were my friend...^^-- Biggus drags him away into the crowd. --",
+"close_window", [
+    (call_script, "script_set_conversation_troop", "trp_hadrianus"),
+    (assign, "$temp1", 9),
+]],
 [anyone|other(trp_diggus), "wlodowiecus_4_party_hadrian_help_5", [
-], "Our good friend Pavel will come with me. I am sorry. You can talk later with him.",
+    (str_store_troop_name_plural, s59, "trp_hadrianus"),
+], "Our good friend {s59} will come with me. I am sorry. You can talk later with him.",
 "wlodowiecus_4_party_hadrian_help_6", [
     (call_script, "script_set_conversation_troop", "trp_diggus"),
 ]],
 [anyone|plyr, "wlodowiecus_4_party_hadrian_help_6", [
-], "But...^^-- Biggus disappears into the crowd with Hadrianus. --^^Fuck it!",
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "But...^^-- Biggus disappears into the crowd with {s69}. --^^Fuck it!",
 "close_window", [
     (assign, "$temp1", 9),
 ]],
@@ -6883,8 +6990,9 @@ dialogs =[
 [trp_olivarius, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 2),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"Salve, {playername}. I'm glad to see you again. I'm worried about Mancinellus - he's already had quite a bit to drink..."
+"Salve, {playername}. I'm glad to see you again. I'm worried about {s71} - he's already had quite a bit to drink..."
 +" but this time, it's not his fault. The Lybian is far too skilled at keeping our cups full. I've had more than my share as well.",
 "wlodowiecus_4_intro_party_oliver_1", []],
 [anyone|plyr, "wlodowiecus_4_intro_party_oliver_1", [
@@ -6900,8 +7008,9 @@ dialogs =[
 [trp_wlodowiecus, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 2),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"Greetings, {playername}. Good to see you again. I'm deeply worried that Mancinellus is bound to say something utterly foolish"
+"Greetings, {playername}. Good to see you again. I'm deeply worried that {s71} is bound to say something utterly foolish"
 +" and ruin everything. My anxiety's only growing, especially since The Lybian seems dangerously skilled at keeping our cups full...",
 "wlodowiecus_4_intro_party_wlod_1", []],
 [anyone|plyr, "wlodowiecus_4_intro_party_wlod_1", [
@@ -7048,8 +7157,9 @@ dialogs =[
 ]],
 
 [anyone, "wlodowiecus_3_sciri_final_tavern_4", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
 ],
-" I'll not ask no more, Adran, I can see on the look of your friends that this adventure left a mark on all of you.",
+" I'll not ask no more, {s69}, I can see on the look of your friends that this adventure left a mark on all of you.",
 "wlodowiecus_3_sciri_final_tavern_5", []],
 
 [anyone|plyr, "wlodowiecus_3_sciri_final_tavern_5", [
@@ -7086,8 +7196,10 @@ dialogs =[
 "wlodowiecus_3_sciri_final_tavern_10", []],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_sciri_final_tavern_10", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"This... gives me an idea... Mancinellus, Wlodowiecus, {playername}, old man... I think we have more adventures ahead of us...",
+"This... gives me an idea... {s71}, {s70}, {playername}, old man... I think we have more adventures ahead of us...",
 "close_window", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
     (jump_to_menu, "mnu_wlodowiecus_adventure_1_3_sciri_final_end"),
@@ -7104,8 +7216,9 @@ dialogs =[
 "wlodowiecus_3_sciri_final_1", []],
 
 [anyone|plyr, "wlodowiecus_3_sciri_final_1", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
 ],
-"By the skin of our teeth, we managed to stay alive! That was close! Wlodowiecus, I don't know how to thank you, if you didn't show up, we would have all perished in agony.",
+"By the skin of our teeth, we managed to stay alive! That was close! {s70}, I don't know how to thank you, if you didn't show up, we would have all perished in agony.",
 "wlodowiecus_3_sciri_final_2", []],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_sciri_final_2", [
@@ -7127,13 +7240,15 @@ dialogs =[
 "wlodowiecus_3_sciri_final_5", []],
 
 [anyone, "wlodowiecus_3_sciri_final_4", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"-- He looks at Mancinellus and punches him in the face so hard, that he falls to the ground.. --^^You stupid cunt! I should have slit your throat during the battle, but my good nature got the better of me. I have ordered the men to load up a cart filled of Amber, which was on its way to this settlement. We will take it back to Rome, alongside the loot from the fallen enemy warriors, but first, we must decide what to do with the captured Sciri.",
+"-- He looks at {s71} and punches him in the face so hard, that he falls to the ground.. --^^You stupid cunt! I should have slit your throat during the battle, but my good nature got the better of me. I have ordered the men to load up a cart filled of Amber, which was on its way to this settlement. We will take it back to Rome, alongside the loot from the fallen enemy warriors, but first, we must decide what to do with the captured Sciri.",
 "wlodowiecus_3_sciri_final_5", []],
 
 [anyone|other(trp_ekkebert), "wlodowiecus_3_sciri_final_5", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"-- Looking at Mancinellus he shouts. --^^You savage animals, YOU! ROMAN! This is all because of you! You people say you are civilized, but you've just killed my father and my warriors, for what? My brothers hand? My sisters attempt to get away from her marriage?!",
+"-- Looking at {s71} he shouts. --^^You savage animals, YOU! ROMAN! This is all because of you! You people say you are civilized, but you've just killed my father and my warriors, for what? My brothers hand? My sisters attempt to get away from her marriage?!",
 "wlodowiecus_3_sciri_final_6", [
     (call_script, "script_set_conversation_troop", "trp_ekkebert"),
 ]],
@@ -7187,8 +7302,9 @@ dialogs =[
 ]],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_sciri_final_13", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"Please... let us go back home, I say we show them mercy... While Mancinellus' logic is solid, they had a right to be angry, and with Hludwig is dead, I say they payed the price for their attack. Let Ekkebert become their chief and leave this place quickly.",
+"Please... let us go back home, I say we show them mercy... While {s71}' logic is solid, they had a right to be angry, and with Hludwig is dead, I say they payed the price for their attack. Let Ekkebert become their chief and leave this place quickly.",
 "wlodowiecus_3_sciri_final_14", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -7201,8 +7317,9 @@ dialogs =[
 ]],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_sciri_final_15", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
 ],
-"Wlodowiecus, what are you saying?!",
+"{s70}, what are you saying?!",
 "wlodowiecus_3_sciri_final_16", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -7234,7 +7351,8 @@ dialogs =[
         (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_object_center, 1),
         (str_store_string, s20, "@Mathildiz will join my party as companion!"),
     (try_end),
-], "I agree with Hadrianus, let Ekkebert inherit his fathers throne. We take the amber. Egino will come with us, its the best after all happened."
+    (str_store_troop_name, s69, "trp_hadrianus"),
+], "I agree with {s69}, let Ekkebert inherit his fathers throne. We take the amber. Egino will come with us, its the best after all happened."
 +" {s20}",
 "wlodowiecus_3_sciri_final_hadrian_1", []],
 
@@ -7244,8 +7362,9 @@ dialogs =[
         (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_object_center, 1),
         (str_store_string, s20, "@Mathildiz will join my party as companion!"),
     (try_end),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
 ],
-"Vae victis, Wlodowiecus. They never offered us a fair trail. We loot this place and kill all supporters of Ekkebert. Egino will be the new chief."
+"Vae victis, {s70}. They never offered us a fair trail. We loot this place and kill all supporters of Ekkebert. Egino will be the new chief."
 +" {s20}",
 "wlodowiecus_3_sciri_final_wlodo_1", []],
 
@@ -7366,8 +7485,9 @@ dialogs =[
 "wlodowiecus_3_sciri_3_4", []],
 
 [anyone, "wlodowiecus_3_sciri_3_3", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"-- Looking at Mancinellus. --^^You've despoiled my son! Who dared to betray me!",
+"-- Looking at {s71}. --^^You've despoiled my son! Who dared to betray me!",
 "wlodowiecus_3_sciri_3_4", []],
 
 [anyone|other(trp_ekkebert), "wlodowiecus_3_sciri_3_4", [
@@ -7570,8 +7690,9 @@ dialogs =[
 "wlodowiecus_3_sciri_1_9", []],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_3_sciri_1_9", [
+    (str_store_troop_name_plural, s60, "trp_wlodowiecus"),
 ],
-" I am Wlodo, leader of this company, chief, but perhaps my friend {playername} should continue with the negotiation, he's the better spoken of the two of us.",
+" I am {s60}, leader of this company, chief, but perhaps my friend {playername} should continue with the negotiation, he's the better spoken of the two of us.",
 "wlodowiecus_3_sciri_1_10", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
@@ -7582,10 +7703,13 @@ dialogs =[
 "wlodowiecus_3_sciri_1_11", []],
 
 [anyone, "wlodowiecus_3_sciri_1_11", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
 "-- You use charisma, persuasion and your knowledge of dealing with merchants and warlords to convince Hludwig to give your suggestion some serious consideration."
 +" He then says that he will host a small feast to welcome you and your friends, so that they can then get to know each you better, and then come to a final agreement."
-+" The others in the party seem to like that idea. Mancinellus has a look of mischief on him, and Hadrianus, Wlodowiecus and the others notice and show their disapproval. --",
++" The others in the party seem to like that idea. {s71} has a look of mischief on him, and {s69}, {s70} and the others notice and show their disapproval. --",
 "wlodowiecus_3_sciri_1_12", []],
 
 [anyone, "wlodowiecus_3_sciri_1_12", [
@@ -7678,8 +7802,9 @@ dialogs =[
 ]],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_stop_3_4", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
 ],
-"Let us be patient, Varus. I don't like the cold either, truth be told. But there's not much left.",
+"Let us be patient, {s58}. I don't like the cold either, truth be told. But there's not much left.",
 "wlodowiecus_3_stop_3_5", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -7751,12 +7876,13 @@ dialogs =[
 
 [anyone, "wlodowiecus_3_stop_2_2", [
 ],
-"Says you Adran, you looked like a little girl! I'd say you still look like one were not for that impressive mustache!",
+"Says you, cousin! You looked like a little girl! I'd say you still look like one were not for that impressive mustache!",
 "wlodowiecus_3_stop_2_3", []],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_stop_2_3", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
 ],
-"Heh... by the way, cousin, it might take you a while to get used to this but my name is Hadrianus now.",
+"Heh... by the way, cousin, it might take you a while to get used to this but my name is {s69} now.",
 "wlodowiecus_3_stop_2_4", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -7767,28 +7893,37 @@ dialogs =[
 "wlodowiecus_3_stop_2_5", []],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_stop_2_5", [
+    (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+    (str_store_troop_name_plural, s58, "trp_varus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"Yes, forgive my lack of manners cousin. Some of these men are indeed my friends... that over there is Mancinellus, a strange man but a good friend, then there's Varus, the Old Mercenary from the Isles and then there's Wlodowiecus",
+"Yes, forgive my lack of manners cousin. Some of these men are indeed my friends... that over there is {s71}, a strange man but a good friend, then there's {s58}, {s57} from the Isles and then there's {s70}",
 "wlodowiecus_3_stop_2_6", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
 
 [anyone, "wlodowiecus_3_stop_2_6", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
 ],
-"Wlodowiceus? What kind of name is that? It sounds worse than Arminius, hehe...",
+"{s70}? What kind of name is that? It sounds worse than Arminius, hehe...",
 "wlodowiecus_3_stop_2_7", []],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_3_stop_2_7", [
+    (str_store_troop_name_plural, s60, "trp_wlodowiecus"),
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
 ],
-"Charming of you, lad... My real name is Wlodo, but since I've been living in Rome for some time now I felt like I had to change it, like Adran here, and Wlodus sounds silly, so I chose Wlodowiecus."
+"Charming of you, lad... My real name is {s60}, but since I've been living in Rome for some time now I felt like I had to change it, like {s69} here. I could have become plain Verus, but half of Rome is called that, so I chose {s70}."
 +" ^^Now tell us, how do we get into the amber trade? We've come a long way thanks to a certain IDIOT among us who doesn't know how to stop getting himself and us into trouble! We need to make this trip worth it.",
 "wlodowiecus_3_stop_2_8", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_3_stop_2_8", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"Ah yes, the new favorite activity of our group, blame everything on poor Mancinellus, yes, I've got us into trouble several times, but STOP blaming me! I didn't do anything wrong this time, how was I supposed to know the African gold miners were part of a nomadic tribe?!",
+"Ah yes, the new favorite activity of our group, blame everything on poor {s71}, yes, I've got us into trouble several times, but STOP blaming me! I didn't do anything wrong this time, how was I supposed to know the African gold miners were part of a nomadic tribe?!",
 "wlodowiecus_3_stop_2_9", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -7838,13 +7973,34 @@ dialogs =[
 "wlodowiecus_3_stop_2_15", []],
 
 [anyone, "wlodowiecus_3_stop_2_15", [
+    (str_store_troop_name_plural, s59, "trp_hadrianus"),
 ],
-"Adran, your friends are incredibly rude!",
+"{s59}, your friends are incredibly rude!",
+"wlodowiecus_3_stop_2_15_reply", []],
+
+[anyone|plyr, "wlodowiecus_3_stop_2_15_reply", [
+], "[Say nothing.]",
 "wlodowiecus_3_stop_2_16", []],
+[anyone|plyr, "wlodowiecus_3_stop_2_15_reply", [
+    (str_store_troop_name_plural, s59, "trp_hadrianus"),
+], "[Laugh] {s59}! That name suits him.",
+"wlodowiecus_3_stop_2_16_mocked", [
+    (call_script, "script_change_player_relation_with_troop", "trp_hadrianus", -25),
+]],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_stop_2_16", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
+    (str_store_troop_name, s69, "trp_hadrianus"),
 ],
-"Forgive Varus, cousin, he's just on edge... It's just been a long road, filled with danger and hostile people... Could you please continue?",
+"It is {s69}, cousin, as you well know. And forgive {s58}, he's just on edge... It's just been a long road, filled with danger and hostile people... Could you please continue?",
+"wlodowiecus_3_stop_2_17", [
+    (call_script, "script_set_conversation_troop", "trp_hadrianus"),
+]],
+[anyone|other(trp_hadrianus), "wlodowiecus_3_stop_2_16_mocked", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
+    (str_store_troop_name, s69, "trp_hadrianus"),
+],
+"-- He gives you a hurt look. --^^Do not encourage him, {playername}. It is {s69}, cousin, as you well know. And forgive {s58}, he's just on edge... It's just been a long road, filled with danger and hostile people... Could you please continue?",
 "wlodowiecus_3_stop_2_17", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -7921,12 +8077,14 @@ dialogs =[
 ]],
 
 [anyone|plyr, "wlodowiecus_3_stop_1_3", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
 ],
-"Wlodowiecus is right you know? We should be cautious now that we've come this far.",
+"{s70} is right you know? We should be cautious now that we've come this far.",
 "wlodowiecus_3_stop_1_4", []],
 [anyone|plyr, "wlodowiecus_3_stop_1_3", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"I agree with Mancinellus. There is nothing wrong with having a small... laying session.",
+"I agree with {s71}. There is nothing wrong with having a small... laying session.",
 "wlodowiecus_3_stop_1_4", []],
 
 [anyone|other(trp_varus), "wlodowiecus_3_stop_1_4", [
@@ -7969,8 +8127,9 @@ dialogs =[
 ]],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_3_intro_2", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"Oh, this is too funny. I must say though; you've got yourself quite a virago for a wife, Mancinellus.",
+"Oh, this is too funny. I must say though; you've got yourself quite a virago for a wife, {s71}.",
 "wlodowiecus_3_intro_3", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
@@ -8055,8 +8214,10 @@ dialogs =[
 ]],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_intro_14", [
+    (str_store_troop_name, s68, "trp_olivarius"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"I'm afraid that won't happen, Oliverius. It is obvious that Mancinellus does not have such wealth to repay you.",
+"I'm afraid that won't happen, {s68}. It is obvious that {s71} does not have such wealth to repay you.",
 "wlodowiecus_3_intro_15", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -8076,22 +8237,25 @@ dialogs =[
 ]],
 
 [anyone|other(trp_olivarius), "wlodowiecus_3_intro_17", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"I am sorry Mancinellus, but you brought me some great misfortune and I need some form of payment, if the Praetor sees things my way, then you'll work in my stead until your debt is settled.",
+"I am sorry {s71}, but you brought me some great misfortune and I need some form of payment, if the Praetor sees things my way, then you'll work in my stead until your debt is settled.",
 "wlodowiecus_3_intro_18", [
     (call_script, "script_set_conversation_troop", "trp_olivarius"),
 ]],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_3_intro_18", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"[Mancinellus gives everyone a desperate, pleading look.]",
+"[{s71} gives everyone a desperate, pleading look.]",
 "wlodowiecus_3_intro_19", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 
 [anyone|plyr, "wlodowiecus_3_intro_19", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"You should have done more research, Mancinellus.",
+"You should have done more research, {s71}.",
 "wlodowiecus_3_intro_20_1", []],
 
 [anyone|plyr, "wlodowiecus_3_intro_20_1", [
@@ -8100,15 +8264,17 @@ dialogs =[
 "wlodowiecus_3_intro_20_2", []],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_3_intro_20_2", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"[Mancinellus' face shifts into a sad, betrayed look, like you had just stabbed him right on the gut when he least expected it.]",
+"[{s71}' face shifts into a sad, betrayed look, like you had just stabbed him right on the gut when he least expected it.]",
 "wlodowiecus_3_intro_20", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
 
 [anyone|plyr, "wlodowiecus_3_intro_19", [
+    (str_store_troop_name, s68, "trp_olivarius"),
 ],
-"We can try to find an alternative way to repay Oliverius.",
+"We can try to find an alternative way to repay {s68}.",
 "wlodowiecus_3_intro_20_3", []],
 
 [anyone|plyr, "wlodowiecus_3_intro_20_3", [
@@ -8124,8 +8290,9 @@ dialogs =[
 ]],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_3_intro_21", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
 ],
-"Y-you do?! Oh, may your silly god grant you a fruitful afterlife, Hadrianus! I swear that I'll never make fun of your moustache ever again!",
+"Y-you do?! Oh, may your silly god grant you a fruitful afterlife, {s69}! I swear that I'll never make fun of your moustache ever again!",
 "wlodowiecus_3_intro_22", [
     (call_script, "script_set_conversation_troop", "trp_mancinellus"),
 ]],
@@ -8168,8 +8335,9 @@ dialogs =[
 ]],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_intro_27", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
 ],
-"Varus, be reasonable my friend. These people gain nothing by betraying their employers. We could use their help throughout those wild forests. ",
+"{s58}, be reasonable my friend. These people gain nothing by betraying their employers. We could use their help throughout those wild forests. ",
 "wlodowiecus_3_intro_28", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -8189,8 +8357,9 @@ dialogs =[
 ]],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_3_intro_30", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
 ],
-"Now, now, calm down Roman. We need protection and guides, the Winnili might be from the far north, yes, but these people I'm talking about, they've explored most of Germania, with their help, we can go beyond the regions that me or Hadrianus know.",
+"Now, now, calm down Roman. We need protection and guides, the Winnili might be from the far north, yes, but these people I'm talking about, they've explored most of Germania, with their help, we can go beyond the regions that me or {s69} know.",
 "wlodowiecus_3_intro_31", [
     (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
 ]],
@@ -8245,8 +8414,9 @@ dialogs =[
 "wlodowiecus_3_intro_38", []],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_3_intro_38", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
 ],
-"Varus, remember Africa? We survived that; we can survive this.",
+"{s58}, remember Africa? We survived that; we can survive this.",
 "wlodowiecus_3_intro_39", [
     (call_script, "script_set_conversation_troop", "trp_hadrianus"),
 ]],
@@ -20848,8 +21018,9 @@ dialogs =[
     [(check_quest_active, "qst_wlodowiecus_adventure_2"),
         (quest_slot_eq, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 5),
         (store_current_scene, ":scene"),
-        (eq, ":scene", "scn_subsaharan_african_village"),],
-    "If it weren't for the fact that we are being rewarded with some gold, I'd punch Mancinellus' face even harder than before, but I fear I might kill the man.",
+        (eq, ":scene", "scn_subsaharan_african_village"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),],
+    "If it weren't for the fact that we are being rewarded with some gold, I'd punch {s71}' face even harder than before, but I fear I might kill the man.",
     "close_window", []],
 
 [trp_yaaba|auto_proceed, "start",
@@ -20878,13 +21049,18 @@ dialogs =[
     "wlodowiecus_2_wlod_talk_manci_towndesert_2", [(call_script, "script_set_conversation_troop", "trp_yaaba")]],
 
 [anyone|plyr, "wlodowiecus_2_wlod_talk_manci_towndesert_2",
-    [],
-    "Mancinellus is an idiot.",
+    [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
+    ],
+    "{s71} is an idiot.",
     "wlodowiecus_2_wlod_talk_manci_towndesert_idiot", []],
 
 [anyone|plyr, "wlodowiecus_2_wlod_talk_manci_towndesert_idiot",
-    [],
-    "Mancinellus is an idiot that got ourselves into a dangerous situation again for little profit. Now we return to Rome with little gold and certainly not enough to pay Oliverius.",
+    [
+        (str_store_troop_name, s68, "trp_olivarius"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
+    ],
+    "{s71} is an idiot that got ourselves into a dangerous situation again for little profit. Now we return to Rome with little gold and certainly not enough to pay {s68}.",
     "wlodowiecus_2_wlod_talk_manci_towndesert_idiot2", []],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_2_wlod_talk_manci_towndesert_idiot2",
@@ -20893,17 +21069,23 @@ dialogs =[
     "wlodowiecus_2_wlod_talk_manci_towndesert_4", [(call_script, "script_set_conversation_troop", "trp_mancinellus")]],
 
 [anyone|plyr, "wlodowiecus_2_wlod_talk_manci_towndesert_2",
-    [],
-    "Mancinellus made a mistake.",
+    [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
+    ],
+    "{s71} made a mistake.",
     "wlodowiecus_2_wlod_talk_manci_towndesert_mistake", []],
 
 [anyone|plyr, "wlodowiecus_2_wlod_talk_manci_towndesert_mistake",
-    [], "My companion here believed he could venture into the gold trade without fully understanding the situation in the region. Now, we return to Rome with barely any gold to present to our friend Oliverius.",
+    [
+        (str_store_troop_name, s68, "trp_olivarius"),
+    ], "My companion here believed he could venture into the gold trade without fully understanding the situation in the region. Now, we return to Rome with barely any gold to present to our friend {s68}.",
     "wlodowiecus_2_wlod_talk_manci_towndesert_4", []],
 
 [anyone|other(trp_yaaba), "wlodowiecus_2_wlod_talk_manci_towndesert_4",
-    [],
-    "I understand and I pity your situation, it really sounds like Mancinellus didn't plan this ahead. But I want to offer you something else instead, are you interested in entering the rice trade?",
+    [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
+    ],
+    "I understand and I pity your situation, it really sounds like {s71} didn't plan this ahead. But I want to offer you something else instead, are you interested in entering the rice trade?",
     "wlodowiecus_2_wlod_talk_manci_towndesert_5", [(call_script, "script_set_conversation_troop", "trp_yaaba")]],
 
 [anyone|plyr, "wlodowiecus_2_wlod_talk_manci_towndesert_5",
@@ -20939,8 +21121,10 @@ dialogs =[
     "wlodowiecus_2_wlod_talk_manci_towndesert_12", []],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_2_wlod_talk_manci_towndesert_12",
-    [],
-    "Y-yeah... this will certainly not please Oliverius at all.",
+    [
+        (str_store_troop_name, s68, "trp_olivarius"),
+    ],
+    "Y-yeah... this will certainly not please {s68} at all.",
     "wlodowiecus_2_wlod_talk_manci_towndesert_13", [(call_script, "script_set_conversation_troop", "trp_mancinellus")]],
 
 [anyone|other(trp_yaaba), "wlodowiecus_2_wlod_talk_manci_towndesert_13",
@@ -20957,16 +21141,20 @@ dialogs =[
     (call_script, "script_change_player_relation_with_troop", "trp_yaaba", 50),
 ]],
 [anyone|other(trp_yaaba), "wlodowiecus_2_wlod_talk_manci_towndesert_15",
-    [],
-    "I thank you, {playername}, and you as well, Mancinellus.",
+    [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
+    ],
+    "I thank you, {playername}, and you as well, {s71}.",
     "wlodowiecus_2_wlod_talk_manci_towndesert_16", [(call_script, "script_set_conversation_troop", "trp_yaaba")]],
 [anyone|other(trp_mancinellus), "wlodowiecus_2_wlod_talk_manci_towndesert_16",
     [],
     "How about we celebrate in my tent again, lady Yaaba?",
     "wlodowiecus_2_wlod_talk_manci_towndesert_17", [(call_script, "script_set_conversation_troop", "trp_mancinellus")]],
 [anyone|other(trp_yaaba), "wlodowiecus_2_wlod_talk_manci_towndesert_17",
-    [],
-    "Sorry, you are a charming man, Mancinellus. But you are also a bit annoying and loud, not the qualities I want in partner, I still wish you a good night.",
+    [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
+    ],
+    "Sorry, you are a charming man, {s71}. But you are also a bit annoying and loud, not the qualities I want in partner, I still wish you a good night.",
     "wlodowiecus_2_wlod_talk_manci_towndesert_18", [(call_script, "script_set_conversation_troop", "trp_yaaba")]],
 [anyone|other(trp_mancinellus), "wlodowiecus_2_wlod_talk_manci_towndesert_18",
     [],
@@ -20981,15 +21169,18 @@ dialogs =[
     [
         (eq, "$current_town", "p_town_29"),
         (check_quest_active, "qst_wlodowiecus_adventure_2"),
-        (quest_slot_eq, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 2),],
-    "Salve {playername}, Mancinellus is talking with his Garamantian friends at the moment. Are you ready to depart? Remember, this will be a difficult adventure, so I hope you brought your best gear and weapons!^^(Hint: Save the game before starting the adventure!)", "wlodowiecus_2_wlod_talk_leptis", []],
+        (quest_slot_eq, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 2),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),],
+    "Salve {playername}, {s71} is talking with his Garamantian friends at the moment. Are you ready to depart? Remember, this will be a difficult adventure, so I hope you brought your best gear and weapons!^^(Hint: Save the game before starting the adventure!)", "wlodowiecus_2_wlod_talk_leptis", []],
 [anyone|plyr, "wlodowiecus_2_wlod_talk_leptis", [],
     "I'm not ready yet.",
     "wlodowiecus_2_wlod_talk_leptis_no", [
     ]],
-[anyone, "wlodowiecus_2_wlod_talk_leptis_no", [],
-    "Then go get ready my friend; I doubt that Mancinellus will be able to keep his friends distracted for long!",
-    "close_window", []],
+[anyone, "wlodowiecus_2_wlod_talk_leptis_no", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"Then go get ready my friend; I doubt that {s71} will be able to keep his friends distracted for long!",
+"close_window", []],
 
 [anyone|plyr, "wlodowiecus_2_wlod_talk_leptis", [],
     "I'm ready to depart.",
@@ -78997,7 +79188,8 @@ I will need 500 denarii.", "bardo_sing2", []],
         (quest_set_slot, "qst_hadrian_letter", slot_quest_current_state, 2),
         (play_sound, "snd_quest_concluded"),
         (add_xp_as_reward, 250),
-        (add_quest_note_from_sreg, "qst_hadrian_letter", 2, "@You talked with the local leader. Travel back to Rome and report to Hadrianus.", 0),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (add_quest_note_from_sreg, "qst_hadrian_letter", 2, "@You talked with the local leader. Travel back to Rome and report to {s69}.", 0),
     ]],
 
 [anyone|plyr, "village_elder_talk", [
@@ -101325,17 +101517,20 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (neg|check_quest_active, "qst_wlodowiecus_adventure_2"),
     (neg|check_quest_active, "qst_wlodowiecus_adventure_1"),
     (quest_slot_eq, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 0),
-], "You want to help finding out what happened to the expedition of Wlodowiecus? I would make you another copy of the statue of Mithras as reward.",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "You want to help finding out what happened to the expedition of {s70}? I would make you another copy of the statue of Mithras as reward.",
 "oliver_intro_8", []],
 
 [trp_olivarius, "start", [
     (check_quest_active, "qst_wlodowiecus_adventure_1"),
     (quest_slot_ge, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 1),
-], "Any news of the Wlodowiecus expedition?", "oliver_ask1", []],
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Any news of the {s70} expedition?", "oliver_ask1", []],
 
 [anyone|plyr, "oliver_ask1", [
     (quest_slot_eq, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 6),
-], "I have found Wlodowiecus and returned with enough marble for dozens of statues!",
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "I have found {s70} and returned with enough marble for dozens of statues!",
 "oliver_ask_finished", []],
 
 [anyone, "oliver_ask_finished", [
@@ -101360,7 +101555,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 
 [anyone|plyr, "oliver_intro_3", [], "What exactly happened? What expedition?", "oliver_intro_4", []],
 
-[anyone, "oliver_intro_4", [], "Ah! Well, I am a sculptor! And the cultists of Mithras ordered from me a statue of their god. They wanted special marble, which is said to be only found in a land East of the river Indus. My good friend Wlodowiecus volunteered to bring me this marble. I was stupid enough to agree to this risky plan and invested nearly all of my money into it. Now nearly half a year has passed and they still haven't returned.", "oliver_intro_5", []],
+[anyone, "oliver_intro_4", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Ah! Well, I am a sculptor! And the cultists of Mithras ordered from me a statue of their god. They wanted special marble, which is said to be only found in a land East of the river Indus. My good friend {s70} volunteered to bring me this marble. I was stupid enough to agree to this risky plan and invested nearly all of my money into it. Now nearly half a year has passed and they still haven't returned.", "oliver_intro_5", []],
 
 [anyone|plyr, "oliver_intro_5", [], "I could try to find your friend.", "oliver_intro_6", []],
 
@@ -101373,15 +101570,19 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 
 [anyone|plyr, "oliver_intro_8", [], "I will have to think about it.", "oliver_intro_no", []],
 
-[anyone, "oliver_intro_9", [], "Thank you very much Dominus. The last message, I received from Wlodowiecus is that he arrived in a city called Sagala. Though, I have no idea where this is. It would be best if you travel to Ctesiphon and ask some of the Merchants there. I know the city is frequented by eastern merchants. Maybe, you could join a caravan heading East there. Good luck and farewell.",
-    "close_window", [
-        (setup_quest_text, "qst_wlodowiecus_adventure_1"),
-        (quest_set_slot, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 1),
-        (str_store_string, s2, "@Olivarius asked you to discover what happened to Wlodowiecus expedition."),
-        (call_script, "script_start_quest", "qst_wlodowiecus_adventure_1", "trp_olivarius"),
-        (str_store_party_name_link, s23, "p_town_27"),
-        (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@Travel to {s23} and ask the magister civium about a caravan heading towards the Indian town of Sagala.", 0),
-    ]],
+[anyone, "oliver_intro_9", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "Thank you very much Dominus. The last message, I received from {s70} is that he arrived in a city called Sagala. Though, I have no idea where this is. It would be best if you travel to Ctesiphon and ask some of the Merchants there. I know the city is frequented by eastern merchants. Maybe, you could join a caravan heading East there. Good luck and farewell.",
+"close_window", [
+    (setup_quest_text, "qst_wlodowiecus_adventure_1"),
+    (quest_set_slot, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 1),
+    (str_store_troop_name, s68, "trp_olivarius"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_string, s2, "@{s68} asked you to discover what happened to {s70} expedition."),
+    (call_script, "script_start_quest", "qst_wlodowiecus_adventure_1", "trp_olivarius"),
+    (str_store_party_name_link, s23, "p_town_27"),
+    (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@Travel to {s23} and ask the magister civium about a caravan heading towards the Indian town of Sagala.", 0),
+]],
 
 [anyone|plyr, "oliver_intro_5", [], "I hope your friend return soon. Farewell.", "oliver_intro_no", []],
 [anyone, "oliver_intro_no", [], "Yes, I hope so too. Farewell.", "close_window", []],
@@ -101392,7 +101593,8 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (neg|check_quest_active, "qst_wlodowiecus_adventure_1"),
     (quest_slot_ge, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 10),
     (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_object_troop, 0),
-], "Glad to see you and the rest of the company is alive, {playername}, before you ask, Mancinellus did indeed pay his debt to me, I'll stop troubling the poor sap now.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Glad to see you and the rest of the company is alive, {playername}, before you ask, {s71} did indeed pay his debt to me, I'll stop troubling the poor sap now.",
 "olivarius_manci_glad", [
     (quest_set_slot, "qst_wlodowiecus_adventure_3", slot_quest_object_troop, 1),
 ]],
@@ -101410,7 +101612,8 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (neg|quest_slot_ge, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 10), # wlod 3 did not happened yet
     (quest_slot_ge, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 6),
     (quest_slot_eq, "qst_wlodowiecus_adventure_2", slot_quest_object_troop, 0),
-], "Salve, {playername}! Do you want to make a few extra denarii? I'll pay you 500 denarii if you go and kill Mancinellus.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "Salve, {playername}! Do you want to make a few extra denarii? I'll pay you 500 denarii if you go and kill {s71}.",
 "olivarius_wlod2_angry", [(quest_set_slot, "qst_wlodowiecus_adventure_2", slot_quest_object_troop, 1),]],
 
 [anyone|plyr, "olivarius_wlod2_angry", [
@@ -101426,7 +101629,7 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 ], "Ave! What brings you to me today?", "olivarius_normal_talk", []],
 
 [anyone|plyr, "olivarius_normal_talk", [], "Your face looks familiar...", "olivarius_normal_talk_2", []],
-[anyone, "olivarius_normal_talk_2", [], "I am the creator of the future of Rome. I saw how it was looted by Barbarians. "+
+[anyone, "olivarius_normal_talk_2", [], "I am known as Oliver on discord. I am the creator of the future of Rome. I saw how it was looted by Barbarians. "+
     "I saw its decline and downfall!^^By the way, I can also delay your whole area. Watch out!", "close_window", []],
 
 [anyone|plyr, "olivarius_normal_talk", [], "PILOS!", "olivarius_pilos", []],
@@ -101485,8 +101688,10 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "I must admit that I am enjoying this venture so far, but every Berber city we have encountered had little valuables for us to see, I am starting to have some doubts about this gold you speak of my friend.",
     "wlodowiecus_adventure_1_2_camp_talk1_5", [(call_script, "script_set_conversation_troop", "trp_hadrianus"),]],
 
-[anyone, "wlodowiecus_adventure_1_2_camp_talk1_5", [],
-    "Oh, Hadrianus! You are a Christian, aren't you folks supposed to believe in hope and all that nonsense? Be hopeful and believe in your good friend, I promise to lead you to riches untold!", "wlodowiecus_adventure_1_2_camp_talk1_6", []],
+[anyone, "wlodowiecus_adventure_1_2_camp_talk1_5", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
+],
+"Oh, {s69}! You are a Christian, aren't you folks supposed to believe in hope and all that nonsense? Be hopeful and believe in your good friend, I promise to lead you to riches untold!", "wlodowiecus_adventure_1_2_camp_talk1_6", []],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_adventure_1_2_camp_talk1_6", [],
     "I am not saying I don't believe you my friend, I just think we might not find as much gold as you think we will find.",
@@ -101509,9 +101714,11 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "You talk too much, Roman.",
     "wlodowiecus_adventure_1_2_camp_talk1_11", [(call_script, "script_set_conversation_troop", "trp_old_mercenary"),]],
 
-[anyone|plyr, "wlodowiecus_adventure_1_2_camp_talk1_11", [],
-    "You said back at Rome that you fought many times against the tribes beyond the Rhenus and I find that interesting, how was your time in the legion, Varus?",
-    "wlodowiecus_adventure_1_2_camp_talk1_12", []],
+[anyone|plyr, "wlodowiecus_adventure_1_2_camp_talk1_11", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
+],
+"You said back at Rome that you fought many times against the tribes beyond the Rhenus and I find that interesting, how was your time in the legion, {s58}?",
+"wlodowiecus_adventure_1_2_camp_talk1_12", []],
 
 [anyone|other(trp_varus), "wlodowiecus_adventure_1_2_camp_talk1_12", [],
     "It was awful, rain and mud everywhere and we had to fight with the barbarian Germans constantly, nowadays many of these tribes have been conquered by the stronger ones like the Frisii or the Marcomanni but back when I was in the legion I fought against the Chamavi constantly.",
@@ -101565,15 +101772,19 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 [trp_mancinellus, "start", [(quest_slot_eq, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 5),],
     "Ave!", "wlodowiecus_adventure_1_final", []],
 
-[anyone|other(trp_wlodowiecus), "wlodowiecus_adventure_1_final", [],
-    "Mancinellus!? I didn't expect to find you again, you useless bastard!",
-    "wlodowiecus_adventure_1_final_2",
-    [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
+[anyone|other(trp_wlodowiecus), "wlodowiecus_adventure_1_final", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"{s71}!? I didn't expect to find you again, you useless bastard!",
+"wlodowiecus_adventure_1_final_2",
+[(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
-[anyone, "wlodowiecus_adventure_1_final_2", [],
-    "Greetings! What a warm welcome! Haha, it was taking me a while to find you Wlodowiecus!",
-    "wlodowiecus_adventure_1_final_3",
-    []],
+[anyone, "wlodowiecus_adventure_1_final_2", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"Greetings! What a warm welcome! Haha, it was taking me a while to find you {s70}!",
+"wlodowiecus_adventure_1_final_3",
+[]],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_adventure_1_final_3", [],
     "All of this is your fault! Because of you, we were imprisoned and nearly thrown into a quarry as slaves! However, I do have a more pressing question... How you survived? And how did you managed to find us?",
@@ -101630,13 +101841,18 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Yes, I am {playername}.", "wlodowiecus_adventure_1_final_14",
     []],
 
-[anyone, "wlodowiecus_adventure_1_final_14", [],
-    "A pleasure to meet you my friend! I am Mancinellus. My father was a Roman centurio and my mother a Celtiberian peasant woman. I served as vigilia in the garrison of Augusta until I retired. When I heard that Wlodowiecus was recruiting for an expedition in the East I decided to join it... and good thing I did! Hah!", "wlodowiecus_adventure_1_final_15",
-    []],
+[anyone, "wlodowiecus_adventure_1_final_14", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"A pleasure to meet you my friend! I am {s71}. My father was a Roman centurio and my mother a Celtiberian peasant woman. I served as vigilia in the garrison of Augusta until I retired. When I heard that {s70} was recruiting for an expedition in the East I decided to join it... and good thing I did! Hah!", "wlodowiecus_adventure_1_final_15",
+[]],
 
-[anyone|other(trp_wlodowiecus), "wlodowiecus_adventure_1_final_15", [],
-    "If I had known the troubles you would cause I would have punched you in the face the day you approached me; but I must admit now you are saving our lives. Will you travel with us back to Rome, Mancinellus?", "wlodowiecus_adventure_1_final_16",
-    [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
+[anyone|other(trp_wlodowiecus), "wlodowiecus_adventure_1_final_15", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"If I had known the troubles you would cause I would have punched you in the face the day you approached me; but I must admit now you are saving our lives. Will you travel with us back to Rome, {s71}?", "wlodowiecus_adventure_1_final_16",
+[(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
 [anyone, "wlodowiecus_adventure_1_final_16", [],
     "Of course I will! The land East of the river Indus is terrible! Their gods must be the cruellest if you aren't even allowed to slaughter a cow! How can they live without beef!?", "wlodowiecus_adventure_1_final_17",
@@ -101650,13 +101866,17 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Are you a Greek? I wondered why you are wearing a linothorax. They are rarely used these days.", "wlodowiecus_adventure_1_final_19",
     []],
 
-[anyone|other(trp_hadrianus), "wlodowiecus_adventure_1_final_19", [],
-    "Oh, I am not a Greek, but I love everything which comes from Greece! I am actually a Lugian by birth. The Lugians are Germanic people living in the East of Germania Magna. When I was a child, a Greek merchant visited our village. He was the first Greek who ever visited the Lugian lands. I was just a ten-year-old boy and was fascinated by his culture and, against better judgment, decided to hide myself on his carriage. It wasn't a smart idea, but I had luck: He discovered me and decided to adopt me. He taught me Greek and I taught him my language. We traveled together through the Roman Empire: From the North to the South and from the West to the East. When I grew older I decided to leave his service and bought myself a small shop in Rome, dedicated mainly to Greek culture. Then I heard about Wlodowiecus expedition and I thought it would be a good opportunity to learn more about the Greeks living far in the East.", "wlodowiecus_adventure_1_final_20",
-    [(call_script, "script_set_conversation_troop", "trp_hadrianus"),]],
+[anyone|other(trp_hadrianus), "wlodowiecus_adventure_1_final_19", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"Oh, I am not a Greek, but I love everything which comes from Greece! I am actually a Lugian by birth. The Lugians are Germanic people living in the East of Germania Magna. When I was a child, a Greek merchant visited our village. He was the first Greek who ever visited the Lugian lands. I was just a ten-year-old boy and was fascinated by his culture and, against better judgment, decided to hide myself on his carriage. It wasn't a smart idea, but I had luck: He discovered me and decided to adopt me. He taught me Greek and I taught him my language. We traveled together through the Roman Empire: From the North to the South and from the West to the East. When I grew older I decided to leave his service and bought myself a small shop in Rome, dedicated mainly to Greek culture. Then I heard about {s70} expedition and I thought it would be a good opportunity to learn more about the Greeks living far in the East.", "wlodowiecus_adventure_1_final_20",
+[(call_script, "script_set_conversation_troop", "trp_hadrianus"),]],
 
-[anyone|plyr, "wlodowiecus_adventure_1_final_20", [],
-    "Fascinating, I think I never met a Hellenophil Lugian! Quite the company you got here Wlodowiecus! However, I think it's time to leave this stinky cave.", "wlodowiecus_adventure_1_final_21",
-    []],
+[anyone|plyr, "wlodowiecus_adventure_1_final_20", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"Fascinating, I think I never met a Hellenophil Lugian! Quite the company you got here {s70}! However, I think it's time to leave this stinky cave.", "wlodowiecus_adventure_1_final_21",
+[]],
 
 [anyone, "wlodowiecus_adventure_1_final_21", [],
     "Agreed, you three need a bath and some food! Follow me.", "close_window",
@@ -101676,27 +101896,42 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 [anyone|plyr, "wlodowiecus_talk", [], "Yes, I can. Who are you?",
     "wlodowiecus_talk_2", []],
 
-[anyone, "wlodowiecus_talk_2", [], "I am Wlodowiecus.",
-    "wlodowiecus_talk_3", []],
+[anyone, "wlodowiecus_talk_2", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "I am {s70}.",
+"wlodowiecus_talk_3", []],
 
-[anyone|plyr, "wlodowiecus_talk_3", [], "Wlodowiecus? Olivarius has sent me to look for you. What happened? Why are you behind bars?",
-    "wlodowiecus_talk_4", []],
+[anyone|plyr, "wlodowiecus_talk_3", [
+    (str_store_troop_name, s68, "trp_olivarius"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "{s70}? {s68} has sent me to look for you. What happened? Why are you behind bars?",
+"wlodowiecus_talk_4", []],
 
-[anyone, "wlodowiecus_talk_4", [], "A lot of shit happened! When we arrived at the town, Mancinellus, one of my companions, killed a cow! I told him the people here believe cows are holy and one shouldn't kill them but then they quickly imprisoned us for killing a holy animal. We were then brought to their queen, Karishma, and Mancinellus threw himself to her feet, saying some nonsense that he never seen someone more beautiful than her and continued to shower her with compliments and kissed her feet. He said he would worship her from now on, because she is a goddess. Karishma ordered her men to bring him to a special prison and I don't know what happened to him. She then said that we will be sent to work in a quarry as slaves. Quite ironic, because it is the exact same quarry where the marble I was searching is mined.",
-    "wlodowiecus_talk_5", []],
+[anyone, "wlodowiecus_talk_4", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "A lot of shit happened! When we arrived at the town, {s71}, one of my companions, killed a cow! I told him the people here believe cows are holy and one shouldn't kill them but then they quickly imprisoned us for killing a holy animal. We were then brought to their queen, Karishma, and {s71} threw himself to her feet, saying some nonsense that he never seen someone more beautiful than her and continued to shower her with compliments and kissed her feet. He said he would worship her from now on, because she is a goddess. Karishma ordered her men to bring him to a special prison and I don't know what happened to him. She then said that we will be sent to work in a quarry as slaves. Quite ironic, because it is the exact same quarry where the marble I was searching is mined.",
+"wlodowiecus_talk_5", []],
 
-[anyone|other(trp_hadrianus), "wlodowiecus_talk_5", [], "I expected this much to happen to be honest. By the way, I am Hadrianus. I joined Wlodowiecus' company because it sounded like a nice adventure... but I should have stayed home in Rome.",
-    "wlodowiecus_talk_6", [(call_script, "script_set_conversation_troop", "trp_hadrianus"),]],
+[anyone|other(trp_hadrianus), "wlodowiecus_talk_5", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+], "I expected this much to happen to be honest. By the way, I am {s69}. I joined {s70}' company because it sounded like a nice adventure... but I should have stayed home in Rome.",
+"wlodowiecus_talk_6", [(call_script, "script_set_conversation_troop", "trp_hadrianus"),]],
 
-[anyone|plyr, "wlodowiecus_talk_6", [], "When I arrived at the city, I was informed that their queen took a white western man as a lover. I originally thought it was you, but now I believe it must be this Mancinellus person you speak of.",
-    "wlodowiecus_talk_7", []],
+[anyone|plyr, "wlodowiecus_talk_6", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "When I arrived at the city, I was informed that their queen took a white western man as a lover. I originally thought it was you, but now I believe it must be this {s71} person you speak of.",
+"wlodowiecus_talk_7", []],
 
-[anyone, "wlodowiecus_talk_7", [], "Mancinellus, Karishma's lover? Hmm... that could be possible. Have you tried to ask for an audience with her?", "wlodowiecus_talk_8",
-    [
-        (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@You have found Wlodowiecus. He, together with his companions, has been imprisoned by Karishma.", 0),
-        (display_message, "str_quest_updated", message_alert),
-        (play_sound, "snd_quest_concluded"),
-    ]],
+[anyone, "wlodowiecus_talk_7", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "{s71}, Karishma's lover? Hmm... that could be possible. Have you tried to ask for an audience with her?", "wlodowiecus_talk_8",
+[
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@You have found {s70}. He, together with his companions, has been imprisoned by Karishma.", 0),
+    (display_message, "str_quest_updated", message_alert),
+    (play_sound, "snd_quest_concluded"),
+]],
 [anyone|plyr, "wlodowiecus_talk_8",
     [(quest_slot_eq, "qst_wlodowiecus_adventure_1", slot_quest_convince_value, 1),], "I have, but the guards don't allow me to talk with her.",
     "wlodowiecus_talk_9", []],
@@ -101748,9 +101983,14 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
         (quest_slot_eq, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 1),],
     "Salve {playername}! It's so good to see you my friend!", "wlodowiecus_2_intro_1", []],
 
-[anyone|other(trp_mancinellus)|plyr, "wlodowiecus_2_intro_1", [],
-    "Salve, my friends!^^-- You recognize some of the people sitting around the table. The Germanic warrior Wlodowiecus, the Hellenized Lugian Hadrianus and the famous sculptor Oliverius. You don't recognize the two other strangers sitting near Mancinellus. --",
-    "wlodowiecus_2_intro_2", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus)|plyr, "wlodowiecus_2_intro_1", [
+    (str_store_troop_name, s68, "trp_olivarius"),
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"Salve, my friends!^^-- You recognize some of the people sitting around the table. The Germanic warrior {s70}, the Hellenized Lugian {s69} and the famous sculptor {s68}. You don't recognize the two other strangers sitting near {s71}. --",
+"wlodowiecus_2_intro_2", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_2", [],
     "I agree, it's good to see you again after that sordid business in India.",
@@ -101760,13 +102000,17 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Oh please, my dear friend! It wasn't that bad!",
     "wlodowiecus_2_intro_4", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
-[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_4", [],
-    "What? It wasn't that bad?! Me and Hadrianus were almost enslaved and sent to a quarry by that crazy bitch you were courting, you horny bastard! While we were getting cooked under the sun, you were making love with that woman and it was all because of you for killing that cow!",
-    "wlodowiecus_2_intro_5", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
+[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_4", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
+],
+"What? It wasn't that bad?! Me and {s69} were almost enslaved and sent to a quarry by that crazy bitch you were courting, you horny bastard! While we were getting cooked under the sun, you were making love with that woman and it was all because of you for killing that cow!",
+"wlodowiecus_2_intro_5", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
-[anyone|other(trp_hadrianus), "wlodowiecus_2_intro_5", [],
-    "I have to agree, but then again, we survived all thanks to our friend here. And to give Mancinellus the benefit of the doubt, he did manage to find a friend on the Emperor of Kushan.",
-    "wlodowiecus_2_intro_6", [(call_script, "script_set_conversation_troop", "trp_hadrianus"),]],
+[anyone|other(trp_hadrianus), "wlodowiecus_2_intro_5", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"I have to agree, but then again, we survived all thanks to our friend here. And to give {s71} the benefit of the doubt, he did manage to find a friend on the Emperor of Kushan.",
+"wlodowiecus_2_intro_6", [(call_script, "script_set_conversation_troop", "trp_hadrianus"),]],
 
 [anyone|other(trp_olivarius), "wlodowiecus_2_intro_6", [],
     "Wait... what?",
@@ -101776,13 +102020,17 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Did nobody tell him?",
     "wlodowiecus_2_intro_8", [(call_script, "script_set_conversation_troop", "trp_olivarius"),]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_8", [],
-    "Don't worry about that Oliverius my friend! And please, you guys survived and I helped you get a foothold on the spice trade! And that's why you are all here... we did great in India! As horrible as that place can be, we lived through a great adventure and we earned quite a lot of money doing so!",
-    "wlodowiecus_2_intro_9", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_8", [
+    (str_store_troop_name, s68, "trp_olivarius"),
+],
+"Don't worry about that {s68} my friend! And please, you guys survived and I helped you get a foothold on the spice trade! And that's why you are all here... we did great in India! As horrible as that place can be, we lived through a great adventure and we earned quite a lot of money doing so!",
+"wlodowiecus_2_intro_9", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
-[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_9", [],
-    "I'll give you that much Mancinellus, you might be a horny bastard but that extra income from the spice trade has helped me quite a lot. Still, I don't want to go to India any time soon after fighting my way through a city full of rightfully angry warriors.",
-    "wlodowiecus_2_intro_10", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
+[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_9", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"I'll give you that much {s71}, you might be a horny bastard but that extra income from the spice trade has helped me quite a lot. Still, I don't want to go to India any time soon after fighting my way through a city full of rightfully angry warriors.",
+"wlodowiecus_2_intro_10", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
 [anyone|other(trp_hadrianus), "wlodowiecus_2_intro_10", [],
     "I agree, I am not interested in going there for some time, even the prospects of learning more about the Hellenic colonies is not as tempting as it once was before.",
@@ -101843,21 +102091,30 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "While I could use more money, I don't want to be thrown into a beast's maw or get executed by a group of angry soldiers just because you decided to seduce the daughter of an African king.",
     "wlodowiecus_2_intro_24", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
-[anyone|other(trp_olivarius), "wlodowiecus_2_intro_24", [],
-    "And let me guess, you brought me here because you want someone to invest in your little expedition, right? Forget about it, Mancinellus, while you were successful in bringing me what I asked before, I am not interested in investing in another expedition for a while.",
-    "wlodowiecus_2_intro_25", [(call_script, "script_set_conversation_troop", "trp_olivarius"),]],
+[anyone|other(trp_olivarius), "wlodowiecus_2_intro_24", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"And let me guess, you brought me here because you want someone to invest in your little expedition, right? Forget about it, {s71}, while you were successful in bringing me what I asked before, I am not interested in investing in another expedition for a while.",
+"wlodowiecus_2_intro_25", [(call_script, "script_set_conversation_troop", "trp_olivarius"),]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_25", [],
-    "Please, my friends! Reconsider for just a moment... Wlodowiecus, your leadership is what brought us together months ago and it was your leadership that saved Hadrian and {playername} in the Indian wilderness. I could gather a team of my own but it wouldn't be the same because I am not a leader like you!",
-    "wlodowiecus_2_intro_26", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_25", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"Please, my friends! Reconsider for just a moment... {s70}, your leadership is what brought us together months ago and it was your leadership that saved {s69} and {playername} in the Indian wilderness. I could gather a team of my own but it wouldn't be the same because I am not a leader like you!",
+"wlodowiecus_2_intro_26", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_26", [],
-    "Hadrianus, you might be an strange man but your calm behavior and bravery in combat is admirable, you are also quite knowledgeable and smart, I believe the team should have someone like you... no, it NEEDS someone like you!",
-    "wlodowiecus_2_intro_27", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_26", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
+],
+"{s69}, you might be an strange man but your calm behavior and bravery in combat is admirable, you are also quite knowledgeable and smart, I believe the team should have someone like you... no, it NEEDS someone like you!",
+"wlodowiecus_2_intro_27", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_27", [],
-    "Oliverius, think of the possibilities! You created two beautiful statues of the god Mithras; you are the talk of all of Rome, not just that little cult! Think of this for a moment, grand sculptures adorned with golden amulets and jewels, statues fit for a Caesar! This investment would only lead you more riches!",
-    "wlodowiecus_2_intro_28", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_27", [
+    (str_store_troop_name, s68, "trp_olivarius"),
+],
+"{s68}, think of the possibilities! You created two beautiful statues of the god Mithras; you are the talk of all of Rome, not just that little cult! Think of this for a moment, grand sculptures adorned with golden amulets and jewels, statues fit for a Caesar! This investment would only lead you more riches!",
+"wlodowiecus_2_intro_28", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
 [anyone|other(trp_mancinellus), "wlodowiecus_2_intro_28", [],
     "And you, {playername}! It was all thanks to you that my friends here didn't starve in a quarry before I could get to them. You fought alongside them against the Indians. You are a brave person and I feel it would only be right to invite you in this adventure!",
@@ -101872,9 +102129,11 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Exactly! Think of all the goods we could trade, but most importantly, think of the gold!",
     "wlodowiecus_2_intro_31", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
-[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_31", [],
-    "Hmph, fine! Count me in Mancinellus, but you better behave out there.  I don't want to run out of every city in Africa because you couldn't control your lascivious impulses. I got to admit, I was starting to get a bit bored of sitting here in Rome.",
-    "wlodowiecus_2_intro_32", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
+[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_31", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"Hmph, fine! Count me in {s71}, but you better behave out there.  I don't want to run out of every city in Africa because you couldn't control your lascivious impulses. I got to admit, I was starting to get a bit bored of sitting here in Rome.",
+"wlodowiecus_2_intro_32", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
 [anyone|other(trp_olivarius), "wlodowiecus_2_intro_32", [],
     "Ach, fine! I'll fund this expedition... but you better bring me a lot of gold!",
@@ -101884,17 +102143,24 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Well... I guess I can come too. The idea of exploring new locales and meeting new people is always interesting to me. I wonder if any of these cities ever interacted with the Greeks at some point.",
     "wlodowiecus_2_intro_34", [(call_script, "script_set_conversation_troop", "trp_hadrianus"),]],
 
-[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_34", [],
-    "By the way... ^^--Wlodowiecus points at the two strangers on the table who haven't said a thing yet, just passively observing as everyone talked.--^^ ...you should introduce your friends to us, Mancinellus!",
-    "wlodowiecus_2_intro_35", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
+[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_34", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"By the way... ^^--{s70} points at the two strangers on the table who haven't said a thing yet, just passively observing as everyone talked.--^^ ...you should introduce your friends to us, {s71}!",
+"wlodowiecus_2_intro_35", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
-[anyone|other(trp_varus), "wlodowiecus_2_intro_35", [],
-    "It's an honor to speak with everyone, sorry for the silence! I didn't want to interrupt your conversation... I am Varus, ex-legionnaire and veteran. I fought against the Germanic hordes plenty of times!",
-    "wlodowiecus_2_intro_36", [(call_script, "script_set_conversation_troop", "trp_varus"),]],
+[anyone|other(trp_varus), "wlodowiecus_2_intro_35", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
+],
+"It's an honor to speak with everyone, sorry for the silence! I didn't want to interrupt your conversation... I am {s58}, ex-legionnaire and veteran. I fought against the Germanic hordes plenty of times!",
+"wlodowiecus_2_intro_36", [(call_script, "script_set_conversation_troop", "trp_varus"),]],
 
-[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_36", [],
-    "Varus? Heh, that's a cursed name.",
-    "wlodowiecus_2_intro_37", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
+[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_36", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
+],
+"{s58}? Heh, that's a cursed name.",
+"wlodowiecus_2_intro_37", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
 [anyone|other(trp_varus), "wlodowiecus_2_intro_37", [],
     "I b-beg your pardon?",
@@ -101906,12 +102172,14 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
         (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
         (call_script, "script_change_player_relation_with_troop", "trp_varus", -25),
     ]],
-[anyone|plyr, "wlodowiecus_2_intro_38_1", [],
-    "Be nice Wlodowiecus. It's a good name.",
-    "wlodowiecus_2_intro_38", [
-        (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
-        (call_script, "script_change_player_relation_with_troop", "trp_varus", 100),
-    ]],
+[anyone|plyr, "wlodowiecus_2_intro_38_1", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"Be nice {s70}. It's a good name.",
+"wlodowiecus_2_intro_38", [
+    (call_script, "script_set_conversation_troop", "trp_wlodowiecus"),
+    (call_script, "script_change_player_relation_with_troop", "trp_varus", 100),
+]],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_38", [],
     "What about you, old man? You dress like a Briton.",
@@ -101924,29 +102192,37 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
         (call_script, "script_change_player_relation_with_troop", "trp_old_mercenary", 100),
     ]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_40", [],
-    "I met Varus when we were being chased by a group of debt collectors and their hired Thracians; luckily my wife scared them off. We started talking about our time in the army after that. I then met the old man at the tavern, we swapped stories about our adventures and he liked our little escapade in India.",
-    "wlodowiecus_2_intro_41", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_40", [
+    (str_store_troop_name_plural, s58, "trp_varus"),
+],
+"I met {s58} when we were being chased by a group of debt collectors and their hired Thracians; luckily my wife scared them off. We started talking about our time in the army after that. I then met the old man at the tavern, we swapped stories about our adventures and he liked our little escapade in India.",
+"wlodowiecus_2_intro_41", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
 [anyone|other(trp_old_mercenary), "wlodowiecus_2_intro_41", [],
     "Quite the story, I heard many good things of your prowess, {playername}.",
     "wlodowiecus_2_intro_42", [(call_script, "script_set_conversation_troop", "trp_old_mercenary"),]],
 
-[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_42", [],
-    "Sorry to interrupt but let's start talking of the plan at hand... you do have a plan, right Mancinellus?",
-    "wlodowiecus_2_intro_43", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
+[anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_42", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"Sorry to interrupt but let's start talking of the plan at hand... you do have a plan, right {s71}?",
+"wlodowiecus_2_intro_43", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_43", [],
-    "Oh, Wlodowiecus! I am no leader; I was hoping you would help me make the plan!",
-    "wlodowiecus_2_intro_44", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_43", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"Oh, {s70}! I am no leader; I was hoping you would help me make the plan!",
+"wlodowiecus_2_intro_44", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
 [anyone|other(trp_wlodowiecus), "wlodowiecus_2_intro_44", [],
     "Ach, for Wodan's sake!",
     "wlodowiecus_2_intro_45", [(call_script, "script_set_conversation_troop", "trp_wlodowiecus"),]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_45", [],
-    "Ah, fret not my friend! I do have a basic idea of what to do. We just need some wealth provided by our good friend Oliverius to pay my Garamantian friends, who will then guide us from Leptis Magna through the desert.",
-    "wlodowiecus_2_intro_46", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_45", [
+    (str_store_troop_name, s68, "trp_olivarius"),
+],
+"Ah, fret not my friend! I do have a basic idea of what to do. We just need some wealth provided by our good friend {s68} to pay my Garamantian friends, who will then guide us from Leptis Magna through the desert.",
+"wlodowiecus_2_intro_46", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
 [anyone|other(trp_olivarius), "wlodowiecus_2_intro_46", [],
     "This better be worth it. Otherwise I'll succeed in what your Indian ex-wife failed to do and hire a proper assassin!",
@@ -101956,33 +102232,43 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Oh, he'll have to get past my wife first and she's quite the warrioress that one!",
     "wlodowiecus_2_intro_48", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
-[anyone|other(trp_mancinellus)|plyr, "wlodowiecus_2_intro_48", [],
-    "What about me, Mancinellus?",
-    "wlodowiecus_2_intro_49", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus)|plyr, "wlodowiecus_2_intro_48", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"What about me, {s71}?",
+"wlodowiecus_2_intro_49", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_49", [],
-    "I'll have a longer talk in private with Wlodowiecus and Oliverus to organize ourselves, in the meantime, {playername}, you should go to Leptis Magna and we can meet in the tavern. Bring your best equipment my friend! Even with the help of the Garamantians, there'll be many risks out there in the desert.",
-    "wlodowiecus_2_intro_50", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_49", [
+    (str_store_troop_name, s68, "trp_olivarius"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"I'll have a longer talk in private with {s70} and {s68} to organize ourselves, in the meantime, {playername}, you should go to Leptis Magna and we can meet in the tavern. Bring your best equipment my friend! Even with the help of the Garamantians, there'll be many risks out there in the desert.",
+"wlodowiecus_2_intro_50", [(call_script, "script_set_conversation_troop", "trp_mancinellus"),]],
 
-[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_50", [],
-    "--After a few parting words with the rest of the team, you leave Mancinellus's home. It seems like the company of Wlodowiecus has a new adventure.--",
-    "close_window",
-    [
-        (call_script, "script_set_conversation_troop", "trp_mancinellus"),
-        (display_message, "str_quest_updated", message_alert),
-        (str_store_party_name_link, s33, "p_town_29"),
-        (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_2", 2, "@Meet Mancinellus in the tavern of {s33}.", 0),
-        (quest_set_slot, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 2),
-        (jump_to_menu, "mnu_town"),
-        (finish_mission),
-    ]],
+[anyone|other(trp_mancinellus), "wlodowiecus_2_intro_50", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"--After a few parting words with the rest of the team, you leave {s71}'s home. It seems like the company of {s70} has a new adventure.--",
+"close_window",
+[
+    (call_script, "script_set_conversation_troop", "trp_mancinellus"),
+    (display_message, "str_quest_updated", message_alert),
+    (str_store_party_name_link, s33, "p_town_29"),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+    (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_2", 2, "@Meet {s71} in the tavern of {s33}.", 0),
+    (quest_set_slot, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 2),
+    (jump_to_menu, "mnu_town"),
+    (finish_mission),
+]],
 
 [trp_wlodowiecus, "start", [
     (neg|check_quest_active, "qst_wlodowiecus_adventure_4"),
     (quest_slot_ge, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 13),
     (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_importance, 0),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ], "{playername}! Great to see you. It's such a shit! I invested most of my money into Phamenus business and also into Lei Li's business. But, you heard what's going on in Seres?"
-+" This Mancinellus told this fucker Temur how to build siege engines. He used this knowledge, united the Xiongnu once more and attacked Seres."
++" This {s71} told this fucker Temur how to build siege engines. He used this knowledge, united the Xiongnu once more and attacked Seres."
 +" And what's the outcome? Our first caravan got looted by the Xiongnu and all the invested money gone...",
 "wlodowiecus_talk_wlod4_recap", [
     (quest_set_slot, "qst_wlodowiecus_adventure_4", slot_quest_importance, 1),
@@ -101990,27 +102276,36 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 [anyone|plyr, "wlodowiecus_talk_wlod4_recap", [],
     "Terrible! I didn't invest anything but hoped to get the promised share... but I guess....",
     "wlodowiecus_talk_wlod4_recap_2", []],
-[anyone, "wlodowiecus_talk_wlod4_recap_2", [],
-    "There wont be any, unfortunately. It looked like everything is fine this time, but the gods seem to hate us and fucked us really hard."
-    +" I am just surprised that it's not Mancinellus fault. That we got into the hands of Temur was bad luck. Mancinellus then did everything in his power to save us.",
-    "wlodowiecus_talk_wlod4_recap_4", []],
-[anyone|plyr, "wlodowiecus_talk_wlod4_recap_4", [],
-    "I am very surprised by Mancinellus. I didn't thought he was smart enough to build siege engines.",
-    "wlodowiecus_talk_wlod4_recap_5", []],
-[anyone|plyr, "wlodowiecus_talk_wlod4_recap_4", [],
-    "One should never underestimate Mancinellus.",
-    "wlodowiecus_talk_wlod4_recap_5", []],
-[anyone, "wlodowiecus_talk_wlod4_recap_5", [],
-    "True. Maybe another adventure will help us out of our financial misere... or maybe I should find a wife and start growing crops. Hahaha."
-    +" Greet Mancinellus from me if you should see him.",
-    "close_window", []],
+[anyone, "wlodowiecus_talk_wlod4_recap_2", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"There wont be any, unfortunately. It looked like everything is fine this time, but the gods seem to hate us and fucked us really hard."
++" I am just surprised that it's not {s71} fault. That we got into the hands of Temur was bad luck. {s71} then did everything in his power to save us.",
+"wlodowiecus_talk_wlod4_recap_4", []],
+[anyone|plyr, "wlodowiecus_talk_wlod4_recap_4", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"I am very surprised by {s71}. I didn't thought he was smart enough to build siege engines.",
+"wlodowiecus_talk_wlod4_recap_5", []],
+[anyone|plyr, "wlodowiecus_talk_wlod4_recap_4", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"One should never underestimate {s71}.",
+"wlodowiecus_talk_wlod4_recap_5", []],
+[anyone, "wlodowiecus_talk_wlod4_recap_5", [
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+],
+"True. Maybe another adventure will help us out of our financial misere... or maybe I should find a wife and start growing crops. Hahaha."
++" Greet {s71} from me if you should see him.",
+"close_window", []],
 
 
 [trp_wlodowiecus, "start", [
     (neg|check_quest_active, "qst_wlodowiecus_adventure_3"),
     (quest_slot_ge, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 10),
     (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_importance, 0),
-], "Mancinellus is such a dumb cunt, but man, all the trouble he's gotten us into has made me richer!",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "{s71} is such a dumb cunt, but man, all the trouble he's gotten us into has made me richer!",
 "wlodowiecus_generic_talk", [
     (quest_set_slot, "qst_wlodowiecus_adventure_3", slot_quest_importance, 1),
 ]],
@@ -102019,8 +102314,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (quest_slot_ge, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 6),
     (quest_slot_ge, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 6),
     (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_importance, 0),
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
 ],
-"I must admit, I pity Mancinellus, that poor man has been rather unlucky lately.",
+"I must admit, I pity {s71}, that poor man has been rather unlucky lately.",
 "wlodowiecus_generic_talk", [
     (quest_set_slot, "qst_wlodowiecus_adventure_3", slot_quest_importance, 1),
 ]],
@@ -102037,9 +102333,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "wlodowiecus_generic_talk_ask", []],
 
 [trp_wlodowiecus, "wlodowiecus_generic_talk_ask", [(quest_slot_ge, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 6),],
-    "You know me by now! And you must know that I am fighting against the evil hordes of Hollywood too!", "close_window", []],
+    "I am Wlodowiec. You know me by now! And you must know that I am fighting against the evil hordes of Hollywood too!", "close_window", []],
 [trp_wlodowiecus, "wlodowiecus_generic_talk_ask", [],
-    "I am a great scholar and holy warrior who fights the evil hords of Hollywood!", "close_window", []],
+    "I am Wlodowiec. I am a great scholar and holy warrior who fights the evil hords of Hollywood!", "close_window", []],
 
 [anyone|plyr, "wlodowiecus_generic_talk", [],
     "Ave atque Vale!", "close_window", []],
@@ -102056,15 +102352,18 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (quest_set_slot, "qst_wlodowiecus_adventure_4", slot_quest_convince_value, 1),
 ]],
 
-[anyone, "mancinellus_wlod_4_final_talk", [],
-    "You may already know that Temur has reunited the Xiongnu and is now waging war against the Seres, and, well,"
-    +" we're partly to blame for that. The others are aware, but in case they haven't told you, I'll admit it myself:"
-    +" When we were imprisoned, I shared not just our stories with Temur, but also the secrets of siege engines."
-    +" Now he's using that knowledge in his war against the Seres."
-    +" And now it's ruining our trade with the Seres! We had a large caravan en route, organized by Phamenus."
-    +" I was involved, along with Hadrianus and Wlodowiecus-though we only had small shares. The bulk of the investment"
-    +" came from The Libyan and Lei Li. And the damn Xiongnu raided it. Only one survivor made it back, informing us about the horror of Temur.",
-    "mancinellus_wlod_4_final_talk_1", []],
+[anyone, "mancinellus_wlod_4_final_talk", [
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"You may already know that Temur has reunited the Xiongnu and is now waging war against the Seres, and, well,"
++" we're partly to blame for that. The others are aware, but in case they haven't told you, I'll admit it myself:"
++" When we were imprisoned, I shared not just our stories with Temur, but also the secrets of siege engines."
++" Now he's using that knowledge in his war against the Seres."
++" And now it's ruining our trade with the Seres! We had a large caravan en route, organized by Phamenus."
++" I was involved, along with {s69} and {s70}-though we only had small shares. The bulk of the investment"
++" came from The Libyan and Lei Li. And the damn Xiongnu raided it. Only one survivor made it back, informing us about the horror of Temur.",
+"mancinellus_wlod_4_final_talk_1", []],
 
 [anyone|plyr, "mancinellus_wlod_4_final_talk_1", [],
     "That's terrible! But why are we responsible for the war? I am sure Temur would have attacked sooner or later!",
@@ -102079,9 +102378,11 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "No problem. The others aren't mad at all-if anything, we're grateful. You literally saved our skins back there. Temur would've likely had us skinned alive if it wasn't for you.",
     "mancinellus_wlod_4_final_talk_4", []],
 
-[anyone, "mancinellus_wlod_4_final_talk_4", [],
-    "Oh gods! I will be praying a lot now... and need to find other sources of income. Wlodowiecus is talking about planting crops... maybe I join him with my wife and we move out of Roma and move to a Colonia or so.",
-    "mancinellus_wlod_4_final_talk_5", []],
+[anyone, "mancinellus_wlod_4_final_talk_4", [
+    (str_store_troop_name, s70, "trp_wlodowiecus"),
+],
+"Oh gods! I will be praying a lot now... and need to find other sources of income. {s70} is talking about planting crops... maybe I join him with my wife and we move out of Roma and move to a Colonia or so.",
+"mancinellus_wlod_4_final_talk_5", []],
 
 [anyone|plyr, "mancinellus_wlod_4_final_talk_5", [],
     "Sooner or later, things will be better again. I am sure!",
@@ -102107,7 +102408,8 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (quest_slot_eq, "qst_wlodowiecus_adventure_2", slot_quest_convince_value, 0),
     (quest_slot_ge, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 6),
     (quest_slot_ge, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 6),
-], "A-ah! Hello my friend... Oh, by the love of Jupiter, please my friend could you help me again? Oliverius wasn't joking, he actually sent two men to my house and tried to get every single coin I own, luckily for me, Furaha killed one and scared the other but now he wants me to pay for those thugs' expenses too! Could you please donate me 10,000 denarii, please?",
+    (str_store_troop_name, s68, "trp_olivarius"),
+], "A-ah! Hello my friend... Oh, by the love of Jupiter, please my friend could you help me again? {s68} wasn't joking, he actually sent two men to my house and tried to get every single coin I own, luckily for me, Furaha killed one and scared the other but now he wants me to pay for those thugs' expenses too! Could you please donate me 10,000 denarii, please?",
 "mancinellus_wlod_2_final_talk", [
     (quest_set_slot, "qst_wlodowiecus_adventure_2", slot_quest_convince_value, 1),
 ]],
@@ -102400,8 +102702,10 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "Anything else?", "yaaba_talk", []],
 [anyone|plyr, "yaaba_talk", [],
     "How's business in Roma?", "yaaba_talk_buisness", []],
-[anyone, "yaaba_talk_buisness", [], "So and so, not many people here are interested in African rice, sadly. But I managed to get a few dedicated costumers that interested in the many cultures around the Oya. Oliverius even bought me a few clay statues to study them. Interesting man that one... wonder if he's married...",
-    "yaaba_pretalk", []],
+[anyone, "yaaba_talk_buisness", [
+    (str_store_troop_name, s68, "trp_olivarius"),
+], "So and so, not many people here are interested in African rice, sadly. But I managed to get a few dedicated costumers that interested in the many cultures around the Oya. {s68} even bought me a few clay statues to study them. Interesting man that one... wonder if he's married...",
+"yaaba_pretalk", []],
 [anyone|plyr, "yaaba_talk", [],
     "Show me your goods.", "yaaba_talk_goods", []],
 [anyone, "yaaba_talk_goods", [], "I got clothing, armor, weapons and food from nearly every corner of Africa!",
@@ -102428,7 +102732,8 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (str_store_party_name, s22, "p_village_222"),
     (quest_set_slot, "qst_hadrian_letter", slot_quest_current_state, 1),
     (setup_quest_text, "qst_hadrian_letter"),
-    (str_store_string, s2, "@Hadrianus asked you to travel to {s23} and find more out about his family."),
+    (str_store_troop_name, s69, "trp_hadrianus"),
+    (str_store_string, s2, "@{s69} asked you to travel to {s23} and find more out about his family."),
     (call_script, "script_start_quest", "qst_hadrian_letter", "trp_hadrianus"),
 ]],
 
@@ -102447,8 +102752,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (neg|check_quest_active, "qst_wlodowiecus_adventure_3"),
     (quest_slot_ge, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 10),
     (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_target_item, 0),
+    (str_store_troop_name, s68, "trp_olivarius"),
 ],
-"Glad to see you my friend, our adventures are proving quite useful, but I must admit, being back in my shop is always good. I'm now selling Hellenic statues made by Oliverus too.",
+"Glad to see you my friend, our adventures are proving quite useful, but I must admit, being back in my shop is always good. I'm now selling Hellenic statues made by {s68} too.",
 "hadrian_talk", [
     (quest_set_slot, "qst_wlodowiecus_adventure_3", slot_quest_target_item, 1),
 ]],
@@ -102458,22 +102764,26 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 [anyone|plyr, "hadrian_wlod_4_recap", [
 ], "That a all terrible news!", "hadrian_wlod_4_recap_2", []],
 [anyone, "hadrian_wlod_4_recap_2", [
-], "You remember how Mancinellus saved us? He spend nights with Temur while we were sitting in the cage."
-+" Mancinellus never told us what they really talked. I thought they would have talked about our adventures and so on. They indeed did."
-+" But Temur demanded more from Mancinellus to set us free. He demanded information about machines to destroy walls."
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "You remember how {s71} saved us? He spend nights with Temur while we were sitting in the cage."
++" {s71} never told us what they really talked. I thought they would have talked about our adventures and so on. They indeed did."
++" But Temur demanded more from {s71} to set us free. He demanded information about machines to destroy walls."
 +" Temur spend years to increase his power among the tribes of the Xiongnu by raiding the Western provinces."
 +" And he also learned Greek and tried to learn more about the fighting techniques of the Western lands, like Parthia and Rome."
-+" But he hadn't found an engineer yet. Turns out Mancinellus was responsible for maintaining war-engines during his time in the Alexandrian garison."
++" But he hadn't found an engineer yet. Turns out {s71} was responsible for maintaining war-engines during his time in the Alexandrian garison."
 +" He never told us!",
 "hadrian_wlod_4_recap_3", []],
 [anyone|plyr, "hadrian_wlod_4_recap_3", [
-], "I am always surprised by Mancinellus skill set. I thought he was dumber.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "I am always surprised by {s71} skill set. I thought he was dumber.",
 "hadrian_wlod_4_recap_4", []],
 [anyone|plyr, "hadrian_wlod_4_recap_3", [
-], "One should never underestimate Mancinellus.",
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "One should never underestimate {s71}.",
 "hadrian_wlod_4_recap_4", []],
 [anyone, "hadrian_wlod_4_recap_4", [
-], "So Mancinellus told Temur everything he knew and he also draw him pictures of those engines."
+    (str_store_troop_name_plural, s71, "trp_mancinellus"),
+], "So {s71} told Temur everything he knew and he also draw him pictures of those engines."
 +" That was the main reason why they set us free. And Temur gave us a large escort. And I have the suspicion he only did for following reason:"
 +" They had the orders to scout the limes of Seres. That's in my opinion the only logical explanation. Why else would he gave us warriors as escort at all?",
 "hadrian_wlod_4_recap_5", []],
@@ -102544,7 +102854,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (call_script, "script_end_quest", "qst_hadrian_letter"),
 ]],
 
-[anyone|plyr, "hadrian_talk", [], "Show me your wares.", "hadrian_pretalk", [
+[anyone|plyr, "hadrian_talk", [
+    (troop_slot_ge, "trp_hadrianus", slot_troop_player_relation, 0),
+], "Show me your wares.", "hadrian_pretalk", [
     (troop_clear_inventory, "$g_talk_troop"),
     (try_for_range, ":items", all_items_begin, all_items_end),
         (neg|item_has_faction, ":items", "fac_culture_dacian"),
@@ -102554,6 +102866,13 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (troop_add_item, "$g_talk_troop", "itm_centurio_east_graves"),
     (change_screen_trade),
 ]],
+
+[anyone|plyr, "hadrian_talk", [
+    (neg|troop_slot_ge, "trp_hadrianus", slot_troop_player_relation, 0),
+], "Show me your wares.", "hadrian_no_trade", []],
+[anyone, "hadrian_no_trade", [
+], "-- He crosses his arms. --^^I do not sell to people who mock me, {playername}. Find yourself another merchant.",
+"hadrian_pretalk", []],
 
 [trp_hadrianus|plyr, "hadrian_talk", [], "Your face looks familiar...", "hadrian_talk_familiar", []],
 

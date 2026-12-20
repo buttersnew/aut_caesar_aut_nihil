@@ -10,18 +10,18 @@ Quest state:
 
 Extracted menu text:
 
-"Outside of the cave a group of Kushan soldiers is already waiting for you. You and your new friends then travel back to Sagala, now in Kushan control, where Mancinellus divides the spices equally between the four of you. Now with the Kushan caravan assembled, the group leaves Sagala and then the travel back to Ctesiphon begins.
+"Outside of the cave a group of Kushan soldiers is already waiting for you. You and your new friends then travel back to Sagala, now in Kushan control, where Reburrus divides the spices equally between the four of you. Now with the Kushan caravan assembled, the group leaves Sagala and then the travel back to Ctesiphon begins.
 
-One again you travel through the jungles of India over the mountains and deserts of Persia until you finally reach Ctesiphon. You and your new friends decide to part ways head back to Rome on their own. It's time to return to Olivarius with the marble!"
+One again you travel through the jungles of India over the mountains and deserts of Persia until you finally reach Ctesiphon. You and your new friends decide to part ways head back to Rome on their own. It's time to return to Zenodorus with the marble!"
 
 Menu option:
 - "Continue."
 
 Quest notes added in this block:
 - "You returned from the lands East of the river Indus."
-- "Travel to Rome and meet Olivarius to claim your reward."
+- "Travel to Rome and meet Zenodorus to claim your reward."
 
 Mechanical outcome in this block:
 - Advances the quest to state 6.
 - Gives the player 10 units of spice.
-- Raises the player's relation with Mancinellus, Hadrianus, and Wlodowiecus by 100 each.
+- Raises the player's relation with Reburrus, Theodoros, and Verritus by 100 each.

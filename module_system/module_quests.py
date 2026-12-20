@@ -497,16 +497,16 @@ quests = [
 ("amor_quest", "Special Quest: Te amo, tu me non amare", qf_random_quest,
     "{!}placeholder"
 ),
-("wlodowiecus_adventure_1", "Special Quest: The Adventure of Wlodowiecus (I)", qf_random_quest,
+("wlodowiecus_adventure_1", "Special Quest: The Adventure of Verritus (I)", qf_random_quest,
     "{!}placeholder"
 ),
-("wlodowiecus_adventure_2", "Special Quest: The Adventure of Wlodowiecus (II)", qf_random_quest,
+("wlodowiecus_adventure_2", "Special Quest: The Adventure of Verritus (II)", qf_random_quest,
     "{!}placeholder"
 ),
-("wlodowiecus_adventure_3", "Special Quest: The Adventure of Wlodowiecus (III)", qf_random_quest,
+("wlodowiecus_adventure_3", "Special Quest: The Adventure of Verritus (III)", qf_random_quest,
     "{!}placeholder"
 ),
-("wlodowiecus_adventure_4", "Special Quest: The Adventure of Wlodowiecus (IV)", qf_random_quest,
+("wlodowiecus_adventure_4", "Special Quest: The Adventure of Verritus (IV)", qf_random_quest,
     "{!}placeholder"
 ),
 ("bacchhus_quest", "Special Quest: Dionysus Rege!", qf_random_quest,

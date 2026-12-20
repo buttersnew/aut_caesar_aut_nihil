@@ -8155,22 +8155,42 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     def_attrib|level(1), wp(50), knows_common, 0x000000072a08c0da5a387c371302d8d400000000001db5c00000000000000000],
 
 #wlods adventure characters
-["wlodowiecus", "Wlodowiecus", "Wlodowiecus", tf_hero, no_scene, reserved, fac_neutral,
+# Dialogs, menus, quest notes and hints never spell these names out: they read them from the troop
+# (str_store_troop_name / str_store_troop_name_plural), so renaming a character only means editing
+# its entry here (plus the quest titles in module_quests.py). These heroes never get a title, so the
+# plural name is free and holds the second name each character is called by.
+# Sources and status of all names: docs/sources.md, section "Adventure quest characters".
+#   wlodowiecus    Verritus. name = used in texts ({s70}); plural = his Germanic birth name "Wero" ({s60}).
+#                  He took the Roman-sounding name in Rome; in his name story he passes over "Verus"
+#                  (Latin for Wero, "true") as too common.
+#   olivarius      Zenodorus, the sculptor Nero called to Rome (Pliny, NH 34.45-47). name = used in texts ({s68}).
+#   hadrianus      Theodoros, a Lugian who took a Greek name. name = used in texts ({s69}); plural = the
+#                  mocking nickname "Chlodoros" ({s59}), only for characters who mock him (his cousin, Diggus).
+#   mancinellus    Gaius Iulius Reburrus. name = full name (label only); plural = "Reburrus", used in texts ({s71}).
+#   varus          Quintus Favonius Varus. name = full name (label only); plural = "Varus", used in texts ({s58}).
+#   old_mercenary  name = label only; plural = how texts call him, with article ({s57}): "the Old Mercenary".
+#                  His actual name, in its Latin form, is Anextlomarus ("great protector"); he goes by
+#                  "the Old Mercenary". If he is ever called by name, set both names to it (no article).
+#   ali            Wahballahi ibn Abd-Obodat. name = full name (label only); plural = "Wahballah", used in
+#                  texts ({s56}). Named after his grandfather Wahballahi, father of the stonemason
+#                  Abd-Obodat (knight_33_2); he is a son of that lord.
+# Literal leftover: "Verus" in Verritus' name story.
+["wlodowiecus", "Verritus", "Wero", tf_hero, no_scene, reserved, fac_neutral,
     ["itm_legio_armored_caligea", "itm_roman_gladius_3", "itm_legion_hamata_cape_7", "itm_roman_aux_helm_2", "itm_officer_shield_2"],
     knight_attrib_5, wp(300), knight_skills_5, 0x000000098708021239228db8dc8a46e400000000001d54ed0000000000000000],
-["olivarius", "Olivarius", "Olivarius", tf_hero, no_scene, reserved, fac_neutral,
+["olivarius", "Zenodorus", "Zenodorus", tf_hero, no_scene, reserved, fac_neutral,
     ["itm_graves_simple", "itm_dagger", "itm_roman_poor4"],
     knight_attrib_5, wp(300), knight_skills_5, 0x000000003808108a65a496edb4e4c96200000000001eb4a60000000000000000],
-["hadrianus", "Hadrianus Pavel", "Hadrianus Pavel", tf_hero|tf_is_merchant, no_scene, reserved, fac_neutral,
+["hadrianus", "Theodoros", "Chlodoros", tf_hero|tf_is_merchant, no_scene, reserved, fac_neutral,
     ["itm_legio_armored_caligea", "itm_linothorax_greek3", "itm_kopis", "itm_mak_helm_1", "itm_hoplon_1"],
     knight_attrib_5, wp(300), knight_skills_5|knows_inventory_management_10, 0x000000003f00108136db6db6db6db6db00000000001db6db0000000000000000],
-["mancinellus", "Mancinellus", "Mancinellus", tf_hero, no_scene, reserved, fac_neutral,
+["mancinellus", "Gaius Iulius Reburrus", "Reburrus", tf_hero, no_scene, reserved, fac_neutral,
     ["itm_legio_armored_caligea", "itm_roman_spatha_3", "itm_hasta2", "itm_legion_hamata_cape_8", "itm_cetratus_aux_30"],
     knight_attrib_5, wp(300), knight_skills_5, 0x000000018000d5c436db6db6db6db6db00000000000db6db0000000000000000],
-["varus", "Varus", "Varus", tf_hero, no_scene, reserved, fac_neutral,
+["varus", "Quintus Favonius Varus", "Varus", tf_hero, no_scene, reserved, fac_neutral,
     ["itm_old_gladius_2", "itm_legio_armored_caligea", "itm_legion_hamata_cape_4", "itm_roman_aux_helm_11", "itm_old_round_shield_2"],
     knight_attrib_5, wp(300), knight_skills_5, 0x000000003f00159236db6db6db6db6db00000000001db6db0000000000000000],
-["old_mercenary", "Old Mercenary", "Old Mercenary", tf_hero, no_scene, reserved, fac_neutral,
+["old_mercenary", "Old Mercenary", "the Old Mercenary", tf_hero, no_scene, reserved, fac_neutral,
     ["itm_celtic_boots", "itm_celtic_heavy3", "itm_britton_helm2", "itm_celtic_long_shild3", "itm_celtic_sword3"],
     knight_attrib_5, wp(300), knight_skills_5, 0x0000000cee11214556dc6dc9256ecae300000000001da8db0000000000000000],
 
@@ -8411,7 +8431,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     ],
     attrib_level_26_warrior, wp(250), knows_archer_exp_eastern, scythian_face_11, scythian_face_12],
 
-["ali", "Ali Al-Nabatai", "Ali Al-Nabatai", tf_hero, no_scene, reserved, fac_commoners, [
+["ali", "Wahballahi ibn Abd-Obodat", "Wahballah", tf_hero, no_scene, reserved, fac_commoners, [
     "itm_eastern_shoe_r", "itm_arabian_bow_1", "itm_arrows",
     "itm_arabian_oval_shield_4", "itm_arabian_armor_b", "itm_arabian_sword_d", "itm_eastern_helm6"
 ], knight_attrib_5, wp(300), knight_skills_5|knows_inventory_management_10|knows_power_draw_7, 0x000000007f04c15134db8db6db6e351b00000000001c349b0000000000000000],

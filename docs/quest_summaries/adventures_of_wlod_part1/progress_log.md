@@ -1,4 +1,4 @@
-# Progress Log for Wlodowiecus Part I Extraction
+# Progress Log for Verritus Part I Extraction
 
 Date:
 - 2026-03-19
@@ -14,7 +14,7 @@ Task scope completed:
 Processed source blocks:
 
 1. module_system/module_dialogs.py, approx. 99918-99990
-Result: Olivarius quest start.
+Result: Zenodorus quest start.
 
 2. module_system/module_dialogs.py, approx. 76843-76865
 Result: Ctesiphon magister civium caravan arrangement.
@@ -26,25 +26,25 @@ Result: travel_to_sagala menu.
 Result: travel_to_sagala_2 menu.
 
 5. module_system/module_dialogs.py, approx. 100270-100298
-Result: first prison conversation with Wlodowiecus and Hadrianus.
+Result: first prison conversation with Verritus and Theodoros.
 
 6. module_system/module_dialogs.py, approx. 100035-100065
 Result: guard refusal for Queen Karishma audience.
 
 7. module_system/module_dialogs.py, approx. 100266-100340
-Result: prison-break follow-up with Wlodowiecus.
+Result: prison-break follow-up with Verritus.
 
 8. module_system/module_game_menus.py, approx. 57145-57175
 Result: escaped_sagala menu.
 
 9. module_system/module_dialogs.py, approx. 100163-100330
-Result: Mancinellus reunion in the cave.
+Result: Reburrus reunion in the cave.
 
 10. module_system/module_game_menus.py, approx. 57176-57200
 Result: jungle_final return menu.
 
 11. module_system/module_dialogs.py, approx. 99930-99950
-Result: Olivarius quest completion.
+Result: Zenodorus quest completion.
 
 12. module_system/module_game_menus.py, approx. 62786-62800
 Result: Temple of Mithras aftermath unlock.

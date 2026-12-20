@@ -12,4 +12,4 @@ Extracted menu option text:
 "Visit the Temple of Mithras."
 
 Meaning for the plot:
-- This is the visible gameplay aftermath of Olivarius's reward scene and the establishment of the Mithras cult temple in Rome.
+- This is the visible gameplay aftermath of Zenodorus's reward scene and the establishment of the Mithras cult temple in Rome.

@@ -57268,14 +57268,16 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("travel_to_sagala_2", 0,
-    "The people you see are dressed in colorful clothing and some wear a colored dot on their forehead. The various foods you taste are surprisingly spicy and colorful. Some people use elephants for transportation. And you see strange little hairy people with tails walking around on all fours. You watched helplessly as a group of these little creatures tries to steal your food and when you wanted to scare them away you are told by the locals that they are holy animals and it is not allowed to hurt them.^^After a long journey through dense forests you finally reach the city of Sagala. You were told by Phamanus that the great Emperor Kujula Kadphises of the Kushan Empire is currently in a campaign to conquer these lands. Yet, the town of Sangala continues to resist. You are then told by a local that Sagala is ruled by Queen Karishma, who took a pale-skinned man, speaking a foreign language, as lover. Could this foreigner be Wlodowiecus? You should try find Karishma.",
+    "The people you see are dressed in colorful clothing and some wear a colored dot on their forehead. The various foods you taste are surprisingly spicy and colorful. Some people use elephants for transportation. And you see strange little hairy people with tails walking around on all fours. You watched helplessly as a group of these little creatures tries to steal your food and when you wanted to scare them away you are told by the locals that they are holy animals and it is not allowed to hurt them.^^After a long journey through dense forests you finally reach the city of Sagala. You were told by Phamanus that the great Emperor Kujula Kadphises of the Kushan Empire is currently in a campaign to conquer these lands. Yet, the town of Sangala continues to resist. You are then told by a local that Sagala is ruled by Queen Karishma, who took a pale-skinned man, speaking a foreign language, as lover. Could this foreigner be {s70}? You should try find Karishma.",
     "none", [
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_deserters"),
     ], [
         ("option_1", [], "Continue.", [
             (add_xp_as_reward, 2500),
-            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@You arrived at Sagala. Try to find Wlodowiecus.", 0),
-            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 4, "@Ask a guard for an audience with Queen Karishma. She probably knows more about Wlodowiecus.", 0),
+            (str_store_troop_name, s70, "trp_wlodowiecus"),
+            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@You arrived at Sagala. Try to find {s70}.", 0),
+            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 4, "@Ask a guard for an audience with Queen Karishma. She probably knows more about {s70}.", 0),
             (display_message, "str_quest_updated", message_alert),
             (play_sound, "snd_quest_concluded"),
 
@@ -57363,18 +57365,21 @@ It is said, that she lives now together with the goat.",
 # ),
 
 ("escaped_sagala", 0,
-    "The guards soon give up on chasing you and return to their town. You managed to escape from Sagala with Hadrianus and Wlodowiecus."
+    "The guards soon give up on chasing you and return to their town. You managed to escape from Sagala with {s69} and {s70}."
     +"^^You wander through thick forests until you come across a cave next to a waterfall. You decide to set up camp there and try to find a way back west. But eventually,"
-    +" several days pass and you can't find a way out of the jungle. If no divine miracle happens, you will probably die out starvation. Out of despair Hadrianus starts to pray to Christus,"
-    +" while Wlodowiecus makes small sacrifices to his Germanic gods. You are also making prayers and sacrifices to the deities you believe in.^^"
+    +" several days pass and you can't find a way out of the jungle. If no divine miracle happens, you will probably die out starvation. Out of despair {s69} starts to pray to Christus,"
+    +" while {s70} makes small sacrifices to his Germanic gods. You are also making prayers and sacrifices to the deities you believe in.^^"
     +"One day, something rustles in the bushes outside the cave, fearing the wrath of Sagala's army or worse, a hungry beast, you and your friends prepare for a fight until a man dressed in Roman arms enters the cave, giving you all a sly smile.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_cave"),
     ], [
         ("option_1", [], "Continue.", [
             (add_xp_as_reward, 1500),
             (quest_set_slot, "qst_wlodowiecus_adventure_1", slot_quest_current_state, 5),
-            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@You found Wlodowiecus and escaped from Sagala.", 0),
+            (str_store_troop_name, s70, "trp_wlodowiecus"),
+            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 3, "@You found {s70} and escaped from Sagala.", 0),
             (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 4, "@Now you need to find the special marble and a way back.", 0),
             (display_message, "str_quest_updated", message_alert),
             (play_sound, "snd_quest_concluded"),
@@ -57394,8 +57399,10 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("jungle_final", 0,
-    "Outside of the cave a group of Kushan soldiers is already waiting for you. You and your new friends then travel back to Sagala, now in Kushan control, where Mancinellus divides the spices equally between the four of you. Now with the Kushan caravan assembled, the group leaves Sagala and then the travel back to Ctesiphon begins.^^One again you travel through the jungles of India over the mountains and deserts of Persia until you finally reach Ctesiphon. You and your new friends decide to part ways head back to Rome on their own. It's time to return to Olivarius with the marble!",
+    "Outside of the cave a group of Kushan soldiers is already waiting for you. You and your new friends then travel back to Sagala, now in Kushan control, where {s71} divides the spices equally between the four of you. Now with the Kushan caravan assembled, the group leaves Sagala and then the travel back to Ctesiphon begins.^^One again you travel through the jungles of India over the mountains and deserts of Persia until you finally reach Ctesiphon. You and your new friends decide to part ways head back to Rome on their own. It's time to return to {s68} with the marble!",
     "none", [
+        (str_store_troop_name, s68, "trp_olivarius"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_cave"),
     ], [
         ("option_1", [], "Continue.", [
@@ -57407,7 +57414,8 @@ It is said, that she lives now together with the goat.",
             (call_script, "script_change_player_relation_with_troop", "trp_wlodowiecus", 100),
 
             (str_store_party_name, s22, "p_town_6"),
-            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 4, "@Travel to {s22} and meet Olivarius to claim your reward.", 0),
+            (str_store_troop_name, s68, "trp_olivarius"),
+            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_1", 4, "@Travel to {s22} and meet {s68} to claim your reward.", 0),
             (display_message, "str_quest_updated", message_alert),
             (play_sound, "snd_quest_concluded"),
             (troop_add_items, "trp_player", "itm_spice", 10),
@@ -57968,9 +57976,10 @@ It is said, that she lives now together with the goat.",
 ("wlodowiecus_adventure_1_4_journey_starts", mnf_scale_picture,
     "After meeting with the Alanic guide recommended by The Lybian, you gather with the rest of the caravan before setting off for Chersonesus."
     +" You're struck by the diversity of the group: Winnili mercenaries, some familiar faces from your journey through the Barbaricum and others new;"
-    +" Garamantian horsemen, including members of the same tribe that led you to the Gao River in the Sahara; and Alan warriors assembled by Wlodowiecus,"
+    +" Garamantian horsemen, including members of the same tribe that led you to the Gao River in the Sahara; and Alan warriors assembled by {s70},"
     +" including the guide you hired in Byzantion. The journey by ship is calm and uneventful.",
     "none", [
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_ships"),
     ], [
         ("option_1", [], "Continue.", [
@@ -58038,11 +58047,14 @@ It is said, that she lives now together with the goat.",
     "After several days of travel, you come across a temple dedicated to the Scythian goddess Artimpasa."
     +" With the help of your Alanic guide, you manage to communicate with one of the Enaree, male priests who dress and live as women, serving alongside the female priestesses."
     +" The Enaree explains that this temple belongs to one of the last significant Scythian tribes and warns you to show proper respect to the temple and its people, or face severe consequences."
-    +" Just then, your conversation is interrupted as Mancilleus turns abruptly and speaks to you.",
+    +" Just then, your conversation is interrupted as {s71} turns abruptly and speaks to you.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_khergit"),
     ], [
-        ("option_1", [], "Talk with Mancinellus.", [
+        ("option_1", [
+            (str_store_troop_name_plural, s71, "trp_mancinellus"),
+        ], "Talk with {s71}.", [
             (call_script, "script_setup_troop_meeting", "trp_mancinellus", -1, -1),
         ]),
     ]),
@@ -58050,6 +58062,10 @@ It is said, that she lives now together with the goat.",
 ("wlodowiecus_adventure_1_4_journey_temple_outcome", mnf_scale_picture|mnf_enable_hot_keys,
     "{s15}",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (str_clear, s15),
         (try_begin),
             (quest_slot_eq, "qst_wlodowiecus_adventure_4", slot_quest_target_dna, 1),
@@ -58093,10 +58109,15 @@ It is said, that she lives now together with the goat.",
 
 ("wlodowiecus_adventure_1_4_fight_1_die", mnf_scale_picture,
     "The battle is lost. The realization hits you like a cold blade-raiders swarm, chaos echoes, and the steppe feels endless, empty. Bodies-your comrades-lie strewn,"
-    +" faces you know turned to lifeless masks. Mancilleus falls clutching the golden bracelet he never claimed, the Old Man's sword drops, his strength gone."
-    +" Wlodowiecus's shouts fade to silence, Ali's mocking grin is no more. And Hadrianus-his eyes, once burning, now stare blankly at the sky."
+    +" faces you know turned to lifeless masks. {s71} falls clutching the golden bracelet he never claimed, {s57}'s sword drops, his strength gone."
+    +" {s70}'s shouts fade to silence, {s56}'s mocking grin is no more. And {s69}-his eyes, once burning, now stare blankly at the sky."
     +"^^You're alone. The weight of it all settles-defeat, death, and the emptiness of the steppe swallowing everything.",
     "none", [
+        (str_store_troop_name_plural, s56, "trp_ali"),
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_defeat"),
     ], [
         ("option_1", [], "Epiphany...", [
@@ -58107,13 +58128,18 @@ It is said, that she lives now together with the goat.",
 
 ("wlodowiecus_adventure_1_4_fight_1_victory", mnf_scale_picture,
     "With great effort, you fend off the attackers. Some of the surviving raiders, gripped by panic, scatter in all directions, desperately trying to lose themselves in the vast, open steppe surrounding you."
-    +" You spot Mancilleus looting a fallen chieftain, prying a golden bracelet from his arm, while the Old Man wipes sweat from his brow, finishing off one of the raiders with grim efficiency."
-    +" Wlodowiecus, distraught and furious, is shouting like a madman, while Ali, sauntering arrogantly across the battlefield, makes snarky remarks about the fallen enemies."
-    +" Curiously, there is a dark, grim expression in Hadrianus's eyes as he seems to struggle with suppressed anger."
+    +" You spot {s71} looting a fallen chieftain, prying a golden bracelet from his arm, while {s57} wipes sweat from his brow, finishing off one of the raiders with grim efficiency."
+    +" {s70}, distraught and furious, is shouting like a madman, while {s56}, sauntering arrogantly across the battlefield, makes snarky remarks about the fallen enemies."
+    +" Curiously, there is a dark, grim expression in {s69}'s eyes as he seems to struggle with suppressed anger."
     +"^^Taking a moment to catch your breath, you join in the looting, pocketing some golden jewelry from the dead-valuables worth a hefty sum of denarii."
-    +" Once the spoils are gathered, Wlodowiecus, in a commanding voice, orders everyone to regroup and set up camp. You instruct the others to tend to the wounded and bury the dead,"
-    +" and Hadrianus, eager to keep himself occupied, volunteers for the task.",
+    +" Once the spoils are gathered, {s70}, in a commanding voice, orders everyone to regroup and set up camp. You instruct the others to tend to the wounded and bury the dead,"
+    +" and {s69}, eager to keep himself occupied, volunteers for the task.",
     "none", [
+        (str_store_troop_name_plural, s56, "trp_ali"),
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_victory"),
     ], [
         ("option_1", [], "Set camp and wait for the next day.", [
@@ -58174,9 +58200,10 @@ It is said, that she lives now together with the goat.",
 ("wlodowiecus_adventure_1_4_journey_wide", mnf_scale_picture,
     "The next day you pack your camp on your horses - including the ones captured from raiders - and gather your caravan through endless steppe."
     +" At one point, your guide leads you southwest, now traveling through the desert towards the nearby sea, which locals call the Aral Sea."
-    +" Then you turn southeast again, traveling around the river which flows into it and which Hadrianus recognizes as Oxus river."
+    +" Then you turn southeast again, traveling around the river which flows into it and which {s69} recognizes as Oxus river."
     +" You pass by the city of Gurganj and the Alan guides lead you northeast, crossing the Oxus river, going into Sogdiana.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
         (set_background_mesh, "mesh_pic_desert"),
     ], [
         ("option_1", [], "Continue.", [
@@ -58240,14 +58267,19 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_4_journey_sogdia_end", mnf_scale_picture,
-    "You finally lead your group to what you hope is safety. Ensuring everyone-Mancilleus, Hadrianus, the Old Mercenary, Ali, Wlodowiecus, and any others who joined you-has made it inside,"
+    "You finally lead your group to what you hope is safety. Ensuring everyone-{s71}, {s69}, {s57}, {s56}, {s70}, and any others who joined you-has made it inside,"
     +" you push forward through a dim cellar where the Sogdians once stored salt and meat. The air is thick with fear, and the scent of it is palpable as you hurry,"
     +" panting with each step. Above, the sounds of slaughter echo-agonized screams, the clash of steel, and the triumphant shouts and cruel laughter of the Xiongnu warriors."
     +"^^Pressing onward, you discover a small door that opens into what appears to be a cave system, moonlight filtering faintly through an opening ahead."
-    +" You barricade the cellar door behind you, and then follow Wlodowiecus into the narrow passage. The cave leads deeper until Wlodo spots an exit-a sizable hole"
+    +" You barricade the cellar door behind you, and then follow {s70} into the narrow passage. The cave leads deeper until he spots an exit-a sizable hole"
     +" that opens to the outside of the city. You gather your strength and climb out, relief flooding you for a brief moment-until you see the spears and arrows aimed directly at you."
     +" Fear grips you, and your stomach knots as realization sets in: the Xiongnu knew about the cave entrance all along. They had been waiting for you to emerge.",
     "none", [
+        (str_store_troop_name_plural, s56, "trp_ali"),
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_prisoner_man"),
     ], [
         ("option_1", [], "Continue.", [
@@ -58259,8 +58291,9 @@ It is said, that she lives now together with the goat.",
 ("wlodowiecus_adventure_1_4_journey_xongnu_prisoner", mnf_scale_picture,
     "You are herded into a holding pen, destined either for slavery or some other grim fate at the hands of the horde."
     +" Just as hope begins to slip away, you notice a figure who appears to be the leader-the Khan of the horde."
-    +" You watch as Mancilleus steps forward, attempting to speak with him. To your surprise, the Khan, looking amused, engages him in conversation.",
+    +" You watch as {s71} steps forward, attempting to speak with him. To your surprise, the Khan, looking amused, engages him in conversation.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_khergit"),
     ], [
         ("text_scene", [
@@ -58328,14 +58361,15 @@ It is said, that she lives now together with the goat.",
 ("wlodowiecus_adventure_1_4_journey_great_wall_1", mnf_scale_picture,
     "You and the rest of the caravan are freed from your bindings and invited to stay in a yurt prepared for you."
     +" A few hours later, several of your men who had been trapped inside the city are dragged out-some did not survive, but the remaining ones are allowed to join you."
-    +" The Sogdian citizens and warriors, on the other hand, are enslaved. That night, a grand feast is held to celebrate the victory, and the Tuqi King requests Mancinellus's presence."
+    +" The Sogdian citizens and warriors, on the other hand, are enslaved. That night, a grand feast is held to celebrate the victory, and the Tuqi King requests {s71}'s presence."
     +" He is escorted away while you are ordered to remain inside the yurt for the night."
     +"^^As you sit alone, memories of India flood back. Why does he always manage to impress leaders? He causes trouble for everyone, yet somehow manages to save the group every time."
-    +" Why him? Why not you? But as you think further, you realize that each person here is unique in their own way; Mancinellus is no exception."
-    +"^^The following morning, Mancinellus returns, grinning from ear to ear with two Xiongnu standing behind him. Apparently,"
-    +" his stories and jokes had such an effect on the Tuqi King that he now wants to keep in contact with Mancinellus."
+    +" Why him? Why not you? But as you think further, you realize that each person here is unique in their own way; {s71} is no exception."
+    +"^^The following morning, {s71} returns, grinning from ear to ear with two Xiongnu standing behind him. Apparently,"
+    +" his stories and jokes had such an effect on the Tuqi King that he now wants to keep in contact with {s71}."
     +" The King even offered him a share of gold, silver, and other luxuries, along with assigning him Xiongnu bodyguards and guides.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_orgie"),
     ], [
         ("option_1", [], "Continue.", [
@@ -58348,14 +58382,15 @@ It is said, that she lives now together with the goat.",
 
 ("wlodowiecus_adventure_1_4_journey_great_wall_2", mnf_scale_picture|mnf_enable_hot_keys,
     "Reassured and back on track, you follow your new Xiongnu guides northeast, journeying into the mysterious Ferghana Valley."
-    +" You pass a large town that Hadrianus identifies as Alexandria Eschate, or Alexandria Ultima as it is known in Rome, still displaying traces of the Greek character left by the settlers of Alexander the Great."
-    +" You continue through the lands of the Dayuan, the local name for the Ferghana Valley given by the Ionian Greeks. Here, Hadrianus exchanges news with the locals about events from across the world."
+    +" You pass a large town that {s69} identifies as Alexandria Eschate, or Alexandria Ultima as it is known in Rome, still displaying traces of the Greek character left by the settlers of Alexander the Great."
+    +" You continue through the lands of the Dayuan, the local name for the Ferghana Valley given by the Ionian Greeks. Here, {s69} exchanges news with the locals about events from across the world."
     +" Your guides eventually lead you to the city of Shule, the gateway to the enigmatic Tarim Basin, which you must traverse to reach the mysterious realm of Seres."
     +"^^The journey stretches on for weeks, possibly even months. As you begin to lose track of time, you carve a primitive calendar into a wooden club, counting each day and night as they blur together."
     +" The passage of time feels slow, each day marked by the rhythm of travel and survival. Finally, after countless days, you reach the outskirts of a a fortress, guarded by soldiers."
     +" Your Xiongnu guides say, that this fortress is the Western part of a system of fortifications to protect what they call the Han Empire from raids from the North."
     +" If you want to pass into the Han lands, you have to ask the guards for permission to enter. The guards have already spotted you. You signal your intent to communicate, relying on your Xiongnu companions as translators to speak with them.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
         (set_background_mesh, "mesh_pic_khergit"),
     ], [
         ("text_scene", [
@@ -58545,24 +58580,29 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_4_intro", mnf_scale_picture,
-    "While on your travels, you met a courier with a missive from Olivarius. After paying a coin to a young man for his job as a sign of gratitude, you thank him, take a note from him and read it."
+    "While on your travels, you met a courier with a missive from {s68}. After paying a coin to a young man for his job as a sign of gratitude, you thank him, take a note from him and read it."
     +"^The missive goes as follows:"
     +"^^To our friend {playername}, I hope to find you in good health. A lot of things changed since our last, unfortunate expedition to the northern lands of the Barbaricum."
     +" To be brief, the famous merchant magnate Caius Antonius Geta, also known by his cognomen Libycus or The Libyan, is organizing a grand convivium or private party, in his villa near Alexandria."
-    +" He sent a missive to me inviting you and other members of Wlodowiecus' crew to this banquet. Apparently he has some expedition to the East in mind and since your fame as explorers grew beyond Rome, he seeks to employ you to do his one."
+    +" He sent a missive to me inviting you and other members of {s70}' crew to this banquet. Apparently he has some expedition to the East in mind and since your fame as explorers grew beyond Rome, he seeks to employ you to do his one."
     +" I have to warn you though. The Libyan is a very powerful, wealthy and influential man. I strive for ties to him, to expand my own trade venues to Egypt and Africa in general."
     +" For that reason, I urge you to ensure that members of the company won't annoy the host and that he will get the impression of a rather professional host of explorers."
-    +" For this reason, I urge you and Wlodowiecus to keep an eye on others, Mancilleus in particular, as we can't allow that meeting to go naught."
+    +" For this reason, I urge you and {s70} to keep an eye on others, {s71} in particular, as we can't allow that meeting to go naught."
     +" Likewise, the expedition also has to succeed in its goals, whatever The Libyan wishes it to achieve."
     +"^^Sincerely,"
     +"^Olivarius",
     "none", [
+        (str_store_troop_name, s68, "trp_olivarius"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_messenger"),
     ], [
         ("option_1", [], "To Alexandria! New adventures await!", [
             (setup_quest_text, "qst_wlodowiecus_adventure_4"),
             (str_store_party_name, s22, "p_town_20"),
-            (str_store_string, s2, "@You received a letter from Olivarius about another assignment for Wlodowiecus and his party. Apparently, a merchant magnate known as The Libyan wishes to see us at his villa in {s22}. You should hurry up to {s22} as soon as possible."),
+            (str_store_troop_name, s68, "trp_olivarius"),
+            (str_store_troop_name, s70, "trp_wlodowiecus"),
+            (str_store_string, s2, "@You received a letter from {s68} about another assignment for {s70} and his party. Apparently, a merchant magnate known as The Libyan wishes to see us at his villa in {s22}. You should hurry up to {s22} as soon as possible."),
             (call_script, "script_start_quest", "qst_wlodowiecus_adventure_4", "trp_fortuna"),
             (quest_set_slot, "qst_wlodowiecus_adventure_4", slot_quest_current_state, 1),
             (change_screen_map),
@@ -58570,16 +58610,19 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_intro", mnf_scale_picture,
-    "A young courier approached you this morning carrying a message for you. It's from Oliverius, the famous sculptor that sent you to India and funded an expedition to Africa."
+    "A young courier approached you this morning carrying a message for you. It's from {s68}, the famous sculptor that sent you to India and funded an expedition to Africa."
     +" It's short and clearly written by a man in a bad mood:"
-    +"^^'{playername}, please come to Mancinellus home as soon as possible.'",
+    +"^^'{playername}, please come to {s71} home as soon as possible.'",
     "none", [
+        (str_store_troop_name, s68, "trp_olivarius"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_messenger"),
     ], [
         ("option_1", [], "Continue.", [
             (setup_quest_text, "qst_wlodowiecus_adventure_3"),
             (str_store_party_name, s22, "p_town_6"),
-            (str_store_string, s2, "@Travel to {s22} and talk with Mancinellus. He can be found in the backstreets."),
+            (str_store_troop_name_plural, s71, "trp_mancinellus"),
+            (str_store_string, s2, "@Travel to {s22} and talk with {s71}. He can be found in the backstreets."),
             (call_script, "script_start_quest", "qst_wlodowiecus_adventure_3", "trp_fortuna"),
             (quest_set_slot, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 1),
             (change_screen_map),
@@ -58587,16 +58630,21 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_2_intro", mnf_scale_picture,
-    "A young courier approached you this morning carrying a message for you. It's from Mancinellus, the ex-soldier that you met in India while searching for Wlodowiecus and Hadrianus for Oliverus.^^"+
+    "A young courier approached you this morning carrying a message for you. It's from {s71}, the ex-soldier that you met in India while searching for {s70} and {s69} for {s68}.^^"+
     " 'To the brave {playername}, I hope whatever gods you believe in are guarding you, my good friend! I wanted gather everyone from our last adventure in India, what an adventure that was! Come to my house in Roma, located near the entrance to the western-most wall, I might have found something you'll be interested in!'",
     "none", [
+        (str_store_troop_name, s68, "trp_olivarius"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_messenger"),
     ], [
         ("option_1", [], "Continue.", [
             (setup_quest_text, "qst_wlodowiecus_adventure_2"),
 
             (str_store_party_name, s22, "p_town_6"),
-            (str_store_string, s2, "@Travel to {s22} and talk with Mancinellus. He can be found in the backstreets."),
+            (str_store_troop_name_plural, s71, "trp_mancinellus"),
+            (str_store_string, s2, "@Travel to {s22} and talk with {s71}. He can be found in the backstreets."),
             (call_script, "script_start_quest", "qst_wlodowiecus_adventure_2", "trp_fortuna"),
             (quest_set_slot, "qst_wlodowiecus_adventure_2", slot_quest_current_state, 1),
             (change_screen_map),
@@ -58608,10 +58656,14 @@ It is said, that she lives now together with the goat.",
     +" You are greeted by attentive slaves, who present you with a finely woven toga and assist you in donning it."
     +" Once properly dressed, they inform you that a meal will be served in the villa's garden."
     +"^^Upon entering the garden, you find a lavish banquet laid out, the air fragrant with the scent of freshly prepared dishes."
-    +" Pharmanus, the old mercenary, Ali, Hadrianus, Wlodowiecus, Lei Li, and Eamane are all gathered around the table, waiting for you to join them."
+    +" Pharmanus, {s57}, {s56}, {s69}, {s70}, Lei Li, and Eamane are all gathered around the table, waiting for you to join them."
     +" After you take your seat, the meal begins-a feast accompanied by quiet conversation and the occasional clink of cups."
     +"^^As the meal comes to an end, the air grows quieter, and the anticipation for what comes next lingers in the garden's evening stillness. It is agreed to take a leisurely stroll through the garden.",
     "none", [
+        (str_store_troop_name_plural, s56, "trp_ali"),
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_villa"),
     ], [
         ("option_1", [], "Continue.", [
@@ -58650,9 +58702,10 @@ It is said, that she lives now together with the goat.",
 ("wlodowiecus_adventure_1_4_end", mnf_scale_picture,
     "The evening concludes with wine and music, though it remains far more subdued than the last chaotic orgy with Biggus Dickus."
     +"^^With a sense of satisfaction, you leave The Libyan's villa, expressing your thanks for his hospitality."
-    +" Hadrianus, Lei Li, and Phamanus set off for Rome, eager to establish their shops and organize the caravan guild."
+    +" {s69}, Lei Li, and Phamanus set off for Rome, eager to establish their shops and organize the caravan guild."
     +" Meanwhile, you are left to pursue your own path, carrying with you a hefty reward-The Libyan's generous token of gratitude.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
         (set_background_mesh, "mesh_pic_villa"),
     ], [
         ("option_1", [], "Continue.", [
@@ -58671,10 +58724,13 @@ It is said, that she lives now together with the goat.",
 ("wlodowiecus_adventure_1_4_lybicus_feast", mnf_scale_picture,
     "As you step through the grand entrance of the villa you are given fine toga, which you are supposed to wear. Then you enter the garden and you are wonderstruck by the opulence of The Lybian's residence."
     +" Rich tapestries line the walls, and the air is filled with the scent of exotic spices. The chatter of influential guests fills the halls-merchants, scholars, and nobles alike."
-    +" Hadrianus, ever poised, exchanges words with Wlodowiecus, whose stoic demeanor reveals little."
-    +" Mancinellus gestures animatedly by a marble column, deep in debate with Old Briton, who listens with a knowing smirk."
+    +" {s69}, ever poised, exchanges words with {s70}, whose stoic demeanor reveals little."
+    +" {s71} gestures animatedly by a marble column, deep in debate with Old Briton, who listens with a knowing smirk."
     +" All eyes occasionally flicker toward The Lybian, the host of the evening, whose reputation precedes him.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_party"),
     ], [
         ("option_1", [], "Continue.", [
@@ -58973,13 +59029,15 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_4_lybicus_feast_lady", mnf_scale_picture,
-    "You run with her, as fast as you can, leaving behind the guests and the noise. Away from Hadrianus, who's still desperately avoiding Incontinentia."
-    +" Away from The Lybian, caught in conversation with an overly drunken Mancinellus. She whispers, 'Love is a fragile little flame, it could burn out."
+    "You run with her, as fast as you can, leaving behind the guests and the noise. Away from {s69}, who's still desperately avoiding Incontinentia."
+    +" Away from The Lybian, caught in conversation with an overly drunken {s71}. She whispers, 'Love is a fragile little flame, it could burn out."
     +" But I know places where they won't find us.' You follow her through the bustling streets of Alexandria, her hand firmly in yours as she weaves through the crowd, making you both disappear in the sea of faces."
     +"^^Finally, you arrive at a secluded garden, with a statue of Alexander the Great at its center. Her cheeks are flushed as she says, 'This garden is rarely visited. Let's nurture this fragile flame of love."
     +" Even if the flowers we grow soon wither, they will forever live in our memories.'^^Under the watchful gaze of Alexander, you come together."
     +" For a moment, time stands still, and the world fades into a timeless eternity.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_hexe_party"),
     ], [
         ("option_1", [], "Continue.", [
@@ -58989,9 +59047,10 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_intro_end", mnf_scale_picture,
-    "You accompany Wlodowiecus through the streets of Rome down to a popina where his Winnili contacts were last seen. The popina is filthy and full of mostly foreigners and non-Roman citizens, non-zealous Jews, Germans, Celts and even Aethiopians."
+    "You accompany {s70} through the streets of Rome down to a popina where his Winnili contacts were last seen. The popina is filthy and full of mostly foreigners and non-Roman citizens, non-zealous Jews, Germans, Celts and even Aethiopians."
     +" It doesn't take long for your friend to find his contacts, and you let him handle the negotiations, by the end of the talk, you were sharing some wine with these rowdy Scandians.",
     "none", [
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_party"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59000,11 +59059,17 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_visit_manc", mnf_scale_picture,
-    "As you walked through the impoverished areas of Rome, you could hear the loud shouting from both Oliverius and Mancinellus."
-    +" Suddenly you hear Oliverius scream right as you were approaching Mancinellus' house. As you were about to knock on the door, Furaha, the current wife of Mancinellus, opened the door revealing her bloodied fist."
-    +" 'My lovely and stupid husband is inside. Tell that moustachioed Roman to never touch him again.' When you enter the home, you see Oliverius holding his nose, Mancinellus holding his jaw and Wlodowiecus laughing hysterically."
-    +" All while Hadrianus, Varus and the Old Mercenary watch the scene in utter confusion.",
+    "As you walked through the impoverished areas of Rome, you could hear the loud shouting from both {s68} and {s71}."
+    +" Suddenly you hear {s68} scream right as you were approaching {s71}' house. As you were about to knock on the door, Furaha, the current wife of {s71}, opened the door revealing her bloodied fist."
+    +" 'My lovely and stupid husband is inside. Tell that moustachioed Roman to never touch him again.' When you enter the home, you see {s68} holding his nose, {s71} holding his jaw and {s70} laughing hysterically."
+    +" All while {s69}, {s58} and {s57} watch the scene in utter confusion.",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s68, "trp_olivarius"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_roma"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59058,8 +59123,9 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_2_visit_manc", mnf_scale_picture,
-    "Mancinellus' home looks old and rundown; however, it looks better than the other houses surrounding it. Right as you were about to knock on the main door, it opens revealing a rather pretty but fierce looking woman with dark skin. It must be Fuhara, his new wife.^'My lovely and useless husband is inside. Please, get comfortable.' She says before walking away from the house. The inside of the house doesn't look as bad as the outside; still, it's clear that Mancinellus and his wife don't earn a lot of money. Mancinellus and five other men were sitting around a round table and when he notices you, he welcomes you with a friendly smile and a hug.",
+    "{s71}' home looks old and rundown; however, it looks better than the other houses surrounding it. Right as you were about to knock on the main door, it opens revealing a rather pretty but fierce looking woman with dark skin. It must be Fuhara, his new wife.^'My lovely and useless husband is inside. Please, get comfortable.' She says before walking away from the house. The inside of the house doesn't look as bad as the outside; still, it's clear that {s71} and his wife don't earn a lot of money. {s71} and five other men were sitting around a round table and when he notices you, he welcomes you with a friendly smile and a hug.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_roma"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59129,8 +59195,9 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_start", mnf_scale_picture,
-    "You reached the Danube, the border between civilized Roman lands and the wild Germanic forests, Wlodowiecus was the first man to cross it, and led the rest of the party north.",
+    "You reached the Danube, the border between civilized Roman lands and the wild Germanic forests, {s70} was the first man to cross it, and led the rest of the party north.",
     "none", [
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_deserters"),
     ], [
         ("option_1", [(ge, "$cheat_mode", 1)], "Test scene.", [
@@ -59183,11 +59250,12 @@ It is said, that she lives now together with the goat.",
 
 ("wlodowiecus_adventure_1_3_raid_1", mnf_scale_picture,
     "The journey north through Roman territory is uneventful, the only trouble you experienced was crossing the alps, it was an exhausting trek, but once you were through the lands of the Cotti, the rest of the journey was through plains and forest."
-    +" Eventually you reached the Rhine, the border between civilized Roman lands and the wild Germanic forests, Wlodowiecus was the first man to cross it, and led the rest of the party north."
+    +" Eventually you reached the Rhine, the border between civilized Roman lands and the wild Germanic forests, {s70} was the first man to cross it, and led the rest of the party north."
     +" As the party is moving northward, they feel rustling through the trees and then hear shouting from the woods, men howling and growling like beasts, until a man shouts something in Germanic."
     +"^^Harigasti teiva! Tawol apodu ek erilaz owlpupewaz niwajemariz Sawilagaz haite'ka Harja!^^"
     +"You make a signal for everyone to prepare for battle. You are ambushed by a warband of Germanic fanatics.",
     "none", [
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_mb_warrior_1"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59252,10 +59320,13 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_continue_1", mnf_scale_picture,
-    "After the last of the enemy are dead, your companions start to loot the corpses. Varus is spitting on a dead German zealot, muttering something under his breath."
-    +" Hadrian is sitting silently on the ground with his eyes closed while making a prayer, the rest are busy looking around the battlefield."
-    +" When you asked Wlodowiecus what were these zealots shouting, he smiles and says: 'They wanted to sacrifice us to Tiwaz, guess we sacrificed them instead!'",
+    "After the last of the enemy are dead, your companions start to loot the corpses. {s58} is spitting on a dead German zealot, muttering something under his breath."
+    +" {s69} is sitting silently on the ground with his eyes closed while making a prayer, the rest are busy looking around the battlefield."
+    +" When you asked {s70} what were these zealots shouting, he smiles and says: 'They wanted to sacrifice us to Tiwaz, guess we sacrificed them instead!'",
     "none", [
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_victory"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59264,8 +59335,10 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_continue_2", mnf_scale_picture,
-    "When you and the rest of the company arrive to Kalissa, Hadrianus leads the party to the tavern. He orders food, drink and then you all rest for a day. While you were sleeping, Wlodowiecus heads out to buy some supplies. You and your friends all decide to have a briefing the next morning.",
+    "When you and the rest of the company arrive to Kalissa, {s69} leads the party to the tavern. He orders food, drink and then you all rest for a day. While you were sleeping, {s70} heads out to buy some supplies. You and your friends all decide to have a briefing the next morning.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
         (set_background_mesh, "mesh_pic_townsnow"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59326,14 +59399,16 @@ It is said, that she lives now together with the goat.",
 
 ("wlodowiecus_adventure_1_3_continue_3", mnf_scale_picture,
     "After a day of travel, the party reaches the village. It is structured like a typical Germanic village: one could see some small farmland and a wooden palisade surrounds the village."
-    +" The homes are long thatched-roof huts. The families live in one end and the animals lived in the other end in stalls. They enter the village and meet Hadrianus cousin. He welcomes everyone and they enter his house.",
+    +" The homes are long thatched-roof huts. The families live in one end and the animals lived in the other end in stalls. They enter the village and meet {s69} cousin. He welcomes everyone and they enter his house.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
         (set_background_mesh, "mesh_pic_townsnow"),
     ], [
         ("option_1", [], "Continue.", [
 
             (display_message, "str_quest_updated", message_alert),
-            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_3", 4, "@Your party reached the village were Hadrianus' cousin Alwisus lives.", 0),
+            (str_store_troop_name, s69, "trp_hadrianus"),
+            (add_quest_note_from_sreg, "qst_wlodowiecus_adventure_3", 4, "@Your party reached the village were {s69}' cousin Alwisus lives.", 0),
             (quest_set_slot, "qst_wlodowiecus_adventure_3", slot_quest_current_state, 5),
 
             (assign, "$temp1", 1),
@@ -59387,8 +59462,9 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_continue_4", mnf_scale_picture,
-    "After bidding farewell to Hadrianus' cousin, you and your companions leave Alwisus' village and continue your trek towards the land of the Balthae. Truth be told, you only heard mythical tales about those distant lands, where monsters roam the swamps and forests, hopefully they are just tales told to scare children.",
+    "After bidding farewell to {s69}' cousin, you and your companions leave Alwisus' village and continue your trek towards the land of the Balthae. Truth be told, you only heard mythical tales about those distant lands, where monsters roam the swamps and forests, hopefully they are just tales told to scare children.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
         (set_background_mesh, "mesh_pic_deserters"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59397,8 +59473,9 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_continue_5", mnf_scale_picture,
-    "You and the rest of the company decide to camp for the night, it felt that regardless of the current season, this region was unreasonably cold, as if the wild gods of nature were making your travel harder. You and Mancinellus scavenge some kindling for the fires while the rest set up the camp.",
+    "You and the rest of the company decide to camp for the night, it felt that regardless of the current season, this region was unreasonably cold, as if the wild gods of nature were making your travel harder. You and {s71} scavenge some kindling for the fires while the rest set up the camp.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_deserters"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59461,10 +59538,15 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_continue_6", mnf_scale_picture,
-    "The battle ends with Wlodowiecus stabbing the last Harii warrior. You let out a war cry fueled by rage and anger, Mancinellus looks around disoriented and confused, his blade and armor coated in blood, Hadrianus is walking around, looking in horror as a Winnili warrior is screaming as he's trying to contain his spilling guts, the old mercenary is looking around for other ambushers."
-    +" Suddenly, Wlodowiceus shouts and everyone comes over. On top of the chief of the marauding Harii warriors, Varus lies, as Mancinellus slowly flips him over, he discovers that he's dead."
+    "The battle ends with {s70} stabbing the last Harii warrior. You let out a war cry fueled by rage and anger, {s71} looks around disoriented and confused, his blade and armor coated in blood, {s69} is walking around, looking in horror as a Winnili warrior is screaming as he's trying to contain his spilling guts, {s57} is looking around for other ambushers."
+    +" Suddenly, {s70} shouts and everyone comes over. On top of the chief of the marauding Harii warriors, {s58} lies, as {s71} slowly flips him over, he discovers that he's dead."
     +" Everyone is looking in silence.",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_victory"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59473,11 +59555,14 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_continue_7", mnf_scale_picture,
-    "The party take their time preparing the dead and mourning. The Winnili burn their dead in a separate ceremony while you and your friends prepare a proper Roman funeral for Varus."
-    +" He is washed and then placed on a funeral pyre. His sword is placed on his chest with both hands holding it. Then Mancinellus places a coin into Varus mouth, so he could pass on to the afterlife."
-    +" Hadrianus then lights the funeral pyre after he and Mancinellus recite a few ritualistic words, which are customary to be recited for deceased soldiers."
-    +" Mancinellus then prays to Mars and Mercury, while Hadrianus, standing beside him prays to his one God in the Christian way. Varus is cremated and the party slowly march north in silence.",
+    "The party take their time preparing the dead and mourning. The Winnili burn their dead in a separate ceremony while you and your friends prepare a proper Roman funeral for {s58}."
+    +" He is washed and then placed on a funeral pyre. His sword is placed on his chest with both hands holding it. Then {s71} places a coin into {s58} mouth, so he could pass on to the afterlife."
+    +" {s69} then lights the funeral pyre after he and {s71} recite a few ritualistic words, which are customary to be recited for deceased soldiers."
+    +" {s71} then prays to Mars and Mercury, while {s69}, standing beside him prays to his one God in the Christian way. {s58} is cremated and the party slowly march north in silence.",
     "none", [
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_wounded"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59486,13 +59571,17 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_continue_8", mnf_scale_picture,
-    "The marching resumes, mostly in silence at first. The death of Varus has still shaken the party. He was a survivor of many battles, and yet one ambush took him out as well as several Winnili mercenaries who accompanied them."
-    +" The men burn another who collapsed from malnutrition and exhaustion. After a while, Mancinellus and you start making japes and telling stories to pass the time and lift the men's spirits."
-    +" The party then arrives at a frozen lake. Hadrianus, who usually is calm and stoic, curses their luck. They will now have to either circumvent the lake or cross it without the ice breaking under them."
-    +" He seems to be suffering from the cold, as does Wlodowiecus.^^Just as things seem hopeless, they spot a couple of hunters who take them to the settlement inhabited by the Sciri tribe."
+    "The marching resumes, mostly in silence at first. The death of {s58} has still shaken the party. He was a survivor of many battles, and yet one ambush took him out as well as several Winnili mercenaries who accompanied them."
+    +" The men burn another who collapsed from malnutrition and exhaustion. After a while, {s71} and you start making japes and telling stories to pass the time and lift the men's spirits."
+    +" The party then arrives at a frozen lake. {s69}, who usually is calm and stoic, curses their luck. They will now have to either circumvent the lake or cross it without the ice breaking under them."
+    +" He seems to be suffering from the cold, as does {s70}.^^Just as things seem hopeless, they spot a couple of hunters who take them to the settlement inhabited by the Sciri tribe."
     +" The men huddle near the hearth of the main hall and are offered warm mushroom soup which they greedily and quickly consume. Furs are wrapped around their shoulders and backs."
     +" A few hours pass, and the door to the main hall is opened. The chief of the Sciri alongside his sons and bodyguards arrive, welcoming the men and asking what brought them here.",
     "none", [
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_castlesnow"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59527,12 +59616,15 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_sciri_1", mnf_scale_picture,
-    "The feast takes place in and around the main hall. Hludwig and Wlodowiecus are drinking together, you and Ekkebert are engaged in a game of arm wrestling, and the beautiful daughter of Hludwig who personally serves mead and meat to you introduces herself as Mahtildiz."
+    "The feast takes place in and around the main hall. Hludwig and {s70} are drinking together, you and Ekkebert are engaged in a game of arm wrestling, and the beautiful daughter of Hludwig who personally serves mead and meat to you introduces herself as Mahtildiz."
     +" She tells you that she has been promised to someone she does not want to marry and is searching a way out. During the conversation she comes closer and closer to you, until you can feel her warm breath and body on yours."
-    +" However, Hludwig notices before she can kiss you and orders her to go somewhere else. He instructs someone to keep an eye on her.^^Hadrianus, who is usually quiet, seem to enjoy himself drinking and making a bet with a Sciri warrior."
-    +" Uncharacteristically of him, it also becomes apparent that he has eyes for a serving woman, and he goes away for a while. Mancinellus also disappears for a while."
-    +"^^Everyone is drunk except for a few, as the hours pass however, a servant quickly beckons you to come. As you do, you notice Mancinellus is standing behind one of the huts, a huge grin across his face with a beautiful dagger with amber decorating its pommel.",
+    +" However, Hludwig notices before she can kiss you and orders her to go somewhere else. He instructs someone to keep an eye on her.^^{s69}, who is usually quiet, seem to enjoy himself drinking and making a bet with a Sciri warrior."
+    +" Uncharacteristically of him, it also becomes apparent that he has eyes for a serving woman, and he goes away for a while. {s71} also disappears for a while."
+    +"^^Everyone is drunk except for a few, as the hours pass however, a servant quickly beckons you to come. As you do, you notice {s71} is standing behind one of the huts, a huge grin across his face with a beautiful dagger with amber decorating its pommel.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_castlesnow"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59552,8 +59644,9 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_sciri_no_sex", mnf_scale_picture,
-    "You tell Mancinellus that this is dangerous. You beg him to stop this and return the dagger. While he seems a bit reluctant, your friend agrees and promises you that he will return the dagger and tell Mahtildiz to stop pestering you.",
+    "You tell {s71} that this is dangerous. You beg him to stop this and return the dagger. While he seems a bit reluctant, your friend agrees and promises you that he will return the dagger and tell Mahtildiz to stop pestering you.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_castlesnow"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59564,9 +59657,10 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_sciri_sex", mnf_scale_picture,
-    "You tells Mancinellus that he is a crazy bastard, but that he is a good friend. You then enter the hut behind Mancinellus and see the beautiful Mahtildiz standing in front of a fireplace, she was only wearing a fur, upon seeing you, she takes it off revealing her curvaceous form."
+    "You tells {s71} that he is a crazy bastard, but that he is a good friend. You then enter the hut behind {s71} and see the beautiful Mahtildiz standing in front of a fireplace, she was only wearing a fur, upon seeing you, she takes it off revealing her curvaceous form."
     +" You are amazed by her beauty, and kiss her tenderly. The two of you make sweet love all night and sleep in each others arms.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_hexe_party"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59582,9 +59676,14 @@ It is said, that she lives now together with the goat.",
     "After many hours, you open your eyes after hearing many footsteps and people speaking loudly, you quickly get up when the door is kicked open and several Sciri warriors rush inside, while you try to fight back, you are overwhelmed rather quickly."
     +" You are then repeatedly punched and eventually dragged outside in the cold. There are a few corpses on the ground near the center of the settlement, warriors are lining up, the men and women scream insults at you as you are dragged towards the middle,"
     +" there are several Sciri warriors standing in a circle, as they parts away, they reveal your companions bounded in the center of the circle."
-    +" Mancinellus is among them, beaten and bruised. Hadrianus looks miserable and several of the Winnili mercenaries look like they've wounded, but Wlodowiecus and the Old Mercenary are not among those captured."
-    +" Could it be that one of the corpses at the outskirts of the settlement belong to them? You then remember Varus and fear for you and your companions.",
+    +" {s71} is among them, beaten and bruised. {s69} looks miserable and several of the Winnili mercenaries look like they've wounded, but {s70} and {s57} are not among those captured."
+    +" Could it be that one of the corpses at the outskirts of the settlement belong to them? You then remember {s58} and fear for you and your companions.",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_castlesnow"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59648,10 +59747,14 @@ It is said, that she lives now together with the goat.",
 
 ("wlodowiecus_adventure_1_3_sciri_final_battle", mnf_scale_picture,
     "Hours later you dream of battle, the noise however is becoming intense, it feels real, and you smell blood. You feel warmth and suddenly you open your eyes in terror to witness:"
-    +"^Winnili warriors, led by Wlodowiecus, the Old Mercenary and the son of Hludwig, Egino, alongside some Sciri who seem to be on your side are fighting against Hludwigs scattered men, a hut is burning, and you hear Mathildiz screaming for help."
-    +" Hadrianus seems to have been cut loose, he grabs a knife and quickly cuts off the ropes which bind you. Mancinellus and the others quickly grab weapons, and you do the same."
+    +"^Winnili warriors, led by {s70}, {s57} and the son of Hludwig, Egino, alongside some Sciri who seem to be on your side are fighting against Hludwigs scattered men, a hut is burning, and you hear Mathildiz screaming for help."
+    +" {s69} seems to have been cut loose, he grabs a knife and quickly cuts off the ropes which bind you. {s71} and the others quickly grab weapons, and you do the same."
     +" A Sciri warrior spots you and points his spear towards you.^^The battle for survival has begun. ",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_mb_warrior_1"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59734,20 +59837,25 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_sciri_final_loot", mnf_scale_picture,
-    "Hadrianus and Mancinellus watch in horror as you, Wlodowiecus, the old mercenary and the Winnili slaughter Ekkbert and his men, Egino orders his men to not interfere but they are also watching in horror."
+    "{s69} and {s71} watch in horror as you, {s70}, {s57} and the Winnili slaughter Ekkbert and his men, Egino orders his men to not interfere but they are also watching in horror."
     +" ^^Soon, the surviving Winnili start to loot the village and the corpses, you heard a few women and men are being taken slave by the mercenaries. You join them in the pillage and find two gold bars and 10.000 denarii worth of loot."
     +" ^^When dawn comes, Egino and his men led the survivors away from you, he will have to lead the rest of the tribe now. {s19}"
     +" The survivors of the Sciri decide to stay away from you as you load the carts with amber and other supplies for your journey back to Kalissa."
-    +" ^^After a few days, you are back at the tavern of Kalissia you've visited before leaving for the Baltic. A day later you and your companions meet with Hadrianus cousin."
+    +" ^^After a few days, you are back at the tavern of Kalissia you've visited before leaving for the Baltic. A day later you and your companions meet with {s69} cousin."
     +" ^^{s20}",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_victory"),
         (str_clear, s19),
         (str_clear, s20),
         (try_begin),
             (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_object_center, 1),
             (str_store_string, s19, "@Mathildiz, apathetic and disturbed, says nothing. She joins your warband."),
-            (str_store_string, s20, "@You haven't seen Mathildiz for a while. Before you meed Hadrianus cousin you search for her. You only find her dead corps. Unable to bear with the pain she had indirectly caused, Mathildiz has slit her own throat in dejection."),
+            (str_store_troop_name, s69, "trp_hadrianus"),
+            (str_store_string, s20, "@You haven't seen Mathildiz for a while. Before you meed {s69} cousin you search for her. You only find her dead corps. Unable to bear with the pain she had indirectly caused, Mathildiz has slit her own throat in dejection."),
         (try_end),
     ], [
         ("option_1", [], "Continue.", [
@@ -59815,8 +59923,9 @@ It is said, that she lives now together with the goat.",
 ("wlodowiecus_adventure_1_3_sciri_final_sub", mnf_scale_picture,
     "The peasants and slaves of the Sciri decide to stay away from you as you load the carts with amber and other supplies for your journey back to Kalissa. {s19}"
     +" ^^Just like your travel through Africa, the return is uneventful, and after a few days, you are back at the tavern you've visited before leaving for the Baltic."
-    +" A day later you and your companions meet with Hadrianus cousin.",
+    +" A day later you and your companions meet with {s69} cousin.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
         (set_background_mesh, "mesh_pic_victory"),
         (try_begin),
             (quest_slot_eq, "qst_wlodowiecus_adventure_3", slot_quest_object_center, 1),
@@ -59896,9 +60005,10 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_3_sciri_final_end", mnf_scale_picture,
-    "You return back to Carnuntum together with Hadrianus cousin Alwisus. The journey is uneventful."
+    "You return back to Carnuntum together with {s69} cousin Alwisus. The journey is uneventful."
     " As your party reaches Carnuntum, everybody departs. You return to your main party, which has camped near Carnuntum.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
         (set_background_mesh, "mesh_pic_deserters"),
     ], [
         ("option_1", [], "Continue.", [
@@ -59928,8 +60038,13 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_2_start", mnf_scale_picture,
-    "You follow Wlodowiecus outside of Leptis Magna. Near the front gate to the city there is a pair of tents that belong to the travelling Garamantians. Hadrianus, Varus and the old mercenary were standing nearby, talking with the oddly friendly Berbers; Mancinellus can be seen talking with the eldest member of the caravan, whose wizened face formed a wide grin as the Roman handed him a bag full of coins. After an hour of preparation, the caravan departs Leptis Magna and heads into the hot desert ahead of you.",
+    "You follow {s70} outside of Leptis Magna. Near the front gate to the city there is a pair of tents that belong to the travelling Garamantians. {s69}, {s58} and {s57} were standing nearby, talking with the oddly friendly Berbers; {s71} can be seen talking with the eldest member of the caravan, whose wizened face formed a wide grin as the Roman handed him a bag full of coins. After an hour of preparation, the caravan departs Leptis Magna and heads into the hot desert ahead of you.",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (troop_set_inventory_slot, "trp_wlodowiecus", ek_horse, "itm_horse_3"),
         (troop_set_inventory_slot, "trp_hadrianus", ek_horse, "itm_horse_3"),
         (troop_set_inventory_slot, "trp_mancinellus", ek_horse, "itm_horse_3"),
@@ -59974,8 +60089,9 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_2_raid_1", mnf_scale_picture,
-    "It's been a few days, the desert heat is relentless and nights are cold and cruel. Luckily the Garamantians had everything covered for the most part. You managed to resupply in the Garamantian city of Gadames before continuing forth to the other Garamantian city of Rapsa. Everything went smoothly until the Old Mercenary told the caravan elder about a lone horseman following them. The Elder looked at you and the rest of the company before shouting 'RAIDERS!'. Before you could even react, the lone horseman called forth his men and from behind the desert dunes rode several enemy Garamantians.",
+    "It's been a few days, the desert heat is relentless and nights are cold and cruel. Luckily the Garamantians had everything covered for the most part. You managed to resupply in the Garamantian city of Gadames before continuing forth to the other Garamantian city of Rapsa. Everything went smoothly until {s57} told the caravan elder about a lone horseman following them. The Elder looked at you and the rest of the company before shouting 'RAIDERS!'. Before you could even react, the lone horseman called forth his men and from behind the desert dunes rode several enemy Garamantians.",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
         (set_background_mesh, "mesh_pic_desert"),
     ], [
 
@@ -60016,8 +60132,13 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_2_continue_1", mnf_scale_picture,
-    "The last of the Garamantian bandits fall to you and your companions, some of the wounded bandits manage to escape into the desert despite their wounds but the allied Garamantian Elder insists that they will die out there; Mancinellus is oddly cheerful after that fight, flexing his martial prowess to some of the Garamantian women, Wlodowiecus starts to look for valuables alongside Varus and the Old Mercenary, Hadrianus can be seen making a small Christian prayer before joining in the looting. You and the others get some valuables from the dead bandits.^'See? This expedition pays for itself!' Shouted Mancinellus gleefully while Handrianus rolls his eyes unamused.",
+    "The last of the Garamantian bandits fall to you and your companions, some of the wounded bandits manage to escape into the desert despite their wounds but the allied Garamantian Elder insists that they will die out there; {s71} is oddly cheerful after that fight, flexing his martial prowess to some of the Garamantian women, {s70} starts to look for valuables alongside {s58} and {s57}, {s69} can be seen making a small Christian prayer before joining in the looting. You and the others get some valuables from the dead bandits.^'See? This expedition pays for itself!' Shouted {s71} gleefully while Handrianus rolls his eyes unamused.",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),],
     [
 
@@ -60031,8 +60152,13 @@ It is said, that she lives now together with the goat.",
 ),
 
 ("wlodowiecus_adventure_1_2_rapsa", mnf_scale_picture,
-    "The journey to Rapsa continued smoothly after that and in a few days you arrived to the Berber city. You stayed in the city for a day to rest and resupply. Wlodowiecus and the Old Mercenary spent the night by the campfire while Varus snored loudly inside the tent, Mancinellus was busy using his charm on the local women, Hadrianus was nowhere to be seen but Wlodowiecus was not worried about him. You decided to go to bed after a hearty meal. The next day you learned that Hadrianus managed to secure a deal from a group of travelling Jews that were staying in the city. He gives you one piece of jewelry.",
+    "The journey to Rapsa continued smoothly after that and in a few days you arrived to the Berber city. You stayed in the city for a day to rest and resupply. {s70} and {s57} spent the night by the campfire while {s58} snored loudly inside the tent, {s71} was busy using his charm on the local women, {s69} was nowhere to be seen but {s70} was not worried about him. You decided to go to bed after a hearty meal. The next day you learned that {s69} managed to secure a deal from a group of travelling Jews that were staying in the city. He gives you one piece of jewelry.",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),],
     [
 
@@ -60046,8 +60172,11 @@ It is said, that she lives now together with the goat.",
 ),
 
 ("wlodowiecus_adventure_1_2_camp", mnf_scale_picture,
-    "The travelling continued the following day, this time to the distant Berber city of Alasi. There was some uneasiness among the Garamantians because Mancinellus had seduced the daughter of one of the prominent members of the caravan. Wlodowiecus was ready to punch Mancinellus and break his nose until Hadrianus had an amicable talk with the Garamantian chieftain and eased up the tensions between your group and the Garamantians. The travel after that is relatively calm and after several hours of crossing the dunes, the group decides to camp and rest before continuing to Alasi. You find yourself sitting by the campfire alongside your fellow adventurers.",
+    "The travelling continued the following day, this time to the distant Berber city of Alasi. There was some uneasiness among the Garamantians because {s71} had seduced the daughter of one of the prominent members of the caravan. {s70} was ready to punch {s71} and break his nose until {s69} had an amicable talk with the Garamantian chieftain and eased up the tensions between your group and the Garamantians. The travel after that is relatively calm and after several hours of crossing the dunes, the group decides to camp and rest before continuing to Alasi. You find yourself sitting by the campfire alongside your fellow adventurers.",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),],
     [
 
@@ -60078,8 +60207,9 @@ It is said, that she lives now together with the goat.",
 
 ("wlodowiecus_adventure_1_2_camp1_end", mnf_scale_picture,
     "Despite a few arguments and a few threats, everyone in the company went back to their tents with a good mood. The following morning everyone gathered their belongings and continued forth towards the last known Berber city this deep in the desert, the tribal city of Alasi.^^"+
-    "After several days of trekking through the desert, you and your companions finally arrives to Alasi, which was sparsely populated, with only a few inhabitants remaining, when asked about the current situation of the town, the tribesmen reveal that the majority of their tribe had left the city and was travelling the desert, and those few left here were too sick or old to come with them. After exchanging some valuable information with the Berber elders, the caravan learns of another city they can stop by before reaching the Oya river. The 'Ethiope' city of Tabemekka. As soon as Mancinellus heard the word 'Ethiope' a lascivious grin grew on his face, much to the dismay of his companions.",
+    "After several days of trekking through the desert, you and your companions finally arrives to Alasi, which was sparsely populated, with only a few inhabitants remaining, when asked about the current situation of the town, the tribesmen reveal that the majority of their tribe had left the city and was travelling the desert, and those few left here were too sick or old to come with them. After exchanging some valuable information with the Berber elders, the caravan learns of another city they can stop by before reaching the Oya river. The 'Ethiope' city of Tabemekka. As soon as {s71} heard the word 'Ethiope' a lascivious grin grew on his face, much to the dismay of his companions.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),],
     [
 
@@ -60092,8 +60222,13 @@ It is said, that she lives now together with the goat.",
 ),
 
 ("wlodowiecus_adventure_1_2_tabemekka", mnf_scale_picture,
-    "The people of Tabemekka were surprisingly friendly, plenty of times some of the children asked you if they could touch your and your hair, not used to see foreigners besides the travelling Berbers. Wlodowiecus and Hadrianus kept mostly to themselves, Varus was outright dismissive of the tribal people, earning some mockery from the Africans, the old mercenary on the other hand seemed to enjoy talking with the tribespeople despite the heavy language barrier and Mancinellus couldn't stop hitting on the various women of the tribe, from young to old. He even dared to make a move on the chieftess of Tabemekka, which deeply upsets Wlodowiecus. Your stay continued well for a few days until Wlodowiecus decided to leave the next day.",
+    "The people of Tabemekka were surprisingly friendly, plenty of times some of the children asked you if they could touch your and your hair, not used to see foreigners besides the travelling Berbers. {s70} and {s69} kept mostly to themselves, {s58} was outright dismissive of the tribal people, earning some mockery from the Africans, {s57} on the other hand seemed to enjoy talking with the tribespeople despite the heavy language barrier and {s71} couldn't stop hitting on the various women of the tribe, from young to old. He even dared to make a move on the chieftess of Tabemekka, which deeply upsets {s70}. Your stay continued well for a few days until {s70} decided to leave the next day.",
     "none", [
+        (str_store_troop_name_plural, s57, "trp_old_mercenary"),
+        (str_store_troop_name_plural, s58, "trp_varus"),
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),],
     [
 
@@ -60123,8 +60258,9 @@ It is said, that she lives now together with the goat.",
 ),
 
 ("wlodowiecus_adventure_1_2_fuck_y", mnf_scale_picture,
-    "You let the tribal woman kiss you, before you even noticed her companion was standing next to you, gently caressing your body. You spend several hours with these ladies until the three of you were too exhausted to continue, but it was clear that they had enjoyed their time with you. When you returned to the caravan, you are approached by a grinning Mancinellus, who firmly wraps his arm around your neck. 'I hope you enjoyed them!' He says, his wolfish grin growing ever wider. 'They were the chieftess daughters! Mancinellus always tries to take care of his friends!' he shouts before walking away laughing out loud.",
+    "You let the tribal woman kiss you, before you even noticed her companion was standing next to you, gently caressing your body. You spend several hours with these ladies until the three of you were too exhausted to continue, but it was clear that they had enjoyed their time with you. When you returned to the caravan, you are approached by a grinning {s71}, who firmly wraps his arm around your neck. 'I hope you enjoyed them!' He says, his wolfish grin growing ever wider. 'They were the chieftess daughters! {s71} always tries to take care of his friends!' he shouts before walking away laughing out loud.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_hexe_party"),],
     [
 
@@ -60137,8 +60273,9 @@ It is said, that she lives now together with the goat.",
 ),
 
 ("wlodowiecus_adventure_1_2_fuck_n", mnf_scale_picture,
-    "You gently push the woman away before walking away from stream. When you return to the caravan, a disappointed Mancinellus approaches you. 'Oh, by Venus! How could you refuse the love of two beautiful women {playername}!' he says 'I seduced their mother, the chieftess, and convinced her to offer her daughters to you! They will be so disappointed!' he claims before walking away, sighing in utter disappointment.",
+    "You gently push the woman away before walking away from stream. When you return to the caravan, a disappointed {s71} approaches you. 'Oh, by Venus! How could you refuse the love of two beautiful women {playername}!' he says 'I seduced their mother, the chieftess, and convinced her to offer her daughters to you! They will be so disappointed!' he claims before walking away, sighing in utter disappointment.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),
     ], [
         ("option_1", [], "Continue.", [
@@ -60147,8 +60284,9 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_2_gao", mnf_scale_picture,
-    "The next day the company continues their expedition down south, to one of these mythical gold kingdoms described by Mancinellus, the city of Gao. The travel to Gao was shorter and less enduring than the travel to Tabemekka. In a mere three days you arrived to the vast and expensive city, with hundreds of huts inhabited by people of many professions, such as blacksmiths, potters, fishermen and the like. But while Gao was quite advanced when compared to the other cities encountered on your way, you and your companions notice a severe lack of something important: Gold. You quickly find your answer, when a merchant informs you that the gold monopoly of the Niger belongs to the city of Tombouze, a few days heading west, following the river.",
+    "The next day the company continues their expedition down south, to one of these mythical gold kingdoms described by {s71}, the city of Gao. The travel to Gao was shorter and less enduring than the travel to Tabemekka. In a mere three days you arrived to the vast and expensive city, with hundreds of huts inhabited by people of many professions, such as blacksmiths, potters, fishermen and the like. But while Gao was quite advanced when compared to the other cities encountered on your way, you and your companions notice a severe lack of something important: Gold. You quickly find your answer, when a merchant informs you that the gold monopoly of the Niger belongs to the city of Tombouze, a few days heading west, following the river.",
     "none", [
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),
     ], [
         ("option_1", [], "Continue.", [
@@ -60158,8 +60296,10 @@ It is said, that she lives now together with the goat.",
     ]),
 
 ("wlodowiecus_adventure_1_2_gao_leave", mnf_scale_picture,
-    "After enjoying some days in Gao, the caravan continues to Tombouze and arrive to the center of the gold trade in just two days. Only to find the surprisingly large city almost abandoned. It was a haunting sight to walk throughout nearly a hundred empty huts before finding living inhabitants, they were a few women and elders living by the houses near river and when asked about the current state of the city, the women say that most have left to seek better lands temporarily. When asked about the gold trade, they admit that only their king and his closest allies know the location of the gold mines and that they have no gold to trade. When hit by this revelation, Wlodowiecus punches Mancinellus so hard in the face that it knocks the Roman for several minutes before regaining consciousness. 'We are leaving!' shouts Wlodowiecus before joining the Garamantian caravan.",
+    "After enjoying some days in Gao, the caravan continues to Tombouze and arrive to the center of the gold trade in just two days. Only to find the surprisingly large city almost abandoned. It was a haunting sight to walk throughout nearly a hundred empty huts before finding living inhabitants, they were a few women and elders living by the houses near river and when asked about the current state of the city, the women say that most have left to seek better lands temporarily. When asked about the gold trade, they admit that only their king and his closest allies know the location of the gold mines and that they have no gold to trade. When hit by this revelation, {s70} punches {s71} so hard in the face that it knocks the Roman for several minutes before regaining consciousness. 'We are leaving!' shouts {s70} before joining the Garamantian caravan.",
     "none", [
+        (str_store_troop_name, s70, "trp_wlodowiecus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),],
     [
 
@@ -60172,8 +60312,10 @@ It is said, that she lives now together with the goat.",
 ),
 
 ("wlodowiecus_adventure_1_2_raid_2", mnf_scale_picture,
-    "Everyone was quiet, even the talkative Mancinellus, who looked miserable right now. Hadrianus tried to console his Roman friend but to no avail. The caravan was making their way to the city of Djenne Djanno, which the Garamantians wanted to visit before returning to the previous path. When asked why they wanted to stop in this city, the elder of the caravan admits that he just wants to eat one of their delicious meals to lift up his mood after this chaotic expedition. But when the caravan arrives to Djenne Djanno, you are not welcomed by exotic new peoples, but by the javelins of an enemy. It seems like a Gaetuli war party was currently raiding the city and was now going to rob the caravan for approaching their siege!",
+    "Everyone was quiet, even the talkative {s71}, who looked miserable right now. {s69} tried to console his Roman friend but to no avail. The caravan was making their way to the city of Djenne Djanno, which the Garamantians wanted to visit before returning to the previous path. When asked why they wanted to stop in this city, the elder of the caravan admits that he just wants to eat one of their delicious meals to lift up his mood after this chaotic expedition. But when the caravan arrives to Djenne Djanno, you are not welcomed by exotic new peoples, but by the javelins of an enemy. It seems like a Gaetuli war party was currently raiding the city and was now going to rob the caravan for approaching their siege!",
     "none", [
+        (str_store_troop_name, s69, "trp_hadrianus"),
+        (str_store_troop_name_plural, s71, "trp_mancinellus"),
         (set_background_mesh, "mesh_pic_desert"),],
     [
 

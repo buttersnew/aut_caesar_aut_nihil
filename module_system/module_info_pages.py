@@ -72,7 +72,7 @@ info_pages = [
     +"^*)  Gaius Lemonius               Location: Neapolis, location in town: center."
     +"^*)  Lucius Modius minor          Location: Tarentum, location in town: center."
     +"^*)  Ra Karak                     Location: None, joins when doing the 'blossom in the desert' quest."
-    +"^*)  Ligia (and Ursus)            Location: Rome, location in town: side street (where Olivarius is)."
+    +"^*)  Ligia (and Ursus)            Location: Rome, location in town: side street (where Zenodorus is)."
     +"^*)  Marcus Vinicius              Location: Rome, location in town: tavern."
     +"^*)  Josephus                     Location: Masada, location in town: center."
     +"^*)  Elazar Bar Yochai            Location: Leptis Magna, location in town: center."
