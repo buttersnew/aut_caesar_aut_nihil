@@ -601,8 +601,8 @@ party_templates = [
 #("mine","Mine",icon_map_bandit_lair|pf_is_static|pf_hide_defenders|pf_always_visible|pf_label_small,0,fac_neutral,courage_15,[]),
 
 ("rebels", "Rebels", icon_peasant|carries_goods(2), 0, fac_roman_rebells, bandit_personality, [(trp_watchman, 15, 55), (trp_roman_bandit, 12, 24), (trp_slave_rebel, 30, 70), (trp_slave_warrior, 30, 70), (trp_slave_warrior_2, 20, 40), (trp_slave_warrior_3, 10, 20),]),
-("hord_siraken", "Horde", icon_hord|carries_goods(2), 0, fac_kingdom_12, merchant_personality, [(trp_sarmatian_light_horsearcher, 150, 200), (trp_sarmatian_light_horseman, 46, 117), (trp_sarmatian_heavy_horsearcher, 10, 23), (trp_sarmatian_noble_horseman, 2, 4), (trp_sarmatian_heavy_horseman, 7, 12),]),
-("hord_roxolanen", "Horde", icon_hord|carries_goods(2), 0, fac_kingdom_11, merchant_personality, [(trp_sarmatian_light_horsearcher, 150, 200), (trp_sarmatian_light_horseman, 46, 117), (trp_sarmatian_heavy_horsearcher, 10, 23), (trp_sarmatian_noble_horseman, 2, 4), (trp_sarmatian_heavy_horseman, 7, 12),]),
+("hord_siraken", "Horde", icon_hord, 0, fac_kingdom_12, horde_personality, [(trp_sarmatian_light_horsearcher, 150, 200), (trp_sarmatian_light_horseman, 46, 117), (trp_sarmatian_heavy_horsearcher, 10, 23), (trp_sarmatian_noble_horseman, 2, 4), (trp_sarmatian_heavy_horseman, 7, 12),]),
+("hord_roxolanen", "Horde", icon_hord, 0, fac_kingdom_11, horde_personality, [(trp_sarmatian_light_horsearcher, 150, 200), (trp_sarmatian_light_horseman, 46, 117), (trp_sarmatian_heavy_horsearcher, 10, 23), (trp_sarmatian_noble_horseman, 2, 4), (trp_sarmatian_heavy_horseman, 7, 12),]),
 ("crucified_slaves", "crucified slaves", icon_crucified_slave|pf_is_static|pf_always_visible|pf_hide_defenders|pf_no_label, 0, 0, 0, []),
 ("patrols_end", "Patrol", icon_peasant, 0, fac_player_faction, aggressiveness_0|courage_15, []),
 ##costum player legion

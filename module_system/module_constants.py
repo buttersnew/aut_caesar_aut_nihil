@@ -1,4 +1,5 @@
 from __future__ import absolute_import
+import math
 from IDs.ID_items import *
 from IDs.ID_quests import *
 from IDs.ID_factions import *
@@ -236,6 +237,7 @@ slot_faction_morale_of_player_troops      = 67
 slot_faction_tributary_of = 68
 
 slot_faction_parthian_expedition            = 69
+slot_faction_temp_peace_or_war_ally         = 70 #only inside npc_decision_checklist_peace_or_war: 1 = ally of the actor, -1 = ally of the target, 0 = neither
 
 #diplomacy
 #each range is indexed by the absolute faction id (slot = begin + faction), so it must be wider than the faction count
@@ -382,6 +384,10 @@ slot_cohort_15  =24
 
 slot_cohort_begin   = slot_cohort_1
 slot_cohort_end     = slot_cohort_15 +1
+
+cohort_upgrade_depth = 3 # upgrade levels counted towards a cohort's troop (script_cohort_count_upgrades)
+#  limits how many upgrade levels cohort_count_upgrades walks up from a cohort's troo, ie. 3 means: 3 upgrades, regular, exp, veteran
+# if a deeper upgrade tree is added this constant needs to be raised
 
 #this slots here are all only used by towns:
 slot_town_center            = 10
@@ -1012,6 +1018,7 @@ spt_prisoner_train          = 20
 spt_rebellion               = 21
 spt_paganholyside           = 22
 spt_minor_faction_raiders   = 23
+spt_horde                   = 24 #pt_hord_siraken and pt_hord_roxolanen, set in script_horde_init
 
 kingdom_party_types_begin = spt_kingdom_caravan
 kingdom_party_types_end = spt_kingdom_hero_party + 1
@@ -1751,6 +1758,7 @@ slot_troop_money_to_center        = 190
 
 slot_troop_service_time        = 191
 slot_troop_last_busines        = 192
+slot_troop_cohort_claim_stamp  = 193 # regular troops: equals the current stamp when a cohort of the counted party lists the troop
 
 ht_censor     = 4
 ht_consul     = 3
@@ -2549,6 +2557,20 @@ number_of_centers        = number_of_walled_centers + number_of_villages
 number_of_factions       = fac_kingdoms_end - fac_player_supporters_faction
 number_of_active_npcs    = trp_knight_1_1_wife - trp_npc1
 number_of_companions     = trp_kingdom_1_lord - trp_npc1
+
+# Simple triggers that visit centers or lords one by one ("once a week on average" = 168 / number of centers).
+# The engine fires a simple trigger at most once per map frame and starts the next interval only when it fired,
+# so short intervals run much slower than written (1.1 / 150 walled centers ran at half its rate in a test
+# campaign, and slower still at low frame rates or while waiting). Such triggers handle a batch per firing:
+# spread_trigger_batch(period, count) entities every spread_trigger_interval(period, count) hours visits each of
+# the count entities once per period on average, with an interval of at least spread_trigger_min_interval.
+spread_trigger_min_interval = 0.5
+
+def spread_trigger_batch(period, count):
+    return max(1, int(math.ceil(spread_trigger_min_interval * count / float(period))))
+
+def spread_trigger_interval(period, count):
+    return float(period) * spread_trigger_batch(period, count) / count
 
 training_grounds_begin   = "p_training_ground_1"
 training_grounds_end     = "p_Bridge_1"

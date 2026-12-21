@@ -16206,6 +16206,18 @@ scripts = scripts_hardcoded + [
     # (assign, reg22, "$g_alarm_modula"),
     # (display_message, "@Currently checking for {reg22}"),
 
+    #the parties that can be spotted, collected once instead of scanning every party of the map for each center:
+    #lords and the player
+    #(nothing below makes a party one of them; parties that end during the call are skipped by party_is_active)
+    (assign, ":num_alarm_parties", 0),
+    (try_for_parties, ":party_no"),
+        (party_is_active, ":party_no"),
+        (this_or_next|eq, ":party_no", "p_main_party"),
+        (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
+        (troop_set_slot, "trp_temp_array_c", ":num_alarm_parties", ":party_no"),
+        (val_add, ":num_alarm_parties", 1),
+    (try_end),
+
     (try_for_range, ":center_no", centers_begin, centers_end),
         (store_mod, ":center_modula", ":center_no", 3),
         (eq, ":center_modula", "$g_alarm_modula"),
@@ -16236,10 +16248,9 @@ scripts = scripts_hardcoded + [
 
         (store_faction_of_party, ":center_faction", ":center_no"),
 
-        (try_for_parties, ":party_no"),
+        (try_for_range, ":alarm_index", 0, ":num_alarm_parties"),
+            (troop_get_slot, ":party_no", "trp_temp_array_c", ":alarm_index"),
             (party_is_active, ":party_no"),
-            (this_or_next|eq, ":party_no", "p_main_party"),
-            (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
 
             (store_faction_of_party, ":party_faction", ":party_no"),
 
@@ -46091,6 +46102,45 @@ scripts = scripts_hardcoded + [
     (faction_get_slot, ":two_factions_share_border", ":actor_faction", ":slot"),
     #MOTO chief used anyway, so may as well include, but use slot previously set end
 
+    #Nero, include Allies into strength calculation
+    #the alliance status depends only on the faction of a party and nothing in the party loop changes it,
+    #so it is worked out once per faction here instead of twice for every party
+    (try_for_range, ":party_current_faction", kingdoms_begin, kingdoms_end),
+        (assign, ":is_ally", 0), #are they allies?, also include allies into strength calculation
+        #1 = allies of actor
+        #-1 allies of target
+        #check if party is part of an ally
+        (call_script, "script_diplomacy_faction_get_diplomatic_status_with_faction", ":party_current_faction", ":actor_faction"),
+        (assign, ":duration_of_status_actor", reg1),
+        (call_script, "script_diplomacy_faction_get_diplomatic_status_with_faction", ":party_current_faction", ":target_faction"),
+        (assign, ":duration_of_status_target", reg1),
+        (try_begin), #dont consider if allied with both
+            (gt, ":duration_of_status_target", dplmc_treaty_defense_days_expire),
+            (gt, ":duration_of_status_actor", dplmc_treaty_defense_days_expire),
+            (assign, ":is_ally", 0),
+        (else_try),
+            (is_between, ":duration_of_status_actor", dplmc_treaty_defense_days_expire + 1, dplmc_treaty_defense_days_initial + 1),
+            (assign, ":is_ally", 1),
+        (else_try),
+            (is_between, ":duration_of_status_actor", dplmc_treaty_alliance_days_expire + 1, dplmc_treaty_alliance_days_initial + 1),
+            (assign, ":is_ally", 1),
+        (else_try),
+            (is_between, ":duration_of_status_actor", dplmc_treaty_tributary_days_expire + 1, dplmc_treaty_tributary_days_initial + 1),
+            (assign, ":is_ally", 1),
+        (else_try),
+            (is_between, ":duration_of_status_target", dplmc_treaty_defense_days_expire + 1, dplmc_treaty_defense_days_initial + 1),
+            (assign, ":is_ally", -1),
+        (else_try),
+            (is_between, ":duration_of_status_target", dplmc_treaty_alliance_days_expire + 1, dplmc_treaty_alliance_days_initial + 1),
+            (assign, ":is_ally", -1),
+        (else_try),
+            (is_between, ":duration_of_status_target", dplmc_treaty_tributary_days_expire + 1, dplmc_treaty_tributary_days_initial + 1),
+            (assign, ":is_ally", -1),
+        (try_end),
+        (faction_set_slot, ":party_current_faction", slot_faction_temp_peace_or_war_ally, ":is_ally"),
+    (try_end),
+    #End Nero
+
     (try_for_parties, ":party_no"),
         (party_is_active, ":party_no"),
         (store_faction_of_party, ":party_current_faction", ":party_no"),
@@ -46140,43 +46190,11 @@ scripts = scripts_hardcoded + [
         (party_get_slot, ":party_original_faction", ":party_no", slot_center_original_faction),
         (party_get_slot, ":party_ex_faction", ":party_no", slot_center_ex_faction),
 
-        #Nero, include Allies into strength calculation
-        (assign, ":is_ally", 0), #are they allies?, also include allies into strength calculation
-        #1 = allies of actor
-        #-1 allies of target
+        #Nero, include Allies into strength calculation (worked out per faction above)
+        (faction_get_slot, ":is_ally", ":party_current_faction", slot_faction_temp_peace_or_war_ally),
         #End Nero
         #total strengths
         (try_begin),
-            #Nero, include Allies into strength calculation
-            #check if party is part of an ally
-            (call_script, "script_diplomacy_faction_get_diplomatic_status_with_faction", ":party_current_faction", ":actor_faction"),
-            (assign, ":duration_of_status_actor", reg1),
-            (call_script, "script_diplomacy_faction_get_diplomatic_status_with_faction", ":party_current_faction", ":target_faction"),
-            (assign, ":duration_of_status_target", reg1),
-            (try_begin), #dont consider if allied with both
-                (gt, ":duration_of_status_target", dplmc_treaty_defense_days_expire),
-                (gt, ":duration_of_status_actor", dplmc_treaty_defense_days_expire),
-                (assign, ":is_ally", 0),
-            (else_try),
-                (is_between, ":duration_of_status_actor", dplmc_treaty_defense_days_expire + 1, dplmc_treaty_defense_days_initial + 1),
-                (assign, ":is_ally", 1),
-            (else_try),
-                (is_between, ":duration_of_status_actor", dplmc_treaty_alliance_days_expire + 1, dplmc_treaty_alliance_days_initial + 1),
-                (assign, ":is_ally", 1),
-            (else_try),
-                (is_between, ":duration_of_status_actor", dplmc_treaty_tributary_days_expire + 1, dplmc_treaty_tributary_days_initial + 1),
-                (assign, ":is_ally", 1),
-            (else_try),
-                (is_between, ":duration_of_status_target", dplmc_treaty_defense_days_expire + 1, dplmc_treaty_defense_days_initial + 1),
-                (assign, ":is_ally", -1),
-            (else_try),
-                (is_between, ":duration_of_status_target", dplmc_treaty_alliance_days_expire + 1, dplmc_treaty_alliance_days_initial + 1),
-                (assign, ":is_ally", -1),
-            (else_try),
-                (is_between, ":duration_of_status_target", dplmc_treaty_tributary_days_expire + 1, dplmc_treaty_tributary_days_initial + 1),
-                (assign, ":is_ally", -1),
-            (try_end),
-            #End Nero
             (faction_get_slot, ":faction_strength", ":party_current_faction", slot_faction_temp_slot),
             (val_add, ":faction_strength", ":party_value"),
             (faction_set_slot, ":party_current_faction", slot_faction_temp_slot, ":faction_strength"),
@@ -70386,6 +70404,19 @@ scripts = scripts_hardcoded + [
     (try_end),
 ]),
 
+# script_horde_init
+# INPUT: arg1 = party_no
+# OUTPUT: none
+# Makes a steppe horde a horde in the eyes of the mod's AI: its own party type and a fighting personality.
+# Called for every new horde
+("horde_init", [
+    (store_script_param, ":party_no", 1),
+
+    (party_set_slot, ":party_no", slot_party_type, spt_horde),
+    (party_set_aggressiveness, ":party_no", 6), #same values as horde_personality in header_parties.py
+    (party_set_courage, ":party_no", 11),
+]),
+
 ##spawns a party using party template
 ## returns party id in reg0
 ("spawn_party", [
@@ -77992,10 +78023,14 @@ scripts = scripts_hardcoded + [
     (assign, ":num_of_cohorts_of_type", 0),
 
     (assign, ":cohort_begin", slot_cohort_begin),
+    (assign, ":cohort_end", slot_cohort_end),
     (try_begin),
         (is_between, ":party_no", centers_begin, centers_end),
         (assign, ":cohort_begin", slot_cohort_town_begin),
+        (assign, ":cohort_end", slot_cohort_town_end),
     (try_end),
+    (call_script, "script_cohort_mark_claimed_troops", ":party_no", ":cohort_begin", ":cohort_end"),
+    (assign, ":claim_stamp", reg0),
 
     (assign, ":lord_faction", -1),
     (assign, ":cur_center_faction", -1),
@@ -78111,19 +78146,8 @@ scripts = scripts_hardcoded + [
 
         (party_count_members_of_type, ":cur_number_troops", ":party_no", ":cur_troop_id"),
         ##correct for upgrades
-        (try_begin),
-            (call_script, "script_cf_troop_has_experienced_version", ":cur_troop_id"),
-            (troop_get_upgrade_troop, ":cur_troop_upgrade_1", ":cur_troop_id", 0),
-            (troop_get_upgrade_troop, ":cur_troop_upgrade_2", ":cur_troop_upgrade_1", 0),
-            (party_count_members_of_type, ":cur_addition", ":party_no", ":cur_troop_upgrade_1"),
-            (val_add, ":cur_number_troops", ":cur_addition"),
-            (party_count_members_of_type, ":cur_addition", ":party_no", ":cur_troop_upgrade_2"),
-            (val_add, ":cur_number_troops", ":cur_addition"),
-
-            # (assign, reg1, ":cur_addition"),
-            # (str_store_troop_name, s10, ":cur_troop_id"),
-            # (display_message, "@Check correction of veterans {s10}: {reg1}"),
-        (try_end),
+        (call_script, "script_cohort_count_upgrades", ":party_no", ":cur_troop_id", ":claim_stamp", cohort_upgrade_depth),
+        (val_add, ":cur_number_troops", reg0),
 
         (try_for_range, ":unused", 0, ":num_of_cohorts_of_type"),
             (val_sub, ":cur_number_troops", ":needed_troops_of_type"),
@@ -78370,86 +78394,72 @@ scripts = scripts_hardcoded + [
 ]),
 
 
-("cf_troop_has_experienced_version", [
-    (store_script_param, ":troop_no", 1),
-    (this_or_next|is_between, ":troop_no", "trp_legio_xxii_primigenia", "trp_aquilifer_xxii"),
-    (this_or_next|eq, ":troop_no", "trp_caucasian_cataphract"),
-    (this_or_next|eq, ":troop_no", "trp_caucasian_medium_horsearcher"),
-    (this_or_next|eq, ":troop_no", "trp_caucasian_heavy_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_dacian_heavy_inf"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_elite_infantry"),
-    (this_or_next|eq, ":troop_no", "trp_vigilia"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_slinger"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_skrimisher"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_light_axeman"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_medium_horseman"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_horsearcher"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_cataphract"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_heavy_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_heavy_inf"),
-    (this_or_next|eq, ":troop_no", "trp_eastern_light_archer"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_horsearcher"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_cataphract"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_medium_horseman"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_spear_levy"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_light_axeman"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_slinger"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_skrimisher"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_heavy_maceman"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_heavy_inf"),
-    (this_or_next|eq, ":troop_no", "trp_armenian_elite_infantry"),
-    (this_or_next|eq, ":troop_no", "trp_dacian_noble_inf"),
-    (this_or_next|eq, ":troop_no", "trp_dacian_noble_cav"),
-    (this_or_next|eq, ":troop_no", "trp_dacian_flaxman"),
-    (this_or_next|eq, ":troop_no", "trp_sarmatian_heavy_horsearcher"),
-    (this_or_next|eq, ":troop_no", "trp_sarmatian_noble_horseman"),
-    (this_or_next|eq, ":troop_no", "trp_sarmatian_heavy_horseman"),
-    (this_or_next|eq, ":troop_no", "trp_sarmatian_light_horseman"),
-    (this_or_next|eq, ":troop_no", "trp_sarmatian_light_horsearcher"),
-    (this_or_next|eq, ":troop_no", "trp_sarmatian_light_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_sarmatian_archers"),
-    (this_or_next|eq, ":troop_no", "trp_dacian_light_swordman"),
-    (this_or_next|eq, ":troop_no", "trp_dacian_light_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_dacian_skirmishers"),
-    (this_or_next|eq, ":troop_no", "trp_dacian_archers"),
-    (this_or_next|eq, ":troop_no", "trp_caledonian_noble_swords"),
-    (this_or_next|eq, ":troop_no", "trp_caledonian_naked_swordman"),
-    (this_or_next|eq, ":troop_no", "trp_caledonian_horseman"),
-    (this_or_next|eq, ":troop_no", "trp_caledonian_archer"),
-    (this_or_next|eq, ":troop_no", "trp_caledonian_skirmisher"),
-    (this_or_next|eq, ":troop_no", "trp_caledonian_light_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_caledonian_light_clubman"),
-    (this_or_next|eq, ":troop_no", "trp_celtic_noble_swords"),
-    (this_or_next|eq, ":troop_no", "trp_celtic_naked_swordman"),
-    (this_or_next|eq, ":troop_no", "trp_celtic_horseman"),
-    (this_or_next|eq, ":troop_no", "trp_celtic_archer"),
-    (this_or_next|eq, ":troop_no", "trp_celtic_skirmisher"),
-    (this_or_next|eq, ":troop_no", "trp_celtic_light_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_celtic_light_clubman"),
-    (this_or_next|eq, ":troop_no", "trp_germanic_cavalry"),
-    (this_or_next|eq, ":troop_no", "trp_germanic_noble_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_germanic_noble_swordsman"),
-    (this_or_next|eq, ":troop_no", "trp_germanic_archer"),
-    (this_or_next|eq, ":troop_no", "trp_germanic_slinger"),
-    (this_or_next|eq, ":troop_no", "trp_germanic_skirmisher"),
-    (this_or_next|eq, ":troop_no", "trp_germanic_light_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_germanic_light_clubman"),
-    (this_or_next|eq, ":troop_no", "trp_judean_skirmisher"),
-    (this_or_next|eq, ":troop_no", "trp_judean_slinger"),
-    (this_or_next|eq, ":troop_no", "trp_judean_elite"),
-    (this_or_next|eq, ":troop_no", "trp_judean_cav"),
-    (this_or_next|eq, ":troop_no", "trp_judean_light_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_judean_light_clubman"),
-    (this_or_next|eq, ":troop_no", "trp_judean_archer"),
-    (this_or_next|eq, ":troop_no", "trp_bosporan_light_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_bosporan_elite"),
-    (this_or_next|eq, ":troop_no", "trp_bosporan_cav"),
-    (this_or_next|eq, ":troop_no", "trp_syrian_archer"),
-    (this_or_next|eq, ":troop_no", "trp_syrian_spearman"),
-    (this_or_next|eq, ":troop_no", "trp_syrian_horsearcher"),
-    (this_or_next|eq, ":troop_no", "trp_syrian_horseman"),
-    (this_or_next|eq, ":troop_no", "trp_syrian_heavy_cav"),
-    (eq, ":troop_no", "trp_bosporan_archer"),
+# script_cohort_mark_claimed_troops
+# Marks every troop listed by one of the party's cohorts with a new stamp in slot_troop_cohort_claim_stamp.
+# Upgraded soldiers of such a troop belong to that cohort, so script_cohort_count_upgrades stops there.
+# Input: arg1 = party_no, arg2 = first cohort slot, arg3 = end of the cohort slots (exclusive)
+# Output: reg0 = stamp
+("cohort_mark_claimed_troops", [
+    (store_script_param, ":party_no", 1),
+    (store_script_param, ":cohort_begin", 2),
+    (store_script_param, ":cohort_end", 3),
+
+    (assign, ":stamp", "$g_cohort_claim_stamp"),
+    (val_add, ":stamp", 1),
+    (assign, "$g_cohort_claim_stamp", ":stamp"),
+
+    (try_for_range, ":cohort_slot", ":cohort_begin", ":cohort_end"),
+        (party_get_slot, ":cohort", ":party_no", ":cohort_slot"),
+        (gt, ":cohort", 1),
+        (party_clear, "p_temp_party_2"),
+        (party_add_template, "p_temp_party_2", ":cohort"),
+        (party_get_num_companion_stacks, ":num_stacks", "p_temp_party_2"),
+        (try_for_range, ":stack", 0, ":num_stacks"),
+            (party_stack_get_troop_id, ":troop", "p_temp_party_2", ":stack"),
+            (troop_set_slot, ":troop", slot_troop_cohort_claim_stamp, ":stamp"),
+        (try_end),
+    (try_end),
+    (party_clear, "p_temp_party_2"),
+    (assign, reg0, ":stamp"),
+]),
+
+# script_cohort_count_upgrades
+# Counts the party members that were upgraded from troop_no (both upgrade paths, all levels).
+# Stops at upgrades that a cohort of the party lists itself (marked with the stamp): they count for that cohort.
+# Input: arg1 = party_no, arg2 = troop_no, arg3 = stamp from script_cohort_mark_claimed_troops, arg4 = levels left
+# Output: reg0 = number of upgraded members
+("cohort_count_upgrades", [
+    (store_script_param, ":party_no", 1),
+    (store_script_param, ":troop_no", 2),
+    (store_script_param, ":stamp", 3),
+    (store_script_param, ":depth", 4),
+
+    (assign, ":count", 0),
+    (try_begin),
+        (gt, ":depth", 0),
+        (store_sub, ":next_depth", ":depth", 1),
+        (troop_get_upgrade_troop, ":upgrade_1", ":troop_no", 0),
+        (troop_get_upgrade_troop, ":upgrade_2", ":troop_no", 1),
+        (try_begin),
+            (eq, ":upgrade_2", ":upgrade_1"),
+            (assign, ":upgrade_2", 0),
+        (try_end),
+        (try_for_range, ":path", 0, 2),
+            (assign, ":upgrade", ":upgrade_1"),
+            (try_begin),
+                (eq, ":path", 1),
+                (assign, ":upgrade", ":upgrade_2"),
+            (try_end),
+            (gt, ":upgrade", 0),
+            (neg|troop_is_hero, ":upgrade"),
+            (neg|troop_slot_eq, ":upgrade", slot_troop_cohort_claim_stamp, ":stamp"),
+            (party_count_members_of_type, ":members", ":party_no", ":upgrade"),
+            (val_add, ":count", ":members"),
+            (call_script, "script_cohort_count_upgrades", ":party_no", ":upgrade", ":stamp", ":next_depth"),
+            (val_add, ":count", reg0),
+        (try_end),
+    (try_end),
+    (assign, reg0, ":count"),
 ]),
 
 ("cohort_refil_garrison", [
@@ -78460,6 +78470,9 @@ scripts = scripts_hardcoded + [
 
     # (assign, reg22, ":party_template"),
     # (display_message, "@{reg22} party template"),
+
+    (call_script, "script_cohort_mark_claimed_troops", ":party_no", slot_cohort_town_begin, slot_cohort_town_end),
+    (assign, ":claim_stamp", reg0),
 
     (party_clear, "p_temp_party"),
     (party_add_template, "p_temp_party", ":party_template"),
@@ -78503,17 +78516,11 @@ scripts = scripts_hardcoded + [
             (val_add, ":correction", reg0),
         (try_end),
 
-        (party_count_members_of_type, reg11, ":party_no", ":cur_troop_id"),
         # #correct for upgrades
-        (try_begin),
-            (call_script, "script_cf_troop_has_experienced_version", ":cur_troop_id"),
-            (troop_get_upgrade_troop, ":cur_troop_upgrade_1", ":cur_troop_id", 0),
-            (troop_get_upgrade_troop, ":cur_troop_upgrade_2", ":cur_troop_upgrade_1", 0),
-            (party_count_members_of_type, ":cur_addition", ":party_no", ":cur_troop_upgrade_1"),
-            (val_add, reg11, ":cur_addition"),
-            (party_count_members_of_type, ":cur_addition", ":party_no", ":cur_troop_upgrade_2"),
-            (val_add, reg11, ":cur_addition"),
-        (try_end),
+        (call_script, "script_cohort_count_upgrades", ":party_no", ":cur_troop_id", ":claim_stamp", cohort_upgrade_depth),
+        (assign, ":upgraded", reg0),
+        (party_count_members_of_type, reg11, ":party_no", ":cur_troop_id"),
+        (val_add, reg11, ":upgraded"),
 
         (try_for_range, ":unused", 0, ":num_of_cohorts_of_type"),
             (val_sub, reg11, reg1),

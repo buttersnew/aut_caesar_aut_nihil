@@ -8601,6 +8601,8 @@ scripts_hardcoded = [
             # (neg|party_slot_eq, ":party_no_seen", slot_party_type, spt_patrol),
             (neg|party_slot_eq, ":party_no_seen", slot_party_type, spt_rebellion),
             (neg|party_slot_eq, ":party_no_seen", slot_party_type, spt_minor_faction_raiders),
+            #lords on a campaign must see a horde coming, or they walk into it
+            (neg|party_slot_eq, ":party_no_seen", slot_party_type, spt_horde),
 
             (assign, ":trigger_result", 0),
         (try_end),
