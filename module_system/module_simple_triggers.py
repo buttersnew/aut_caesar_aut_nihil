@@ -11368,7 +11368,9 @@ simple_triggers = [
 ##this trigger handels persecution of christians
 (46, [
     (call_script, "script_execude_debug_message", 176),
-    (assign, "$g_wait_judgment", 0),
+    (troop_set_slot, "trp_global_variables", g_judgment_wait_pagan, 0),
+    (troop_set_slot, "trp_global_variables", g_judgment_wait_christ, 0),
+    (troop_set_slot, "trp_global_variables", g_judgment_wait_jewish, 0),
 
     (store_random_in_range, ":center_no", towns_begin, towns_end),
     (store_faction_of_party, ":faction", ":center_no"),
