@@ -29,6 +29,17 @@ def run(request):
     if request.get("plan_counters") is not None:
         from . import counters
         result["plan"] = counters.plan(program, request["plan_counters"])
+    if request.get("diff_info"):
+        from . import difftest
+        wanted = request["diff_info"]
+        result["diff"] = difftest.info(program, wanted["names"], wanted.get("source", False))
+        result["constants"] = {name: getattr(program.ms.constants, name, None) for name in wanted.get("resolve", [])}
+        from .blocks import identifier
+        ids = {}
+        for name in wanted.get("resolve_ids", []):
+            prefix, _, rest = name.lower().partition("_")
+            ids[name] = program.index.get(prefix, {}).get(identifier(rest))
+        result["ids"] = ids
     if request.get("blocks"):
         result["blocks"] = block_table(program)
     return result

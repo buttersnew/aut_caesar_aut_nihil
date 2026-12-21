@@ -91,6 +91,46 @@ committed version instead of the working tree, e.g. to compare before and after 
   despite charge orders), so it measures formation and AI triggers with ~600 agents, not melee and hit
   triggers. For melee and other missions use `record`.
 
+## Differential test (a refactor must not change the game)
+
+For optimizations and refactors that must keep the outcome identical, compare the old and the new version of a
+script on every real call:
+
+```powershell
+python tests/check.py engine campaign --diff script_a,script_b [--diff-base HEAD] --hours 2880
+```
+
+The test build keeps the script id as a wrapper that, per call, draws a seed, runs `<name>_old` (source text
+from `--diff-base`) with that seed, restores the state, reseeds, runs `<name>_new` (working tree) and compares.
+The new result stays. Exit code 1 and `DIFF RESULT: FAILED` on any difference; details (call number, slot,
+old and new value) are listed under the table.
+
+Compared: success or failure, one extra random draw after each version (same number of random numbers used),
+the registers, string registers and globals either version can write, every slot written (recorded live, so
+computed slot arrays are covered), troop inventories and gold changed by inventory operations, and the sequence
+of other state-changing operations with their operands.
+
+- `--diff-ignore-slots faction:slot_x,party:45`: scratch slots that only one version uses (they always differ).
+- `--diff-ignore-objects trp_temp_array_c`: every slot of these objects (scratch arrays only one version uses).
+- Without a commit of the old version: `git stash create` before editing prints a commit id of the working
+  tree (changes nothing, not on any branch); use it as `--diff-base`.
+- `--diff-helpers a,b`: scripts the tested ones call that changed too; the old version then calls their old
+  version.
+- `--diff-selftest`: adds deliberate differences to the new version (random, slot, reg, sreg, global, operation,
+  failure, inventory) and reports how many were detected. Run it once per new kind of script (48-72 hours).
+- A note `not executed in the old run` names operations that cannot be undone (parties, quests, relations): the
+  old version only records them, so a difference that depends on their effect can be a false alarm. Read the
+  details before changing code.
+- A reported difference can be a real behaviour change in the working tree. Diff against the commit before
+  the change (`--diff-base`), and keep unrelated uncommitted changes out of the tested scripts.
+- The profiler is off in diff runs (the wrappers distort timings): measure with a separate normal run.
+- State-changing operations that run in both versions (inventory and gold, attaching and detaching parties,
+  merchandise settings, trigger results) are listed in `tests/mstest/difftest.py` (`TROOP_INVENTORY_OPS`,
+  `PARTY_ATTACH_OPS`, `RERUN_OPS`). If a false alarm starts right after another such operation, consider making it
+  restorable there the same way. Tested December 2026: WSE2 operation hooks cannot skip an operation (every return value except
+  `true` fails the block), and a hook also sees operations of engine callbacks; the tool uses script copies
+  for that reason.
+
 ## Screenshots (visual checks such as shaders and lighting)
 
 `python tests/check.py engine shot` builds the test module, starts the quick battle in the test window (tell

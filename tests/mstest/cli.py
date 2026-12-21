@@ -52,6 +52,17 @@ def main(argv):
                    "battle, mt_<template>, block names or module files (comma separated)")
     p.add_argument("--no-profile", action="store_true")
     p.add_argument("--ref", help="build this commit instead of the working tree")
+    p.add_argument("--diff", help="campaign: differential test of these scripts (comma separated): every call runs "
+                   "the version of --diff-base and the working tree version on the same state and compares them")
+    p.add_argument("--diff-base", default="HEAD", help="commit with the old version of the scripts (default HEAD)")
+    p.add_argument("--diff-helpers", help="scripts called by the tested ones that changed as well: the old version "
+                   "calls their old version (comma separated)")
+    p.add_argument("--diff-ignore-slots", help="slots not compared, kind:slot_name or kind:number, comma separated "
+                   "(scratch slots that only one version uses, e.g. faction:slot_faction_temp_peace_or_war_ally)")
+    p.add_argument("--diff-ignore-objects", help="objects whose slots are not compared, comma separated (scratch "
+                   "arrays that only one version uses, e.g. trp_temp_array_c)")
+    p.add_argument("--diff-selftest", action="store_true", help="add deliberate differences to the new version "
+                   "and check that each kind is reported")
     p.add_argument("--json")
     p.add_argument("--limit", type=int, default=25)
 
@@ -293,11 +304,19 @@ def cmd_engine(args):
     if count == "auto":
         count = "campaign" if args.kind == "campaign" else "battle"
     size = args.size if args.size is not None else (10 if args.kind == "shot" else 60)
+    diff = None
+    if args.diff:
+        diff = {"names": _names(args.diff), "base": args.diff_base, "helpers": _names(args.diff_helpers),
+                "selftest": args.diff_selftest,
+                "ignore": [t.strip() for t in (args.diff_ignore_slots or "").split(",") if t.strip()],
+                "ignore_objects": [t.strip() for t in (args.diff_ignore_objects or "").split(",") if t.strip()]}
     try:
         width, height = (int(v) for v in args.resolution.lower().split("x"))
+        # The wrappers run every tested script twice and call Lua: timings of a diff run mean nothing.
         report = engine.run(args.kind, hours=args.hours, seconds=args.seconds, save=args.save, count=count,
-                            profile_on=not args.no_profile, size=size, ref=args.ref, scene=args.scene,
-                            shots=args.at, camera=args.camera, day_time=args.time, resolution=(width, height))
+                            profile_on=not args.no_profile and not diff, size=size, ref=args.ref, scene=args.scene,
+                            shots=args.at, camera=args.camera, day_time=args.time, resolution=(width, height),
+                            diff=diff)
     except ValueError:
         print("--resolution needs WIDTHxHEIGHT, e.g. 1280x720")
         return 2
@@ -357,11 +376,60 @@ def cmd_engine(args):
             lines.append("  always true, reached 20+ times: %d" % len(always))
             lines.extend(show(r) for r in always[:args.limit // 2])
             lines.append("  all rates: --json <file>, or --count <block name> for one block")
+    diff_ok = True
+    if report.get("diff"):
+        diff_ok = _diff_lines(report["diff"], lines, args.limit)
     print("\n".join(lines))
     _dump(args.json, report)
     if args.kind == "shot" and len(report.get("screenshots", [])) < len(engine.parse_times(args.at)):
         return 2
-    return 0 if report["finished"] else 2
+    if not report["finished"]:
+        return 2
+    return 0 if diff_ok else 1
+
+
+def _names(text):
+    return [n.strip().lower().removeprefix("script_") for n in (text or "").split(",") if n.strip()]
+
+
+def _diff_lines(diff, lines, limit):
+    from . import difftest
+    lines.append("Differential test: %s -> working tree%s" % (diff["base"], " (selftest)" if diff["selftest_run"] else ""))
+    lines.append("  %-58s %9s %9s" % ("script", "calls", "differ"))
+    for row in diff["scripts"]:
+        cats = ", ".join("%s %d" % (k, v) for k, v in sorted(row["categories"].items()))
+        lines.append("  %-58s %9d %9d%s" % (row["name"], row["calls"], row["differing"], "  (%s)" % cats if cats else ""))
+        lines.append("    compared: %s; %s; %s; every slot written; operations: %s" % (
+            _regs("reg", row["regs"]), _regs("s", row["sregs"]),
+            ", ".join("$" + g for g in row["globals"][:8]) + (" ..." if len(row["globals"]) > 8 else "")
+            if row["globals"] else "no globals",
+            ", ".join(row["hooks"][:8]) + (" ..." if len(row["hooks"]) > 8 else "") if row["hooks"] else "none"))
+    if diff["ignored"]:
+        lines.append("    not compared: %s" % ", ".join(diff["ignored"]))
+    names = {row["number"]: row["name"] for row in diff["scripts"]}
+    for number in sorted({row["number"] for row in diff["selftest"]}):
+        rows = [row for row in diff["selftest"] if row["number"] == number and row["mutation"] != "none"]
+        lines.append("  selftest %s: %s" % (names.get(number), ", ".join(
+            "%s %d/%d" % (row["mutation"], row["detected"], row["calls"]) for row in rows)))
+    for warning in diff["warnings"][:limit]:
+        lines.append("  note: " + warning)
+    for entry in diff["details"][:limit]:
+        lines.append("  " + entry[0])
+        lines.extend("      " + more for more in entry[1:])
+    ok, problems = difftest.verdict(diff)
+    if diff["open"]:
+        problems.append("%d wrapper calls were still running when the run ended" % diff["open"])
+        ok = False
+    lines.append("DIFF RESULT: %s" % ("OK, no differences" if ok else "FAILED - " + "; ".join(problems)))
+    return ok
+
+
+def _regs(prefix, values):
+    if not values:
+        return "no %s" % ("registers" if prefix == "reg" else "string registers")
+    if len(values) == 128:
+        return "all %s" % ("registers" if prefix == "reg" else "string registers")
+    return ", ".join("%s%d" % (prefix, v) for v in values)
 
 
 def cmd_profile(args):

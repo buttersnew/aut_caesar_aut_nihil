@@ -23,7 +23,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import compiling, counters, paths, profile, runner, sandbox
+from . import compiling, counters, difftest, paths, profile, runner, sandbox
 
 MODULE = "acan_test"
 SERVER_EXE = "mb_warband_wse2_dedicated_campaign_x64.exe"
@@ -175,8 +175,9 @@ SHOT_SCRIPTS = '''("acan_shot_camera", [
 '''
 
 
-def build(kind, count=None, battle=None, ref=None):
-    """Compile a test build (working tree, or ref) into the isolated module folder."""
+def build(kind, count=None, battle=None, ref=None, diff=None):
+    """Compile a test build (working tree, or ref) into the isolated module folder.
+    diff: {"names": [...], "base": ref, "helpers": [...], "selftest": bool} for a differential test."""
     dev = dev_module()
     if ref:
         box = sandbox.from_commit(ref)
@@ -185,6 +186,15 @@ def build(kind, count=None, battle=None, ref=None):
         box = sandbox.from_working_tree("engine", seed=dev)
     systems = box.ms / "systems"
     plan = None
+    spec = None
+    if diff:
+        try:
+            spec = difftest.prepare(box, diff["base"], diff["names"], diff.get("helpers", ()),
+                                    diff.get("selftest", False), diff.get("ignore", ()),
+                                    diff.get("ignore_objects", ()))
+        except difftest.DiffError as e:
+            difftest.cleanup(box)
+            raise EngineError(str(e))
     if count:
         result = runner.worker(box, {"plan_counters": count})
         if not result.get("ok"):
@@ -200,6 +210,7 @@ def build(kind, count=None, battle=None, ref=None):
     finally:
         for name in ("acan_counters.json", "acan_counters.py", "acan_battle.py"):
             (systems / name).unlink(missing_ok=True)
+        difftest.cleanup(box)
     if not result["successful"]:
         raise EngineError("test build failed to compile:\n" + "\n".join(m["text"] for m in result["messages"][:5]))
     module = root() / "Modules" / MODULE
@@ -210,7 +221,7 @@ def build(kind, count=None, battle=None, ref=None):
     intervals = [b["event"] for b in blocks if b["kind"] == "simple_trigger" and isinstance(b.get("event"), (int, float))
                  and b["event"] > 0]
     step = max(0.004, min(intervals)) if intervals else 0.05
-    return {"box": box, "plan": plan, "blocks": blocks, "step": step, "script_ids": _script_ids(box)}
+    return {"box": box, "plan": plan, "blocks": blocks, "step": step, "script_ids": _script_ids(box), "diff": spec}
 
 
 def _script_ids(box):
@@ -234,6 +245,7 @@ function acan_try(label, f, ...)
 end
 function acan_finish()
   if acan_dump_counters then pcall(acan_dump_counters, "acan_counters.txt") end
+  if acan_dump_diff then acan_try("acan_dump_diff", acan_dump_diff, "acan_diff.txt") end
   local f = io.open("acan_done.txt", "w"); f:write("done"); f:close()
 end
 '''
@@ -433,12 +445,14 @@ def _cleanup_documents():
 
 def run(kind, hours=24.0, seconds=60, warmup=5, save=None, count=None, profile_on=True, size=60,
         factions=("fac_kingdom_7", "fac_kingdom_1"), scene="scn_quick_battle_scene_1", ref=None, timeout=None,
-        shots="8", camera=None, day_time=None, resolution=(1280, 720)):
+        shots="8", camera=None, day_time=None, resolution=(1280, 720), diff=None):
     if kind == "shot":
         times, camera, profile_on, count = parse_times(shots), parse_camera(camera), False, None
+    if diff and (kind != "campaign" or ref):
+        raise EngineError("the differential test runs on campaign runs of the working tree only (no --ref)")
     base = prepare_root()
     battle = {"faction1": factions[0], "faction2": factions[1], "size": size, "scene": scene}
-    made = build(kind, count=count, battle=battle if kind in ("battle", "shot") else None, ref=ref)
+    made = build(kind, count=count, battle=battle if kind in ("battle", "shot") else None, ref=ref, diff=diff)
     module = base / "Modules" / MODULE
     if kind != "shot":
         return _run(kind, base, made, module, hours, seconds, warmup, save, profile_on, timeout)
@@ -481,11 +495,13 @@ def _run(kind, base, made, module, hours, seconds, warmup, save, profile_on, tim
     (lua / "msfiles").mkdir(parents=True, exist_ok=True)
     for name in ("header_operations.py", "header_triggers.py"):  # Lua maps operation names with these
         shutil.copyfile(made["box"].ms / name, lua / "msfiles" / name)
-    for name in ("acan_log.txt", "acan_done.txt", "acan_counters.txt"):
+    for name in ("acan_log.txt", "acan_done.txt", "acan_counters.txt", difftest.RESULT_FILE):
         (lua / name).unlink(missing_ok=True)
     code = LUA_COMMON
     if made["plan"]:
         code += counters.lua_dump(len(made["plan"]["counters"]))
+    if made.get("diff"):
+        code += difftest.lua(made["diff"])
     flag = "true" if profile_on else "false"
     if kind == "campaign":
         code += LUA_CAMPAIGN % {"hours": float(hours), "profile": flag, "step": made["step"]}
@@ -558,6 +574,10 @@ def _run(kind, base, made, module, hours, seconds, warmup, save, profile_on, tim
         report["profile"]["file"] = str(keep)
     if made["plan"] and (lua / "acan_counters.txt").exists():
         report["counters"] = counters.results(made["plan"], (lua / "acan_counters.txt").read_text())
+    if made.get("diff"):
+        result_file = lua / difftest.RESULT_FILE
+        report["diff"] = difftest.results(made["diff"], result_file.read_text(errors="replace")
+                                          if result_file.exists() else "", report["lua_log"])
     for old in base.glob("*.wseprfb"):
         old.unlink(missing_ok=True)
     return report

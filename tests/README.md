@@ -14,6 +14,7 @@ codes, file:line everywhere) and works the same for people. The agent instructio
 | `python tests/check.py findings` | All current findings, for cleaning up existing code |
 | `python tests/check.py engine campaign` | Headless campaign run in the real engine (WSE2) |
 | `python tests/check.py engine battle` | Automatic quick battle in the game client |
+| `python tests/check.py engine campaign --diff <scripts>` | Old and new version of scripts compared on every call |
 | `python tests/check.py record` | Play normally with the WSE profiler on, then read the recording |
 | `python tests/check.py profile <file>` | Read any `.wseprfb` recording (formats 1 and 2) |
 | `python tests/check.py selftest` | Tests of the framework (`ACAN_SLOW_TESTS=1` adds end-to-end tests) |
@@ -69,6 +70,12 @@ results.
   Lua hooks `tutorial_box`/`dialog_box`/`question_box` away and orders both sides to charge.
 - *--count*: a W.R.E.C.K. plugin in the test build adds two counters (global variables, appended after the
   existing ones) around every condition group of the selected blocks.
+- *--diff*: differential test (`mstest/difftest.py`). The worker analyses both versions (what they can write,
+  the call graph); a plugin appends `<name>_old` (source text from the base commit, evaluated in the new
+  module's namespace), `<name>_new`, and copies of called scripts in which state-changing operations report to
+  Lua (`_acanrec` for the old run: report only, `_acanrun` for the new run: report and run), and turns
+  `<name>` into a wrapper. Lua (`lua_call`) takes snapshots of registers, string registers, globals, slots
+  (`*_set_slot` hooks) and troop inventories, restores them between the runs and compares.
 
 The engine creates `Documents\Mount&Blade Warband WSE2\acan_test\` for module settings and the savegame
 copy; it is deleted after each run. Your `rgl_config.ini` and `controls.ini` are checked before and after.
@@ -91,4 +98,5 @@ The game folder is found through the `[dev]` export folder in `module_info.py` /
 | `mstest/indexing.py`, `layout.py` | Computed slot and entity indexes; begin/end groups of the constants |
 | `mstest/runner.py`, `worker.py`, `tasks.py` | Working tree vs. base, analysis process |
 | `mstest/engine.py`, `counters.py`, `profile.py` | Engine runs, condition counters, profiler reader |
+| `mstest/difftest.py` | Differential test: old and new version of scripts compared on every call |
 | `selftest/` | Tests of the framework |
