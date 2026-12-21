@@ -78277,14 +78277,17 @@ scripts = scripts_hardcoded + [
             (str_store_troop_name, s1, ":cur_troop_id"),
             (assign, reg11, ":cur_number_troops"),
             (str_store_string, s5, "@{reg11} {s1} been removed. {s5}"),
-            (party_remove_members, ":party_no", ":cur_troop_id", ":cur_number_troops"),
+            #the count includes upgraded soldiers of this troop, so they must leave too
+            (call_script, "script_cohort_take_members", ":party_no", -1, ":cur_troop_id", ":cur_number_troops", ":claim_stamp", cohort_upgrade_depth),
         (else_try),
             (str_store_troop_name, s1, ":cur_troop_id"),
             (assign, reg1, ":needed_troops_of_type"),
             (assign, reg11, ":cur_number_troops"),
             (str_store_string, s5, "@{reg11} of {reg1} {s1}. {s5}"),
-            (call_script, "script_game_get_troop_wage", ":cur_troop_id", ":party_no"),
-            (val_mul, reg0, ":cur_number_troops"),
+            #upgraded soldiers are paid their own wage; earlier cohorts with this troop claim the first soldiers
+            (store_mul, ":claimed_before", ":num_of_cohorts_of_type", ":needed_troops_of_type"),
+            (val_add, ":claimed_before", ":correction"),
+            (call_script, "script_cohort_members_wage", ":party_no", ":cur_troop_id", ":claimed_before", ":cur_number_troops", ":claim_stamp", cohort_upgrade_depth),
             (val_add, ":total_upkeep_cost", reg0),
         (try_end),
     (try_end),
@@ -78460,6 +78463,121 @@ scripts = scripts_hardcoded + [
         (try_end),
     (try_end),
     (assign, reg0, ":count"),
+]),
+
+# script_cohort_take_members
+# Takes up to count soldiers of a cohort troop out of a party: first troop_no itself, then the soldiers
+# upgraded from it (the same ones script_cohort_count_upgrades counts), so upgraded soldiers are not left behind.
+# Input: arg1 = party_from, arg2 = party_to (-1: only remove them), arg3 = troop_no, arg4 = count,
+#        arg5 = stamp from script_cohort_mark_claimed_troops, arg6 = levels left
+# Output: reg0 = number of soldiers taken
+("cohort_take_members", [
+    (store_script_param, ":party_from", 1),
+    (store_script_param, ":party_to", 2),
+    (store_script_param, ":troop_no", 3),
+    (store_script_param, ":count", 4),
+    (store_script_param, ":stamp", 5),
+    (store_script_param, ":depth", 6),
+
+    (assign, ":taken", 0),
+    (try_begin),
+        (gt, ":count", 0),
+        (party_count_members_of_type, ":members", ":party_from", ":troop_no"),
+        (val_min, ":members", ":count"),
+        (gt, ":members", 0),
+        (party_remove_members, ":party_from", ":troop_no", ":members"),
+        (val_add, ":taken", ":members"),
+        (ge, ":party_to", 0),
+        (party_add_members, ":party_to", ":troop_no", ":members"),
+    (try_end),
+
+    (try_begin),
+        (lt, ":taken", ":count"),
+        (gt, ":depth", 0),
+        (store_sub, ":next_depth", ":depth", 1),
+        (troop_get_upgrade_troop, ":upgrade_1", ":troop_no", 0),
+        (troop_get_upgrade_troop, ":upgrade_2", ":troop_no", 1),
+        (try_begin),
+            (eq, ":upgrade_2", ":upgrade_1"),
+            (assign, ":upgrade_2", 0),
+        (try_end),
+        (try_for_range, ":path", 0, 2),
+            (lt, ":taken", ":count"),
+            (assign, ":upgrade", ":upgrade_1"),
+            (try_begin),
+                (eq, ":path", 1),
+                (assign, ":upgrade", ":upgrade_2"),
+            (try_end),
+            (gt, ":upgrade", 0),
+            (neg|troop_is_hero, ":upgrade"),
+            (neg|troop_slot_eq, ":upgrade", slot_troop_cohort_claim_stamp, ":stamp"),
+            (store_sub, ":left", ":count", ":taken"),
+            (call_script, "script_cohort_take_members", ":party_from", ":party_to", ":upgrade", ":left", ":stamp", ":next_depth"),
+            (val_add, ":taken", reg0),
+        (try_end),
+    (try_end),
+    (assign, reg0, ":taken"),
+]),
+
+# script_cohort_members_wage
+# Weekly wage of count soldiers of a cohort troop, in the order script_cohort_take_members takes them:
+# first troop_no itself, then the soldiers upgraded from it, each at his own wage. The first skip soldiers
+# in that order belong to earlier cohorts and are not counted.
+# Input: arg1 = party_no, arg2 = troop_no, arg3 = skip, arg4 = count,
+#        arg5 = stamp from script_cohort_mark_claimed_troops, arg6 = levels left
+# Output: reg0 = wage, reg1 = skip left, reg2 = count left (both used by the recursion)
+("cohort_members_wage", [
+    (store_script_param, ":party_no", 1),
+    (store_script_param, ":troop_no", 2),
+    (store_script_param, ":skip", 3),
+    (store_script_param, ":count", 4),
+    (store_script_param, ":stamp", 5),
+    (store_script_param, ":depth", 6),
+
+    (assign, ":wage", 0),
+    (try_begin),
+        (gt, ":count", 0),
+        (party_count_members_of_type, ":members", ":party_no", ":troop_no"),
+        (store_sub, ":not_skipped", ":members", ":skip"),
+        (val_max, ":not_skipped", 0),
+        (val_sub, ":skip", ":members"),
+        (val_max, ":skip", 0),
+        (val_min, ":not_skipped", ":count"),
+        (gt, ":not_skipped", 0),
+        (call_script, "script_game_get_troop_wage", ":troop_no", ":party_no"),
+        (store_mul, ":wage", reg0, ":not_skipped"),
+        (val_sub, ":count", ":not_skipped"),
+    (try_end),
+
+    (try_begin),
+        (gt, ":count", 0),
+        (gt, ":depth", 0),
+        (store_sub, ":next_depth", ":depth", 1),
+        (troop_get_upgrade_troop, ":upgrade_1", ":troop_no", 0),
+        (troop_get_upgrade_troop, ":upgrade_2", ":troop_no", 1),
+        (try_begin),
+            (eq, ":upgrade_2", ":upgrade_1"),
+            (assign, ":upgrade_2", 0),
+        (try_end),
+        (try_for_range, ":path", 0, 2),
+            (gt, ":count", 0),
+            (assign, ":upgrade", ":upgrade_1"),
+            (try_begin),
+                (eq, ":path", 1),
+                (assign, ":upgrade", ":upgrade_2"),
+            (try_end),
+            (gt, ":upgrade", 0),
+            (neg|troop_is_hero, ":upgrade"),
+            (neg|troop_slot_eq, ":upgrade", slot_troop_cohort_claim_stamp, ":stamp"),
+            (call_script, "script_cohort_members_wage", ":party_no", ":upgrade", ":skip", ":count", ":stamp", ":next_depth"),
+            (val_add, ":wage", reg0),
+            (assign, ":skip", reg1),
+            (assign, ":count", reg2),
+        (try_end),
+    (try_end),
+    (assign, reg0, ":wage"),
+    (assign, reg1, ":skip"),
+    (assign, reg2, ":count"),
 ]),
 
 ("cohort_refil_garrison", [
@@ -78664,10 +78782,14 @@ scripts = scripts_hardcoded + [
         (party_get_num_companion_stacks, ":num_stacks", "p_temp_party"),
 
         (assign, ":cohort_begin", slot_cohort_begin),
+        (assign, ":cohort_end", slot_cohort_end),
         (try_begin),
             (is_between, ":party_no_1", centers_begin, centers_end),
             (assign, ":cohort_begin", slot_cohort_town_begin),
+            (assign, ":cohort_end", slot_cohort_town_end),
         (try_end),
+        (call_script, "script_cohort_mark_claimed_troops", ":party_no_1", ":cohort_begin", ":cohort_end"),
+        (assign, ":claim_stamp", reg0),
 
         (assign, ":num_of_cohorts_of_type", 0),
         (try_for_range, ":cohort_dummy", ":cohort_begin", ":party_template_slot"),
@@ -78677,7 +78799,7 @@ scripts = scripts_hardcoded + [
 
         (try_for_range, ":troop_iterator", 0, ":num_stacks"),
             (party_stack_get_troop_id, ":cur_troop_id", "p_temp_party", ":troop_iterator"),
-            (party_stack_get_size, reg1, "p_temp_party", ":troop_iterator"),
+            (party_stack_get_size, ":needed_troops_of_type", "p_temp_party", ":troop_iterator"),
 
             #we need to correct for same templates using the same troops
             (assign, ":correction", 0),
@@ -78690,28 +78812,23 @@ scripts = scripts_hardcoded + [
                 (val_add, ":correction", reg0),
             (try_end),
 
-            (party_count_members_of_type, reg11, ":party_no_1", ":cur_troop_id"),
-            # #correct for evocatus and miles troops
-            # (try_begin),
-            # (is_between, ":cur_troop_id", "trp_legio_xxii_primigenia", "trp_aquilifer_xxii"),
-            # (troop_get_upgrade_troop,":cur_troop_upgrade_1",":cur_troop_id",0),
-            # (troop_get_upgrade_troop,":cur_troop_upgrade_2",":cur_troop_upgrade_1",0),
-            # (party_count_members_of_type, ":cur_addition",":party_no_1", ":cur_troop_upgrade_1"),
-            # (val_add, reg11, ":cur_addition"),
-            # (party_count_members_of_type, ":cur_addition",":party_no_1", ":cur_troop_upgrade_2"),
-            # (val_add, reg11, ":cur_addition"),
-            # (try_end),
+            (party_count_members_of_type, ":cur_number_troops", ":party_no_1", ":cur_troop_id"),
+            #upgraded soldiers belong to the cohort as well, same count as in script_cohort_describe_strength_to_s5_and_refil
+            (call_script, "script_cohort_count_upgrades", ":party_no_1", ":cur_troop_id", ":claim_stamp", cohort_upgrade_depth),
+            (val_add, ":cur_number_troops", reg0),
 
             (try_for_range, ":unused", 0, ":num_of_cohorts_of_type"),
-                (val_sub, reg11, reg1),
+                (val_sub, ":cur_number_troops", ":needed_troops_of_type"),
             (try_end),
-            (val_sub, reg11, ":correction"), #correct it
-            (val_min, reg11, reg1),
-            (val_max, reg11, 0),
-            (party_add_members, ":party_no_2", ":cur_troop_id", reg11),
+            (val_sub, ":cur_number_troops", ":correction"), #correct it
+            (val_min, ":cur_number_troops", ":needed_troops_of_type"),
+            (val_max, ":cur_number_troops", 0),
+            #move the soldiers themselves, upgraded ones keep their rank
+            (call_script, "script_cohort_take_members", ":party_no_1", ":party_no_2", ":cur_troop_id", ":cur_number_troops", ":claim_stamp", cohort_upgrade_depth),
         (try_end),
 
-        (call_script, "script_cohort_remove_from_party", ":party_no_1", ":party_template", ":party_template_slot"),
+        #the soldiers have been moved already, only free the slot
+        (party_set_slot, ":party_no_1", ":party_template_slot", 0),
         (party_clear, "p_temp_party"),
     (else_try),
         (str_store_party_name, s1, ":party_no_2"),
@@ -79311,6 +79428,122 @@ scripts = scripts_hardcoded + [
     (party_set_slot, ":center_no", slot_cohort_town_2, ":culture_townwatch"),
     (party_set_slot, ":center_no", slot_cohort_town_3, ":culture_townwatch"),
     (party_set_slot, ":center_no", slot_cohort_town_4, ":culture_townwatch"),
+]),
+
+# script_party_get_wage_priced_for
+# Weekly wage of all non-hero soldiers of a scratch party, each priced as if he served in price_party.
+# Input: arg1 = party_no, arg2 = price_party
+# Output: reg0 = wage, reg1 = number of soldiers
+("party_get_wage_priced_for", [
+    (store_script_param_1, ":party_no"),
+    (store_script_param_2, ":price_party"),
+
+    (assign, ":wage", 0),
+    (assign, ":size", 0),
+    (party_get_num_companion_stacks, ":num_stacks", ":party_no"),
+    (try_for_range, ":i_stack", 0, ":num_stacks"),
+        (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
+        (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
+        (val_add, ":size", ":stack_size"),
+        (call_script, "script_game_get_troop_wage", ":stack_troop", ":price_party"),
+        (val_mul, reg0, ":stack_size"),
+        (val_add, ":wage", reg0),
+    (try_end),
+    (assign, reg0, ":wage"),
+    (assign, reg1, ":size"),
+]),
+
+# script_center_get_garrison_wages
+# Weekly wages of a garrison, split by who pays them, every soldier at his own wage (upgraded soldiers included).
+# Copies the garrison and takes the town watch (cohort slots 1 to 4), then the other cohorts out of the copy.
+# Input: arg1 = center_no
+# Output (full wages, garrisons pay half of the cohort and loose wages):
+#         reg0 = town watch wage (paid from the town's wealth)
+#         reg1 = wage of the other cohorts
+#         reg2 = wage of the soldiers that belong to no cohort, heroes included
+#         reg3 = town watch size, reg4 = cohort size, reg5 = size of the soldiers without cohort
+("center_get_garrison_wages", [
+    (store_script_param_1, ":center_no"),
+
+    (call_script, "script_cohort_mark_claimed_troops", ":center_no", slot_cohort_town_begin, slot_cohort_town_end),
+    (assign, ":claim_stamp", reg0),
+
+    #copy the garrison without heroes, heroes count as soldiers without cohort
+    (party_clear, "p_temp_party_2"),
+    (assign, ":hero_wage", 0),
+    (assign, ":hero_size", 0),
+    (party_get_num_companion_stacks, ":num_stacks", ":center_no"),
+    (try_for_range, ":i_stack", 0, ":num_stacks"),
+        (party_stack_get_troop_id, ":stack_troop", ":center_no", ":i_stack"),
+        (party_stack_get_size, ":stack_size", ":center_no", ":i_stack"),
+        (try_begin),
+            (troop_is_hero, ":stack_troop"),
+            (call_script, "script_game_get_troop_wage", ":stack_troop", ":center_no"),
+            (val_mul, reg0, ":stack_size"),
+            (val_add, ":hero_wage", reg0),
+            (val_add, ":hero_size", ":stack_size"),
+        (else_try),
+            (party_add_members, "p_temp_party_2", ":stack_troop", ":stack_size"),
+        (try_end),
+    (try_end),
+    (call_script, "script_party_get_wage_priced_for", "p_temp_party_2", ":center_no"),
+    (assign, ":all_wage", reg0),
+    (assign, ":all_size", reg1),
+
+    #take out the cohorts in slot order, the town watch first
+    (assign, ":after_watch_wage", ":all_wage"),
+    (assign, ":after_watch_size", ":all_size"),
+    (try_for_range, ":cohort_slot", slot_cohort_town_begin, slot_cohort_town_end),
+        (try_begin),
+            (party_get_slot, ":cohort", ":center_no", ":cohort_slot"),
+            (gt, ":cohort", 1),
+            (party_clear, "p_temp_party"),
+            (party_add_template, "p_temp_party", ":cohort"),
+            (party_get_num_companion_stacks, ":num_template_stacks", "p_temp_party"),
+            (try_for_range, ":i_stack", 0, ":num_template_stacks"),
+                (party_stack_get_troop_id, ":cohort_troop", "p_temp_party", ":i_stack"),
+                (party_stack_get_size, ":cohort_needed", "p_temp_party", ":i_stack"),
+                (call_script, "script_cohort_take_members", "p_temp_party_2", -1, ":cohort_troop", ":cohort_needed", ":claim_stamp", cohort_upgrade_depth),
+            (try_end),
+        (try_end),
+        (eq, ":cohort_slot", slot_cohort_town_4),
+        (call_script, "script_party_get_wage_priced_for", "p_temp_party_2", ":center_no"),
+        (assign, ":after_watch_wage", reg0),
+        (assign, ":after_watch_size", reg1),
+    (try_end),
+    (party_clear, "p_temp_party"),
+
+    #what is left belongs to no cohort
+    (call_script, "script_party_get_wage_priced_for", "p_temp_party_2", ":center_no"),
+    (assign, ":loose_wage", reg0),
+    (assign, ":loose_size", reg1),
+    (party_clear, "p_temp_party_2"),
+
+    (store_sub, reg0, ":all_wage", ":after_watch_wage"),
+    (store_sub, reg1, ":after_watch_wage", ":loose_wage"),
+    (store_add, reg2, ":loose_wage", ":hero_wage"),
+    (store_sub, reg3, ":all_size", ":after_watch_size"),
+    (store_sub, reg4, ":after_watch_size", ":loose_size"),
+    (store_add, reg5, ":loose_size", ":hero_size"),
+]),
+
+# script_center_get_player_garrison_wage
+# Weekly wages of a garrison the player pays for. The town watch (cohort slots 1 to 4)
+# is paid from the town's wealth by the weekly income trigger, so it is left out.
+# Input: arg1 = center_no
+# Output: reg0 = garrison wage paid by the player or the imperial treasury (half wage)
+#         reg1 = number of soldiers in that wage
+#         reg2 = weekly wage of the town watch, paid by the town
+("center_get_player_garrison_wage", [
+    (store_script_param_1, ":center_no"),
+    (call_script, "script_center_get_garrison_wages", ":center_no"),
+    (assign, ":watch_wage", reg0),
+    (store_add, ":paid_wage", reg1, reg2),
+    (val_div, ":paid_wage", 2), #half payment for garrisons
+    (store_add, ":paid_size", reg4, reg5),
+    (assign, reg0, ":paid_wage"),
+    (assign, reg1, ":paid_size"),
+    (assign, reg2, ":watch_wage"),
 ]),
 
 ("clear_cohorts", [

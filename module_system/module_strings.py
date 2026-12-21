@@ -10955,6 +10955,7 @@ strings = [
 
 ("rumors", "Rumors"),
 ("personality_description", "Personality: {s13}"),
+("wages_for_s0_town_watch", "Wages for the town watch of {s0} (paid by the town council):"),
 ] + [
 ("skl_"+skills[x][0], skills[x][1]) for x in range(0, len(skills))
 ] + caucasian_names + nubian_names + roman_names + dacian_names + britannic_names + germanic_names + berber_names + garamantian_names + persian_names + sarmatian_names + arabian_names + hebrew_names + saka_names + female_white + female_brown + female_black + egyptian_names + greek_names

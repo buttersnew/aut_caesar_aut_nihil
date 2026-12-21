@@ -1471,24 +1471,16 @@ simple_triggers = [
         (try_end),
         (val_add, ":added_wealth", 7500),
         (val_add, ":cur_wealth", ":added_wealth"),
-        (assign, ":wages", 0),
-        (try_for_range, ":cohort_slot", slot_cohort_town_begin, slot_cohort_town_4+1),
-            (party_get_slot, ":cohort", "$g_center_wealth", ":cohort_slot"),
-            (call_script, "script_cohort_describe_strength_to_s5_and_refil", "$g_center_wealth", ":cohort", ":cohort_slot", -1, -1, 0),
-            (val_add, ":wages", reg5),
-        (try_end),
+        #every soldier at his own wage: the town pays the town watch, the lord the other cohorts and the soldiers without cohort
+        (call_script, "script_center_get_garrison_wages", "$g_center_wealth"),
+        (assign, ":wages", reg0),
+        (store_add, ":lord_wages", reg1, reg2),
         (val_sub, ":cur_wealth", ":wages"),
         ##diplomacy start+ Allow attrition to occur
         (party_get_slot, ":lord", "$g_center_wealth", slot_town_lord),
 
         (try_begin),
             (ge, ":lord", 1),
-            (assign, ":lord_wages", 0),
-            (try_for_range, ":cohort_slot", slot_cohort_town_4+1, slot_cohort_town_end),
-                (party_get_slot, ":cohort", "$g_center_wealth", ":cohort_slot"),
-                (call_script, "script_cohort_describe_strength_to_s5_and_refil", "$g_center_wealth", ":cohort", ":cohort_slot", -1, -1, 0),
-                (val_add, ":lord_wages", reg5),
-            (try_end),
             (val_div, ":lord_wages", 2), #is garrison
             #lord has to pay his upkeep
             (try_begin),
@@ -1562,6 +1554,7 @@ simple_triggers = [
                 # (val_mul, reg0, 5),
                 # (val_div, reg0, 4),
                 # (ge, ":garrison_size", reg0),
+                (gt, ":wages", 0), #no town watch to pay, nothing to divide by
                 (store_sub, ":percent_under", 0, ":cur_wealth"),
                 (val_mul, ":percent_under", 100),
                 (val_div, ":percent_under", ":wages"),
