@@ -5519,11 +5519,13 @@ scripts = scripts_hardcoded + [
 #script_update_trade_good_prices
 # INPUT: none
 ("update_trade_good_prices", [
+    (call_script, "script_build_bound_village_index"),
     (try_for_range, ":center_no", centers_begin, centers_end),
         (this_or_next|is_between, ":center_no", towns_begin, towns_end),
         (is_between, ":center_no", villages_begin, villages_end),
         (call_script, "script_update_trade_good_price_for_party", ":center_no"),
     (try_end),
+    (assign, "$g_bound_village_index_ready", 0),
 
     (try_for_range, ":cur_good", trade_goods_begin, trade_goods_end),
         (assign, ":total_price", 0),
@@ -5659,11 +5661,23 @@ scripts = scripts_hardcoded + [
             (val_mul, ":total_raw_material_price", 3),
             (assign, ":number_of_centers", 3),
 
-            (try_for_range, ":village_no", villages_begin, villages_end),
-                (party_slot_eq, ":village_no", slot_village_bound_center, ":center_no"),
-                (party_get_slot, ":raw_material_price", ":village_no", ":raw_material_price_slot"),
-                (val_add, ":total_raw_material_price", ":raw_material_price"),
-                (val_add, ":number_of_centers", 1),
+            (try_begin),
+                (eq, "$g_bound_village_index_ready", 1),
+                (troop_get_slot, ":list_begin", "trp_temp_array_a", ":center_no"),
+                (troop_get_slot, ":list_end", "trp_temp_array_b", ":center_no"),
+                (try_for_range, ":list_index", ":list_begin", ":list_end"),
+                    (troop_get_slot, ":village_no", "trp_temp_array_c", ":list_index"),
+                    (party_get_slot, ":raw_material_price", ":village_no", ":raw_material_price_slot"),
+                    (val_add, ":total_raw_material_price", ":raw_material_price"),
+                    (val_add, ":number_of_centers", 1),
+                (try_end),
+            (else_try),
+                (try_for_range, ":village_no", villages_begin, villages_end),
+                    (party_slot_eq, ":village_no", slot_village_bound_center, ":center_no"),
+                    (party_get_slot, ":raw_material_price", ":village_no", ":raw_material_price_slot"),
+                    (val_add, ":total_raw_material_price", ":raw_material_price"),
+                    (val_add, ":number_of_centers", 1),
+                (try_end),
             (try_end),
 
             (store_div, ":average_raw_material_price", ":total_raw_material_price", ":number_of_centers"),
@@ -32642,11 +32656,23 @@ scripts = scripts_hardcoded + [
 
             (val_mul, ":input_price", 4),
             (assign, ":number_of_villages", 4),
-            (try_for_range, ":village_no", villages_begin, villages_end),
-                (party_slot_eq, ":village_no", slot_village_bound_center, ":center"),
-                (party_get_slot, ":input_price_at_village", ":village_no", ":input_good_price_slot"),
-                (val_add, ":input_price", ":input_price_at_village"),
-                (val_add, ":number_of_villages", 1),
+            (try_begin),
+                (eq, "$g_bound_village_index_ready", 1),
+                (troop_get_slot, ":list_begin", "trp_temp_array_a", ":center"),
+                (troop_get_slot, ":list_end", "trp_temp_array_b", ":center"),
+                (try_for_range, ":list_index", ":list_begin", ":list_end"),
+                    (troop_get_slot, ":village_no", "trp_temp_array_c", ":list_index"),
+                    (party_get_slot, ":input_price_at_village", ":village_no", ":input_good_price_slot"),
+                    (val_add, ":input_price", ":input_price_at_village"),
+                    (val_add, ":number_of_villages", 1),
+                (try_end),
+            (else_try),
+                (try_for_range, ":village_no", villages_begin, villages_end),
+                    (party_slot_eq, ":village_no", slot_village_bound_center, ":center"),
+                    (party_get_slot, ":input_price_at_village", ":village_no", ":input_good_price_slot"),
+                    (val_add, ":input_price", ":input_price_at_village"),
+                    (val_add, ":number_of_villages", 1),
+                (try_end),
             (try_end),
 
             (val_div, ":input_price", ":number_of_villages"),
@@ -50489,22 +50515,41 @@ scripts = scripts_hardcoded + [
 ("refresh_center_inventories", [
     (set_merchandise_modifier_quality, 150),
     (reset_item_probabilities, 100),
+    (call_script, "script_build_bound_village_index"),
+    # Production per good for the second loop, stored after the village lists on trp_temp_array_c
+    (store_sub, ":production_cache_begin", villages_end, villages_begin),
+    # The last production call and whether it was a village, to leave reg0 as the second loop used to
+    (assign, ":last_production", 0),
+    (assign, ":last_production_of_village", 0),
 
     # Add trade goods to merchant inventories
     (try_for_range, ":cur_town", towns_begin, towns_end),
         (party_get_slot, ":cur_merchant", ":cur_town", slot_town_merchant),
         (reset_item_probabilities, 100),
         (assign, ":total_production", 0),
+        (troop_get_slot, ":list_begin", "trp_temp_array_a", ":cur_town"),
+        (troop_get_slot, ":list_end", "trp_temp_array_b", ":cur_town"),
         (try_for_range, ":cur_goods", trade_goods_begin, trade_goods_end),
             (call_script, "script_center_get_production", ":cur_town", ":cur_goods"),
             (assign, ":cur_production", reg0),
+            (assign, ":stock_production", reg0),
+            (assign, ":last_production", reg0),
+            (assign, ":last_production_of_village", 0),
 
-            (try_for_range, ":cur_village", villages_begin, villages_end),
-                (party_slot_eq, ":cur_village", slot_village_bound_center, ":cur_town"),
+            (try_for_range, ":list_index", ":list_begin", ":list_end"),
+                (troop_get_slot, ":cur_village", "trp_temp_array_c", ":list_index"),
                 (call_script, "script_center_get_production", ":cur_village", ":cur_goods"),
+                (assign, ":last_production", reg0),
+                (assign, ":last_production_of_village", 1),
+                (store_div, ":village_stock_production", reg0, 3),
+                (val_add, ":stock_production", ":village_stock_production"),
                 (val_div, reg0, 4),
                 (val_add, ":cur_production", reg0),
             (try_end),
+
+            (store_sub, ":cache_slot", ":cur_goods", trade_goods_begin),
+            (val_add, ":cache_slot", ":production_cache_begin"),
+            (troop_set_slot, "trp_temp_array_c", ":cache_slot", ":stock_production"),
 
             (val_max, ":cur_production", 1),
             (val_mul, ":cur_production", 4),
@@ -50537,15 +50582,9 @@ scripts = scripts_hardcoded + [
         (try_end),
 
         (try_for_range, ":cur_goods", trade_goods_begin, trade_goods_end),
-            (call_script, "script_center_get_production", ":cur_town", ":cur_goods"),
-            (assign, ":cur_production", reg0),
-
-            (try_for_range, ":cur_village", villages_begin, villages_end),
-                (party_slot_eq, ":cur_village", slot_village_bound_center, ":cur_town"),
-                (call_script, "script_center_get_production", ":cur_village", ":cur_goods"),
-                (val_div, reg0, 3),
-                (val_add, ":cur_production", reg0),
-            (try_end),
+            (store_sub, ":cache_slot", ":cur_goods", trade_goods_begin),
+            (val_add, ":cache_slot", ":production_cache_begin"),
+            (troop_get_slot, ":cur_production", "trp_temp_array_c", ":cache_slot"),
 
             (val_max, ":cur_production", 1),
             (val_mul, ":cur_production", 4),
@@ -50576,6 +50615,12 @@ scripts = scripts_hardcoded + [
             (call_script, "script_troop_add_gold", ":cur_merchant", ":new_gold"),
         (try_end),
     (try_end),
+    (assign, "$g_bound_village_index_ready", 0),
+    (try_begin),
+        (eq, ":last_production_of_village", 1),
+        (val_div, ":last_production", 3),
+    (try_end),
+    (assign, reg0, ":last_production"),
 ]),
 
 # script_refresh_center_armories
@@ -84708,6 +84753,9 @@ scripts = scripts_hardcoded + [
     (try_begin),
         (eq, ":winner_caesar", "trp_player"),
         (call_script, "script_change_player_right_to_rule", 5),
+        (check_quest_active, "qst_blank_quest_19"),
+        (add_quest_note_from_sreg, "qst_blank_quest_19", main_story_chronicle_status_note, "@Epilogue: You won the civil war and rule as sole Caesar Augustus; Teiresias' prophecy has come true. The story of your rise to power is complete. This chronicle stays open on purpose: there is no final task and no reward to claim. Your reign over Rome is only beginning, and how you rule the empire is up to you. Later decisions about the people of this story are still recorded above.", 0),
+        (display_message, "@The main story is complete. The quest 'Aut Caesar Aut Nihil' stays open as the chronicle of your reign.", color_good_news),
     (try_end),
 
     (try_for_range, ":faction", npc_kingdoms_begin, npc_kingdoms_end),
@@ -96589,6 +96637,76 @@ scripts = scripts_hardcoded + [
         (assign, ":can_manage", 1),
     (try_end),
     (eq, ":can_manage", 1),
+]),
+
+# script_build_bound_village_index
+# Input: none
+# Output: none
+# Lists the villages bound to each center, in ascending village order, so the economy runs do not
+# scan all villages per center and good. trp_temp_array_a slot <center> = first list index,
+# trp_temp_array_b slot <center> = end of the list, trp_temp_array_c slot <index> = village.
+# Sets $g_bound_village_index_ready to 1; the caller resets it to 0 at the end of its run.
+# Only valid while no village changes its bound center.
+("build_bound_village_index", [
+    (try_for_range, ":center_no", centers_begin, centers_end),
+        (troop_set_slot, "trp_temp_array_b", ":center_no", 0),
+    (try_end),
+    (try_for_range, ":village_no", villages_begin, villages_end),
+        (party_get_slot, ":bound_center", ":village_no", slot_village_bound_center),
+        (is_between, ":bound_center", centers_begin, centers_end),
+        (troop_get_slot, ":count", "trp_temp_array_b", ":bound_center"),
+        (val_add, ":count", 1),
+        (troop_set_slot, "trp_temp_array_b", ":bound_center", ":count"),
+    (try_end),
+    (assign, ":next_index", 0),
+    (try_for_range, ":center_no", centers_begin, centers_end),
+        (troop_get_slot, ":count", "trp_temp_array_b", ":center_no"),
+        (troop_set_slot, "trp_temp_array_a", ":center_no", ":next_index"),
+        (troop_set_slot, "trp_temp_array_b", ":center_no", ":next_index"),
+        (val_add, ":next_index", ":count"),
+    (try_end),
+    (try_for_range, ":village_no", villages_begin, villages_end),
+        (party_get_slot, ":bound_center", ":village_no", slot_village_bound_center),
+        (is_between, ":bound_center", centers_begin, centers_end),
+        (troop_get_slot, ":list_index", "trp_temp_array_b", ":bound_center"),
+        (troop_set_slot, "trp_temp_array_c", ":list_index", ":village_no"),
+        (val_add, ":list_index", 1),
+        (troop_set_slot, "trp_temp_array_b", ":bound_center", ":list_index"),
+    (try_end),
+    (assign, "$g_bound_village_index_ready", 1),
+]),
+
+# script_main_story_chronicle_add
+# Writes a dated entry into the chronicle of the main quest (notes 3-14), in the order the entries happen.
+# An entry with a key slot is written into the same note again when it is updated later.
+# INPUT: arg1 = quest slot of qst_blank_quest_19 that remembers the note of this entry, or 0 for a new entry
+#        s0 = text of the entry
+# OUTPUT: none (changes s1)
+("main_story_chronicle_add", [
+    (store_script_param, ":key_slot", 1),
+
+    (assign, ":note", 0),
+    (try_begin),
+        (gt, ":key_slot", 0),
+        (quest_get_slot, ":note", "qst_blank_quest_19", ":key_slot"),
+    (try_end),
+    (try_begin),
+        (lt, ":note", main_story_chronicle_first_note),
+        (quest_get_slot, ":note", "qst_blank_quest_19", slot_quest_main_chronicle_next),
+        (val_max, ":note", main_story_chronicle_first_note),
+        (val_min, ":note", main_story_chronicle_last_note), # when all notes are used, the last one is replaced
+        (store_add, ":next_note", ":note", 1),
+        (quest_set_slot, "qst_blank_quest_19", slot_quest_main_chronicle_next, ":next_note"),
+        (try_begin),
+            (gt, ":key_slot", 0),
+            (quest_set_slot, "qst_blank_quest_19", ":key_slot", ":note"),
+        (try_end),
+    (try_end),
+
+    (store_current_hours, ":cur_hours"),
+    (str_store_date, s1, ":cur_hours"),
+    (str_store_string, s1, "@{s1}: {s0}"),
+    (add_quest_note_from_sreg, "qst_blank_quest_19", ":note", s1, 0),
 ]),
 ] + scripts_wse2 + scripts_dplmc
 
