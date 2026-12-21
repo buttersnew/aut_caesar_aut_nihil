@@ -10146,7 +10146,7 @@ strings = [
 ("household_mod_admin_eff_name", "Administrative Efficiency"),
 ("household_mod_engineering_eff_name", "Engineering Efficiency"),
 
-("household_mod_latifunida_limit_descr", "The maximum number of latifundia you can own. Latifundia are large estates that provide income but require substantial management."),
+("household_mod_latifunida_limit_descr", "The maximum number of latifundia you can own. Latifundia are large estates that provide income but require substantial management. While the lex frumentaria et agraria is in force, you cannot buy land in Roman lands once you own 10 latifundia in total, whatever your household allows. Land in barbarian lands is not bound by Roman law."),
 ("household_mod_workshop_limit_descr", "The maximum number of workshops you can own. Workshops generate income through production, but require management."),
 ("household_mod_corruption_descr", "The level of corruption in your administration. High corruption can lead to reduced income."),
 ("household_mod_cook_quality_descr", "The quality of food prepared by your household cook. Higher quality food improves feasts."),

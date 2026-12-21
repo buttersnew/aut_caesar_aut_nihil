@@ -52273,7 +52273,7 @@ scripts = scripts_hardcoded + [
         (try_end),
         (try_begin),
             (eq, "$edict7", 1),
-            (str_store_string, s0, "@* Lex frumentaria et agraria:^  Grain prices are regulated: minimum of 30 denarii per unit, maximum of 59 denarii per unit. Also restrict landownership: There is a maximum of land which someone can obtain. Thus one can only buy 10 latifundia in total."),
+            (str_store_string, s0, "@* Lex frumentaria et agraria:^  Grain prices are regulated: minimum of 30 denarii per unit, maximum of 59 denarii per unit. Also restrict landownership: There is a maximum of land which someone can obtain. Thus one cannot buy land in Roman lands once one owns 10 latifundia in total. Land in barbarian lands is not bound by Roman law."),
             (str_store_string, s20, "@{s20}{s0}{reg3?^: }"),
         (try_end),
         (try_begin),

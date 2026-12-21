@@ -23674,6 +23674,35 @@ presentations = presentations_wse2 + [
 
         (set_container_overlay, reg1), #start scroll
 
+        # note on the lex frumentaria et agraria, shown below the latifundia limit (the list is built bottom up)
+        (try_begin),
+            (ge, "$edict7", 1),
+            (troop_get_slot, ":number_latifundia", "trp_global_variables", g_number_of_lat),
+            (try_for_range, ":note_line", 0, 2),
+                (try_begin),
+                    (eq, ":note_line", 0),
+                    (create_text_overlay, reg1, "@estates in Roman lands", tf_single_line),
+                (else_try),
+                    (create_text_overlay, reg1, "@Lex Frumentaria: max. 10", tf_single_line),
+                (try_end),
+                (overlay_set_tooltip, reg1, "@The lex frumentaria et agraria restricts the ownership of land:^while it is in force, you cannot buy land in Roman lands once you own 10 latifundia in total, whatever your household allows.^Land in barbarian lands is not bound by Roman law.^The law can be revoked in the Senate."),
+                (try_begin),
+                    (ge, ":number_latifundia", 10),
+                    (overlay_set_color, reg1, message_negative),
+                (else_try),
+                    (overlay_set_color, reg1, color_information),
+                (try_end),
+                (position_set_x, pos1, 650),
+                (position_set_y, pos1, 650),
+                (overlay_set_size, reg1, pos1),
+                (position_set_x, pos1, 10),
+                (position_set_y, pos1, ":cur_y"),
+                (overlay_set_position, reg1, pos1),
+                (val_add, ":cur_y", 20),
+            (try_end),
+            (val_add, ":cur_y", 5),
+        (try_end),
+
         # add household modifiers
         (try_for_range, ":modifier", household_mod_latifunida_limit, household_mod_ends),
 
@@ -23716,6 +23745,11 @@ presentations = presentations_wse2 + [
                 (this_or_next|eq, ":modifier", household_mod_workshop_limit),
                 (eq, ":modifier", household_mod_latifunida_limit),
                 (eq, reg0, 0),
+                (overlay_set_color, reg1, message_negative),
+            (else_try), # Roman land limit of the lex frumentaria et agraria reached
+                (eq, ":modifier", household_mod_latifunida_limit),
+                (ge, "$edict7", 1),
+                (troop_slot_ge, "trp_global_variables", g_number_of_lat, 10),
                 (overlay_set_color, reg1, message_negative),
             (else_try),
                 (eq, ":modifier", household_mod_latifunida_limit),

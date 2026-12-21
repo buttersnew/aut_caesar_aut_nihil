@@ -80156,6 +80156,16 @@ I will need 500 denarii.", "bardo_sing2", []],
 +" and you don't even have household slaves to help you! Thus I will not sell land to you, as it would be a waste of resources.",
 "village_elder_pretalk", []],
 
+#Lex frumentaria et agraria: at most 10 estates when buying land in Roman lands
+[anyone, "lad_talk", [
+    (ge, "$edict7", 1),
+    (troop_get_slot, ":number_latifundia", "trp_global_variables", g_number_of_lat),
+    (ge, ":number_latifundia", 10),
+    (assign, reg1, ":number_latifundia"),
+], "I have to reject your request. The lex frumentaria et agraria restricts the ownership of land, and nobody may hold more than 10 estates."
++" [Current estates: {reg1}. Limit under the lex frumentaria et agraria: 10]",
+"village_elder_pretalk", []],
+
 [anyone, "lad_talk", [
     (this_or_next|party_slot_eq, "$current_town", slot_town_lord, "trp_player"),
     (faction_slot_eq, "$g_encountered_party_faction", slot_faction_leader, "trp_player"),
@@ -80184,12 +80194,6 @@ I will need 500 denarii.", "bardo_sing2", []],
 +" Either your skills in calculus [trade skill] are not sufficient or you have not enough household slaves or they are not competent enough to help you managing."
 +" Whatever the reason is, I will not sell you the land as it would be a waste of resources."
 +" [Current estates: {reg1}. Limit: {reg0}]",
-"village_elder_pretalk", []],
-
-[anyone, "lad_talk", [
-    (troop_slot_ge, "trp_global_variables", g_number_of_lat, 11),
-    (ge, "$edict7", 1),
-], "I am have to reject your request. The lex frumentaria et agraria restricts the landownership and you already have 10 estates under your possession.",
 "village_elder_pretalk", []],
 
 [anyone, "lad_talk", [
