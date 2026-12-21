@@ -1203,6 +1203,11 @@ scripts_hardcoded = [
         (try_end),
     (try_end),
 
+    #preset slave markets belong to the governors set in script_initialize_government_types
+    (party_set_slot, "p_town_6", slot_center_has_slave_market, "trp_kingdom_7_lord"),
+    (party_set_slot, "p_town_13", slot_center_has_slave_market, "trp_statthalter_8"),
+    (party_set_slot, "p_town_20", slot_center_has_slave_market, "trp_senator_7"),
+
 
     (call_script, "script_give_center_to_lord2", "p_castle_69", "trp_kingdom_21_lord", 0),
     (call_script, "script_give_center_to_lord2", "p_castle_42", "trp_kingdom_23_lord", 0),
@@ -1232,10 +1237,6 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_lord2", "p_castle_47", "trp_kingdom_33_lord", 0),
     (call_script, "script_give_center_to_lord2", "p_town_58", "trp_kingdom_34_lord", 0),
     (call_script, "script_give_center_to_lord2", "p_town_59", "trp_kingdom_35_lord", 0),
-
-    (party_set_slot, "p_town_6", slot_center_has_slave_market, 1),
-    (party_set_slot, "p_town_13", slot_center_has_slave_market, 1),
-    (party_set_slot, "p_town_20", slot_center_has_slave_market, 1),
 
     (troop_set_slot, "trp_kingdom_7_lord", slot_troop_home, "p_town_6"),
     (troop_set_slot, "trp_kingdom_5_lord", slot_troop_home, "p_town_18"),

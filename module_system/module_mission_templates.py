@@ -28976,21 +28976,12 @@ p_wetter +
                     (eq, "$g_presentation_next_presentation", 1),
                     (try_begin),
                         (eq, "$temp", 1), #destroy a building
-                        (call_script, "script_get_improvement_details", "$g_improvement_type", "$g_encountered_party"),
-                        (val_mul, reg0, 3),
-                        (val_div, reg0, 5),
+                        (call_script, "script_destroy_center_improvement", "$g_encountered_party", "$g_improvement_type"),
                         (display_message, "@{s0} has been destroyed. You gained {reg0} of denarii.", message_alert),
                         (troop_add_gold, "trp_player", reg0),
-                        (party_set_slot, "$g_encountered_party", "$g_improvement_type", 0),
-
-                        (try_begin), #clear also for temple god
-                            (eq, "$g_improvement_type", slot_center_has_temple),
-                            (party_set_slot, "$g_encountered_party", slot_center_has_temple_god, 0),
-                        (try_end),
                         #clear variables
                         (assign, "$g_improvement_type", -1),
                         (assign, "$temp", 0),
-                        (call_script, "script_change_center_prosperity", "$g_encountered_party", -4),
                         (call_script, "script_change_player_relation_with_center", "$g_encountered_party", -2),
                     (else_try),
                         (eq, "$temp", 3), #cancle a building

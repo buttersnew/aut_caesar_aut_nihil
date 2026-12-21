@@ -17284,6 +17284,49 @@ scripts = scripts_hardcoded + [
             (try_end),
         (try_end),
 
+        #tear down one building of a foreign culture, so it can be replaced by one of the lord's culture
+        #no wealth or construction slot needed: a lord short on money also sells off the materials
+        (try_begin),
+            (assign, ":demolish_chance", 6), #7 in 26
+            (try_begin), #ruthless, calculating and martial lords clear out foreign buildings twice as often
+                (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_debauched),
+                (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_selfrighteous),
+                (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_quarrelsome),
+                (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_cunning),
+                (troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_martial),
+                (assign, ":demolish_chance", 13), #14 in 26
+            (try_end),
+            (store_random_in_range, ":rand", 0, 26),
+            (le, ":rand", ":demolish_chance"),
+            (try_begin), #villages
+                (party_slot_eq, ":center_no", slot_party_type, spt_village),
+                (assign, ":improvements_begin", village_improvements_begin),
+                (assign, ":improvements_end", village_improvements_end),
+            (else_try), #towns, castles: the same buildings the lord can build
+                (assign, ":improvements_begin", walled_center_improvements_begin),
+                (assign, ":improvements_end", slot_center_has_forum),
+            (try_end),
+            (assign, ":foreign_building", -1),
+            (try_for_range, ":improvement_no", ":improvements_begin", ":improvements_end"),
+                (eq, ":foreign_building", -1),
+                (call_script, "script_cf_center_building_is_foreign", ":center_no", ":improvement_no", ":troop_no"),
+                (assign, ":foreign_building", ":improvement_no"),
+            (try_end),
+            (ge, ":foreign_building", 0),
+
+            (call_script, "script_destroy_center_improvement", ":center_no", ":foreign_building"), #s0 = name of the old building
+            (assign, ":refund", reg0),
+            (val_add, ":troop_wealth", ":refund"),
+            (try_begin),
+                (this_or_next|ge, "$cheat_mode", 1),
+                (ge, ":is_affiliated", 1),
+                (assign, reg7, ":refund"),
+                (str_store_troop_name_link, s10, ":troop_no"),
+                (str_store_party_name_link, s4, ":center_no"),
+                (display_log_message, "@{s10} tears down the {s0} in {s4} and recovers {reg7} denarii.", message_alert),
+            (try_end),
+        (try_end),
+
         (try_begin),
             (gt, ":troop_wealth", dplmc_improvement_limit), #surplus cash
             (this_or_next|party_slot_eq, ":center_no", slot_center_current_improvement, 0), #not already building
@@ -17304,47 +17347,7 @@ scripts = scripts_hardcoded + [
             (party_slot_eq, ":center_no", ":improvement_no", 0), # not already built
 
             #block certain buildings if conditions not met
-            (assign, ":continue", 1),
-            (try_begin),
-                (this_or_next|eq, ":improvement_no", slot_center_change_culture_town),
-                (eq, ":improvement_no", slot_center_change_culture_village),
-                (troop_get_slot, ":lord_culture", ":troop_no", slot_troop_culture),
-                (party_slot_eq, ":center_no", slot_center_culture, ":lord_culture"),
-                #     (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_goodnatured),
-                #     (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_martial),
-                #     (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_cunning),
-                #     (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_selfrighteous),
-                #     (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_upstanding),
-                #     (this_or_next|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_custodian),
-                #     (troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_benefactor),
-                (assign, ":continue", 0),
-            (else_try),
-                (eq, ":improvement_no", slot_center_has_port),
-                (party_slot_eq, ":center_no", slot_town_port, 0),
-                (assign, ":continue", 0), #block port without water
-            (else_try),
-                (eq, ":improvement_no", slot_center_has_fishport),
-                (party_slot_eq, ":center_no", slot_center_fishing_fleet, 0),
-                (assign, ":continue", 0), #block fishery without fish
-            (else_try),
-                (eq, ":improvement_no", slot_center_has_slave_market), #
-                (this_or_next|faction_slot_eq, ":troop_faction", dplmc_slot_faction_serfdom, -3),
-                (troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_goodnatured),
-                (assign, ":continue", 0), #block slave market if not allowed by faction or lord personality
-            (else_try),
-                (eq, ":improvement_no", slot_center_has_iron_mine),
-                (party_slot_eq, ":center_no", slot_center_iron_deposits, 0),
-                (assign, ":continue", 0), #block iron mine without iron
-            (else_try),
-                (eq, ":improvement_no", slot_center_has_silver_mine),
-                (party_slot_eq, ":center_no", slot_center_silver_deposits, 0),
-                (assign, ":continue", 0), #block gold/silver mine without gold/silver
-                # (else_try),
-                #     (eq, ":improvement_no", slot_center_has_quarry),
-                #     (party_slot_eq, ":center_no", slot_center_iron_deposits, 0),
-                #     (assign, ":continue", 0),#block
-            (try_end),
-            (eq, ":continue", 1),
+            (call_script, "script_cf_lord_can_build_improvement", ":troop_no", ":center_no", ":improvement_no"),
 
             (call_script, "script_get_improvement_details", ":improvement_no", ":center_no"),
             (assign, ":improvement_cost", reg0),
@@ -64823,17 +64826,6 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_dahae_town_1", slot_town_prosperity, 85),
     (party_set_slot, "p_ma_in_town_1", slot_town_prosperity, 55),
 
-    (party_set_slot, "p_baquates_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_nasamones_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_gerrha_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_blemmyes_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_irish_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_danish_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_slavic_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_georgian_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_dahae_town_1", slot_center_has_barracks, 1),
-    (party_set_slot, "p_ma_in_town_1", slot_center_has_barracks, 1),
-
     (party_set_slot, "p_irish_town_1", slot_center_capital, 40000),
     (party_set_slot, "p_baquates_town_1", slot_center_capital, 60000),
     (party_set_slot, "p_nasamones_town_1", slot_center_capital, 80000),
@@ -64866,6 +64858,18 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_georgian_town_1", slot_town_lord, "trp_georgian_king"),
     (party_set_slot, "p_dahae_town_1", slot_town_lord, "trp_saka_king"),
     (party_set_slot, "p_ma_in_town_1", slot_town_lord, "trp_ma_in_king"),
+
+    #preset barracks belong to the king of the town, so they keep his culture after a conquest
+    (party_set_slot, "p_baquates_town_1", slot_center_has_barracks, "trp_baquates_king"),
+    (party_set_slot, "p_nasamones_town_1", slot_center_has_barracks, "trp_nasamones_king"),
+    (party_set_slot, "p_gerrha_town_1", slot_center_has_barracks, "trp_gerrha_king"),
+    (party_set_slot, "p_blemmyes_town_1", slot_center_has_barracks, "trp_blemmyes_king"),
+    (party_set_slot, "p_irish_town_1", slot_center_has_barracks, "trp_irish_king"),
+    (party_set_slot, "p_slavic_town_1", slot_center_has_barracks, "trp_slavic_king"),
+    (party_set_slot, "p_danish_town_1", slot_center_has_barracks, "trp_danish_king"),
+    (party_set_slot, "p_georgian_town_1", slot_center_has_barracks, "trp_georgian_king"),
+    (party_set_slot, "p_dahae_town_1", slot_center_has_barracks, "trp_saka_king"),
+    (party_set_slot, "p_ma_in_town_1", slot_center_has_barracks, "trp_ma_in_king"),
 
     (party_set_slot, "p_baquates_town_1", slot_center_head_cattle, 200),
     (party_set_slot, "p_baquates_town_1", slot_center_head_sheep, 200),
@@ -79065,13 +79069,10 @@ scripts = scripts_hardcoded + [
     (store_faction_of_party, ":center_faction", ":center_no"),
     (assign, ":has_barracks", 0),
     (try_begin),
-        (party_get_slot, ":builder", ":center_no", slot_center_has_barracks),
-        (ge, ":builder", 1),
-        (call_script, "script_get_building_culture", ":center_no", ":builder"),
-        (assign, ":building_culture", reg0),
-        (troop_get_slot, ":player_culture", "trp_player", slot_troop_culture),
-        (eq, ":building_culture", ":player_culture"),
+        (party_slot_ge, ":center_no", slot_center_has_barracks, 1),
         (assign, ":has_barracks", 1),
+        (call_script, "script_cf_building_is_foreign_to_troop", ":center_no", slot_center_has_barracks, "trp_player"),
+        (assign, ":has_barracks", 0), #barracks of another culture cannot be used
     (try_end),
     (assign, ":c", 0),
     (try_begin),
@@ -96113,23 +96114,8 @@ scripts = scripts_hardcoded + [
 ("get_building_culture", [
     (store_script_param, ":center_no", 1),
     (store_script_param, ":builder", 2),
-    (assign, ":culture", -1),
-    (try_begin),
-        (eq, ":builder", 1),
-        (troop_get_slot, ":culture", "trp_player", slot_troop_culture),
-    (else_try),
-        (is_between, ":builder", active_npcs_begin, active_npcs_end),
-        (troop_get_slot, ":culture", ":builder", slot_troop_culture),
-    (else_try),
-        (party_get_slot, ":builder", ":center_no", slot_town_lord),
-        (ge, ":builder", 0),
-        (troop_get_slot, ":culture", ":builder", slot_troop_culture),
-    (try_end),
-    (try_begin),
-        (neg|is_between, ":culture", cultures_begin, cultures_end),
-        (store_faction_of_party, ":faction", ":center_no"),
-        (faction_get_slot, ":culture", ":faction", slot_faction_culture),
-    (try_end),
+    (call_script, "script_get_builder_culture", ":center_no", ":builder"),
+    (assign, ":culture", reg0),
 
     (try_begin),
         (ge, "$cheat_mode", 1),
@@ -96144,6 +96130,167 @@ scripts = scripts_hardcoded + [
     (try_end),
 
     (assign, reg0, ":culture"),
+]),
+
+# script_get_troop_culture
+# Culture of a troop (player or lord); falls back to the culture of the troop's faction, e.g. for minor kings.
+# Input: arg1 = troop_no
+# Output: reg0 = culture
+("get_troop_culture", [
+    (store_script_param, ":troop_no", 1),
+    (troop_get_slot, ":culture", ":troop_no", slot_troop_culture),
+    (try_begin),
+        (neg|is_between, ":culture", cultures_begin, cultures_end),
+        (store_troop_faction, ":troop_faction", ":troop_no"),
+        (faction_get_slot, ":culture", ":troop_faction", slot_faction_culture),
+    (try_end),
+    (assign, reg0, ":culture"),
+]),
+
+# script_get_builder_culture
+# Culture of a building built by builder, without debug messages.
+# Input: arg1 = center_no, arg2 = builder (value of the building slot: 1 = player, otherwise a troop id)
+# Output: reg0 = culture
+("get_builder_culture", [
+    (store_script_param, ":center_no", 1),
+    (store_script_param, ":builder", 2),
+    (assign, ":culture", -1),
+    (try_begin),
+        (eq, ":builder", 1),
+        (call_script, "script_get_troop_culture", "trp_player"),
+        (assign, ":culture", reg0),
+    (else_try),
+        (this_or_next|is_between, ":builder", active_npcs_begin, active_npcs_end),
+        (is_between, ":builder", minor_kings_begin, minor_queens_end),
+        (call_script, "script_get_troop_culture", ":builder"),
+        (assign, ":culture", reg0),
+    (else_try),
+        (party_get_slot, ":lord", ":center_no", slot_town_lord),
+        (ge, ":lord", 0),
+        (troop_get_slot, ":culture", ":lord", slot_troop_culture),
+    (try_end),
+    (try_begin),
+        (neg|is_between, ":culture", cultures_begin, cultures_end),
+        (store_faction_of_party, ":faction", ":center_no"),
+        (faction_get_slot, ":culture", ":faction", slot_faction_culture),
+    (try_end),
+    (assign, reg0, ":culture"),
+]),
+
+# script_cf_lord_can_build_improvement
+# Fails if the lord may not build this improvement in the center (no water, no deposits, forbidden by politics).
+# Input: arg1 = troop_no, arg2 = center_no, arg3 = improvement_no
+("cf_lord_can_build_improvement", [
+    (store_script_param, ":troop_no", 1),
+    (store_script_param, ":center_no", 2),
+    (store_script_param, ":improvement_no", 3),
+    (store_faction_of_troop, ":troop_faction", ":troop_no"),
+    (assign, ":continue", 1),
+    (try_begin),
+        (this_or_next|eq, ":improvement_no", slot_center_change_culture_town),
+        (eq, ":improvement_no", slot_center_change_culture_village),
+        (troop_get_slot, ":lord_culture", ":troop_no", slot_troop_culture),
+        (party_slot_eq, ":center_no", slot_center_culture, ":lord_culture"),
+        (assign, ":continue", 0),
+    (else_try),
+        (eq, ":improvement_no", slot_center_has_port),
+        (party_slot_eq, ":center_no", slot_town_port, 0),
+        (assign, ":continue", 0), #block port without water
+    (else_try),
+        (eq, ":improvement_no", slot_center_has_fishport),
+        (party_slot_eq, ":center_no", slot_center_fishing_fleet, 0),
+        (assign, ":continue", 0), #block fishery without fish
+    (else_try),
+        (eq, ":improvement_no", slot_center_has_slave_market),
+        (this_or_next|faction_slot_eq, ":troop_faction", dplmc_slot_faction_serfdom, -3),
+        (troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_goodnatured),
+        (assign, ":continue", 0), #block slave market if not allowed by faction or lord personality
+    (else_try),
+        (eq, ":improvement_no", slot_center_has_iron_mine),
+        (party_slot_eq, ":center_no", slot_center_iron_deposits, 0),
+        (assign, ":continue", 0), #block iron mine without iron
+    (else_try),
+        (eq, ":improvement_no", slot_center_has_silver_mine),
+        (party_slot_eq, ":center_no", slot_center_silver_deposits, 0),
+        (assign, ":continue", 0), #block gold/silver mine without gold/silver
+    (try_end),
+    (eq, ":continue", 1),
+]),
+
+# script_cf_improvement_can_be_destroyed
+# Fails for buildings that cannot be destroyed by anyone (resources, land, culture change works).
+# Input: arg1 = improvement_no
+("cf_improvement_can_be_destroyed", [
+    (store_script_param, ":improvement_no", 1),
+    (neq, ":improvement_no", slot_center_has_irigation),
+    (neq, ":improvement_no", slot_center_has_farms),
+    (neq, ":improvement_no", slot_center_has_cattle),
+    (neq, ":improvement_no", slot_center_has_fishport),
+    (neq, ":improvement_no", slot_center_rome_rebuild),
+    (neq, ":improvement_no", slot_center_has_port),
+    (neq, ":improvement_no", slot_center_has_quarry),
+    (neq, ":improvement_no", slot_center_has_iron_mine),
+    (neq, ":improvement_no", slot_center_has_silver_mine),
+    (neq, ":improvement_no", slot_center_change_culture_village),
+    (neq, ":improvement_no", slot_center_change_culture_town),
+]),
+
+# script_get_improvement_refund
+# Input: arg1 = center_no, arg2 = improvement_no
+# Output: reg0 = money regained when the building is destroyed (60% of the base cost), s0 = name of the building
+("get_improvement_refund", [
+    (store_script_param, ":center_no", 1),
+    (store_script_param, ":improvement_no", 2),
+    (call_script, "script_get_improvement_details", ":improvement_no", ":center_no"),
+    (val_mul, reg0, 3),
+    (val_div, reg0, 5),
+]),
+
+# script_destroy_center_improvement
+# Destroys a finished building: clears it (and the god of a temple) and lowers prosperity. The caller pays the refund.
+# Input: arg1 = center_no, arg2 = improvement_no
+# Output: reg0 = refund, s0 = name of the destroyed building
+("destroy_center_improvement", [
+    (store_script_param, ":center_no", 1),
+    (store_script_param, ":improvement_no", 2),
+    (call_script, "script_change_center_prosperity", ":center_no", -4),
+    #name and refund while the builder is still stored, so they describe the old building
+    (call_script, "script_get_improvement_refund", ":center_no", ":improvement_no"),
+    (assign, ":refund", reg0),
+    (party_set_slot, ":center_no", ":improvement_no", 0),
+    (try_begin),
+        (eq, ":improvement_no", slot_center_has_temple),
+        (party_set_slot, ":center_no", slot_center_has_temple_god, 0),
+    (try_end),
+    (assign, reg0, ":refund"),
+]),
+
+# script_cf_building_is_foreign_to_troop
+# Succeeds if the building is finished and of another culture than the troop.
+# Input: arg1 = center_no, arg2 = improvement_no, arg3 = troop_no (trp_player or a lord)
+("cf_building_is_foreign_to_troop", [
+    (store_script_param, ":center_no", 1),
+    (store_script_param, ":improvement_no", 2),
+    (store_script_param, ":troop_no", 3),
+    (party_get_slot, ":builder", ":center_no", ":improvement_no"),
+    (ge, ":builder", 1),
+    (call_script, "script_get_builder_culture", ":center_no", ":builder"),
+    (assign, ":building_culture", reg0),
+    (call_script, "script_get_troop_culture", ":troop_no"),
+    (neq, reg0, ":building_culture"),
+]),
+
+# script_cf_center_building_is_foreign
+# Succeeds if the lord may destroy the building because it is of another culture, and could build it again.
+# Input: arg1 = center_no, arg2 = improvement_no, arg3 = troop_no (lord of the center)
+("cf_center_building_is_foreign", [
+    (store_script_param, ":center_no", 1),
+    (store_script_param, ":improvement_no", 2),
+    (store_script_param, ":troop_no", 3),
+    (party_slot_ge, ":center_no", ":improvement_no", 1),
+    (call_script, "script_cf_improvement_can_be_destroyed", ":improvement_no"),
+    (call_script, "script_cf_lord_can_build_improvement", ":troop_no", ":center_no", ":improvement_no"),
+    (call_script, "script_cf_building_is_foreign_to_troop", ":center_no", ":improvement_no", ":troop_no"),
 ]),
 
 #script_cf_is_not_poppaea_antonia_but_none

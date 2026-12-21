@@ -30956,12 +30956,12 @@ game_menus = [
             (neg|is_between, "$g_encountered_party", minor_towns_begin, minor_towns_end),
             (party_get_slot, reg22, "$current_town", slot_center_has_barracks),
             (ge, reg22, 1),
-
-            (call_script, "script_get_building_culture", "$g_encountered_party", reg22),
-            (assign, ":culture", reg0),
-
-            (troop_get_slot, ":player_culture", "trp_player", slot_troop_culture),
-            (eq, ":culture", ":player_culture"),
+            (assign, ":foreign", 0),
+            (try_begin),
+                (call_script, "script_cf_building_is_foreign_to_troop", "$current_town", slot_center_has_barracks, "trp_player"),
+                (assign, ":foreign", 1),
+            (try_end),
+            (eq, ":foreign", 0),
             (assign, reg22, 1),
         (else_try),
             (ge, reg22, 1),
