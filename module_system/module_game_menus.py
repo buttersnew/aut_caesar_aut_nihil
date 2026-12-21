@@ -52947,6 +52947,12 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
     "none",
     [
         (try_begin),
+            (troop_slot_eq, "trp_avaritia", slot_troop_spouse, 4), #servant in the Domus Augusti
+            (str_store_string, s24, "@Avaritia was arrested in the Domus Augusti and Superbus in a tavern of the Subura."),
+        (else_try),
+            (str_store_string, s24, "@Superbus and Avaritia were caught in their villa."),
+        (try_end),
+        (try_begin),
             (eq, "$temp1", 1),
             (str_store_string, s22, "str_avaritia_dead"),
             (set_background_mesh, "mesh_pic_kreuzigung"),
@@ -52954,6 +52960,34 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
             (eq, "$temp1", 2),
             (str_store_string, s22, "str_avaritia_banished"),
             (set_background_mesh, "mesh_pic_deserters"),
+        (try_end),
+        (try_begin), #Avaritia reveals the player's origin
+            (eq, "$g_campaign_type", g_campaign_story_rome),
+            (assign, ":female", 0),
+            (try_begin),
+                (call_script, "script_cf_dplmc_troop_is_female", "trp_player"),
+                (assign, ":female", 1),
+            (try_end),
+            (assign, reg3, ":female"),
+            (try_begin),
+                (eq, "$temp1", 1),
+                (str_store_string, s22, "@{s24} Their properties are seized. It turned out that all accusations were true."
+                    +"^^When the judge declares the death sentence, Avaritia breaks down crying. Then she turns to you and shouts across the court: '{playername}, if you forgive us a last time we will be honest, I swear it by the gods!'"
+                    +" You don't answer. Her pleading turns into hatred:"
+                    +"^^'Look at your divine Caesar, Romans! I know where {reg3?she:he} comes from! {reg3?Her:His} mother was a mad beggar from the slums by the Tiber!"
+                    +" The innkeeper she scrubbed floors for forced himself on her, I saw it with my own eyes! She threw her bastard into the river in a boat, and then the inn burned with both of them inside!"
+                    +" The bastard of a madwoman and a rapist, that is who rules you!'"
+                    +"^^The guards drag her out while the spectators laugh at the raving thief. Nobody believes a word she says, but her words stay with you."
+                    +"^^You watch the execution with stoic calm. After several days both die of thirst on the cross."),
+            (else_try),
+                (eq, "$temp1", 2),
+                (str_store_string, s22, "@{s22}^^Before the ship sets sail, Avaritia asks to speak with you one last time. When you come, she smiles bitterly and whispers:"
+                    +"^^'You took everything from us, so I will give you something you will never get rid of. Your mother was a mad beggar from the slums by the Tiber."
+                    +" She scrubbed the floors of a tavern, and one night the innkeeper forced himself on her. I was hiding in the kitchen. I saw it."
+                    +" Nine months later she put a baby {reg3?girl:boy} into a boat and let the river take it. That baby was you."
+                    +" On the same day the inn burned down, with the innkeeper and your mother inside. Sleep well, Caesar.'"
+                    +"^^Then she turns away and boards the ship without another word."),
+            (try_end),
         (try_end),
     ],
     [
@@ -52967,6 +53001,10 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
                     (troop_add_gold, "trp_player", 200000),
                 (try_end),
                 (display_message, "@All their properties are seized!"),
+                (try_begin),
+                    (check_quest_active, "qst_avaritia"),
+                    (call_script, "script_end_quest", "qst_avaritia"),
+                (try_end),
                 (troop_set_slot, "trp_avaritia", slot_troop_spouse, -1),
                 (troop_set_slot, "trp_avaritia", slot_troop_lover, -1),
                 (troop_set_slot, "trp_avaritia", slot_troop_father, -1),
@@ -52987,9 +53025,15 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
         ("continue", [],
             "Continue.",
             [
-                (setup_quest_text, "qst_avaritia"),
-                (str_store_string, s2, "@Avaritia and Superbus have found a gang which is gaining influence. Talk with Avaritia at your earliest convenience."),
-                (call_script, "script_start_quest", "qst_avaritia", "trp_fortuna"),
+                (try_begin),
+                    (check_quest_active, "qst_avaritia"),
+                    (add_quest_note_from_sreg, "qst_avaritia", 6, "@Avaritia and Superbus have founded a gang of their own which is gaining influence. Talk with Avaritia at your earliest convenience.", 0),
+                    (display_message, "str_quest_log_updated"),
+                (else_try),
+                    (setup_quest_text, "qst_avaritia"),
+                    (str_store_string, s2, "@Avaritia and Superbus have founded a gang which is gaining influence. Talk with Avaritia at your earliest convenience."),
+                    (call_script, "script_start_quest", "qst_avaritia", "trp_avaritia"),
+                (try_end),
                 (troop_set_slot, "trp_avaritia", slot_troop_mother, 1),
                 (change_screen_map),
             ]),

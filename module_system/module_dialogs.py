@@ -28214,6 +28214,10 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     ],
     "As you wish.", "minister_pretalk", [
         (troop_set_slot, "trp_avaritia", slot_troop_father, 2),
+        (try_begin),
+            (check_quest_active, "qst_avaritia"),
+            (add_quest_note_from_sreg, "qst_avaritia", 5, "@You ordered the vigilia to leave Avaritia and Superbus alone.", 0),
+        (try_end),
     ]],
 
 [anyone|plyr, "minister_talk_avaritia_3",
@@ -33071,7 +33075,7 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
 
 [anyone|plyr, "dplmc_chamberlain_talk", [
     (troop_slot_eq, "trp_avaritia", slot_troop_father, 2),
-    (check_quest_active, "qst_avaritia"),
+    (troop_slot_eq, "trp_avaritia", slot_troop_mother, 1),
 ],
 "Why is Rome only generating so few income?", "dplmc_chamberlain_talk_avaritia",
 []],
@@ -99694,6 +99698,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 [anyone, "avaritia_last_talk_decide_2_2_2", [],
     "(It's all over, your reassure Avaritia. Their struggles are done. Hundreds of jealous pretenders who have been hoping for the honor of an imperial servant position for years waste no time spreading rumors of your romantic involvement with the newly minted maid. Avaritia's passionate thanks that culminated with kissing you before being dragged away only helped lend these rumors credence.)", "close_window", [
         (troop_set_slot, "trp_avaritia", slot_troop_spouse, 4),
+        (setup_quest_text, "qst_avaritia"),
+        (str_store_string, s2, "@Avaritia told you that a gang knowing about her and Superbus' past has been blackmailing them. Ask her about this gang. She now serves you in the Domus Augusti in Rome."),
+        (call_script, "script_start_quest", "qst_avaritia", "trp_avaritia"),
         (call_script, "script_change_troop_renown", "trp_player", -80),
         (call_script, "script_change_senate_support", -5, 0),
         (jump_to_menu, "mnu_auto_return_map"),
@@ -99712,6 +99719,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (call_script, "script_change_troop_renown", "trp_player", -100),
     (call_script, "script_change_senate_support", -10, 0),
     (troop_set_slot, "trp_avaritia", slot_troop_spouse, 5),
+    (setup_quest_text, "qst_avaritia"),
+    (str_store_string, s2, "@Avaritia told you that a gang knowing about her and Superbus' past has been blackmailing them. Ask her about this gang. You can visit the couple in their new villa in Rome."),
+    (call_script, "script_start_quest", "qst_avaritia", "trp_avaritia"),
     (jump_to_menu, "mnu_auto_return_map"),
     (finish_mission),
 ]],
@@ -99736,8 +99746,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 "Anything else, oh my Caesar?", "avaritia_general_talk", []],
 
 [anyone|plyr, "avaritia_general_talk", [
-    (check_quest_active, "qst_avaritia"),],
-    "I was informed about your business going on in Rome...", "avaritia_general_talk_crime_1", []],
+    (troop_slot_eq, "trp_avaritia", slot_troop_mother, 1),
+],
+"I was informed about your business going on in Rome...", "avaritia_general_talk_crime_1", []],
 
 [anyone, "avaritia_general_talk_crime_1", [],
     "Business? I and my love are not involved into anything... This are just fake news!", "avaritia_general_talk_crime_2", []],
@@ -99802,30 +99813,51 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 "What?", "avaritia_general_talk_crime_12", []],
 
 [anyone, "avaritia_general_talk_crime_12", [
+    (try_begin),
+        (eq, "$g_campaign_type", g_campaign_story_rome),
+        (assign, ":female", 0),
+        (try_begin),
+            (call_script, "script_cf_dplmc_troop_is_female", "trp_player"),
+            (assign, ":female", 1),
+        (try_end),
+        (assign, reg3, ":female"),
+        (str_store_string, s3, "str_avaritia_origin_story"),
+        (str_store_string, s3, "@I did some research on your origins. {s3}"),
+    (else_try),
+        (str_store_string, s3, "@I did some research on your past. Where you come from, whom you robbed, whom you betrayed and what you did before you wore the purple."
+            +" The senators would love to hear these stories, and in Rome rumors are sold like bread on the market."),
+    (try_end),
 ],
-"I did some research on your origins. You were found in a small boat in the Tiber by your parents."
-+" But I also know who your real parents are: Your mother was a mentally ill beggar. She lived in the slums near the Tiber, not far from my hut."
-+" Me and other children always tricked and fooled her, just for fun. Not far from her hut was a tavern, where she cleaned the floor, the only thing she was able to do."
-+" I always sneaked into the kitchen to steal food. One day, as I sneaked into the kitchen I saw how the innkeeper raped your mother."
-+" Fascinated and disgusted I watched. Nine month later she gave birth to a boy, who she set into a boat. I am sure it was you."
-+" Interestingly, the innkeeper died on the same day. His inn burned down together with him and your mother.", "avaritia_general_talk_crime_13", []],
+"{s3}", "avaritia_general_talk_crime_13", []],
 
 [anyone, "avaritia_general_talk_crime_13", [
 ],
 "I am sure if this comes out you have serious problems.", "avaritia_general_talk_crime_14", []],
 
 [anyone|plyr, "avaritia_general_talk_crime_14", [
+    (eq, "$g_campaign_type", g_campaign_story_rome),
 ],
 "I am sure you are lying! How dare you whore to talk about my mother like that.", "avaritia_general_talk_crime_14_1", []],
 [anyone|plyr, "avaritia_general_talk_crime_14", [
 ],
 "Why should I believe you?", "avaritia_general_talk_crime_14_1", []],
 [anyone|plyr, "avaritia_general_talk_crime_14", [
+    (eq, "$g_campaign_type", g_campaign_story_rome),
 ],
 "My poor mother. I hope the gods have mercy on her.", "avaritia_general_talk_crime_14_2", []],
-[anyone, "avaritia_general_talk_crime_14_1", [
+[anyone|plyr, "avaritia_general_talk_crime_14", [
+    (neq, "$g_campaign_type", g_campaign_story_rome),
 ],
-"I am not lying. You are nothing than a former criminal! And your mother was a piece of shit too.",
+"Nobody would believe the word of a thief like you.", "avaritia_general_talk_crime_14_1", []],
+[anyone, "avaritia_general_talk_crime_14_1", [
+    (try_begin),
+        (eq, "$g_campaign_type", g_campaign_story_rome),
+        (str_store_string, s3, "@I am not lying. You are nothing more than a former criminal! And your mother was a piece of shit too."),
+    (else_try),
+        (str_store_string, s3, "@People believe what they want to believe, and Rome loves a scandal. You are nothing more than a former criminal, just like us!"),
+    (try_end),
+],
+"{s3}",
 "avaritia_general_talk_crime_15", []],
 
 [anyone, "avaritia_general_talk_crime_14_2", [
@@ -99891,6 +99923,10 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 "Yes, I will personally slaughter them! ", "close_window", [
 
     (troop_set_slot, "trp_avaritia", slot_troop_lover, 1),
+    (try_begin),
+        (check_quest_active, "qst_avaritia"),
+        (add_quest_note_from_sreg, "qst_avaritia", 3, "@You stormed the lair of the gang that blackmailed Avaritia and Superbus.", 0),
+    (try_end),
 
     (modify_visitors_at_site, "scn_town_riot_rome"),
     (reset_visitors),
@@ -99915,6 +99951,10 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
 ],
 "Yes, the vigilia will tear it apart. ", "close_window", [
     (troop_set_slot, "trp_avaritia", slot_troop_lover, 1),
+    (try_begin),
+        (check_quest_active, "qst_avaritia"),
+        (add_quest_note_from_sreg, "qst_avaritia", 3, "@The vigilia tore apart the gang that blackmailed Avaritia and Superbus.", 0),
+    (try_end),
     (call_script, "script_change_player_relation_with_center", "p_town_6", 4),
     (call_script, "script_change_player_honor", 5),
     (call_script, "script_change_troop_renown", "trp_player", 10),
