@@ -14430,6 +14430,9 @@ dialogs =[
 #diplomacy start+ (female player/male lord) or (male player/female lord)
 "I vow to take you as my wife.",
 "close_window", [
+    (str_store_troop_name_link, s20, "$g_talk_troop"),
+    (str_store_string, s0, "@You married {s20} in the Domus Augusti."),
+    (call_script, "script_main_story_chronicle_add", 0),
     (troop_set_slot, "trp_antonia", slot_troop_cur_center, "p_town_6"),
 
     # add items to Antonia
@@ -14761,9 +14764,7 @@ dialogs =[
     (str_store_troop_name_plural, s39, "trp_legatus_12"),
 ], "I will march back to Rome. {s39}, you will burry the death and distribute the loot to the troops.",
 "close_window", [
-    (str_store_troop_name_link, s20, "trp_senator_2"),
     (quest_set_slot, "qst_blank_quest_19", slot_quest_object_state, 5),
-    (add_quest_note_from_sreg, "qst_blank_quest_19", 11, "@With combined forces you defeated {s20} in the battle of Bedriacum.", 1),
     (call_script, "script_succeed_quest", "qst_four_emperors"),
     (call_script, "script_end_quest", "qst_four_emperors"),
     (add_xp_as_reward, 5000),
@@ -14778,9 +14779,7 @@ dialogs =[
     (str_store_troop_name_plural, s39, "trp_legatus_12"),
 ], "Anyway. Me and {playername} will march back to Rome. {s39}, you will burry the death and distribute the loot to the troops.",
 "close_window", [
-    (str_store_troop_name_link, s20, "trp_senator_2"),
     (quest_set_slot, "qst_blank_quest_19", slot_quest_object_state, 5),
-    (add_quest_note_from_sreg, "qst_blank_quest_19", 11, "@With combined forces you defeated {s20} in the battle of Bedriacum.", 1),
     (call_script, "script_succeed_quest", "qst_four_emperors"),
     (call_script, "script_end_quest", "qst_four_emperors"),
     (add_xp_as_reward, 5000),
@@ -14879,9 +14878,7 @@ dialogs =[
     (str_store_troop_name_plural, s39, "trp_legatus_11"),
 ], "You will be roasted alive. A suitable death for a pig.^^And me and {playername} will march to Rome. {s39}, you will burry the death and distribute the loot to the troops.",
 "close_window", [
-    (str_store_troop_name_link, s20, "trp_senator_2"),
     (quest_set_slot, "qst_blank_quest_19", slot_quest_object_state, 5),
-    (add_quest_note_from_sreg, "qst_blank_quest_19", 11, "@With combined forces you defeated {s20} in the battle of Bedriacum.", 1),
     (call_script, "script_succeed_quest", "qst_four_emperors"),
     (call_script, "script_end_quest", "qst_four_emperors"),
     (add_xp_as_reward, 5000),
@@ -15116,7 +15113,6 @@ dialogs =[
     (str_store_troop_name_link, s22, ":goy"),
     (str_store_party_name_link, s23, "p_town_20"),
     (add_quest_note_from_sreg, "qst_four_emperors", 5, "@You allied with {s22}. Meet your allies at the tomb of Megas Alexandros in {s23}.", 1),
-    (add_quest_note_from_sreg, "qst_blank_quest_19", 7, "@You allied with {s22}. Meet your allies at the tomb of Megas Alexandros in {s23}.", 1),
 ]],
 
 [anyone|plyr, "meeting_before_alexandria_3", [
@@ -15283,8 +15279,6 @@ dialogs =[
 [
     (display_message, "str_quest_updated", message_alert),
     (str_store_troop_name_plural, s25, "trp_senator_1"),
-    (add_quest_note_from_sreg, "qst_blank_quest_19", 8, "@{s25} has been declared Caesar Augustus by the Praetorian guard!", 1),
-    (add_quest_note_from_sreg, "qst_blank_quest_19", 11, "@Raise a legion and auxiliary units and prepare for a final battle. You have a time slot of 30 days.", 1),
     (add_quest_note_from_sreg, "qst_four_emperors", 5, "@Prepare for the final battle and raise a legion and auxiliary units and prepare for a final battle. You have a time slot of 30 days.", 1),
     (add_xp_as_reward, 1500),
     (call_script, "script_add_notification_menu", "mnu_goy_purge", "trp_senator_1", "trp_kingdom_7_lord"),
@@ -15547,7 +15541,6 @@ dialogs =[
 "alexander_tomb_talk_1_4", [
     (display_message, "str_quest_updated", message_alert),
     (str_store_party_name_link, s10, "p_town_6"),
-    (add_quest_note_from_sreg, "qst_blank_quest_19", 8, "@Travel to {s10}, to be declared Caesar Augustus by the Praetorian guard.", 1),
     (str_store_troop_name_link, s22, "$temp"),
     (str_store_troop_name_link, s23, "trp_legatus_12"),
     (add_quest_note_from_sreg, "qst_four_emperors", 5, "@You have the support of {s22} and {s23}. Meet Antonia and {s22} in the streets of {s10}, in front of the Domus Augusti.", 0),
@@ -16495,6 +16488,13 @@ dialogs =[
 ], "-- He draws his gladius. --",
 "close_window", [
     (quest_set_slot, "qst_four_emperors", slot_quest_target_item, 2),
+    (try_begin),
+        (eq, "$temp2", 1),
+        (str_store_string, s0, "@On the day of your wedding, you told Antonia that you would not marry her. She ordered her centurion to kill you, and you had to fight for your life."),
+    (else_try),
+        (str_store_string, s0, "@On the day of your wedding, Antonia revealed that you were only a tool to her. She ordered her centurion to kill you, and you had to fight for your life."),
+    (try_end),
+    (call_script, "script_main_story_chronicle_add", 0),
 
     (call_script, "script_set_conversation_troop", "trp_quest_primus_pilus"),
     (assign, "$temp4", 3),
@@ -16524,6 +16524,9 @@ dialogs =[
 #diplomacy start+ (female player/male lord) or (male player/female lord)
 "I vow to take you as my wife.",
 "close_window", [
+    (str_store_troop_name_link, s20, "$g_talk_troop"),
+    (str_store_string, s0, "@You married {s20} in the Domus Augusti."),
+    (call_script, "script_main_story_chronicle_add", 0),
     (troop_set_slot, "trp_antonia", slot_troop_cur_center, "p_town_6"),
 
     # add items to Antonia
@@ -36096,7 +36099,8 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
         (quest_set_slot, "qst_four_emperors", slot_quest_current_state, 6),
         (display_message, "str_quest_updated", message_alert),
         (str_store_troop_name_link, s22, "$g_talk_troop"),
-        (add_quest_note_from_sreg, "qst_blank_quest_19", 7, "@{s22} is a Christian. You promised him to stop the persecution of Christians (revoke the edictum securitatis publica and enacted the law edictum Christiani, which accepts Christianity as religion).", 1),
+        (str_store_string, s0, "@{s22}, commander of the Praetorian guard, is secretly a Christian. To win his support, you promised him to end the persecution of the Christians and to accept their faith as a religion of the empire."),
+        (call_script, "script_main_story_chronicle_add", 0),
         (quest_set_slot, "qst_blank_quest_19", slot_quest_current_state, 100),
         (str_store_party_name, s10, "p_town_20"),
         (add_quest_note_from_sreg, "qst_four_emperors", 5, "@You gained the support of {s22}. Meet Antonia and your allies at the tomb of Megas Alexandros in {s10}.", 0),
@@ -44673,6 +44677,8 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (str_store_troop_name_link, s22, "$g_talk_troop"),
     (str_store_party_name_link, s21, "p_town_35"),
     (add_quest_note_from_sreg, "qst_four_emperors", 4, "@You defeated the Jewish revolt in order to gain trust with {s22}.", 0),
+    (str_store_string, s0, "@You crushed the Jewish revolt you had started yourself and won the trust of {s22}. He became your ally."),
+    (call_script, "script_main_story_chronicle_add", 0),
     (add_quest_note_from_sreg, "qst_four_emperors", 5, "@Meet {s22} and Antonia near {s21}, in the Ancient royal Macedonian tombs.", 1),
 
     (quest_set_slot, "qst_four_emperors", slot_quest_target_troop, "$g_talk_troop"),
@@ -44720,6 +44726,7 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (call_script, "script_change_player_honor", 5),
     (add_xp_as_reward, 1500),
     (troop_remove_item, "trp_player", "itm_mirror_poppaea"),
+    (quest_set_slot, "qst_blank_quest_19", slot_quest_main_chronicle_detail, 1),
 ]],
 
 [anyone|plyr, "otho_main_story_finished_decide", [
@@ -44754,6 +44761,12 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (str_store_troop_name_link, s22, "$g_talk_troop"),
     (str_store_party_name_link, s21, "p_town_35"),
     (add_quest_note_from_sreg, "qst_four_emperors", 4, "@You defeated the Gallic Rebel leader Wixnix in order to gain trust with {s22}.", 0),
+    (str_store_string, s0, "@You hunted down the Gallic bandit Wixnix and brought his head to {s22}, who became your ally."),
+    (try_begin),
+        (quest_slot_eq, "qst_blank_quest_19", slot_quest_main_chronicle_detail, 1),
+        (str_store_string, s0, "@{s0} You also returned the mirror with Poppaea's portrait that Wixnix had stolen from him."),
+    (try_end),
+    (call_script, "script_main_story_chronicle_add", 0),
     (add_quest_note_from_sreg, "qst_four_emperors", 5, "@Meet {s22} and Antonia near {s21}, in the Ancient royal Macedonian tombs.", 1),
     (quest_set_slot, "qst_four_emperors", slot_quest_target_troop, "$g_talk_troop"),
 ]],
@@ -44803,6 +44816,15 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (str_store_party_name_link, s21, "p_town_35"),
     (str_store_party_name_link, s23, "p_town_48"),
     (add_quest_note_from_sreg, "qst_four_emperors", 4, "@You brought {s22} the most extravagant perfume from the goods merchant Sinue Migdeu (who lives in {s23}).", 0),
+    (str_store_string, s0, "@You brought {s22} the most exquisite perfume in the world, made by Sinue Migdeu of {s23}, and he became your ally."),
+    (try_begin),
+        (quest_slot_eq, "qst_blank_quest_19", slot_quest_main_chronicle_detail, 2),
+        (str_store_string, s0, "@{s0} To get it, you forced the merchant Bastet at sword point to marry Sinue."),
+    (else_try),
+        (quest_slot_eq, "qst_blank_quest_19", slot_quest_main_chronicle_detail, 3),
+        (str_store_string, s0, "@{s0} You refused to force the merchant Bastet into marrying Sinue and talked him into giving you the perfume anyway."),
+    (try_end),
+    (call_script, "script_main_story_chronicle_add", 0),
     (add_quest_note_from_sreg, "qst_four_emperors", 5, "@Meet {s22} and Antonia near {s21}, in the Ancient royal Macedonian tombs.", 1),
     (quest_set_slot, "qst_four_emperors", slot_quest_target_troop, "$g_talk_troop"),
     (add_xp_as_reward, 2500),
@@ -45098,6 +45120,8 @@ Maybe her soul? Or the demon who was in her? Anyway, now you feel better. --", "
     (display_message, "str_quest_updated", message_alert),
     (str_store_troop_name_link, s22, "$g_talk_troop"),
     (add_quest_note_from_sreg, "qst_four_emperors", 4, "@{s22} refused your proposal.", 1),
+    (str_store_string, s0, "@You sounded out {s22} about overthrowing Nero, but he refused and warned you to stay away from treason."),
+    (call_script, "script_main_story_chronicle_add", 0),
     (call_script, "script_change_player_relation_with_troop", "$g_talk_troop", -15),
 ]],
 
@@ -81946,6 +81970,7 @@ I will need 500 denarii.", "bardo_sing2", []],
 "close_window", [
     (add_xp_as_reward, 1000),
     (quest_set_slot, "qst_four_emperors", slot_quest_target_troop, 10),
+    (quest_set_slot, "qst_blank_quest_19", slot_quest_main_chronicle_detail, 2),
     (display_message, "str_quest_updated", message_alert),
     (str_store_troop_name, s21, "$g_talk_troop"),
     (str_store_party_name_link, s22, "p_town_20"),
@@ -81962,6 +81987,7 @@ I will need 500 denarii.", "bardo_sing2", []],
 "close_window", [
     (add_xp_as_reward, 2500),
     (quest_set_slot, "qst_four_emperors", slot_quest_target_troop, 5),
+    (quest_set_slot, "qst_blank_quest_19", slot_quest_main_chronicle_detail, 3),
     (display_message, "str_quest_updated", message_alert),
     (str_store_troop_name, s21, "$g_talk_troop"),
     (str_store_party_name_link, s22, "p_town_20"),
@@ -91733,7 +91759,7 @@ I will need 500 denarii.", "bardo_sing2", []],
 ], "And you... you are at the center of it all. The eternal city is your destiny. The throne of Caesar is... a possibility. A shadow you may yet cast. Now go. The vision fades. Your path back to the light is your own to find.",
 "close_window", [
     (setup_quest_text, "qst_blank_quest_19"),
-    (str_store_string, s2, "@You descended into Hades and talked with several great figures. Among them the oracle Teiresias foretold your future: One day you would bear the title of Caesar Augustus and rule in Rome."),
+    (str_store_string, s2, "@You descended into Hades and talked with several great figures. Among them the oracle Teiresias foretold your future: One day you would bear the title of Caesar Augustus and rule in Rome.^^This quest is the chronicle of your rise: it records the key events and the decisions you make along the way. It stays open for as long as you live; there is no final task to complete and no reward to claim."),
     (call_script, "script_start_quest", "qst_blank_quest_19", "trp_fortuna"),
     (quest_set_slot, "qst_blank_quest_19", slot_quest_object_state, 0),
     (display_message, "str_quest_updated", message_alert),
@@ -104259,7 +104285,9 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     (str_store_string, s2, "@You need to establish yourself among the Roman nobility. In Rome its all about money. One option is to become a rich landowner to finally rise into nobility.^^Goal: have 200,000 denarii, own 5 latifundia and have a renown of at least 200."),
     (call_script, "script_start_quest", "qst_gain_renown", "trp_fortuna"),
 
-    (add_quest_note_from_sreg, "qst_blank_quest_19", 4, "@By chance you met Antonia, the daughter of Claudius. She convinced you to join her scheme to overthrow Nero. As a first part, you need to establish yourself among the Roman nobility. Once done, you will recieve a message from her.^^(Goals: Be part of the Roman Empire, either as noble, governor or tribune.)", 1),
+    (str_store_string, s0, "@By chance you met Antonia, the daughter of Claudius. She convinced you to join her scheme to overthrow Nero."),
+    (call_script, "script_main_story_chronicle_add", 0),
+    (add_quest_note_from_sreg, "qst_blank_quest_19", main_story_chronicle_status_note, "@Next step: Establish yourself among the Roman nobility, either as noble, governor or tribune. Once done, you will receive a message from Antonia.", 0),
 
     (quest_set_slot, "qst_blank_quest_5", slot_quest_current_state, 6),
     (mission_disable_talk),

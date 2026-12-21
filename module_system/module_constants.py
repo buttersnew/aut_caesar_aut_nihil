@@ -1929,6 +1929,16 @@ slot_quest_main_poppaea_fate        = slot_quest_target_item
 slot_quest_main_poppaea_timer       = slot_quest_object_faction
 slot_quest_main_antonia_or_poppaea  = slot_quest_giver_center
 
+# Main story chronicle (qst_blank_quest_19): notes 3-14 hold dated entries in the order they happened,
+# note 15 holds the next step and, once the civil war is won, the epilogue.
+slot_quest_main_chronicle_next   = 60 # next free note
+slot_quest_main_chronicle_purge  = 61 # note of the entry about the rivals fighting over Rome
+slot_quest_main_chronicle_detail = 62 # how the ally task was done: 1 mirror returned, 2 Bastet forced, 3 Bastet spared
+
+main_story_chronicle_first_note  = 3
+main_story_chronicle_last_note   = 14
+main_story_chronicle_status_note = 15
+
 # Phaiak begin
 slot_quest_menu_1 = 31
 slot_quest_menu_2 = 32
