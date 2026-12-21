@@ -11469,6 +11469,8 @@ presentations = presentations_wse2 + [
                 (eq, ":taxrate", 50),
                 (overlay_set_val, "$g_presentation_obj_5", 4),
             (try_end),
+        (else_try),
+            (assign, "$g_presentation_obj_5", -1),
         (try_end),
 
         ##button to leave on the right side
