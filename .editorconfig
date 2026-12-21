@@ -11,3 +11,7 @@ end_of_line = crlf
 indent_style = space
 indent_size = 4
 insert_final_newline = false
+
+# Warband language files: trailing spaces are part of the in-game text.
+[**/languages/**.csv]
+trim_trailing_whitespace = false
