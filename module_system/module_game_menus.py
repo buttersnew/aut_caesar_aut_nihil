@@ -3616,7 +3616,7 @@ game_menus = [
                 (assign, ":weapon", "itm_caucasian_longsword"),
             (else_try),
                 (eq, ":culture", "fac_culture_parthian"),
-                (assign, ":weapon", "itm_eastern_sword1"),
+                (assign, ":weapon", "itm_parthian_sword_93_noble"),
             (else_try),
                 (eq, ":culture", "fac_culture_syrian"),
                 (assign, ":weapon", "itm_palmyran_sword_97"),

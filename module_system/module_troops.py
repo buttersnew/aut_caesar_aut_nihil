@@ -464,6 +464,10 @@ big_old_roman_roundshields = ["itm_big_old_round_shield_1", "itm_big_old_round_s
 
 roman_eastern_scale = ["itm_auxilia_squamata_east_1", "itm_auxilia_squamata_east_3"]
 
+parthian_spears = ["itm_parthian_spear_1_150", "itm_parthian_spear_2_150"]
+parthian_broad_spears = ["itm_parthian_broad_spear_1_165", "itm_parthian_broad_spear_2_165"]
+parthian_kontos = ["itm_parthian_kontos_1_270", "itm_parthian_kontos_2_270"]
+
 parthian_helm_cataphract = ["itm_cataphract_helm1", "itm_cataphract_helm2", "itm_cataphract_helm4", "itm_cataphract_helm6", "itm_cataphract_helm7"]
 parthian_helm_sallet = ["itm_cataphract_sallet_1", "itm_cataphract_sallet_2"]
 parthian_helm_cavalry = ["itm_parthian_helm_cavalry_1", "itm_parthian_helm_cavalry_2", "itm_parthian_helm_cavalry_3"]
@@ -482,9 +486,6 @@ armenian_helm_legio = ["itm_armenian_helm_legion_1", "itm_armenian_helm_legion_2
 caucasian_helm_heavy = ["itm_sarmatian_heavy_helm6", "itm_sarmatian_heavy_helm8", "itm_bosporan_pointed_helm", "itm_bosporan_pointed_helm_2"]
 caucasian_helm_light = ["itm_bosporan_spangenhelm_3", "itm_sarmatian_cap_1", "itm_sarmatian_cap_2", "itm_sarmatian_cap_3", "itm_sarmatian_cap_4"]
 
-eastern_sword_short =["itm_dagger_parthian_1", "itm_eastern_sword1"]
-eastern_swords_medium =["itm_eastern_sword2", "itm_eastern_sword3"]
-eastern_swords_long =["itm_eastern_sword4", "itm_eastern_sword5"]
 
 eastern_armor_tunics_persian = ["itm_persian_tunic_1", "itm_persian_tunic_2", "itm_persian_tunic_3", "itm_persian_tunic_4"]
 eastern_armor_tunics_armenian = ["itm_armenian_tunic_1", "itm_armenian_tunic_2", "itm_armenian_tunic_3", "itm_armenian_tunic_4"]
@@ -658,7 +659,8 @@ syrian_lances = ["itm_syrian_lance_180", "itm_syrian_lance_180", "itm_syrian_spe
 
 syrian_javelins = ["itm_throwing_spears_east"]
 
-syrian_swords = ["itm_eastern_sword2", "itm_eastern_sword3", "itm_palmyran_gladius", "itm_old_gladius_2"]
+syrian_swords_short = ["itm_parthian_sword_69", "itm_parthian_sword_69", "itm_palmyran_gladius"]
+syrian_swords_medium = ["itm_parthian_sword_81", "itm_parthian_sword_81", "itm_palmyran_gladius"]
 
 roman_tunic = ["itm_roman_tunic_1", "itm_roman_tunic_2", "itm_roman_tunic_3", "itm_roman_poor1", "itm_roman_poor4", "itm_roman_poor5", "itm_roman_poor6", "itm_roman_poor7", "itm_roman_poor2", "itm_roman_poor3"]
 berber_tunic = ["itm_numidian_armor_1", "itm_numidian_armor_2", "itm_numidian_armor_3", "itm_numidian_armor_5"]
@@ -1167,7 +1169,7 @@ troops = [
     ["itm_war_spear", "itm_spear", "itm_cavalry_spear", "itm_caligea", "itm_armenian_tunic_3", "itm_bosporan_light3", "itm_dacian_light7", "itm_dacian_light8"]+old_roman_roundshields+jew_helm_light,
     attrib_level_23, wp(120), knows_level_26, mercenary_face_1, mercenary_face_2],
 ["hired_blade", "Xenikos Peltastes", "Xenikoi Peltastai", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_commoners,
-    ["itm_throwing_spears_east", "itm_throwing_spears_east"]+eastern_shields_oval_armenian_1+eastern_shields_oval_parthian_2+eastern_sword_short+armenian_helm_heavy+eastern_armor_scale_armenian+eastern_armor_mail_parthian+eastern_boots_light,
+    ["itm_throwing_spears_east", "itm_throwing_spears_east"]+eastern_shields_oval_armenian_1+eastern_shields_oval_parthian_2+["itm_dagger_parthian_1", "itm_parthian_sword_69"]+armenian_helm_heavy+eastern_armor_scale_armenian+eastern_armor_mail_parthian+eastern_boots_light,
     attrib_level_26, wp(130), knows_level_23, white_face_11, white_face_12],
 ["mercenary_bowman", "Mercenarius Sagittarius", "Mercenarii Sagittarii", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, no_scene, reserved, fac_commoners,
     ["itm_phrygian_cap_black", "itm_phrygian_cap_green", "itm_phrygian_cap_white", "itm_iberian_light6", "itm_iberian_light5", "itm_iberian_light3", "itm_iberian_light4", "itm_caligea", "itm_short_bow", "itm_arrows", "itm_mace_1",
@@ -1177,7 +1179,7 @@ troops = [
     ["itm_iberian_medium1", "itm_iberian_medium2", "itm_iberian_medium3", "itm_caligea", "itm_spear", "itm_javelin", "itm_kopfband", "itm_celtic_round_shild3"]+items_roman_horses,
     attrib_level_23, wp(125), knows_level_23, white_face_11, white_face_12],
 ["mercenary_cavalry", "Mercenarius Cataphractus", "Mercenarii Cataphracti", tf_mounted|tf_guarantee_polearm|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_gloves, no_scene, reserved, fac_commoners,
-    ["itm_heavy_lance", "itm_lance", "itm_cataphract_boots", "itm_cataphract_helm6", "itm_cataphract_helm7", "itm_cataphract_eastern", "itm_sarranid_elite_armor", "itm_mail_mittens", "itm_eastern_sword4"]+horse_parth_cataphract,
+    ["itm_heavy_lance", "itm_lance", "itm_cataphract_boots", "itm_cataphract_helm6", "itm_cataphract_helm7", "itm_cataphract_eastern", "itm_sarranid_elite_armor", "itm_mail_mittens", "itm_parthian_sword_93"]+horse_parth_cataphract,
     attrib_level_31, wp(140), knows_level_31, persian_face_young, persian_face_middle],
 ##new mercs from illyria:
 ["illyrian_horseman", "Illyrios Hippeus", "Illyrioi Hippeis", tf_male_barbarian|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield, no_scene, reserved, fac_commoners,
@@ -1380,7 +1382,7 @@ troops = [
     ["itm_syrian_spear_2_150"]+horse_arab+arab_javelins+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
     attrib_level_23_warrior, wp(170), knows_level_23_warrior|knows_riding_7, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_arab_noble_cav", "Azat", "Azatan", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_gerrha,
-    ["itm_lance", "itm_syrian_lance_180"]+horse_arab+eastern_swords_long+arab_armour+parthian_helm_cavalry+arab_shield_oval+eastern_boots_light,
+    ["itm_lance", "itm_syrian_lance_180"]+horse_arab+["itm_parthian_sword_88_noble"]+arab_armour+parthian_helm_cavalry+arab_shield_oval+eastern_boots_light,
     attrib_level_29_warrior, wp(195), knows_level_29_warrior|knows_riding_9, eastern_man_face_young_1, eastern_man_face_old_2],
 
 #Ma'in (Arabia Felix), no upgrades
@@ -1401,7 +1403,7 @@ troops = [
     attrib_level_18, wp(140), knows_level_18, persian_face_young_2, persian_face_middle_2],
 ["persian_noble_cav", "Asad Asavar", "Asadan Asavaran", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged|tf_guarantee_polearm, no_scene, reserved, fac_commoners,
     ["itm_cataphract_eastern", "itm_mamluke_mail", "itm_sarranid_elite_armor", "itm_sarranid_mace_1", "itm_cataphract_boots",
-        "itm_persian_bow", "itm_barbed_arrows", "itm_lance"]+horse_parth_cataphract+horse_parth_half_cataphract+parthian_helm_sallet+armenian_helm_heavy,
+        "itm_persian_bow", "itm_barbed_arrows"]+parthian_kontos+horse_parth_cataphract+horse_parth_half_cataphract+parthian_helm_sallet+armenian_helm_heavy,
     attrib_level_31, wpe(140, 150, 150, 150), knows_horseman_eastern, persian_face_young, persian_face_middle],
 
 ["saka_horse_archer", "Yukhuno Yasanino Puthro", "Yukhuna Yasaninu Puthra", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_saka,
@@ -1593,14 +1595,14 @@ troops = [
     []+eastern_boots_light+eastern_armor_mail_parthian+parthian_helm_infantry_heavy+parthian_standards,
     attrib_level_26, wp_melee(180), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["parthian_hornman", "Sur-dam", "Sur-daman", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    []+eastern_boots_light+eastern_sword_short+eastern_armor_mail_parthian+parthian_helm_infantry_heavy+parthian_horns,
+    []+eastern_boots_light+["itm_parthian_sword_69_noble"]+eastern_armor_mail_parthian+parthian_helm_infantry_heavy+parthian_horns,
     attrib_level_26, wp_melee(180), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["syrian_standard_bearer", "Regalya D-Darpsa", "Regalya D-Darpsa", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
     []+syrian_helm+syrian_scale_armor+syria_foot_cives+syrian_standards,
     attrib_level_26, wp_melee(180), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["syrian_hornman", "Musiqara D-Gesa", "Musiqara D-Gesa", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
-    []+syrian_helm+syrian_swords+syrian_scale_armor+syria_foot_cives+syrian_horns,
+    []+syrian_helm+syrian_swords_short+syrian_scale_armor+syria_foot_cives+syrian_horns,
     attrib_level_26, wp_melee(180), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["egyptian_standard_bearer", "Tjai-seryt", "Tjaiu-seryt", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_egyptian,
@@ -2596,10 +2598,10 @@ troops = [
     attrib_level_31_warrior, wp(180), knows_level_31_warrior, barbarian_man_face_younger_1, barbarian_man_face_middle_2],
 
 ["eastern_prison_guard", "Prison Guard", "Prison Guards", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet, no_scene, reserved, fac_culture_parthian,
-    []+eastern_swords_medium+eastern_shields_oval_armenian_2+eastern_shields_oval_parthian_2+eastern_armor_scale_heavy_1+eastern_boots_light+parthian_helm_sallet,
+    ["itm_parthian_sword_81"]+eastern_shields_oval_armenian_2+eastern_shields_oval_parthian_2+eastern_armor_scale_heavy_1+eastern_boots_light+parthian_helm_sallet,
     attrib_level_31, wp(180), knows_level_31_warrior, eastern_man_face_middle_1, eastern_man_face_middle_2],
 ["eastern_castle_guard", "Castle Guard", "Castle Guards", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet, no_scene, reserved, fac_culture_parthian,
-    []+eastern_swords_medium+eastern_shields_oval_armenian_2+eastern_shields_oval_parthian_2+eastern_armor_scale_heavy_1+eastern_boots_light+parthian_helm_infantry_heavy,
+    ["itm_parthian_sword_81_noble"]+eastern_shields_oval_armenian_2+eastern_shields_oval_parthian_2+eastern_armor_scale_heavy_1+eastern_boots_light+parthian_helm_infantry_heavy,
     attrib_level_31, wp(180), knows_level_31_warrior, eastern_man_face_middle_1, eastern_man_face_middle_2],
 
 ["caucasian_prison_guard", "Prison Guard", "Prison Guards", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet, no_scene, reserved, fac_culture_caucasian,
@@ -2635,10 +2637,10 @@ troops = [
     attrib_level_26, wp(160), knows_level_26, north_african_man_face_middle_1, north_african_man_face_old_2],
 
 ["syrian_prison_guard", "Prison Guard", "Prison Guard", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
-    []+syrian_helm_heavy+syrian_scale_armor+syria_foot_cives+syrian_swords+syrian_shield_oval,
+    []+syrian_helm_heavy+syrian_scale_armor+syria_foot_cives+syrian_swords_medium+syrian_shield_oval,
     attrib_level_31, wp(180), knows_level_31, eastern_man_face_middle_1, eastern_man_face_middle_2],
 ["syrian_castle_guard", "Castle Guard", "Castle Guard", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
-    []+syrian_helm_heavy+syrian_scale_armor+syria_foot_cives+syrian_swords+syrian_shield_oval,
+    []+syrian_helm_heavy+syrian_scale_armor+syria_foot_cives+["itm_parthian_sword_81_noble"]+syrian_shield_oval,
     attrib_level_31, wp(180), knows_level_31, eastern_man_face_middle_1, eastern_man_face_middle_2],
 
 ["arabian_prison_guard", "Prison Guard", "Prison Guard", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_arabian,
@@ -2670,7 +2672,7 @@ troops = [
     attrib_level_31, wp(180), knows_level_31, african_face_younger, african_face_older],
 ["nubian_castle_guard", "Castle Guard", "Castle Guard", tf_male_black|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_nubian,
     ["itm_gauntles_1", "itm_african_shield_1", "itm_african_shield_2", "itm_african_shield_3", "itm_numidian_wig",
-        "itm_eastern_sword4", "itm_eastern_sword1", "itm_nubian_kilt_4", "itm_numidian_helm"],
+        "itm_nubian_short_sword_noble", "itm_nubian_kilt_4", "itm_numidian_helm"],
     attrib_level_31, wp(180), knows_level_31, african_face_younger, african_face_older],
 
 ["saka_prison_guard", "Prison Guard", "Prison Guard", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_saka,
@@ -2848,13 +2850,13 @@ troops = [
     attrib_level_26, wp_melee(180), knows_level_26, armenian_face_young, armenian_face_middle],
 
 ["armenian_horsearcher", "Kaukasios Hippotoxotes", "Kaukasioi Hippotoxotai", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_caucasian,
-    ["itm_strong_bow", "itm_arrows", "itm_arrows"]+horse_steppe+eastern_armor_tunics_armenian+parthian_helm_phyrgian+eastern_boots_light+eastern_swords_long,
+    ["itm_strong_bow", "itm_arrows", "itm_arrows"]+horse_steppe+eastern_armor_tunics_armenian+parthian_helm_phyrgian+eastern_boots_light+["itm_parthian_sword_88"],
     attrib_level_23, wpe(120, 150, 150, 150), knows_archer_basic_eastern, armenian_face_young, armenian_face_middle],
 ["armenian_horsearcher_exp", "Kaukasios Hippotoxotes (exp)", "Kaukasioi Hippotoxotai (exp)", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_caucasian,
-    ["itm_strong_bow", "itm_khergit_arrows", "itm_arrows"]+horse_steppe+eastern_armor_tunics_armenian+parthian_helm_phyrgian+eastern_boots_light+eastern_swords_long+parthian_helm_cavalry,
+    ["itm_strong_bow", "itm_khergit_arrows", "itm_arrows"]+horse_steppe+eastern_armor_tunics_armenian+parthian_helm_phyrgian+eastern_boots_light+["itm_parthian_sword_88"]+parthian_helm_cavalry,
     attrib_level_26, wpe(130, 165, 165, 165), knows_archer_exp_eastern, armenian_face_young, armenian_face_middle],
 ["armenian_horsearcher_vet", "Kaukasios Hippotoxotes (vet)", "Kaukasioi Hippotoxotai (vet)", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_caucasian,
-    ["itm_strong_bow", "itm_khergit_arrows", "itm_khergit_arrows"]+horse_steppe+eastern_armor_tunics_armenian+eastern_boots_light+eastern_swords_long+parthian_helm_cavalry,
+    ["itm_strong_bow", "itm_khergit_arrows", "itm_khergit_arrows"]+horse_steppe+eastern_armor_tunics_armenian+eastern_boots_light+["itm_parthian_sword_88"]+parthian_helm_cavalry,
     attrib_level_29, wpe(140, 180, 180, 180), knows_archer_elit_eastern, armenian_face_young, armenian_face_middle],
 
 ["caucasian_medium_horsearcher", "Tskhenosani Moisari", "Tskhenosani Moisarebi", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_caucasian,
@@ -2888,13 +2890,13 @@ troops = [
     attrib_level_31, wp_melee(185), knows_level_31, armenian_face_young, armenian_face_middle],
 
 ["armenian_cataphract", "Armenikos Kataphraktos", "Armenikoi Kataphraktoi", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
-    ["itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance"]+eastern_swords_long+horse_parth_cataphract+parthian_helm_cataphract+eastern_armor_cataphract+eastern_boots_cataphract+armenian_helm_heavy,
+    ["itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance", "itm_parthian_sword_93"]+horse_parth_cataphract+parthian_helm_cataphract+eastern_armor_cataphract+eastern_boots_cataphract+armenian_helm_heavy,
     attrib_level_26, wp_melee(165), knows_level_26, armenian_face_young, armenian_face_middle],
 ["armenian_cataphract_exp", "Armenikos Kataphraktos (exp)", "Armenikoi Kataphraktoi (exp)", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
-    ["itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance"]+eastern_swords_long+horse_parth_cataphract+parthian_helm_cataphract+eastern_armor_cataphract+eastern_boots_cataphract+armenian_helm_heavy,
+    ["itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance", "itm_parthian_sword_93"]+horse_parth_cataphract+parthian_helm_cataphract+eastern_armor_cataphract+eastern_boots_cataphract+armenian_helm_heavy,
     attrib_level_29, wp_melee(175), knows_level_29, armenian_face_young, armenian_face_middle],
 ["armenian_cataphract_vet", "Armenikos Kataphraktos (vet)", "Armenikoi Kataphraktoi (vet)", tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
-    ["itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance"]+eastern_swords_long+horse_parth_cataphract+parthian_helm_cataphract+eastern_armor_cataphract+eastern_boots_cataphract+armenian_helm_heavy,
+    ["itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance", "itm_parthian_sword_93_noble"]+horse_parth_cataphract+parthian_helm_cataphract+eastern_armor_cataphract+eastern_boots_cataphract+armenian_helm_heavy,
     attrib_level_31, wp_melee(185), knows_level_31, armenian_face_young, armenian_face_middle],
 
 ["armenian_elite_infantry", "Armenikos Epilektos Toxotes", "Armenikoi Epilektoi Toxotai", tf_guarantee_ranged|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_caucasian,
@@ -2919,13 +2921,13 @@ troops = [
     attrib_level_23, wpe(140, 180, 180, 180), knows_archer_elit_eastern, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["syrian_spearman", "Regaly", "Regalye", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_syrian,
-    []+syrian_helm+syrian_head_peasant+syrian_tunic+syrian_scale_armor+syria_foot_cives+syrian_spears+syrian_javelins+syrian_swords+syrian_shield_oval,
+    []+syrian_helm+syrian_head_peasant+syrian_tunic+syrian_scale_armor+syria_foot_cives+syrian_spears+syrian_javelins+syrian_swords_short+syrian_shield_oval,
     attrib_level_18, wp_melee(160), knows_level_18, armenian_face_young, armenian_face_middle],
 ["syrian_spearman_exp", "Regaly (exp)", "Regalye (exp)", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_syrian,
-    []+syrian_helm+syrian_helm_heavy+syrian_scale_armor+syria_foot_cives+syrian_spears+syrian_javelins+syrian_swords+syrian_shield_oval,
+    []+syrian_helm+syrian_helm_heavy+syrian_scale_armor+syria_foot_cives+syrian_spears+syrian_javelins+syrian_swords_short+syrian_shield_oval,
     attrib_level_23, wp_melee(170), knows_level_23, armenian_face_young, armenian_face_middle],
 ["syrian_spearman_vet", "Regaly (vet)", "Regalye (vet)", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_syrian,
-    []+syrian_helm_heavy+syrian_scale_armor+syria_foot_cives+syrian_spears+syrian_javelins+syrian_swords+syrian_shield_oval,
+    []+syrian_helm_heavy+syrian_scale_armor+syria_foot_cives+syrian_spears+syrian_javelins+syrian_swords_short+syrian_shield_oval,
     attrib_level_26, wp_melee(180), knows_level_26, armenian_face_young, armenian_face_middle],
 
 ["syrian_horsearcher", "Rakkba Kassat", "Rakkba Kassata", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_syrian,
@@ -2961,23 +2963,23 @@ troops = [
 
 #parthian
 ["eastern_light_archer", "Thanvar Parsig", "Thanvaran Parsig", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_ranged|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_eastern_spear_168", "itm_eastern_spear_149", "itm_persian_bow", "itm_arrows"]+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_oval,
+    ["itm_persian_bow", "itm_arrows"]+parthian_spears+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_oval,
     attrib_level_12, wpe(120, 160, 160, 160), knows_archer_basic_eastern, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_light_archer_exp", "Thanvar Parsig (exp)", "Thanvaran Parsig (exp)", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_ranged|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_eastern_spear_149", "itm_persian_bow", "itm_khergit_arrows", "itm_eastern_spear_168"]+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_oval,
+    ["itm_persian_bow", "itm_khergit_arrows"]+parthian_spears+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_oval,
     attrib_level_18, wpe(130, 170, 170, 170), knows_archer_exp_eastern, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["eastern_light_archer_vet", "Thanvar Parsig (vet)", "Thanvaran Parsig (vet)", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_ranged|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_eastern_spear_149", "itm_persian_bow", "itm_barbed_arrows", "itm_eastern_spear_168"]+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_oval,
+    ["itm_persian_bow", "itm_barbed_arrows"]+parthian_spears+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_oval,
     attrib_level_23, wpe(140, 180, 180, 180), knows_archer_elit_eastern, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["eastern_light_axeman", "Nayzagdar Madaen", "Nayzagdaran Madaen", tf_male_eastern|tf_guarantee_polearm|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_culture_parthian,
-    ["itm_jarid", "itm_jarid", "itm_dagger_parthian_1", "itm_dagger_parthian_2", "itm_eastern_spear_149", "itm_eastern_spear_168"]+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker,
+    ["itm_jarid", "itm_jarid", "itm_dagger_parthian_1", "itm_dagger_parthian_2"]+parthian_spears+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker,
     attrib_level_12, wp_melee(150), knows_level_12, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_light_axeman_exp", "Nayzagdar Madaen (exp)", "Nayzagdaran Madaen (exp)", tf_male_eastern|tf_guarantee_polearm|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_culture_parthian,
-    ["itm_jarid", "itm_jarid", "itm_dagger_parthian_1", "itm_dagger_parthian_2", "itm_eastern_spear_149", "itm_eastern_spear_168"]+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_painted,
+    ["itm_jarid", "itm_jarid", "itm_dagger_parthian_1", "itm_dagger_parthian_2"]+parthian_spears+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_painted,
     attrib_level_18, wp_melee(160), knows_level_18, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["eastern_light_axeman_vet", "Nayzagdar Madaen (vet)", "Nayzagdaran Madaen (vet)", tf_male_eastern|tf_guarantee_polearm|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_culture_parthian,
-    ["itm_jarid", "itm_jarid", "itm_dagger_parthian_1", "itm_dagger_parthian_2", "itm_eastern_spear_149", "itm_eastern_spear_168"]+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_painted,
+    ["itm_jarid", "itm_jarid", "itm_dagger_parthian_1", "itm_dagger_parthian_2"]+parthian_spears+persian_helm_light+eastern_armor_tunics_persian+eastern_boots_light+eastern_shields_wicker_painted,
     attrib_level_23, wp_melee(170), knows_level_23, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["eastern_skrimisher", "Verkhana Kofyar", "Verkhana Kofyaren", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_ranged|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
@@ -3004,63 +3006,63 @@ troops = [
     attrib_level_20, wpe(110, 180, 180, 180), knows_archer_elit, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["eastern_heavy_inf", "Arteshtar Pahlavig", "Arteshtaran Pahlavig", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_culture_parthian,
-    ["itm_throwing_spears_east", "itm_military_hammer"]+eastern_sword_short+eastern_armor_scale_parthian+parthian_helm_infantry+eastern_boots_light+eastern_shields_oval_parthian_1,
+    ["itm_throwing_spears_east", "itm_military_hammer", "itm_parthian_sword_69"]+eastern_armor_scale_parthian+parthian_helm_infantry+eastern_boots_light+eastern_shields_oval_parthian_1,
     attrib_level_18, wp_melee(160), knows_level_18, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_heavy_inf_exp", "Arteshtar Pahlavig (exp)", "Arteshtaran Pahlavig (exp)", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_culture_parthian,
-    ["itm_throwing_spears_east", "itm_military_hammer"]+eastern_sword_short+eastern_armor_scale_parthian+parthian_helm_infantry+eastern_boots_light+eastern_shields_oval_parthian_2+parthian_helm_infantry_heavy,
+    ["itm_throwing_spears_east", "itm_military_hammer", "itm_parthian_sword_69"]+eastern_armor_scale_parthian+parthian_helm_infantry+eastern_boots_light+eastern_shields_oval_parthian_2+parthian_helm_infantry_heavy,
     attrib_level_23, wp_melee(170), knows_level_23, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["eastern_heavy_inf_vet", "Arteshtar Pahlavig (vet)", "Arteshtaran Pahlavig (vet)", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_culture_parthian,
-    ["itm_throwing_spears_east", "itm_jarid", "itm_military_hammer"]+eastern_swords_medium+eastern_armor_scale_parthian+eastern_boots_light+eastern_shields_oval_parthian_2+parthian_helm_infantry_heavy+eastern_shields_oval_parthian_1,
+    ["itm_throwing_spears_east", "itm_jarid", "itm_military_hammer", "itm_parthian_sword_81"]+eastern_armor_scale_parthian+eastern_boots_light+eastern_shields_oval_parthian_2+parthian_helm_infantry_heavy+eastern_shields_oval_parthian_1,
     attrib_level_26, wp_melee(180), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["eastern_heavy_spearman", "Nizagdar Pahlavig", "Nizagdaran Pahlavig", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_throwing_spears_east", "itm_eastern_spear_168", "itm_eastern_spear_149"]+eastern_boots_light+eastern_sword_short+eastern_armor_mail_parthian+parthian_helm_infantry+eastern_shields_oval_parthian_2,
+    ["itm_throwing_spears_east"]+parthian_broad_spears+eastern_boots_light+["itm_parthian_sword_69"]+eastern_armor_mail_parthian+parthian_helm_infantry+eastern_shields_oval_parthian_2,
     attrib_level_18, wp_melee(160), knows_level_18, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_heavy_spearman_exp", "Nizagdar Pahlavig (exp)", "Nizagdaran Pahlavig (exp)", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_throwing_spears_east", "itm_eastern_spear_168", "itm_eastern_spear_149"]+eastern_boots_light+eastern_sword_short+eastern_armor_mail_parthian+parthian_helm_infantry+eastern_shields_oval_parthian_1+parthian_helm_infantry_heavy,
+    ["itm_throwing_spears_east"]+parthian_broad_spears+eastern_boots_light+["itm_parthian_sword_69"]+eastern_armor_mail_parthian+parthian_helm_infantry+eastern_shields_oval_parthian_1+parthian_helm_infantry_heavy,
     attrib_level_23, wp_melee(170), knows_level_23, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["eastern_heavy_spearman_vet", "Nizagdar Pahlavig (vet)", "Nizagdaran Pahlavig (vet)", tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_throwing_spears_east", "itm_jarid", "itm_eastern_spear_168", "itm_eastern_spear_149"]+eastern_boots_light+eastern_sword_short+eastern_armor_mail_parthian+parthian_helm_infantry_heavy+eastern_shields_oval_parthian_1+eastern_shields_oval_parthian_2,
+    ["itm_throwing_spears_east", "itm_jarid"]+parthian_broad_spears+eastern_boots_light+["itm_parthian_sword_69"]+eastern_armor_mail_parthian+parthian_helm_infantry_heavy+eastern_shields_oval_parthian_1+eastern_shields_oval_parthian_2,
     attrib_level_26, wp_melee(180), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["eastern_horsearcher", "Shivatir Pahlavanig", "Shivatiran Pahlavanig", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_parthian,
-    ["itm_persian_bow", "itm_khergit_arrows", "itm_khergit_arrows"]+horse_parth+eastern_armor_tunics_parthian+parthian_helm_phyrgian+eastern_boots_light+eastern_swords_long,
+    ["itm_persian_bow", "itm_khergit_arrows", "itm_khergit_arrows"]+horse_parth+eastern_armor_tunics_parthian+parthian_helm_phyrgian+eastern_boots_light+["itm_parthian_sword_88"],
     attrib_level_23, wpe(120, 170, 170, 170), knows_horse_archer_basic_eastern, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_horsearcher_exp", "Shivatir Pahlavanig (exp)", "Shivatiran Pahlavanig (exp)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_parthian,
-    ["itm_persian_bow", "itm_barbed_arrows", "itm_barbed_arrows"]+horse_parth+eastern_armor_tunics_parthian+parthian_helm_phyrgian+eastern_boots_light+eastern_swords_long+parthian_helm_cavalry,
+    ["itm_persian_bow", "itm_barbed_arrows", "itm_barbed_arrows"]+horse_parth+eastern_armor_tunics_parthian+parthian_helm_phyrgian+eastern_boots_light+["itm_parthian_sword_88"]+parthian_helm_cavalry,
     attrib_level_26, wpe(130, 180, 180, 180), knows_horse_archer_exp_eastern, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["eastern_horsearcher_vet", "Shivatir Pahlavanig (vet)", "Shivatiran Pahlavanig (vet)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_ranged, no_scene, reserved, fac_culture_parthian,
-    ["itm_persian_bow", "itm_barbed_arrows", "itm_barbed_arrows"]+horse_parth+eastern_armor_tunics_parthian+eastern_boots_light+eastern_swords_long+parthian_helm_cavalry,
+    ["itm_persian_bow", "itm_barbed_arrows", "itm_barbed_arrows"]+horse_parth+eastern_armor_tunics_parthian+eastern_boots_light+["itm_parthian_sword_93"]+parthian_helm_cavalry,
     attrib_level_29, wpe(140, 190, 190, 190), knows_horse_archer_elit_eastern, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["eastern_medium_horseman", "Asavar Azat", "Asavaran Azadan", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_javelin", "itm_eastern_spear_168"]+horse_parth+parthian_helm_cavalry+parthian_helm_phyrgian+eastern_armor_tunics_parthian+eastern_armor_mail_parthian+eastern_swords_long+scythian_shields_1+eastern_boots_light,
+    ["itm_javelin"]+parthian_broad_spears+horse_parth+parthian_helm_cavalry+parthian_helm_phyrgian+eastern_armor_tunics_parthian+eastern_armor_mail_parthian+["itm_parthian_sword_88_noble"]+scythian_shields_1+eastern_boots_light,
     attrib_level_23, wp_melee(160), knows_level_23, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_medium_horseman_exp", "Asavar Azat (exp)", "Asavaran Azadan (exp)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_javelin", "itm_eastern_spear_168"]+horse_parth+parthian_helm_cavalry+parthian_helm_cavalry_heavy+eastern_armor_mail_parthian+eastern_armor_scale_parthian+eastern_swords_long+scythian_shields_1+eastern_boots_light,
+    ["itm_javelin"]+parthian_broad_spears+horse_parth+parthian_helm_cavalry+parthian_helm_cavalry_heavy+eastern_armor_mail_parthian+eastern_armor_scale_parthian+["itm_parthian_sword_88_noble"]+scythian_shields_1+eastern_boots_light,
     attrib_level_26, wp_melee(170), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["eastern_medium_horseman_vet", "Asavar Azat (vet)", "Asavaran Azadan (vet)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_javelin", "itm_eastern_spear_168"]+horse_parth+parthian_helm_cavalry_heavy+eastern_armor_mail_parthian+eastern_armor_scale_parthian+eastern_swords_long+scythian_shields_1+eastern_boots_light,
+    ["itm_javelin"]+parthian_broad_spears+horse_parth+parthian_helm_cavalry_heavy+eastern_armor_mail_parthian+eastern_armor_scale_parthian+["itm_parthian_sword_93_noble"]+scythian_shields_1+eastern_boots_light,
     attrib_level_29, wp_melee(180), knows_level_29, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["eastern_cataphract", "Pahlavan Grivpanvar", "Pahlavanan Grivpanvar", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_parthian,
-    ["itm_parthian_cataphract_axe", "itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance"]+horse_parth_cataphract+parthian_helm_sallet+parthian_helm_cataphract+eastern_armor_cataphract+eastern_armor_cataphract_lamellar+eastern_boots_cataphract,
+    ["itm_parthian_cataphract_axe", "itm_sarranid_mace_1", "itm_mail_mittens", "itm_heavy_lance"]+parthian_kontos+horse_parth_cataphract+parthian_helm_sallet+parthian_helm_cataphract+eastern_armor_cataphract+eastern_armor_cataphract_lamellar+eastern_boots_cataphract,
     attrib_level_26, wp_melee(165), knows_level_26, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_cataphract_exp", "Pahlavan Grivpanvar (exp)", "Pahlavanan Grivpanvar (exp)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_parthian,
-    ["itm_parthian_cataphract_axe", "itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance"]+horse_parth_cataphract+parthian_helm_sallet+parthian_helm_cataphract+eastern_armor_cataphract+eastern_armor_cataphract_lamellar+eastern_boots_cataphract,
+    ["itm_parthian_cataphract_axe", "itm_sarranid_mace_1", "itm_mail_mittens", "itm_heavy_lance"]+parthian_kontos+horse_parth_cataphract+parthian_helm_sallet+parthian_helm_cataphract+eastern_armor_cataphract+eastern_armor_cataphract_lamellar+eastern_boots_cataphract,
     attrib_level_29, wp_melee(175), knows_level_29, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["eastern_cataphract_vet", "Pahlavan Grivpanvar (vet)", "Pahlavanan Grivpanvar (vet)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_parthian,
-    ["itm_parthian_cataphract_axe", "itm_sarranid_mace_1", "itm_mail_mittens", "itm_lance", "itm_heavy_lance"]+horse_parth_cataphract+parthian_helm_sallet+parthian_helm_cataphract+eastern_armor_cataphract+eastern_armor_cataphract_lamellar+eastern_boots_cataphract,
+    ["itm_parthian_cataphract_axe", "itm_sarranid_mace_1", "itm_mail_mittens", "itm_heavy_lance"]+parthian_kontos+horse_parth_cataphract+parthian_helm_sallet+parthian_helm_cataphract+eastern_armor_cataphract+eastern_armor_cataphract_lamellar+eastern_boots_cataphract,
     attrib_level_31, wp_melee(185), knows_level_31, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["eastern_elite_infantry", "Kamandar Zhayad", "Kamandaran Zhayadan", tf_male_eastern|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet, no_scene, reserved, fac_culture_parthian,
-    ["itm_khergit_arrows", "itm_khergit_bow", "itm_parthian_pointed_helm", "itm_heavy_wicker_1", "itm_heavy_wicker_2"]+eastern_swords_medium+eastern_armor_scale_heavy_1+parthian_helm_sallet+eastern_boots_light,
+    ["itm_khergit_arrows", "itm_khergit_bow", "itm_parthian_pointed_helm", "itm_heavy_wicker_1", "itm_heavy_wicker_2", "itm_parthian_sword_81"]+eastern_armor_scale_heavy_1+parthian_helm_sallet+eastern_boots_light,
     attrib_level_26, wp(165), knows_level_26|knows_power_draw_4, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_elite_infantry_exp", "Kamandar Zhayad (exp)", "Kamandaran Zhayadan (exp)", tf_male_eastern|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet, no_scene, reserved, fac_culture_parthian,
-    ["itm_barbed_arrows", "itm_khergit_bow", "itm_parthian_pointed_helm", "itm_heavy_wicker_1", "itm_heavy_wicker_2"]+eastern_swords_medium+eastern_armor_scale_heavy_1+parthian_helm_sallet+eastern_boots_light,
+    ["itm_barbed_arrows", "itm_khergit_bow", "itm_parthian_pointed_helm", "itm_heavy_wicker_1", "itm_heavy_wicker_2", "itm_parthian_sword_81"]+eastern_armor_scale_heavy_1+parthian_helm_sallet+eastern_boots_light,
     attrib_level_29, wp(175), knows_level_29|knows_power_draw_5, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["eastern_elite_infantry_vet", "Kamandar Zhayad (vet)", "Kamandaran Zhayadan (vet)", tf_male_eastern|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet, no_scene, reserved, fac_culture_parthian,
-    ["itm_barbed_arrows", "itm_khergit_bow", "itm_parthian_pointed_helm", "itm_heavy_wicker_1", "itm_heavy_wicker_2"]+eastern_swords_medium+eastern_armor_scale_heavy_1+parthian_helm_sallet+eastern_boots_light,
+    ["itm_barbed_arrows", "itm_khergit_bow", "itm_parthian_pointed_helm", "itm_heavy_wicker_1", "itm_heavy_wicker_2", "itm_parthian_sword_81_noble"]+eastern_armor_scale_heavy_1+parthian_helm_sallet+eastern_boots_light,
     attrib_level_31, wp(185), knows_level_31|knows_power_draw_6, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ##die reihen folge bei den legionaren und aquilifer und vexillarius typen is wichitig
@@ -3721,8 +3723,8 @@ troops = [
 
 ["parthian_bandit", "Parthus Leistes", "Parthi Leistai", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, 0, 0, fac_culture_parthian,
     [
-        "itm_eastern_spear_149", "itm_persian_bow", "itm_arrows"
-    ]+parthian_tunic+persian_tunic_sheepskin+parthian_foot_peasant+parthian_head_peasant+generic_bandit_armour+generic_clubs+generic_poor_head_cloths,
+        "itm_persian_bow", "itm_arrows"
+    ]+parthian_spears+parthian_tunic+persian_tunic_sheepskin+parthian_foot_peasant+parthian_head_peasant+generic_bandit_armour+generic_clubs+generic_poor_head_cloths,
     attrib_level_12, wp(150), knows_level_12, eastern_man_face_younger_1, eastern_man_face_older_2],
 
 ["persian_bandit", "Persa Leistes", "Persae Leistai", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged, 0, 0, fac_commoners,
@@ -4495,7 +4497,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["trainer_4", "Trainer", "Trainer", tf_hero, scn_training_ground_ranged_melee_4|entry(6), reserved, fac_commoners,
     ["itm_dagger", "itm_roman_toga", "itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000e600452c32ef8e5bb92cf1c970000000000000fc20000000000000000],
 ["trainer_5", "Trainer", "Trainer", tf_hero, scn_training_ground_ranged_melee_5|entry(6), reserved, fac_commoners,
-    ["itm_eastern_sword1", "itm_roman_poor2", "itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000e77082000150049a34c42ec960000000000000e080000000000000000],
+    ["itm_old_gladius_1", "itm_roman_poor2", "itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000e77082000150049a34c42ec960000000000000e080000000000000000],
 
 # Ransom brokers.
 ["ransom_broker_1", "Venalicius Gaius Sextus", "Venalicius Gaius Sextus", tf_hero, 0, reserved, fac_culture_roman,
@@ -4803,7 +4805,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     ["itm_ring_2", "itm_cataphract_boots", "itm_cataphract_eastern", "itm_cataphract_sallet_1", "itm_mail_mittens", "itm_parthian_cataphract_axe", "itm_lance", "itm_cataphract_horse_parthian_1", "itm_sarranid_cloth_robe_fancy_2", "itm_eastern_shoe_r"], knight_attrib_4, wp(270), knight_skills_4|knows_trainer_5,
     0x0000000abf10b10f36dd2ec6d96db6cb00000000001db72b0000000000000000],
 ["kingdom_6_lord", "Shahan Shah Vologaeses Arsacid", "Vologaeses Arsacid", tf_hero, no_scene, reserved, fac_kingdom_6,
-    ["itm_mail_mittens", "itm_mamluke_mail", "itm_cataphract_sallet_2", "itm_cataphract_boots", "itm_cataphract_horse_parthian_2", "itm_eastern_sword3", "itm_ring_1", "itm_crown_shah", "itm_sarranid_cloth_robe_fancy_2", "itm_eastern_shoe_r"],
+    ["itm_mail_mittens", "itm_mamluke_mail", "itm_cataphract_sallet_2", "itm_cataphract_boots", "itm_cataphract_horse_parthian_2", "itm_parthian_sword_93_noble", "itm_ring_1", "itm_crown_shah", "itm_sarranid_cloth_robe_fancy_2", "itm_eastern_shoe_r"],
     knight_attrib_4, wp(270), knight_skills_5|knows_trainer_5, 0x0000000ae300d18e1713b2451a6e32f000000000001db91c0000000000000000],
 ["kingdom_7_lord", "Nero Claudius", "Nero Claudius", tf_hero, no_scene, reserved, fac_kingdom_7,
     ["itm_gauntles_1", "itm_roman_legatus_helm", "itm_musculata_legatus_3", "itm_legio_armored_caligea_2", "itm_roman_gladius_rich_2", "itm_leopard_horse_2", "itm_officer_shield", "itm_ring_1", "itm_calceus_3", "itm_laurel_gold", "itm_roman_rich_emperor"],
@@ -4831,7 +4833,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     ["itm_ring_1", "itm_germanic_noble_6", "itm_germanic_helm4", "itm_sword_viking_3", "itm_germanic_shield_large10", "itm_graves_simple_2", "itm_germanic_noble_tunic_4"], knight_attrib_5, wp(420), knight_skills_5|knows_trainer_5, 0x00000001841003463ca651c4d47524ea00000000001950840000000000000000,],
 
 ["kingdom_17_lord", "Melech Hanan ben Hanan", "Hanan ben Hanan", tf_hero, no_scene, reserved, fac_kingdom_17,
-    ["itm_ring_2", "itm_judean_scale_2", "itm_centurio_east_graves", "itm_arabian_horse_b", "itm_eastern_sword5", "itm_eastern_helm6", "itm_eastern_shield_inf_heavy6", "itm_sarranid_cloth_robe_fancy_2", "itm_tallit_red", "itm_eastern_shoe_r"], knight_attrib_5, wp(420), knight_skills_5|knows_trainer_4, 0x00000000240cb2c325296a30246add3100000000001dab2d0000000000000000],
+    ["itm_ring_2", "itm_judean_scale_2", "itm_centurio_east_graves", "itm_arabian_horse_b", "itm_parthian_sword_93_noble", "itm_eastern_helm6", "itm_eastern_shield_inf_heavy6", "itm_sarranid_cloth_robe_fancy_2", "itm_tallit_red", "itm_eastern_shoe_r"], knight_attrib_5, wp(420), knight_skills_5|knows_trainer_4, 0x00000000240cb2c325296a30246add3100000000001dab2d0000000000000000],
 
 ["kingdom_18_lord", "Batesa Banadaspus", "Banadaspus", tf_hero, no_scene, reserved, fac_kingdom_18,
     ["itm_ring_2", "itm_cataphract_horse_steppe_2", "itm_eastern_shoe_r", "itm_sarmatian_light3", "itm_scythian_shield_cav1", "itm_sarmatian_heavy_helm6", "itm_sarmatian_scale_5", "itm_sarmatian_ringsword_4"], knight_attrib_5, wp(320), knight_skills_5|knows_trainer_5, 0x000000003908028e42da99a523af151c00000000001cb4e40000000000000000],
@@ -5066,7 +5068,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 
 ["knight_6_5", "King of Adriabane", "Monobaz the Older", tf_hero, 0, reserved, fac_kingdom_6, [
     "itm_eastern_shoe_y", "itm_heavy_syrian_scale_1", "itm_pilos_chad_2",
-    "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_lance", "itm_cataphract_horse_parthian_3",
+    "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_parthian_kontos_1_270", "itm_cataphract_horse_parthian_3",
     "itm_arab_noble_tunic_1", "itm_ring_3"
 ], knight_attrib_5, wp(250), knight_skills_5, 0x000000002a084003330175aae175da9c00000000001e02150000000000000000,],
 
@@ -5074,7 +5076,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 
 ["knight_6_7", "King of Hatra", "Worod", tf_hero, 0, reserved, fac_kingdom_6, [
     "itm_eastern_shoe_b", "itm_heavy_syrian_scale_3", "itm_parthian_helm_cavalry_heavy_2",
-    "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_lance", "itm_cataphract_horse_parthian_2",
+    "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_parthian_kontos_2_270", "itm_cataphract_horse_parthian_2",
     "itm_arab_noble_tunic_2", "itm_ring_1"
 ], knight_attrib_2, wp(160), knight_skills_2, 0x000000001508c24133227e37ab46da9d000000000017a7150000000000000000,],
 
@@ -5085,7 +5087,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 
 ["knight_6_13", "Parthian Lord", "Monobaz the Younger", tf_hero, 0, reserved, fac_kingdom_6, [
     "itm_eastern_shoe_b", "itm_heavy_syrian_scale_3", "itm_pilos_chad",
-    "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_lance", "itm_cataphract_horse_parthian_2",
+    "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_parthian_kontos_1_270", "itm_cataphract_horse_parthian_2",
     "itm_arab_noble_tunic_2", "itm_ring_1"
 ], knight_attrib_3, wp(190), knight_skills_3, 0x00000000001021435b734d4ad94eba9400000000001eb8eb0000000000000000,],
 
@@ -6954,8 +6956,8 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["log_array_troop_object_faction", "{!}Local Merchant", "{!}Local Merchant", tf_guarantee_boots|tf_guarantee_armor, 0, 0, fac_commoners, [], def_attrib|level(5), wp(40), knows_power_strike_1, white_face_11, white_face_12],
 ["log_array_faction_object", "{!}Local Merchant", "{!}Local Merchant", tf_guarantee_boots|tf_guarantee_armor, 0, 0, fac_commoners, [], def_attrib|level(5), wp(40), knows_power_strike_1, white_face_11, white_face_12],
 
-["quick_battle_troop_1", "Eques", "Eques", tf_hero, no_scene, reserved, fac_gladiators, ["itm_graves_simple_2", "itm_hasta2", "itm_eastern_sword1", "itm_horse_3", "itm_simple_thraex_shield", "itm_iberian_light6", "itm_tourney_helm_green"], str_9|agi_15|int_12|cha_12|level(15), wpex(109, 33, 132, 15, 32, 100), knows_riding_3|knows_athletics_5|knows_shield_3|knows_weapon_master_3|knows_power_throw_4|knows_power_strike_2|knows_ironflesh_3, 0x0000000e240070cd598bb02b9556428c00000000001eabce0000000000000000],
-["quick_battle_troop_2", "Gladiatrix", "Gladiatrix", tf_female|tf_hero, no_scene, reserved, fac_gladiators, ["itm_tourney_helm_red", "itm_eastern_sword1", "itm_arena_shield_green"], str_12|agi_14|int_11|cha_18|level(22), wpex(182, 113, 112, 159, 82, 115), knows_horse_archery_2|knows_riding_3|knows_athletics_4|knows_shield_2|knows_weapon_master_4|knows_power_draw_2|knows_power_throw_1|knows_power_strike_3|knows_ironflesh_4|knows_power_throw_5, woman_face_1, woman_face_2],
+["quick_battle_troop_1", "Eques", "Eques", tf_hero, no_scene, reserved, fac_gladiators, ["itm_graves_simple_2", "itm_hasta2", "itm_old_gladius_1", "itm_horse_3", "itm_simple_thraex_shield", "itm_iberian_light6", "itm_tourney_helm_green"], str_9|agi_15|int_12|cha_12|level(15), wpex(109, 33, 132, 15, 32, 100), knows_riding_3|knows_athletics_5|knows_shield_3|knows_weapon_master_3|knows_power_throw_4|knows_power_strike_2|knows_ironflesh_3, 0x0000000e240070cd598bb02b9556428c00000000001eabce0000000000000000],
+["quick_battle_troop_2", "Gladiatrix", "Gladiatrix", tf_female|tf_hero, no_scene, reserved, fac_gladiators, ["itm_tourney_helm_red", "itm_old_gladius_1", "itm_arena_shield_green"], str_12|agi_14|int_11|cha_18|level(22), wpex(182, 113, 112, 159, 82, 115), knows_horse_archery_2|knows_riding_3|knows_athletics_4|knows_shield_2|knows_weapon_master_4|knows_power_draw_2|knows_power_throw_1|knows_power_strike_3|knows_ironflesh_4|knows_power_throw_5, woman_face_1, woman_face_2],
 ["quick_battle_troop_3", "Thraex", "Thraex", tf_hero, no_scene, reserved, fac_gladiators, ["itm_graves_simple_2", "itm_flax_onehanded1", "itm_leather_covered_round_shield", "itm_arena_armor_blue", "itm_tourney_helm_green"], str_18|agi_16|int_12|cha_11|level(24), wpex(90, 152, 102, 31, 33, 34), knows_riding_5|knows_athletics_5|knows_shield_3|knows_weapon_master_5|knows_power_strike_6|knows_ironflesh_6|knows_power_throw_6, 0x000000018000324428db8a431491472400000000001e44a90000000000000000],
 ["quick_battle_troop_4", "Retiarius", "Retiarius", tf_hero, no_scene, reserved, fac_gladiators, ["itm_graves_simple_2", "itm_arena_armor_green", "itm_dagger", "itm_dreizack2"], str_18|agi_15|int_12|cha_12|level(24), wpex(130, 150, 130, 30, 50, 90), knows_riding_2|knows_athletics_5|knows_shield_4|knows_weapon_master_5|knows_power_throw_3|knows_power_strike_6|knows_ironflesh_6|knows_power_throw_7, 0x000000081700204734db6df4636db8e400000000001db6e30000000000000000,],
 ["quick_battle_troop_5", "Murmillo", "Murmillo", tf_hero, no_scene, reserved, fac_gladiators, ["itm_graves_simple_2", "itm_roman_gladius", "itm_arena_shield_blue", "itm_arena_armor_red", "itm_tourney_helm_yellow"], str_15|agi_15|int_12|cha_12|level(21), wpex(110, 130, 110, 80, 15, 110), knows_riding_1|knows_athletics_5|knows_shield_4|knows_weapon_master_5|knows_power_draw_2|knows_power_throw_4|knows_power_strike_5|knows_ironflesh_5|knows_power_throw_8, 0x000000048a00024723134e24cb51c91b00000000001dc6aa0000000000000000,],
@@ -7393,7 +7395,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     attrib_level_23, wp_melee(170), knows_level_23, armenian_face_young, armenian_face_middle],
 
 ["parthian_deserter", "Desertor Parthus", "Desertores Parthi", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_parthian,
-    ["itm_throwing_spears_east", "itm_military_hammer"]+eastern_boots_light+eastern_armor_furarmor+parthian_helm_phyrgian+scythian_shields_2+eastern_sword_short,
+    ["itm_throwing_spears_east", "itm_military_hammer"]+parthian_spears+eastern_boots_light+eastern_armor_furarmor+parthian_helm_phyrgian+scythian_shields_2+["itm_parthian_sword_69"],
     attrib_level_26, wp(160), knows_level_26, persian_face_young, persian_face_middle],
 
 ["judean_deserter", "Desertor Iudaeus", "Desertores Iudaei", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_judean,
@@ -7405,7 +7407,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ], attrib_level_26, wp(160), knows_level_26, roman_face1, roman_face2],
 
 ["syrian_deserter", "Desertor Syricus", "Desertores Syrici", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
-    []+syria_foot_cives+syrian_scale_armor+syrian_helm+syrian_spears+syrian_swords+syrian_shield_round+syrian_shield_oval+syrian_tunic, attrib_level_23, wp_melee(160), knows_level_23, eastern_man_face_younger_1, eastern_man_face_old_2],
+    []+syria_foot_cives+syrian_scale_armor+syrian_helm+syrian_spears+syrian_swords_short+syrian_shield_round+syrian_shield_oval+syrian_tunic, attrib_level_23, wp_melee(160), knows_level_23, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["arabian_deserter", "Desertor Arabicus", "Desertores Arabici", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_arabian,
     ["itm_spear", "itm_caligea", "itm_javelin", "itm_javelin", "itm_arabian_tunic_1", "itm_arabian_tunic_2", "itm_arabian_tunic_3",
@@ -7717,7 +7719,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     def_attrib|level(18), wp(60), knows_common, bandit_face1, bandit_face2], # Bandit Slave Trader
 
 ["gladiator_euqes", "Eques", "Eques", tf_guarantee_boots|tf_guarantee_horse|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_gladiators,
-    ["itm_graves_simple", "itm_hasta2", "itm_eastern_sword1", "itm_arabian_horse_b", "itm_simple_thraex_shield", "itm_iberian_light6", "itm_tourney_helm_green"],
+    ["itm_graves_simple", "itm_hasta2", "itm_old_gladius_1", "itm_arabian_horse_b", "itm_simple_thraex_shield", "itm_iberian_light6", "itm_tourney_helm_green"],
     attrib_level_26_warrior, wp(150), knows_level_26_warrior, mercenary_face_1, mercenary_face_2],
 ["gladiator_murmillo", "Murmillo", "Murmillo", tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_gladiators,
     ["itm_roman_gladius", "itm_tourney_helm_yellow"]+gladiator_armors+gladiator_shields,
@@ -7729,7 +7731,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     ["itm_dagger", "itm_dreizack2"]+gladiator_armors,
     attrib_level_26_warrior, wp(160), knows_level_26_warrior, mercenary_face_1, mercenary_face_2],
 ["gladiator_gladiatrix", "Gladiatrix", "Gladiatrix", tf_guarantee_armor|tf_guarantee_helmet|tf_female|tf_guarantee_shield, no_scene, reserved, fac_gladiators,
-    ["itm_tourney_helm_red", "itm_eastern_sword1"]+gladiator_armors+gladiator_shields,
+    ["itm_tourney_helm_red", "itm_old_gladius_1"]+gladiator_armors+gladiator_shields,
     attrib_level_26_warrior, wp(160), knows_level_26_warrior, woman_face_1, woman_face_2],
 ["gladiator_sagittarius", "Sagittarius", "Sagittarius", tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged, no_scene, reserved, fac_gladiators,
     ["itm_tourney_helm_red", "itm_dagger", "itm_arrows", "itm_persian_bow"]+gladiator_armors,
@@ -8231,7 +8233,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     def_attrib|level(18), wp(60), knows_common, 0x0000000bff0030096ae271ab23add92600000000001e49530000000000000000],
 ["paulina", "Pompeia Paulina", "Pompeia Paulina", tf_hero|tf_female, 0, reserved, fac_neutral, ["itm_caligea", "itm_female_2"],
     def_attrib|level(18), wp(60), knows_common, 0x0000000c1a0010d338e38e3adbadb6db00000000001dfd9d0000000000000000],
-["agent_parthian", "Suspicious Parthian", "Suspicious Parthian", tf_hero, 0, reserved, fac_neutral, ["itm_eastern_shoe_r", "itm_parthian_tunic_2", "itm_scythian_shield_cav2", "itm_eastern_sword5", "itm_phrygian_cap"],
+["agent_parthian", "Suspicious Parthian", "Suspicious Parthian", tf_hero, 0, reserved, fac_neutral, ["itm_eastern_shoe_r", "itm_parthian_tunic_2", "itm_scythian_shield_cav2", "itm_parthian_sword_88", "itm_phrygian_cap"],
     attrib_level_20, wp(180), knows_level_20, 0x000000052301328436db6db6db6db6db00000000001db6db0000000000000000],
 ["invidia", "Pulchra Invidia", "Pulchra Invidia", tf_hero|tf_female, 0, reserved, fac_neutral, ["itm_caligea", "itm_roman_noble_dress_5"],
     def_attrib|level(18), wp(60), knows_common, 0x00000000250440ce2f6a18550944a2e500000000001dc5c40000000000000000],
@@ -8616,17 +8618,17 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 
 ["persian_myth_hero_2", "Smerdomenes", "Smerdomenes", tf_hero, no_scene, reserved, fac_commoners, [
     "itm_eastern_shoe_r", "itm_throwing_spears_east", "itm_throwing_spears_east",
-    "itm_eastern_shield_inf_light10", "itm_persian_tunic_3", "itm_perisan_headcloth_2", "itm_eastern_sword2"
+    "itm_eastern_shield_inf_light10", "itm_persian_tunic_3", "itm_perisan_headcloth_2", "itm_parthian_sword_88_noble"
 ], hero_attrib|level(50), wp(250), knows_hero, 0x000000056b08654454a36646e64ac95b00000000001e49e60000000000000000],
 
 ["persian_myth_hero_3", "Gilgamesh", "Gilgamesh", tf_hero, no_scene, reserved, fac_commoners, [
     "itm_eastern_shoe_y", "itm_throwing_spears_east", "itm_throwing_spears_east",
-    "itm_eastern_shield_inf_heavy11", "itm_parthian_helm_inf_heavy_1", "itm_parthian_scale_1", "itm_eastern_sword3"
+    "itm_eastern_shield_inf_heavy11", "itm_parthian_helm_inf_heavy_1", "itm_parthian_scale_1", "itm_parthian_sword_81_noble"
 ], hero_attrib|level(50), wp(400), knows_hero, 0x000000098100b4c249052de96b9096de00000000000e47590000000000000000],
 
 ["persian_myth_hero_4", "Xerxes", "Xerxes", tf_hero, no_scene, reserved, fac_commoners, [
     "itm_eastern_shoe", "itm_throwing_spears_east", "itm_throwing_spears_east",
-    "itm_eastern_shield_inf_heavy10", "itm_parthian_helm_inf_heavy_3", "itm_parthian_scale_heavy_2", "itm_eastern_sword4"
+    "itm_eastern_shield_inf_heavy10", "itm_parthian_helm_inf_heavy_3", "itm_parthian_scale_heavy_2", "itm_parthian_sword_93_noble"
 ], hero_attrib|level(50), wp(600), knows_hero, 0x0000000e1708c18b371c96152d8e372400000000001e69630000000000000000],
 
 ["african_myth_hero_1", "Amasus", "Amasus", tf_hero, no_scene, reserved, fac_commoners, [

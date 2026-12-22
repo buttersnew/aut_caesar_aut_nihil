@@ -2962,9 +2962,9 @@ special_begin  = "itm_kopis"
 special_end    = "itm_dagger_parthian_1"
 
 parthian_weapons_begin  = "itm_dagger_parthian_1"
-parthian_weapons_end    = "itm_eastern_sword1"
+parthian_weapons_end    = "itm_bamboo_spear"
 
-eastern_weapons_begin  = "itm_eastern_sword1"
+eastern_weapons_begin  = "itm_bamboo_spear"
 eastern_weapons_end    = "itm_dacian_noble_sword"
 
 dacian_weapons_begin  = "itm_dacian_noble_sword"

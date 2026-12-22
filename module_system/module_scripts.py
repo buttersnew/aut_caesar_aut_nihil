@@ -76953,7 +76953,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
     (else_try),
         (eq, ":king", "trp_kingdom_6_lord"), # Vologaeses Arsacid
-        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_eastern_sword3"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_parthian_sword_93_noble"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_cataphract_sallet_2"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_mamluke_mail"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_cataphract_boots"),
@@ -77096,7 +77096,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
     (else_try),
         (eq, ":king", "trp_kingdom_17_lord"), # Hanan ben Hanan
-        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_eastern_sword5"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_parthian_sword_93_noble"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_eastern_shield_inf_heavy6"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_eastern_helm6"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_judean_scale_2"),
@@ -86955,20 +86955,20 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_infantry_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_infantry_equip", "itm_phrygian_cap_red"), #shield
         (troop_add_item, "trp_custom_infantry_equip", "itm_eastern_shield_inf_light1"), #shield
-        (troop_add_item, "trp_custom_infantry_equip", "itm_eastern_spear_149"), #weapon
+        (troop_add_item, "trp_custom_infantry_equip", "itm_parthian_spear_1_150"), #weapon
         (troop_add_item, "trp_custom_infantry_equip", "itm_throwing_spears_east"), # throwing
 
         (troop_add_item, "trp_custom_infantry_exp_equip", "itm_parthian_scale_1"), #body
         (troop_add_item, "trp_custom_infantry_exp_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_infantry_exp_equip", "itm_parthian_helm_inf_1"), #helm
         (troop_add_item, "trp_custom_infantry_exp_equip", "itm_eastern_shield_inf_heavy12"), #shield
-        (troop_add_item, "trp_custom_infantry_exp_equip", "itm_eastern_sword1"), #weapon
+        (troop_add_item, "trp_custom_infantry_exp_equip", "itm_parthian_sword_69"), #weapon
         (troop_add_item, "trp_custom_infantry_exp_equip", "itm_throwing_spears_east"), # throwing
 
         (troop_add_item, "trp_custom_infantry_vet_equip", "itm_parthian_scale_heavy_1"), #body
         (troop_add_item, "trp_custom_infantry_vet_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_infantry_vet_equip", "itm_parthian_helm_inf_heavy_1"), #helm
-        (troop_add_item, "trp_custom_infantry_vet_equip", "itm_eastern_sword2"),
+        (troop_add_item, "trp_custom_infantry_vet_equip", "itm_parthian_sword_81"),
         (troop_add_item, "trp_custom_infantry_vet_equip", "itm_eastern_shield_inf_heavy11"),
         (troop_add_item, "trp_custom_infantry_vet_equip", "itm_throwing_spears_east"), # throwing
 
@@ -86981,20 +86981,20 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_hornman_equip", "itm_phrygian_cap_yellow"), #body
         (troop_add_item, "trp_custom_hornman_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_hornman_equip", "itm_trumpet_eastern"),
-        (troop_add_item, "trp_custom_hornman_equip", "itm_eastern_sword3"),
+        (troop_add_item, "trp_custom_hornman_equip", "itm_parthian_sword_69_noble"),
 
         (troop_add_item, "trp_custom_cav_barb_equip", "itm_parthian_mail_2"), #body
         (troop_add_item, "trp_custom_cav_barb_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_cav_barb_equip", "itm_parthian_helm_cavalry_1"), #helm
-        (troop_add_item, "trp_custom_cav_barb_equip", "itm_light_lance"),
-        (troop_add_item, "trp_custom_cav_barb_equip", "itm_eastern_sword4"),
+        (troop_add_item, "trp_custom_cav_barb_equip", "itm_parthian_kontos_1_270"),
+        (troop_add_item, "trp_custom_cav_barb_equip", "itm_parthian_sword_88"),
         (troop_add_item, "trp_custom_cav_barb_equip", "itm_parthian_horse_a"), # dacian_shield_small1
 
         (troop_add_item, "trp_custom_cav_barb_vet_equip", "itm_parthian_scale_heavy_2"), #body
         (troop_add_item, "trp_custom_cav_barb_vet_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_cav_barb_vet_equip", "itm_parthian_helm_cavalry_heavy_2"), #helm
-        (troop_add_item, "trp_custom_cav_barb_vet_equip", "itm_light_lance"),
-        (troop_add_item, "trp_custom_cav_barb_vet_equip", "itm_eastern_sword5"),
+        (troop_add_item, "trp_custom_cav_barb_vet_equip", "itm_parthian_kontos_2_270"),
+        (troop_add_item, "trp_custom_cav_barb_vet_equip", "itm_parthian_sword_93"),
         (troop_add_item, "trp_custom_cav_barb_vet_equip", "itm_cataphract_horse_parthian_2"),
 
         (troop_add_item, "trp_custom_skirmisher_cav_equip", "itm_persian_sheepskin_4"), #body
@@ -87002,7 +87002,7 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_skirmisher_cav_equip", "itm_phrygian_cap_blue"), #helm
         (troop_add_item, "trp_custom_skirmisher_cav_equip", "itm_khergit_arrows"),
         (troop_add_item, "trp_custom_skirmisher_cav_equip", "itm_khergit_arrows"),
-        (troop_add_item, "trp_custom_skirmisher_cav_equip", "itm_eastern_spear_168"),
+        (troop_add_item, "trp_custom_skirmisher_cav_equip", "itm_parthian_broad_spear_1_165"),
         (troop_add_item, "trp_custom_skirmisher_cav_equip", "itm_strong_bow"),
         (troop_add_item, "trp_custom_skirmisher_cav_equip", "itm_parthian_horse_b"), # dacian_shield_small1
 
@@ -87011,7 +87011,7 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_skirmisher_cav_vet_equip", "itm_parthian_helm_cavalry_heavy_1"), #helm
         (troop_add_item, "trp_custom_skirmisher_cav_vet_equip", "itm_khergit_arrows"),
         (troop_add_item, "trp_custom_skirmisher_cav_vet_equip", "itm_khergit_arrows"),
-        (troop_add_item, "trp_custom_skirmisher_cav_vet_equip", "itm_eastern_spear_168"),
+        (troop_add_item, "trp_custom_skirmisher_cav_vet_equip", "itm_parthian_broad_spear_2_165"),
         (troop_add_item, "trp_custom_skirmisher_cav_vet_equip", "itm_strong_bow"),
         (troop_add_item, "trp_custom_skirmisher_cav_vet_equip", "itm_parthian_horse_c"),
 
@@ -87019,14 +87019,14 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_standard_bearer_cav_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_standard_bearer_cav_equip", "itm_parthian_helm_cavalry_heavy_2"), #helm
         (troop_add_item, "trp_custom_standard_bearer_cav_equip", "itm_draco_blue"),
-        (troop_add_item, "trp_custom_standard_bearer_cav_equip", "itm_eastern_sword4"),
+        (troop_add_item, "trp_custom_standard_bearer_cav_equip", "itm_parthian_sword_93_noble"),
         (troop_add_item, "trp_custom_standard_bearer_cav_equip", "itm_cataphract_horse_parthian_1"),
 
         (troop_add_item, "trp_custom_skirmisher_vet_equip", "itm_persian_sheepskin_3"), #body
         (troop_add_item, "trp_custom_skirmisher_vet_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_skirmisher_vet_equip", "itm_phrygian_cap_green"), #helm
         (troop_add_item, "trp_custom_skirmisher_vet_equip", "itm_scythian_shield_cav3"),
-        (troop_add_item, "trp_custom_skirmisher_vet_equip", "itm_eastern_sword5"),
+        (troop_add_item, "trp_custom_skirmisher_vet_equip", "itm_parthian_sword_81"),
         (troop_add_item, "trp_custom_skirmisher_vet_equip", "itm_javelin"),
         (troop_add_item, "trp_custom_skirmisher_vet_equip", "itm_javelin"),
 
@@ -87034,7 +87034,7 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_skirmisher_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_skirmisher_equip", "itm_phrygian_cap_black"), #helm
         (troop_add_item, "trp_custom_skirmisher_equip", "itm_scythian_shield_cav4"),
-        (troop_add_item, "trp_custom_skirmisher_equip", "itm_eastern_sword3"),
+        (troop_add_item, "trp_custom_skirmisher_equip", "itm_parthian_sword_69"),
         (troop_add_item, "trp_custom_skirmisher_equip", "itm_javelin"),
         (troop_add_item, "trp_custom_skirmisher_equip", "itm_javelin"),
 
@@ -87042,7 +87042,7 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_archer_vet_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_archer_vet_equip", "itm_phrygian_cap_red"), #helm
         (troop_add_item, "trp_custom_archer_vet_equip", "itm_strong_bow"),
-        (troop_add_item, "trp_custom_archer_vet_equip", "itm_eastern_sword1"),
+        (troop_add_item, "trp_custom_archer_vet_equip", "itm_parthian_sword_81"),
         (troop_add_item, "trp_custom_archer_vet_equip", "itm_khergit_arrows"),
         (troop_add_item, "trp_custom_archer_vet_equip", "itm_khergit_arrows"),
 
@@ -87050,7 +87050,7 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_archer_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_archer_equip", "itm_phrygian_cap_white"), #helm
         (troop_add_item, "trp_custom_archer_equip", "itm_strong_bow"),
-        (troop_add_item, "trp_custom_archer_equip", "itm_eastern_sword2"),
+        (troop_add_item, "trp_custom_archer_equip", "itm_parthian_sword_69"),
         (troop_add_item, "trp_custom_archer_equip", "itm_khergit_arrows"),
         (troop_add_item, "trp_custom_archer_equip", "itm_khergit_arrows"),
 
@@ -87063,7 +87063,7 @@ scripts = scripts_hardcoded + [
         (troop_add_item, "trp_custom_hornman_skirmisher_equip", "itm_eastern_shoe"), #boots
         (troop_add_item, "trp_custom_hornman_skirmisher_equip", "itm_phrygian_cap"), #helm
         (troop_add_item, "trp_custom_hornman_skirmisher_equip", "itm_trumpet_eastern"),
-        (troop_add_item, "trp_custom_hornman_skirmisher_equip", "itm_eastern_sword2"),
+        (troop_add_item, "trp_custom_hornman_skirmisher_equip", "itm_parthian_sword_69"),
 
     (else_try),
         (eq, ":culture", "fac_culture_judean"),

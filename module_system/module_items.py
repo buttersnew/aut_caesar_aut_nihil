@@ -4677,29 +4677,58 @@ items = [
 ["parthian_cataphract_axe", "Parthian Axe", [("karianaxe", 0)], itp_no_blur|itp_extra_penetration|itp_type_one_handed_wpn|itp_merchandise|itp_secondary|itp_primary|itp_bonus_against_shield|itp_wooden_parry, itc_scimitar|itcf_carry_axe_left_hip,
     get_w_price(84, get_axe_weight(84), get_1haxe_speed(84), 29, 10),
     weight(get_axe_weight(84))|abundance(50)|difficulty(10)|spd_rtng(get_1haxe_speed(84)) | weapon_length(84)|swing_damage(29, cut) | thrust_damage(0, pierce), imodbits_axe, [], [fac_culture_caucasian, fac_culture_parthian]],
+
+["parthian_sword_69", "Parthian Sword", [("parthian_sword_69", 0), ("parthian_sword_69_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_secondary|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(62, get_w_weight(62), get_1hw_speed(62), 20, 26),
+    weight(get_w_weight(62))|difficulty(8)|spd_rtng(get_1hw_speed(62))|weapon_length(62)|swing_damage(20, cut)|thrust_damage(26, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_parthian, fac_culture_caucasian, fac_culture_arabian]],
+["parthian_sword_69_noble", "Noble Parthian Sword", [("parthian_sword_69_noble", 0), ("parthian_sword_69_noble_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_secondary|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(62, get_w_weight(62), get_1hw_speed(62), 21, 27),
+    weight(get_w_weight(62))|difficulty(8)|spd_rtng(get_1hw_speed(62))|weapon_length(62)|swing_damage(21, cut)|thrust_damage(27, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_parthian, fac_culture_caucasian, fac_culture_arabian]],
+
+["parthian_sword_81", "Parthian Sword", [("parthian_sword_81", 0), ("parthian_sword_81_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(73, get_w_weight(73), get_1hw_speed(73), 23, 24),
+    weight(get_w_weight(73))|difficulty(9)|spd_rtng(get_1hw_speed(73))|weapon_length(73)|swing_damage(23, cut)|thrust_damage(24, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_parthian, fac_culture_caucasian, fac_culture_arabian]],
+["parthian_sword_81_noble", "Noble Parthian Sword", [("parthian_sword_81_noble", 0), ("parthian_sword_81_noble_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(73, get_w_weight(73), get_1hw_speed(73), 24, 25),
+    weight(get_w_weight(73))|difficulty(9)|spd_rtng(get_1hw_speed(73))|weapon_length(73)|swing_damage(24, cut)|thrust_damage(25, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_parthian, fac_culture_caucasian, fac_culture_arabian]],
+
+["parthian_sword_88", "Parthian Sword", [("parthian_sword_88", 0), ("parthian_sword_88_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(79, get_w_weight(79), get_1hw_speed(79), 25, 21),
+    weight(get_w_weight(79))|difficulty(10)|spd_rtng(get_1hw_speed(79))|weapon_length(79)|swing_damage(25, cut)|thrust_damage(21, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_parthian, fac_culture_caucasian, fac_culture_arabian]],
+["parthian_sword_88_noble", "Noble Parthian Sword", [("parthian_sword_88_noble", 0), ("parthian_sword_88_noble_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(79, get_w_weight(79), get_1hw_speed(79), 26, 22),
+    weight(get_w_weight(79))|difficulty(10)|spd_rtng(get_1hw_speed(79))|weapon_length(79)|swing_damage(26, cut)|thrust_damage(22, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_parthian, fac_culture_caucasian, fac_culture_arabian]],
+
+["parthian_sword_93", "Parthian Sword", [("parthian_sword_93", 0), ("parthian_sword_93_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(83, get_w_weight(83), get_1hw_speed(83), 27, 20),
+    weight(get_w_weight(83))|difficulty(10)|spd_rtng(get_1hw_speed(83))|weapon_length(83)|swing_damage(27, cut)|thrust_damage(20, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_parthian, fac_culture_caucasian, fac_culture_arabian]],
+["parthian_sword_93_noble", "Noble Parthian Sword", [("parthian_sword_93_noble", 0), ("parthian_sword_93_noble_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(83, get_w_weight(83), get_1hw_speed(83), 28, 21),
+    weight(get_w_weight(83))|difficulty(10)|spd_rtng(get_1hw_speed(83))|weapon_length(83)|swing_damage(28, cut)|thrust_damage(21, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_parthian, fac_culture_caucasian, fac_culture_arabian]],
+
+["parthian_spear_1_150", "Parthian Spear", [("parthian_spear_1_150", 0)], itp_type_polearm|itp_offset_lance|itp_merchandise|itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+    get_polarm_price(150, get_w_weight(150), get_polew_speed(150), 17, 30),
+    weight(get_w_weight(150))|difficulty(7)|spd_rtng(get_polew_speed(150))|weapon_length(150)|swing_damage(30, pierce)|thrust_damage(30, pierce), imodbits_polearm, [], [fac_culture_parthian]],
+["parthian_spear_2_150", "Parthian Spear", [("parthian_spear_2_150", 0)], itp_type_polearm|itp_offset_lance|itp_merchandise|itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+    get_polarm_price(150, get_w_weight(150), get_polew_speed(150), 17, 30),
+    weight(get_w_weight(150))|difficulty(7)|spd_rtng(get_polew_speed(150))|weapon_length(150)|swing_damage(30, pierce)|thrust_damage(30, pierce), imodbits_polearm, [], [fac_culture_parthian]],
+
+["parthian_broad_spear_1_165", "Parthian Broad Spear", [("parthian_broad_spear_1_165", 0)], itp_type_polearm|itp_offset_lance|itp_merchandise|itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+    get_polarm_price(165, get_w_weight(165), get_polew_speed(165), 17, 30),
+    weight(get_w_weight(165))|difficulty(7)|spd_rtng(get_polew_speed(165))|weapon_length(165)|swing_damage(30, pierce)|thrust_damage(30, pierce), imodbits_polearm, [], [fac_culture_parthian]],
+["parthian_broad_spear_2_165", "Parthian Broad Spear", [("parthian_broad_spear_2_165", 0)], itp_type_polearm|itp_offset_lance|itp_merchandise|itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+    get_polarm_price(165, get_w_weight(165), get_polew_speed(165), 17, 30),
+    weight(get_w_weight(165))|difficulty(7)|spd_rtng(get_polew_speed(165))|weapon_length(165)|swing_damage(30, pierce)|thrust_damage(30, pierce), imodbits_polearm, [], [fac_culture_parthian]],
+
+["parthian_kontos_1_270", "Parthian Kontos", [("parthian_kontos_1_270", 0)], itp_couchable|itp_two_handed|itp_type_polearm|itp_offset_lance|itp_merchandise|itp_primary|itp_secondary|itp_wooden_parry|itp_is_pike|itp_has_upper_stab|itp_no_blur, itc_spear,
+    get_polarm_price(270, get_w_weight(270), get_polew_speed(270), 18, 29),
+    weight(get_w_weight(270))|difficulty(9)|spd_rtng(get_polew_speed(270))|weapon_length(270)|swing_damage(28, pierce)|thrust_damage(28, pierce), imodbits_polearm, [], [fac_culture_parthian, fac_culture_caucasian]],
+["parthian_kontos_2_270", "Parthian Kontos", [("parthian_kontos_2_270", 0)], itp_couchable|itp_two_handed|itp_type_polearm|itp_offset_lance|itp_merchandise|itp_primary|itp_secondary|itp_wooden_parry|itp_is_pike|itp_has_upper_stab|itp_no_blur, itc_spear,
+    get_polarm_price(270, get_w_weight(270), get_polew_speed(270), 18, 29),
+    weight(get_w_weight(270))|difficulty(9)|spd_rtng(get_polew_speed(270))|weapon_length(270)|swing_damage(28, pierce)|thrust_damage(28, pierce), imodbits_polearm, [], [fac_culture_parthian, fac_culture_caucasian]],
 # END PARTHIAN
 
 # EASTERN
-["eastern_sword1", "Eastern Shortsword", [("east_sword68", 0), ("east_sword68_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_secondary|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
-    get_w_price(68, get_w_weight(68), get_1hw_speed(68), 21, 26),
-    weight(get_w_weight(68))|difficulty(9)|spd_rtng(get_1hw_speed(68)) | weapon_length(68)|swing_damage(21, cut) | thrust_damage(26, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean, fac_culture_caucasian, fac_culture_nubian, fac_culture_cushitic]],
-
-["eastern_sword2", "Eastern Sword", [("east_sword87", 0), ("east_sword87_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
-    get_w_price(87, get_w_weight(87), get_1hw_speed(87), 26, 22),
-    weight(get_w_weight(87))|difficulty(10)|spd_rtng(get_1hw_speed(87))|weapon_length(87)|swing_damage(26, cut)|thrust_damage(22, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean, fac_culture_caucasian]],
-
-["eastern_sword3", "Eastern Sword", [("east_sword87_1", 0), ("east_sword87_1_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
-    get_w_price(87, get_w_weight(87), get_1hw_speed(87), 26, 22),
-    weight(get_w_weight(87))|difficulty(10)|spd_rtng(get_1hw_speed(87))|weapon_length(87)|swing_damage(26, cut)|thrust_damage(22, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean, fac_culture_caucasian]],
-
-["eastern_sword4", "Eastern War Sword", [("east_sword95_1", 0), ("east_sword95_1_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
-    get_w_price(95, get_w_weight(95), get_1hw_speed(95), 28, 19),
-    weight(get_w_weight(95))|difficulty(10)|spd_rtng(get_1hw_speed(95)) | weapon_length(95)|swing_damage(28, cut) | thrust_damage(19, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean, fac_culture_caucasian, fac_culture_nubian, fac_culture_cushitic]],
-
-["eastern_sword5", "Eastern War Sword", [("east_sword95_2", 0), ("east_sword95_2_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
-    get_w_price(95, get_w_weight(95), get_1hw_speed(95), 28, 19),
-    weight(get_w_weight(95))|difficulty(10)|spd_rtng(get_1hw_speed(95)) | weapon_length(95)|swing_damage(28, cut) | thrust_damage(19, pierce), imodbits_sword_high, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean, fac_culture_caucasian]],
-
 ["bamboo_spear", "Bamboo Spear", [("arabian_spear_a_3m", 0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_is_pike|itp_has_upper_stab|itp_no_blur, itc_spear,
     get_polarm_price(200, get_w_weight(200), get_polew_speed(200), 16, 28),
     weight(get_w_weight(200))|difficulty(10)|spd_rtng(get_polew_speed(200)) | weapon_length(200)|swing_damage(28, pierce) | thrust_damage(28, pierce), imodbits_polearm, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean]],
