@@ -40,6 +40,9 @@ BLOCKING = (8, 9)                # AI limiters and barriers (prop types) always 
 LADDER = 0xB                     # prop type ladder: siege ladders, and stairs with a walkable slope
 SKIP_TYPES = {0xD}               # player limiters do not stop the AI
 EXTRA = b"\x01\x00\x00\x00\x00\x00\x00\x00"   # the last 8 bytes of every AI face
+EDITOR_EDGES = 65536 // 6        # the game's AI mesh editor draws every edge with 6 vertices and 16 bit indices:
+                                 # edges after the 10,922nd are missing and long stray strips appear instead
+EDGE_BUDGET = 9500               # edges a builder aims for (the user adds some by hand)
 SF_GENERATE = 0x100              # scene flag: terrain generated from the terrain code
 
 
@@ -89,6 +92,8 @@ def mesh_boxes(module, names):
     """Bounding boxes of meshes (all submeshes) from the module's BRFs and CommonRes."""
     folders = [os.path.join(module, "Resource"),
                os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(module))), "CommonRes")]
+    if not names:
+        return {}
     pts = {n: [] for n in names}
     seen = set()
     for d in folders:
@@ -270,6 +275,11 @@ def main(build, tag, extra=()):
 
     print(f"new AI mesh: {len(mesh.verts)} vertices, {len(mesh.faces)} faces "
           f"(old: {report['old_faces']} faces)")
+    n_edges = len(mesh.edge_use())
+    print(f"edges: {n_edges} of the {EDITOR_EDGES} the game's AI mesh editor can show")
+    if n_edges > EDITOR_EDGES:
+        print("WARNING: too many edges for the editor's AI mesh view: edges will be missing there and long "
+              "stray strips appear (the game itself uses the mesh correctly)")
     if errors:
         print("CHECKS FAILED:")
         for e in errors:

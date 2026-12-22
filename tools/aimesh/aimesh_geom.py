@@ -74,6 +74,14 @@ class Mesh:
         self.faces = []          # counter-clockwise lists of vertex ids; None = deleted
         self._hash = collections.defaultdict(list)
 
+    def copy(self):
+        m = Mesh()
+        m.verts = [list(v) for v in self.verts]
+        m.faces = [None if f is None else list(f) for f in self.faces]
+        for k, v in self._hash.items():
+            m._hash[k] = list(v)
+        return m
+
     # ---- vertices -----------------------------------------------------------------------------
     def vertex(self, x, y, z, weld=1e-3):
         """Existing vertex at (x, y) within weld and STEP in height, else a new one."""
@@ -378,8 +386,9 @@ class Mesh:
         for n, p in enumerate(self.verts):
             self._hash[(int(math.floor(p[0] / 0.01)), int(math.floor(p[1] / 0.01)))].append(n)
 
-    def weld_close(self, dist, keep=()):
-        """Merge vertices closer than dist (and within STEP in height); vertices in keep stay put."""
+    def weld_close(self, dist, keep=(), apart=()):
+        """Merge vertices closer than dist (and within STEP in height); vertices in keep stay put.
+        Two vertices in apart (ends of narrow links) are merged only within 5 cm."""
         V = np.array(self.verts)
         tree = cKDTree(V[:, :2])
         parent = list(range(len(V)))
@@ -393,7 +402,7 @@ class Mesh:
             if abs(V[a, 2] - V[b, 2]) > STEP:
                 continue
             ra, rb = find(a), find(b)
-            if ra == rb:
+            if ra == rb or (ra in apart and rb in apart and math.dist(V[ra, :2], V[rb, :2]) > 0.05):
                 continue
             if rb in keep and ra not in keep:
                 ra, rb = rb, ra
@@ -491,7 +500,7 @@ class Mesh:
         return removed
 
     def collapse(self, ok_faces, keep=(), max_len=0.75, border_tol=0.3, max_dz=0.3, min_area=0.05, rounds=4,
-                 on_line=(), line_reach=1.5, bend_from=(), bend_len=0.0):
+                 on_line=(), line_reach=1.5, bend_from=(), bend_len=0.0, max_loss=None):
         """Fewer vertices: merge a vertex into a neighbour when the edge between them is short, or
         when it lies on a nearly straight open border (within border_tol of the line through its
         two border neighbours). A merge is done only if every changed face stays convex with 3 or 4
@@ -499,7 +508,8 @@ class Mesh:
         caller checks that they lie on walkable surfaces). Vertices in keep never move; a border
         vertex moves only along the border; vertices in on_line (grid points) move along a
         straight border only to a neighbour within line_reach. Inner vertices in bend_from (grid
-        crossings) move onto a border vertex up to bend_len away. Returns the number of merged vertices."""
+        crossings) move onto a border vertex up to bend_len away. A merge may not cut off more than
+        max_loss (m2) of the mesh. Returns the number of merged vertices."""
         faces = self.faces
         vf = collections.defaultdict(set)
         ef = collections.defaultdict(set)
@@ -573,6 +583,9 @@ class Mesh:
                     if nn < 1e-9 or abs(np.dot(P[2] - P[0], n) / nn) > 0.15:
                         return False
                 new.append((k, g, P))
+            if max_loss is not None and sum(signed_area(np.array([V[x][:2] for x in faces[k]])) for k in vf[u]) \
+                    - sum(signed_area(P[:, :2]) for _, _, P in new) > max_loss:
+                return False
             # every edge keeps at most two faces
             changed = set(vf[u])
             use = collections.Counter()
@@ -959,10 +972,10 @@ class Mesh:
                 break
         return removed
 
-    def split_long(self, max_len, keep=()):
+    def split_long(self, max_len, keep=(), aspect=0.0):
         """Quads whose two opposite sides are longer than max_len are cut across into equal quads
         (neighbours get the new vertices from fix_t_junctions). Faces using only vertices in keep
-        (ladders) stay."""
+        (ladders) stay, and so do big faces less than aspect times as long as wide."""
         out, split = [], 0
         for f in self.live():
             if len(f) != 4 or any(f[k] in keep and f[k - 1] in keep for k in range(4)):
@@ -972,7 +985,7 @@ class Mesh:
             lens = [np.linalg.norm((P[(k + 1) % 4] - P[k])[:2]) for k in range(4)]
             k0 = 0 if max(lens[0], lens[2]) >= max(lens[1], lens[3]) else 1
             n = int(math.ceil(max(lens[k0], lens[k0 + 2]) / max_len))
-            if n < 2:
+            if n < 2 or max(lens[k0], lens[k0 + 2]) < aspect * max(lens[(k0 + 1) % 4], lens[(k0 + 3) % 4]):
                 out.append(f)
                 continue
             a, b, c, d = f[k0], f[k0 + 1], f[(k0 + 2) % 4], f[(k0 + 3) % 4]   # sides a-b and c-d
@@ -1031,9 +1044,10 @@ class Mesh:
         self.faces = self.live()
         return done
 
-    def _merge_vertex(self, v, t, ok_faces=None, min_area=0.05, thin=0.25):
+    def _merge_vertex(self, v, t, ok_faces=None, min_area=0.05, thin=0.25, max_loss=None):
         """Replace v by t in every face if all changed faces stay convex, big, not thin and not
-        worse in their smallest angle, and no edge gets more than two faces. True if done."""
+        worse in their smallest angle, no edge gets more than two faces and at most max_loss (m2)
+        of the mesh is cut off. True if done."""
         new = {}
         for k, f in enumerate(self.faces):
             if f is None or v not in f:
@@ -1053,6 +1067,9 @@ class Mesh:
             new[k] = g
         if not new:
             return False
+        if max_loss is not None and sum(signed_area(self.P(self.faces[k])[:, :2]) for k in new) \
+                - sum(signed_area(self.P(g)[:, :2]) for g in new.values() if g is not None) > max_loss:
+            return False
         trial = [new.get(k, f) for k, f in enumerate(self.faces)]
         ef = edge_faces([f for f in trial if f is not None])
         if any(len(ks) > 2 for ks in ef.values()):
@@ -1064,7 +1081,7 @@ class Mesh:
         return True
 
     def straighten(self, ok_faces=None, keep=(), angle=160.0, short=2.0, long=4.0, min_part=0.75, min_side=1.0,
-                   rounds=3):
+                   rounds=3, max_loss=None):
         """Quads with a corner of nearly 180 degrees (its two sides almost in line): if the two sides
         are short together (or one of them is shorter than min_side), the corner point is merged into
         the nearer neighbour point (the sides become one); if they are long, the opposite side is
@@ -1095,7 +1112,7 @@ class Mesh:
                         continue
                     done_ = False
                     for t in sorted((a, b), key=lambda x: np.hypot(*(np.array(self.verts[x]) - V_)[:2])):
-                        if self._merge_vertex(v, t, ok_faces):
+                        if self._merge_vertex(v, t, ok_faces, max_loss=max_loss):
                             busy |= around
                             merged += 1
                             done_ = True
@@ -1153,16 +1170,202 @@ class Mesh:
                 break
         return merged, split
 
-    def triangulate(self, keep=()):
+    def best_triangles(self, ring):
+        """The triangulation of a simple polygon (vertex ids, counter-clockwise, up to ~14) with the
+        largest smallest angle, or None."""
+        n = len(ring)
+        P = self.P(ring)[:, :2]
+        best = {(i, i + 1): (180.0, None) for i in range(n - 1)}
+        for w in range(2, n):
+            for i in range(n - w):
+                j = i + w
+                top = (-1.0, None)
+                for k in range(i + 1, j):
+                    a, b = best[(i, k)][0], best[(k, j)][0]
+                    if min(a, b) <= top[0]:
+                        continue
+                    T = P[[i, k, j]]
+                    if signed_area(T) <= 1e-4:
+                        continue
+                    q = min(a, b, min_angle(T))
+                    if q > top[0]:
+                        top = (q, k)
+                best[(i, j)] = top
+        if best[(0, n - 1)][0] <= 0:
+            return None
+        out, todo = [], [(0, n - 1)]
+        while todo:
+            i, j = todo.pop()
+            if j - i < 2:
+                continue
+            k = best[(i, j)][1]
+            if k is None:
+                return None
+            out.append([ring[i], ring[k], ring[j]])
+            todo += [(i, k), (k, j)]
+        # the pieces must fill the polygon exactly (a concave one can be covered twice)
+        if abs(sum(signed_area(self.P(t)[:, :2]) for t in out) - signed_area(P)) > 1e-3:
+            return None
+        return out
+
+    def thin_out(self, ok_faces=None, keep=(), near=1.1, border_tol=0.15, max_loss=0.5, max_dz=0.3, bad=20.0,
+                 min_area=0.05, rounds=4):
+        """Fewer points where they crowd: a point closer than near to a neighbour, or with a face
+        angle under bad, is removed and the hole is triangulated again in the best way, if the
+        smallest angle there does not get worse (much worse for points very close to another one); the corner of a single small triangle at the
+        outline goes with it. Inner points and points on nearly straight borders
+        (within border_tol) go; a border corner only if at most max_loss (m2) is cut off. The outline
+        of the surroundings stays, so nothing is disconnected. Returns the number of points."""
+        removed = 0
+        for _ in range(rounds):
+            faces = self.live()
+            self.faces = faces
+            vf = collections.defaultdict(set)
+            for k, f in enumerate(faces):
+                for v in f:
+                    vf[v].add(k)
+            edges_ = {e for f in faces if f is not None for e in (frozenset((f[i], f[i - 1])) for i in range(len(f)))}
+
+            def shortest(v):
+                P = self.verts[v]
+                return min(math.dist(P[:2], self.verts[w][:2]) for k in vf[v] for f in [faces[k]] for i, w in enumerate(f)
+                           if w != v and v in (f[i - 1], f[(i + 1) % len(f)]))
+
+            def urgency(v):
+                return min(shortest(v) / near, min(min_angle(self.P(faces[k])) for k in vf[v]) / bad)
+            order = sorted((u, v) for v in vf if v not in keep for u in [urgency(v)] if u < 1.0)
+            n0 = removed
+            for _, v in order:
+                ks = vf[v]
+                if not ks or len(ks) > 12 or any(all(x in keep for x in faces[k]) for k in ks):
+                    continue
+                # the faces round v as one chain (a closed one: inner point)
+                nxt = {}
+                for k in ks:
+                    f = faces[k]
+                    i = f.index(v)
+                    r = f[i + 1:] + f[:i]           # from the neighbour after v to the one before it
+                    if r[0] in nxt:
+                        nxt = None
+                        break
+                    nxt[r[0]] = r
+                if nxt is None:
+                    continue
+                ends = {r[-1] for r in nxt.values()}
+                firsts = [a for a in nxt if a not in ends]
+                if len(firsts) > 1:
+                    continue                        # two separate fans meet here
+                a = firsts[0] if firsts else next(iter(nxt))
+                ring, used = [a], 0
+                while ring[-1] in nxt and used < len(nxt):
+                    ring += nxt[ring[-1]][1:]
+                    used += 1
+                if used != len(nxt):
+                    continue
+                if not firsts:
+                    if ring[0] != ring[-1]:
+                        continue
+                    ring.pop()
+                old_area = sum(signed_area(self.P(faces[k])[:, :2]) for k in ks)
+                if len(ring) == 2 and old_area <= 0.6 * max_loss:
+                    k = next(iter(ks))              # an ear: both its sides are open, nothing hangs on it
+                    for x in faces[k]:
+                        vf[x].discard(k)
+                    edges_ -= {frozenset((v, x)) for x in ring}
+                    if not vf[ring[0]] or not vf[ring[1]] or not any(ring[1] in faces[q] for q in vf[ring[0]]):
+                        edges_.discard(frozenset(ring))
+                    faces[k] = None
+                    removed += 1
+                    continue
+                if len(ring) < 3 or len(ring) > 14 or len(set(ring)) != len(ring):
+                    continue
+                V = np.array(self.verts[v])
+                R = self.P(ring)
+                if firsts:
+                    A, B = R[0], R[-1]
+                    ab = (B - A)[:2]
+                    ln = np.hypot(*ab)
+                    if ln < 1e-6 or frozenset((ring[0], ring[-1])) in edges_:
+                        continue
+                    off = (ab[0] * (V[1] - A[1]) - ab[1] * (V[0] - A[0])) / ln
+                    tt = np.dot((V - A)[:2], ab) / (ln * ln)
+                    loss = old_area - signed_area(R[:, :2])
+                    if not 0 < tt < 1 or loss < -border_tol * ln / 2 or (abs(off) > border_tol and not 0 < loss <= max_loss):
+                        continue
+                    if abs(A[2] + tt * (B[2] - A[2]) - V[2]) > max_dz:
+                        continue
+                    if any(self._on_edge(x, ring[0], ring[-1]) for x in ring[1:-1]):
+                        continue
+                new = self.best_triangles(ring)
+                if new is None:
+                    continue
+                before = min(min_angle(self.P(faces[k])) for k in ks)
+                after = min(min_angle(self.P(t)) for t in new)
+                loose = 0.65 if shortest(v) < 0.7 * near else 1.0
+                if after < max(loose * min(before, MIN_ANGLE), min(before, 3.0)) - 1e-6 or min(signed_area(self.P(t)[:, :2]) for t in new) < min_area:
+                    continue
+                inner = {frozenset((t[i], t[i - 1])) for t in new for i in range(3)} \
+                    - {frozenset((ring[i], ring[i - 1])) for i in range(len(ring))}
+                gone = {frozenset((f[i], f[i - 1])) for k in ks for f in [faces[k]] for i in range(len(f))}
+                if any(e in edges_ and e not in gone for e in inner):
+                    continue                        # this edge exists elsewhere already
+                if not firsts:
+                    # the ground must not bend much at the removed point
+                    hit = [t for t in new if self.point_in(t, V)]
+                    if hit:
+                        T = self.P(hit[0])
+                        nrm = np.cross(T[1] - T[0], T[2] - T[0])
+                        z = T[0, 2] - (nrm[0] * (V[0] - T[0, 0]) + nrm[1] * (V[1] - T[0, 1])) / nrm[2]
+                        if abs(z - V[2]) > max_dz:
+                            continue
+                if ok_faces is not None and not ok_faces([self.P(t) for t in new]):
+                    continue
+                for k in list(ks):
+                    for x in faces[k]:
+                        if x != v:
+                            vf[x].discard(k)
+                    faces[k] = None
+                vf[v] = set()
+                edges_ -= {e for e in gone if v in e or e not in {frozenset((ring[i], ring[i - 1])) for i in range(len(ring))}}
+                for t in new:
+                    faces.append(t)
+                    for x in t:
+                        vf[x].add(len(faces) - 1)
+                    edges_ |= {frozenset((t[i], t[i - 1])) for i in range(3)}
+                removed += 1
+            self.faces = [f for f in faces if f is not None]
+            if removed == n0:
+                break
+        return removed
+
+    def _on_edge(self, v, a, b, tol=0.02):
+        """True if vertex v lies on the straight edge a-b (between its ends)."""
+        A, B, V = (np.array(self.verts[x][:2]) for x in (a, b, v))
+        ab = B - A
+        ln = max(float(np.hypot(*ab)), 1e-9)
+        t = float(np.dot(V - A, ab)) / (ln * ln)
+        return 0.001 < t < 0.999 and abs(ab[0] * (V[1] - A[1]) - ab[1] * (V[0] - A[0])) / ln < tol
+
+    def triangulate(self, keep=(), good=90.1, flat=0.5):
         """Every face with 4 or more vertices (not only of vertices in keep) as triangles, split
-        along the diagonal that gives the larger smallest angle."""
+        along the diagonal that gives the larger smallest angle. Quads whose angles all lie between
+        good and 180 - good and that are flat (fourth corner within flat of the plane) stay."""
         out = []
         for f in self.live():
             if len(f) <= 3 or all(v in keep for v in f):
                 out.append(f)
+            elif len(f) == 4 and min(corner_angles(self.P(f))) >= good and max(corner_angles(self.P(f))) <= 180 - good \
+                    and self.warp(f) <= flat:
+                out.append(f)
             else:
                 out += self.fan(f)
         self.faces = out
+
+    def warp(self, f):
+        """Distance of the third corner of a quad from the plane of the other three."""
+        P = self.P(f)
+        n = np.cross(P[1] - P[0], P[3] - P[0])
+        return abs(float(np.dot(P[2] - P[0], n))) / max(float(np.linalg.norm(n)), 1e-9)
 
     def merge_pairs(self, flat=0.15, min_ang=0.0, max_corner=178.0):
         """Merge neighbouring triangles into convex quads where they lie (nearly) in one plane and

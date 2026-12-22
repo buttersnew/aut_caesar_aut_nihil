@@ -41,40 +41,45 @@ rebuild or rewrite it, even after builder changes, unless the user asks.
 
 ## What the user wants from an AI mesh
 These came from reviews of real results in the game; keep them when changing a builder.
-- **Little detail.** Big quads on open ground (6 m grid); fine detail only where it is tight (towers, gates, walkways, stairs). Hundreds of tiny triangles along walls or around thin obstacles were rejected.
+- **Little detail.** Big quads on open ground (6 m next to outlines, 12-24 m on open flat ground, user 22.12.2026); fine detail only where it is tight (towers, gates, walkways, stairs). Hundreds of tiny triangles along walls or around thin obstacles were rejected.
 - **Faces: triangles or quads, never more than 4 vertices, convex.** **Good angles and sizes come before quads** (user, 12.12.2026): a face with a bad angle or a tiny face is worse than splitting a quad into two triangles if that avoids it. Quads only where they are well shaped (angles 25-155 degrees).
 - **No wrong connections.** No face may span from a walkway or podium down to the ground. At every drop the AI cannot step (more than 0.6 m) a 1 m gap on the lower side is fine.
 - **No edge in the air.** A vertex or edge must never hang over nothing (beyond a podium or walkway edge). Cutting into the area is fine; going a little into a wall is harmless.
 - **No nearly straight quad corners** (user, 12.12.2026): a quad corner over 160 degrees whose two sides are short together (under 2.5 m, or one under 1 m) is merged away (the two sides become one); if they are long, the opposite side is split straight across from that corner (or the quad along the diagonal from it). A merge that would make an angle worse is not done.
 - **Few vertices, square faces.** Walkways are long quads across their width with vertices only where the wall bends. Vertices closer than ~0.75 m are merged. On open ground the 6 m grid stays square up to the outlines.
 - **Everything reachable is meshed** (walls, stairs, courtyards); unreachable roofs are not. **Tents and heaps never get a mesh on top.** **The ground under market stand roofs is walkable.** **Tiny obstacles are ignored** (poles, posts, slanted braces: under 0.4 m2 and 2 m long; they made fans of thin triangles). (Decisions of 12.12.2026.)
+- **The mesh must be readable in the game's editor**: at most 10,922 edges (see Facts). No disjoined faces where a walkway continues, no small triangles where surfaces join (user, 22.12.2026).
 - **Automatic for any scene**, no manual cleanup. Problems are reported, not silently accepted.
 - Backups go to `<export>/sco_backups/`, never into `SceneObj`.
 
 ## Vector method: sco_aivec.py (current)
 No raster; everything is polygons (shapely). Details in its docstring.
 1. **Props** with collision (minor clutter ignored, AI limiters and barriers block, player limiters
-   not); siege ladders get a ramp from their mesh.
+   not); flat props lying on the terrain (`COVER`: crop fields, mats, parterres) are left to the
+   ground; siege ladders get a ramp from their mesh.
 2. **Surfaces.** Ground = terrain area (8 m border, water under 1 m deep, slope up to 45 degrees;
    rasterised mask, vectorised). Prop floors = upward collision faces grouped by plane and touching,
-   also across props (wall pieces -> one walkway); small rising step tops -> one stair; small floors
-   on the ground are left to it; floor parts under the terrain cut off.
+   also across props (wall pieces -> one walkway); uneven tops of ONE prop (rocks, `BUMPY`) -> one
+   floor; small rising step tops -> one stair; small floors on the ground are left to it; floor parts
+   under the terrain cut off. A rough neighbour search (`NEAR`) skips roofs before the slow cuts.
 3. **Obstacles per surface** (`band_cut`): each collision body cut exactly 0.45-1.8 m above the
-   surface plane (for the ground: a terrain plane fitted under each solid) at three heights, closed
+   surface plane (for the ground: terrain planes at most 0.2 m off, `terr_planes` quarters big rocks on slopes) at three heights, closed
    cuts filled (gates, arches, rooms stay open), plus sloped and flat faces clipped to the band;
    merged over gaps under 0.8 m, tiny ones dropped (`TINY_AREA`, `TINY_LEN`), simplified, grown
    0.3 m, subtracted; notches in the walkable area under 0.4 m closed (`NOTCH`). Outlines get no
    edge under 0.75 m (`sparsify`).
 4. **Borders**: flat floors, then sloped floors, then ground; a later surface gives way where an
    earlier one is within 0.6 m and fills gaps under 0.9 m up to it (`close_heights`, in a window
-   around the neighbour); hairline gaps inside a surface closed.
+   around the neighbour), never across an obstacle (`block`, a barrier leaves such a gap); hairline gaps inside a surface closed.
 5. **Graph** of surface pieces: joined where they share >= 0.3 m of border at heights within 0.6 m
    (also two pieces of one surface), or by a siege ladder (end within 1.5 m and 2.5 m below the
    surface). Kept: what is reachable from the largest ground piece, minus slopes that lead nowhere
    (no flat floor of 8 m2 beyond them, ground contact at one level) and tiny dead ends. The larger
    left-out pieces are listed.
-6. **Meshing**: ground and wide prop floors with `grid_pieces` (6 m grid, turned to the prop on
-   floors; grid points within 1.4 m of an outline moved onto it, then the grid cuts the surface);
+6. **Meshing**: ground with `quadtree_pieces` (cells of 6 m at outlines and bumps, 12 and 24 m on open
+   flat ground, one level between neighbours; `OPEN_STEPS` gets coarser until `EDGE_BUDGET` is met),
+   wide prop floors with `grid_pieces` (6 m grid turned to the prop); grid points within 1.4 m of an
+   outline move onto it, then the grid cuts the surface;
    walkways and stairs with `cross_cuts`; pieces -> convex quads (triangles only where needed);
    ladders attached at outline points.
 7. **Cleanup and checks**: weld, merge short edges where faces stay on a kept surface, T-junctions,
@@ -89,11 +94,19 @@ No raster; everything is polygons (shapely). Details in its docstring.
    split; duplicate and stacked faces removed (`G.remove_overlaps`). A face thinner than 0.1 m
    (twice the area over the longest side) is an error: a 6 m x 2 cm sliver in gerrha had passed the
    0.05 m2 area check.
-   Errors: separate pieces, faces with > 4 vertices or concave, faces < 0.05 m2, T-junctions,
+   Good quads (angles 50-130) are not taken apart. Points of narrow links (`NARROW`) are protected
+   from merging; at the end `Mesh.thin_out` removes crowded points and triangulates their
+   surroundings again (it cannot cut the mesh). Merges may cut off at most `MERGE_LOSS` m2.
+   Errors: separate pieces, **kept surfaces without faces** (`UNCOVERED`), faces with > 4 vertices or concave, faces < 0.05 m2, T-junctions,
    **edges with more than two faces** (a ladder face may be the third where it starts). Face quality
    (angles, close vertices) is reported.
 
-Results 12.12.2026 (all checks OK): gerrha 3701 faces, 45 s (angles under 15 deg 49 vs 107 with
+Results 22.12.2026 (all checks OK): **ma_in_town_1 (written) 3060 faces, 6209 edges** (before 6933 and
+14109), whole wall circuit with its towers connected, 40 s; dry runs only: gerrha 2895 faces / 5938
+edges, berenike 1549 / 3201 (3 of 4 ladders, as with the old builder on the current scene). petra_ex
+fails (theatre steps cut off), theben_castle (no terrain) takes the roof as its main area.
+
+Results 12.12.2026, older builder (all checks OK): gerrha 3701 faces, 45 s (angles under 15 deg 49 vs 107 with
 `sco_aibuild`, vertex pairs closer than 0.75 m 24 vs 136, faces under 0.5 m2 19 vs 67; castle
 courtyard, both stairs and wall walk connected, tents empty); berenike 2503 faces, 4/4 ladders, 40 s;
 ma_in_town_1 5315 faces, upper town at z 16 connected (the column method cut it off), 66 s.
@@ -112,6 +125,7 @@ fail with areas cut off in meshing (narrow connections lost; before they were de
 ## Facts worth knowing
 - **.sco layout** (Swyter's `mab-tools`, public domain, has a 010 template): header `0xFFFFFD33`, version 4, objects (type, id, garbage, 3x3 rotation rows = local x/y/z axes in world, pos, string tag, entry_no, menu_item_no, scale), then the AI mesh block (byte size, vertices xyz, edges `(-1, a, b, -1, -1)` - the engine recomputes the face links and keeps **two faces per edge**, faces `n, verts[n], edges[n], 1, 0` with edge k = vertex k to k+1, counter-clockwise), then ground paint (`0xFF4AD1A6`, layers with RLE; `ground_elevation` = floats per terrain vertex, rows in y). `sco_replace.read_sco/write_sco` and `sco_aimesh.read_ai/write_ai` read and write these losslessly. The builders and `sco_aimesh.py` write edges as `(-1, a, b, -1, -1)`; the scene generator writes face counts and links instead (`ai_edges(links=True)`, as its test scenes were made).
 - **Terrain** = generated heights (`terraingen.py`, port of cmpxchg8b's TerrainGen via `Swyter/warband-terraingen`, credited in the file header) **plus** the `ground_elevation` layer. Verified: 79 % of the vertices of a hand-made mesh lie exactly 0.25 m above it (within 2 cm).
+- **The editor's AI mesh view shows 10,922 edges** (65,536 / 6: each edge is a prism of 6 vertices with 16 bit indices). Later edges have no green ribbon and long stray strips appear. Found 22.12.2026 by wrapping the indices of ma_in_town_1 (14,109 edges): the simulated strips look like the user's screenshot. `C.EDITOR_EDGES`, `C.EDGE_BUDGET`; `main` prints the count for both builders. The game itself is not affected.
 - **AI vertices lie 0.25 m above the surface** in meshes made in the game's editor; both builders use the same.
 - Terrain code, flags (`sf_generate` 0x100, `sf_indoors` 0x1) and the indoor body come from `<export>/scenes.txt`. The scene bounds there (0,0)-(100,100) are not the walkable area; use the terrain size minus 8 m and water (level 0) less than 1 m deep.
 - **Prop types** (`scene_props.txt`, flags & 0xFF): AI limiters (8) and barriers (9) are obstacles; player limiters (0xD) are ignored. Type ladder (0xB) is used for **stairs too** (`castle_stairs_a`, `castle_f_stairs_a`, `stone_stairs_b`, `arabian_castle_stairs_c`): a ladder prop whose collision has a walkable slope is a staircase, one without is a ladder (ramp built from its mesh). Many stairs are plain props (`castle_e_stairs_a`: one ramp face in one manifold).
@@ -147,11 +161,17 @@ fail with areas cut off in meshing (narrow connections lost; before they were de
 - Running a long command in the background and editing the scripts meanwhile mixes old and new code between scenes: rerun comparisons from a clean copy (`git archive HEAD`).
 - The file view of the edit tool went stale once and an edit overwrote earlier changes: verify markers on disk after edits.
 - `sco_aimesh.py` crashed on every write until 17.12.2026 (`compact()` used an undefined name); only its `--dry-run` had been used. Run a tool's write path on a copy of a scene before relying on it.
+- **`half_plane` built a clip rectangle of limited size** at the line where two planes are a step apart; for nearly level walkways that line is hundreds of metres away, the rectangle missed the area, overlaps were not cut and walkways crossed each other without a shared edge. All or nothing is decided from the corner heights now. This was why ma_in's wall walks were missing.
+- Never drop a gap polygon because it touches the edge of the search window: a hairline connected the real gap with the window edge (disjoined faces at a tower). Clip it instead.
+- A "removed as tiny / separate" note hides real losses: the coverage check compares every kept surface with the faces above it.
+- Welding both ends of the only shared edge (0.3 m) cuts a stair off: protect the points of narrow links.
+- `sparsify` must prefer cutting corners off to filling inner corners in (outlines hung over tower edges).
 - Refactoring the builders: compare before and after with a build-only run (call `build()` and hash `mesh.verts` and `mesh.faces`) on `gerrha_town_1`, `berenike_castle_ex`, `ma_in_town_1` and a column-method scene; the output must stay identical.
 
 ## Open points
+- **The list of what does not work yet is in `tools/aimesh/README.md`** (open points of the vector method). Most important: in scenes without generated terrain `checks: OK` can be wrong (theben_castle: roof meshed, ground floor left out).
 - A gerrha crash on 12.12.2026 happened with the `sco_aibuild` mesh of 11:17 (synced to the Steam folder; no duplicate or overused edges found; the same sync also brought the user's `mod_helms.brf` and lamellar textures). The `sco_aivec` mesh (3701 faces, no overused edges) loads without a crash. The 11:17 mesh was not tested again, so its cause stays unknown; if a column-method mesh crashes again, look at it first.
-- Vector method: small round pillars in open ground give fans of thin triangles (ma_in_town_1: 169 faces under 15 deg); grid faces on bumpy terrain are not split (can lie up to ~0.5 m off the ground); the obstacle cuts of ~900 roof pieces take most of the build time.
+- Vector method: small round pillars in open ground give fans of thin triangles (ma_in_town_1: 70 faces under 15 deg, most at the colonnades); big cells may lie up to 0.6 m off the ground (more only if the edge budget needs it).
 - Unreachable as before (correct as far as known): the walled compound west of gerrha's castle, keep and house roofs without stairs.
 - Berenike's raised temple level (terrain at z 6.0 and `small_wall_e` tops at 6.1, reached by the three `stone_stairs_b` at (157.4, 58-61) going from z -2.6 to 6.04) is connected since 12.12.2026 (link fix and stair foot below).
 - **Berenike inner court behind the roman walls (scene problem, not the builder):** the court behind the roman walls is entered only through `roman_wall_a_gate` with a closed `door_a` (an obstacle), and the stair `arabian_castle_stairs_c` at (173.5, 108.1) ends at a landing at z 5.10 while the temple court floor (`egy_temple_1`) is at z 3.63: a 1.5 m drop no AI mesh can link (steps up to 0.6 m). Reported to the user on 12.12.2026; it needs a scene change (open the gate or remove the door, lower the stair by ~1.5 m or raise the court).
