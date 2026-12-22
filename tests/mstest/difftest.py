@@ -44,7 +44,7 @@ ALWAYS_RECORD = ("set_trigger_result", "set_result_string")
 # Reading operations whose names do not follow the pure prefixes of the analysis.
 READ_PREFIXES = ("store_", "party_stack_get", "party_prisoner_stack_get", "party_count_", "troop_count_",
                  "party_get", "troop_get", "faction_get", "item_get", "quest_get", "scene_get", "map_get_",
-                 "get_", "str_", "dict_get", "array_get", "lua_", "is_", "cur_")
+                 "get_", "str_", "dict_get", "array_get", "lua_", "is_", "cur_", "troop_inventory_slot_get")
 # Recorded operations that run in both versions: Lua saves the inventory and gold of the troop (first operand)
 # before the first change and restores it between the runs.
 TROOP_INVENTORY_OPS = (
