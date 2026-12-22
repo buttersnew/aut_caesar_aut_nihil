@@ -5833,7 +5833,7 @@ strings = [
 ("culture_16_title_male_leader", "Pharaoh {s0}"),
 ("culture_17_title_male_leader", "Basileus {s0}"),
 ("culture_18_title_male_leader", "Malik {s0}"),
-("culture_19_title_male_leader", "Basiliskos {s0}"),
+("culture_19_title_male_leader", "Hypotyrannos {s0}"),
 
 ("culture_7_title_male_leader_civil_war", "Imperator {s0}"),
 ("culture_any_title_male_leader_roman", "Rex {s0}"),
@@ -9296,7 +9296,7 @@ strings = [
     +"walls around Volubilis to protect the city from being sacked."
 ),
 ("minor_faction_description_gerrha", "Gerrha is a rich trading city on the Persian Gulf coast of eastern Arabia. Its merchants carry frankincense and myrrh from Arabia Felix across the desert, and pearls, spices and fine cloth from India and Babylonia up the Euphrates. Greek writers call the Gerrhaeans the wealthiest of all Arabs, living in houses decked with gold and ivory, and the Seleucid king Antiochus once accepted silver, frankincense and myrrh from them instead of conquering the city.^^The city is ruled by kings who strike their own coins with Aramaic legends in the name of Abiel. Gerrha keeps good relations with the Parthian court and the harbour of Charax at the mouth of the Tigris, but the Bedouin tribes of the interior are a constant threat to its caravans."),
-("minor_faction_description_blemmyes", "The Blemmyes are Cushitic herdsmen of the rugged hills between the Nile and the Red Sea. They live from their herds of camels, goats and cattle, from the gold and emerald mines of the Eastern Desert and from raiding. Their chiefs are called phylarchs by the Greeks, and their highest leader basiliskos, the little king.^^From their stronghold Suche in the Red Sea hills they raid the caravans that travel between the Nile and the Red Sea harbours, and the frontier lands of Roman Egypt and of the Meroitic kingdom of Medewi. Neither Roman cohorts nor Meroitic archers have been able to follow them into the mountains."),
+("minor_faction_description_blemmyes", "The Blemmyes are Cushitic herdsmen of the rugged hills between the Nile and the Red Sea. They live from their herds of camels, goats and cattle, from the gold and emerald mines of the Eastern Desert and from raiding. Their chiefs are called phylarchs by the Greeks, and their highest leader hypotyrannos, the under-king.^^From their stronghold Suche in the Red Sea hills they raid the caravans that travel between the Nile and the Red Sea harbours, and the frontier lands of Roman Egypt and of the Meroitic kingdom of Medewi. Neither Roman cohorts nor Meroitic archers have been able to follow them into the mountains."),
 ("minor_faction_description_irish",
     "The Eblani or Eblanii were an ancient Irish people mentioned in Ptolemy's Geography. They inhabited an area on the east coast of Ireland, north of County Dublin."
     +"Ptolemy also noted a town called Eblana situated between the estuaries of the rivers Buvinda and Oboca. There's speculation about their tribal name possibly surviving in the toponym "
