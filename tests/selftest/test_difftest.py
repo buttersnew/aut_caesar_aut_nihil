@@ -92,6 +92,20 @@ class Source(unittest.TestCase):
         spec = dict(LuaAndResults.SPEC, ignore_objects=[{"kind": "troop", "object": 1234, "text": "trp_x"}])
         self.assertIn('["troop object 1234"] = true', difftest.lua(spec))
 
+    def test_ignored_regs(self):
+        self.assertEqual(difftest.parse_regs(["reg1", " 2 "]), [1, 2])
+        for bad in ("s1", "reg", "reg128", "-1"):
+            with self.assertRaises(difftest.DiffError):
+                difftest.parse_regs([bad])
+        spec = dict(LuaAndResults.SPEC, ignore_regs=[1])
+        self.assertIn('["reg 1"] = true', difftest.lua(spec))
+        self.assertIn("reg1", difftest.results(spec, "", "")["ignored"])
+
+    def test_ignored_ops(self):
+        spec = dict(LuaAndResults.SPEC, ignore_ops=["set_trigger_result"])
+        self.assertIn('["op set_trigger_result"] = true', difftest.lua(spec))
+        self.assertIn("set_trigger_result", difftest.results(spec, "", "")["ignored"])
+
 
 class Plugin(unittest.TestCase):
     """The generated W.R.E.C.K. plugin, run on hand-made compiler input."""
@@ -131,6 +145,13 @@ class Plugin(unittest.TestCase):
 
     def codes(self, code):
         return [op[0] if isinstance(op, tuple) else op for op in code]
+
+    def test_scratch_parties_are_filled_in_the_old_run(self):
+        entries = [("tested", []), ("helper", [(H.party_clear, "p_temp_party_2"), (H.party_clear, "p_town_1")])]
+        spec = self.spec(recorded=["party_clear"], run_both=[])
+        scripts = self.run_plugin(spec, entries)
+        runs = [op[1] for op in scripts["helper_acanrec"] if isinstance(op, tuple) and op[0] == H.party_clear]
+        self.assertEqual(runs, ["p_temp_party_2"])
 
     def test_wrapper_old_and_new(self):
         out = self.run_plugin(self.spec(), self.entries())

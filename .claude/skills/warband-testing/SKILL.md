@@ -112,6 +112,10 @@ of other state-changing operations with their operands.
 
 - `--diff-ignore-slots faction:slot_x,party:45`: scratch slots that only one version uses (they always differ).
 - `--diff-ignore-objects trp_temp_array_c`: every slot of these objects (scratch arrays only one version uses).
+- `--diff-ignore-regs reg1,reg2`: registers that are left over from skipped work. First check that no caller reads
+  them after the script.
+- `--diff-ignore-ops set_trigger_result`: operations left out of the compared sequence, e.g. when the new version
+  skips a script that sets a trigger result and the tested script is not an engine callback itself.
 - Without a commit of the old version: `git stash create` before editing prints a commit id of the working
   tree (changes nothing, not on any branch); use it as `--diff-base`.
 - `--diff-helpers a,b`: scripts the tested ones call that changed too; the old version then calls their old
@@ -125,8 +129,9 @@ of other state-changing operations with their operands.
   the change (`--diff-base`), and keep unrelated uncommitted changes out of the tested scripts.
 - The profiler is off in diff runs (the wrappers distort timings): measure with a separate normal run.
 - State-changing operations that run in both versions (inventory and gold, attaching and detaching parties,
-  merchandise settings, trigger results) are listed in `tests/mstest/difftest.py` (`TROOP_INVENTORY_OPS`,
-  `PARTY_ATTACH_OPS`, `RERUN_OPS`). If a false alarm starts right after another such operation, consider making it
+  `party_add_members`, `party_clear`/`party_add_template` on `p_temp_party*`, merchandise settings, trigger results)
+  are listed in `tests/mstest/difftest.py` (`TROOP_INVENTORY_OPS`, `PARTY_ATTACH_OPS`, `PARTY_MEMBER_OPS`,
+  `SCRATCH_PARTY_OPS`, `RERUN_OPS`). If a false alarm starts right after another such operation, consider making it
   restorable there the same way. Tested December 2026: WSE2 operation hooks cannot skip an operation (every return value except
   `true` fails the block), and a hook also sees operations of engine callbacks; the tool uses script copies
   for that reason.

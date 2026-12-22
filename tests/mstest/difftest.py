@@ -23,8 +23,8 @@ Compared per call:
 
 Operations that change engine state are reported to Lua from copies of the scripts (<name>_acanrec for the
 old run, <name>_acanrun for the new run): Lua hooks cannot skip an operation and also see operations of engine
-callbacks. Inventory operations, attaching/detaching and settings that are set before each use run in both
-versions; everything
+callbacks. Inventory operations, attaching/detaching, party_add_members, filling scratch parties (p_temp_party*)
+and settings that are set before each use run in both versions; everything
 else (parties, quests, relations, ...) cannot be undone and does not run in the old version, so a difference
 that depends on its effect is a false alarm (the report names such operations).
 
@@ -57,7 +57,13 @@ RERUN_OPS = ("set_merchandise_modifier_quality", "set_merchandise_max_value", "r
              "set_item_probability_in_merchandise", "set_trigger_result", "set_result_string")
 # Attaching and detaching: Lua saves the attached parties (in rank order) of the towns involved and restores them.
 PARTY_ATTACH_OPS = ("party_detach", "party_attach_to_party")
-RUN_BOTH = TROOP_INVENTORY_OPS + RERUN_OPS + PARTY_ATTACH_OPS
+# Adding members: Lua removes the members the old run added before the new run starts.
+PARTY_MEMBER_OPS = ("party_add_members",)
+RUN_BOTH = TROOP_INVENTORY_OPS + RERUN_OPS + PARTY_ATTACH_OPS + PARTY_MEMBER_OPS
+# These run in both versions only on scratch parties (p_temp_party*), which scripts clear before they fill them.
+# The content of a scratch party is not restored between the runs.
+SCRATCH_PARTY_OPS = ("party_clear", "party_add_template")
+SCRATCH_PARTIES = "p_temp_party"
 # Operations the wrapper and Lua use themselves.
 INTERNAL = ("set_random_seed", "lua_call", "lua_push_int", "lua_set_top")
 SELFTEST_MUTATIONS = ["none", "random", "slot", "reg", "sreg", "op", "fail", "global", "inventory"]
@@ -223,15 +229,30 @@ def parse_objects(texts):
     return out
 
 
-def prepare(box, base, names, helpers=(), selftest=False, ignored=(), ignored_objects=()):
+def parse_regs(texts):
+    """["reg1", "2"] -> [1, 2]"""
+    out = []
+    for text in texts:
+        number = text.strip().lower().removeprefix("reg")
+        if not number.isdigit() or int(number) > 127:
+            raise DiffError("--diff-ignore-regs needs registers like reg1 (got %r)" % text)
+        out.append(int(number))
+    return out
+
+
+def prepare(box, base, names, helpers=(), selftest=False, ignored=(), ignored_objects=(), ignored_regs=(),
+            ignored_ops=()):
     """Analyse old and new version, write the plugin into the sandbox. Returns the spec.
     ignored: slots that are not compared ("faction:slot_x"), for scratch slots only one version uses.
-    ignored_objects: objects whose slots are not compared ("trp_temp_array_c"), for scratch arrays."""
+    ignored_objects: objects whose slots are not compared ("trp_temp_array_c"), for scratch arrays.
+    ignored_regs: registers that are not compared ("reg1"), for leftovers that no caller reads.
+    ignored_ops: operations left out of the compared sequence ("set_trigger_result")."""
     from . import runner, sandbox
     old_box = sandbox.from_commit(base)
     wanted = list(names) + [h for h in helpers if h not in names]
     ignored = parse_ignored(ignored)
     objects = parse_objects(ignored_objects)
+    ignore_regs = parse_regs(ignored_regs)
     resolve = sorted({slot for _, slot in ignored if isinstance(slot, str)})
     new = runner.worker(box, {"diff_info": {"names": wanted, "resolve": resolve,
                                             "resolve_ids": [name for _, name in objects]}})
@@ -293,6 +314,9 @@ def prepare(box, base, names, helpers=(), selftest=False, ignored=(), ignored_ob
                         "sregs": sorted(set(a["sregs"]) | set(b["sregs"])),
                         "globals": sorted(set(a["globals"]) | set(b["globals"])),
                         "hooks": sorted(recorded), "source": a["source"]})
+    unknown = sorted(set(ignored_ops) - recorded_all)
+    if unknown:
+        raise DiffError("--diff-ignore-ops: not recorded in these scripts: %s" % ", ".join(unknown))
     if selftest:
         recorded_all.add("troop_add_gold")
     # Copies of called scripts in which the recorded operations only report to Lua (used by the old run).
@@ -308,7 +332,8 @@ def prepare(box, base, names, helpers=(), selftest=False, ignored=(), ignored_ob
     helper_specs = [{"name": h, "file": old["scripts"][h]["file"], "source": old["scripts"][h]["source"]}
                     for h in helpers]
     spec = {"base": base, "scripts": scripts, "helpers": helper_specs, "selftest": bool(selftest),
-            "warnings": warnings, "ignore": ignore, "ignore_objects": ignore_objects, "recorded": sorted(recorded_all), "copies": copies,
+            "warnings": warnings, "ignore": ignore, "ignore_objects": ignore_objects,
+            "ignore_regs": ignore_regs, "ignore_ops": sorted(ignored_ops), "recorded": sorted(recorded_all), "copies": copies,
             "run_copies": run_copies, "run_both": [n for n in RUN_BOTH if n in recorded_all]}
     if selftest:
         for item in scripts:
@@ -368,6 +393,13 @@ for _number, _name in enumerate(_SPEC["recorded"], 1):
     if isinstance(globals().get(_name), int):
         _RECORDED[globals()[_name]] = _number
 _RUN_BOTH = set(globals()[n] for n in _SPEC["run_both"] if isinstance(globals().get(n), int))
+_SCRATCH_OPS = set(globals()[n] for n in %(scratch_ops)r)
+
+
+def _runs_in_old(code, args):
+    """Recorded operations that the old run executes as well: they are restored or only touch scratch parties."""
+    return code in _RUN_BOTH or (code in _SCRATCH_OPS and bool(args) and isinstance(args[0], str)
+                                 and args[0].lower().startswith(%(scratch_parties)r))
 
 
 def _rename(ops, mapping, record=None):
@@ -392,7 +424,7 @@ def _rename(ops, mapping, record=None):
             out.extend((lua_push_int, arg) for arg in args)
             out.append((lua_call, "@acan_diff_record", 1 + len(args)))
             out.append((lua_set_top, 0))
-            if record == "old" and code & 0x3FFFFFFF not in _RUN_BOTH:
+            if record == "old" and not _runs_in_old(code & 0x3FFFFFFF, args):
                 continue
         out.append(op)
     return out
@@ -498,7 +530,8 @@ def preprocess_entities(glob):
         entries[name + "_new"][1][:] = _rename((_mutations(item) if _SPEC["selftest"] else []) + original[name],
                                                own_new, record="run")
         entries[name][1][:] = _wrapper(item)
-'''.replace("%(slot)d", str(SELFTEST_SLOT))
+'''.replace("%(slot)d", str(SELFTEST_SLOT)).replace("%(scratch_ops)r", repr(SCRATCH_PARTY_OPS)).replace(
+    "%(scratch_parties)r", repr(SCRATCH_PARTIES))
 
 
 # -- Lua -----------------------------------------------------------------------------------------------------
@@ -516,7 +549,9 @@ def lua(spec, max_details=20):
             _lua_list(item["globals"], True), _lua_list(item["hooks"], True)))
     ignore = "{" + ", ".join(['["%s %d"] = true' % (i["kind"], i["slot"]) for i in spec.get("ignore", [])] +
                              ['["%s object %d"] = true' % (i["kind"], i["object"])
-                              for i in spec.get("ignore_objects", [])]) + "}"
+                              for i in spec.get("ignore_objects", [])] +
+                             ['["reg %d"] = true' % r for r in spec.get("ignore_regs", [])] +
+                             ['["op %s"] = true' % n for n in spec.get("ignore_ops", [])]) + "}"
     inventory = "{" + ", ".join('%s = true' % n for n in TROOP_INVENTORY_OPS) + "}"
     return LUA_DIFF % {"scripts": "\n".join(rows), "recorded": _lua_list(spec["recorded"], True), "ignore": ignore,
                        "inventory": inventory,
@@ -652,6 +687,15 @@ function acan_diff_record(number, ...)
     save_host(game.op.party_get_attached_to(p))
     if name == "party_attach_to_party" then save_host((select(2, ...))) end
   end
+  if name == "party_add_members" then
+    local p, t = (select(1, ...)), (select(2, ...))
+    for i = 1, #D.stack do
+      local f = D.stack[i]
+      if f.phase == "old" then
+        f.added[#f.added + 1] = {p = p, t = t, n = game.op.party_count_members_of_type(p, t)}
+      end
+    end
+  end
   if D.inventory[name] then
     local t = (select(1, ...))
     for i = 1, #D.stack do
@@ -662,6 +706,7 @@ function acan_diff_record(number, ...)
       end
     end
   end
+  if D.ignore["op " .. name] then return end
   local text = op_text(name, ...)
   if number > 0 then
     local f = D.stack[#D.stack]
@@ -713,7 +758,7 @@ function acan_diff_begin(number)
   local s = D.scripts[number]
   s.calls = s.calls + 1
   local f = {s = s, phase = "old", pre = {}, keys = {}, ops_old = {}, ops_new = {}, inv_pre = {}, troops = {},
-             host_pre = {}, hosts = {},
+             host_pre = {}, hosts = {}, added = {},
              before = {regs = {}, sregs = {}, gvars = {}}, old = {regs = {}, sregs = {}, gvars = {}}, mutation = 1}
   snapshot(s, f.before)
   if #D.stack == 0 then hook(true) end
@@ -724,6 +769,11 @@ function acan_diff_mid(ok, draw)
   local f = D.stack[#D.stack]
   f.ok_old, f.draw_old = ok, draw
   snapshot(f.s, f.old)
+  for i = #f.added, 1, -1 do
+    local a = f.added[i]
+    local extra = game.op.party_count_members_of_type(a.p, a.t) - a.n
+    if extra > 0 then game.party_remove_members(a.p, a.t, extra) end
+  end
   restore(f.s, f.before)
   f.slot_old = {}
   for _, k in ipairs(f.keys) do
@@ -757,7 +807,7 @@ local function compare(f)
   if f.draw_old ~= draw_new then add("random", "different number of random numbers used") end
   for _, r in ipairs(s.regs) do
     local v = game.reg[r]
-    if v ~= f.old.regs[r] then add("reg", "reg" .. r .. " old " .. show(f.old.regs[r]) .. " new " .. show(v)) end
+    if v ~= f.old.regs[r] and not D.ignore["reg " .. r] then add("reg", "reg" .. r .. " old " .. show(f.old.regs[r]) .. " new " .. show(v)) end
   end
   for _, r in ipairs(s.sregs) do
     local v = game.sreg[r]
@@ -854,7 +904,8 @@ def results(spec, text, log):
     """acan_diff.txt + the DIFF lines of the harness log -> report dict."""
     out = {"seed_ok": None, "open": 0, "scripts": [], "selftest": [], "details": [], "warnings": spec["warnings"],
            "base": spec["base"], "selftest_run": spec["selftest"],
-           "ignored": [i["text"] for i in spec.get("ignore", []) + spec.get("ignore_objects", [])]}
+           "ignored": [i["text"] for i in spec.get("ignore", []) + spec.get("ignore_objects", [])] +
+                      ["reg%d" % r for r in spec.get("ignore_regs", [])] + spec.get("ignore_ops", [])}
     by_number = {}
     for line in (text or "").splitlines():
         parts = line.split()

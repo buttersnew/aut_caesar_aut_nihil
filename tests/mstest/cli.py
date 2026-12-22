@@ -61,6 +61,10 @@ def main(argv):
                    "(scratch slots that only one version uses, e.g. faction:slot_faction_temp_peace_or_war_ally)")
     p.add_argument("--diff-ignore-objects", help="objects whose slots are not compared, comma separated (scratch "
                    "arrays that only one version uses, e.g. trp_temp_array_c)")
+    p.add_argument("--diff-ignore-regs", help="registers not compared, comma separated (leftovers that no caller "
+                   "reads, e.g. reg1,reg2)")
+    p.add_argument("--diff-ignore-ops", help="operations left out of the compared sequence, comma separated (e.g. "
+                   "set_trigger_result when a skipped callback set it)")
     p.add_argument("--diff-selftest", action="store_true", help="add deliberate differences to the new version "
                    "and check that each kind is reported")
     p.add_argument("--json")
@@ -309,7 +313,9 @@ def cmd_engine(args):
         diff = {"names": _names(args.diff), "base": args.diff_base, "helpers": _names(args.diff_helpers),
                 "selftest": args.diff_selftest,
                 "ignore": [t.strip() for t in (args.diff_ignore_slots or "").split(",") if t.strip()],
-                "ignore_objects": [t.strip() for t in (args.diff_ignore_objects or "").split(",") if t.strip()]}
+                "ignore_objects": [t.strip() for t in (args.diff_ignore_objects or "").split(",") if t.strip()],
+                "ignore_regs": [t.strip() for t in (args.diff_ignore_regs or "").split(",") if t.strip()],
+                "ignore_ops": [t.strip() for t in (args.diff_ignore_ops or "").split(",") if t.strip()]}
     try:
         width, height = (int(v) for v in args.resolution.lower().split("x"))
         # The wrappers run every tested script twice and call Lua: timings of a diff run mean nothing.

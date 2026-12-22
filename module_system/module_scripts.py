@@ -78333,6 +78333,8 @@ scripts = scripts_hardcoded + [
             (assign, reg1, ":needed_troops_of_type"),
             (assign, reg11, ":cur_number_troops"),
             (str_store_string, s5, "@{reg11} of {reg1} {s1}. {s5}"),
+            #a refill gets here when a troop needs no soldiers; the upkeep is only shown in the description
+            (neq, ":refil_y", 1),
             #upgraded soldiers are paid their own wage; earlier cohorts with this troop claim the first soldiers
             (store_mul, ":claimed_before", ":num_of_cohorts_of_type", ":needed_troops_of_type"),
             (val_add, ":claimed_before", ":correction"),
