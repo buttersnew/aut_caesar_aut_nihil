@@ -8723,7 +8723,7 @@ mission_templates = [
                 (party_slot_eq, "$qst_kill_local_merchant_center", slot_center_culture, "fac_culture_judean"),
                 (agent_equip_item, ":agent_no", "itm_sarranid_cloth_robe_fancy_2", ek_body),
                 (agent_equip_item, ":agent_no", "itm_eastern_shoe_b", ek_foot),
-                (agent_equip_item, ":agent_no", "itm_arabian_sword_b", ek_item_0),
+                (agent_equip_item, ":agent_no", "itm_parthian_sword_69", ek_item_0),
             (else_try),
                 (agent_equip_item, ":agent_no", "itm_roman_toga", ek_body),
                 (agent_equip_item, ":agent_no", "itm_caligea", ek_foot),

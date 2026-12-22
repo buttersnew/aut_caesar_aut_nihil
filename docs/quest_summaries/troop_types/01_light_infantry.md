@@ -258,7 +258,7 @@ Armor: `celtic_boots`, `persian_sheepskin`
 
 ### Nayzagdar Madaen (`eastern_light_axeman`)
 Level: 12
-Melee: `dagger_parthian`, `eastern_spear`
+Melee: `dagger_parthian`, `parthian_spear`
 Ranged: `jarid`
 Shields: `eastern_shield_inf_light`
 Headgear: `perisan_headcloth`
@@ -266,7 +266,7 @@ Armor: `persian_tunic`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eas
 
 ### Nayzagdar Madaen (exp) (`eastern_light_axeman_exp`)
 Level: 18
-Melee: `dagger_parthian`, `eastern_spear`
+Melee: `dagger_parthian`, `parthian_spear`
 Ranged: `jarid`
 Shields: `eastern_shield_inf_light`
 Headgear: `perisan_headcloth`
@@ -274,7 +274,7 @@ Armor: `persian_tunic`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eas
 
 ### Nayzagdar Madaen (vet) (`eastern_light_axeman_vet`)
 Level: 23
-Melee: `dagger_parthian`, `eastern_spear`
+Melee: `dagger_parthian`, `parthian_spear`
 Ranged: `jarid`
 Shields: `eastern_shield_inf_light`
 Headgear: `perisan_headcloth`

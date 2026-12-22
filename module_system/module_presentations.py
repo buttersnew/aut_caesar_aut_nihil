@@ -33411,6 +33411,8 @@ presentations = presentations_wse2 + [
             (neq, ":item", "itm_roman_gladius_rich_2_melee"),
             (neq, ":item", "itm_roman_gladius_3_melee"),
             (neq, ":item", "itm_roman_gladius_rich_3_melee"),
+            (neq, ":item", "itm_arabian_short_sword_58_melee"),
+            (neq, ":item", "itm_arabian_short_sword_52_melee"),
             (neq, ":item", "itm_ancient_spatha_melee"),
             (neq, ":item", "itm_caesars_sword_melee"),
 
@@ -34298,6 +34300,8 @@ presentations = presentations_wse2 + [
             (neq, ":item", "itm_roman_gladius_rich_2_melee"),
             (neq, ":item", "itm_roman_gladius_3_melee"),
             (neq, ":item", "itm_roman_gladius_rich_3_melee"),
+            (neq, ":item", "itm_arabian_short_sword_58_melee"),
+            (neq, ":item", "itm_arabian_short_sword_52_melee"),
             (neq, ":item", "itm_ancient_spatha_melee"),
             (neq, ":item", "itm_caesars_sword_melee"),
 

@@ -300,7 +300,7 @@ Armor: `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `bo
 
 ### Arteshtar Pahlavig (`eastern_heavy_inf`)
 Level: 18
-Melee: `military_hammer`, `dagger_parthian`, `eastern_sword`
+Melee: `military_hammer`, `dagger_parthian`, `parthian_sword`
 Ranged: `throwing_spears_east`
 Shields: `eastern_shield_inf_heavy`
 Headgear: `parthian_helm_inf`
@@ -308,7 +308,7 @@ Armor: `parthian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `ea
 
 ### Arteshtar Pahlavig (exp) (`eastern_heavy_inf_exp`)
 Level: 23
-Melee: `military_hammer`, `dagger_parthian`, `eastern_sword`
+Melee: `military_hammer`, `dagger_parthian`, `parthian_sword`
 Ranged: `throwing_spears_east`
 Shields: `eastern_shield_inf_heavy`
 Headgear: `parthian_helm_inf`, `parthian_helm_inf_heavy`
@@ -316,7 +316,7 @@ Armor: `parthian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `ea
 
 ### Arteshtar Pahlavig (vet) (`eastern_heavy_inf_vet`)
 Level: 26
-Melee: `military_hammer`, `eastern_sword`
+Melee: `military_hammer`, `parthian_sword`
 Ranged: `throwing_spears_east`, `jarid`
 Shields: `eastern_shield_inf_heavy`
 Headgear: `parthian_helm_inf_heavy`
@@ -324,7 +324,7 @@ Armor: `parthian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `ea
 
 ### Nizagdar Pahlavig (`eastern_heavy_spearman`)
 Level: 18
-Melee: `eastern_spear`, `dagger_parthian`, `eastern_sword`
+Melee: `parthian_broad_spear`, `dagger_parthian`, `parthian_sword`
 Ranged: `throwing_spears_east`
 Shields: `eastern_shield_inf_heavy`
 Headgear: `parthian_helm_inf`
@@ -332,7 +332,7 @@ Armor: `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `pa
 
 ### Nizagdar Pahlavig (exp) (`eastern_heavy_spearman_exp`)
 Level: 23
-Melee: `eastern_spear`, `dagger_parthian`, `eastern_sword`
+Melee: `parthian_broad_spear`, `dagger_parthian`, `parthian_sword`
 Ranged: `throwing_spears_east`
 Shields: `eastern_shield_inf_heavy`
 Headgear: `parthian_helm_inf`, `parthian_helm_inf_heavy`
@@ -340,7 +340,7 @@ Armor: `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `pa
 
 ### Nizagdar Pahlavig (vet) (`eastern_heavy_spearman_vet`)
 Level: 26
-Melee: `eastern_spear`, `dagger_parthian`, `eastern_sword`
+Melee: `parthian_broad_spear`, `dagger_parthian`, `parthian_sword`
 Ranged: `throwing_spears_east`, `jarid`
 Shields: `eastern_shield_inf_heavy`
 Headgear: `parthian_helm_inf_heavy`
@@ -532,7 +532,7 @@ Armor: `gauntles`, `nubian_padded_armour`, `nubian_kilt`
 
 ### Palmyraius Pedes (`palmyra_infantry`)
 Level: 29
-Melee: `palmyran_gladius`, `old_spear`
+Melee: `palmyran_gladius`, `old_spear`, `syrian_spear_2`
 Ranged: `throwing_spears_roman`
 Shields: `arabian_oval_shield`
 Headgear: `armenian_helm_heavy`, `mak_helm`, `pilos_chad`, `tuareg_new_1_green`, `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_green`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`
@@ -540,7 +540,7 @@ Armor: `graves_simple`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `palmy
 
 ### Regaly (vet) (`syrian_spearman_vet`)
 Level: 26
-Melee: `syrian_spear_1`, `eastern_spear`, `eastern_sword`, `palmyran_gladius`, `old_gladius`
+Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`, `parthian_sword`, `palmyran_gladius`
 Ranged: `throwing_spears_east`
 Shields: `arabian_oval_shield`, `eastern_shield_inf_light`
 Headgear: `pilos_chad`, `parthian_helm_cavalry_heavy`

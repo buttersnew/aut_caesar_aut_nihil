@@ -47875,7 +47875,7 @@ scripts = scripts_hardcoded + [
             (party_slot_eq, "$g_encountered_party", slot_center_culture, "fac_culture_parthian"),
             (mission_tpl_entry_add_override_item, "mt_town_default", ":cur_entry", "itm_parthian_tunic_1"),
             (mission_tpl_entry_add_override_item, "mt_town_default", ":cur_entry", "itm_eastern_shoe"),
-            (mission_tpl_entry_add_override_item, "mt_town_default", ":cur_entry", "itm_arabian_sword_a"),
+            (mission_tpl_entry_add_override_item, "mt_town_default", ":cur_entry", "itm_parthian_sword_69"),
         (else_try),
             (party_slot_eq, "$g_encountered_party", slot_center_culture, "fac_culture_judean"),
             (mission_tpl_entry_add_override_item, "mt_town_default", ":cur_entry", "itm_judean_tunic_5"),
@@ -77221,7 +77221,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_egyptian_noble_dress_4"),
     (else_try), # Ghawth bin Radwat
         (eq, ":king", "trp_kingdom_31_lord"),
-        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_b"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_nabatean_sword_93"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_2"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_helmet1"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_3"),
@@ -77233,7 +77233,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
     (else_try), # Zoskales
         (eq, ":king", "trp_kingdom_32_lord"),
-        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_d"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_southern_semitic_sword_91_noble"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_3"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_helmet1"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_sarranid_mail_shirt"),
@@ -77245,7 +77245,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
     (else_try), # Maliku
         (eq, ":king", "trp_kingdom_33_lord"),
-        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_a"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_nabatean_sword_90"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_1"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_mail_coif"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_2"),
@@ -77257,7 +77257,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
     (else_try), # Karib'il Watar Yuhan'im
         (eq, ":king", "trp_kingdom_34_lord"),
-        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_b"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_southern_semitic_sword_91_noble"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_4"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_pilos_brass_with_turban_red"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_3"),
@@ -77269,7 +77269,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_1"),
     (else_try), # Ili'azz Yalit
         (eq, ":king", "trp_kingdom_35_lord"),
-        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_arabian_sword_d"),
+        (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_southern_semitic_sword_91_noble"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_2"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_pilos_brass_with_turban_yellow"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_1"),

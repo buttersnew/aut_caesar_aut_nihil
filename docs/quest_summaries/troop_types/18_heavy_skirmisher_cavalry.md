@@ -30,7 +30,7 @@ Horses: `parthian_horse_a`, `parthian_horse_b`, `parthian_horse_c`
 
 ### Abbir Faris (`arab_noble_cav`)
 Level: 26
-Melee: `arabian_sword_a`, `old_spear`
+Melee: `nabatean_sword`, `old_spear`
 Ranged: `throwing_spears`
 Shields: `ad_mixed_round_shields`, `arabian_oval_shield`
 Headgear: `eastern_helm`, `desert_padded_hat_a`, `tuareg_new_1_green`, `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_green`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`

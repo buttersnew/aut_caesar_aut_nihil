@@ -81,7 +81,7 @@ Armor: `celtic_boots`, `germanic_medium`, `germanic_naked`, `germanic_light`, `l
 
 ### Kamandar Zhayad (`eastern_elite_infantry`)
 Level: 26
-Melee: `eastern_sword`
+Melee: `parthian_sword`
 Ranged: `khergit_bow`
 Ammo: `khergit_arrows`
 Shields: `heavy_wicker`
@@ -90,7 +90,7 @@ Armor: `parthian_scale_heavy`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r
 
 ### Kamandar Zhayad (exp) (`eastern_elite_infantry_exp`)
 Level: 29
-Melee: `eastern_sword`
+Melee: `parthian_sword`
 Ranged: `khergit_bow`
 Ammo: `barbed_arrows`
 Shields: `heavy_wicker`
@@ -99,7 +99,7 @@ Armor: `parthian_scale_heavy`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r
 
 ### Kamandar Zhayad (vet) (`eastern_elite_infantry_vet`)
 Level: 31
-Melee: `eastern_sword`
+Melee: `parthian_sword_noble`
 Ranged: `khergit_bow`
 Ammo: `barbed_arrows`
 Shields: `heavy_wicker`
@@ -152,7 +152,7 @@ Armor: `caligea`, `sarranid_mail_shirt`, `arabian_armor_b`, `archers_vest`, `ski
 
 ### Kassat (vet) (`syrian_archer_vet`)
 Level: 23
-Melee: `syrian_spear_1`, `eastern_spear`
+Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
 Shields: `old_round_shield`, `ad_mixed_round_shields`

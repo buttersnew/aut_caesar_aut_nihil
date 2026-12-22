@@ -94097,7 +94097,7 @@ I will need 500 denarii.", "bardo_sing2", []],
 [anyone, "merchant_talk_spec_23_stuff", [
     (troop_clear_inventory, "$g_talk_troop"),
 
-    (try_for_range, ":item", "itm_dagger", "itm_arabian_sword_a"),
+    (try_for_range, ":item", "itm_dagger", "itm_nabatean_sword_93"),
         (item_has_property, ":item", itp_merchandise),
         (troop_add_item, "$g_talk_troop", ":item"),
     (try_end),

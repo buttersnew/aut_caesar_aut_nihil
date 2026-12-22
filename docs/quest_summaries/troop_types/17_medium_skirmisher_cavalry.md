@@ -28,7 +28,7 @@ Horses: `normal_horse`
 
 ### Asavar Azat (`eastern_medium_horseman`)
 Level: 23
-Melee: `eastern_spear`, `eastern_sword`
+Melee: `parthian_broad_spear`, `parthian_sword_noble`
 Ranged: `javelin`
 Shields: `scythian_shield_cav`
 Headgear: `parthian_helm_cavalry`, `phrygian_cap`, `phrygian_cap_yellow`, `phrygian_cap_white`, `phrygian_cap_red`, `phrygian_cap_black`, `phrygian_cap_green`, `phrygian_cap_blue`
@@ -37,7 +37,7 @@ Horses: `parthian_horse_a`, `parthian_horse_b`, `parthian_horse_c`
 
 ### Asavar Azat (exp) (`eastern_medium_horseman_exp`)
 Level: 26
-Melee: `eastern_spear`, `eastern_sword`
+Melee: `parthian_broad_spear`, `parthian_sword_noble`
 Ranged: `javelin`
 Shields: `scythian_shield_cav`
 Headgear: `parthian_helm_cavalry`, `parthian_helm_cavalry_heavy`
@@ -46,7 +46,7 @@ Horses: `parthian_horse_a`, `parthian_horse_b`, `parthian_horse_c`
 
 ### Asavar Azat (vet) (`eastern_medium_horseman_vet`)
 Level: 29
-Melee: `eastern_spear`, `eastern_sword`
+Melee: `parthian_broad_spear`, `parthian_sword_noble`
 Ranged: `javelin`
 Shields: `scythian_shield_cav`
 Headgear: `parthian_helm_cavalry_heavy`

@@ -140,7 +140,7 @@ Horses: `cataphract_horse_steppe`
 
 ### Rakkaba D-Dayyaqa (vet) (`syrian_horseman_vet`)
 Level: 29
-Melee: `syrian_spear_1`, `eastern_spear`
+Melee: `syrian_lance`, `syrian_spear_2`
 Shields: `old_round_shield`, `ad_mixed_round_shields`
 Headgear: `pilos_simple`, `eastern_helm`
 Armor: `syrian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
@@ -148,21 +148,21 @@ Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`
 
 ### Rakkaba D-Zerya (`syrian_heavy_cav`)
 Level: 26
-Melee: `eastern_sword`, `palmyran_gladius`, `old_gladius`, `lance`, `light_lance`
+Melee: `palmyran_sword`, `palmyran_gladius`, `lance`, `light_lance`
 Headgear: `pilos_chad`, `parthian_helm_cavalry_heavy`
 Armor: `leather_gloves`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `heavy_syrian_scale`
 Horses: `half_cataphract_horse_parthian`
 
 ### Rakkaba D-Zerya (exp) (`syrian_heavy_cav_exp`)
 Level: 29
-Melee: `eastern_sword`, `palmyran_gladius`, `old_gladius`, `lance`, `light_lance`
+Melee: `palmyran_sword`, `palmyran_gladius`, `lance`, `light_lance`
 Headgear: `pilos_chad`, `parthian_helm_cavalry_heavy`
 Armor: `leather_gloves`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `heavy_syrian_scale`
 Horses: `half_cataphract_horse_parthian`
 
 ### Rakkaba D-Zerya (vet) (`syrian_heavy_cav_vet`)
 Level: 31
-Melee: `eastern_sword`, `palmyran_gladius`, `old_gladius`, `lance`, `light_lance`
+Melee: `palmyran_sword`, `palmyran_gladius`, `lance`, `light_lance`
 Headgear: `pilos_chad`, `parthian_helm_cavalry_heavy`
 Armor: `leather_gloves`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `heavy_syrian_scale`
 Horses: `half_cataphract_horse_parthian`

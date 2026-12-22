@@ -108,7 +108,7 @@ Armor: `armenian_scale`, `armenian_mail`, `parthian_scale_heavy`, `eastern_shoe`
 
 ### Kaukasios Hippotoxotes (vet) (`armenian_horsearcher_vet`)
 Level: 29
-Melee: `eastern_sword`
+Melee: `parthian_sword`
 Ranged: `strong_bow`
 Ammo: `khergit_arrows`
 Headgear: `parthian_helm_cavalry`
@@ -119,7 +119,7 @@ Horses: `steppe_horse`
 
 ### Shivatir Pahlavanig (vet) (`eastern_horsearcher_vet`)
 Level: 29
-Melee: `eastern_sword`
+Melee: `parthian_sword`
 Ranged: `persian_bow`
 Ammo: `barbed_arrows`
 Headgear: `parthian_helm_cavalry`
@@ -130,7 +130,7 @@ Horses: `parthian_horse_a`, `parthian_horse_b`, `parthian_horse_c`
 
 ### Rakkba Kassat (vet) (`syrian_horsearcher_vet`)
 Level: 29
-Melee: `syrian_spear_1`, `eastern_spear`
+Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
 Shields: `old_round_shield`, `ad_mixed_round_shields`

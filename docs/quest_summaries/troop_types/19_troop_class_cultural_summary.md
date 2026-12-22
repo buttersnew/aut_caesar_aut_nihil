@@ -13,7 +13,7 @@ Typical equipment by culture:
 - Britonic and Caledonian: Gallic spears or clubs, Celtic round or large shields, Britton Coolus helmets, Celtic light armor, and Celtic boots.
 - Germanic: Germanic war spears or shortened spears, Germanic round shields, Germanic caps, linen tunics or light Germanic armor, and Celtic boots.
 - Caucasian: Armenian or Caucasian spears, Scythian round shields, Sarmatian or Phrygian caps, Armenian tunics, and Sarmatian shoes.
-- Parthian and Judean: Eastern spears, Parthian daggers or old gladii, light Eastern shields, Persian headcloths or Roman auxiliary helmets, Persian or Judean tunics, and Eastern shoes.
+- Parthian and Judean: Parthian or Eastern spears, Parthian daggers or old gladii, light Eastern shields, Persian headcloths or Roman auxiliary helmets, Persian or Judean tunics, and Eastern shoes.
 
 Common pattern: A spear, a light shield, cloth or leather clothing, and simple headgear define the class.
 
@@ -107,7 +107,7 @@ Main cultures: Caucasian, Parthian, and Bosporan forces rely on this class most 
 
 Typical equipment by culture:
 - Caucasian: Caucasian long swords, Armenian axes, heavy spears, Scythian cavalry shields, Sarmatian heavy helmets or Bosporan pointed helmets, heavy scale or mail, and cataphract steppe horses.
-- Parthian: Heavy lances, cataphract axes, maces, cataphract helms or sallets, cataphract eastern armor, mail mittens, cataphract boots, and cataphract Parthian horses.
+- Parthian: Parthian kontoi or heavy lances, cataphract axes, maces, cataphract helms or sallets, cataphract eastern armor, mail mittens, cataphract boots, and cataphract Parthian horses.
 - Bosporan: Sarmatian ring swords, heavy lances, Bosporan pointed helmets, Bosporan or Sarmatian scale armor, and cataphract steppe horses.
 - Syrian: Palmyran gladii, old spears, round shields, mak-style helmets or pilos helmets, Palmyran lamellar armor, and Arabian horses.
 
@@ -156,7 +156,7 @@ Description: Cheap or lightly trained foot archers used for harassment and range
 Main cultures: Parthian, Germanic, and Dacian forces rely on this class most visibly, with smaller Roman, Judean, Bosporan, Syrian, Britonic, and Caledonian entries.
 
 Typical equipment by culture:
-- Parthian: Eastern spears, Persian bows, standard or barbed arrows, Persian headcloths, tunics, and Eastern shoes.
+- Parthian: Parthian spears, Persian bows, standard or barbed arrows, Persian headcloths, tunics, and Eastern shoes.
 - Germanic: Saxes, maces, or Cheruski swords, German shortbows or long bows, arrows, Germanic caps, and light Germanic armor.
 - Dacian: Spears or ring swords, nomad bows, arrows, pileus caps, and light Dacian armor.
 - Judean and Bosporan: Old gladii or Sarmatian ring swords, short bows or Khergit bows, arrows, Roman auxiliary helmets or Sarmatian caps, and light armor.
@@ -268,7 +268,7 @@ Main cultures: Parthian forces are the clearest users, with Britonic and Judean 
 
 Typical equipment by culture:
 - Britonic: Gallic spears, Celtic swords, javelins, Celtic round or large shields, Britton helmets with crests or plumes, Celtic armor, and normal horses.
-- Parthian: Eastern spears, Eastern swords, javelins, Scythian cavalry shields, Parthian cavalry helmets or Phrygian caps, mail or scale, and Parthian horses.
+- Parthian: Parthian broad spears, Parthian swords, javelins, Scythian cavalry shields, Parthian cavalry helmets or Phrygian caps, mail or scale, and Parthian horses.
 - Judean: Old spears, javelins, old round shields, Roman auxiliary or townguard helmets, Judean mail, graves, and Parthian horses.
 - Roman: Roman spathae, javelins, cetratus cavalry shields, Roman auxiliary helmets, auxilia squamata or Eastern-style mail shirts, and Arabian horses.
 
@@ -296,7 +296,7 @@ Notable outliers: Arabian heavy skirmisher cavalry uniquely includes camel-mount
 
 The kingdoms around the Red Sea field four troop trees. Every troop has a base, an experienced and a veteran rank and upgrades only within its own line.
 
-- Southern Semitic (Himyar, Axum, Hadramawt, Ma'in): javelin skirmishers and slingers in desert tunics and turbans, bowmen with Arabian bows and barbed arrows, levy axemen with round shields, heavy spearmen in Arabian lamellar or mail with oval shields and pilos-with-turban helmets, camel archers, skirmisher cavalry and noble cavalry on Arabian horses.
+- Southern Semitic (Himyar, Axum, Hadramawt, Ma'in): javelin skirmishers and slingers in desert tunics and turbans, bowmen with Arabian bows and barbed arrows, levy axemen with round shields, heavy spearmen in Arabian lamellar or mail with oval shields and pilos-with-turban helmets, camel archers, skirmisher cavalry with javelins and light spears, and noble cavalry with long lances on Arabian horses.
 - Arab (Nabatu, A'rab, Gerrha): archers and slingers in simple desert tunics, Bedouin and levy spearmen, javelin peltasts, heavy infantry in lamellar or mail with Sarranid helmets, camel riders with javelins, and skirmisher cavalry on Arabian horses.
 - Meroitic (Medewi): archers with Nubian war bows and African longbows, javelin skirmishers with feather bands, spearmen and macemen with African and Nubian kite shields, swordsmen in padded and light Nubian armour, and the royal guard in Numidian mail with long Nubian spears and Nubian or lion helmets.
 - Cushitic (Blemmyes): camel-mounted skirmishers with javelins, light spearmen and clubmen in Cushitic loincloths with hide or African round shields and feather bands. Experienced warriors add light Cushitic scale armour or clothing; veteran spearmen and clubmen wear Cushitic breastplates raided from traders, Romans and the Medewi.

@@ -159,7 +159,7 @@ Armor: `gauntles`, `nubian_kilt`
 
 ### Kassat (exp) (`syrian_archer_exp`)
 Level: 18
-Melee: `syrian_spear_1`, `eastern_spear`
+Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
 Shields: `old_round_shield`, `ad_mixed_round_shields`

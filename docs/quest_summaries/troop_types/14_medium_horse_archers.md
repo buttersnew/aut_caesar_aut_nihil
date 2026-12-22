@@ -37,7 +37,7 @@ Horses: `steppe_horse`
 
 ### Kaukasios Hippotoxotes (`armenian_horsearcher`)
 Level: 23
-Melee: `eastern_sword`
+Melee: `parthian_sword`
 Ranged: `strong_bow`
 Ammo: `arrows`
 Headgear: `phrygian_cap`, `phrygian_cap_yellow`, `phrygian_cap_white`, `phrygian_cap_red`, `phrygian_cap_black`, `phrygian_cap_green`, `phrygian_cap_blue`
@@ -46,7 +46,7 @@ Horses: `steppe_horse`
 
 ### Kaukasios Hippotoxotes (exp) (`armenian_horsearcher_exp`)
 Level: 26
-Melee: `eastern_sword`
+Melee: `parthian_sword`
 Ranged: `strong_bow`
 Ammo: `khergit_arrows`, `arrows`
 Headgear: `phrygian_cap`, `phrygian_cap_yellow`, `phrygian_cap_white`, `phrygian_cap_red`, `phrygian_cap_black`, `phrygian_cap_green`, `phrygian_cap_blue`, `parthian_helm_cavalry`
@@ -84,7 +84,7 @@ Horses: `steppe_horse`
 
 ### Shivatir Pahlavanig (`eastern_horsearcher`)
 Level: 23
-Melee: `eastern_sword`
+Melee: `parthian_sword`
 Ranged: `persian_bow`
 Ammo: `khergit_arrows`
 Headgear: `phrygian_cap`, `phrygian_cap_yellow`, `phrygian_cap_white`, `phrygian_cap_red`, `phrygian_cap_black`, `phrygian_cap_green`, `phrygian_cap_blue`
@@ -93,7 +93,7 @@ Horses: `parthian_horse_a`, `parthian_horse_b`, `parthian_horse_c`
 
 ### Shivatir Pahlavanig (exp) (`eastern_horsearcher_exp`)
 Level: 26
-Melee: `eastern_sword`
+Melee: `parthian_sword`
 Ranged: `persian_bow`
 Ammo: `barbed_arrows`
 Headgear: `phrygian_cap`, `phrygian_cap_yellow`, `phrygian_cap_white`, `phrygian_cap_red`, `phrygian_cap_black`, `phrygian_cap_green`, `phrygian_cap_blue`, `parthian_helm_cavalry`
@@ -126,7 +126,7 @@ Horses: `steppe_horse`
 
 ### Rakkba Kassat (`syrian_horsearcher`)
 Level: 23
-Melee: `syrian_spear_1`, `eastern_spear`
+Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
 Shields: `old_round_shield`, `ad_mixed_round_shields`
@@ -136,7 +136,7 @@ Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`
 
 ### Rakkba Kassat (exp) (`syrian_horsearcher_exp`)
 Level: 26
-Melee: `syrian_spear_1`, `eastern_spear`
+Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
 Shields: `old_round_shield`, `ad_mixed_round_shields`

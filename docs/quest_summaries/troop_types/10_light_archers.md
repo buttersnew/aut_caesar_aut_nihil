@@ -62,7 +62,7 @@ Armor: `celtic_boots`, `germanic_naked`, `germanic_light`
 
 ### Thanvar Parsig (`eastern_light_archer`)
 Level: 12
-Melee: `eastern_spear`
+Melee: `parthian_spear`
 Ranged: `persian_bow`
 Ammo: `arrows`
 Shields: `eastern_shield_inf_light`
@@ -71,7 +71,7 @@ Armor: `persian_tunic`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eas
 
 ### Thanvar Parsig (exp) (`eastern_light_archer_exp`)
 Level: 18
-Melee: `eastern_spear`
+Melee: `parthian_spear`
 Ranged: `persian_bow`
 Ammo: `khergit_arrows`
 Shields: `eastern_shield_inf_light`
@@ -80,7 +80,7 @@ Armor: `persian_tunic`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eas
 
 ### Thanvar Parsig (vet) (`eastern_light_archer_vet`)
 Level: 23
-Melee: `eastern_spear`
+Melee: `parthian_spear`
 Ranged: `persian_bow`
 Ammo: `barbed_arrows`
 Shields: `eastern_shield_inf_light`
@@ -128,7 +128,7 @@ Armor: `celtic_boots`, `bosporan_light`, `sarmatian_light`
 
 ### Kassat (`syrian_archer`)
 Level: 12
-Melee: `syrian_spear_1`, `eastern_spear`
+Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
 Shields: `old_round_shield`, `ad_mixed_round_shields`

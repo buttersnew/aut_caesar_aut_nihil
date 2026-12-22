@@ -8,21 +8,21 @@ Scope note:
 
 ### Armenikos Kataphraktos (`armenian_cataphract`)
 Level: 26
-Melee: `sarranid_mace`, `lance`, `heavy_lance`, `eastern_sword`
+Melee: `sarranid_mace`, `lance`, `heavy_lance`, `parthian_sword`
 Headgear: `cataphract_helm`, `armenian_helm_heavy`
 Armor: `mail_mittens`, `cataphract_eastern`, `sarranid_elite_armor`, `mamluke_mail`, `cataphract_boots`
 Horses: `cataphract_horse_parthian`
 
 ### Armenikos Kataphraktos (exp) (`armenian_cataphract_exp`)
 Level: 29
-Melee: `sarranid_mace`, `lance`, `heavy_lance`, `eastern_sword`
+Melee: `sarranid_mace`, `lance`, `heavy_lance`, `parthian_sword`
 Headgear: `cataphract_helm`, `armenian_helm_heavy`
 Armor: `mail_mittens`, `cataphract_eastern`, `sarranid_elite_armor`, `mamluke_mail`, `cataphract_boots`
 Horses: `cataphract_horse_parthian`
 
 ### Armenikos Kataphraktos (vet) (`armenian_cataphract_vet`)
 Level: 31
-Melee: `sarranid_mace`, `lance`, `heavy_lance`, `eastern_sword`
+Melee: `sarranid_mace`, `lance`, `heavy_lance`, `parthian_sword_noble`
 Headgear: `cataphract_helm`, `armenian_helm_heavy`
 Armor: `mail_mittens`, `cataphract_eastern`, `sarranid_elite_armor`, `mamluke_mail`, `cataphract_boots`
 Horses: `cataphract_horse_parthian`
@@ -55,21 +55,21 @@ Horses: `cataphract_horse_steppe`
 
 ### Pahlavan Grivpanvar (`eastern_cataphract`)
 Level: 26
-Melee: `parthian_cataphract_axe`, `sarranid_mace`, `lance`, `heavy_lance`
+Melee: `parthian_cataphract_axe`, `sarranid_mace`, `parthian_kontos`, `heavy_lance`
 Headgear: `cataphract_sallet`, `cataphract_helm`
 Armor: `mail_mittens`, `cataphract_eastern`, `sarranid_elite_armor`, `mamluke_mail`, `cataphract_boots`
 Horses: `cataphract_horse_parthian`
 
 ### Pahlavan Grivpanvar (exp) (`eastern_cataphract_exp`)
 Level: 29
-Melee: `parthian_cataphract_axe`, `sarranid_mace`, `lance`, `heavy_lance`
+Melee: `parthian_cataphract_axe`, `sarranid_mace`, `parthian_kontos`, `heavy_lance`
 Headgear: `cataphract_sallet`, `cataphract_helm`
 Armor: `mail_mittens`, `cataphract_eastern`, `sarranid_elite_armor`, `mamluke_mail`, `cataphract_boots`
 Horses: `cataphract_horse_parthian`
 
 ### Pahlavan Grivpanvar (vet) (`eastern_cataphract_vet`)
 Level: 31
-Melee: `parthian_cataphract_axe`, `sarranid_mace`, `lance`, `heavy_lance`
+Melee: `parthian_cataphract_axe`, `sarranid_mace`, `parthian_kontos`, `heavy_lance`
 Headgear: `cataphract_sallet`, `cataphract_helm`
 Armor: `mail_mittens`, `cataphract_eastern`, `sarranid_elite_armor`, `mamluke_mail`, `cataphract_boots`
 Horses: `cataphract_horse_parthian`
@@ -101,7 +101,7 @@ Horses: `cataphract_horse_steppe`
 
 ### Palmyraius Cataphractus (`palmyra_cataphract`)
 Level: 29
-Melee: `palmyran_gladius_rich`, `old_spear`
+Melee: `palmyran_gladius_rich`, `old_spear`, `syrian_lance`
 Shields: `old_round_shield`
 Headgear: `mak_helm`, `pilos_chad`
 Armor: `graves_simple`, `palmyran_lamellar_armor_heavy`
