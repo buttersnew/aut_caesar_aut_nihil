@@ -653,7 +653,8 @@ syrian_helm_heavy = ["itm_pilos_chad", "itm_pilos_chad_2", "itm_parthian_helm_ca
 syrian_scale_armor = ["itm_syrian_scale_1", "itm_syrian_scale_2", "itm_syrian_scale_3"]
 syrian_scale_armor_heavy = ["itm_heavy_syrian_scale_1", "itm_heavy_syrian_scale_2", "itm_heavy_syrian_scale_3"]
 
-syrian_spears = ["itm_syrian_spear_1_145", "itm_eastern_spear_149"]
+syrian_spears = ["itm_syrian_spear_1_145", "itm_syrian_spear_2_150", "itm_eastern_spear_149"]
+syrian_lances = ["itm_syrian_lance_180", "itm_syrian_lance_180", "itm_syrian_spear_2_150"] #shock cavalry with shields
 
 syrian_javelins = ["itm_throwing_spears_east"]
 
@@ -1373,13 +1374,13 @@ troops = [
     ["itm_arabian_bow_2", "itm_arrows", "itm_syrian_barbed_arrows"]+arab_daggers+arab_simple_tunic+arab_foot+desert_turbans_1,
     attrib_level_23_warrior, wpe(140, 170, 170, 170), knows_archer_exp, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_arab_spearman", "Ragil", "Ragl", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_gerrha,
-    ["itm_throwing_spears_east"]+arab_spears+arab_armour_light+arab_shield_oval+arab_foot+arab_helm_light,
+    ["itm_throwing_spears_east", "itm_syrian_spear_2_150"]+arab_spears+arab_armour_light+arab_shield_oval+arab_foot+arab_helm_light,
     attrib_level_23_warrior, wp(170), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_arab_rider", "Parrasha", "Parrashe", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_gerrha,
-    []+horse_arab+arab_javelins+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    ["itm_syrian_spear_2_150"]+horse_arab+arab_javelins+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
     attrib_level_23_warrior, wp(170), knows_level_23_warrior|knows_riding_7, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_arab_noble_cav", "Azat", "Azatan", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_gerrha,
-    ["itm_lance"]+horse_arab+eastern_swords_long+arab_armour+parthian_helm_cavalry+arab_shield_oval+eastern_boots_light,
+    ["itm_lance", "itm_syrian_lance_180"]+horse_arab+eastern_swords_long+arab_armour+parthian_helm_cavalry+arab_shield_oval+eastern_boots_light,
     attrib_level_29_warrior, wp(195), knows_level_29_warrior|knows_riding_9, eastern_man_face_young_1, eastern_man_face_old_2],
 
 #Ma'in (Arabia Felix), no upgrades
@@ -1518,13 +1519,13 @@ troops = [
     attrib_level_26, wp(150), knows_level_26|knows_riding_7, eastern_man_face_middle_1, eastern_man_face_older_2],
 
 ["palmyra_infantry", "Palmyraius Pedes", "Palmyraii Pedites", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_culture_syrian,
-    ["itm_palmyran_gladius", "itm_old_spear_2", "itm_graves_simple_2", "itm_armenian_helm_heavy_3", "itm_mak_helm_3", "itm_mak_helm_4", "itm_throwing_spears_roman", "itm_throwing_spears_roman",
+    ["itm_palmyran_gladius", "itm_old_spear_2", "itm_syrian_spear_2_150", "itm_graves_simple_2", "itm_armenian_helm_heavy_3", "itm_mak_helm_3", "itm_mak_helm_4", "itm_throwing_spears_roman", "itm_throwing_spears_roman",
         "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4", "itm_sarranid_cloth_robe_b", "itm_sarranid_cloth_robe_c",
         "itm_pilos_chad", "itm_palmyran_lamellar_armor", "itm_palmyran_lamellar_armor_2", "itm_palmyran_lamellar_armor_3"]+desert_turbans_1,
     attrib_level_29, wp(180), knows_level_29, eastern_man_face_young_1, eastern_man_face_middle_2],
 
 ["palmyra_cataphract", "Palmyraius Cataphractus", "Palmyraii Cataphracti", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
-    ["itm_palmyran_gladius_rich", "itm_old_spear_2", "itm_graves_simple_2", "itm_mak_helm_3", "itm_mak_helm_4", "itm_old_round_shield_1", "itm_old_round_shield_2", "itm_old_round_shield_3", "itm_old_round_shield_4",
+    ["itm_palmyran_sword_97", "itm_old_spear_2", "itm_syrian_lance_180", "itm_graves_simple_2", "itm_mak_helm_3", "itm_mak_helm_4", "itm_old_round_shield_1", "itm_old_round_shield_2", "itm_old_round_shield_3", "itm_old_round_shield_4",
         "itm_pilos_chad_2", "itm_palmyran_lamellar_armor_heavy_1", "itm_palmyran_lamellar_armor_heavy_2", "itm_palmyran_lamellar_armor_heavy_3"]+horse_arab,
     attrib_level_29, wp(180), knows_level_29, eastern_man_face_middle_1, eastern_man_face_old_2],
 
@@ -2938,23 +2939,23 @@ troops = [
     attrib_level_29, wpe(140, 190, 190, 190), knows_horse_archer_elit_eastern, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["syrian_horseman", "Rakkaba D-Dayyaqa", "Rakkabe D-Dayyaqe", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
-    []+syrian_spears+syrian_scale_armor+syrian_tunic+syrian_helm+syria_foot_cives+syrian_shield_round+horse_arab,
+    []+syrian_lances+syrian_scale_armor+syrian_tunic+syrian_helm+syria_foot_cives+syrian_shield_round+horse_arab,
     attrib_level_23, wp_melee(160), knows_level_23, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["syrian_horseman_exp", "Rakkaba D-Dayyaqa (exp)", "Rakkabe D-Dayyaqe (exp)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
-    []+syrian_spears+syrian_scale_armor+syrian_tunic+syrian_helm+syria_foot_cives+syrian_shield_round+horse_arab,
+    []+syrian_lances+syrian_scale_armor+syrian_tunic+syrian_helm+syria_foot_cives+syrian_shield_round+horse_arab,
     attrib_level_26, wp_melee(170), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["syrian_horseman_vet", "Rakkaba D-Dayyaqa (vet)", "Rakkabe D-Dayyaqe (vet)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
-    []+syrian_spears+syrian_scale_armor+syrian_helm+syria_foot_cives+syrian_shield_round+horse_arab,
+    []+syrian_lances+syrian_scale_armor+syrian_helm+syria_foot_cives+syrian_shield_round+horse_arab,
     attrib_level_29, wp_melee(180), knows_level_29, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["syrian_heavy_cav", "Rakkaba D-Zerya", "Rakkabe D-Zerya", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
-    ["itm_leather_gloves"]+syrian_swords+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
+    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
     attrib_level_26, wp_melee(165), knows_level_26, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["syrian_heavy_cav_exp", "Rakkaba D-Zerya (exp)", "Rakkabe D-Zerya (exp)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
-    ["itm_leather_gloves"]+syrian_swords+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
+    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
     attrib_level_29, wp_melee(175), knows_level_29, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["syrian_heavy_cav_vet", "Rakkaba D-Zerya (vet)", "Rakkabe D-Zerya (vet)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
-    ["itm_leather_gloves"]+syrian_swords+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
+    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
     attrib_level_31, wp_melee(185), knows_level_31, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 

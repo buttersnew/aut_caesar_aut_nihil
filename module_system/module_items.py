@@ -4714,6 +4714,12 @@ items = [
 ["syrian_spear_1_145", "Eastern Spear", [("syrian_spear_1_145", 0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
     get_polarm_price(145, get_w_weight(145), get_polew_speed(145), 17, 30),
     weight(get_w_weight(145))|difficulty(7)|spd_rtng(get_polew_speed(145)) | weapon_length(145)|swing_damage(30, pierce) | thrust_damage(30, pierce), imodbits_polearm, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean]],
+["syrian_spear_2_150", "Syrian Spear", [("syrian_spear_2_150", 0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+    get_polarm_price(150, get_w_weight(150), get_polew_speed(150), 17, 30),
+    weight(get_w_weight(150))|difficulty(7)|spd_rtng(get_polew_speed(150)) | weapon_length(150)|swing_damage(30, pierce) | thrust_damage(30, pierce), imodbits_polearm, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean]],
+["syrian_lance_180", "Syrian Lance", [("syrian_lance_180", 0)], itp_type_polearm|itp_offset_lance|itp_merchandise| itp_primary|itp_secondary|itp_wooden_parry|itp_has_upper_stab|itp_no_blur, itc_spear,
+    get_polarm_price(180, get_w_weight(180), get_polew_speed(180), 17, 30),
+    weight(get_w_weight(180))|difficulty(9)|spd_rtng(get_polew_speed(180)) | weapon_length(180)|swing_damage(30, pierce) | thrust_damage(30, pierce), imodbits_polearm, [], [fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean]],
 
 ["eastern_sica", "Sica", [("eastern_sica", 0)], itp_extra_penetration|itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_cleaver|itc_parry_onehanded,
     get_w_price(55, get_w_weight(55), get_1hw_speed(55), 30, 10),
@@ -5057,6 +5063,10 @@ items = [
     itc_gladius_2|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
     get_w_price(68, get_w_weight(68), get_1hw_speed(68), 27, 20),
     weight(get_w_weight(68))|difficulty(7)|spd_rtng(get_1hw_speed(68))|abundance(50)|weapon_length(68)|swing_damage(27, cut)|thrust_damage(20, pierce), imodbits_sword_high, [], [fac_culture_roman, fac_culture_greek, fac_culture_judean]],
+["palmyran_sword_97", "Palmyrene Spatha", [("palmyran_sword_97", 0), ("palmyran_sword_97_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_primary|itp_merchandise,
+    itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    get_w_price(97, get_w_weight(97), get_1hw_speed(97), 31, 23),
+    weight(get_w_weight(97))|difficulty(9)|spd_rtng(get_1hw_speed(97))|weapon_length(97)|swing_damage(31, cut)|thrust_damage(23, pierce), imodbits_sword_high, [], [fac_culture_roman, fac_culture_greek, fac_culture_judean, fac_culture_syrian]],
 
 ##ARABIAN
 ["arabian_sword_a", "Eastern Sword", [("arabian_sword_a", 0), ("scab_arabian_sword_a", ixmesh_carry)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,

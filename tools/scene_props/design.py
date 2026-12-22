@@ -18,7 +18,7 @@ import brfany  # noqa: E402
 import prop  # noqa: E402
 from weapons import WEAPONS  # noqa: E402
 
-SOURCES = ["native_props.brf", "native_trade_goods.brf", "native_weapons.brf", "mod_weapons.brf",
+SOURCES = ["native_props.brf", "native_trade_goods.brf", "native_weapons.brf", "mod_weapons.brf", "weapons_acan.brf",
            "mod_weapons_missle.brf", "mod_shields.brf", "mod_hellenic_items.brf", "roman_legions_shields.brf",
            "native_castles.brf", "native_interiors.brf", "roman_buildings_palace.brf", "mod_additional_props.brf"]
 MAX_VERTS = 5000  # rule: at most 5000 vertices per prop, all submeshes together
