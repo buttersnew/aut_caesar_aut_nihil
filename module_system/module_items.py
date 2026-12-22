@@ -7154,4 +7154,11 @@ items = [
 ["items_end", "Items End", [("shield_round_a", 0)], 0, 0, 1, 0, 0], ##important for find item cheat, everything after this wont appear in find items cheat
 
 ]
+
+# Judeans use Roman, Syrian and Arab equipment as well: everything of these cultures is also Judean (markets, crafting, custom troops).
+for item in items:
+    if len(item) > 9 and fac_culture_judean not in item[9] and fac_gladiators not in item[9]:
+        if fac_culture_roman in item[9] or fac_culture_syrian in item[9] or fac_culture_arabian in item[9]:
+            item[9] = item[9] + [fac_culture_judean]
+
 append_noswing_items(items)
