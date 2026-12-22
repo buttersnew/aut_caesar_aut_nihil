@@ -17,7 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import brfany  # noqa: E402  (also puts map_icons and brf_tool on the path)
 import brf_tool  # noqa: E402
-from brfmesh import bbox, read_brf  # noqa: E402
+import brfmesh  # noqa: E402
+from brfmesh import bbox  # noqa: E402
 from compose import compose, sorted_parts, save  # noqa: E402
 from render import project, png, mesh_tris, mesh_uvs, text  # noqa: E402,F401  (png, text used by design.py)
 from dds import decode  # noqa: E402
@@ -208,12 +209,37 @@ def base_name(mesh_name):
     return re.sub(r"\.(\d+|lod\d+)$", "", mesh_name)
 
 
+def read_chunks(path):
+    """Like brfmesh.read_brf, but for files with any chunks: everything except meshes stays raw bytes."""
+    import brfany
+    d = open(path, "rb").read()
+    r = brfany._R(d)
+    r.path = path
+    skip = {"rfver ": lambda r: r.u32(), "texture": brf_tool.read_texture, "shader": brf_tool.read_shader,
+            "material": brf_tool.read_material, "body": brf_tool.skip_body,
+            "skeleton": brf_tool.skip_skeleton, "skeleton_anim": brf_tool.skip_skeleton_anim}
+    out = []
+    while True:
+        t = r.tag()
+        if t == "end":
+            out.append((t, b""))
+            break
+        if t == "mesh":
+            out.append((t, [brfmesh.read_mesh(r) for _ in range(r.u32())]))
+        else:
+            start = r.p
+            skip[t](r)
+            out.append((t, d[start:r.p]))
+    if brfmesh.write_brf(out) != d:
+        raise ValueError(f"{path}: does not re-encode byte for byte, not touched")
+    return out
+
+
 def append(path, submeshes):
-    """Add props to a mesh-only BRF (created if missing). Meshes of a prop with the same name are
-    replaced, all other meshes stay in their order."""
-    old = []
-    if os.path.exists(path):
-        old = [m for t, p in read_brf(path) if t == "mesh" for m in p]
+    """Add props to a BRF (created if missing). Meshes of a prop with the same name are replaced, all
+    other meshes stay in their order; other chunks (collision bodies...) are kept unchanged."""
+    chunks = read_chunks(path) if os.path.exists(path) else []
+    old = [m for t, p in chunks if t == "mesh" for m in p]
     by_prop = {}
     for m in submeshes:
         by_prop.setdefault(base_name(m["name"]), []).append(m)
@@ -231,7 +257,21 @@ def append(path, submeshes):
         if b not in done:
             out += ms
     replaced = sorted(done)
-    save(path, out)
+    if any(t not in ("rfver ", "mesh", "end") for t, _ in chunks):
+        new, placed = [], False
+        for t, p in chunks:
+            if t == "mesh" or (t == "end" and not placed):  # all meshes go where the first ones were
+                if not placed:
+                    new.append(("mesh", out))
+                    placed = True
+                if t == "mesh":
+                    continue
+            new.append((t, p))
+        data = brfmesh.write_brf(new)
+        with open(path, "wb") as f:
+            f.write(data)
+    else:
+        save(path, out)
     print(f"{path}: replaced {replaced or 'none'} in place, added {sorted(set(by_prop) - done) or 'none'}, "
           f"now {len(out)} meshes")
 
