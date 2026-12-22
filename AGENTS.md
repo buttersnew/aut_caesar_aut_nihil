@@ -36,7 +36,7 @@ Load the matching skill before starting the task.
 | `warband-scene-gen` | Generated scenes from heightmaps, colour maps and real-world data; the `--demo` test kinds |
 | `warband-companions` | Creating, changing, or balancing companions |
 | `warband-factions` | New kingdoms, minor factions, bandit factions, and cultures |
-| `ancient-linguist` | Names and titles in 1st century AD languages |
+| `ancient-linguist` | Researching historical names, titles, places and troop terms, and documenting their sources in `docs/sources.md` |
 | `mod-website` | The website and its deployment |
 | `historical-image-prompts` | Historically accurate image generation prompts |
 | `bug-triage` | Reading and sorting player bug reports: crashes, scenes, bugged features, balance, not-a-bug |
