@@ -1285,7 +1285,7 @@ scenes = [
     [], [], "outer_terrain_beach_desert"),
 ("berenike_castle_in", sf_indoors, "egy_throneroom", "bo_egy_throneroom", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 
-# Red Sea harbour villages: Adulis, Leuke Kome, Mawazaah and Al As'a share this scene.
+# Red Sea harbour villages: Adulis, Leuke Kome, Mawazaah and Okelis share this scene.
 ("village_red_sea_port", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002300005000008c22e000059ad00002f4b00005564", [], [], "outer_terrain_beach_desert"),
 
 # Temple of Almaqah at Awwam near Ma'rib: terrain from real data (tools/scene_gen, 400 m around

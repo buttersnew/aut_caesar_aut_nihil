@@ -3271,7 +3271,7 @@ scripts = scripts_hardcoded + [
     (faction_set_slot, "fac_kingdom_28", slot_faction_banner, "mesh_banner_52"), # gaetulians
     (faction_set_slot, "fac_kingdom_29", slot_faction_banner, "mesh_banner_54"), # garamantians
     (faction_set_slot, "fac_kingdom_30", slot_faction_banner, "mesh_banner_49"), # medawi
-    (faction_set_slot, "fac_kingdom_31", slot_faction_banner, "mesh_banner_50"), # ahl al-badiyah
+    (faction_set_slot, "fac_kingdom_31", slot_faction_banner, "mesh_banner_50"), # a'rab
     (faction_set_slot, "fac_kingdom_32", slot_faction_banner, "mesh_banner_47"), # axum
     (faction_set_slot, "fac_kingdom_33", slot_faction_banner, "mesh_banner_44"), # nabatu
     (faction_set_slot, "fac_kingdom_34", slot_faction_banner, "mesh_banner_46"), # himyar
@@ -4154,7 +4154,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_54", slot_center_household_gardens, 1),
     (party_set_slot, "p_town_54", slot_center_silver_deposits, 1),
 
-    #Medewi (Medawi) -- Nile, sorghum, cattle, famous iron smelting
+    #Medewi (Meroe) -- Nile, sorghum, cattle, famous iron smelting
     (party_set_slot, "p_town_55", slot_center_breweries, 4),
     (party_set_slot, "p_town_55", slot_center_wine_presses, 0),
     (party_set_slot, "p_town_55", slot_center_olive_presses, 0),
@@ -4192,7 +4192,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_56", slot_center_frankincense, 5),
     (party_set_slot, "p_town_56", slot_center_household_gardens, 2),
 
-    #Jeddah -- Red Sea harbour, dates, fish, camels and horses
+    #Zabram -- Red Sea harbour, dates, fish, camels and horses
     (party_set_slot, "p_town_57", slot_center_breweries, 0),
     (party_set_slot, "p_town_57", slot_center_wine_presses, 0),
     (party_set_slot, "p_town_57", slot_center_olive_presses, 0),
@@ -5177,7 +5177,7 @@ scripts = scripts_hardcoded + [
             (party_set_slot, ":village_no", slot_center_head_horses, 10),
             (party_set_slot, ":village_no", slot_center_frankincense, 4),
             (party_set_slot, ":village_no", slot_center_iron_deposits, 1),
-            ###Jeddah
+            ###Zabram
         (else_try),
             (party_slot_eq, ":village_no", slot_village_market_town, "p_town_57"),
             (party_set_slot, ":village_no", slot_center_acres_grain, 3000),
@@ -64177,8 +64177,8 @@ scripts = scripts_hardcoded + [
 # Component: Ships and sea (map)
 # Which shore of the Red Sea a party stands on. A ship that lands for a target on land has to
 # land on the shore of that target: the closest port by distance may lie across the water, and
-# the party then walks into the sea again, becomes a ship and loops (Blemmyes raiders of Erkwoti
-# were sent to Jeddah on the opposite shore).
+# the party then walks into the sea again, becomes a ship and loops (Blemmyes raiders of Suche
+# were sent to Zabram on the opposite shore).
 # The line was fitted to the middle of the sea on map.txt: every water vertex of the Red Sea is
 # within it, so each point on land is clearly on one shore. South of the strait the sea turns east
 # (Gulf of Aden) and a second, steeper segment follows it. North of the head of the sea (Sinai,
@@ -64334,12 +64334,12 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_36", slot_town_port, 1),
     (party_set_slot, "p_town_37", slot_town_port, 1),
     # Red Sea (separate sea, see script_cf_party_is_in_red_sea)
-    (party_set_slot, "p_town_57", slot_town_port, 1), # Jeddah
-    (party_set_slot, "p_castle_86", slot_town_port, 1), # Jabal al-Ass
+    (party_set_slot, "p_town_57", slot_town_port, 1), # Zabram
+    (party_set_slot, "p_castle_86", slot_town_port, 1), # Ambe
     (party_set_slot, "p_village_272", slot_town_port, 1), # Adulis
     (party_set_slot, "p_village_276", slot_town_port, 1), # Leuke Kome
     (party_set_slot, "p_village_284", slot_town_port, 1), # Mawazaah
-    (party_set_slot, "p_village_285", slot_town_port, 1), # Al As'a
+    (party_set_slot, "p_village_285", slot_town_port, 1), # Okelis
     (party_set_slot, "p_castle_91", slot_town_port, 1), # Berenike
 
     (assign, "$g_number_ports", 0),
@@ -64437,11 +64437,11 @@ scripts = scripts_hardcoded + [
                 (position_set_y, pos2, 821),
                 # Red Sea ports: nearest Red Sea water, measured on map.txt
             (else_try),
-                (eq, ":cur_center", "p_town_57"), # Jeddah
+                (eq, ":cur_center", "p_town_57"), # Zabram
                 (position_set_x, pos2, 15246),
                 (position_set_y, pos2, -14829),
             (else_try),
-                (eq, ":cur_center", "p_castle_86"), # Jabal al-Ass
+                (eq, ":cur_center", "p_castle_86"), # Ambe
                 (position_set_x, pos2, 18924),
                 (position_set_y, pos2, -17419),
             (else_try),
@@ -64457,7 +64457,7 @@ scripts = scripts_hardcoded + [
                 (position_set_x, pos2, 21432),
                 (position_set_y, pos2, -20107),
             (else_try),
-                (eq, ":cur_center", "p_village_285"), # Al As'a
+                (eq, ":cur_center", "p_village_285"), # Okelis
                 (position_set_x, pos2, 22745),
                 (position_set_y, pos2, -21923),
             (else_try),
@@ -74249,7 +74249,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_82", slot_center_province, p_afrc_garam),
     (party_set_slot, "p_town_54", slot_center_province, p_afrc_garam),
 
-    # red sea: nubia (Medawi), arabia magna, arabia felix, axum
+    # red sea: nubia (Medewi), arabia magna, arabia felix, axum
     (party_set_slot, "p_town_55", slot_center_province, p_afrc_nubia),
     (party_set_slot, "p_town_56", slot_center_province, p_afrc_axum),
     (party_set_slot, "p_town_57", slot_center_province, p_asia_arab_magna),

@@ -1399,7 +1399,7 @@ scripts_hardcoded = [
 
     # red sea
     (call_script, "script_dplmc_start_tributary_between_kingdoms", "fac_kingdom_33", "fac_kingdom_7", 0), # Nabatu pays tribute to Rome
-    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_30", "fac_kingdom_7", 0), # Medawi, peace since the treaty of Samos
+    (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_30", "fac_kingdom_7", 0), # Medewi, peace since the treaty of Samos
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_32", "fac_kingdom_7", 0), # Axum, trade through Adulis
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_32", "fac_kingdom_34", 0), # Axum and Himyar
     (call_script, "script_dplmc_start_trade_between_kingdoms", "fac_kingdom_31", "fac_kingdom_34", 0), # incense road
@@ -3148,7 +3148,7 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_272", slot_town_center, "scn_village_red_sea_port"), # Adulis
     (party_set_slot, "p_village_276", slot_town_center, "scn_village_red_sea_port"), # Leuke Kome
     (party_set_slot, "p_village_284", slot_town_center, "scn_village_red_sea_port"), # Mawazaah
-    (party_set_slot, "p_village_285", slot_town_center, "scn_village_red_sea_port"), # Al As'a
+    (party_set_slot, "p_village_285", slot_town_center, "scn_village_red_sea_port"), # Okelis
 
     # emesa
     (party_set_slot, "p_village_110", slot_town_center, "scn_village_emesa"),

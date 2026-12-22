@@ -817,7 +817,7 @@ south_semitic_swords = ["itm_arabian_sword_a", "itm_arabian_sword_b", "itm_arabi
 south_semitic_standards = ["itm_battle_standard"]
 south_semitic_horns = ["itm_trumpet_eastern"]
 
-#arab (Nabatu, Ahl al-Badiyah, Gerrha)
+#arab (Nabatu, A'rab, Gerrha)
 arab_armour_light = ["itm_arabian_armor_b", "itm_sarranid_leather_armor", "itm_archers_vest"]
 arab_helm_light = ["itm_desert_padded_hat_a", "itm_sarranid_warrior_cap"]+desert_turbans_1
 arab_helm = ["itm_sarranid_warrior_cap", "itm_sarranid_helmet1", "itm_eastern_helm1", "itm_eastern_helm2"]
@@ -834,7 +834,7 @@ arab_swords = ["itm_arabian_sword_a", "itm_arabian_sword_b", "itm_sarranid_caval
 arab_standards = ["itm_battle_standard"]
 arab_horns = ["itm_trumpet_eastern"]
 
-#meroitic (Medawi)
+#meroitic (Medewi)
 meroitic_tunic = ["itm_nubian_tunic", "itm_nubian_kilt", "itm_nubian_kilt_2", "itm_nubian_kilt_3", "itm_nubian_kilt_4", "itm_kilt_a", "itm_kilt_b", "itm_kilt_c", "itm_kilt_d"]
 meroitic_padded = ["itm_nubian_padded_armour_1", "itm_nubian_padded_armour_2"]
 meroitic_armour_light = ["itm_light_nubian_armor_01_normal", "itm_light_nubian_armor_03_normal", "itm_light_nubian_armor_05_normal", "itm_light_nubian_armor_06_normal"]
@@ -865,7 +865,7 @@ cushitic_tunic = [
 "itm_nubian_kilt", "itm_nubian_kilt_2", "itm_kilt_a", "itm_kilt_b", "itm_kilt_c", "itm_kilt_d"
 ]
 cushitic_light_armour = ["itm_light_cushitic_armor_01_normal", "itm_light_cushitic_armor_02_normal"]
-cushitic_breastplate = ["itm_cushit_breastplate_1", "itm_cushit_breastplate_2"] #raided from traders, Romans and the Medawi
+cushitic_breastplate = ["itm_cushit_breastplate_1", "itm_cushit_breastplate_2"] #raided from traders, Romans and the Medewi
 cushitic_head = ["itm_african_feather_band", "itm_african_feather_band_2", "itm_numidian_wig"]
 cushitic_foot = ["itm_caligea"]
 cushitic_shield = ["itm_hide_covered_round_shield", "itm_african_round_shield", "itm_african_round_shield_1", "itm_african_round_shield_2"]
@@ -1994,7 +1994,7 @@ troops = [
     []+horse_arab+south_semitic_spears+south_semitic_swords+south_semitic_armour_heavy+south_semitic_shield_oval+south_semitic_foot_noble+south_semitic_helm_heavy,
     attrib_level_31_warrior, wp(210), knows_level_31_warrior|knows_riding_10, eastern_man_face_younger_1, eastern_man_face_middle_2],
 
-#arab troops (Nabatu, Ahl al-Badiyah, Gerrha)
+#arab troops (Nabatu, A'rab, Gerrha)
 ["arab_archer", "Rami Qaws", "Ramat Qaws", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_arabian,
     ["itm_arabian_bow_1", "itm_arrows"]+arab_daggers+arab_simple_tunic+arab_foot+desert_turbans_1,
     attrib_level_18_warrior, wpe(120, 150, 150, 150), knows_archer_basic, eastern_man_face_younger_1, eastern_man_face_middle_2],
@@ -2075,7 +2075,7 @@ troops = [
     []+horse_arab+arab_javelins+arab_swords+arab_noble_tunic+arab_armour_light+arab_shield_round+arab_foot_noble+arab_helm,
     attrib_level_26_warrior, wp(195), knows_level_26_warrior|knows_riding_10, eastern_man_face_younger_1, eastern_man_face_middle_2],
 
-#meroitic troops (Medawi)
+#meroitic troops (Medewi)
 ["nubian_archer", "Pedjety", "Pedjetyu", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_nubian,
     ["itm_nubian_war_bow", "itm_arrows"]+meroitic_daggers+meroitic_tunic+meroitic_foot+meroitic_feathers,
     attrib_level_18_warrior, wpe(120, 150, 150, 150), knows_archer_basic, nubian_man_face_younger_1, nubian_man_face_middle_2],
@@ -5235,7 +5235,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     ["itm_lybian_breastplate_3", "itm_garamantian_noble_cloak_4", "itm_centurio_east_graves", "itm_garamantian_spear_2", "itm_african_round_shield_4", "itm_caligea", "itm_numidian_horse_1", "itm_a_lybian_feathers_1"],
     knight_attrib_3, wp(200), knight_skills_3, 0x000000002d11a40f434d4536736966a4000000000015371e0000000000000000],
 
-#Medawi lords
+#Medewi lords
 ["knight_30_1", "Meroitic Lord", "Pisakar", tf_hero, no_scene, reserved, fac_kingdom_30,
     ["itm_numidian_armor_mail_2", "itm_nubian_helm_1", "itm_nubian_short_sword_noble", "itm_nubian_spear_4", "itm_nubian_kite_shield_2", "itm_caligea", "itm_nubian_kilt_4", "itm_arabian_horse_b"],
     knight_attrib_4, wp(230), knight_skills_4|knows_trainer_3, 0x000000070000f2061aedb148634ea61c000000000009ba720000000000000000],
@@ -5251,7 +5251,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["knight_30_5", "Meroitic Lord", "Sasan", tf_hero, no_scene, reserved, fac_kingdom_30,
     ["itm_numidian_armor_mail_4", "itm_nubian_helm_3", "itm_nubian_short_sword_noble", "itm_nubian_spear_4", "itm_nubian_kite_shield_1", "itm_caligea", "itm_nubian_kilt_4", "itm_arabian_horse_b"],
     knight_attrib_3, wp(200), knight_skills_3, 0x000000034000e2124254925862f2b8a200000000000d53120000000000000000],
-#Ahl al-Badiyah lords
+#A'rab lords
 ["knight_31_1", "Bedouin Lord", "Wahb'il", tf_hero, no_scene, reserved, fac_kingdom_31,
     ["itm_arabian_lamellar_armor_1", "itm_desert_tunic_10", "itm_sarranid_helmet1", "itm_arabian_sword_b", "itm_war_spear", "itm_arabian_oval_shield_4", "itm_centurio_east_graves", "itm_camel", "itm_arabian_horse_c"],
     knight_attrib_4, wp(230), knight_skills_4|knows_trainer_3, 0x00000004df00248c44f44d45444ecd4e000000000006f32b0000000000000000],
