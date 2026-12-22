@@ -7994,6 +7994,13 @@ strings = [
 ("boots_short_bar_african", "boots_short_bar_african"),
 ("boots_short_bar_black3", "boots_short_bar_black3"),
 
+("boots_very_short_bar", "boots_very_short_bar"),
+("boots_very_short_bar_midage2", "boots_very_short_bar_midage2"),
+("boots_very_short_bar_rugged", "boots_very_short_bar_rugged"),
+("boots_very_short_bar_african", "boots_very_short_bar_african"),
+("boots_very_short_bar_black3", "boots_very_short_bar_black3"),
+
+
 ("leg_no_boots", "leg_no_boots"),
 ("leg_no_boots_midage2", "leg_no_boots_midage2"),
 ("leg_no_boots_rugged", "leg_no_boots_rugged"),
