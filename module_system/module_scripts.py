@@ -5706,10 +5706,13 @@ scripts = scripts_hardcoded + [
     (store_script_param_2, ":cur_good"),
 
     (assign, ":base_production", 0),
+    (assign, ":input_good", -1), #raw material whose price changes the production
+    (assign, ":impact_divisor", 1),
 
     #Grain products
     (try_begin),
         (eq, ":cur_good", "itm_bread"), #Demand = 3000 across Calradia
+        (assign, ":input_good", "itm_grain"),
         (party_get_slot, ":base_production", ":center_no", slot_center_mills),
         (val_mul, ":base_production", 20), #one mills per village, five mills per town = 160 mills
     (else_try),
@@ -5718,11 +5721,15 @@ scripts = scripts_hardcoded + [
         (val_div, ":base_production", 125),
     (else_try),
         (eq, ":cur_good", "itm_ale"), #
+        (assign, ":input_good", "itm_grain"),
+        (assign, ":impact_divisor", 2),
         (party_get_slot, ":base_production", ":center_no", slot_center_breweries),
         (val_mul, ":base_production", 25),
 
     (else_try),
         (eq, ":cur_good", "itm_smoked_fish"), #Demand = 20
+        (assign, ":input_good", "itm_salt"),
+        (assign, ":impact_divisor", 2),
         (party_get_slot, ":base_production", ":center_no", slot_center_fishing_fleet),
         (val_mul, ":base_production", 4), #was originally 5
     (else_try),
@@ -5746,6 +5753,8 @@ scripts = scripts_hardcoded + [
         (val_div, ":base_production", 5), #was 9
     (else_try),
         (eq, ":cur_good", "itm_dried_meat"), #Demand = 15
+        (assign, ":input_good", "itm_salt"),
+        (assign, ":impact_divisor", 2),
         (party_get_slot, ":base_production", ":center_no", slot_center_head_cattle),
         (val_div, ":base_production", 2), #was 3
     (else_try),
@@ -5774,6 +5783,7 @@ scripts = scripts_hardcoded + [
 
     (else_try),
         (eq, ":cur_good", "itm_leatherwork"), #Demand = ??
+        (assign, ":input_good", "itm_raw_leather"),
         (party_get_slot, ":base_production", ":center_no", slot_center_tanneries),
         (val_mul, ":base_production", 20),
 
@@ -5801,6 +5811,7 @@ scripts = scripts_hardcoded + [
         (val_div, ":base_production", 5),
     (else_try),
         (eq, ":cur_good", "itm_wool_cloth"), #(Demand = 1500 across Calradia)
+        (assign, ":input_good", "itm_wool"),
         (party_get_slot, ":base_production", ":center_no", slot_center_wool_looms),
         (val_mul, ":base_production", 5), #300 across Calradia
 
@@ -5820,6 +5831,7 @@ scripts = scripts_hardcoded + [
         (val_mul, ":base_production", 10),
     (else_try),
         (eq, ":cur_good", "itm_tools"), #Demand = 560 across Calradia
+        (assign, ":input_good", "itm_iron"),
         (party_get_slot, ":base_production", ":center_no", slot_center_smithies),
         (val_mul, ":base_production", 4),
 
@@ -5835,6 +5847,7 @@ scripts = scripts_hardcoded + [
         (val_div, ":base_production", 50),
     (else_try),
         (eq, ":cur_good", "itm_wine"),
+        (assign, ":input_good", "itm_raw_grapes"),
         (party_get_slot, ":base_production", ":center_no", slot_center_wine_presses),
         (val_mul, ":base_production", 50),
     (else_try),
@@ -5843,12 +5856,14 @@ scripts = scripts_hardcoded + [
         (val_div, ":base_production", 150),
     (else_try),
         (eq, ":cur_good", "itm_oil"),
+        (assign, ":input_good", "itm_raw_olives"),
         (party_get_slot, ":base_production", ":center_no", slot_center_olive_presses),
         (val_mul, ":base_production", 12),
 
         #Flax and linen
     (else_try),
         (eq, ":cur_good", "itm_linen"),
+        (assign, ":input_good", "itm_raw_flax"),
         (party_get_slot, ":base_production", ":center_no", slot_center_linen_looms),
         (val_mul, ":base_production", 5),
     (else_try),
@@ -5857,6 +5872,7 @@ scripts = scripts_hardcoded + [
         (val_div, ":base_production", 80),
     (else_try),
         (eq, ":cur_good", "itm_velvet"),
+        (assign, ":input_good", "itm_raw_silk"),
         (party_get_slot, ":base_production", ":center_no", slot_center_silk_looms),
         (val_mul, ":base_production", 5),
     (else_try), #this are now trader
@@ -5936,51 +5952,11 @@ scripts = scripts_hardcoded + [
     #Modify production by other goods
     (assign, ":modified_production", ":base_production"),
     (try_begin),
-        (eq, ":cur_good", "itm_bread"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_grain", ":base_production", 1),
+        (ge, ":input_good", 0),
+        (call_script, "script_good_price_affects_good_production", ":center_no", ":input_good", ":base_production", ":impact_divisor"),
         (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_ale"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_grain", ":base_production", 2),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_dried_meat"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_salt", ":base_production", 2),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_smoked_fish"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_salt", ":base_production", 2),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_tools"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_iron", ":base_production", 1),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_wool_cloth"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_wool", ":base_production", 1),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_wine"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_raw_grapes", ":base_production", 1),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_oil"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_raw_olives", ":base_production", 1),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_velvet"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_raw_silk", ":base_production", 1),
-        (assign, ":initially_modified_production", reg0),
-
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_raw_dyes", ":initially_modified_production", 2),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_leatherwork"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_raw_leather", ":base_production", 1),
-        (assign, ":modified_production", reg0),
-    (else_try),
-        (eq, ":cur_good", "itm_linen"),
-        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_raw_flax", ":base_production", 1),
+        (eq, ":cur_good", "itm_velvet"), #also needs dyes
+        (call_script, "script_good_price_affects_good_production", ":center_no", "itm_raw_dyes", ":modified_production", 2),
         (assign, ":modified_production", reg0),
     (try_end),
 

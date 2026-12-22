@@ -5234,11 +5234,12 @@ scripts_hardcoded = [
         (this_or_next|is_between, ":leader", active_npcs_begin, active_npcs_end),
         (eq, ":leader", "trp_player"),
         (store_skill_level, ":leadership_level", "skl_leadership", ":leader"), #good leadership mean pay a lot less
-        (store_skill_level, ":persuasion", "skl_persuasion", ":leader"),
-        (val_sub, ":persuasion", 6),
+        (assign, ":leader_persuasion", 1), #read below, only expensive troops need it
+        (assign, ":persuasion", 0),
         (troop_get_slot, ":culture", ":leader", slot_troop_culture),
     (else_try),
         (assign, ":leadership_level", 5),
+        (assign, ":leader_persuasion", 0),
         (assign, ":persuasion", 1),
         (store_faction_of_party, ":leader_faction", ":party_no"),
         (faction_get_slot, ":culture", ":leader_faction", slot_faction_culture),
@@ -5265,24 +5266,29 @@ scripts_hardcoded = [
             (le, ":troop_level", 23), #26 are good troops and cheap -- too cheap
             (val_add, ":wage", 6), #chief cambia
         (else_try),
-            (le, ":troop_level", 26),
-            (val_add, ":wage", 12), #chief cambia
-            (val_sub, ":wage", ":persuasion"),
-            (val_mul, ":wage", 6),
-            (val_div, ":wage", 5),
-        (else_try),
-            #       (gt, ":troop_level", 23), #27 or higher level expensive
-            (val_add, ":wage", 22), #chief cambia
-            (val_sub, ":wage", ":persuasion"),
-            (val_mul, ":wage", 4), #chief cambia
-            (val_div, ":wage", 3),
+            (try_begin),
+                (eq, ":leader_persuasion", 1),
+                (store_skill_level, ":persuasion", "skl_persuasion", ":leader"),
+                (val_sub, ":persuasion", 6),
+            (try_end),
+            (try_begin),
+                (le, ":troop_level", 26),
+                (val_add, ":wage", 12), #chief cambia
+                (val_sub, ":wage", ":persuasion"),
+                (val_mul, ":wage", 6),
+                (val_div, ":wage", 5),
+            (else_try), #27 or higher level expensive
+                (val_add, ":wage", 22), #chief cambia
+                (val_sub, ":wage", ":persuasion"),
+                (val_mul, ":wage", 4), #chief cambia
+                (val_div, ":wage", 3),
+            (try_end),
         (try_end),
         (val_max, ":wage", 1),
     (try_end),
 
     (try_begin),
         (ge, ":party_no", -1),
-        (store_faction_of_party, ":party_faction", ":party_no"),
         (try_begin),
             (eq, ":party_no", "p_main_party"),
             (assign, ":party_faction", "$players_kingdom"),
@@ -8360,38 +8366,45 @@ scripts_hardcoded = [
         (val_add, ":modifier_value", 1),
     (try_end),
 
-    (store_attribute_level, ":intelligence", "trp_player", ca_intelligence),
-    (val_add, ":intelligence", 1), #because of the < comparison
-    (try_begin),
-        (eq, ":skill_no", "skl_wound_treatment"),
-        (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_wound_treatment_reference"),
-        (gt, reg0, 0),
-        (neg|item_slot_ge, "itm_book_wound_treatment_reference", slot_item_intelligence_requirement, ":intelligence"),
-        (val_add, ":modifier_value", 1),
-    (else_try),
-        (eq, ":skill_no", "skl_first_aid"),
-        (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_first_aid"),
-        (gt, reg0, 0),
-        (neg|item_slot_ge, "itm_book_first_aid", slot_item_intelligence_requirement, ":intelligence"),
-        (val_add, ":modifier_value", 1),
-    (else_try),
-        (eq, ":skill_no", "skl_trainer"),
-        (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_training_reference"),
-        (gt, reg0, 0),
-        (neg|item_slot_ge, "itm_book_training_reference", slot_item_intelligence_requirement, ":intelligence"),
-        (val_add, ":modifier_value", 1),
-    (else_try),
-        (eq, ":skill_no", "skl_surgery"),
-        (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_surgery_reference"),
-        (gt, reg0, 0),
-        (neg|item_slot_ge, "itm_book_surgery_reference", slot_item_intelligence_requirement, ":intelligence"),
-        (val_add, ":modifier_value", 1),
-    (else_try),
+    (try_begin), #books
+        (this_or_next|eq, ":skill_no", "skl_wound_treatment"),
+        (this_or_next|eq, ":skill_no", "skl_first_aid"),
+        (this_or_next|eq, ":skill_no", "skl_trainer"),
+        (this_or_next|eq, ":skill_no", "skl_surgery"),
         (eq, ":skill_no", "skl_pathfinding"),
-        (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_pathfinding"),
-        (gt, reg0, 0),
-        (neg|item_slot_ge, "itm_book_pathfinding", slot_item_intelligence_requirement, ":intelligence"),
-        (val_add, ":modifier_value", 1),
+        (store_attribute_level, ":intelligence", "trp_player", ca_intelligence),
+        (val_add, ":intelligence", 1), #because of the < comparison
+        (try_begin),
+            (eq, ":skill_no", "skl_wound_treatment"),
+            (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_wound_treatment_reference"),
+            (gt, reg0, 0),
+            (neg|item_slot_ge, "itm_book_wound_treatment_reference", slot_item_intelligence_requirement, ":intelligence"),
+            (val_add, ":modifier_value", 1),
+        (else_try),
+            (eq, ":skill_no", "skl_first_aid"),
+            (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_first_aid"),
+            (gt, reg0, 0),
+            (neg|item_slot_ge, "itm_book_first_aid", slot_item_intelligence_requirement, ":intelligence"),
+            (val_add, ":modifier_value", 1),
+        (else_try),
+            (eq, ":skill_no", "skl_trainer"),
+            (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_training_reference"),
+            (gt, reg0, 0),
+            (neg|item_slot_ge, "itm_book_training_reference", slot_item_intelligence_requirement, ":intelligence"),
+            (val_add, ":modifier_value", 1),
+        (else_try),
+            (eq, ":skill_no", "skl_surgery"),
+            (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_surgery_reference"),
+            (gt, reg0, 0),
+            (neg|item_slot_ge, "itm_book_surgery_reference", slot_item_intelligence_requirement, ":intelligence"),
+            (val_add, ":modifier_value", 1),
+        (else_try),
+            (eq, ":skill_no", "skl_pathfinding"),
+            (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_pathfinding"),
+            (gt, reg0, 0),
+            (neg|item_slot_ge, "itm_book_pathfinding", slot_item_intelligence_requirement, ":intelligence"),
+            (val_add, ":modifier_value", 1),
+        (try_end),
     (try_end),
 
     (try_begin),
@@ -8461,6 +8474,10 @@ scripts_hardcoded = [
             (party_get_num_companion_stacks, ":num_of_stacks", ":party"),
             (try_for_range, ":i", 0, ":num_of_stacks"),
                 (party_stack_get_troop_id, ":stack_troop", ":party", ":i"),
+                #cheap check first: every troop of script_cf_is_high_officer is in one of these ranges
+                (this_or_next|is_between, ":stack_troop", "trp_bosporan_standard_bearer", "trp_nubian_hornman"),
+                (this_or_next|is_between, ":stack_troop", "trp_aquilifer_xxii", "trp_aux_vigiles_centurio"),
+                (is_between, ":stack_troop", "trp_custom_standard_bearer", "trp_custom_primus_pilius_equip"),
                 (call_script, "script_cf_is_high_officer", ":stack_troop"),
                 (party_stack_get_size, ":stack_size", ":party", ":i"),
                 (party_stack_get_num_wounded, ":stack_wounded", ":party", ":i"),
@@ -8563,8 +8580,11 @@ scripts_hardcoded = [
         (party_slot_eq, ":party_no_seer", slot_party_type, spt_kingdom_hero_party),
 
         #Only needed if the seen party is of a hostile faction
-        (call_script, "script_get_relation_between_parties", ":party_no_seer", ":party_no_seen"),
-        (lt, reg0, 0),
+        (store_faction_of_party, ":seer_faction", ":party_no_seer"),
+        (store_faction_of_party, ":seen_faction", ":party_no_seen"),
+        (neq, ":seer_faction", ":seen_faction"),
+        (store_relation, ":relation", ":seer_faction", ":seen_faction"),
+        (lt, ":relation", 0),
 
         #Only apply this when the seen party is a merchant caravan or villagers
         (party_get_num_companion_stacks, ":num_stacks", ":party_no_seer"),
@@ -8797,18 +8817,30 @@ scripts_hardcoded = [
                 (call_script, "script_update_party_icon", ":party_no"), #update icon
             (try_end),
             # AI
+            #slot_party_on_water is never 1 from here on (reset above)
             (try_begin), #lords
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
                 (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
                 (party_get_skill_level, ":speed_multiplier_additio", ":party_no", skl_pathfinding), #skills is important now
                 (val_mul, ":speed_multiplier_additio", 2),
                 (val_add, ":speed_multiplier", ":speed_multiplier_additio"),
+                ##if a slow lords follow a fast marshall he may get lost, this helps
+                (get_party_ai_behavior, ":behavior", ":party_no"),
+                (try_begin),
+                    (this_or_next|eq, ":behavior", ai_bhvr_driven_by_party),
+                    (eq, ":behavior", ai_bhvr_escort_party), ##if party follows party it will get a speed bonus,needs testing
+                    (val_add, ":speed_multiplier", 20),
+                (try_end),
+                (try_begin),
+                    (party_stack_get_troop_id, ":commander", ":party_no", 0),
+                    (this_or_next|troop_slot_ge, ":commander", slot_troop_legion, 1),
+                    (troop_slot_ge, ":commander", slot_troop_aux, 1),
+                    (val_add, ":speed_multiplier", 10),
+                (try_end),
             (else_try),
                 (party_get_template_id, ":party_template", ":party_no"), #get variables
                 (eq, ":party_template", "pt_kingdom_caravan_party"),
                 (val_sub, ":speed_multiplier", 5),
             (else_try),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
                 (eq, ":party_template", "pt_messenger_party"),
                 (val_add, ":speed_multiplier", 40),
             (else_try), #to make this quest easier
@@ -8826,32 +8858,7 @@ scripts_hardcoded = [
                     (assign, ":speed_multiplier", 50),
                 (try_end),
             (else_try),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
                 (eq, ":party_template", "pt_routed_warriors"), #smal bonus for
-                (val_add, ":speed_multiplier", 10),
-            (try_end),
-            ##if a slow lords follow a fast marshall he may get lost, this helps
-            (try_begin),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
-                (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
-                (get_party_ai_behavior, ":behavior", ":party_no"),
-                (this_or_next|eq, ":behavior", ai_bhvr_driven_by_party),
-                (eq, ":behavior", ai_bhvr_driven_by_party),
-                (val_add, ":speed_multiplier", 20),
-            (try_end),
-            (try_begin),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
-                (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
-                (get_party_ai_behavior, ":behavior", ":party_no"),
-                (eq, ":behavior", ai_bhvr_escort_party), ##if party follows party it will get a speed bonus,needs testing
-                (val_add, ":speed_multiplier", 20),
-            (try_end),
-            (try_begin),
-                (neg|party_slot_eq, ":party_no", slot_party_on_water, 1), ##not on water
-                (party_slot_eq, ":party_no", slot_party_type, spt_kingdom_hero_party),
-                (party_stack_get_troop_id, ":commander", ":party_no", 0),
-                (this_or_next|troop_slot_ge, ":commander", slot_troop_legion, 1),
-                (troop_slot_ge, ":commander", slot_troop_aux, 1),
                 (val_add, ":speed_multiplier", 10),
             (try_end),
         (try_end),
