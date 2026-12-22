@@ -83,18 +83,18 @@ gaetulian_archer,Ameznay,Imeznayen,Libyco-Berber (Western / Proto-Zenati),Gaetul
 gaetulian_noble_spearman,Amenagh Ameqqran,Imenaghen Imeqqranen,Libyco-Berber (Western / Proto-Zenati),Gaetulian Noble Spearman
 gaetulian_noble_cav,Amanay Ameqqran,Imanayan Imeqqranen,Libyco-Berber (Western / Proto-Zenati),Gaetulian Noble Cavalry
 gaetulian_skirmisher_cav,Amanay Awedday,Imanayan Iweddayen,Libyco-Berber (Western / Proto-Zenati),Gaetulian Mounted Skirmisher
-meroe_archers,Neteke,Netekeli,Meroitic / Nubian,Nobleman
-meroe_infantry,Adke-tkk,Adkeli-tkkli,Meroitic / Nubian,Great Warrior
-meroe_guard,Adke Qore-li,Adkeli Qore-li,Meroitic / Nubian,Warrior of the King
-meroe_axemen,Kukur,Kukurli,Meroitic / Nubian,Priest-Chief
+meroe_archers,Abr Medewiteli,Abr Medewiteleb,Meroitic (reconstructed),Man of Meroe
+meroe_infantry,Abr Lakh,Abr Lakhleb,Meroitic (reconstructed),Great Man
+meroe_guard,Abr Qorise,Abr Qoriseleb,Meroitic (reconstructed),Man of the Ruler
+meroe_axemen,Abr Apedemakse,Abr Apedemakseleb,Meroitic (reconstructed),Man of Apedemak
 egyptian_archers,Reftksote,Reftksotew,Coptic / Late Egyptian,The Archer
 egyptian_infantry_heavy,Refbouts,Refboutew,Coptic / Late Egyptian,The Club-bearer
 egyptian_infantry_light,Refqenqen,Refqenqenew,Coptic / Late Egyptian,The Crusher
 egyptian_officer,Tzoeisu,Tzoeisu-w,Coptic / Late Egyptian,The Commander
-arab_noble_archers,Shomer Hajar,Shomrim Hajar,Semitic (Hebrew / Arabic),Guard of Hajar
-arab_spearmen,Muqrab,Muqrabeen,Semitic (Sabaean / Arabic),Dedicated Warrior
-desert_bandit,Faris,Farasin,Semitic (Arabic),Horseman
-arab_noble_cav,Abbir Faris,Abbirim Farisin,Semitic (Hebrew / Arabic),Mighty Horseman
+arab_noble_archers,Natar Hegra,Natarin Hegra,Aramaic,Guard of Hegra
+arab_spearmen,Ramih,Ramihin,Old Arabic (reconstructed),Lancer
+desert_bandit,Faris,Farisin,Old Arabic (Safaitic),Horseman
+arab_noble_cav,Hadiy,Hadiyin,Old Arabic (Safaitic),Commander / Leader
 palmyra_infantry,Palmyraius Pedes,Palmyraii Pedites,Latin,Palmyrene Foot-soldier
 palmyra_cataphract,Palmyraius Cataphractus,Palmyraii Cataphracti,Latin,Palmyrene Cataphract
 bosporan_standard_bearer,Bosporanos Semeiophoros,Bosporanoi Semeiophoroi,Greek,Bosporan Standard-bearer
@@ -739,7 +739,7 @@ persian_priest,Mobad,Mobad,Pahlavi (Middle Persian),Mage / Zoroastrian Priest
 arabian_priest,Afkal,Afkal,Sabaean / Arabic,Mage / Priest
 berber_priest,Amussnaw,Imussnawen,Libyco-Berber,The KnowerWise One
 garamantian_priest,W'b n Jmn,W'bw n Jmn,Late Egyptian,Pure One (Priest) of Ammon
-nubian_priest,Pelmos Apedemakli,Pelmosli Apedemakli,Meroitic,Priest of Apedemak
+nubian_priest,Ant Apedemakse,Ant Apedemakseleb,Meroitic,Priest of Apedemak
 south_semitic_priest,Rashaw,Rashaw,Sabaic,Priest (of Almaqah)
 follower_woman,Focaria,Focariae,Latin,Camp Follower
 african_follower_woman,Nubiana Focaria,Nubianae Focariae,Latin,Nubian Camp Follower
@@ -784,38 +784,38 @@ dacian_soldier_wife,Dacica Coniunx,Dacicae Coniuges,Latin,Dacian Soldier Wife
 thracian_soldier_wife,Thracica Coniunx,Thracicae Coniuges,Latin,Thracian Soldier Wife
 armenian_soldier_wife,Caucasica Coniunx,Caucasicae Coniuges,Latin,Caucasian Soldier Wife
 south_semitic_skirmisher,Saydan,Sayd,Ancient South Arabian,Hunter / Skirmisher
-south_semitic_slinger,Ragal Maqtatel,Ragalim Maqtatelin,South Semitic (Ge'ez/ASA),Foot Fighter / Slinger
-south_semitic_medium_bowman,Haziy,Hazyan,Ancient South Arabian,Bowman / Archer
-south_semitic_levy_axeman,Aggaar,Aggaaraan,South Semitic (Ge'ez),Levy Foot Soldier
-south_semitic_heavy_spearman,Ahmas Haff,Ahmasim Haffin,Ancient South Arabian,Brave Guard / Heavy Spearman
-south_semitic_camel_archer,Rakib Bakrt Haziy,Rakabat Bakrt Hazyan,Ancient South Arabian,Camel Bow Rider
-south_semitic_skirmisher_cavalry,Mastasan Dallal,Masa'an Dallalin,South Semitic (Ge'ez/ASA),Scout Rider / Skirmisher Cavalry
-south_semitic_noble_cavalry,Rakib Qayl,Rakabat Qaylam,Ancient South Arabian,Noble Cavalry / Prince's Rider
+south_semitic_slinger,Qalla',Qalla'at,Semitic (reconstructed),Slinger
+south_semitic_medium_bowman,Nadif,Nadaf,Ancient South Arabian (Sabaic),Archer
+south_semitic_levy_axeman,Ragil,Argul,Ancient South Arabian (Sabaic),Foot Soldier
+south_semitic_heavy_spearman,Asad Khamis,Asad Khamis,Ancient South Arabian (Sabaic),Warrior of the Army
+south_semitic_camel_archer,Rakib Nadif,Rakbat Nadaf,Ancient South Arabian (Sabaic),Camel-riding Archer
+south_semitic_skirmisher_cavalry,Faras,Afras,Ancient South Arabian (Sabaic),Horseman
+south_semitic_noble_cavalry,Faras Qayl,Afras Aqwal,Ancient South Arabian (Sabaic),Horseman of the Qayl (Prince)
 south_semitic_standard_bearer,Hamil Alam,Hamalat Alam,Ancient South Arabian,Standard-bearer
 south_semitic_hornman,Nafahi Qarn,Nafahyan Qarn,South Semitic (Ge'ez),Horn-blower / Musician
-arab_archer,Rami Qaws,Ramat Qaws,Old North Arabian (Safaitic),Bow Shooter / Archer
-arab_slinger,Qadhif Hajar,Qadhifin Hajar,Old North Arabian,Stone Thrower / Slinger
-arab_bedouin_spearman,Ragal Bakri,Ragalim Bakrin,Ancient South Arabian,Nomad Foot Soldier
-arab_levy_spearman,Ragal,Ragalim,Ancient South Arabian,Commoner Infantry
-arab_peltast,Mastaqatel,Mastaqatelan,South Semitic (Ge'ez),Light Fighter / Skirmisher
-arab_heavy_infantry,Ahmas Sharah,Ahmasim Sharahin,Ancient South Arabian,Armored Warrior / Heavy Infantry
-arab_camel_rider,Rakib Bakr,Rakabat Bakr,Ancient South Arabian,Camel Rider
-arab_skirmisher_cavalry,Rakib Dallal,Rakabat Dallalin,Ancient South Arabian,Scout Horseman / Skirmisher Cavalry
+arab_archer,Rammay,Ramma'in,Old Arabic (Safaitic),Archer
+arab_slinger,Qalla',Qalla'in,Aramaic,Slinger
+arab_bedouin_spearman,Ragil A'rab,Ragl A'rab,Old Arabic (Safaitic),Nomad Foot Soldier
+arab_levy_spearman,Ragil,Ragl,Old Arabic (Safaitic),Foot Soldier
+arab_peltast,Qatil,Qatilin,Old Arabic (Safaitic),Warrior
+arab_heavy_infantry,Bar Mashrita,Bnay Mashrita,Aramaic (Nabataean),Man of the Camp
+arab_camel_rider,Rakib Gamal,Rakibin Gamal,Old Arabic (reconstructed),Camel Rider
+arab_skirmisher_cavalry,Parrash,Parrashin,Aramaic (Nabataean),Horseman
 arab_standard_bearer,Hamil Liwa,Hamalat Liwa,Old North Arabian / Arabic,Standard-bearer
 arab_hornman,Nafikh Qarn,Nufakh Qarn,Old North Arabian / Arabic,Horn-blower / Musician
-nubian_archer,Pedjety,Pedjetyu,Kushite / Middle-Late Egyptian,Bowman / Archer
-nubian_skirmisher,Mega,Megau,Egyptian (Nubian Frontier tradition),Skirmisher / Young Warrior
+nubian_archer,Fai-pite,Fai-pite,Demotic / Coptic (reconstructed),Bow-bearer
+nubian_skirmisher,Kalashire,Kalashire,Demotic / Coptic,Warrior (Kalasiris)
 nubian_spearman,Fai-mereh,Fai-mereh,Late Egyptian-Coptic (Demotic-derived),Spear-bearer
 nubian_maceman,Fai-shbot,Fai-shbot,Late Egyptian-Coptic (Demotic-derived),Staff-bearer / Club-bearer
 nubian_swordman,Matoi,Matoi,Demotic / Coptic (Medjay-associated),Soldier
-nubian_royal_guard,Shemsu-nesut,Shemsu-nesut,Egyptian (Kushite Pharaonic tradition),King's Retainer / Royal Bodyguard
+nubian_royal_guard,Matoi-em-Perro,Matoi-em-Perro,Demotic / Coptic (reconstructed),Soldier of the King
 nubian_hornman,Djed-em-sheneb,Djedew-em-sheneb,Egyptian / Demotic (Kushite-Nubian frontier),Trumpeter / Horn-blower
 nubian_standard_bearer,Tjay-seryt,Tjau-seryt,Egyptian (Kushite Pharaonic tradition),Standard-bearer
-blemmey_skirmisher_cavalry,Prodromos,Prodromoi,Koine Greek (Eastern Desert Frontier),Mounted Skirmisher / Advance Scout
-blemmey_spearman,Lonchophoros,Lonchophoroi,Koine Greek (Eastern Desert Frontier),Light Spearman / Spear-bearer
-blemmey_clubman,Korynetes,Korynetai,Koine Greek (Eastern Desert Frontier),Club-man / Mace-fighter
+blemmey_skirmisher_cavalry,Kamiyay,Kamiyay,Beja,Camel Owner
+blemmey_spearman,Finakna,Finakna,Beja (reconstructed),Spear Owner
+blemmey_clubman,Kolaykna,Kolaykna,Beja (reconstructed),Owner of the Bent Stick
 eastern_arab_bowman,Qashshatha,Qashshathe,Aramaic (Gulf / Mesopotamian),Archer / Composite Bowman
-eastern_arab_spearman,Ragal,Ragal,Ancient North Arabian (Safaitic),Foot Soldier
+eastern_arab_spearman,Ragil,Ragl,Old Arabic (Safaitic),Foot Soldier
 eastern_arab_rider,Parrasha,Parrashe,Aramaic (Imperial / Gulf),Horseman / Light Cavalryman
 eastern_arab_noble_cav,Azat,Azatan,Parthian (Characene / Gulf Elite Sphere),Noble Cavalryman / Freeman Warrior
 main_mercenary,Nahl,Anhal,Ancient South Arabian (Sabaic),Mercenary Troop / Hired Guard
