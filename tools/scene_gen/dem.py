@@ -47,6 +47,27 @@ def fill_nodata(v, sentinel=-9999.0):
     return v[tuple(idx)]
 
 
+def lower_mountains(z, max_height, base=0.0):
+    """Lower a map whose highest point is more than max_height above base, without plateaus.
+
+    From a fifth of max_height upwards all heights are scaled by one factor, so that the summit ends
+    up at max_height: a mountain gets lower and gentler but keeps its shape, ridges and peak.  Below,
+    the factor eases in from 1 at the base, so shores and river banks stay.  (Cutting off or squashing
+    the top, or starting higher up the slope, leaves a gentle top on steep flanks: a plateau.)
+    Returns (z, factor), factor 1 = unchanged.
+    """
+    z = np.asarray(z, np.float64)
+    top = float(z.max()) - base
+    if max_height <= 0 or top <= max_height:
+        return z, 1.0
+    knee = half = 0.1 * max_height                           # transition from 0 to 0.2 max_height
+    factor = max((max_height - knee) / (top - knee), 0.0)
+    h = z - base
+    t = np.clip(h - (knee - half), 0.0, 2.0 * half)
+    over = t * t / (4.0 * half) + np.maximum(h - (knee + half), 0.0)   # smooth version of h - knee
+    return z - (1.0 - factor) * over, factor
+
+
 def _corners(z):
     """The four corner heights of every terrain quad, each (nx-1, ny-1)."""
     return z[:-1, :-1], z[1:, :-1], z[:-1, 1:], z[1:, 1:]

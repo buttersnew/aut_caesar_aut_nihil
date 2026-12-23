@@ -135,6 +135,10 @@ def parse_args(argv=None):
     ap.add_argument("--dem-scale", type=float, default=1.0, help="metres per height unit")
     ap.add_argument("--dem-offset", type=float, default=0.0, help="metres added to every height")
     ap.add_argument("--water-level", type=float, help="water surface in DEM metres (instead of a mask)")
+    ap.add_argument("--max-height", type=float, default=80.0,
+                    help="highest point in metres above the water, or above the lowest ground of a "
+                         "dry map; higher maps are lowered smoothly, keeping the shape of the peaks "
+                         "(default 80; 0 = no limit)")
     ap.add_argument("--max-slope", type=float, default=38.0, help="slope cap in degrees")
     ap.add_argument("--blur", type=float, default=0.7, help="Gaussian blur before the slope cap, cells")
     ap.add_argument("--keep-relief", action="store_true",
@@ -349,6 +353,15 @@ def build_terrain(ap, a):
         wmask = z0 <= 0.0
     else:
         wmask = np.zeros((nx, ny), bool)
+
+    # height 0 of the finished scene: the lowest shore (see water.carve), or the lowest ground
+    shore = binary_dilation(wmask) & ~wmask
+    base = float(z0[shore].min()) if shore.any() else float(z0.min())
+    top = float(z0.max()) - base
+    z0, factor = dem.lower_mountains(z0, a.max_height, base)
+    if factor < 1.0:
+        print(f"heights: highest point lowered from {top:.0f} m to {a.max_height:g} m "
+              f"(upper slopes x{factor:.2f})")
 
     z, sinfo = dem.smooth_slopes(z0, a.detail, a.max_slope, a.blur, adaptive=not a.keep_relief)
     print(f"slopes: blur {sinfo['blur_sigma']} cells, max before cap "

@@ -115,7 +115,7 @@ and a 5 m scene up to 1250 m (capped at 1023 m by the terrain code).  `--detail`
 | Group | Options |
 |-------|---------|
 | Scene | `--name`, `--demo <kind>`, `--size`, `--size-y`, `--detail`, `--outer` (outer terrain), `--entry N X Y` (entry points; without them `sf_auto_entry_points` is used; the quick battle needs 0-31, otherwise both armies start on top of each other), `--flags` (scene flags in the printed tuple), `--seed` |
-| Heights | `--height`, `--dem-scale`, `--dem-offset`, `--max-slope` (38°), `--blur` (0.7 cells before the slope cap), `--keep-relief` (no extra blur round steep places: ridges of a clean 1 m scan stay), `--post-blur` (0.5 cells after carving the water) |
+| Heights | `--height`, `--dem-scale`, `--dem-offset`, `--max-height` (80 m above the water or the lowest ground; higher maps are lowered smoothly, 0 = no limit), `--max-slope` (38°), `--blur` (0.7 cells before the slope cap), `--keep-relief` (no extra blur round steep places: ridges of a clean 1 m scan stay), `--post-blur` (0.5 cells after carving the water) |
 | Water | `--water-mask` or `--water-level`, `--max-depth` (2.5 m), `--level-river R` (flatten a sloping real river, fading out over R metres), `--no-fords` |
 | Ground | `--colors`, `--colors-tint-only` (satellite images), `--palette`, `--classify auto\|nearest\|palette`, `--biome` (`snow` = old name of `mediterranean`), `--forest-region`, `--blend`, `--paint-noise`, `--paint-scale`, `--paint-octaves`, `--natural`, `--paint-rock` |
 | Tint | `--tint-strength`, `--no-tint`, `--tint-neutral` (see `gen_tint_test`) |
@@ -125,7 +125,10 @@ and a 5 m scene up to 1250 m (capped at 1023 m by the terrain code).  `--detail`
 
 ## What the generator does
 
-1. **Resample** the heightmap to the vertex grid (area average when shrinking).
+1. **Resample** the heightmap to the vertex grid (area average when shrinking).  A map with more
+   than `--max-height` (80 m) of relief is lowered: everything above the first 16 m is scaled by one
+   factor, eased in from the shore, so a mountain keeps its shape and gets no flat top.  For
+   comparison, the hand-made mountain battle scenes are 40 to 77 m high.
 2. **Smooth** pixel noise with a light Gaussian blur, blur further only where the map is still
    too steep (`--keep-relief` turns just that second blur off), then cap every triangle face at
    `--max-slope` (default 38°).  Both triangles of both diagonals are checked, because the engine

@@ -92,6 +92,21 @@ class FloraZones(unittest.TestCase):
         self.assertTrue(stands(np.pi / 2, slope=-0.1))  # 1 m lower, the trunk reaches 2 m down
         self.assertFalse(stands(np.pi / 2, slope=-0.5))
 
+    def test_mountains_get_lower_without_plateaus(self):
+        import dem
+        x, y = np.meshgrid(np.arange(200) * 4.0, np.arange(200) * 4.0, indexing="ij")
+        z = 150.0 * np.exp(-((x - 400) ** 2 + (y - 400) ** 2) / (2 * 130.0 ** 2)) \
+            + 95.0 * np.exp(-((x - 100) ** 2 + (y - 650) ** 2) / (2 * 60.0 ** 2)) + 0.01 * x
+        low, factor = dem.lower_mountains(z, 80.0)
+        self.assertAlmostEqual(float(low.max()), 80.0, places=6)
+        self.assertEqual(np.unravel_index(low.argmax(), low.shape), np.unravel_index(z.argmax(), z.shape))
+        self.assertLess(float((z - low)[z <= 1.0].max()), 0.05)      # shores untouched
+        order = np.argsort(z.ravel())
+        steps, before = np.diff(low.ravel()[order]), np.diff(z.ravel()[order])
+        self.assertTrue((steps >= factor * before - 1e-9).all())      # never flatter than the factor
+        self.assertGreater(factor, 0.45)
+        self.assertEqual(dem.lower_mountains(z * 0.3, 80.0)[1], 1.0)  # low maps stay as they are
+
 
 if __name__ == "__main__":
     unittest.main()

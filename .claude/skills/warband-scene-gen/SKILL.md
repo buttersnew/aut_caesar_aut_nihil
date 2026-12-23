@@ -115,6 +115,8 @@ script errors, frame rate on the large scenes.
   flags in `flora_kinds.txt` for this: they change the engine's plants in existing scenes.  Only
   meshes under 2,000 vertices.  Farmed land near settlements is a later option, not included.
 
+- **Height limit** (`--max-height`, default 80 m): `dem.lower_mountains` scales the whole mountain by one
+  factor.  Squashing only the upper part left a gentle top on steep flanks, which looks like a plateau.
 - **Entry points.** `--entry N X Y` (repeatable) writes entry point N at X, Y metres, looking north, and
   drops `sf_auto_entry_points` from the tuple.  The quick battle (and `tests/check.py engine shot`)
   needs points 0-31; with missing points both armies started on top of each other.  Without
