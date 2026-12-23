@@ -107,6 +107,16 @@ class FloraZones(unittest.TestCase):
         self.assertGreater(factor, 0.45)
         self.assertEqual(dem.lower_mountains(z * 0.3, 80.0)[1], 1.0)  # low maps stay as they are
 
+    def test_grass_limit(self):
+        import flora
+        self.assertAlmostEqual(flora.grass_use(self.kinds, "plain", False, 900, 688)[0], 1.0, places=2)
+        self.assertGreater(flora.grass_use(self.kinds, "plain", False, 840, 840)[0], 1.0)
+        self.assertLess(flora.grass_use(self.kinds, "mediterranean", False, 900, 900)[0], 0.95)
+        self.assertEqual(flora.grass_use(self.kinds, "desert", False, 1000, 1000)[0], 0.0)
+        for biome in ("plain", "steppe", "mediterranean"):
+            for forest in (False, True):
+                self.assertLess(flora.grass_use(self.kinds, biome, forest, 620, 620)[0], 0.7)
+
 
 if __name__ == "__main__":
     unittest.main()

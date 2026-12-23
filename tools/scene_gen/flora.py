@@ -33,6 +33,27 @@ RATES = {
 SPACING = {"tree": 3.5, "bush": 1.8, "rock": 2.5}
 
 
+# The engine places at most this many grass tufts (WSE2: iMaxNumGrassInstances in each player's
+# rgl_config.ini, default 262144), row by row from the south, and leaves the rest of the map bare.
+# Tufts per hectare and unit of density, measured in game: a 900 m wide plain scene (density 5510)
+# ran out 688 m from the south edge.
+GRASS_LIMIT = 262144
+GRASS_RATE = GRASS_LIMIT / (5510 * 900.0 * 688.0 / 10000.0)
+GRASS_BITS = {"plain": (0x4, 0x400), "steppe": (0x8, 0x800), "mediterranean": (0x10, 0x1000),
+              "desert": (0x20, 0x2000)}
+
+
+def grass_use(kinds, biome, forest_region, size_x, size_y):
+    """(share of the engine's grass limit a scene needs, longest side of a square that fits)."""
+    bit = GRASS_BITS[biome][1 if forest_region else 0]
+    density = sum(k["density"] for k in kinds if k["category"] == "grass" and k["terrain"] & bit)
+    if not density:
+        return 0.0, math.inf
+    per_ha = GRASS_RATE * density
+    return (per_ha * size_x * size_y / 10000.0 / GRASS_LIMIT,
+            100.0 * math.sqrt(GRASS_LIMIT / per_ha))
+
+
 def read_kinds(path):
     """Parse flora_kinds.txt into dicts: name, flags, density, terrain, category, variants."""
     kinds, cur = [], None

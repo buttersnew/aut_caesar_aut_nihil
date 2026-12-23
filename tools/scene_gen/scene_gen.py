@@ -116,6 +116,11 @@ def ground_shares(weights, base=None):
                      for i, n in enumerate(ground.SPECS) if float(weights[i].mean()) >= 0.005)
 
 
+# The 79 hand-made battle_* scenes are 372 to 620 m wide (median 580), their armies start about 510 m
+# apart.  Much larger scenes also run into the engine's grass limit (flora.grass_use).
+BATTLE_SIZE = 620.0
+
+
 # ---- command line --------------------------------------------------------------------------------
 
 def parse_args(argv=None):
@@ -129,7 +134,9 @@ def parse_args(argv=None):
     ap.add_argument("--colors", help="painted colour map (PNG or GeoTIFF)")
     ap.add_argument("--water-mask", help="greyscale water mask (white = water)")
     ap.add_argument("--forest-mask", help="greyscale forest mask (white = trees)")
-    ap.add_argument("--size", type=float, help="scene width in metres (height follows the image)")
+    ap.add_argument("--size", type=float,
+                    help="scene width in metres (height follows the image; default 620, the size of "
+                         "the hand-made battle scenes; plain --demo scenes keep their own)")
     ap.add_argument("--size-y", type=float, help="scene height in metres")
     ap.add_argument("--detail", type=float, default=2.0, help="terrain face size: 2, 3, 4 or 5 m")
     ap.add_argument("--dem-scale", type=float, default=1.0, help="metres per height unit")
@@ -261,7 +268,11 @@ def apply_demo(a):
         a.colors = a.forest_mask = None
         a.natural = True
     a.water_level = params.get("water_level")
-    a.size, a.size_y = params["size_x"], params["size_y"]
+    if a.flora_zone or a.size:
+        a.size = a.size or BATTLE_SIZE              # the same landscape, squeezed to that size
+        a.size_y = a.size * params["size_y"] / params["size_x"]
+    else:
+        a.size, a.size_y = params["size_x"], params["size_y"]
     a.detail = params["detail"]
     a.dem_scale, a.dem_offset = params["dem_scale"], params["dem_offset"]
     if not a.biome and not a.flora_zone:
@@ -317,7 +328,7 @@ def check_args(ap, a, module):
     if a.water_mask and a.water_level is not None:
         ap.error("use either --water-mask or --water-level, not both")
     if a.size is None:
-        ap.error("--size is required")
+        a.size = BATTLE_SIZE
     if not 0 <= a.vegetation <= 127:
         ap.error("--vegetation must be 0..127")
     return name
@@ -517,6 +528,13 @@ def place_flora(a, module, t, g):
     nx, ny = t["nx"], t["ny"]
     kinds = flora.read_kinds(kinds_path)
     kind_by_index = {i: k for i, k in enumerate(kinds)}
+    if not a.disable_grass:
+        use, longest = flora.grass_use(kinds, a.biome, a.forest_region, t["size_x"], t["size_y"])
+        g["grass"] = f"grass     {100 * use:.0f}% of the engine's limit"
+        if use > 0.95:
+            g["grass"] += (f": the north of the map stays bare; at most about {0.97 * longest:.0f} m "
+                           f"x {0.97 * longest:.0f} m in this biome")
+            print("warning: " + g["grass"])
     forest = g["forest_grid"]
     if forest is None and a.forest_amount > 0:
         rng = np.random.default_rng(a.seed + 1000)
@@ -640,6 +658,8 @@ def main(argv=None):
                                      f"{' (no engine bushes or trees)' if a.vegetation == 0 else ''}"
                                      f"{', engine grass off' if a.disable_grass else ', engine grass'}"},
                          z, a.detail, stats["slope"], t["depth"], t["walk"], comp, g["stats"], fstats)
+    if g.get("grass"):
+        text += "\n" + g["grass"]
     if g.get("flora_zone"):
         text += "\n" + "\n".join(g["flora_zone"])
     with open(os.path.join(out, "report.txt"), "w", encoding="utf-8") as fh:

@@ -13,8 +13,8 @@ vector builder of `tools/aimesh/` (see the `warband-aimesh` skill).
 | Task | Command (from the repository root) |
 |------|-------------------------------------|
 | A test scene | `python tools/scene_gen/scene_gen.py --demo battle --no-install --out <tmp folder> --force` (kinds: `battle landscape steppe wadi med lake forest island marsh coast tint`) |
-| Inputs of a real place | `python tools/scene_gen/realdata.py --lat <lat> --lon <lon> --size 1020 --res 1 --out tools/scene_gen/out/gen_<name>/source` (inside Austria: 1 m laser scan + 0.3 m aerial photo, modern features painted over) |
-| Scene from those inputs | `python tools/scene_gen/scene_gen.py --name gen_<name> --height <s>/height.png --colors <s>/color.png --water-mask <s>/water.png --forest-mask <s>/forest.png --size 1020 --detail 5 --dem-scale 0.01 --outer outer_terrain_forest --natural --keep-relief --blur 0.5 --post-blur 0.5 --trees-per-forest-ha 45 --bush-density 0.15 --force` |
+| Inputs of a real place | `python tools/scene_gen/realdata.py --lat <lat> --lon <lon> --size 620 --res 1 --out tools/scene_gen/out/gen_<name>/source` (inside Austria: 1 m laser scan + 0.3 m aerial photo, modern features painted over) |
+| Scene from those inputs | `python tools/scene_gen/scene_gen.py --name gen_<name> --height <s>/height.png --colors <s>/color.png --water-mask <s>/water.png --forest-mask <s>/forest.png --size 620 --detail 5 --dem-scale 0.01 --outer outer_terrain_forest --natural --keep-relief --blur 0.5 --post-blur 0.5 --trees-per-forest-ha 45 --bush-density 0.15 --force` |
 | Try without touching the module | add `--no-install --out <tmp folder>` (the `.sco` goes next to the previews) |
 
 Without `--module` the export folder of the current branch is used (`module_system/compile_config.ini`).
@@ -115,6 +115,9 @@ script errors, frame rate on the large scenes.
   flags in `flora_kinds.txt` for this: they change the engine's plants in existing scenes.  Only
   meshes under 2,000 vertices.  Farmed land near settlements is a later option, not included.
 
+- **Scene size: 620 m** (default), like the hand-made battle scenes (372-620 m, median 580).  Bigger plain
+  and steppe scenes hit the engine's grass limit and have a bare strip in the north; the generator warns
+  (`flora.grass_use`, see "Scene size" in the README).
 - **Height limit** (`--max-height`, default 80 m): `dem.lower_mountains` scales the whole mountain by one
   factor.  Squashing only the upper part left a gentle top on steep flanks, which looks like a plateau.
 - **Entry points.** `--entry N X Y` (repeatable) writes entry point N at X, Y metres, looking north, and

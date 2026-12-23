@@ -344,7 +344,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--lat", type=float, required=True, help="centre latitude (WGS84)")
     ap.add_argument("--lon", type=float, required=True, help="centre longitude (WGS84)")
-    ap.add_argument("--size", type=float, default=1000.0, help="square size in metres (max 1023)")
+    ap.add_argument("--size", type=float, default=620.0,
+                    help="square size in metres (default 620, like the hand-made battle scenes; max 1023)")
     ap.add_argument("--res", type=float, default=2.0,
                     help="pixel size of the written images, metres (1 for 5 m faces with the "
                          "1 m laser scan)")

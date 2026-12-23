@@ -60,16 +60,16 @@ aerial photo, roads, tracks and buildings from OSM are painted over with the col
 around them (`--keep-modern` keeps them):
 
 ```powershell
-python tools/scene_gen/realdata.py --lat 48.627 --lon 15.645 --size 1020 --res 1 `
+python tools/scene_gen/realdata.py --lat 48.627 --lon 15.645 --size 620 --res 1 `
     --out tools/scene_gen/out/gen_kamptal/source
 $s = "tools/scene_gen/out/gen_kamptal/source"
 python tools/scene_gen/scene_gen.py --name gen_kamptal --height "$s/height.png" `
     --colors "$s/color.png" --water-mask "$s/water.png" --forest-mask "$s/forest.png" `
-    --size 1020 --detail 5 --dem-scale 0.01 --outer outer_terrain_forest --natural `
+    --size 620 --detail 5 --dem-scale 0.01 --outer outer_terrain_forest --natural `
     --keep-relief --blur 0.5 --post-blur 0.5 --trees-per-forest-ha 45 --bush-density 0.15 --force
 ```
 
-1 m pixels need 5 m faces (`--detail 5`, the largest scene size: 1020 m is 205 x 205 vertices).
+The largest possible scene is 1020 m with 5 m faces, but see "Scene size" below.
 `--natural` paints the forest floor and bare soil on slopes from the masks and the terrain shape
 instead of the photo's colours and uses the photo only for the tint's detail; `--keep-relief`
 leaves the ridges of a laser scan alone instead of blurring steep places further.
@@ -170,6 +170,17 @@ and a 5 m scene up to 1250 m (capped at 1023 m by the terrain code).  `--detail`
    still used by the town scenes.  The mesh is the minimal one that keeps soldiers out of deep water.
 7. **Write** the `.sco`, previews (`map`, `height`, `slope`, `water`, `ai`, `flora`, `tint`), the
    report and the module tuple.
+
+## Scene size
+
+Use about **620 m** (the default).  The 79 hand-made `battle_*` scenes are 372 to 620 m wide (median
+580 m), and their armies start about 510 m apart.
+
+Large scenes also lose their grass: the engine places at most 262,144 tufts (`iMaxNumGrassInstances`
+in each player's `rgl_config.ini`), row by row from the south, and the rest stays bare behind a
+straight edge.  A 900 m plain scene ended 688 m from the south.  The generator prints the use of the
+limit and warns.  Largest square: plain 790 m, plain forest 870 m, steppe 890 m, Mediterranean over
+1020 m; deserts have no engine grass.
 
 ## Vegetation zones
 
