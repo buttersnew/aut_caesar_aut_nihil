@@ -5755,25 +5755,6 @@ adjust_equipment = (1, 0, 0, [], [
 ])
 
 dplmc_battle_mode_triggers_no_deathcam = [
-# torches for night battles?
-# (ti_on_agent_spawn, 0.5, 0, [
-#   (is_currently_night),
-# ],[
-#   (store_random_in_range, ":rand", 0, 10),
-#   (ge, ":rand", 8),
-#   (store_trigger_param_1, ":agent_no"),
-#   (agent_is_active, ":agent_no"),
-#   (agent_is_alive, ":agent_no"),
-#   (agent_is_human, ":agent_no"),
-#   (agent_get_wielded_item, ":old_item" , ":agent_no", 1),
-#   (try_begin),
-#     (gt, ":old_item" , 0),
-#     (agent_unequip_item, ":agent_no", ":old_item"),
-#   (end_try),
-#   (agent_equip_item, ":agent_no", "itm_torch"),
-#   (agent_set_wielded_item, ":agent_no", "itm_torch"),
-# ]),
-
 voice_order_sounds,
 #VC-1729 call horse begins
 (0, 0, ti_once, [], [
@@ -6260,6 +6241,16 @@ realistic_wounding,
 dplmc_horse_speed,
 ]
 dplmc_battle_mode_triggers = dplmc_death_came_triggers + dplmc_battle_mode_triggers_no_deathcam
+
+# Some soldiers of both sides carry torches at night. Must come after dplmc_battle_mode_triggers, which change the weapons on spawn.
+night_torch_triggers = [
+(ti_on_agent_spawn, 0, 0, [
+    (is_currently_night),
+], [
+    (store_trigger_param_1, ":agent_no"),
+    (call_script, "script_cf_agent_take_night_torch", ":agent_no"),
+]),
+]
 ##diplomacy end
 
 common_battle_mission_start = (
@@ -9084,7 +9075,7 @@ mission_templates = [
     # + common_division_data + division_order_processing + real_deployment
     # + formations_triggers + AI_triggers
     ##diplomacy begin
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     ##diplomacy end
     + auxiliary_player
     + morale_triggers
@@ -9219,7 +9210,7 @@ mission_templates = [
     + utility_triggers + battle_panel_triggers + extended_battle_menu
     + common_division_data + division_order_processing + real_deployment
     + formations_triggers + AI_triggers
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     + auxiliary_player
 ),
 
@@ -9390,7 +9381,7 @@ mission_templates = [
     + ai_horn
     + camera_controls
     + utility_triggers + battle_panel_triggers + extended_battle_menu + common_division_data + division_order_processing + real_deployment + formations_triggers + AI_triggers + morale_triggers
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     + auxiliary_player
 ),
 
@@ -9646,7 +9637,7 @@ mission_templates = [
     #+ AI_triggers
     + morale_triggers
     ##diplomacy begin
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     ##diplomacy end
     + auxiliary_player
     # + freelancer_fest_teams
@@ -9895,7 +9886,7 @@ mission_templates = [
     #+ AI_triggers
     + morale_triggers
     ##diplomacy begin
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     ##diplomacy end
     + auxiliary_player
     + camera_controls
@@ -9988,7 +9979,7 @@ mission_templates = [
     + morale_triggers
     + ai_horn
     + utility_triggers + battle_panel_triggers + extended_battle_menu + common_division_data + division_order_processing + real_deployment + formations_triggers + AI_triggers
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     + auxiliary_player
 ),
 
@@ -10124,7 +10115,7 @@ mission_templates = [
     + ai_horn
     + utility_triggers + battle_panel_triggers + extended_battle_menu + common_division_data + division_order_processing + real_deployment + formations_triggers + AI_triggers
     ##diplomacy begin
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     ##diplomacy end
     + auxiliary_player
     # + freelancer_fest_teams
@@ -10213,7 +10204,7 @@ mission_templates = [
     + theoris_decapitation
     + utility_triggers + battle_panel_triggers + extended_battle_menu + common_division_data + division_order_processing + real_deployment + formations_triggers
     ##diplomacy begin
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     ##diplomacy end
     + auxiliary_player
 ),
@@ -10304,7 +10295,7 @@ mission_templates = [
     + theoris_decapitation
     + utility_triggers + battle_panel_triggers + extended_battle_menu + common_division_data + division_order_processing + real_deployment + formations_triggers
     ##diplomacy begin
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     ##diplomacy end
     + auxiliary_player
 ),
@@ -10506,7 +10497,7 @@ mission_templates = [
     + camera_controls
     + theoris_decapitation
     + utility_triggers + battle_panel_triggers + extended_battle_menu + common_division_data + division_order_processing + real_deployment + formations_triggers
-    + dplmc_battle_mode_triggers
+    + dplmc_battle_mode_triggers + night_torch_triggers
     + auxiliary_player
 ),
 
@@ -11212,7 +11203,7 @@ mission_templates = [
         ]),
 
     ] + camera_controls + theoris_decapitation
-    + battle_panel_triggers + dplmc_battle_mode_triggers
+    + battle_panel_triggers + dplmc_battle_mode_triggers + night_torch_triggers
     + auxiliary_player
 ),
 

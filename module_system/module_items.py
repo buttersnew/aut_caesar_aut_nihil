@@ -6791,6 +6791,16 @@ items = [
 ["torch2", "Torch", [("torch_b", 0)], itp_type_shield|itp_merchandise, 0,
     10, weight(1)|abundance(90)|hit_points(60)|spd_rtng(0)|shield_width(1), 0,
     [(ti_on_init_item, [(set_position_delta, 22, 37.5, -5.7), (particle_system_add_new, "psys_torch_fire_2"), (particle_system_add_new, "psys_torch_smoke"), (set_position_delta, 28, 39, -6.9), (set_current_color, 150, 130, 70), (add_point_light, 10, 30),]),]],
+# torch for soldiers in night battles, given by script_cf_agent_take_night_torch; never sold, looted or picked up
+["torch_battle", "Torch", [("torch_item", 0)], itp_type_shield|itp_force_attach_left_hand|itp_no_pick_up_from_ground, 0,
+    10, weight(1.5)|hit_points(200)|body_armor(10)|spd_rtng(100)|shield_width(30), 0,
+    [(ti_on_init_item, [
+        (set_position_delta, 0, 60, 0),
+        (set_current_color, 450, 330, 150),
+        (add_point_light, 10, 30),
+        (particle_system_add_new, "psys_torch_fire"),
+        (particle_system_add_new, "psys_torch_smoke"),
+    ])]],
 
 # ["roman_cloak_1","Experimental cloak as glove", [("roman_cloak_L",0),("roman_cloak_inv", ixmesh_inventory)], itp_attach_armature|itp_unique|itp_type_hand_armor|itp_force_show_left_hand|itp_force_show_right_hand|itp_civilian,0,
 # get_gloves_price(2), weight(0.1)|abundance(20)|body_armor(1)|difficulty(0),imodbits_cloth,[], []],

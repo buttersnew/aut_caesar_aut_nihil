@@ -3053,6 +3053,8 @@ old_roman_shields_end    = "itm_roman_shield_1"
 roman_round_shields_begin  = "itm_roman_shield_1"
 roman_round_shields_end    = "itm_signum_bireme"
 
+night_torches_max_per_side = 12 # living torch bearers per side in night battles
+
 roman_signum_begin  = "itm_signum_bireme"
 roman_signum_end    = "itm_vexilum_legio_xiii"
 

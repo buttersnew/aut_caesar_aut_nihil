@@ -33399,6 +33399,7 @@ presentations = presentations_wse2 + [
             (neq, ":item", "itm_flute"),
             (neq, ":item", "itm_torch"),
             (neq, ":item", "itm_torch2"),
+            (neq, ":item", "itm_torch_battle"),
             (neq, ":item", "itm_ballista_mounted"),
             (neg|is_between, ":item", "itm_arena_armor_red", "itm_temple_gold"), #tournament items
 
@@ -34291,6 +34292,7 @@ presentations = presentations_wse2 + [
         (assign, ":slot", 0),
         (try_for_range_backwards, ":item", "itm_arena_shield_red", legendary_items_begin),
             (neg|is_between, ":item", "itm_arena_armor_red", "itm_tourney_helm_red"),
+            (neq, ":item", "itm_torch_battle"), #only for night battles
 
             (neq, ":item", "itm_roman_gladius_melee"),
             (neq, ":item", "itm_tutorial_sword_2"),
