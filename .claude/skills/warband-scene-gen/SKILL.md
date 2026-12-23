@@ -106,9 +106,26 @@ script errors, frame rate on the large scenes.
   water level passed in `info["water"]`; its edges are written with face counts and links
   (`ai_edges(links=True)`).
 
+- **Flora kind names are misleading (23.12.2026).** `aspen` is a rock, `tree_7` and `small_plant` are
+  skeletons, four `small_rock` meshes are spruces, `beech`/`tree_f`/`tree_15` have autumn leaves all year.
+  `flora_catalogue.py` draws them.  Tree groups reach up to 19 m below the ground, so heights are
+  measured from the mesh origin.
+- **Vegetation zones** (`--flora-zone`, `flora_zones.py`): natural plants per region and habitat,
+  12 zones covering the campaign map; see "Vegetation zones" in the README.  Do not change terrain
+  flags in `flora_kinds.txt` for this: they change the engine's plants in existing scenes.  Only
+  meshes under 2,000 vertices.  Farmed land near settlements is a later option, not included.
+
+- **Entry points.** `--entry N X Y` (repeatable) writes entry point N at X, Y metres, looking north, and
+  drops `sf_auto_entry_points` from the tuple.  The quick battle (and `tests/check.py engine shot`)
+  needs points 0-31; with missing points both armies started on top of each other.  Without
+  `--camera` the shot looks from the map corner (0, 0) under the terrain edge, where the buried part
+  of the trunks looks like floating trees: always pass a camera.
+  Open (issue #55): placing the points of both armies automatically on dry, flat, connected ground,
+  and testing whether `sf_auto_entry_points` is enough in campaign battles.
+
 ## Code layout
 `scene_gen.py` is the command line (`parse_args`, `apply_demo`, `check_args`) and the steps
-`build_terrain`, `build_ground`, `place_flora`, then writing, checks, previews and the report in `main`.
+`build_terrain`, `build_ground`, `place_flora` (`flora_scatter.place` with a zone), then writing, checks, previews and the report in `main`.
 `paths.py` is imported first by every module that needs `tools/aimesh`. To check a
 refactoring, generate all `--demo` scenes and `gen_kamptal` with `--no-install --out <tmp>` before and
 after and compare the `.sco`, PNG and report files byte for byte.

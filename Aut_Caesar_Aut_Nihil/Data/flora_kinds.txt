@@ -1,4 +1,4 @@
-98
+100
 grass 6442469688324 5
  grass_a  0
  grass_b  0
@@ -485,3 +485,9 @@ rock_floor 42952113212 10
  rock3  bo_rock3
  rock4  bo_rock4
  rock5  bo_rock5
+broadleaf_single 4194304 1
+ s_tree_j  bo_s_tree_j
+ 0 0
+broadleaf_dry 4194304 1
+ olive_tree  bo_olive_tree
+ 0 0

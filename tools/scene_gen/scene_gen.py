@@ -28,6 +28,9 @@ import paths
 import checks
 import dem
 import flora
+import flora_catalogue
+import flora_scatter
+import flora_zones
 import ground
 import navmesh
 import pngio
@@ -154,8 +157,7 @@ def parse_args(argv=None):
                          "nearest legend colour (photos, satellite images); palette = like auto, "
                          "but at least half the pixels must be legend colours")
     ap.add_argument("--biome", choices=["plain", "steppe", "mediterranean", "desert", "snow"],
-                    default="plain",
-                    help="region type; 'snow' is the old name of 'mediterranean' (ACAN uses the "
+                    help="region type (default: the one of --flora-zone, or plain); 'snow' is the old name of 'mediterranean' (ACAN uses the "
                          "snow region, ground and flora for the Mediterranean)")
     ap.add_argument("--forest-region", action="store_true",
                     help="use the forest variant of the region (more engine trees, forest ground)")
@@ -198,6 +200,14 @@ def parse_args(argv=None):
                          "map, spread by the mask); the open ground keeps the biome's rate")
     ap.add_argument("--bush-density", type=float, default=1.0, help="bush count multiplier")
     ap.add_argument("--max-flora", type=int, default=4500, help="upper bound on flora objects")
+    ap.add_argument("--flora-zone", choices=["auto"] + list(flora_zones.ZONES),
+                    help="vegetation zone (flora_zones.py): natural plants per habitat instead of "
+                         "the biome's mix; auto = from --map-pos.  Without a forest mask the zone "
+                         "decides how much woodland there is; --trees-per-forest-ha is not used")
+    ap.add_argument("--map-pos", nargs=2, type=float, metavar=("X", "Y"),
+                    help="campaign map position of the scene, for --flora-zone auto")
+    ap.add_argument("--max-flora-vertices", type=int, default=2_000_000,
+                    help="with --flora-zone: upper bound on the vertices of all plants together")
     ap.add_argument("--no-flora", action="store_true", help="place no trees, bushes or rocks")
     ap.add_argument("--no-fords", action="store_true", help="do not keep both banks AI-reachable")
     ap.add_argument("--no-ai", action="store_true", help="write an empty AI mesh")
@@ -215,9 +225,15 @@ def parse_args(argv=None):
     ap.add_argument("--out", help="preview/report folder (default: scene_gen/out/<name>)")
     ap.add_argument("--sco-dir", help="where the .sco goes (default: <module>/SceneObj)")
     ap.add_argument("--no-install", action="store_true", help="write the .sco into --out only")
-    ap.add_argument("--outer", default="outer_terrain_plain", help="outer terrain id")
-    ap.add_argument("--flags", default="sf_generate|sf_auto_entry_points",
-                    help="scene flags for the printed module_scenes.py tuple")
+    ap.add_argument("--outer", help="outer terrain id (default: the one of --flora-zone, or "
+                                    "outer_terrain_plain)")
+    ap.add_argument("--entry", nargs=3, type=float, action="append", default=[],
+                    metavar=("N", "X", "Y"),
+                    help="place entry point N at X, Y metres, looking north (repeatable); without "
+                         "any the scene relies on sf_auto_entry_points.  The quick battle needs "
+                         "points 0-31, or both armies start on top of each other")
+    ap.add_argument("--flags", help="scene flags for the printed module_scenes.py tuple (default "
+                                    "sf_generate, plus sf_auto_entry_points without --entry)")
     ap.add_argument("--seed", type=int, default=1, help="random seed (paint noise, tint, flora)")
     ap.add_argument("--preview-scale", type=int, default=3, help="pixels per vertex in the previews")
     ap.add_argument("--force", action="store_true", help="overwrite an existing .sco")
@@ -236,11 +252,18 @@ def apply_demo(a):
     a.colors = os.path.join(src, "color.png") if "color.png" in inputs else None
     a.water_mask = os.path.join(src, "water.png") if "water.png" in inputs else None
     a.forest_mask = os.path.join(src, "forest.png") if "forest.png" in inputs else None
+    if a.flora_zone:
+        # show the zone itself: its own share of woodland and natural ground, not the painted maps
+        a.colors = a.forest_mask = None
+        a.natural = True
     a.water_level = params.get("water_level")
     a.size, a.size_y = params["size_x"], params["size_y"]
     a.detail = params["detail"]
     a.dem_scale, a.dem_offset = params["dem_scale"], params["dem_offset"]
-    a.biome, a.outer = params["biome"], params["outer"]
+    if not a.biome and not a.flora_zone:
+        a.biome = params["biome"]
+    if not a.flora_zone:
+        a.outer = params["outer"]
     if a.density == 1.0:
         a.density = params.get("density", 1.0)
     if a.vegetation == 0 and params.get("vegetation"):
@@ -249,8 +272,26 @@ def apply_demo(a):
     return bool(params.get("calibration"))
 
 
-def check_args(ap, a):
+def check_args(ap, a, module):
     """Validate the options; returns the scene name."""
+    if a.map_pos and not a.flora_zone:
+        a.flora_zone = "auto"
+    if a.flora_zone == "auto":
+        if not a.map_pos or not module:
+            ap.error("--flora-zone auto needs --map-pos and the module folder (map.txt)")
+        terrain, height = flora_zones.map_position(module, *a.map_pos)
+        a.flora_zone = flora_zones.zone_at(*a.map_pos, terrain, height)
+        if not a.flora_zone:
+            ap.error(f"map position {a.map_pos} is water or impassable (terrain {terrain}); "
+                     f"choose a --flora-zone")
+        print(f"flora zone: {a.flora_zone} (map terrain {terrain}, height {height:.2f})")
+    if not a.flags:
+        a.flags = "sf_generate" if a.entry else "sf_generate|sf_auto_entry_points"
+    if not a.outer:
+        a.outer = (flora_zones.ZONES[a.flora_zone]["outer"] if a.flora_zone
+                   else "outer_terrain_plain")
+    if not a.biome:
+        a.biome = flora_zones.ZONES[a.flora_zone]["biome"] if a.flora_zone else "plain"
     if a.biome == "snow":
         a.biome = "mediterranean"
     # the noise of the paint: defaults of the standard look, or of --natural
@@ -469,17 +510,35 @@ def place_flora(a, module, t, g):
         n = gaussian_filter(rng.normal(size=(nx, ny)), sigma=max(18.0 / a.detail, 1.0))
         n = (n - n.min()) / max(float(n.max() - n.min()), 1e-9)
         forest = np.clip((n - 0.45) / 0.3, 0.0, 1.0) * a.forest_amount
+    if forest is None and a.flora_zone:
+        forest = flora_scatter.procedural_forest(a.flora_zone, (nx, ny), a.detail, a.seed)
     fields = flora.probability_fields(g["weights"], ground.SPECS, forest=forest, slope=t["slope"],
                                       water=t["wmask"], base=ground.SPECS[g["base"]])
     # heights on the game's triangles: the terrain code plus the elevation layer, exactly as the
     # game (and terraingen's apply_sco) adds them
     terr = copy.copy(t["terr"])
     terr.z = terr.z + g["elevation"].astype(terr.z.dtype)
-    placed, fstats = flora.place(kinds, a.biome, fields, nx, ny, a.detail, terr.height,
-                                 density=a.density, max_objects=a.max_flora,
-                                 seed=a.seed, exclusion=t["wmask"], avoid=g["avoid"],
-                                 tree_rate=a.trees_per_forest_ha, forest=forest,
-                                 bush_density=a.bush_density)
+    if a.flora_zone:
+        names = {m[0] for p in flora_zones.PLANTS.values() for m in p["meshes"]}
+        sizes, _ = flora_catalogue.measure([k for k in kinds if k["name"] in names],
+                                           os.path.join(module, "Resource"))
+        placed, fstats, info = flora_scatter.place(
+            kinds, sizes, a.flora_zone, forest, t["slope"], t["wmask"], g["avoid"], fields,
+            a.detail, terr.height, seed=a.seed, density=a.density, bush_density=a.bush_density,
+            max_objects=a.max_flora, max_vertices=a.max_flora_vertices)
+        g["flora_zone"] = [
+            f"zone      {a.flora_zone}: {info['vertices'] / 1e6:.2f} million plant vertices"
+            + (f", thinned to {100 * info['scaled']:.0f}% by the budget" if info["scaled"] < 1 else ""),
+            "habitats  " + ", ".join(f"{h} {v:.1f} ha" for h, v in info["habitats"].items() if v),
+            "plants    " + ", ".join(f"{p} {n}" for p, n in
+                                     sorted(info["plants"].items(), key=lambda kv: -kv[1]))]
+        print("\n".join(g["flora_zone"]))
+    else:
+        placed, fstats = flora.place(kinds, a.biome, fields, nx, ny, a.detail, terr.height,
+                                     density=a.density, max_objects=a.max_flora,
+                                     seed=a.seed, exclusion=t["wmask"], avoid=g["avoid"],
+                                     tree_rate=a.trees_per_forest_ha, forest=forest,
+                                     bush_density=a.bush_density)
     avoid_bad = checks.flora_avoid_violations(placed, kind_by_index, g["avoid"], a.detail)
     for ki, kname, variant, x, y, zz, angle, scale in placed:
         objs.append(sco.flora(ki, kname, variant, (x, y, zz), angle, scale))
@@ -493,7 +552,7 @@ def main(argv=None):
     ap, a = parse_args(argv)
     module = a.module or paths.export_dir()
     calibration = apply_demo(a) if a.demo else False
-    name = check_args(ap, a)
+    name = check_args(ap, a, module)
 
     out = a.out or os.path.join(paths.HERE, "out", name)
     os.makedirs(out, exist_ok=True)
@@ -515,9 +574,18 @@ def main(argv=None):
         a.no_flora = True
     objs, fstats, placed, kind_by_index, avoid_bad = place_flora(a, module, t, g)
     code, z, wmask = t["code"], t["z"], t["wmask"]
+    if a.entry:
+        terr = copy.copy(t["terr"])
+        terr.z = terr.z + g["elevation"].astype(terr.z.dtype)
+    entries = []
+    for n, x, y in a.entry:
+        if not (0 <= x <= t["size_x"] and 0 <= y <= t["size_y"]) \
+                or wmask[int(round(x / a.detail)), int(round(y / a.detail))]:
+            ap.error(f"entry point {n:g} at ({x:g}, {y:g}) is in the water or outside the map")
+        entries.append(sco.entry_point(n, (x, y, float(terr.height(np.array([x]), np.array([y]))[0]))))
 
     # ---- write and check -------------------------------------------------------------------------
-    sco.write_scene(sco_path, objs, g["paint"])
+    sco.write_scene(sco_path, entries + objs, g["paint"])
     errors = []
     if avoid_bad:
         errors.append(f"{avoid_bad} trees or bushes stand on painted bare ground or steep "
@@ -559,6 +627,8 @@ def main(argv=None):
                                      f"{' (no engine bushes or trees)' if a.vegetation == 0 else ''}"
                                      f"{', engine grass off' if a.disable_grass else ', engine grass'}"},
                          z, a.detail, stats["slope"], t["depth"], t["walk"], comp, g["stats"], fstats)
+    if g.get("flora_zone"):
+        text += "\n" + "\n".join(g["flora_zone"])
     with open(os.path.join(out, "report.txt"), "w", encoding="utf-8") as fh:
         fh.write(text + "\n")
     line = sco.scene_tuple(name, t["size_x"], t["size_y"], 0.0 if wmask.any() else None, code,

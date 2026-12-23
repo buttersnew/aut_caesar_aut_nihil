@@ -19,6 +19,9 @@ tools/scene_gen/
     water.py       river levelling, bed carving, fords, walkability
     ground.py      colour classification, ground paint, tint, ground-paint layer block
     flora.py       flora_kinds.txt parser and tree/bush/rock scatter
+    flora_zones.py    vegetation zones: plants, densities, zone of a campaign map position
+    flora_scatter.py  places the plants of a zone by habitat
+    flora_catalogue.py  pictures and sizes of every flora mesh, and of every zone's plants
     sco.py         .sco writer, terrain code, scene tuple
     navmesh.py     AI mesh from the terrain code (quadtree by default, sco_aivec.py for towns)
     quadmesh.py    quadtree AI mesh inside a vertex budget (the game's AI editor crashes on big meshes)
@@ -111,12 +114,12 @@ and a 5 m scene up to 1250 m (capped at 1023 m by the terrain code).  `--detail`
 
 | Group | Options |
 |-------|---------|
-| Scene | `--name`, `--demo <kind>`, `--size`, `--size-y`, `--detail`, `--outer` (outer terrain), `--flags` (scene flags in the printed tuple), `--seed` |
+| Scene | `--name`, `--demo <kind>`, `--size`, `--size-y`, `--detail`, `--outer` (outer terrain), `--entry N X Y` (entry points; without them `sf_auto_entry_points` is used; the quick battle needs 0-31, otherwise both armies start on top of each other), `--flags` (scene flags in the printed tuple), `--seed` |
 | Heights | `--height`, `--dem-scale`, `--dem-offset`, `--max-slope` (38°), `--blur` (0.7 cells before the slope cap), `--keep-relief` (no extra blur round steep places: ridges of a clean 1 m scan stay), `--post-blur` (0.5 cells after carving the water) |
 | Water | `--water-mask` or `--water-level`, `--max-depth` (2.5 m), `--level-river R` (flatten a sloping real river, fading out over R metres), `--no-fords` |
 | Ground | `--colors`, `--colors-tint-only` (satellite images), `--palette`, `--classify auto\|nearest\|palette`, `--biome` (`snow` = old name of `mediterranean`), `--forest-region`, `--blend`, `--paint-noise`, `--paint-scale`, `--paint-octaves`, `--natural`, `--paint-rock` |
 | Tint | `--tint-strength`, `--no-tint`, `--tint-neutral` (see `gen_tint_test`) |
-| Plants | `--forest-mask`, `--forest-amount`, `--density`, `--trees-per-forest-ha` (0 = biome tree rate), `--bush-density`, `--max-flora` (4500), `--no-flora`, `--vegetation 0..127` (engine bushes and trees), `--disable-grass` (engine grass off) |
+| Plants | `--forest-mask`, `--forest-amount`, `--density`, `--trees-per-forest-ha` (0 = biome tree rate), `--bush-density`, `--flora-zone <zone>\|auto`, `--map-pos X Y`, `--max-flora` (4500), `--max-flora-vertices` (2 million, zones only), `--no-flora`, `--vegetation 0..127` (engine bushes and trees), `--disable-grass` (engine grass off) |
 | AI mesh | `--ai-method quadtree\|vector` (default quadtree), `--ai-budget` (7500 vertices), `--ai-max-cell` (32 m), `--no-ai` |
 | Output | `--module` (default: the export folder of the current branch), `--out`, `--sco-dir`, `--no-install`, `--force` (overwrite the `.sco`), `--preview-scale` |
 
@@ -164,6 +167,29 @@ and a 5 m scene up to 1250 m (capped at 1023 m by the terrain code).  `--detail`
    still used by the town scenes.  The mesh is the minimal one that keeps soldiers out of deep water.
 7. **Write** the `.sco`, previews (`map`, `height`, `slope`, `water`, `ai`, `flora`, `tint`), the
    report and the module tuple.
+
+## Vegetation zones
+
+`--flora-zone <zone>` replaces the biome's plant mix (every kind the engine allows there, picked at
+random) with natural vegetation of a region: `atlantic`, `central_european`, `mountain`,
+`humid_caucasus`, `pontic_steppe`, `mediterranean`, `dry_mediterranean`, `anatolian_iranian`,
+`levant_margin`, `desert`, `river_oasis`, `savanna`.  `--map-pos X Y` picks the zone of a campaign map
+position.  The zone also sets the biome and the outer terrain unless they are given.
+
+- `PLANTS` in `flora_zones.py` names the exact meshes of a plant and its height above the ground in
+  metres; `ZONES` gives trees and bushes per hectare and their mix for five habitats: `forest`, `edge`
+  (forest border), `open`, `water` (behind the bare bank) and `rocky` (slopes over 22 degrees).
+- Without `--forest-mask` the zone's `cover` decides how much woodland there is.
+- Object and vertex budgets thin all plants evenly; the report shows both and the plant counts.
+- With `--demo` a zone ignores the demo's colour map and forest mask, to show the zone itself.
+- `python tools/scene_gen/flora_zones.py` checks the table against the module, `--at X Y` prints the
+  zone of a map position, `--map zones.png` draws all zones on the campaign map.
+- `python tools/scene_gen/flora_catalogue.py` draws every flora mesh, `--zones` every zone's plants to
+  scale next to a man.  Look there before using a kind: the names are misleading.
+
+New flora kinds go at the **end** of `flora_kinds.txt` (scenes store the index), and into
+`data_sourcefiles/flora data/Flora_kinds.py`, which generates the same file.  To look at a
+zone in game: `--demo landscape --flora-zone <zone> --name gen_zone_<zone>`, with entry points.
 
 ## Ground, tint and grass
 

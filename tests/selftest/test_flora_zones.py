@@ -1,0 +1,97 @@
+"""Vegetation zones of the scene generator: the table fits the module's flora, the campaign map lookup
+gives the expected zones, and the scatter keeps plants out of water and inside its budgets."""
+import os
+import sys
+import unittest
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MODULE = os.path.join(REPO, "Aut_Caesar_Aut_Nihil")
+sys.path.insert(1, os.path.join(REPO, "tools", "scene_gen"))
+
+try:
+    import numpy as np
+    import scipy  # noqa: F401
+except ImportError:
+    np = None
+
+
+@unittest.skipIf(np is None, "numpy and scipy are needed")
+class FloraZones(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import flora
+        import flora_catalogue
+        import flora_zones
+        cls.zones = flora_zones
+        cls.kinds = flora.read_kinds(os.path.join(MODULE, "Data", "flora_kinds.txt"))
+        cls.sizes = flora_catalogue.measure(cls.kinds, os.path.join(MODULE, "Resource"))[0]
+
+    def test_table(self):
+        self.assertEqual(self.zones.check_table(), [])
+        table = self.zones.resolve(self.kinds, self.sizes)
+        self.assertEqual(set(table), set(self.zones.PLANTS))
+        # no expensive meshes: they are placed by the hundred and have no LODs
+        self.assertLess(max(row[5] for rows in table.values() for row in rows), 2000)
+
+    def test_missing_mesh_is_reported(self):
+        with self.assertRaises(ValueError):
+            self.zones.resolve([k for k in self.kinds if k["name"] != "palm"])
+
+    def test_places(self):
+        for name, x, y, zone in (
+                ("Roma", -117, 20, "mediterranean"), ("Lutetia", -190, 90, "atlantic"),
+                ("Pinnata Castra", -219, 182, "atlantic"), ("Tulifurdum", -140, 119, "central_european"),
+                ("Augusta Emerita", -270, 4, "dry_mediterranean"), ("Tur", -3, 120, "pontic_steppe"),
+                ("Phasis", 105, 61, "humid_caucasus"), ("Ancyra", 59, 16, "anatolian_iranian"),
+                ("Hierosolyma", 87, -56, "levant_margin"), ("Thebae", 82, -121, "river_oasis"),
+                ("Ctesiphon", 161, -20, "river_oasis"), ("Palmyra", 110, -28, "desert")):
+            terrain, z = self.zones.map_position(MODULE, x, y)
+            self.assertEqual(self.zones.zone_at(x, y, terrain, z), zone, name)
+        self.assertIsNone(self.zones.zone_at(0, 0, 0))
+        # highlands that are desert on the map today: right as soon as the map gets other terrain
+        for terrain in (2, 3, 4):
+            self.assertEqual(self.zones.zone_at(183, -227, terrain, 3.5), "savanna")          # Axum
+            self.assertEqual(self.zones.zone_at(233, -194, terrain, 3.5), "levant_margin")    # Zafar
+
+    def test_scatter(self):
+        import flora_scatter
+        n, cell = 80, 5.0
+        water = np.zeros((n, n), bool)
+        water[:, 38:42] = True
+        slope, avoid = np.zeros((n, n)), np.zeros((n, n))
+        fields = {r: (~water).astype(float) for r in ("tree", "bush", "rock")}
+        for zone in self.zones.ZONES:
+            forest = flora_scatter.procedural_forest(zone, (n, n), cell, 1)
+            masks = flora_scatter.habitats(forest, slope, water, avoid, cell)
+            self.assertTrue((sum(m.astype(int) for m in masks.values()) == ~water).all(), zone)
+
+            def run(**kw):
+                return flora_scatter.place(self.kinds, self.sizes, zone, forest, slope, water, avoid,
+                                           fields, cell, lambda x, y: np.zeros_like(x), **kw)
+            placed, stats, _ = run()
+            self.assertEqual(len(placed), sum(stats.values()))
+            self.assertTrue(stats["tree"] and stats["bush"], zone)
+            self.assertEqual(placed, run()[0])                       # same seed, same scene
+            for ki, _name, variant, x, y, _z, _angle, scale in placed:
+                self.assertLess(variant, len(self.kinds[ki]["variants"]))
+                self.assertFalse(water[int(round(x / cell)), int(round(y / cell))], zone)
+                self.assertTrue(0.2 < scale < 2.5, (zone, _name, variant, scale))
+            self.assertLessEqual(len(run(max_objects=60)[0]), 65)
+
+    def test_every_trunk_stands_on_dry_ground(self):
+        import flora_scatter
+        water = np.zeros((20, 20), bool)
+        water[12:] = True
+        stems = np.array([[0.0, 0.0, -2.0], [10.0, 0.0, -2.0]])
+
+        def stands(angle, slope=0.0):
+            return flora_scatter._stands(stems, 50.0, 50.0, angle, 1.0, water, 5.0,
+                                         lambda x, y: slope * y)
+        self.assertFalse(stands(0.0))                   # second trunk in the water
+        self.assertTrue(stands(np.pi))
+        self.assertTrue(stands(np.pi / 2, slope=-0.1))  # 1 m lower, the trunk reaches 2 m down
+        self.assertFalse(stands(np.pi / 2, slope=-0.5))
+
+
+if __name__ == "__main__":
+    unittest.main()

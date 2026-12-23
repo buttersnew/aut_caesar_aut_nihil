@@ -20,7 +20,8 @@ import ground
 # ACAN uses the snow terrain bit for Mediterranean flora (cypress, olive, med_bushes, ...)
 TERRAIN_BITS = {"plain": 0x4, "steppe": 0x8, "mediterranean": 0x10, "desert": 0x20}
 FLAG_GRASS, FLAG_ROCK, FLAG_TREE = 0x80000, 0x200000, 0x400000
-EXCLUDE = {"wheat", "grape_vineyard", "grape_vineyard_stake"}
+# crops, and kinds whose name lies: aspen is a rock, tree_7 and small_plant are skeletons
+EXCLUDE = {"wheat", "grape_vineyard", "grape_vineyard_stake", "aspen", "tree_7", "small_plant"}
 
 # objects per hectare before the global density factor (the engine grows the grass at any
 # vegetation value)
@@ -42,10 +43,11 @@ def read_kinds(path):
             continue
         if line[0] in " \t":
             if cur is not None:
-                p = line.split()
-                # tree kinds follow each mesh line with a numeric " 0 0" line; skip those
-                if p and not _is_number(p[0]):
-                    cur["variants"].append(p[0])
+                # in tree kinds a second line follows each mesh line: the unused speedtree
+                # alternative, " 0 0" or two names (" mb_test1 tree_a")
+                cur["lines"] += 1
+                if not (cur["flags"] & FLAG_TREE and cur["lines"] % 2 == 0):
+                    cur["variants"].append(line.split()[0])
             continue
         p = line.split()
         if len(p) < 3:
@@ -56,10 +58,12 @@ def read_kinds(path):
             continue
         cur = {"name": p[0], "flags": flags, "density": (flags >> 32) & 0xFFFF,
                "terrain": flags & 0xFFFF, "category": _category(flags),
-               "variants": [], "nvar": nvar, "index": len(kinds)}
+               "variants": [], "nvar": nvar, "index": len(kinds), "lines": 0}
         kinds.append(cur)
     for k in kinds:
-        k["variants"] = k["variants"][:k["nvar"]]
+        if len(k["variants"]) != k["nvar"]:
+            raise ValueError(f"{path}: {k['name']} says {k['nvar']} meshes but lists "
+                             f"{len(k['variants'])}")
     # the first line is the number of kinds; the game loads only that many, so a kind added
     # without raising it is silently missing in game (objects of it are invisible)
     head = lines[0].split() if lines else []

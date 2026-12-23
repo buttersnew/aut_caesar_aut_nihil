@@ -1,4 +1,4 @@
-98
+100
 grass 6442469688324 5
  grass_a  0
  grass_b  0
@@ -115,11 +115,11 @@ bushes12_a 300647713804 3
  bushes12_b  0
  bushes12_c  0
 aspen 17184066572 3
- aspen_a  bo_aspen_a
+ aspen_a  0
  0 0
- aspen_b  bo_aspen_b
+ aspen_b  0
  0 0
- aspen_c  bo_aspen_c
+ aspen_c  0
  0 0
 pine_1 17184066572 2
  pine_1_a  bo_pine_1_a
@@ -144,7 +144,7 @@ snowy_pine_2 21479034896 1
 small_rock 21477002252 8
  rock_c  bo_rock_c
  rock_d  bo_rock_d
- rock_e  bo_rock_e
+ rock_e  bo_rock_g
  rock_f  bo_rock_f
  rock_g  bo_rock_g
  rock_h  bo_rock_h
@@ -176,9 +176,9 @@ tree_1 17184066572 2
  tree_1_b  bo_tree_1_b
  0 0
 tree_3 17184066572 2
- tree_3_a  bo_tree_3_a
+ tree_3_a  0
  0 0
- tree_3_b  bo_tree_3_b
+ tree_3_b  0
  0 0
 tree_4 17184066572 2
  tree_4_a  bo_tree_4_a
@@ -217,26 +217,22 @@ tree_8 17184066572 3
  0 0
  tree_8_c  bo_tree_8_c
  0 0
-tree_9 17184066572 3
- tree_9_a  bo_tree_9_a
- 0 0
- tree_9_b  bo_tree_9_a
- 0 0
- tree_9_c  bo_tree_9_a
+tree_9 17184066572 1
+ tree_9_a  0
  0 0
 tree_10 17184066572 3
  tree_10_a  bo_tree_10_a
  0 0
- tree_10_b  bo_tree_10_a
+ tree_10_b  bo_tree_10_b
  0 0
- tree_10_c  bo_tree_10_a
+ tree_10_c  bo_tree_10_c
  0 0
 tree_11 17184066572 3
  tree_11_a  bo_tree_11_a
  0 0
- tree_11_b  bo_tree_11_a
+ tree_11_b  bo_tree_11_b
  0 0
- tree_11_c  bo_tree_11_a
+ tree_11_c  bo_tree_11_c
  0 0
 tree_12 17184066572 3
  tree_12_a  bo_tree_12_a
@@ -329,7 +325,7 @@ tree_plane 17184066572 2
  tree_18_b  bo_tree_18_b
  0 0
 tree_19 17184066572 1
- tree_19_a  bo_tree_19_a
+ tree_19_a  0
  0 0
 beech 12889099276 2
  tree_20_a  bo_tree_20_a
@@ -349,9 +345,9 @@ tree_e 17184066572 3
 tree_f 17184066572 3
  tree_f_1  bo_tree_f_1
  0 0
- tree_f_2  bo_tree_f_1
+ tree_f_2  bo_tree_f_2
  0 0
- tree_f_3  bo_tree_f_1
+ tree_f_3  bo_tree_f_3
  0 0
 grape_vineyard 0 1
  grape_vineyard  bo_grape_vineyard
@@ -489,3 +485,9 @@ rock_floor 42952113212 10
  rock3  bo_rock3
  rock4  bo_rock4
  rock5  bo_rock5
+broadleaf_single 4194304 1
+ s_tree_j  bo_s_tree_j
+ 0 0
+broadleaf_dry 4194304 1
+ olive_tree  bo_olive_tree
+ 0 0

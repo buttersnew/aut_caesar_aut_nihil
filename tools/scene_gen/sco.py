@@ -67,6 +67,13 @@ def flora(kind_index, name, variant, pos, angle, scale):
             "scale": [float(scale)] * 3, "type": 4}
 
 
+def entry_point(number, pos, angle=0.0):
+    """An entry point object (type 1), looking north (+y) turned left by `angle` radians."""
+    return {"head": struct.pack("<III", 1, 0, GARBAGE), "rot": yaw(angle),
+            "pos": [float(v) for v in pos], "name": "", "mid": struct.pack("<II", int(number), 0),
+            "scale": [1.0] * 3, "type": 1}
+
+
 def write_scene(path, objs, paint_bytes):
     """Write a .sco with an empty AI mesh and the given ground paint block."""
     ai_body = struct.pack("<III", 0, 0, 0)                 # no vertices, edges or faces
