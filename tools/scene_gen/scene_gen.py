@@ -478,6 +478,8 @@ def build_ground(a, module, t, calibration):
                                 noise=a.paint_noise, seed=a.seed, scale=a.paint_scale,
                                 octaves=a.paint_octaves,
                                 min_faces=0.6 if a.natural else 2.5)
+        if a.natural:
+            weights = ground.solid_rock(weights)
         w8 = ground.quantize(weights, base, margin=1 if a.natural else 2)
         if not a.no_tint and a.tint_strength > 0 and a.natural:
             photo = (colors_to_grid(img, nx, ny).mean(axis=2) if img is not None else None)
@@ -621,6 +623,10 @@ def main(argv=None):
     if avoid_bad:
         errors.append(f"{avoid_bad} trees or bushes stand on painted bare ground or steep "
                       f"procedural rock")
+    # the calibration pattern has hard stripes on purpose
+    holes = 0.0 if calibration else ground.see_through(g["w8"], g["base"])
+    if holes > 0:
+        errors.append(f"{100 * holes:.2f}% of the terrain faces are see-through (paint layers)")
     if not a.no_ai and module:
         ai = navmesh.build(module, sco_path, code, water_level=0.0 if wmask.any() else None,
                            method=a.ai_method, budget=a.ai_budget, max_cell=a.ai_max_cell)

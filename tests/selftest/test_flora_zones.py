@@ -117,6 +117,35 @@ class FloraZones(unittest.TestCase):
             for forest in (False, True):
                 self.assertLess(flora.grass_use(self.kinds, biome, forest, 620, 620)[0], 0.7)
 
+    def test_ground_paint_has_no_holes(self):
+        import ground
+        rng = np.random.default_rng(5)
+        n = 60
+        slope = 20.0 + 14.0 * np.sin(np.arange(n) / 7.0)[:, None] * np.cos(np.arange(n) / 9.0)[None] \
+            + rng.random((n, n)) * 4.0
+        water = np.zeros((n, n), bool)
+        water[:, 28:32] = True
+        for name in ("turf", "steppe", "snow", "desert"):
+            base = ground.SPECS.index(name)
+            for margin in (1, 2):
+                w = ground.natural_weights((n, n), base, 4.0, water=water, slope=slope)
+                w = ground.soften(w, 4.0, base, blend=3.0, noise=0.9, octaves=2, min_faces=0.6)
+                w = ground.solid_rock(w)
+                self.assertTrue(np.allclose(w.sum(axis=0), 1.0))
+                stone = w[0] + w[1]
+                stone = stone[stone > 0.05]
+                self.assertGreater((stone > 0.9).mean(), 0.5)
+                self.assertLess(((stone > 0.1) & (stone < 0.9)).mean(), 0.3)
+                w8 = ground.quantize(w, base, margin=margin)
+                self.assertTrue((w8[:2] > 0).any())
+                self.assertEqual(ground.see_through(w8, base), 0.0, (name, margin))
+                # what one sees stays the wanted mix
+                self.assertLess(np.abs(ground.effective_weights(w8, base) - w).max(), 0.12)
+                # the check knows the case that let the sky through in game: opaque layers next to
+                # each other over the stone underlay
+                opaque = np.where((w8 == ground.COVER_MAX) & (w8[:1] == 255), 255, w8)
+                self.assertGreater(ground.see_through(opaque, base), 0.005)
+
 
 if __name__ == "__main__":
     unittest.main()

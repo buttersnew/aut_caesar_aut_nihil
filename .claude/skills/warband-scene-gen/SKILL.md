@@ -98,6 +98,14 @@ script errors, frame rate on the large scenes.
   opaque layers over it renders as a see-through blue-grey haze in game. `ground.quantize` writes
   gray_stone 255 under every painted vertex of the rock zone; the layers above hide it. Do not
   remove it to "save paint": visible shares are unchanged, only the hidden gray share grows.
+- **Rock is solid** (`--natural`, `ground.solid_rock`): half-transparent stone over grass reads as see-through
+  ground.  About 80% of the stone is opaque, like in the better hand-made scenes; the edge is one face.
+- **No see-through edges (tested in game, 23.12.2026).** The engine does not draw the layers under a vertex
+  whose upper layer is almost opaque (254 of 255 is too much, 235 is not), and draws no procedural ground
+  in faces with stone.  Opaque rock next to opaque grass therefore showed the sky.  `ground.quantize` keeps
+  layers over the gray_stone underlay at `COVER_MAX` (230) and adds a ring of opaque base without stone;
+  `ground.see_through` models this and fails the scene check.  Judge paint changes by a screenshot of a
+  rock edge, not by this check alone.
 - **`Data/flora_kinds.txt` starts with the number of kinds**, and the game loads only that many.
   A kind appended without raising it is invisible in game (`rock_floor` was, 17.12.2026);
   `flora.read_kinds` now refuses such a file. `Data/` is not covered by `sync_assets.py`: copy the

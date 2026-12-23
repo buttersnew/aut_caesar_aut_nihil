@@ -211,6 +211,35 @@ def soften(weights, cell, base, blend=6.0, noise=0.35, seed=1, core=1.0, scale=1
     return w
 
 
+# The engine leaves out the layers under a vertex whose upper layer is (almost) opaque: 254 of 255 is
+# too much, 235 is not (tested in game, 23.12.2026).  Where rock meets grass, each opaque at its own
+# vertices, nothing is left below the blend between them and one looks through the terrain into the
+# sky.  So layers over the gray_stone underlay stay at COVER_MAX, which keeps the underlay drawn.
+COVER_MAX = 230
+DROPS_BELOW = 236
+
+
+def solid_rock(weights, low=0.22, high=0.42):
+    """Turn half-transparent rock into solid rock with a narrow edge.
+
+    Stone at 40% or 75% over grass looks like see-through ground, not like a rock slope.  The stone
+    share is pushed to 0 below `low` and to 1 above `high`, so nearly all of the transition lies in one
+    terrain face; gray and brown stone get clear patches the same way.  In the hand-made scenes about
+    half of the stone is opaque (up to 85%), before this step only 15% was.
+    """
+    w = np.array(weights, np.float64)
+    stone = w[0] + w[1]
+
+    def step(v, a, b):
+        t = np.clip((v - a) / (b - a), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+    new = step(stone, low, high)
+    gray = step(np.divide(w[0], stone, out=np.zeros_like(stone), where=stone > 1e-9), 0.35, 0.65)
+    w[2:] *= np.divide(1.0 - new, 1.0 - stone, out=np.zeros_like(stone), where=stone < 1.0 - 1e-9)
+    w[0], w[1] = new * gray, new * (1.0 - gray)
+    return w
+
+
 def quantize(weights, base, floor=8, margin=2):
     """Opacity bytes per spec that reproduce the mix, leaving the base ground unpainted where possible.
 
@@ -232,6 +261,11 @@ def quantize(weights, base, floor=8, margin=2):
     stone is the lowest layer and only partly opaque layers lie over it (found in game: Kamptal,
     18.12.2026; a double-click with gray_stone in the editor added exactly this underlay and
     removed the haze).  The layers above hide it wherever gray stone should not show.
+
+    One more ring of vertices around the zone gets the base at full opacity but no stone.  Without it
+    the stone and the base both faded out across the last face of the zone, where the engine draws no
+    procedural ground because of the stone: together they covered only 75% in its middle, and one
+    could see through the terrain along the edge of the rock (found in game, 23.12.2026).
     """
     from scipy.ndimage import binary_dilation
     w = np.moveaxis(np.clip(np.asarray(weights, np.float64), 0.0, None), 0, -1)   # (nx, ny, 11)
@@ -252,14 +286,43 @@ def quantize(weights, base, floor=8, margin=2):
     full[first] = 1.0
 
     below = (w[..., :base] > 0).any(axis=2) if base > 0 else np.zeros(w.shape[:2], bool)
-    region = binary_dilation(below, iterations=margin) if below.any() and margin > 0 else below
-    alpha = np.where(region[..., None], full, soft)
+    near = np.ones((3, 3))                          # diagonal neighbours share a face, too
+    region = (binary_dilation(below, structure=near, iterations=margin)
+              if below.any() and margin > 0 else below)
+    ring = binary_dilation(region, structure=near) if base > 0 and region.any() else region
+    alpha = np.where(ring[..., None], full, soft)
+    # opaque base under the accents on the whole way from the stone to the unpainted ground
+    alpha[..., base] = np.where(ring & ~below, 1.0, alpha[..., base])
     q = np.clip(np.round(alpha * 255.0), 0, 255).astype(np.int32)
     q[q < floor] = 0
     if base > 0:
         # opaque gray_stone underlay under everything painted in the zone (see above)
-        q[..., 0] = np.where(region & (q.max(axis=2) > 0), 255, q[..., 0])
+        under = region & (q.max(axis=2) > 0)
+        q[..., 1:] = np.where(under[..., None], np.minimum(q[..., 1:], COVER_MAX), q[..., 1:])
+        q[..., 0] = np.where(under, 255, q[..., 0])
+        # the same for accents (river pebbles) over the opaque base of the ring
+        outer = (ring & ~region)[..., None]
+        q[..., base + 1:] = np.where(outer, np.minimum(q[..., base + 1:], COVER_MAX), q[..., base + 1:])
     return np.moveaxis(q.astype(np.uint8), -1, 0)
+
+
+def see_through(w8, base):
+    """Share of the terrain faces one can see through: faces with a layer from before the base (no
+    procedural ground is drawn there) whose painted layers do not cover them completely.  Layers
+    under an almost opaque one do not count, because the engine does not draw them (DROPS_BELOW)."""
+    a = np.asarray(w8, np.float64) / 255.0
+    hidden = np.zeros(a.shape[1:], bool)
+    for i in range(a.shape[0] - 1, -1, -1):
+        a[i] = np.where(hidden, 0.0, a[i])
+        hidden = hidden | (a[i] >= DROPS_BELOW / 255.0)
+    corners = [a[:, :-1, :-1], a[:, 1:, :-1], a[:, 1:, 1:], a[:, :-1, 1:]]
+    stone = np.any([(c[:base] > 0).any(axis=0) for c in corners], axis=0)
+    gap = np.zeros(stone.shape)
+    for tri in ((0, 1, 2), (0, 2, 3), (0, 1, 3), (1, 2, 3)):       # both ways to split a face
+        for u, v, t in ((1 / 3, 1 / 3, 1 / 3), (.5, .5, 0), (0, .5, .5), (.5, 0, .5)):
+            mix = u * corners[tri[0]] + v * corners[tri[1]] + t * corners[tri[2]]
+            gap = np.maximum(gap, np.prod(1.0 - mix, axis=0))
+    return float((stone & (gap > 0.06)).mean())
 
 
 def effective_weights(w8, base):
