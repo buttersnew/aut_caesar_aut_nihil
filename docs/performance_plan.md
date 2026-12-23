@@ -218,7 +218,7 @@ may differ), and caching `cohort_count_troop` (`party_add_template` may roll ran
 
 ## Step 5: realm stability and lady locations - done
 
-Done (December 2026), branch `perf-step5`. 5a and 5b are one change inside `evaluate_realm_stability`: faction and
+Done (December 2026). 5a and 5b are one change inside `evaluate_realm_stability`: faction and
 liege are resolved once per realm, the members with their relation to the liege are collected once
 (`trp_temp_array_a`: relation slot, `trp_temp_array_b`: weight), and each lord sums over that list. There is no
 fallback for the player as liege as planned below: that case was the worst spike. Only `$cheat_mode` 1 and 2 keep
@@ -293,6 +293,30 @@ measured before the next one starts.
   factions in realm stability, goods without production in the price update.
 - Caching across runs: production, party strengths, family relations, priority points between tournaments.
 - Approximations: cheaper distance checks, spatial grids with different rounding, capping tournament size.
+
+## Bugs found in the original code (not fixed)
+
+Found while reading the code for step 5 (December 2026). They are older than the optimizations and were left as they
+are, because no step may change results. Found by reading, not tried in the game, except 4.
+
+1. **Recruiting argument "can unify the world" ignores the player's lands** (`rebellion_arguments` in
+   `module_scripts.py`, `argument_victory`). The strength should be 5 per center of the candidate's side minus 40, but
+   `(assign, ":argument_strength", -40)` stands inside the loop over the centers, so only the last center counts: the
+   result is always -40 or -35. Fix: move the line in front of the loop. Changes balance: recruiting gets easier
+   for a player with many centers.
+2. **Commoners may use the wrong title for the player** (`dplmc_print_commoner_at_arg1_says_sir_madame_to_s0` in
+   `module_scripts_dplmc.py`). `(store_faction_of_party, ":party_faction")` lacks the party, so the checks for
+   membership, recognition and hostility use a wrong faction. About 35 dialog lines call it. Fix: add `":party_no"`,
+   after the check that it is valid (`ge 0`).
+3. **Unkept promises of land do not count** (`rebellion_arguments`, `argument_benefit`; very likely a bug). Every lord
+   still waiting for a promised fief should cost 20, but the loop tests `(neq, ":lord", "$g_talk_troop")`, which always
+   fails for the lord being recruited. Probably meant: `":lord_promised_fief"`. Changes balance: recruiting gets harder
+   for a player who breaks promises.
+4. **Script error for a realm without a leader** (`rebellion_arguments`, `store_faction_of_troop` with candidate -1:
+   "Invalid Troop ID: -1"). Seen only in the stress test that forced this state, never in normal campaign runs.
+   `evaluate_realm_stability` no longer reaches it outside cheat modes 1 and 2;
+   `calculate_troop_political_factors_for_liege` still does for its other callers. Fix: skip the arguments without a
+   liege.
 
 ## Open questions to settle during implementation
 
