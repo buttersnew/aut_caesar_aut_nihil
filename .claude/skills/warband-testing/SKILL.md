@@ -114,6 +114,7 @@ of other state-changing operations with their operands.
 - `--diff-ignore-objects trp_temp_array_c`: every slot of these objects (scratch arrays only one version uses).
 - `--diff-ignore-regs reg1,reg2`: registers that are left over from skipped work. First check that no caller reads
   them after the script.
+- `--diff-ignore-sregs s14,s15`: the same for string registers.
 - `--diff-ignore-ops set_trigger_result`: operations left out of the compared sequence, e.g. when the new version
   skips a script that sets a trigger result and the tested script is not an engine callback itself.
 - Without a commit of the old version: `git stash create` before editing prints a commit id of the working

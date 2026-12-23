@@ -240,12 +240,24 @@ def parse_regs(texts):
     return out
 
 
+def parse_sregs(texts):
+    """["s14", "15"] -> [14, 15]"""
+    out = []
+    for text in texts:
+        number = text.strip().lower().removeprefix("s")
+        if not number.isdigit() or int(number) > 127:
+            raise DiffError("--diff-ignore-sregs needs string registers like s14 (got %r)" % text)
+        out.append(int(number))
+    return out
+
+
 def prepare(box, base, names, helpers=(), selftest=False, ignored=(), ignored_objects=(), ignored_regs=(),
-            ignored_ops=()):
+            ignored_ops=(), ignored_sregs=()):
     """Analyse old and new version, write the plugin into the sandbox. Returns the spec.
     ignored: slots that are not compared ("faction:slot_x"), for scratch slots only one version uses.
     ignored_objects: objects whose slots are not compared ("trp_temp_array_c"), for scratch arrays.
     ignored_regs: registers that are not compared ("reg1"), for leftovers that no caller reads.
+    ignored_sregs: string registers that are not compared ("s14"), same reason.
     ignored_ops: operations left out of the compared sequence ("set_trigger_result")."""
     from . import runner, sandbox
     old_box = sandbox.from_commit(base)
@@ -253,6 +265,7 @@ def prepare(box, base, names, helpers=(), selftest=False, ignored=(), ignored_ob
     ignored = parse_ignored(ignored)
     objects = parse_objects(ignored_objects)
     ignore_regs = parse_regs(ignored_regs)
+    ignore_sregs = parse_sregs(ignored_sregs)
     resolve = sorted({slot for _, slot in ignored if isinstance(slot, str)})
     new = runner.worker(box, {"diff_info": {"names": wanted, "resolve": resolve,
                                             "resolve_ids": [name for _, name in objects]}})
@@ -333,7 +346,7 @@ def prepare(box, base, names, helpers=(), selftest=False, ignored=(), ignored_ob
                     for h in helpers]
     spec = {"base": base, "scripts": scripts, "helpers": helper_specs, "selftest": bool(selftest),
             "warnings": warnings, "ignore": ignore, "ignore_objects": ignore_objects,
-            "ignore_regs": ignore_regs, "ignore_ops": sorted(ignored_ops), "recorded": sorted(recorded_all), "copies": copies,
+            "ignore_regs": ignore_regs, "ignore_sregs": ignore_sregs, "ignore_ops": sorted(ignored_ops), "recorded": sorted(recorded_all), "copies": copies,
             "run_copies": run_copies, "run_both": [n for n in RUN_BOTH if n in recorded_all]}
     if selftest:
         for item in scripts:
@@ -551,6 +564,7 @@ def lua(spec, max_details=20):
                              ['["%s object %d"] = true' % (i["kind"], i["object"])
                               for i in spec.get("ignore_objects", [])] +
                              ['["reg %d"] = true' % r for r in spec.get("ignore_regs", [])] +
+                             ['["sreg %d"] = true' % r for r in spec.get("ignore_sregs", [])] +
                              ['["op %s"] = true' % n for n in spec.get("ignore_ops", [])]) + "}"
     inventory = "{" + ", ".join('%s = true' % n for n in TROOP_INVENTORY_OPS) + "}"
     return LUA_DIFF % {"scripts": "\n".join(rows), "recorded": _lua_list(spec["recorded"], True), "ignore": ignore,
@@ -811,7 +825,7 @@ local function compare(f)
   end
   for _, r in ipairs(s.sregs) do
     local v = game.sreg[r]
-    if v ~= f.old.sregs[r] then add("sreg", "s" .. r .. " old " .. show(f.old.sregs[r]) .. " new " .. show(v)) end
+    if v ~= f.old.sregs[r] and not D.ignore["sreg " .. r] then add("sreg", "s" .. r .. " old " .. show(f.old.sregs[r]) .. " new " .. show(v)) end
   end
   for _, g in ipairs(s.gvars) do
     local v = game.gvar[g]
@@ -905,7 +919,8 @@ def results(spec, text, log):
     out = {"seed_ok": None, "open": 0, "scripts": [], "selftest": [], "details": [], "warnings": spec["warnings"],
            "base": spec["base"], "selftest_run": spec["selftest"],
            "ignored": [i["text"] for i in spec.get("ignore", []) + spec.get("ignore_objects", [])] +
-                      ["reg%d" % r for r in spec.get("ignore_regs", [])] + spec.get("ignore_ops", [])}
+                      ["reg%d" % r for r in spec.get("ignore_regs", [])] +
+                      ["s%d" % r for r in spec.get("ignore_sregs", [])] + spec.get("ignore_ops", [])}
     by_number = {}
     for line in (text or "").splitlines():
         parts = line.split()

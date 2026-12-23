@@ -192,7 +192,7 @@ def build(kind, count=None, battle=None, ref=None, diff=None):
             spec = difftest.prepare(box, diff["base"], diff["names"], diff.get("helpers", ()),
                                     diff.get("selftest", False), diff.get("ignore", ()),
                                     diff.get("ignore_objects", ()), diff.get("ignore_regs", ()),
-                                    diff.get("ignore_ops", ()))
+                                    diff.get("ignore_ops", ()), diff.get("ignore_sregs", ()))
         except difftest.DiffError as e:
             difftest.cleanup(box)
             raise EngineError(str(e))

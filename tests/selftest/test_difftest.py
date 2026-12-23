@@ -101,6 +101,15 @@ class Source(unittest.TestCase):
         self.assertIn('["reg 1"] = true', difftest.lua(spec))
         self.assertIn("reg1", difftest.results(spec, "", "")["ignored"])
 
+    def test_ignored_sregs(self):
+        self.assertEqual(difftest.parse_sregs(["s14", " 2 "]), [14, 2])
+        for bad in ("reg1", "s", "s128", "-1"):
+            with self.assertRaises(difftest.DiffError):
+                difftest.parse_sregs([bad])
+        spec = dict(LuaAndResults.SPEC, ignore_sregs=[14])
+        self.assertIn('["sreg 14"] = true', difftest.lua(spec))
+        self.assertIn("s14", difftest.results(spec, "", "")["ignored"])
+
     def test_ignored_ops(self):
         spec = dict(LuaAndResults.SPEC, ignore_ops=["set_trigger_result"])
         self.assertIn('["op set_trigger_result"] = true', difftest.lua(spec))
