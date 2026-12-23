@@ -41367,7 +41367,8 @@ scripts = scripts_hardcoded + [
             (is_between, ":center", walled_centers_begin, walled_centers_end),
             ##diplomacy end
         (else_try),
-            (try_for_range, ":walled_center", walled_centers_begin, walled_centers_end),
+            (assign, ":centers_end", walled_centers_end),
+            (try_for_range, ":walled_center", walled_centers_begin, ":centers_end"),
                 (store_faction_of_party, ":walled_center_faction", ":walled_center"),
                 (this_or_next|eq, ":faction_of_lady", ":walled_center_faction"),
                 (neg|is_between, ":faction_of_lady", kingdoms_begin, kingdoms_end), #lady married to a player without a faction
@@ -41400,6 +41401,9 @@ scripts = scripts_hardcoded + [
                 (gt, ":relation", ":best_center_score"),
                 (assign, ":best_center_score", ":relation"),
                 (assign, ":center", ":walled_center"),
+                (ge, ":best_center_score", 20), #spouse: no relation is stronger
+                (neq, "$cheat_mode", 2), #prints every center
+                (assign, ":centers_end", 0), #break
             (try_end),
         (try_end),
 
