@@ -47,6 +47,7 @@ Every Warband shader consists of up to 4 parts:
 
 - **Do NOT modify `fx_configuration.h`:** Application-bound registers and defines are hardcoded by the Warband executable.
 - **No arbitrary CPU uniforms:** You cannot invent a new `float g_MyScriptVar;` and set it from `module_scripts.py` in stock Warband. You must work with the uniforms, vertex colors, UV channels, material parameters (`vMaterialColor`, `vSpecularColor`, `fMaterialPower`), and texture maps the engine already sends (or verify if WSE2/custom engine hooks exist in this workspace).
+- **Plants are merged:** the engine merges all flora of a scene (grass, bushes, trees) into big meshes in world coordinates. In their vertex shaders `matWorld` has no position and `vPosition.z` is terrain height plus plant height. The height above the foot is in the vertex alpha, written by `tools/flora_wind_height.py` and read by `GetPlantHeight`; run the tool after adding or changing plant meshes. Never scale a movement by `vPosition.z` directly.
 - **Skinned vs. Unskinned variants:** Meshes with skeletal animation (armor, horses, bodies) require a skinned vertex shader path (or `shf_uses_skinning` + Alternative Technique in the `.brf`). Check how neighboring techniques in `mb_src.fx` handle `use_skinning` / `_skin`.
 - **`mb_src.fx` vs. `postFX.fx`:**
   - `mb_src.fx` compiles to binary `mb.fx` via `fxc.exe` for world, character, map, water, sky, and UI shaders.

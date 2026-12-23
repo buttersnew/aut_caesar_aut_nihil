@@ -2965,6 +2965,11 @@ PS_OUTPUT ps_main_bump_simple_multitex( VS_OUTPUT_BUMP In, uniform const int Pcf
 // differs between touching parts (texture coordinates, normals, vertex colours) tears the model apart.
 // Keep it nearly linear in the height, without clamps: long trunk triangles are straight and cannot
 // follow a kink, so the leaves next to them would drift away.
+//
+// The engine merges all plants of a scene into big meshes in world coordinates (matWorld has no
+// position). There, the z of a vertex is the height of the TERRAIN plus the height in the plant, and
+// the foot of the plant is unknown. tools/flora_wind_height.py therefore stores the height above the
+// foot in the vertex alpha. Only plants placed as scene props have their own matWorld.
 static const float WIND_LEAN = 0.018f;			// steady lean in a storm, metres per metre of height
 static const float WIND_SWING = 0.013f;			// swing along the wind in a storm, metres per metre of height
 static const float WIND_SWING_ACROSS = 0.005f;	// swing across the wind
@@ -3005,12 +3010,38 @@ float3 WorldOffsetToLocal(float3 offset)
 	return mul(offset, frame) / max(scale_squared, 0.0001f);
 }
 
-float3 ApplyTreeWind(float3 position, uniform const bool is_leaf)
+// 1 for plants merged into a big mesh, 0 for a plant with its own matWorld
+float IsMergedPlant()
 {
-	// The same for the whole tree
-	float2 origin = float2(matWorld._m03, matWorld._m13);
-	float tree_phase = dot(origin, float2(0.73f, 1.31f));
-	float tree_time = time_var * (1.0f + 0.12f * sin(tree_phase)); // every tree swings at its own pace
+	return (abs(matWorld._m03) + abs(matWorld._m13) + abs(matWorld._m23)) < 0.001f ? 1.0f : 0.0f;
+}
+
+// Height above the foot in metres, from the vertex alpha: 1 = ground, 191/255 = 50 m.
+float GetPlantHeight(float vertex_alpha)
+{
+	float steps = (1.0f - vertex_alpha) * (255.0f / 64.0f);
+	return 50.0f * steps * steps;
+}
+
+// The alpha is only data for the wind: draw the plant opaque.
+half4 WithoutPlantHeight(half4 vertex_color)
+{
+	return half4(vertex_color.rgb, vertex_color.a > 0.74h ? 1.0h : vertex_color.a);
+}
+
+float3 ApplyTreeWind(float3 position, float vertex_alpha, uniform const bool is_leaf)
+{
+	float merged = IsMergedPlant();
+	float3 place = mul((float3x3)matWorld, position); // merged: world position, else relative to the foot
+	float height = lerp(place.z, GetPlantHeight(vertex_alpha), merged);
+	float reach = lerp(min(length(place.xy), 7.0f), min(0.25f * height, 3.0f), merged); // distance from the trunk
+
+	// The same for the whole tree. In a merged mesh the tree is unknown: use values that change so
+	// slowly with the place that a tree hardly notices. The pace must not differ there: the phases
+	// would drift apart over time and tear the tree.
+	float2 origin = lerp(float2(matWorld._m03, matWorld._m13), place.xy, merged);
+	float tree_phase = dot(origin, lerp(float2(0.73f, 1.31f), float2(0.031f, 0.047f), merged));
+	float tree_time = time_var * (1.0f + (0.12f - 0.12f * merged) * sin(tree_phase)); // every tree swings at its own pace
 	float2 wind_dir = GetWindVector();
 	float gust = GetWindGust(origin, wind_dir);
 	float wind = saturate(vWindStrength);
@@ -3020,10 +3051,7 @@ float3 ApplyTreeWind(float3 position, uniform const bool is_leaf)
 	along += WIND_SWING * swing * (0.7f * sin(1.5f * tree_time + tree_phase) + 0.3f * sin(2.7f * tree_time + 1.7f * tree_phase));
 	float across = WIND_SWING_ACROSS * swing * sin(1.15f * tree_time + 2.1f * tree_phase);
 
-	// The vertex: relative to the foot of the tree, in metres
-	float3 place = mul((float3x3)matWorld, position);
-	float bend = place.z * (0.75f + 0.0125f * place.z);
-	float reach = min(length(place.xy), 7.0f); // distance from the trunk
+	float bend = height * (0.75f + 0.0125f * height);
 
 	float3 offset;
 	offset.xy = (along * wind_dir + across * float2(-wind_dir.y, wind_dir.x)) * bend;
@@ -3039,7 +3067,9 @@ float3 ApplyTreeWind(float3 position, uniform const bool is_leaf)
 }
 
 // Grass and crops: the foot stays, the tip follows the gusts at its own place.
-float3 ApplyGrassWind(float3 position)
+// is_prop: crops can be scene props without a stored height; those use their own z. Grass must never
+// use z: with the height of the terrain in it, the wind presses the grass on a mountain into the ground.
+float3 ApplyGrassWind(float3 position, float vertex_alpha, uniform const bool is_prop)
 {
 	float3 place = mul((float3x3)matWorld, position);
 	float2 world_place = place.xy + float2(matWorld._m03, matWorld._m13);
@@ -3050,7 +3080,9 @@ float3 ApplyGrassWind(float3 position)
 	float ripple = sin(2.6f * time_var - dot(world_place, wind_dir) * 1.1f + 0.6f * sin(0.9f * time_var + dot(world_place, float2(0.8f, -0.6f))));
 	float lean = WIND_GRASS_LEAN * wind * gust + WIND_GRASS_RIPPLE * GetWindStrength() * (0.35f + 0.65f * gust) * ripple;
 
-	float height = max(place.z, 0.0f);
+	float height = min(GetPlantHeight(vertex_alpha), 4.0f);
+	if (is_prop)
+		height = max(height, (1.0f - IsMergedPlant()) * clamp(place.z, 0.0f, 4.0f));
 	return position + WorldOffsetToLocal(float3(wind_dir * lean, -0.3f * abs(lean)) * height);
 }
 
@@ -3058,7 +3090,8 @@ VS_OUTPUT_BUMP vs_main_bump_bark (uniform const int PcfMode, float4 vPosition : 
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_BUMP, Out);
 
-	vPosition.xyz = ApplyTreeWind(vPosition.xyz, false);
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, vVertexColor.a, false);
+	vVertexColor = WithoutPlantHeight(vVertexColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	Out.Tex0 = tc;
@@ -5944,7 +5977,8 @@ VS_OUTPUT_FLORA vs_grass(uniform const int PcfMode, float4 vPosition : POSITION,
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA, Out);
 
-	vPosition.xyz = ApplyGrassWind(vPosition.xyz);
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz, vColor.a, false);
+	vColor = WithoutPlantHeight(vColor);
 
 	float4 vWorldPos = mul(matWorld,vPosition);
 	Out.Pos = mul(matWorldViewProj, vPosition);
@@ -6022,7 +6056,8 @@ VS_OUTPUT_FLORA_NO_SHADOW vs_grass_no_shadow(float4 vPosition : POSITION, half4 
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_NO_SHADOW, Out);
 
-	vPosition.xyz = ApplyGrassWind(vPosition.xyz);
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz, vColor.a, false);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
@@ -6109,7 +6144,8 @@ VS_OUTPUT_FLORA_SEASON vs_flora_season(uniform const int PcfMode, float4 vPositi
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON, Out);
 
-	vPosition.xyz = ApplyTreeWind(vPosition.xyz, true);
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, vColor.a, true);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
@@ -6184,7 +6220,8 @@ VS_OUTPUT_FLORA_SEASON_NO_SHADOW vs_flora_season_no_shadow(float4 vPosition : PO
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON_NO_SHADOW, Out);
 
-	vPosition.xyz = ApplyTreeWind(vPosition.xyz, true);
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, vColor.a, true);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
@@ -6252,7 +6289,8 @@ VS_OUTPUT_FLORA_SEASON vs_flora_season_grass(uniform const int PcfMode, float4 v
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON, Out);
 
-	vPosition.xyz = ApplyGrassWind(vPosition.xyz);
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz, vColor.a, true);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
@@ -6327,7 +6365,8 @@ VS_OUTPUT_FLORA_SEASON_NO_SHADOW vs_flora_season_grass_no_shadow(float4 vPositio
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON_NO_SHADOW, Out);
 
-	vPosition.xyz = ApplyGrassWind(vPosition.xyz);
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz, vColor.a, true);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);

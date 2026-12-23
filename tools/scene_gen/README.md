@@ -187,6 +187,9 @@ position.  The zone also sets the biome and the outer terrain unless they are gi
 - `python tools/scene_gen/flora_catalogue.py` draws every flora mesh, `--zones` every zone's plants to
   scale next to a man.  Look there before using a kind: the names are misleading.
 
+New or changed plant meshes need `python tools/flora_wind_height.py --write`, or they stand still in
+the wind (see the wind notes in `mb_src.fx`).
+
 New flora kinds go at the **end** of `flora_kinds.txt` (scenes store the index), and into
 `data_sourcefiles/flora data/Flora_kinds.py`, which generates the same file.  To look at a
 zone in game: `--demo landscape --flora-zone <zone> --name gen_zone_<zone>`, with entry points.
