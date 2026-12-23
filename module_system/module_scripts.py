@@ -97106,6 +97106,68 @@ scripts = scripts_hardcoded + [
         (troop_set_slot, "trp_province_array", ":end_slot", ":list_slot"),
     (try_end),
 ]),
+
+# script_player_party_consume_food
+# Input: none
+# Output: none
+# Daily food of the player's party: every man eats one unit, two at the marching stance ($g_stance 1).
+("player_party_consume_food", [
+    (party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
+    (assign, ":num_men", 0),
+    (try_for_range, ":i_stack", 0, ":num_stacks"),
+        (party_stack_get_size, ":stack_size", "p_main_party", ":i_stack"),
+        (val_add, ":num_men", ":stack_size"),
+    (try_end),
+    (val_max, ":num_men", 1),
+    (try_begin),
+        (eq, "$g_stance", 1),
+        (val_mul, ":num_men", 2),
+    (try_end),
+    (assign, ":consumption_amount", ":num_men"),
+
+    (assign, ":no_food_displayed", 0),
+    (try_for_range, ":unused", 0, ":consumption_amount"),
+        (assign, ":available_food", 0),
+        (assign, ":real_food", 0),
+        (try_for_range, ":cur_food", itm_raw_date_fruit, food_end),
+            (neq, ":cur_food", "itm_furs"),
+            (item_slot_eq, ":cur_food", slot_item_edible, 1),
+            (item_set_slot, ":cur_food", slot_item_is_checked, 0),
+            (call_script, "script_cf_player_has_item_without_modifier", ":cur_food", imod_rotten),
+            (val_add, ":available_food", 1),
+            (try_begin), #wine, tea and ale are drunk, but they are not food
+                (neq, ":cur_food", "itm_wine"),
+                (neq, ":cur_food", "itm_tea"),
+                (neq, ":cur_food", "itm_ale"),
+                (val_add, ":real_food", 1),
+            (try_end),
+        (try_end),
+        (try_begin),
+            (gt, ":available_food", 0),
+            (store_random_in_range, ":selected_food", 0, ":available_food"),
+            (call_script, "script_consume_food", ":selected_food"),
+        (try_end),
+        (try_begin), #drinks do not replace food
+            (eq, ":real_food", 0),
+            (eq, ":no_food_displayed", 0),
+            (try_begin),
+                (eq, "$enlisted_party", -1), #freelancer, if player has no food he gets one from his lord
+                (display_message, "@Party has nothing to eat!", message_defeated), #SB : same colour const
+                (call_script, "script_change_player_party_morale", -8),
+                (call_script, "script_change_troop_health", "trp_player", 5),
+                (assign, ":no_food_displayed", 1),
+                (try_begin),
+                    (gt, ":num_men", 1), #SB : easier check
+                    (call_script, "script_objectionable_action", tmt_egalitarian, "str_men_hungry"),
+                (try_end),
+            (else_try),
+                (troop_add_item, "trp_player", "itm_bread"),
+                (display_message, "@You recieve your rations."),
+            (try_end),
+        (try_end),
+    (try_end),
+    (call_script, "script_food_consumption_display_message", ":num_men"),
+]),
 ] + scripts_wse2 + scripts_dplmc
 
 #end of file
