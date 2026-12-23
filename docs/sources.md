@@ -597,7 +597,7 @@ Checked 2026-12-23; lords only. No personal name of a king of the Garamantes was
 
 ### 1.13 Roman (Imperium Romanum)
 
-Checked 2026-12-23; lords only. About two thirds of the lords are historical persons. For the others only the family name is attested; "not found" means not found in the first edition of [PIR], which does not contain every inscription.
+Checked 2026-12-23; lords only. 46 of the 80 names are attested, most of them for historical persons. For most others only the family name is attested; "not found" means not found in the first edition of [PIR], which does not contain every inscription.
 
 #### Characters
 
