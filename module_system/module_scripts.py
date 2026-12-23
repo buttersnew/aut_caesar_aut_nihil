@@ -34601,22 +34601,31 @@ scripts = scripts_hardcoded + [
 # script_sort_tournament_participant_troops
 # Input: none
 # Output: none (sorts trp_tournament_participants)
-("sort_tournament_participant_troops",
-    [(try_for_range, ":cur_slot", 0, 63),
-            (store_add, ":cur_slot_2_begin", ":cur_slot", 1),
-            (try_for_range, ":cur_slot_2", ":cur_slot_2_begin", 64),
-                (troop_get_slot, ":troop_1", "trp_tournament_participants", ":cur_slot"),
-                (troop_get_slot, ":troop_2", "trp_tournament_participants", ":cur_slot_2"),
-                (call_script, "script_get_troop_priority_point_for_tournament", ":troop_1"),
-                (assign, ":troop_1_point", reg0),
-                (call_script, "script_get_troop_priority_point_for_tournament", ":troop_2"),
-                (assign, ":troop_2_point", reg0),
-                (gt, ":troop_2_point", ":troop_1_point"),
-                (troop_set_slot, "trp_tournament_participants", ":cur_slot", ":troop_2"),
-                (troop_set_slot, "trp_tournament_participants", ":cur_slot_2", ":troop_1"),
-            (try_end),
+# The points are calculated once per participant (trp_temp_array_a, slots 0-63) and swapped with the troops.
+("sort_tournament_participant_troops", [
+    (try_for_range, ":cur_slot", 0, 64),
+        (troop_get_slot, ":troop_no", "trp_tournament_participants", ":cur_slot"),
+        (call_script, "script_get_troop_priority_point_for_tournament", ":troop_no"),
+        (troop_set_slot, "trp_temp_array_a", ":cur_slot", reg0),
+    (try_end),
+    (assign, ":troop_2_point", 0),
+    (try_for_range, ":cur_slot", 0, 63),
+        (troop_get_slot, ":troop_1_point", "trp_temp_array_a", ":cur_slot"),
+        (store_add, ":cur_slot_2_begin", ":cur_slot", 1),
+        (try_for_range, ":cur_slot_2", ":cur_slot_2_begin", 64),
+            (troop_get_slot, ":troop_2_point", "trp_temp_array_a", ":cur_slot_2"),
+            (gt, ":troop_2_point", ":troop_1_point"),
+            (troop_get_slot, ":troop_1", "trp_tournament_participants", ":cur_slot"),
+            (troop_get_slot, ":troop_2", "trp_tournament_participants", ":cur_slot_2"),
+            (troop_set_slot, "trp_tournament_participants", ":cur_slot", ":troop_2"),
+            (troop_set_slot, "trp_tournament_participants", ":cur_slot_2", ":troop_1"),
+            (troop_set_slot, "trp_temp_array_a", ":cur_slot", ":troop_2_point"),
+            (troop_set_slot, "trp_temp_array_a", ":cur_slot_2", ":troop_1_point"),
+            (assign, ":troop_1_point", ":troop_2_point"),
         (try_end),
-    ]),
+    (try_end),
+    (assign, reg0, ":troop_2_point"), #as before: the points of the last participant compared
+]),
 
 # script_remove_tournament_participants_randomly
 # Input: arg1 = number_to_be_removed
