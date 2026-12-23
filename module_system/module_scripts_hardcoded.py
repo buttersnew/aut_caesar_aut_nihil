@@ -1965,7 +1965,8 @@ scripts_hardcoded = [
     (set_fixed_point_multiplier, 1),
     (assign, "$wind_power", 1), #value in range of 0 (no wind) to 3 (extreme wind)
     (set_shader_param_float, "@vWindStrength", "$wind_power"),
-    (set_shader_param_float, "@vWindDirection", 30), #30 degrees
+    (store_random_in_range, "$g_wind_direction", 0, 360), # degrees, script_roll_weather turns it every day
+    (set_shader_param_float, "@vWindDirection", "$g_wind_direction"),
 
     ##finally scenes
     (call_script, "script_game_set_scenes_for_towns"),
@@ -2243,7 +2244,8 @@ scripts_hardcoded = [
     (set_fixed_point_multiplier, 1),
     (assign, "$wind_power", 1), #value in range of 0 (no wind) to 3 (extreme wind)
     (set_shader_param_float, "@vWindStrength", "$wind_power"),
-    (set_shader_param_float, "@vWindDirection", 30), #30 degrees
+    (store_random_in_range, "$g_wind_direction", 0, 360), # degrees, script_roll_weather turns it every day
+    (set_shader_param_float, "@vWindDirection", "$g_wind_direction"),
 
     #for quick battle mode
     (assign, "$g_is_quick_battle", 0),

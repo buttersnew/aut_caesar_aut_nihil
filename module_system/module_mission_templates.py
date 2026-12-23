@@ -491,25 +491,36 @@ global_common_triggers = [
 # wind of the day for trees, grass and crops (shader)
 (0, 0, ti_once, [], [
     (assign, "$g_scene_wind_power", "$wind_power"),
-    (call_script, "script_set_scene_wind", "$g_scene_wind_power"),
+    (assign, "$g_scene_wind_direction", "$g_wind_direction"),
+    (call_script, "script_set_scene_wind", "$g_scene_wind_power", "$g_scene_wind_direction"),
 ]),
 
-# testing: page up / page down change the wind of the scene, the weather of the campaign stays
+# testing: page up / page down change the wind of the scene, with control its direction; the weather of the campaign stays
 (0, 0, 0, [
     (ge, "$cheat_mode", 1),
     (this_or_next|key_clicked, key_page_up),
     (key_clicked, key_page_down),
 ], [
+    (assign, ":change", -1),
     (try_begin),
         (key_clicked, key_page_up),
-        (val_add, "$g_scene_wind_power", 1),
-    (else_try),
-        (val_sub, "$g_scene_wind_power", 1),
+        (assign, ":change", 1),
     (try_end),
-    (val_clamp, "$g_scene_wind_power", 0, 5),
-    (call_script, "script_set_scene_wind", "$g_scene_wind_power"),
+    (try_begin),
+        (this_or_next|key_is_down, key_left_control),
+        (key_is_down, key_right_control),
+        (val_mul, ":change", 45),
+        (val_add, "$g_scene_wind_direction", ":change"),
+        (val_add, "$g_scene_wind_direction", 360),
+        (val_mod, "$g_scene_wind_direction", 360),
+    (else_try),
+        (val_add, "$g_scene_wind_power", ":change"),
+        (val_clamp, "$g_scene_wind_power", 0, 5),
+    (try_end),
+    (call_script, "script_set_scene_wind", "$g_scene_wind_power", "$g_scene_wind_direction"),
     (assign, reg1, "$g_scene_wind_power"),
-    (display_message, "@{!}Wind strength: {reg1} (0 = calm, 4 = storm)", message_alert),
+    (assign, reg2, "$g_scene_wind_direction"),
+    (display_message, "@{!}Wind strength: {reg1} (0 = calm, 4 = storm), direction: {reg2} degrees", message_alert),
 ]),
 
 (0, 0, 0, [

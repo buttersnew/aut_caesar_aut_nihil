@@ -81411,8 +81411,14 @@ scripts = scripts_hardcoded + [
     (try_end),
     (assign, "$g_weather_rolled", 1),
 
+    # the wind turns by up to 90 degrees per day
+    (store_random_in_range, ":turn", 270, 451),
+    (val_add, "$g_wind_direction", ":turn"),
+    (val_mod, "$g_wind_direction", 360),
+
     (set_fixed_point_multiplier, 1),
     (set_shader_param_float, "@vWindStrength", "$wind_power"),
+    (set_shader_param_float, "@vWindDirection", "$g_wind_direction"),
 ]),
 
 # script_get_local_weather
@@ -96941,13 +96947,16 @@ scripts = scripts_hardcoded + [
 # script_set_scene_wind
 # Sets the wind for trees, grass and crops in the current scene (mb_src.fx: 0 = calm, 1 = storm).
 # Input: arg1 = wind power (0 calm - 4 storm), the same scale as $wind_power
+#        arg2 = direction the wind blows to in degrees (0 = north, 90 = west), as $g_wind_direction
 ("set_scene_wind", [
     (store_script_param, ":wind_power", 1),
+    (store_script_param, ":direction", 2),
     (val_clamp, ":wind_power", 0, 5),
     (val_mul, ":wind_power", 25),
+    (val_mul, ":direction", 100),
     (set_fixed_point_multiplier, 100),
     (set_shader_param_float, "@vWindStrength", ":wind_power"),
-    (set_shader_param_float, "@vWindDirection", 3000), # 30 degrees
+    (set_shader_param_float, "@vWindDirection", ":direction"),
 ]),
 ] + scripts_wse2 + scripts_dplmc
 
