@@ -8714,6 +8714,26 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["argentarius_iucundus", "Lucius Caecilius Iucundus", "Lucius Caecilius Iucundus", tf_hero|tf_is_merchant, 0, reserved, fac_commoners, ["itm_caligea", "itm_roman_toga", "itm_ring_1"],
     def_attrib|level(18), wp(60), knows_common, 0x0000000e3e10300b37198b3a94d626da00000000001f484a0000000000000000],
 
+#sogdian town defenders, wlod 4
+["sogdian_archer", "Dronpadhe", "Dronpadhe", tf_male|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged, no_scene, reserved, fac_commoners,
+    ["itm_khergit_bow_2", "itm_persian_bow", "itm_sarmatian_arrows_1", "itm_sarmatian_arrows_2", "itm_sarmatian_ringsword_1",
+        "itm_kaftan_1", "itm_kaftan_2", "itm_kaftan_3", "itm_alan_light_1", "itm_sarmatian_shoes",
+        "itm_saka_cap_1", "itm_saka_cap_2", "itm_saka_cap_3"],
+    attrib_level_26_warrior, wp(165), knows_archer_exp_eastern, saka_face_1, saka_face_2],
+["sogdian_spearman", "Padhe", "Padhe", tf_male|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_commoners,
+    ["itm_eastern_spear_168", "itm_sarmatian_ringsword_1",
+        "itm_eastern_shield_inf_light1", "itm_eastern_shield_inf_light2", "itm_eastern_shield_inf_light3", "itm_eastern_shield_inf_light4",
+        "itm_alan_light_1", "itm_alan_light_2", "itm_alan_medium_1", "itm_alan_medium_2", "itm_sarmatian_shoes",
+        "itm_saka_cap_1", "itm_saka_cap_2", "itm_saka_cap_3", "itm_alan_light_helm"],
+    attrib_level_26_warrior, wp(165), knows_level_26, saka_face_1, saka_face_2],
+["sogdian_noble", "Azatkar", "Azatkart", tf_male|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_polearm|tf_guarantee_horse, no_scene, reserved, fac_commoners,
+    ["itm_lance", "itm_alan_long_sword", "itm_alan_long_sword_ring", "itm_parthian_cataphract_axe",
+        "itm_alan_heavy_1", "itm_alan_heavy_2", "itm_saka_armour_1", "itm_saka_armour_2", "itm_saka_armour_3", "itm_saka_armour_4",
+        "itm_alan_helm_1", "itm_alan_helm_2", "itm_alan_helm_3", "itm_alan_helm_4", "itm_alan_light_helm",
+        "itm_eastern_shoe_b", "itm_eastern_shoe_r", "itm_eastern_shoe_y"
+    ]+horse_steppe,
+    attrib_level_29_warrior, wp(180), knows_horse_archer_elit_eastern, saka_face_1, saka_face_2],
+
 ["troops_end", "END OF THE WORLD", "END OF THE WORLD", 0, no_scene, reserved, fac_neutral, [], def_attrib, wp(0), knows_common, 0x00000000000c311b712cf5b6db6db6db00000000001db6d80000000000000000],
 
 ] #end of file

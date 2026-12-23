@@ -30343,9 +30343,11 @@ p_wetter +
             (mission_tpl_are_all_agents_spawned),
             (le, "$defender_reinforcement_stage", 32),
         ], [
-            (try_for_range, ":entry", 12, 16),
-                (add_visitors_to_current_scene, ":entry", "trp_saka_horse_archer", 10),
-            (try_end),
+            #spearmen go to the gathering points 16 and 18, bowmen to the archer positions (script_siege_move_archers_to_archer_positions)
+            (add_visitors_to_current_scene, 12, "trp_sogdian_spearman", 10),
+            (add_visitors_to_current_scene, 13, "trp_saka_horse_archer", 10), #nomad allies
+            (add_visitors_to_current_scene, 14, "trp_sogdian_spearman", 10),
+            (add_visitors_to_current_scene, 15, "trp_sogdian_archer", 10),
             (display_message, "@New reinforcements arrive!", message_positive),
             (get_player_agent_no, ":player"),
             (agent_play_sound, ":player", "snd_horn"),

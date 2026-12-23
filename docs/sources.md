@@ -10,6 +10,7 @@ Short titles used in the tables:
 
 - [Barrington] Barrington Atlas, Map-by-Map Directory: map 82 Meroe (Millet 1995, after Priese 1984), https://assets.press.princeton.edu/B_ATLAS/BATL082_.pdf; map 4 Arabia-Azania (Potts 1996), http://assets.press.princeton.edu/B_ATLAS/BATL004_.pdf
 - [CAL] Comprehensive Aramaic Lexicon, https://cal.huc.edu
+- [Gharib] B. Gharib, Sogdian Dictionary (Tehran 1995), https://archive.org/details/SogdianDictionary
 - [Kuckertz] J. Kuckertz, "Amanakhareqerema - a Meroitic King of the 1st Century AD", Der Antike Sudan (MittSAG) 29 (2018), pp. 119-144, https://www.academia.edu/41533158/
 - [Kuckertz 2021] J. Kuckertz, "Meroe and Egypt", UCLA Encyclopedia of Egyptology (2021), https://escholarship.org/uc/item/6061m848
 - [Outline] A. Al-Jallad, An Outline of the Grammar of the Safaitic Inscriptions (Brill 2015), https://archive.org/details/AnOutlineOfTheGrammarOfTheSafaiticInscriptions
@@ -353,7 +354,16 @@ Checked 2026-12-20. Characters of the special quests "The Adventure of Verritus"
 
 ### Quest troops
 
-Checked 2026-12-23. Troops of "The Adventure of Verritus" IV, renamed in issue #47. The names are Chinese in modern pinyin; the pronunciation of the 1st c. AD was different. Chinese has no plural ending, so singular and plural are the same.
+Checked 2026-12-23. Troops of "The Adventure of Verritus" IV (issue #47).
+
+- **Han and Xiongnu:** the names are Chinese in modern pinyin; the pronunciation of the 1st c. AD was different. Chinese has no plural ending, so singular and plural are the same.
+- **Sogdians:** the names are Sogdian. No longer Sogdian text of the 1st c. AD is known, so the words come from much later texts. Where no plural was found, it is the same as the singular.
+
+Equipment of the Sogdians: most of Sogdiana belonged to Kangju, a confederation led by nomads, and its towns also fought campaigns of their own (de La Vaissiere, Encyclopaedia Iranica, https://iranicaonline.org/articles/sogdiana-iii-history-and-archaeology).
+
+- **Nobles:** the battle plaque from Orlat near Samarkand shows long lamellar coats with high collars, close-fitting helmets, long swords, lances, bows and an axe, but no shields and no horse armour. Usually dated to the 1st c. AD, by others to the 3rd-5th c. (Mode 2003, http://transoxiana.org/Eran/Articles/mode.html; https://en.wikipedia.org/wiki/Orlat_plaques).
+- **Archers and spearmen:** the "archer coins" of Samarkand show an archer on foot. The first series is among the oldest objects with Sogdian writing, roughly 1st-4th c. AD (Grenet 2003, http://transoxiana.org/Eran/Articles/grenet.html); a late example of c. AD 300-400: https://silkroadnumis.jp/en/c/cen-027. Coins in the name of Hyrcodes, found mainly around Bukhara and dated between the late 2nd c. BC and the 1st c. AD, show a spearman in a belted knee-length coat (https://sullacoins.com/post/hyrcodes-a-nomad-king). Shiji 123 gives the settled people of neighbouring Ferghana bows, spears and mounted archery (https://zh.wikisource.org/wiki/史記/卷123).
+- **Assumption:** no Sogdian shield of this period was found. The wicker shield of the spearmen is invented.
 
 | Name (singular / plural) | Used as | Before | Status | Period | Source | Note |
 |---|---|---|---|---|---|---|
@@ -361,6 +371,9 @@ Checked 2026-12-23. Troops of "The Adventure of Verritus" IV, renamed in issue #
 | Han Jishi | `han_hallbard_man` | Han Spearman | attested | partly, 2nd c. AD | Hou Hanshu 74A (大戟士), https://zh.wikisource.org/wiki/後漢書/卷74上; Hou Hanshu, treatise on officials (劍戟士, palace guards), https://zh.wikisource.org/wiki/後漢書/卷115 | 戟士 "halberdier", found only in these longer terms. Fits the side-bladed weapon. Maoshi (矛士 "spearman") was not found in the Han histories. |
 | Han Jiashi | `han_heavy_hallbard_man` | Han Heavy Spearman | attested | yes | Hou Hanshu 65 (甲士八百, 2nd c. AD), https://zh.wikisource.org/wiki/後漢書/卷65; also in the Shiji and Hanshu | 甲士 "armoured soldier". |
 | Han Sheshi | `han_footman` | Han Archer | attested | yes | Shiji 109 (射士步兵五千人, sent beyond Juyan in 99 BC), https://zh.wikisource.org/wiki/史記/卷109; Hou Hanshu 24 (積射士, AD 77), https://zh.wikisource.org/wiki/後漢書/卷24 | 射士 "shooter, archer". Can include crossbowmen. Gongshou (弓手) was not found in the Han histories. |
+| Dronpadhe | `sogdian_archer` | - | attested | no, later Buddhist texts | [Gharib] no. 3610 (also 3571) | "Archer, bowman"; the first part is dron "bow" (no. 3570). |
+| Padhe | `sogdian_spearman` | - | attested | no, later Buddhist texts | [Gharib] no. 6753 | "On foot, foot soldier". No Sogdian word for a spearman was found. |
+| Azatkar / Azatkart | `sogdian_noble` | - | attested | no, later Christian texts | [Gharib] no. 2342 | "Soldier, military man, officer". That it stands for a noble in the mod is an interpretation. |
 
 ## 3. Other named NPCs
 
