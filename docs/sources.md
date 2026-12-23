@@ -48,6 +48,7 @@ Short titles used in the tables:
     - [Titles](#titles-3)
     - [Troops](#troops-3)
 - [2. Adventure quest characters](#2-adventure-quest-characters)
+  - [Quest troops](#quest-troops)
 - [3. Other named NPCs](#3-other-named-npcs)
 
 ## 1. Factions
@@ -349,6 +350,17 @@ Checked 2026-12-20. Characters of the special quests "The Adventure of Verritus"
 | Wahballah | `ali` (plural, used in texts) | attested | yes | Nabataean whb'lhy (DiCoNab, https://diconab.huma-num.fr/words/index?ag=15&p=1); Greek Ouaballas (Petrantoni, p. 45 n. 71, after Wuthnow 1930, https://books.edizionicafoscari.it/10.30687/978-88-6969-507-0.pdf); Safaitic whblh read /wahballah/ (Al-Jallad, Outline, WH 1860) | "Gift of God (Allah)". Not Palmyrene Wahballat (Vaballathus, "gift of Allat"). |
 | Quintus Favonius Varus | `varus` (name) | attested | no, AD 101-150 | CIL XIII 7381 (Nida, Frankfurt-Heddernheim), https://edh.ub.uni-heidelberg.de/edh/inschrift/HD059878 | Soldier of cohors XXXII voluntariorum on the Germanic frontier; an obscure real person. "Aemilius Varus" was not found (EDH and web; EDCS not reachable). Avoided: Arrius Varus and Alfenus Varus (contemporary officers in Tacitus). |
 | Varus | `varus` (plural, used in texts) | attested | yes | as above; Tacitus, Annals 13.9 (Arrius Varus) | Common cognomen; recalls the Varian disaster of AD 9, which the dialogue jokes about. |
+
+### Quest troops
+
+Checked 2026-12-23. Troops of "The Adventure of Verritus" IV, renamed in issue #47. The names are Chinese in modern pinyin; the pronunciation of the 1st c. AD was different. Chinese has no plural ending, so singular and plural are the same.
+
+| Name (singular / plural) | Used as | Before | Status | Period | Source | Note |
+|---|---|---|---|---|---|---|
+| Xiongnu Qishi | `xingnu_barbarian` | Xiongnu Warrior | reconstructed | yes | Hanshu 94A (匈奴騎 "Xiongnu riders"; 騎士 for the riders of a Yiqu king in Han service), https://24histories.com/hanshu/106; Hou Hanshu 1B (騎士, AD 31), https://zh.wikisource.org/wiki/後漢書/卷1下 | 匈奴騎士 "Xiongnu horseman". Both words are attested, the combination was not found. A Chinese name, because no Xiongnu word for a warrior was found. |
+| Han Jishi | `han_hallbard_man` | Han Spearman | attested | partly, 2nd c. AD | Hou Hanshu 74A (大戟士), https://zh.wikisource.org/wiki/後漢書/卷74上; Hou Hanshu, treatise on officials (劍戟士, palace guards), https://zh.wikisource.org/wiki/後漢書/卷115 | 戟士 "halberdier", found only in these longer terms. Fits the side-bladed weapon. Maoshi (矛士 "spearman") was not found in the Han histories. |
+| Han Jiashi | `han_heavy_hallbard_man` | Han Heavy Spearman | attested | yes | Hou Hanshu 65 (甲士八百, 2nd c. AD), https://zh.wikisource.org/wiki/後漢書/卷65; also in the Shiji and Hanshu | 甲士 "armoured soldier". |
+| Han Sheshi | `han_footman` | Han Archer | attested | yes | Shiji 109 (射士步兵五千人, sent beyond Juyan in 99 BC), https://zh.wikisource.org/wiki/史記/卷109; Hou Hanshu 24 (積射士, AD 77), https://zh.wikisource.org/wiki/後漢書/卷24 | 射士 "shooter, archer". Can include crossbowmen. Gongshou (弓手) was not found in the Han histories. |
 
 ## 3. Other named NPCs
 

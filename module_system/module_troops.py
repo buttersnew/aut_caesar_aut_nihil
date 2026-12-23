@@ -8408,14 +8408,14 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     hero_attrib, wp(500), knows_hero, 0x000000017f0911487e3b9d2488eff53400000000001fa9f80000000000000000],
 
 # wlod 4
-["han_footman", "Han Archer", "Han Archer", tf_male|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet|tf_guarantee_ranged, no_scene, reserved, fac_commoners,
+["han_footman", "Han Sheshi", "Han Sheshi", tf_male|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet|tf_guarantee_ranged, no_scene, reserved, fac_commoners,
     ["itm_chinese_cap_1", "itm_chinese_cap_2", "itm_chinese_shield_1", "itm_chinese_shield_2", "itm_chinese_sword", "itm_chinese_light_1", "itm_chinese_light_2", "itm_leather_boots",
         "itm_bodkin_arrows", "itm_khergit_bow"],
     attrib_level_26, wp(160), knows_level_26, saka_face_1, saka_face_2],
-["han_hallbard_man", "Han Spearman", "Han Spearmen", tf_male|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_commoners,
+["han_hallbard_man", "Han Jishi", "Han Jishi", tf_male|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_commoners,
     ["itm_chinese_cap_1", "itm_chinese_cap_2", "itm_chinese_hallbard", "itm_chinese_light_1", "itm_chinese_light_2", "itm_leather_boots"],
     attrib_level_26, wp(160), knows_level_26, saka_face_1, saka_face_2],
-["han_heavy_hallbard_man", "Han Heavy Spearman", "Han Heavy Spearmen", tf_male|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_commoners,
+["han_heavy_hallbard_man", "Han Jiashi", "Han Jiashi", tf_male|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_commoners,
     ["itm_chinese_cap_1", "itm_chinese_cap_2", "itm_chinese_helm_heavy", "itm_chinese_heavy_1", "itm_chinese_hallbard", "itm_leather_boots"],
     attrib_level_29, wp(190), knows_level_29, saka_face_1, saka_face_2],
 
@@ -8450,7 +8450,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     ],
     attrib_level_26_warrior, wp(250), knows_archer_exp_eastern, 0x00000007e301a1c41792575894daa76400000000001dc4a50000000000000000],
 
-["xingnu_barbarian", "Xiongnu Warrior", "Xiongnu Warrior", tf_male|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_commoners,
+["xingnu_barbarian", "Xiongnu Qishi", "Xiongnu Qishi", tf_male|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, no_scene, reserved, fac_commoners,
     ["itm_leather_boots",
         "itm_sarmatian_cap_1", "itm_sarmatian_cap_2", "itm_sarmatian_cap_3", "itm_sarmatian_cap_4", "itm_kopfband", "itm_nomad_cap",
         "itm_steppe_horse_1", "itm_steppe_horse_2", "itm_steppe_horse_3",
