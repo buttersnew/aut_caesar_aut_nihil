@@ -96937,6 +96937,18 @@ scripts = scripts_hardcoded + [
     (str_store_string, s1, "@{s1}: {s0}"),
     (add_quest_note_from_sreg, "qst_blank_quest_19", ":note", s1, 0),
 ]),
+
+# script_set_scene_wind
+# Sets the wind for trees, grass and crops in the current scene (mb_src.fx: 0 = calm, 1 = storm).
+# Input: arg1 = wind power (0 calm - 4 storm), the same scale as $wind_power
+("set_scene_wind", [
+    (store_script_param, ":wind_power", 1),
+    (val_clamp, ":wind_power", 0, 5),
+    (val_mul, ":wind_power", 25),
+    (set_fixed_point_multiplier, 100),
+    (set_shader_param_float, "@vWindStrength", ":wind_power"),
+    (set_shader_param_float, "@vWindDirection", 3000), # 30 degrees
+]),
 ] + scripts_wse2 + scripts_dplmc
 
 #end of file

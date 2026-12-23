@@ -488,6 +488,30 @@ chariot_triggers = [
 ]
 
 global_common_triggers = [
+# wind of the day for trees, grass and crops (shader)
+(0, 0, ti_once, [], [
+    (assign, "$g_scene_wind_power", "$wind_power"),
+    (call_script, "script_set_scene_wind", "$g_scene_wind_power"),
+]),
+
+# testing: page up / page down change the wind of the scene, the weather of the campaign stays
+(0, 0, 0, [
+    (ge, "$cheat_mode", 1),
+    (this_or_next|key_clicked, key_page_up),
+    (key_clicked, key_page_down),
+], [
+    (try_begin),
+        (key_clicked, key_page_up),
+        (val_add, "$g_scene_wind_power", 1),
+    (else_try),
+        (val_sub, "$g_scene_wind_power", 1),
+    (try_end),
+    (val_clamp, "$g_scene_wind_power", 0, 5),
+    (call_script, "script_set_scene_wind", "$g_scene_wind_power"),
+    (assign, reg1, "$g_scene_wind_power"),
+    (display_message, "@{!}Wind strength: {reg1} (0 = calm, 4 = storm)", message_alert),
+]),
+
 (0, 0, 0, [
     (key_clicked, key_j),
 ], [
@@ -2012,31 +2036,6 @@ nero_lyre_playing,
             (display_log_message, "@Set seasonal shader for quest WLOD 3"),
         (try_end),
     (try_end),
-]),
-
-# init wind
-(0, 0, ti_once, [], [
-    #shader, set wind shader properly
-    (assign, ":shader_wind_strenght", "$wind_power"),
-    # (try_begin),
-    # (eq, ":shader_wind_strenght", 4),
-    # (assign, ":shader_wind_strenght", 2),
-    # (else_try),
-    # (eq, ":shader_wind_strenght", 3),
-    # (assign, ":shader_wind_strenght", 1),
-    # (try_end),
-    # (val_clamp, ":shader_wind_strenght", 0, 3),
-    (val_mul, ":shader_wind_strenght", 10), #wind_power: 0 - 4 -> 0 - 40
-    (val_div, ":shader_wind_strenght", 4), # 0-10
-
-    # (assign, reg1, ":shader_wind_strenght"),
-    # (display_message, "@shader_wind_strenght: {reg1}"),
-
-    (set_fixed_point_multiplier, 10),
-    (set_shader_param_float, "@vWindStrength", ":shader_wind_strenght"),
-    (set_fixed_point_multiplier, 1),
-    (set_shader_param_float, "@vWindDirection", 30), #30 degree
-    (set_fixed_point_multiplier, 100),
 ]),
 
 (0, 0, ti_once, [], [

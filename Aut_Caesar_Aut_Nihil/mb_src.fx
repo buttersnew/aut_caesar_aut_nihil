@@ -21,7 +21,7 @@
 // These changes make the code easier to understand, debug, and maintain in the future.
 // *   **Elimination of "Magic Numbers":** Dozens of unnamed numerical constants throughout both shader files were replaced with named `static const` variables. This makes the code self-documenting. For example:
 //     *   Water effects are now controlled by `COASTAL_CONTRAST`, `FRESNEL_BASE`, etc.
-//     *   Wind and animation are controlled by `TREE_SWAY_AMPLITUDE`, `SAIL_WAVE_SPEED`, etc.
+//     *   Wind and animation are controlled by the `WIND_*` constants, `SAIL_WAVE_SPEED`, etc.
 //     *   Post-effects are controlled by `VIGNETTE_BLUR_STRENGTH`, `SATURATION_MULTIPLIER`, etc.
 // *   **Code Reorganization and Commenting:** Complex pixel shaders, particularly `ps_map_water_new` and `FinalScenePassPS`, were restructured with clear, commented sections (e.g., "1. PARALLAX," "2. LIGHTING," "3. COLOR CORRECTION") to make the rendering pipeline easier to follow.
 // *   **Removed Redundant Code:** Unused or debug-only code, such as the `ps_main_standart_sails` shader, was removed to clean up the file.
@@ -388,16 +388,6 @@ float GetWindAmount(float e)
 	wind = 1.5 + max(0.0, wind - 1.5) * 0.75;
 
 	return wind;
-}
-
-float GetWindAmountNew(float e, float position_z)
-{
-	float wind = vWindStrength * e;
-	wind = 1.5 + max(0.0, wind - 1.5) * 0.75;
-
-	float z_factor = clamp(position_z * 0.03 - 0.01, 0.0, 0.5);
-
-	return wind * z_factor; //!
 }
 
 float GetWindDirection(float e)
@@ -2968,32 +2958,107 @@ PS_OUTPUT ps_main_bump_simple_multitex( VS_OUTPUT_BUMP In, uniform const int Pcf
 	return Output;
 }
 
-// --- Named Constants for Tree Bark Animation ---
-static const float2 TREE_SWAY_AMPLITUDE = float2(0.9h, 1.0h);
-static const float2 TREE_SWAY_PERIOD = float2(0.025h, 100.0h);
-static const float TREE_SWAY_RATE = 1.5h;
+// --- Wind on trees, bushes and grass ---
+// vWindStrength is 0 (calm) to 1 (storm) in missions; the module sets it from $wind_power.
+//
+// Bark and leaves of a tree share ApplyTreeWind. It must depend only on the position: anything that
+// differs between touching parts (texture coordinates, normals, vertex colours) tears the model apart.
+// Keep it nearly linear in the height, without clamps: long trunk triangles are straight and cannot
+// follow a kink, so the leaves next to them would drift away.
+static const float WIND_LEAN = 0.018f;			// steady lean in a storm, metres per metre of height
+static const float WIND_SWING = 0.013f;			// swing along the wind in a storm, metres per metre of height
+static const float WIND_SWING_ACROSS = 0.005f;	// swing across the wind
+static const float WIND_BRANCH_BOB = 0.010f;	// up and down of branches, metres per metre from the trunk
+static const float WIND_LEAF_FLUTTER = 0.007f;	// flutter of leaves, metres per metre from the trunk
+static const float WIND_GRASS_LEAN = 0.08f;		// metres per metre of height
+static const float WIND_GRASS_RIPPLE = 0.08f;
+
+// Strength of all movement: a little is left when it is calm.
+float GetWindStrength()
+{
+	return 0.08f + 0.92f * saturate(vWindStrength);
+}
+
+// Direction the wind blows to (same convention as the sails).
+float2 GetWindVector()
+{
+	float s, c;
+	sincos(vWindDirection * 0.0174532925f, s, c);
+	return float2(-s, c);
+}
+
+// Gusts: waves about 90 and 40 m long that travel with the wind. 0 = lull, 1 = peak.
+float GetWindGust(float2 place, float2 wind_dir)
+{
+	float along = dot(place, wind_dir);
+	float across = dot(place, float2(-wind_dir.y, wind_dir.x));
+	float gust = sin(0.07f * along + 0.021f * across - 0.55f * time_var);
+	gust += 0.6f * sin(0.16f * along - 0.047f * across - 0.97f * time_var);
+	return saturate(0.5f + 0.31f * gust);
+}
+
+// Turns a movement in world space into the space of the model, for any rotation and scale.
+float3 WorldOffsetToLocal(float3 offset)
+{
+	float3x3 frame = (float3x3)matWorld;
+	float3 scale_squared = frame[0] * frame[0] + frame[1] * frame[1] + frame[2] * frame[2];
+	return mul(offset, frame) / max(scale_squared, 0.0001f);
+}
+
+float3 ApplyTreeWind(float3 position, uniform const bool is_leaf)
+{
+	// The same for the whole tree
+	float2 origin = float2(matWorld._m03, matWorld._m13);
+	float tree_phase = dot(origin, float2(0.73f, 1.31f));
+	float tree_time = time_var * (1.0f + 0.12f * sin(tree_phase)); // every tree swings at its own pace
+	float2 wind_dir = GetWindVector();
+	float gust = GetWindGust(origin, wind_dir);
+	float wind = saturate(vWindStrength);
+	float swing = GetWindStrength() * (0.35f + 0.65f * gust);
+
+	float along = WIND_LEAN * wind * wind * (0.35f + 0.65f * gust);
+	along += WIND_SWING * swing * (0.7f * sin(1.5f * tree_time + tree_phase) + 0.3f * sin(2.7f * tree_time + 1.7f * tree_phase));
+	float across = WIND_SWING_ACROSS * swing * sin(1.15f * tree_time + 2.1f * tree_phase);
+
+	// The vertex: relative to the foot of the tree, in metres
+	float3 place = mul((float3x3)matWorld, position);
+	float bend = place.z * (0.75f + 0.0125f * place.z);
+	float reach = min(length(place.xy), 7.0f); // distance from the trunk
+
+	float3 offset;
+	offset.xy = (along * wind_dir + across * float2(-wind_dir.y, wind_dir.x)) * bend;
+	offset.z = WIND_BRANCH_BOB * swing * reach * sin(2.3f * tree_time + tree_phase + dot(place, float3(0.17f, 0.13f, 0.05f)));
+
+	if (is_leaf)
+	{
+		float3 flutter = sin(time_var * float3(5.3f, 6.1f, 4.7f) + dot(place, float3(2.1f, 1.7f, 2.9f)) + float3(0.0f, 2.1f, 4.2f));
+		offset += (WIND_LEAF_FLUTTER * swing * min(reach, 3.0f)) * flutter;
+	}
+
+	return position + WorldOffsetToLocal(offset);
+}
+
+// Grass and crops: the foot stays, the tip follows the gusts at its own place.
+float3 ApplyGrassWind(float3 position)
+{
+	float3 place = mul((float3x3)matWorld, position);
+	float2 world_place = place.xy + float2(matWorld._m03, matWorld._m13);
+	float2 wind_dir = GetWindVector();
+	float gust = GetWindGust(world_place, wind_dir);
+	float wind = saturate(vWindStrength);
+
+	float ripple = sin(2.6f * time_var - dot(world_place, wind_dir) * 1.1f + 0.6f * sin(0.9f * time_var + dot(world_place, float2(0.8f, -0.6f))));
+	float lean = WIND_GRASS_LEAN * wind * gust + WIND_GRASS_RIPPLE * GetWindStrength() * (0.35f + 0.65f * gust) * ripple;
+
+	float height = max(place.z, 0.0f);
+	return position + WorldOffsetToLocal(float3(wind_dir * lean, -0.3f * abs(lean)) * height);
+}
 
 VS_OUTPUT_BUMP vs_main_bump_bark (uniform const int PcfMode, float4 vPosition : POSITION, half3 vNormal : NORMAL, half2 tc : TEXCOORD0,  half3 vTangent : TANGENT, half3 vBinormal : BINORMAL, half4 vVertexColor : COLOR0, half4 vPointLightDir : COLOR1)
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_BUMP, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-
-	if(tc.y < 0.90h)
-	{
-		float timer_variable = TREE_SWAY_RATE * time_var;
-		half2 WorldPosition = (half2)WorldPosit.zy;
-		half2 OriginalPosition = (half2)vPosition.xy;
-
-		half sway_falloff = saturate(pow((1.0h - tc.y) + 0.2h, 2.0h));
-		half treeamp = sway_falloff * TREE_SWAY_AMPLITUDE.x * WindFactor;
-
-		vPosition.x += treeamp * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-		vPosition.x += treeamp * sin((TREE_SWAY_PERIOD.x * 0.5h) * WorldPosition.x + (0.2h * timer_variable));
-		vPosition.y += treeamp * sin((TREE_SWAY_PERIOD.x * 0.76h) * WorldPosition.x + (1.1h * timer_variable));
-		vPosition.z -= 0.3h * sqrt(pow((OriginalPosition.x - vPosition.x), 2.0h));
-	}
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, false);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	Out.Tex0 = tc;
@@ -5716,13 +5781,7 @@ static const float FLORA_SUN_INTENSITY = 0.34h;
 static const float ALPHA_CLIP_THRESHOLD = 0.05h;
 static const float GRASS_ALPHA_CLIP_THRESHOLD = 0.1h;
 
-static const float GRASS_SWAY_AMPLITUDE_SCALE = 0.35h;
-static const float GRASS_SWAY_PERIOD_SCALE_A = 30.5h;
-static const float GRASS_SWAY_PERIOD_SCALE_B = 30.76h;
-static const float GRASS_SWAY_SPEED_A = 0.2h;
-static const float GRASS_SWAY_SPEED_B = 1.1h;
-static const float GRASS_BEND_FACTOR = 0.1h;
-static const float LEAF_SHIMMER_AMOUNT = 0.015h;
+static const float LEAF_SHIMMER_AMOUNT = 0.006h;
 static const float LEAF_SHIMMER_FALLOFF = 0.1h;
 
 struct VS_OUTPUT_FLORA
@@ -5885,34 +5944,16 @@ VS_OUTPUT_FLORA vs_grass(uniform const int PcfMode, float4 vPosition : POSITION,
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-
-	// Only animate the upper parts of the grass blades.
-	bool is_top_vertex = (tc.y < 0.15h) || ((tc.y > 0.165h) && (tc.y < 0.320h)) || ((tc.x > 0.500h) && (tc.y > 0.330h) && (tc.y < 0.640h));
-	if (is_top_vertex)
-	{
-		half2 WorldPosition = (half2)WorldPosit.zy;
-		half2 OriginalPosition = (half2)vPosition.xy;
-		half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * GRASS_SWAY_AMPLITUDE_SCALE);
-
-		vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-		vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_A) * WorldPosition.x + (GRASS_SWAY_SPEED_A * timer_variable));
-		vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_B) * WorldPosition.x + (GRASS_SWAY_SPEED_B * timer_variable));
-		vPosition.z -= GRASS_BEND_FACTOR * sqrt(pow((OriginalPosition.x - vPosition.x), 2.0h));
-	}
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz);
 
 	float4 vWorldPos = mul(matWorld,vPosition);
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float3 P = mul(matWorldView, vPosition).xyz;
 
-    // Leaf shimmering effect.
-    half2 coords = tc;
-	half moveamount = sin(time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor();
-    coords.x += LEAF_SHIMMER_AMOUNT * moveamount;
-	coords.x = lerp(coords.x, tc.x, saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
-
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 	Out.Color = vColor * vAmbientColor;
 
@@ -5981,6 +6022,8 @@ VS_OUTPUT_FLORA_NO_SHADOW vs_grass_no_shadow(float4 vPosition : POSITION, half4 
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_NO_SHADOW, Out);
 
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz);
+
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 	float3 P = mul(matWorldView, vPosition).xyz;
@@ -6042,14 +6085,6 @@ DEFINE_LIGHTING_TECHNIQUE(flora, 0, 0, 0, 0, 0)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // --- Named Constants for Seasonal Flora Effects ---
-static const float LEAF_SWAY_AMPLITUDE_SCALE = 0.5h;
-static const float LEAF_SWAY_SPEED_A = 0.2h;
-static const float LEAF_SWAY_SPEED_B = 1.1h;
-static const float LEAF_FLUTTER_FREQ = 5.0h;
-static const float LEAF_FLUTTER_SPEED_A = 1.75h;
-static const float LEAF_FLUTTER_SPEED_B = 0.25h;
-static const float LEAF_FLUTTER_STRENGTH_A = 0.033h;
-static const float LEAF_FLUTTER_STRENGTH_B = 0.10h;
 
 struct VS_OUTPUT_FLORA_SEASON
 {
@@ -6074,31 +6109,15 @@ VS_OUTPUT_FLORA_SEASON vs_flora_season(uniform const int PcfMode, float4 vPositi
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-
-	// Apply procedural vertex animation for tree sway.
-	half2 WorldPosition = (half2)WorldPosit.zy;
-	half2 OriginalPosition = (half2)vPosition.xy;
-	half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * LEAF_SWAY_AMPLITUDE_SCALE);
-	vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-	vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * 0.5h) * WorldPosition.x + (LEAF_SWAY_SPEED_A * timer_variable));
-	vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * 0.76h) * WorldPosition.x + (LEAF_SWAY_SPEED_B * timer_variable));
-	vPosition.z -= 0.3h * abs(OriginalPosition.x - vPosition.x); // Simplified from sqrt(pow(x,2))
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, true);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 
-	// Leaf shimmering/fluttering effect applied to texture coordinates.
-    half2 coords = tc;
-	half falloff = 1.0h - tc.y;
-	coords.x += (WindFactor * 1.5h * (LEAF_FLUTTER_STRENGTH_A * falloff)) * sin(LEAF_FLUTTER_FREQ * falloff + LEAF_FLUTTER_SPEED_A * timer_variable);
-	coords.x += (WindFactor * 1.5h * (LEAF_FLUTTER_STRENGTH_B * falloff)) * sin(LEAF_FLUTTER_FREQ * falloff + LEAF_FLUTTER_SPEED_B * timer_variable);
-	half moveamount = sin(time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor();
-    coords.x += LEAF_SHIMMER_AMOUNT * moveamount;
-	coords.x = lerp(coords.x, tc.x, saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
-
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 	Out.Color = vColor * (vAmbientColor + vSunColor * FLORA_SUN_TRANSLUCENCY);
 	Out.Color.a *= vMaterialColor.a;
@@ -6165,25 +6184,15 @@ VS_OUTPUT_FLORA_SEASON_NO_SHADOW vs_flora_season_no_shadow(float4 vPosition : PO
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON_NO_SHADOW, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-
-	half2 WorldPosition = (half2)WorldPosit.zy;
-	half2 OriginalPosition = (half2)vPosition.xy;
-	half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * LEAF_SWAY_AMPLITUDE_SCALE);
-	vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-	vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * 0.5h) * WorldPosition.x + (LEAF_SWAY_SPEED_A * timer_variable));
-	vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * 0.76h) * WorldPosition.x + (LEAF_SWAY_SPEED_B * timer_variable));
-	vPosition.z -= 0.3h * abs(OriginalPosition.x - vPosition.x);
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, true);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 
-    half2 coords = tc;
-	half falloff = 1.0h - tc.y;
-	coords.x += (LEAF_FLUTTER_STRENGTH_A * falloff) * sin(LEAF_FLUTTER_FREQ * falloff + LEAF_FLUTTER_SPEED_A * timer_variable);
-	coords.x += (LEAF_FLUTTER_STRENGTH_B * falloff) * sin(LEAF_FLUTTER_FREQ * falloff + LEAF_FLUTTER_SPEED_B * timer_variable);
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 
 	float3 P = mul(matWorldView, vPosition).xyz;
@@ -6243,29 +6252,15 @@ VS_OUTPUT_FLORA_SEASON vs_flora_season_grass(uniform const int PcfMode, float4 v
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-
-	bool is_top_vertex = (tc.y < 0.15h) || ((tc.y > 0.165h) && (tc.y < 0.320h)) || ((tc.x > 0.500h) && (tc.y > 0.330h) && (tc.y < 0.640h));
-	if (is_top_vertex)
-	{
-		half2 WorldPosition = (half2)WorldPosit.zy;
-		half2 OriginalPosition = (half2)vPosition.xy;
-		half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * GRASS_SWAY_AMPLITUDE_SCALE);
-
-		vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-		vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_A) * WorldPosition.x + (GRASS_SWAY_SPEED_A * timer_variable));
-		vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_B) * WorldPosition.x + (GRASS_SWAY_SPEED_B * timer_variable));
-	}
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 
-    half2 coords = tc;
-	half moveamount = sin(time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor();
-    coords.x += LEAF_SHIMMER_AMOUNT * moveamount;
-	coords.x = lerp(coords.x, tc.x, saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 
 	Out.Color = vColor * (vAmbientColor + vSunColor * FLORA_SUN_TRANSLUCENCY);
@@ -6332,29 +6327,16 @@ VS_OUTPUT_FLORA_SEASON_NO_SHADOW vs_flora_season_grass_no_shadow(float4 vPositio
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON_NO_SHADOW, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-
-	bool is_top_vertex = (tc.y < 0.15h) || ((tc.y > 0.165h) && (tc.y < 0.320h)) || ((tc.x > 0.500h) && (tc.y > 0.330h) && (tc.y < 0.640h));
-	if (is_top_vertex)
-	{
-		half2 WorldPosition = (half2)WorldPosit.zy;
-		half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * GRASS_SWAY_AMPLITUDE_SCALE);
-
-		vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-		vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_A) * WorldPosition.x + (GRASS_SWAY_SPEED_A * timer_variable));
-		vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_B) * WorldPosition.x + (GRASS_SWAY_SPEED_B * timer_variable));
-	}
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 	float3 P = mul(matWorldView, vPosition).xyz;
 
-    half2 coords = tc;
-	half moveamount = sin(time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor();
-    coords.x += LEAF_SHIMMER_AMOUNT * moveamount;
-	coords.x = lerp(coords.x, tc.x, saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 
 	Out.Color = vColor * vMaterialColor;
