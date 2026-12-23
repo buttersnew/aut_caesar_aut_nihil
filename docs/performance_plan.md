@@ -1,5 +1,7 @@
 # World map performance plan
 
+Status: steps 0 to 6 are done (December 2026). Open ideas are under "Possible future improvements".
+
 Plan for the next optimizations of campaign (world map) script time, based on a 120-game-day headless campaign
 profile (`python tests/check.py engine campaign --hours 2880`, December 2026, with the trigger-rate and
 war/peace changes already applied).
@@ -8,7 +10,7 @@ war/peace changes already applied).
 number and order of random rolls, same register and string-register values that callers read. Anything that
 changes timing or results is listed separately under "Needs approval" and is not part of this plan.
 
-## Baseline (120 game days, new code)
+## Baseline (120 game days, before step 1)
 
 Total module script time: **138.6 s** (about 48 ms per game hour).
 
@@ -67,6 +69,11 @@ Profile, 120 days, same savegame: `process_alarms` 63.2 s -> 9.6 s (23.4 -> 3.5 
 ms); all module code 171.0 s -> 92.9 s; worst frame 181.9 -> 82.9 ms. (The horde check had raised the old cost
 above the 38.6 s baseline below.) The sortie block cannot add, remove or retype lords or hordes: no script it
 reaches writes `slot_party_type` or creates parties, and its `remove_party` only removes quest parties.
+
+The 120-day differential run also showed a pre-existing error in the trigger:
+`module_simple_triggers.py:11687` (line 11799 at the time) passed the port's party ID to
+`party_set_ai_target_position`, which expects a position register, producing 31 `Invalid Register ID` script errors.
+The call was redundant (`party_set_ai_object` follows it) and was removed in `5412019`.
 
 `module_scripts.py:16204`. Every hour, for one third of all 437 centers (`$g_alarm_modula`), it runs
 `try_for_parties` over **all** parties and keeps only active lord parties and the player (about 300 of several
@@ -256,7 +263,29 @@ can be skipped. Keep the call when `$cheat_mode` is 2 (`s11` is displayed).
 
 **Expected:** the 51 ms stability spike drops to roughly 10 ms; about -5 s total (estimate).
 
-## Step 6: small spikes
+## Step 6: small spikes - done
+
+Done (December 2026):
+6a: `build_close_center_list` lists the pairs of centers closer than 25 once on `trp_province_array` (slots from 1000),
+in the original order; `find_neighbors` builds it when it is missing and otherwise only checks the factions.
+6b: `sort_tournament_participant_troops` calculates the points once per participant (`trp_temp_array_a`) and swaps them
+with the troops.
+6c: the daily food moved from trigger [69] into `player_party_consume_food`. It lists the available food once (owner and
+inventory slot, mules of the follower party first) and again after a stack ran out or after the "nothing to eat"
+branch. `consume_food` is removed.
+Bug fixed before 6c, the only change of the outcome: `consume_food` searched the mules with the inventory size of the
+player, so food in the slots beyond it was counted as available but never eaten.
+Differential tests, 0 differences (6c against the version with the mule fix): 120 days, and about 480 forced states per
+script (up to 350 men, double consumption, follower party, rotten food, only drinks, no food, food only in the last
+mule slots, rations of a lord; tied points and empty places; random owners of the centers). All six planted bugs were
+reported. Not compared: `slot_item_is_checked`, which every reader resets first.
+Profile, 120 days, one run each, average / worst per day: `find_neighbors` 8.2 / 16.2 -> 0.3 / 5.8 ms (the worst is the
+one run that builds the list), tournaments (trigger [83]) 0.9 / 14.2 -> 0.1 / 2.0 ms, food (trigger [69]) 3.2 / 13.8 ->
+0.4 / 0.9 ms. All module code 107.0 -> 102.9 s (includes step 5). The slowest frames are still 77-123 ms: they come from
+the trade good prices and the AI recalculation, not from this step.
+New candidate: `randomly_start_war_peace_new` (trigger [47]), 19.5 ms per day, worst 34.6 ms. Not yet analysed.
+
+Original plan:
 
 | Item | Spike | Change | Note |
 |---|---|---|---|
@@ -279,9 +308,46 @@ can be skipped. Keep the call when `$cheat_mode` is 2 (`s11` is displayed).
 Per step: implement → `python tests/check.py` → differential 120-day run (0 differences) → 120-day profile run
 compared with this baseline → one commit per step with `Changelog: Changed: ...` describing the smoother map.
 
-If all steps work as estimated, total script time drops by roughly 40 % (138 s → about 80-90 s per 120 days)
-and the worst frames fall from 170 ms to about 60-80 ms. These are estimates from code reading; each step is
-measured before the next one starts.
+Result (December 2026, all steps done): all module code 171.0 s before step 1 (hordes already counted, see step 1) ->
+102.9 s per 120 days, about -40 %. The five slowest frames went from 170-110 ms (baseline) to 123-77 ms.
+
+## Possible future improvements
+
+From the profile after step 6 (120 days, 102.9 s in module code). Total times are for 120 days. Nothing here is
+implemented; the ideas come from reading the code and the gains are not measured. The hard rule above applies to all
+of them, except where "changes the outcome" is noted.
+
+**Spikes (visible stutters)**
+
+| Candidate | Now | Idea | Watch out |
+|---|---|---|---|
+| F1 `update_trade_good_prices` (trigger [62], every 72 h) | 49 ms per run, worst 60 ms; leads four of the five slowest frames | Read what does not depend on the good (terrain, faction, bound center) once per center; inline `center_get_consumption` | Prices written earlier in the run feed later production: keep the order of centers and goods, never cache production |
+| F2 AI recalculation (trigger [46]) | 36 ms per recalculation (622 runs, 22.4 s in total), worst 57 ms | Look at `npc_decision_checklist_party_ai` (8.8 s) and `find_center_to_attack_alt` (2.6 s) for work repeated for lords of one faction | Lords read the AI state of earlier lords and roll random numbers: no reordering |
+| F3 `randomly_start_war_peace_new` (trigger [47], daily) | 19.5 ms per day, worst 34.6 ms | `npc_decision_checklist_peace_or_war` (0.58 ms, about 32 calls a day) loops over all parties of the map each time. Collect the kingdom parties with value, faction, original and former faction once per daily run | A declared war or peace runs scripts between the calls: check that they do not change parties or factions, or collect again after one. Dialogs and menus call the script too and need the full scan |
+
+**Total time (smoother fast-forward)**
+
+| Candidate | Now | Idea | Watch out |
+|---|---|---|---|
+| F4 `process_alarms` | 12.6 s, still the largest script | Group the collected lords by faction, as in step 3, and test the relation once per center and faction | `slot_center_last_spotted_enemy` keeps the last match in party order, so grouping must still find the highest position in the list |
+| F5 `count_parties_of_faction_and_party_type` | 3.6 s, 29,500 calls of 0.12 ms | Each call scans all parties for one faction and type. `module_triggers.py:548` and `:553` call it per kingdom: count both types for all factions in one scan at the first call of an hour | Each faction and type is asked at most once per run, so a new caravan does not change a later count; confirm that creating one creates no other party of these types. Menus use the script as well |
+| F6 Cohorts: `cohort_describe_strength_to_s5_and_refil` with its helpers | 8.3 s | `cohort_mark_claimed_troops` (3.1 s, 147,000 calls) builds a party from every cohort template just to list its troops. Keep the troops of each template in a list | `party_add_template` may roll random numbers; first test whether the sequence stays the same |
+| F7 Trigger [55], lords attach to towns (every 0.1 h) | 2.3 s | Loops over all heroes 10 times per game hour; test the cheapest condition that rejects most lords first | The conditions have no side effects, but keep the order of the lords |
+| F8 Trigger [122], scouts (every 0.2 h) | 2.2 s | Loops over all parties to find a few scouts. Keep a list or a count of scouts and skip the loop when there are none | Scouts are created and destroyed in several places |
+| F9 `script_execude_debug_message` | 0.5 s, 1.25 M calls | Called at the start of every trigger, but its body is commented out. Remove the call from the triggers that run every frame, or everywhere | Smallest gain, no risk for the game; the calls are handy to find a crashing trigger |
+
+Suggested order: F3 (clear cause, daily stutter), F5 (simple), F4, F1, then F6. F2 has the largest total but the highest
+risk. Engine callbacks (`game_get_party_speed_multiplier`, `game_check_party_sees_party`, 8.5 s) cost 0.8-1.5 us per
+call; little is left to gain there without calling them less often, which the engine decides.
+
+Beyond that, larger gains need changes of the outcome (next section). The most useful one would be spreading the price
+update (F1) over several frames, because it causes most of the remaining slowest frames.
+
+**For the next tests:** a normal run covers rare states badly (large player army, follower party, rations of a lord). For
+steps 5 and 6 a temporary compiler plugin with an extra trigger put the game into random states and called the
+tested scripts through the wrappers of the differential test, followed by planted bugs to prove that the test sees
+them. That driver is not in the repository; making it an option of `tests/check.py engine campaign --diff` would save
+time in every further step. Runs with a large player army should be profiled as well.
 
 ## Needs approval (would change the outcome, not part of this plan)
 
@@ -296,8 +362,8 @@ measured before the next one starts.
 
 ## Bugs found in the original code (not fixed)
 
-Found while reading the code for step 5 (December 2026). They are older than the optimizations and were left as they
-are, because no step may change results. Found by reading, not tried in the game, except 4.
+Found while reading the code for steps 4 and 5 (December 2026). They are older than the optimizations and were left
+as they are, because no step may change results. Found by reading, not tried in the game, except 4.
 
 1. **Recruiting argument "can unify the world" ignores the player's lands** (`rebellion_arguments` in
    `module_scripts.py`, `argument_victory`). The strength should be 5 per center of the candidate's side minus 40, but
@@ -317,6 +383,36 @@ are, because no step may change results. Found by reading, not tried in the game
    `evaluate_realm_stability` no longer reaches it outside cheat modes 1 and 2;
    `calculate_troop_political_factors_for_liege` still does for its other callers. Fix: skip the arguments without a
    liege.
+5. **Wrong operation for some heroes' title** (`dplmc_print_commoner_at_arg1_says_sir_madame_to_s0` in
+   `module_scripts_dplmc.py:4437`). `(assign, ":title_level", "str_dplmc_sirmadame")` assigns a string ID to the title
+   level instead of storing the string in `s0`. It should be `(str_store_string, s0, "str_dplmc_sirmadame")`, as in the
+   subordinate script at line 4341. The title stays `sir/madam` instead of `sir/madame`, and `reg0` returns a string
+   ID instead of 1. Separate from item 2 in the same script.
+6. **Stale `reg6` in the refill cost debug message** (`module_simple_triggers.py:1512`). After
+   `script_cohort_describe_strength_to_s5_and_refil` with `refil_y = 1`, the trigger adds `reg6` to `:refill_costs`.
+   On the AI-lord path the script never writes `reg6` (only for the player at `module_scripts.py:78565`, or in
+   description mode at `:78628`), so the sum is garbage. It is only shown with `$cheat_mode >= 1`
+   (`module_simple_triggers.py:1520`), so gameplay is not affected. Fix: return the actual refill cost in a defined
+   register, or set `reg6` in refill mode.
+
+## Related bugs fixed while the optimizations ran
+
+Found in nearby bug reports, not while reading for an optimization step, and fixed in the same period.
+
+1. **Steppe hordes did not fight and were invisible to the campaign AI** (`module_party_templates.py`,
+   `header_parties.py`, `module_scripts.py`, `module_scripts_hardcoded.py`). Both horde templates used
+   `merchant_personality` (aggressiveness 0), carried goods, and spawned without `slot_party_type`, so they never
+   attacked and settlements, nearby-strength checks and lords' sight checks ignored them. Fixed in `5412019` with
+   `horde_personality`, `spt_horde`, `script_horde_init`, visible hordes and no goods flag. Hordes in older saves
+   still do not get `spt_horde`; left open.
+2. **Horde cached strength was calculated only at spawn** (`script_horde_init`). The value froze at the spawn terrain
+   and never followed losses. The calculation was removed and hordes were left out of `process_alarms`.
+3. **The player's faction was neutral to the Alans** (`module_factions.py:53`). `fac_player_supporters_faction` had no
+   `("alans", -0.15)` entry, so as Emperor Roman armies ignored Alan Raiders and did not join battles against them.
+   Fixed in `7a35f01`.
+4. **Upgraded custom legion troops were not counted in their cohort**
+   (`script_cohort_describe_strength_to_s5_and_refil`, `script_cohort_refill_garrison`). A hardcoded whitelist missed
+   custom troops, so AI generals recruited replacements indefinitely. Fixed in `5412019`.
 
 ## Open questions to settle during implementation
 
@@ -325,5 +421,5 @@ are, because no step may change results. Found by reading, not tried in the game
 - ~~Full read of `decide_faction_ai` and `lord_get_home_center` (side effects, registers). (Step 3)~~ Not needed:
   3c was dropped.
 - Callers of `evaluate_realm_stability`: which registers and strings they read afterwards. (Step 5a)
-- Do centers ever change position (`find_neighbors` precompute)? (Step 6a)
+- ~~Do centers ever change position (`find_neighbors` precompute)? (Step 6a)~~ No: no script moves a center.
 - Free slot ranges for all scratch arrays (check with `tests/check.py` `slot-overlap` and a usage scan).
