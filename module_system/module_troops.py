@@ -655,6 +655,10 @@ syrian_helm_heavy = ["itm_pilos_chad", "itm_pilos_chad_2", "itm_parthian_helm_ca
 
 syrian_scale_armor = ["itm_syrian_scale_1", "itm_syrian_scale_2", "itm_syrian_scale_3"]
 syrian_scale_armor_heavy = ["itm_heavy_syrian_scale_1", "itm_heavy_syrian_scale_2", "itm_heavy_syrian_scale_3"]
+#only for cavalry; purple cloaks (musculata_statue_3 and _heavy_3) are kept for lords
+syrian_musculata_medium = ["itm_musculata_statue_4", "itm_musculata_statue_5"]
+syrian_musculata = ["itm_musculata_statue_1", "itm_musculata_statue_2"]
+syrian_musculata_heavy = ["itm_musculata_statue_heavy_1", "itm_musculata_statue_heavy_2"]
 
 syrian_spears = ["itm_syrian_spear_1_145", "itm_syrian_spear_2_150", "itm_eastern_spear_149"]
 syrian_lances = ["itm_syrian_lance_180", "itm_syrian_lance_180", "itm_syrian_spear_2_150"] #shock cavalry with shields
@@ -1541,7 +1545,7 @@ troops = [
 
 ["palmyra_cataphract", "Palmyraius Cataphractus", "Palmyraii Cataphracti", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
     ["itm_palmyran_sword_97", "itm_old_spear_2", "itm_syrian_lance_180", "itm_graves_simple_2", "itm_mak_helm_3", "itm_mak_helm_4", "itm_old_round_shield_1", "itm_old_round_shield_2", "itm_old_round_shield_3", "itm_old_round_shield_4",
-        "itm_pilos_chad_2", "itm_palmyran_lamellar_armor_heavy_1", "itm_palmyran_lamellar_armor_heavy_2", "itm_palmyran_lamellar_armor_heavy_3"]+syrian_shield_round_noble+horse_arab,
+        "itm_pilos_chad_2", "itm_palmyran_lamellar_armor_heavy_1", "itm_palmyran_lamellar_armor_heavy_2", "itm_palmyran_lamellar_armor_heavy_3"]+syrian_musculata_heavy+syrian_shield_round_noble+horse_arab,
     attrib_level_29, wp(180), knows_level_29, eastern_man_face_middle_1, eastern_man_face_old_2],
 
 ["mercenaries_end", "mercenaries_end", "mercenaries_end", 0, no_scene, reserved, fac_commoners, [], def_attrib|level(4), wp(60), knows_common, mercenary_face_1, mercenary_face_2],
@@ -2960,17 +2964,17 @@ troops = [
     []+syrian_lances+syrian_scale_armor+syrian_tunic+syrian_helm+syria_foot_cives+syrian_shield_round+syrian_shield_round_noble+horse_arab,
     attrib_level_26, wp_melee(170), knows_level_26, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["syrian_horseman_vet", "Rakkaba D-Dayyaqa (vet)", "Rakkabe D-Dayyaqe (vet)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_syrian,
-    []+syrian_lances+syrian_scale_armor+syrian_helm+syria_foot_cives+syrian_shield_round+syrian_shield_round_noble+horse_arab,
+    []+syrian_lances+syrian_scale_armor+syrian_musculata_medium+syrian_helm+syria_foot_cives+syrian_shield_round+syrian_shield_round_noble+horse_arab,
     attrib_level_29, wp_melee(180), knows_level_29, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 ["syrian_heavy_cav", "Rakkaba D-Zerya", "Rakkabe D-Zerya", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
-    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
+    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_musculata+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
     attrib_level_26, wp_melee(165), knows_level_26, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["syrian_heavy_cav_exp", "Rakkaba D-Zerya (exp)", "Rakkabe D-Zerya (exp)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
-    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
+    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_musculata+syrian_musculata_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
     attrib_level_29, wp_melee(175), knows_level_29, eastern_man_face_younger_1, eastern_man_face_old_2],
 ["syrian_heavy_cav_vet", "Rakkaba D-Zerya (vet)", "Rakkabe D-Zerya (vet)", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
-    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
+    ["itm_leather_gloves", "itm_palmyran_sword_97"]+syria_foot_cives+syrian_scale_armor_heavy+syrian_musculata_heavy+syrian_helm_heavy+kontos+horse_parth_half_cataphract,
     attrib_level_31, wp_melee(185), knows_level_31, eastern_man_face_younger_1, eastern_man_face_old_2],
 
 
@@ -4873,7 +4877,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     knight_attrib_3, wp(270), knight_skills_3, 0x000000093604318b416d49bb04ac27a500000000001d9a9c0000000000000000,],
 
 ["kingdom_23_lord", "Malka Ma'nu, son of Abgar", "Ma'nu, son of Abgar", tf_hero, no_scene, reserved, fac_kingdom_23,
-    ["itm_eastern_shoe_b", "itm_heavy_syrian_scale_3", "itm_pilos_chad_2",
+    ["itm_eastern_shoe_b", "itm_musculata_statue_heavy_3", "itm_pilos_chad_2",
         "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_lance", "itm_cataphract_horse_parthian_2",
         "itm_arab_noble_tunic_2", "itm_ring_2"],
     knight_attrib_1, wp(270), knight_skills_1, 0x000000091805318d251b89d69d71d96c00000000001da8d30000000000000000,],
@@ -5063,15 +5067,15 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     ["itm_lance", "itm_parthian_cataphract_axe", "itm_cataphract_horse_parthian_2", "itm_cataphract_boots", "itm_mail_mittens", "itm_sarranid_elite_armor", "itm_armenian_helm_heavy_2", "itm_eastern_shoe_r", "itm_sarranid_cloth_robe_fancy_3"], knight_attrib_1, wp(120), knight_skills_1, 0x0000000c06046151435b5122a37756a400000000001c46e50000000000000000,],
 
 ["knight_6_1", "Osrhoenian Lord", "Achaimenes", tf_hero, no_scene, reserved, fac_kingdom_23,
-    ["itm_eastern_shoe_r", "itm_heavy_syrian_scale_2", "itm_pilos_chad",
+    ["itm_eastern_shoe_r", "itm_musculata_statue_2", "itm_pilos_chad",
         "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_lance", "itm_cataphract_horse_parthian_1",
         "itm_arab_noble_tunic_2", "itm_ring_2"], knight_attrib_1, wp(130), knight_skills_1|knows_trainer_3, 0x00000000600c2084486195383349eae500000000001d16a30000000000000000,],
 ["knight_6_9", "Osrhoenian Lord", "Kophenes", tf_hero, 0, reserved, fac_kingdom_23,
-    ["itm_eastern_shoe_y", "itm_heavy_syrian_scale_1", "itm_pilos_chad_2",
+    ["itm_eastern_shoe_y", "itm_musculata_statue_5", "itm_pilos_chad_2",
         "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_lance", "itm_cataphract_horse_parthian_3",
         "itm_arab_noble_tunic_1", "itm_ring_2"], knight_attrib_4, wp(220), knight_skills_4|knows_trainer_5, 0x0000000dde0040c4549dd5ca6f4dd56500000000001e291b0000000000000000,],
 ["knight_6_17", "Osrhoenian Lord", "Spitamenes", tf_hero, 0, reserved, fac_kingdom_23,
-    ["itm_eastern_shoe_b", "itm_heavy_syrian_scale_3", "itm_pilos_chad",
+    ["itm_eastern_shoe_b", "itm_musculata_statue_4", "itm_pilos_chad",
         "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_lance", "itm_cataphract_horse_parthian_3",
         "itm_arab_noble_tunic_1", "itm_ring_2"], knight_attrib_2, wp(150), knight_skills_2, 0x000000007f0462c32419f47a1aba8bcf00000000001e7e090000000000000000,],
 
@@ -5080,7 +5084,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["knight_6_4", "Parthian Lord", "Artostes", tf_hero, 0, reserved, fac_kingdom_6, ["itm_cataphract_boots", "itm_sarranid_mace_1", "itm_cataphract_horse_parthian_1", "itm_cataphract_helm6", "itm_mamluke_mail", "itm_mail_mittens", "itm_eastern_shoe_b", "itm_sarranid_cloth_robe_fancy_3"], knight_attrib_4, wp(220), knight_skills_4, 0x00000009bf084285050caa7d285be51a00000000001d11010000000000000000,],
 
 ["knight_6_5", "King of Adriabane", "Monobaz the Older", tf_hero, 0, reserved, fac_kingdom_6, [
-    "itm_eastern_shoe_y", "itm_heavy_syrian_scale_1", "itm_pilos_chad_2",
+    "itm_eastern_shoe_y", "itm_musculata_statue_3", "itm_pilos_chad_2",
     "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_parthian_kontos_1_270", "itm_cataphract_horse_parthian_3",
     "itm_arab_noble_tunic_1", "itm_ring_3"
 ], knight_attrib_5, wp(250), knight_skills_5, 0x000000002a084003330175aae175da9c00000000001e02150000000000000000,],
@@ -5088,7 +5092,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["knight_6_6", "Parthian Lord", "Belesys", tf_hero, 0, reserved, fac_kingdom_6, ["itm_cataphract_boots", "itm_sarranid_mace_1", "itm_cataphract_horse_parthian_3", "itm_cataphract_helm6", "itm_mamluke_mail", "itm_mail_mittens", "itm_eastern_shoe_y", "itm_sarranid_cloth_robe_fancy_3"], knight_attrib_1, wp(130), knight_skills_1, 0x00000001830043834733294c89b128e200000000001259510000000000000000,],
 
 ["knight_6_7", "King of Hatra", "Worod", tf_hero, 0, reserved, fac_kingdom_6, [
-    "itm_eastern_shoe_b", "itm_heavy_syrian_scale_3", "itm_parthian_helm_cavalry_heavy_2",
+    "itm_eastern_shoe_b", "itm_musculata_statue_heavy_2", "itm_parthian_helm_cavalry_heavy_2",
     "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_parthian_kontos_2_270", "itm_cataphract_horse_parthian_2",
     "itm_arab_noble_tunic_2", "itm_ring_1"
 ], knight_attrib_2, wp(160), knight_skills_2, 0x000000001508c24133227e37ab46da9d000000000017a7150000000000000000,],
@@ -5099,7 +5103,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["knight_6_12", "Parthian Lord", "Ordanes", tf_hero, 0, reserved, fac_kingdom_6, ["itm_cataphract_boots", "itm_sarranid_mace_1", "itm_cataphract_horse_parthian_3", "itm_cataphract_helm6", "itm_mamluke_mail", "itm_mail_mittens", "itm_eastern_shoe_y", "itm_sarranid_cloth_robe_fancy_3"], knight_attrib_2, wp(160), knight_skills_2|knows_trainer_5, 0x0000000035104084635b74ba5491a7a400000000001e46d60000000000000000,],
 
 ["knight_6_13", "Parthian Lord", "Monobaz the Younger", tf_hero, 0, reserved, fac_kingdom_6, [
-    "itm_eastern_shoe_b", "itm_heavy_syrian_scale_3", "itm_pilos_chad",
+    "itm_eastern_shoe_b", "itm_musculata_statue_1", "itm_pilos_chad",
     "itm_leather_gloves", "itm_palmyran_gladius_rich", "itm_parthian_kontos_1_270", "itm_cataphract_horse_parthian_2",
     "itm_arab_noble_tunic_2", "itm_ring_1"
 ], knight_attrib_3, wp(190), knight_skills_3, 0x00000000001021435b734d4ad94eba9400000000001eb8eb0000000000000000,],
@@ -5110,7 +5114,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     "itm_parthian_cataphract_axe",
     "itm_cataphract_horse_parthian_3",
     "itm_parthian_helm_cavalry_heavy_1",
-    "itm_heavy_syrian_scale_2",
+    "itm_musculata_statue_heavy_1",
     "itm_sarranid_cloth_robe_fancy_3"
 ], knight_attrib_5, wp(250), knight_skills_5, 0x000000001b0c4185369a6938cecde95600000000001f25210000000000000000,],
 

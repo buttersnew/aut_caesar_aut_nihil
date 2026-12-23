@@ -77243,7 +77243,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_palmyran_gladius_rich"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_lance"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_pilos_chad_2"),
-        (troop_set_inventory_slot, "trp_player", ek_body, "itm_heavy_syrian_scale_3"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_musculata_statue_heavy_3"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_eastern_shoe_b"),
         (troop_set_inventory_slot, "trp_player", ek_gloves, "itm_leather_gloves"),
         (troop_set_inventory_slot, "trp_player", ek_horse, "itm_cataphract_horse_parthian_2"),
