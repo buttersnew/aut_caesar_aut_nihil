@@ -4426,6 +4426,10 @@ slot_aux_commander_end = 270 #we have 19 units
 
 slot_aux_legion_begin    = 300
 
+#pairs of centers closer than 25, see script_build_close_center_list
+slot_close_centers_end_begin  = 1000 #one slot per center
+slot_close_centers_list_begin = 2000 #center IDs, about 1600
+
 decision_governorship       = 1
 decision_honorary_title     = 2
 decision_reward             = 3

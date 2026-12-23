@@ -61331,7 +61331,15 @@ scripts = scripts_hardcoded + [
 ]),
 
 #end
+# script_find_neighbors
+# Input: none
+# Output: none (slot_faction_neighbors_begin + kingdom is 1 for factions with centers closer than 25 to each other)
+# Centers never move, so the close pairs are listed only once (script_build_close_center_list).
 ("find_neighbors", [
+    (try_begin),
+        (troop_slot_eq, "trp_province_array", slot_close_centers_end_begin, 0), #not listed yet
+        (call_script, "script_build_close_center_list"),
+    (try_end),
     (store_sub, reg0, kingdoms_end, kingdoms_begin),
     (try_for_range, ":faction_1", kingdoms_begin, kingdoms_end),
         (try_for_range, ":faction_2", 0, reg0),
@@ -61339,16 +61347,19 @@ scripts = scripts_hardcoded + [
             (faction_set_slot, ":faction_1", ":slot", 0),
         (try_end),
     (try_end),
+    (assign, ":list_end", slot_close_centers_list_begin),
     (try_for_range, ":center_1", centers_begin, centers_end),
         (store_faction_of_party, ":faction_1", ":center_1"),
-        (store_add, ":already_done", ":center_1", 1),
-        (try_for_range, ":center_2", ":already_done", centers_end),
+        (assign, ":list_begin", ":list_end"), #the list begins where the one of the center before ended
+        (store_sub, ":end_slot", ":center_1", centers_begin),
+        (val_add, ":end_slot", slot_close_centers_end_begin),
+        (troop_get_slot, ":list_end", "trp_province_array", ":end_slot"),
+        (try_for_range, ":list_slot", ":list_begin", ":list_end"),
+            (troop_get_slot, ":center_2", "trp_province_array", ":list_slot"),
             (store_faction_of_party, ":faction_2", ":center_2"),
             (store_add, ":slot", slot_faction_neighbors_begin, ":faction_2"),
             (val_sub, ":slot", kingdoms_begin),
             (faction_slot_eq, ":faction_1", ":slot", 0),
-            (store_distance_to_party_from_party, ":distance", ":center_2", ":center_1"),
-            (lt, ":distance", 25),
             (faction_set_slot, ":faction_1", ":slot", 1),
             #set for OTHER neighbor
             (store_add, ":slot", slot_faction_neighbors_begin, ":faction_1"),
@@ -97072,6 +97083,28 @@ scripts = scripts_hardcoded + [
     (set_fixed_point_multiplier, 100),
     (set_shader_param_float, "@vWindStrength", ":wind_power"),
     (set_shader_param_float, "@vWindDirection", ":direction"),
+]),
+
+# script_build_close_center_list
+# Input: none
+# Output: none
+# Lists for every center the later centers (higher ID) closer than 25 on trp_province_array, for script_find_neighbors.
+# slot_close_centers_end_begin + index of the center = end of its list; it begins where the list of the center before it
+# ends (the first one at slot_close_centers_list_begin).
+("build_close_center_list", [
+    (assign, ":list_slot", slot_close_centers_list_begin),
+    (try_for_range, ":center_1", centers_begin, centers_end),
+        (store_add, ":next_center", ":center_1", 1),
+        (try_for_range, ":center_2", ":next_center", centers_end),
+            (store_distance_to_party_from_party, ":distance", ":center_2", ":center_1"),
+            (lt, ":distance", 25),
+            (troop_set_slot, "trp_province_array", ":list_slot", ":center_2"),
+            (val_add, ":list_slot", 1),
+        (try_end),
+        (store_sub, ":end_slot", ":center_1", centers_begin),
+        (val_add, ":end_slot", slot_close_centers_end_begin),
+        (troop_set_slot, "trp_province_array", ":end_slot", ":list_slot"),
+    (try_end),
 ]),
 ] + scripts_wse2 + scripts_dplmc
 
