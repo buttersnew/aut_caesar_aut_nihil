@@ -641,6 +641,9 @@ global_common_triggers = [
     (store_trigger_param_1, ":agent_no"),
     # (agent_get_troop_id, ":troop", ":agent_no"),
     # (neq, ":troop", "trp_phalanx"),
+    (agent_is_active, ":agent_no"),
+    (agent_is_human, ":agent_no"),
+    (agent_is_alive, ":agent_no"),
     (agent_ai_set_can_crouch, ":agent_no", 0),
 ]),
 
