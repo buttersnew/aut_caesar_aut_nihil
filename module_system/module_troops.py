@@ -2099,7 +2099,7 @@ troops = [
     ["itm_nubian_war_bow", "itm_arrows", "itm_bodkin_arrows"]+meroitic_daggers+meroitic_tunic+meroitic_foot+meroitic_feathers,
     attrib_level_23_warrior, wpe(140, 170, 170, 170), knows_archer_exp, nubian_man_face_younger_1, nubian_man_face_middle_2],
 ["nubian_archer_vet", "Fai-pite (vet)", "Fai-pite (vet)", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged, no_scene, reserved, fac_culture_nubian,
-    ["itm_african_longbow", "itm_bodkin_arrows", "itm_gauntles_1"]+meroitic_swords+meroitic_tunic+meroitic_padded+meroitic_foot+meroitic_wig,
+    ["itm_nubian_war_bow", "itm_bodkin_arrows", "itm_gauntles_1"]+meroitic_swords+meroitic_tunic+meroitic_padded+meroitic_foot+meroitic_wig,
     attrib_level_26_warrior, wpe(160, 190, 190, 190), knows_archer_elit, nubian_man_face_younger_1, nubian_man_face_middle_2],
 
 ["nubian_skirmisher", "Kalashire", "Kalashire", tf_male_black|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_nubian,
