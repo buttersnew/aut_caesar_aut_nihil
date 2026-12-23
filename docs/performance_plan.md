@@ -1,0 +1,305 @@
+# World map performance plan
+
+Plan for the next optimizations of campaign (world map) script time, based on a 120-game-day headless campaign
+profile (`python tests/check.py engine campaign --hours 2880`, December 2026, with the trigger-rate and
+war/peace changes already applied).
+
+**Hard rule for every step: the game outcome must not change.** Same decisions, same values written, same
+number and order of random rolls, same register and string-register values that callers read. Anything that
+changes timing or results is listed separately under "Needs approval" and is not part of this plan.
+
+## Baseline (120 game days, new code)
+
+Total module script time: **138.6 s** (about 48 ms per game hour).
+
+| Area | Total | Worst single call | Share |
+|---|---|---|---|
+| `process_alarms` (hourly) | 38.6 s | 28.6 ms | 28 % |
+| Faction/lord AI recalculation (trigger [46], 532 real runs) | 27.6 s | 77.9 ms | 20 % |
+| Engine callbacks (speed, sight, wage, skill modifier) | ~18 s | 1-2 ms | 13 % |
+| Realm stability + faction strength (trigger [8]) | 6.7 s | 51.5 ms | 5 % |
+| Lady locations (`get_kingdom_lady_social_determinants`) | 3.4 s | < 2 ms | 2 % |
+| Trade good prices (every 72 h) | 2.9 s | **99.0 ms** | 2 % |
+| Merchant inventories (`refresh_center_inventories`, weekly) | 1.3 s | **98.7 ms** | 1 % |
+| Daily war/peace + `find_neighbors` (trigger [47]) | 3.0 s | 41.3 ms | 2 % |
+| Food consumption (trigger [69]) / tournaments (trigger [83]) | < 1 s | 23 / 21 ms | - |
+
+Worst frames of the run: 170, 123, 122, 120, 110 ms. They are always a combination of
+`update_trade_good_price_for_party` / `refresh_center_inventories` (economy), the nearby-strength search of the AI
+recalculation, and `process_alarms`.
+
+Two goals follow from this:
+1. **Total time** (smooth fast-forward on the map): `process_alarms`, AI recalculation, engine callbacks.
+2. **Spikes** (visible stutters): economy (99 ms), AI recalculation (78 ms), realm stability (52 ms).
+
+## Step 0: reusable differential test (done)
+
+Implemented as `python tests/check.py engine campaign --diff <scripts> [--diff-base <ref>] --hours 2880`
+(`tests/mstest/difftest.py`, documented in the `warband-testing` skill). Differences to the outline below: the
+build is a sandbox copy instead of a git worktree; outputs are compared in Lua tables instead of a WSE2
+dictionary, with details (call, object, slot, old and new value) instead of invalid troop ids; slots are
+recorded while they are written, so computed slot arrays are covered; state-changing operations are compared
+as a sequence, inventories are restored, and party/quest operations do not run in the old version (a difference
+after them can be a false alarm, the report names them). `--diff-selftest` checks that each kind of
+difference is reported.
+
+Original outline: every step below is verified the same way as the war/peace refactor, which found 0
+differences in 3,661 calls over 120 days. Turn that one-off setup into a reusable helper so each step costs
+minutes, not hours:
+
+- Build the test version in a temporary git worktree (never in the working tree).
+- Keep the old script unchanged as `<name>_old` (taken from `HEAD`), the new one as `<name>_new`, and make
+  `<name>` a wrapper that draws a seed, runs old with `(set_random_seed)`, saves all outputs, reseeds, runs new, and
+  raises a script error (a distinct invalid troop id per output) on any difference. The new result is kept.
+- Save string outputs in a WSE2 dictionary (`dict_create` / `dict_set_str`), not in string registers: game
+  scripts write registers such as `s72` (`troop_get_player_relation`), which produced a false difference once.
+- Compare at least: `reg0`-`reg4` (or every register the callers read), the strings the script writes, every slot
+  the script writes (per center / party / faction / troop), and one extra random draw after each version (proves
+  the same number of random rolls).
+- Sanity checks per test build: seeding repeats the sequence, and a deliberately broken comparison is reported.
+- Run 120 game days, then a 120-day profile run for the spike numbers.
+
+## Step 1: `process_alarms` (largest total, low risk) - done
+
+Done (December 2026): one collecting pass into `trp_temp_array_c` (player, lords, steppe hordes), then each center
+scans that list. Differential test against the horde version: 0 differences in 2,678 calls over 120 days.
+Profile, 120 days, same savegame: `process_alarms` 63.2 s -> 9.6 s (23.4 -> 3.5 ms per call, worst 50.3 -> 10.7
+ms); all module code 171.0 s -> 92.9 s; worst frame 181.9 -> 82.9 ms. (The horde check had raised the old cost
+above the 38.6 s baseline below.) The sortie block cannot add, remove or retype lords or hordes: no script it
+reaches writes `slot_party_type` or creates parties, and its `remove_party` only removes quest parties.
+
+`module_scripts.py:16204`. Every hour, for one third of all 437 centers (`$g_alarm_modula`), it runs
+`try_for_parties` over **all** parties and keeps only active lord parties and the player (about 300 of several
+thousand). About 146 × all parties ≈ 300k-450k iterations per hour, almost all of them failing the same filter.
+
+**Change:** one `try_for_parties` before the center loop collects the qualifying parties (same filter, ascending
+party id) into a scratch array; the center loop iterates that array. The body stays unchanged, including the live
+reads of `slot_party_cached_strength` and the faction.
+
+**Why identical:** the filter only reads `party_is_active`, `slot_party_type` and the party id; the array contains
+the same parties in the same order, so `slot_center_last_spotted_enemy` (last match wins) is unchanged. The scan
+calls no scripts and rolls no random numbers.
+
+**To verify first:** the sortie block of one center (`party_detach`, `script_party_set_ai_state`,
+`script_add_notification_menu`) runs before later centers are scanned. Confirm that nothing it calls can
+deactivate a party, change `slot_party_type`, or create a lord party. If unsure, keep the faction read live
+(already planned) and re-check `party_is_active` per array entry.
+
+**Expected:** about 8-10× faster, roughly **-30 s** of 138 s and about -20 ms in the worst frames.
+**Scratch storage:** slots on a dedicated troop or party, checked free with the faction-slot style scan used for
+`slot_faction_temp_peace_or_war_ally`.
+
+## Step 2: economy spikes (largest spikes) - done
+
+Done (December 2026): `build_bound_village_index` lists the villages of every center (counting sort, ascending
+village order, no size limit) on `trp_temp_array_a` (list start), `trp_temp_array_b` (list end) and
+`trp_temp_array_c` (village ids). `update_trade_good_prices` and `refresh_center_inventories` build it at the start
+and set `$g_bound_village_index_ready` for their run; the raw-material average and
+`good_price_affects_good_production` use the list only while the flag is 1 and keep the original scan otherwise
+(menus, dialogs). The refresh stores the second loop's production per good in the first loop (after the village
+ids on `trp_temp_array_c`) and leaves `reg0` as the old second loop did. 2c's terrain hoist was dropped (small gain,
+needs a new parameter). Differential test: 0 differences in 40 price runs and 17 refreshes over 120 days; selftest
+detected every kind of difference (the random mutation is missed on the very first call of a run, a quirk of the
+tool). Profile, 120 days: `update_trade_good_prices` 3.2 s -> 2.0 s, worst 119.2 -> 63.3 ms (what remains is the
+production and consumption per center and good); `refresh_center_inventories` 1.5 s -> 0.35 s, worst 117.5 -> 29.5
+ms. The worst frames are now led by the nearby-strength search (step 3).
+
+Original plan:
+
+### 2a. Bound-village lists instead of 287-village scans
+`update_trade_good_price_for_party` (`module_scripts.py:5662`), `good_price_affects_good_production` (`:32634`) and
+`refresh_center_inventories` (`:50491`, `:50532`) each loop over all 287 villages to find the ones bound to one
+town, per good and per center: about 1.6 million iterations per inventory refresh and about 1.1 million per price
+update.
+
+**Change:** at the start of each run, one pass over the villages builds per-town lists (count + village ids, in
+ascending order) in scratch slots; the scan sites loop over the list.
+
+**Why identical:** `slot_village_bound_center` is only written by `give_village_to_center` and the latifundium
+creation, neither of which runs inside these scripts; same villages, same order, same per-village integer
+divisions. The list is rebuilt every run, never cached across runs.
+
+### 2b. `refresh_center_inventories`: compute production once
+Loop 1 and loop 2 compute the same town and village production per good. Store the three values loop 2 needs
+in loop 1. Nothing read by production changes inside the refresh. The per-town random roll and the
+`troop_add_merchandise` order stay where they are.
+
+### 2c. Smaller items
+- Skip the bound-village scan when the center itself is a village (it can never match), after a one-off check
+  that no village is bound to a village.
+- Hoist `party_get_current_terrain` out of `center_get_consumption` per center.
+
+**Not allowed inside one price run:** caching production across goods or centers. Prices written earlier in the
+same run feed into later production (for example tools read the new iron price, ale reads the old grain price).
+2a keeps every read and write in the original order.
+
+**Expected:** the 99 ms spikes of both scripts drop to roughly 40-60 ms. These are estimates; measure.
+
+## Step 3: AI recalculation (trigger [46]) - done
+
+Done (December 2026): 3a and 3b as one change. After phase 1, `init_ai_calculation` collects the counted lords once
+(same filter, hero order, then the player) on `trp_temp_array_c` and groups them by faction on `trp_temp_array_a`
+(6 slots per lord: party, commander or -1, `str`, `str/2`, `str/4`, `str/8`), with the factions on
+`trp_temp_array_b`. Per target, one `store_relation` per faction skips neutral factions as a whole, the divided
+strength is read at offset `2 + distance / 5` (exact for integer distances below 20), and each faction's sum goes
+to friend or enemy. Centers and party targets have their own inner loop (no follower check for centers). The old
+script `party_calculate_and_set_nearby_friend_enemy_follower_strengths` is removed.
+Differential test: 0 differences in 540 calls over 120 days. (The first run found a bug in the faction lookup,
+which compared stale group slots, and a false alarm of the tool: `troop_inventory_slot_get_*` now counts as a
+reading operation in `tests/mstest/difftest.py`.)
+Profile, 120 days: the nearby search went from 21.6 ms per recalculation (1,768 ms over 82 runs in a 20-day
+profile of `HEAD`) to 9.2 ms (`init_ai_calculation` self time, 4,970 ms over 541 runs, including the phase 1 loops):
+about -58 %, roughly -6.7 s per 120 days and -12 ms in the frames of the recalculation.
+
+3c dropped: `lord_get_home_center` costs 2.3 s per 120 days in total (about 2.2 calls per checklist run); caching
+inside the checklist would save well under 1 s, and the scripts called between the call sites would all have to be
+proven not to change its inputs.
+
+New candidate found in the profiles: `cohort_describe_strength_to_s5_and_refil` (13.9 s per 120 days including
+`cohort_mark_claimed_troops` 3.0 s and `cohort_count_troop` 1.9 s, 80k calls). Not yet analysed.
+
+Original plan:
+
+`init_ai_calculation` (`module_scripts.py:19995`) calls
+`party_calculate_and_set_nearby_friend_enemy_follower_strengths` (`:19919`) for about 665 targets (all centers,
+all lord parties, the player). Each call loops over all 305 heroes plus the player and repeats the same per-lord
+work (occupation, led party, active, faction, cached strength). 353,845 calls, 14.7 s.
+
+**3a. Compact lord list.** After phase 1 of `init_ai_calculation`, collect (party, faction, cached strength,
+AI state, AI object) of every qualifying lord once; the nearby search loops over that list.
+Why identical: the search is a pure function of a snapshot. It only writes the three nearby-strength slots of
+the target, which nothing inside the search reads. Sums are integer additions, so order does not matter.
+
+**3b. Inline the nearby search** into `init_ai_calculation` (removes about 665 script calls per run and the
+`heroes_end` player special case).
+
+**3c. Cache `lord_get_home_center` per checklist run** in `npc_decision_checklist_party_ai` (called again in up to
+8 fall-through branches). Only after reading the rest of `lord_get_home_center` for side effects; the cached path
+must set `reg0` as the call did.
+
+**Must stay untouched:** `calculate_troop_ai` → `party_set_ai_state` → `troop_does_business_in_center` rolls random
+numbers and changes wealth and slots, and each lord reads the AI state set by the previous lord. Never skip,
+reorder or merge these calls.
+
+**Expected:** roughly -7 to -10 s and about -30 ms on the 78 ms spike (estimate).
+
+## Step 4: engine callbacks (many tiny calls) - done
+
+Done (December 2026), 4a-4f plus one larger item found in the profile after step 3: a cohort refill
+(`cohort_describe_strength_to_s5_and_refil` with `refil_y` = 1) computed the upkeep with `cohort_members_wage` for
+every troop that needed no soldiers, although only the description (`refil_y` = 0) shows it. That call led through
+`game_get_troop_wage` and the leader's skills to most of the 7.0 M `cf_is_high_officer` calls. It is now skipped for
+refills; `reg0`-`reg2` differ after such a refill, no caller reads them.
+Differential tests over 120 days, 0 differences: refill 83,466 calls (without `reg0`-`reg2` and
+`set_trigger_result`), wage 154,206, skill modifier 156,977, party speed 3,767,113, party sight 4,048,009,
+production 1,721,328. Not covered by the headless run: cohort screens, party window, sailing of the player.
+Profile, 120 days: all module code 115.9 s -> 107.0 s (-8.9 s, about -8 %). Including called scripts: refill
+13.9 -> 8.3 s, party sight 5.2 -> 3.1 s, party speed 6.0 -> 5.5 s, production 2.8 -> 2.6 s. One run each, so small
+differences are within the noise.
+
+Original plan:
+
+Each is a small saving per call, but they run millions of times.
+
+| Item | Where | Change | Why identical |
+|---|---|---|---|
+| 4a | `game_get_skill_modifier_for_troop`, leadership loop (`module_scripts_hardcoded.py:8463`, also `:8440`) | Range prefilter on the officer troop ids before `call_script, "script_cf_is_high_officer"` / `cf_is_low_officer` (4.79 M calls) | The prefilter is a superset of the officer list; the scripts have no side effects; failing either way fails the same iteration. Use symbolic `trp_` names, never numbers |
+| 4b | `game_get_troop_wage` (`:5226`) | Compute persuasion only when level > 23; drop the dead first `store_faction_of_party` | Value only used there; `reg0` is overwritten at the end |
+| 4c | `game_get_party_speed_multiplier` (`:8618`) | Read `slot_party_on_water` and `slot_party_type` once after the land/water block; one `get_party_ai_behavior` read for both lord branches | Nothing writes those slots after the block; the two behaviours are exclusive |
+| 4d | `game_check_party_sees_party` (`:8544`) | Inline `get_relation_between_parties` | Same factions → relation 100, never < 0; `reg0` is restored by the script |
+| 4e | `game_get_skill_modifier_for_troop` | Move the intelligence read into the book-skill branches | Pure read, only used there |
+| 4f | `center_get_production` | Cheap pre-check before the second `good_price_affects_good_production` chain | Branches are exclusive |
+
+Loop breaks use the module's existing idiom of assigning the loop's end variable (for example
+`module_scripts.py:7959`), never the loop counter. **Expected:** roughly -4 to -6 s total (estimate).
+
+Excluded until tested: replacing `get_troop_item_amount` with `store_item_kind_count` (stack counting and `reg0`
+may differ), and caching `cohort_count_troop` (`party_add_template` may roll random numbers).
+
+## Step 5: realm stability and lady locations - done
+
+Done (December 2026), branch `perf-step5`. 5a and 5b are one change inside `evaluate_realm_stability`: faction and
+liege are resolved once per realm, the members with their relation to the liege are collected once
+(`trp_temp_array_a`: relation slot, `trp_temp_array_b`: weight), and each lord sums over that list. There is no
+fallback for the player as liege as planned below: that case was the worst spike. Only `$cheat_mode` 1 and 2 keep
+the full script, for its messages. `calculate_troop_political_factors_for_liege` stays for dialogs; its FACTOR 2 and
+`evaluate_realm_stability` must be changed together (noted in both).
+5c: the search for a lady's home ends at a relation of 20 (spouse, the maximum). Skipping centers of a lord that was
+already checked was dropped: at most about 2 s per 120 days are left, and it needs a new troop slot and a global.
+Differential tests, 0 differences: 120 days as a vassal, 60 days independent, 30 days as ruler of Rome (player set as
+leader at the start), and about 4,250 realm and 6,900 lady calls per save in forced states (ruler, co-ruler, vassal,
+no leader, foreign leader, talk troop, all cheat modes, random relations, families and owners), with every lord's
+score compared through a hash. Of seven planted bugs six were reported; the seventh changes nothing (a leader's
+relation with himself is 0). Not compared, because no caller reads them: `reg2`-`reg17`, `reg56`, `reg57`, `s11`,
+`s14`, `s15`, `s60`, `s72`, `s73`; and `s31`, the lady's name after a renaming that the old run does not execute.
+Profile, 60 days as ruler of Rome, one run each: `evaluate_realm_stability` 3,528 -> 168 ms, worst call 52.8 -> 2.5
+ms; `get_kingdom_lady_social_determinants` 2,029 -> 1,514 ms; all module code 54.0 -> 50.5 s.
+
+Original plan:
+
+
+**5a. Political score only.** `evaluate_realm_stability` (`module_scripts.py:39631`) calls
+`calculate_troop_political_factors_for_liege` for every lord of the realm but only uses `reg3`. The script also
+computes security (two loops over all centers), morality, ideology (`rebellion_arguments`) and more, and does
+O(members²) relation calls. A dedicated helper that computes only the `reg3` path (`:40189-40253`), with a fallback
+to the full script for the player as liege, `fac_player_faction` and `$cheat_mode` ≠ 0.
+**Risk: medium.** The full script leaves `reg1`-`reg17`, `s15` and others set; all callers of
+`evaluate_realm_stability` must be checked to ignore them (6 call sites). The differential test must compare
+`reg3` for every (lord, liege) pair and all registers callers read.
+
+**5b. `rel(member, liege)` once per realm** instead of once per (lord, member).
+
+**5c. Lady locations.** `get_kingdom_lady_social_determinants` (`:41036`) calls
+`troop_get_family_relation_to_troop(lady, castle_lord)` for every walled center of the faction; centers held by
+the same lord repeat the identical call. Only the first center of each lord can win (strict `gt`), so later ones
+can be skipped. Keep the call when `$cheat_mode` is 2 (`s11` is displayed).
+
+**Expected:** the 51 ms stability spike drops to roughly 10 ms; about -5 s total (estimate).
+
+## Step 6: small spikes
+
+| Item | Spike | Change | Note |
+|---|---|---|---|
+| 6a `find_neighbors` (`:61080`) | 15 ms daily | Precompute once the list of center pairs closer than 25; daily only re-evaluate factions on that list | Verify centers never move; keep the final `reg0` |
+| 6b tournaments (trigger [83]) | 21 ms | Cache `get_troop_priority_point_for_tournament` per participant before the exchange sort (8,000 → 128 calls) | Same comparisons and swaps; keep the final `reg0` |
+| 6c food (trigger [69]) | 23 ms | Recompute available food only after a stack ran out | Exactly one random roll per man must stay; **medium-high risk**, last |
+
+## Order and checkpoints
+
+| Order | Step | Risk | Main gain |
+|---|---|---|---|
+| 1 | Step 0 helper | - | Fast, repeatable verification |
+| 2 | Step 1 `process_alarms` | Low | ~-30 s total, ~-20 ms in worst frames |
+| 3 | Step 2 economy | Low-medium | 99 ms spikes → ~50 ms |
+| 4 | Step 3 AI recalculation | Low (3a/3b), medium (3c) | ~-8 s, 78 ms → ~50 ms |
+| 5 | Step 4 callbacks | Low | ~-5 s |
+| 6 | Step 5 stability | Medium | 52 ms → ~10 ms |
+| 7 | Step 6 small spikes | Low-high | 15-23 ms spikes |
+
+Per step: implement → `python tests/check.py` → differential 120-day run (0 differences) → 120-day profile run
+compared with this baseline → one commit per step with `Changelog: Changed: ...` describing the smoother map.
+
+If all steps work as estimated, total script time drops by roughly 40 % (138 s → about 80-90 s per 120 days)
+and the worst frames fall from 170 ms to about 60-80 ms. These are estimates from code reading; each step is
+measured before the next one starts.
+
+## Needs approval (would change the outcome, not part of this plan)
+
+- Spreading periodic work over several frames or hours: price updates in batches, staggered merchant restocking,
+  `process_alarms` with a larger modula, the daily war/peace run spread over the day. Changes when things happen
+  and the random sequence.
+- Lower frequencies: AI recalculation throttling, realm stability every few days, lady relocation less often.
+- Skipping work: villages in the nearby-strength search (their values are read in battle code), unchanged
+  factions in realm stability, goods without production in the price update.
+- Caching across runs: production, party strengths, family relations, priority points between tournaments.
+- Approximations: cheaper distance checks, spatial grids with different rounding, capping tournament size.
+
+## Open questions to settle during implementation
+
+- `process_alarms`: can the sortie block change a party's active state, type or faction? (Step 1)
+- Maximum number of villages bound to one town (size of the scratch lists). (Step 2a)
+- ~~Full read of `decide_faction_ai` and `lord_get_home_center` (side effects, registers). (Step 3)~~ Not needed:
+  3c was dropped.
+- Callers of `evaluate_realm_stability`: which registers and strings they read afterwards. (Step 5a)
+- Do centers ever change position (`find_neighbors` precompute)? (Step 6a)
+- Free slot ranges for all scratch arrays (check with `tests/check.py` `slot-overlap` and a usage scan).
