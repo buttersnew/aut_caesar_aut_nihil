@@ -129,7 +129,7 @@ Level: 23
 Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
-Shields: `old_round_shield`, `ad_mixed_round_shields`
+Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`
 Headgear: `pilos_chad`, `parthian_helm_cavalry_heavy`
 Armor: `syrian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
 Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`
@@ -139,7 +139,7 @@ Level: 26
 Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
-Shields: `old_round_shield`, `ad_mixed_round_shields`
+Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`
 Headgear: `pilos_chad`, `parthian_helm_cavalry_heavy`
 Armor: `syrian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
 Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`

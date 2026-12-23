@@ -144,7 +144,7 @@ Level: 23
 Melee: `shortened_spear`
 Ranged: `arabian_bow`
 Ammo: `arrows`
-Shields: `arabian_oval_shield`
+Shields: `arabian_oval_shield`, `nabatean_shield_medusa`, `nabatean_shield_rosette`
 Headgear: `desert_padded_hat_a`, `headcloth`, `tuareg_new_1_green`, `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_green`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`
 Armor: `caligea`, `sarranid_mail_shirt`, `arabian_armor_b`, `archers_vest`, `skirmisher_armor`, `sarranid_leather_armor`, `centurio_east_graves`
 
@@ -155,7 +155,7 @@ Level: 23
 Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
-Shields: `old_round_shield`, `ad_mixed_round_shields`
+Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`
 Headgear: `pilos_simple`, `eastern_helm`
 Armor: `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `syrian_scale`, `arabian_tunic`, `sarranid_cloth_robe`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `judean_tunic`
 

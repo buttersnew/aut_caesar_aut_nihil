@@ -162,7 +162,7 @@ Level: 18
 Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`
 Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
-Shields: `old_round_shield`, `ad_mixed_round_shields`
+Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`
 Headgear: `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`, `phrygian_cap_red`, `phrygian_cap_blue`, `phrygian_cap_white`
 Armor: `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `arabian_tunic`, `sarranid_cloth_robe`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `judean_tunic`
 

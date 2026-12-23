@@ -77246,7 +77246,7 @@ scripts = scripts_hardcoded + [
     (else_try), # Maliku
         (eq, ":king", "trp_kingdom_33_lord"),
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_nabatean_sword_90"),
-        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_1"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_nabatean_shield_medusa"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_mail_coif"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_2"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_centurio_east_graves"),
@@ -77258,7 +77258,7 @@ scripts = scripts_hardcoded + [
     (else_try), # Karib'il Watar Yuhan'im
         (eq, ":king", "trp_kingdom_34_lord"),
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_southern_semitic_sword_91_noble"),
-        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_4"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_southern_semitic_shield_bull"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_pilos_brass_with_turban_red"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_3"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_eastern_shoe_r"),
