@@ -39,6 +39,7 @@ Load the matching skill before starting the task.
 | `ancient-linguist` | Researching historical names, titles, places and troop terms, and documenting their sources in `docs/sources.md` |
 | `mod-website` | The website and its deployment |
 | `historical-image-prompts` | Historically accurate image generation prompts |
+| `historical-picture-research` | Finding, downloading and documenting pictures of real ancient objects: shield patterns, symbols, weapons, clothing |
 | `bug-triage` | Reading and sorting player bug reports: crashes, scenes, bugged features, balance, not-a-bug |
 | `changelog` | Player-facing changelogs, `docs/changelog/`, and GitHub release notes |
 
