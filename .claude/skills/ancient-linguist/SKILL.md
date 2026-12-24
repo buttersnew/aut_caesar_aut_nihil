@@ -13,18 +13,20 @@ This skill describes the method only. Cultures, languages, sources and decisions
 | What | Where |
 |---|---|
 | Period of the mod | Setting line in `AGENTS.md` |
+| Culture and language of each people, faction and settlement | `docs/cultures_and_languages.md`; every settlement: `python tools/culture_maps/draw_maps.py --list` |
 | Names already researched, their sources and works already in use | `docs/sources.md` |
 | Sources to start a search with (not a limit) | `docs/research_sources.md` |
 | Language and meaning of existing troop names | `website_content/data/troop_translations.csv` |
 | Names in the game | module files, by entry id |
 
 ## 1. Choose the language
-1. See which language the culture uses so far: the csv, its block in `docs/sources.md`, and its other names in the module files. Stay consistent with it, unless research shows that it is wrong.
-2. For a culture without names, find out what its people spoke and what they wrote in the period. The two can differ. Prefer the spoken language. If too little of it is known, use the language the culture wrote in, or reconstruct from its closest relatives.
-3. Cities, court, army and countryside can use different languages. Choose the one of the group that is named.
-4. Use the stage of the language that fits the period, not an older or later one. If only another stage is attested, say so in the source entry.
-5. Do not mix languages within one name, unless the mix itself is attested.
-6. Names given by outsiders are the last choice, for example what a foreign author called a people.
+1. Look up the language of the people, faction or settlement in `docs/cultures_and_languages.md`. It can differ from the language of its culture.
+2. See which language the culture uses so far: the csv, its block in `docs/sources.md`, and its other names in the module files. Stay consistent with it, unless research shows that it is wrong.
+3. For a culture without names, find out what its people spoke and what they wrote in the period. The two can differ. Prefer the spoken language. If too little of it is known, use the language the culture wrote in, or reconstruct from its closest relatives.
+4. Cities, court, army and countryside can use different languages. Choose the one of the group that is named.
+5. Use the stage of the language that fits the period, not an older or later one. If only another stage is attested, say so in the source entry.
+6. Do not mix languages within one name, unless the mix itself is attested.
+7. Names given by outsiders are the last choice, for example what a foreign author called a people.
 
 ## 2. Find the name
 1. Prefer a name or term attested for this culture in or near the period.

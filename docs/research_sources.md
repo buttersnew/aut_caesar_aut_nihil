@@ -89,9 +89,17 @@ Works on archive.org are given by their id. The full text is at `https://archive
 | Corippus, Iohannis (ed. 1820): `flaviicresconiic00cori` | Many Moorish names, but 6th c. AD |
 | Rhys, Lectures on Welsh Philology (1877): `lecturesonwelsh00rhysgoog` | Ogam and early British names |
 | Paul the Deacon, History of the Langobards (Foulke tr.): `historyoflangoba00pauluoft` | Germanic names, 8th c. source |
+| Mullen and Woudhuysen (eds.), Languages and Communities in the Late-Roman and Post-Imperial Western Provinces (2023), open access: https://doi.org/10.1093/oso/9780198888956.001.0001 | Which languages were spoken in Spain, Gaul, Britain, Ireland and Africa |
+| Beltrán Lloris and Jordán Cólera, "Celtibérico", Palaeohispanica 20 (2020), pp. 631-688: https://zaguan.unizar.es/record/147064/files/texto_completo.pdf | Celtiberian language, texts and names. In Spanish |
+| Grbić, Rhesis 7.1 (2016), pp. 56-65: https://ojs.unica.it/index.php/rhesis/article/download/5594/5463 | Lists of native names from Dalmatia and Pannonia in four groups: Illyrian, Delmato-Pannonian, North Adriatic, Noric (pp. 58-59) |
+| Al-Jallad, "Pre-Islamic Arabic" (2020), pp. 37-55: https://langsci-press.org/catalog/view/235/1804/1830-1 | Which languages were spoken and written in Arabia |
+| Gippert and Dum-Tragut (eds.), Caucasian Albania. An International Handbook (2023), open access: https://doi.org/10.1515/9783110794687; chapter on the language: https://titus.uni-frankfurt.de/personal/jg/pdf/jg2022f.pdf | Language of the Caucasian Albanians. The texts are later than the 1st c. |
+| Hatke, Rocznik Orientalistyczny 75.2 (2022), pp. 43-102: https://doi.org/10.24425/ro.2022.143574 | Ge'ez inscriptions, history of Aksum and Himyar. 2nd to 6th c. |
 | Pleiades, e.g. https://pleiades.stoa.org/places/698596572/json; all places: https://atlantides.org/downloads/pleiades/json/ | Ancient places with position and literature, all regions |
 
 ## Where to begin for each culture
+
+Which people lived where, and what they spoke: [cultures_and_languages.md](cultures_and_languages.md). A * marks a culture that the game does not have yet.
 
 | Culture | Begin with |
 |---|---|
@@ -107,7 +115,13 @@ Works on archive.org are given by their id. The full text is at `https://archive
 | Parthian and Osrhoenian | Schmitt, Justi, Iranica, Annals 6 and 11-15, Josephus, Cureton |
 | Judean | Josephus, Cooke |
 | Berber | Jongeling, Rebuffat, Gsell, Chabot, Annals 2-4, Pliny 5, Corippus |
+| Syrian | Cooke (Palmyrene), OGIS II, Cureton, CAL |
 | Roman | EDH persons, PIR (2nd ed. index, then 1st ed.), Dessau, Schulze, Histories |
+| Gallic * | Caesar, Holder, EDH persons |
+| Hispanic * | Beltrán and Jordán, EDH persons |
+| Illyrian * | Grbić, EDH persons |
+| Thracian * | Dana (supplement 12), LGPN (volume IV), Tomaschek |
+| Punic * | Jongeling |
 
 Wikipedia and Wiktionary are fine for finding names and literature, but cite the work behind them.
 
@@ -176,4 +190,5 @@ The most useful first. Libraries can often send a copy of a single article.
 - **Closed until 4 Jan 2027:** all Huma-Num sites, so the Thematic Dictionary of Ancient Arabia ([Yule]) and DICONAB.
 - **No connection from a cloud session:** OpenEdition Journals, SabaWeb, web.archive.org, dokumen.pub, the Epigraphik-Datenbank Clauss/Slaby, Nomen et Gens, the inscriptions of Roman Tripolitania and Cyrenaica. They may work from another machine.
 - **Only for people in a browser** (bot check or refusal): Papyri.info, the journals of Heidelberg University Library, Academia.edu, eScholarship, Wiley, Brill, Britannica, Numista, Trismegistos, Thesaurus Linguae Aegyptiae. If an agent needs one of these, someone has to open it and pass on the text.
+- **Refused an agent on 24 Dec:** Encyclopaedia Iranica (error 403), Oxford Academic, core.ac.uk. OAPEN allows only a few requests and then threatens a ban, so do not fetch its books by script.
 - **Hardly usable:** Hommel, Süd-arabische Chrestomathie (handwritten, page images only); Bechtel, Historische Personennamen (Greek lost in the text, and the page images broke off).

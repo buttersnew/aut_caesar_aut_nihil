@@ -17,7 +17,8 @@ Load `warband-core` before editing module files, `ancient-linguist` for every na
 | Minor faction (one town, a ruler, raiders) | `nasamones` .. before `minor_kingdoms_end` | `nasamones` | `references/minor-and-bandit.md` |
 | Bandit / rebel faction | after `kingdoms_end` .. before `nasamones` | `autololes` | `references/minor-and-bandit.md` |
 
-- A culture is a faction entry that only carries troop slots, scenes, names, buildings and looks. Kingdoms, minor factions and bandits point to one via `slot_faction_culture`; centers via `slot_center_culture`.
+- What a culture is, which people belongs to which culture and language, and when a new culture is justified: `docs/cultures_and_languages.md`. In short: a culture is a way of life, the language is a separate matter.
+- Technically, a culture is a faction entry that only carries troop slots, scenes, names, buildings and looks. Kingdoms, minor factions and bandits point to one via `slot_faction_culture`; centers via `slot_center_culture`.
 - Reusing an existing culture is far cheaper than creating one: troops, scenes, map icons, buildings and clothing come for free.
 - Commit `6d28b06` added Gaetuli and Garamantes (kingdoms 28/29), Nasamones and Baquates (minor) and Autololes (bandits) in one go; `git show 6d28b06 -- module_system/module_*.py` is the worked example. Do **not** copy it blindly; see `references/pitfalls.md`.
 

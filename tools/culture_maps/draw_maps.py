@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""Draw the culture map and the language map of the mod, about AD 50-70, on the terrain of the campaign map.
+
+    python tools/culture_maps/draw_maps.py            # writes docs/maps/cultures.png and docs/maps/languages.png
+    python tools/culture_maps/draw_maps.py --list     # every settlement: culture today, researched culture, languages
+
+data.py says which culture and which languages every settlement and every named people has; the reasons and sources
+are in docs/cultures_and_languages.md. Land belongs to the nearest settlement or people of data.py, measured as
+travel over the terrain. The borders are therefore approximate. Needs numpy and Pillow.
+"""
+import argparse
+import heapq
+import math
+import os
+import re
+import sys
+from collections import Counter
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path[:0] = [HERE, os.path.join(ROOT, "tools", "map_icons"),
+                os.path.join(ROOT, ".claude", "skills", "warband-factions", "scripts")]
+import data  # noqa: E402
+import faction_inventory  # noqa: E402
+import mapinfo  # noqa: E402
+
+MAP_TXT = os.path.join(ROOT, "Aut_Caesar_Aut_Nihil", "map.txt")
+OUT = os.path.join(ROOT, "docs", "maps")
+
+X0, X1, Y0, Y1 = -335, 335, -262, 232  # part of the campaign map that is drawn, in map units
+SCALE = 4  # pixels per map unit
+HEAD = 150  # height of the title band in pixels
+
+# Terrain codes of map.txt: 0, 6 sea and lake, 7 sea route, 8 river, 1 mountain, 5 desert, 9 empty desert
+WATER = (0, 6, 7)
+RIVER, MOUNTAIN, EMPTY = 8, 1, 9
+COST = {0: 4.0, 6: 4.0, 7: 4.0, 8: 1.3, 1: 1.8, 5: 1.2, 10: 1.2, 11: 1.2, 12: 1.2, 13: 1.2}  # everything else 1.0
+REACH = 42  # land farther from every settlement and people than this stays empty
+
+HUES = {"blue": "#257de0", "orange": "#f47230", "aqua": "#00b894", "yellow": "#f2a600", "magenta": "#ee7fac",
+        "green": "#008a17", "violet": "#6a4ce2", "red": "#ec4647", "grey": "#7a7a7a"}
+TINTS = {1: 0.16, 2: 0.34, 3: 0.52, 4: 0.70}  # share of the hue in the area colour, the rest is white
+SEA_COLOR, EMPTY_COLOR, RIVER_COLOR = (237, 241, 245), (250, 250, 249), (128, 152, 178)
+INK, INK_2 = (25, 25, 25), (90, 90, 90)
+
+FONTS = {
+    "bold": ("Inter-SemiBold.otf", "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", "seguisb.ttf", "arialbd.ttf",
+             "DejaVuSans-Bold.ttf"),
+    "regular": ("Inter-Regular.otf", "/usr/share/fonts/opentype/inter/Inter-Regular.otf", "segoeui.ttf", "arial.ttf",
+                "DejaVuSans.ttf"),
+    "italic": ("Inter-Italic.otf", "/usr/share/fonts/opentype/inter/Inter-Italic.otf", "segoeuii.ttf", "ariali.ttf",
+               "DejaVuSans-Oblique.ttf"),
+}
+
+
+def font(style, size):
+    for name in FONTS[style]:
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    sys.exit(f"No font found for the style '{style}'; add one to FONTS.")
+
+
+def rgb(hexcode):
+    return tuple(int(hexcode[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def tint(hue, step):
+    share = TINTS[step] * (0.7 if hue == "grey" else 1)
+    return tuple(round(255 + (c - 255) * share) for c in rgb(HUES[hue]))
+
+
+# --- settlements ---------------------------------------------------------------------------------------------------
+
+def settlements():
+    """Every town, castle, village and minor town with its culture today and its row of data.py."""
+    model = faction_inventory.Model()
+    province = {}
+    for script in ("initialize_government_types", "init_desert_cities", "game_start"):
+        for _, _, line in model.scripts.get(script, []):
+            if line.lstrip().startswith("#"):
+                continue
+            m = re.search(r'party_set_slot, "p_(\w+)", slot_center_province, p_(\w+)', line)
+            if m:
+                province[m.group(1)] = m.group(2)
+    result = []
+    for pid in list(model.towns) + list(model.castles) + list(model.villages) + list(model.minor_towns):
+        party = model.parties[pid]
+        result.append({"id": pid, "name": party["name"].replace("_", " "), "x": float(party["pos"][0]),
+                       "y": float(party["pos"][1]),
+                       "province": province.get(pid) or province.get(model.bound.get(pid)),
+                       "today": re.sub(r"^(fac_)?culture_", "", model.center_culture(pid) or "none")})
+    names = Counter(s["name"] for s in result)
+    used, unknown = set(), []
+    for s in result:
+        key = s["id"] if s["id"] in data.PLACES else s["name"]
+        if key in data.PLACES and (key == s["id"] or names[key] == 1):
+            row = data.PLACES[key]
+            used.add(key)
+        elif s["province"] in data.PROVINCES:
+            row = data.PROVINCES[s["province"]]
+        else:
+            unknown.append(f"{s['name']} ({s['id']}): province {s['province']} is not in PROVINCES")
+            continue
+        s["culture"], s["language"], s["second"] = row[:3]
+        s["alone"] = data.ALONE in row[3:]
+    unknown += [f"{key}: not a settlement, or a name that occurs twice" for key in set(data.PLACES) - used]
+    if unknown:
+        sys.exit("data.py does not fit the module:\n  " + "\n  ".join(sorted(unknown)))
+    return result
+
+
+def differs(s):
+    """True where the mod gives the settlement another culture today than the research does."""
+    return data.CULTURES[s["culture"]][3] != s["today"]
+
+
+# --- areas ---------------------------------------------------------------------------------------------------------
+
+def raster(V, F, T, scale):
+    """Terrain code of every pixel."""
+    im = Image.new("L", ((X1 - X0) * scale, (Y1 - Y0) * scale), 0)
+    draw = ImageDraw.Draw(im)
+    P = np.stack([(V[:, 0] - X0) * scale, (Y1 - V[:, 1]) * scale], axis=1)
+    for code, tri in zip(T.tolist(), P[F].reshape(len(F), 6).tolist()):
+        draw.polygon(tri, fill=code)
+    return np.asarray(im)
+
+
+def grow(terrain, seeds):
+    """Index of the nearest seed for every map unit, by travel cost; -1 where none is in reach."""
+    h, w = terrain.shape
+    cost = np.ones(256)
+    for code, value in COST.items():
+        cost[code] = value
+    cost[EMPTY] = np.inf
+    step = np.pad(cost[terrain], 1, constant_values=np.inf).ravel().tolist()
+    W = w + 2
+    best, owner = [math.inf] * len(step), [-1] * len(step)
+    heap = []
+    for i, (x, y) in enumerate(seeds):
+        cell = (int(Y1 - y) + 1) * W + int(x - X0) + 1
+        best[cell], owner[cell] = 0.0, i
+        heap.append((0.0, cell))
+    heapq.heapify(heap)
+    moves = [(-1, 1.0), (1, 1.0), (-W, 1.0), (W, 1.0), (-W - 1, 1.414), (-W + 1, 1.414), (W - 1, 1.414), (W + 1, 1.414)]
+    while heap:
+        c, cell = heapq.heappop(heap)
+        if c > best[cell]:
+            continue
+        for d, length in moves:
+            n = cell + d
+            new = c + length * step[n]
+            if new < best[n] and new <= REACH:
+                best[n], owner[n] = new, owner[cell]
+                heapq.heappush(heap, (new, n))
+    return np.array(owner).reshape(h + 2, W)[1:-1, 1:-1]
+
+
+def smooth(classes, count):
+    """Class map in map units -> class map in pixels with rounded borders."""
+    h, w = classes.shape
+    best = np.full((h * SCALE, w * SCALE), 0.08, np.float32)
+    winner = np.full(best.shape, -1, np.int16)
+    kernel = np.array([1, 4, 6, 4, 1], np.float32) / 16
+    for k in range(count):
+        ys, xs = np.nonzero(classes == k)
+        if not len(ys):
+            continue
+        a, b, c, d = max(ys.min() - 4, 0), min(ys.max() + 5, h), max(xs.min() - 4, 0), min(xs.max() + 5, w)
+        field = (classes[a:b, c:d] == k).astype(np.float32)
+        for axis in (0, 1):
+            field = np.apply_along_axis(np.convolve, axis, field, kernel, mode="same")
+        size = ((d - c) * SCALE, (b - a) * SCALE)
+        big = np.asarray(Image.fromarray(field.astype(np.float32)).resize(size, Image.BICUBIC))
+        view = (slice(a * SCALE, b * SCALE), slice(c * SCALE, d * SCALE))
+        better = big > best[view]
+        best[view][better] = big[better]
+        winner[view][better] = k
+    return winner
+
+
+def edges(classes, width):
+    """Soft line, 0-1, along the borders between two classes of a class map (-1 is no class)."""
+    e = np.zeros(classes.shape, bool)
+    for a, b, line in ((classes[:, 1:], classes[:, :-1], e[:, 1:]), (classes[1:], classes[:-1], e[1:])):
+        line |= (a != b) & (np.minimum(a, b) >= 0)
+    im = Image.fromarray((e * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(width))
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
+
+
+def mix(image, color, alpha):
+    image += (np.array(color, np.float32) - image) * alpha[..., None]
+
+
+# --- labels --------------------------------------------------------------------------------------------------------
+
+def components(mask):
+    """Connected parts of a mask, largest first."""
+    todo = mask.copy()
+    parts = []
+    for y, x in zip(*np.nonzero(mask)):
+        if not todo[y, x]:
+            continue
+        todo[y, x] = False
+        stack, part = [(y, x)], []
+        while stack:
+            cy, cx = stack.pop()
+            part.append((cy, cx))
+            for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                if 0 <= ny < mask.shape[0] and 0 <= nx < mask.shape[1] and todo[ny, nx]:
+                    todo[ny, nx] = False
+                    stack.append((ny, nx))
+        parts.append(np.array(part))
+    return sorted(parts, key=len, reverse=True)
+
+
+class Labels:
+    """Places labels so that they lie in their area and do not cover each other."""
+
+    def __init__(self, draw, shape):
+        self.draw, self.taken = draw, np.zeros(shape, np.float32)  # in map units
+
+    def size(self, text, f):
+        box = self.draw.multiline_textbbox((0, 0), text, font=f, spacing=2, align="center")
+        return box[2] - box[0], box[3] - box[1]
+
+    def reserve(self, x, y, w, h, weight=1.0):
+        u = 1 / SCALE
+        self.taken[max(int((y - h / 2) * u), 0):int((y + h / 2) * u) + 1,
+                   max(int((x - w / 2) * u), 0):int((x + w / 2) * u) + 1] += weight
+
+    def room(self, spot, w, h, layer=None):
+        """How much of a box in pixels is covered by labels, or by another layer in map units."""
+        (x, y), layer = spot, self.taken if layer is None else layer
+        return layer[max(int((y - h / 2) / SCALE), 0):int((y + h / 2) / SCALE) + 1,
+                     max(int((x - w / 2) / SCALE), 0):int((x + w / 2) / SCALE) + 1].sum()
+
+    def put(self, text, x, y, f, fill=INK):
+        self.draw.multiline_text((x, y + HEAD), text, font=f, fill=fill, anchor="mm", spacing=2, align="center",
+                                 stroke_width=3, stroke_fill=(255, 255, 255))
+        self.reserve(x, y, *self.size(text, f))
+
+    def in_area(self, text, mask, part, f):
+        """Best position (pixels) for the text in one part of an area: most of the box inside, nothing covered."""
+        w, h = (int(math.ceil(v / SCALE)) + 1 for v in self.size(text, f))
+        inside = np.pad(np.cumsum(np.cumsum(mask * 1.0 - 3.0 * self.taken, 0), 1), ((1, 0), (1, 0)))
+        H, W = mask.shape
+        score = (inside[h:, w:] - inside[:-h, w:] - inside[h:, :-w] + inside[:-h, :-w]) / (w * h)
+        cy, cx = part.mean(0)
+        yy, xx = np.mgrid[0:score.shape[0], 0:score.shape[1]]
+        spread = math.sqrt(len(part)) + 8
+        score = score - 0.25 * np.hypot(yy + h / 2 - cy, xx + w / 2 - cx) / spread
+        y, x = np.unravel_index(np.argmax(score), score.shape)
+        return (x + w / 2) * SCALE, (y + h / 2) * SCALE
+
+
+def dot(hue, ring, big):
+    """Marker of a settlement: filled = as in the mod today, ring = another culture in the mod today."""
+    r, s = (8 if big else 6), 8
+    im = Image.new("RGBA", ((2 * r + 6) * s,) * 2, (0, 0, 0, 0))
+    draw, m = ImageDraw.Draw(im), (r + 3) * s
+    for radius, color in ((r + 1.5, (255, 255, 255)), (r, INK if big else rgb(HUES[hue])), (r - 2, rgb(HUES[hue]))):
+        draw.ellipse([m - radius * s, m - radius * s, m + radius * s, m + radius * s], fill=color + (255,))
+    if ring:
+        draw.ellipse([m - 2.6 * s, m - 2.6 * s, m + 2.6 * s, m + 2.6 * s], fill=(255, 255, 255, 255))
+    return im.resize((2 * r + 6,) * 2, Image.LANCZOS)
+
+
+# Names that read better at a fixed place (map units) than at the one found automatically
+FIXED = {"Roman": (-134, 56), "Latin": (-134, 56)}
+
+# Towns that are named for orientation
+TOWNS = """Roma,Londinium,Lutetia,Lugdunum,Massilia,Corduba,Gades,Tarraco,Carthago,Leptis Magna,Athenae,Alexandria,Byzantium,
+Ephesus,Ancyra,Antiochia,Palmyra,Hierosolyma,Petra,Ctesiphon,Babylon,Ecbatana,Istakhr,Susa,Artaxata,Mtskheta,Panticapeum,
+Olbia,Sarmizegetuza,Carnuntum,Colonia Agrippina,Truso,Garama,Medewi,Axum,Zafar,Sabwat,Gerrha,Yathrib,Kath,Nishapur,
+Thebae,Tingis,Cirta,Dun Ailinne,Pinnata Castra,Cyrene,Suche,Tarsus,Trapezus,Salona,Syracusae,Augusta,Burdigala,Gelonos""".replace(
+    "\n", "").split(",")
+
+
+# --- drawing -------------------------------------------------------------------------------------------------------
+
+def draw_map(kind, title, subtitle, places, terrain, owner, land, relief, river):
+    """kind: 'culture' or 'language'."""
+    table = data.CULTURES if kind == "culture" else data.LANGUAGES
+    groups = data.CULTURE_GROUPS if kind == "culture" else data.LANGUAGE_FAMILIES
+    keys = list(table)
+    seeds = [s for s in places if not s["alone"]] + \
+            [dict(zip(("name", "x", "y", "culture", "language", "second"), p)) for p in data.PEOPLES]
+    index = np.array([keys.index(s[kind]) for s in seeds] + [-1])
+    cells = index[owner]
+    areas = smooth(cells, len(keys))
+
+    image = np.empty(areas.shape + (3,), np.float32)
+    colors = np.array([tint(table[k][1], table[k][2]) for k in keys] + [EMPTY_COLOR], np.float32)
+    image[:] = colors[areas]
+    if kind == "language":  # stripes in the colour of the second language
+        seconds = sorted({s["second"] for s in seeds if s["second"]})
+        second = smooth(np.array([seconds.index(s["second"]) if s["second"] else -1 for s in seeds] + [-1])[owner],
+                        len(seconds))
+        yy, xx = np.mgrid[0:areas.shape[0], 0:areas.shape[1]].astype(np.float32)
+        stripe = np.clip(2.2 - np.abs((xx + yy) / math.sqrt(2) % 17 - 8.5) + 0.5, 0, 1)
+        stripe *= (second >= 0) & (areas >= 0)
+        mix(image, np.array([tint(table[k][1], 3) for k in seconds] + [EMPTY_COLOR], np.float32)[second], stripe)
+    mix(image, (60, 60, 60), relief * (areas >= 0) * 0.09)
+    mix(image, RIVER_COLOR, river * 0.45)
+    border = edges(areas, 7)
+    mix(image, (255, 255, 255), border)
+    mix(image, (70, 70, 70), edges(areas, 3) * 0.75)
+    mix(image, SEA_COLOR, 1 - land)
+    mix(image, (150, 160, 170), edges((land > 0.5).astype(int), 1) * 0.8)
+
+    full = Image.new("RGB", (image.shape[1], image.shape[0] + HEAD), (255, 255, 255))
+    full.paste(Image.fromarray(np.clip(image, 0, 255).astype(np.uint8)), (0, HEAD))
+    draw = ImageDraw.Draw(full)
+
+    labels = Labels(draw, cells.shape)
+    at = lambda s: ((s["x"] - X0) * SCALE, (Y1 - s["y"]) * SCALE)  # noqa: E731
+    for s in sorted(places, key=lambda s: s["alone"]):
+        x, y = at(s)
+        mark = dot(table[s[kind]][1], kind == "culture" and differs(s), s["alone"])
+        full.paste(mark, (round(x - mark.width / 2), round(y - mark.height / 2) + HEAD), mark)
+        labels.reserve(x, y, 14, 14, 0.5 if s["alone"] else 0.12)
+
+    # names of the areas, largest first
+    jobs = []
+    for k, key in enumerate(keys):
+        for part in components(cells == k):
+            on_land = int((~np.isin(terrain[part[:, 0], part[:, 1]], WATER)).sum())
+            jobs.append((on_land, k, part))
+    seen = set()
+    for on_land, k, part in sorted(jobs, key=lambda j: -j[0]):
+        if on_land < (60 if keys[k] not in seen else 350):
+            continue
+        name = table[keys[k]][0]
+        if kind == "language" and not table[keys[k]][3]:
+            name += " ?"
+        if kind == "culture" and table[keys[k]][3] is None and table[keys[k]][1] != "grey":
+            name += " *"
+        f = font("bold", 42 if on_land > 4500 else 34 if on_land > 1500 else 27 if on_land > 500 else 23)
+        if name in FIXED and keys[k] not in seen:
+            x, y = at(dict(zip("xy", FIXED[name])))
+        else:
+            x, y = labels.in_area(name, (cells == k) & ~np.isin(terrain, WATER), part, f)
+        labels.put(name, x, y, f)
+        seen.add(keys[k])
+    missing = {s[kind] for s in seeds} - seen
+
+    if kind == "language":  # second languages
+        f = font("regular", 22)
+        extra = second[SCALE // 2::SCALE, SCALE // 2::SCALE]
+        for k, j in sorted({(k, j) for k, j in zip(cells.flat, extra.flat) if k >= 0 and j >= 0}):
+            text = "+ " + table[seconds[j]][0].split(" (")[0]
+            mask = (cells == k) & (extra == j) & ~np.isin(terrain, WATER)
+            for part in components(mask):
+                if len(part) >= 450:
+                    labels.put(text, *labels.in_area(text, mask, part, f), f, INK_2)
+
+    # peoples without a settlement, close to their place in data.py
+    f, room = font("italic", 22), labels.room
+    named = {table[k][0][:4] for k in seen}
+    on_land = ~np.isin(terrain, WATER)
+    for s in seeds[-len(data.PEOPLES):]:
+        name = s["name"].split(",")[0]
+        if name[:4] in named:
+            continue
+        named.add(name[:4])
+        w, h = labels.size(name, f)
+        x, y = at(s)
+        foreign = on_land & (cells != keys.index(s[kind]))
+        spots = [(x + dx, y + dy) for dx in range(-135, 136, 15) for dy in range(-60, 61, 10)
+                 if w / 2 < x + dx < image.shape[1] - w / 2]
+        labels.put(name, *min(spots, key=lambda p: room(p, w, h) + 0.15 * room(p, w, h, foreign)
+                              + math.hypot(p[0] - x, p[1] - y) / 25), f, INK_2)
+
+    # towns for orientation: right, left, below or above the dot, where there is room
+    f = font("regular", 19)
+    by_name = {s["name"]: s for s in places}
+    for name in TOWNS:
+        if name not in by_name:
+            continue
+        x, y = at(by_name[name])
+        w, h = labels.size(name, f)
+        spots = [(x + 13 + w / 2, y), (x - 13 - w / 2, y), (x, y + 21), (x, y - 21)]
+        spot = min(spots, key=lambda p: room(p, w, h))
+        if room(spot, w, h) < 6:
+            labels.put(name, *spot, f, INK_2)
+
+    legend(draw, full, kind, groups, {table[s[kind]][1:3] for s in seeds + places})
+    draw.text((40, 28), title, font=font("bold", 54), fill=INK)
+    draw.text((40, 96), subtitle, font=font("regular", 28), fill=INK_2)
+    return full, missing
+
+
+def legend(draw, full, kind, groups, used):
+    x, y = 40, HEAD + 1545
+    draw.text((x, y), "Colour: group of cultures" if kind == "culture" else "Colour: language family",
+              font=font("bold", 28), fill=INK)
+    y += 48
+    f = font("regular", 25)
+    for hue, name in groups:
+        steps = [step for step in TINTS if (hue, step) in used]
+        for i, step in enumerate(steps):
+            draw.rectangle([x + i * 30, y, x + i * 30 + 28, y + 24], fill=tint(hue, step))
+        draw.text((x + 134, y + 12), name, font=f, fill=INK, anchor="lm")
+        y += 36
+    x, y = 670, HEAD + 1593
+    rows = []
+    if kind == "culture":
+        rows = [(dot("green", False, False), "Settlement, same culture in the mod today"),
+                (dot("green", True, False), "Settlement, another culture in the mod today"),
+                (dot("red", False, True), "Town of another people: colony, camp, port, residence"),
+                ("*", "Culture that the mod does not have yet"),
+                ("Aorsi", "People without a settlement in the mod")]
+    else:
+        rows = [(dot("green", False, False), "Settlement, colour of its main language"),
+                (dot("red", False, True), "Town of another people: colony, camp, port, residence"),
+                ("stripes", "Stripes and +: second language, colour of its family"),
+                ("?", "Language uncertain; colour of a possible family"),
+                ("Aorsi", "People without a settlement in the mod")]
+    for mark, text in rows:
+        if mark == "stripes":
+            draw.rectangle([x - 4, y, x + 24, y + 24], fill=tint("green", 2))
+            for i in range(-1, 3):
+                draw.line([x - 4 + i * 14, y + 24, x + 20 + i * 14, y], fill=tint("red", 2), width=5)
+            draw.rectangle([x - 40, y - 2, x - 5, y + 26], fill=EMPTY_COLOR)
+            draw.rectangle([x + 25, y - 2, x + 60, y + 26], fill=EMPTY_COLOR)
+        elif isinstance(mark, str):
+            people = len(mark) > 1
+            draw.text((x + (30 if people else 10), y + 12), mark, font=font("italic", 22) if people else font("bold", 27),
+                      fill=INK_2 if people else INK, anchor="rm" if people else "mm")
+        else:
+            full.paste(mark, (x + 10 - mark.width // 2, y + 12 - mark.height // 2), mark)
+        draw.text((x + 40, y + 12), text, font=f, fill=INK, anchor="lm")
+        y += 36
+    y += 14
+    note = ("Borders are approximate: land belongs to the nearest\nsettlement or named people. Pale land has none.\n"
+            "Sources: docs/cultures_and_languages.md")
+    draw.multiline_text((x, y), note, font=font("regular", 22), fill=INK_2, spacing=8)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--list", action="store_true", help="print the table of settlements and draw nothing")
+    args = parser.parse_args()
+    places = settlements()
+    if args.list:
+        print("| Settlement | Id | Province | Culture today | Culture | Language | Second language |")
+        print("|---|---|---|---|---|---|---|")
+        for s in sorted(places, key=lambda s: (s["province"], s["name"])):
+            today = s["today"] if not differs(s) else f"**{s['today']}**"
+            print(f"| {s['name']} | `{s['id']}` | {s['province']} | {today} | {s['culture']} | {s['language']} "
+                  f"| {s['second'] or ''} |")
+        return
+    V, F, T = mapinfo.load(MAP_TXT)
+    terrain = raster(V, F, T, 1)
+    seeds = [(s["x"], s["y"]) for s in places if not s["alone"]] + [(p[1], p[2]) for p in data.PEOPLES]
+    owner = grow(terrain, seeds)
+    fine = raster(V, F, T, SCALE * 2)
+    half = lambda mask: np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).reduce(2), np.float32) / 255  # noqa: E731
+    wide = np.asarray(Image.fromarray(((fine == RIVER) * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8))) > 253
+    lake = np.asarray(Image.fromarray((wide * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(12))) > 0
+    lake &= fine == RIVER
+    land, river = half(~np.isin(fine, WATER) & ~lake), half(fine == RIVER)
+    relief = np.asarray(Image.fromarray((half(fine == MOUNTAIN) * 255).astype(np.uint8))
+                        .filter(ImageFilter.GaussianBlur(4)), np.float32) / 255
+    os.makedirs(OUT, exist_ok=True)
+    for kind, title, subtitle in (
+            ("culture", "Cultures about AD 50–70", "Way of life of the peoples on the campaign map"),
+            ("language", "Languages about AD 50–70", "Language spoken at home, on the campaign map")):
+        image, missing = draw_map(kind, title, subtitle, places, terrain, owner, land, relief, river)
+        path = os.path.join(OUT, kind + "s.png")
+        image.save(path, optimize=True)
+        print(f"{os.path.relpath(path, ROOT)}: {image.width} x {image.height}, {os.path.getsize(path) // 1024} KB"
+              + (f"; areas without a name: {', '.join(sorted(missing))}" if missing else ""))
+
+
+if __name__ == "__main__":
+    main()

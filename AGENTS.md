@@ -12,8 +12,9 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 | `tools/` | Python helper and check scripts, the module formatter, and `companion_dialogues_input/` drafts |
 | `tools/aimesh/` | AI mesh builders and `.sco` scene file tools |
 | `tools/scene_gen/` | Scene generator: scenes from heightmaps, colour maps and real-world data |
+| `tools/culture_maps/` | Culture and language of every settlement and people (`data.py`), and the script that draws both maps |
 | `data_sourcefiles/` | Flora and skybox definitions |
-| `docs/` | Documentation: `companions.md`, changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
+| `docs/` | Documentation: `companions.md`, `cultures_and_languages.md` (definition, maps, language of each culture), changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
 | `quest_summaries/` | Summaries of quests, equipment types, and troop types |
 | `tests/` | Test framework for module changes (`tests/check.py`) and its own tests |
 | `website_code/` | Website source: pages, styles, manifest, CI snippets, and vendored JS (`lib/`) |
