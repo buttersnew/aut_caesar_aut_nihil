@@ -2,7 +2,7 @@
 
 A starting point, not a limit. Use any other good source as well, and add it here once you have opened and checked it. The rules for citing in the `ancient-linguist` skill still apply: cite the passage or page you read yourself, never the list.
 
-Checked 2026-12-23: every source was opened, and a name, passage or entry was looked up in it. Short titles in brackets, e.g. [Yule], are explained in [sources.md](sources.md).
+Checked 2026-12-23, additions 2026-12-24: every source was opened, and a name, passage or entry was looked up in it. Short titles in brackets, e.g. [Yule], are explained in [sources.md](sources.md).
 
 Works on archive.org are given by their id. The full text is at `https://archive.org/stream/ID/ID_djvu.txt`. If that page is empty, the text file has another name, which is listed at `https://archive.org/download/ID`. The text is a machine reading of the scan, so expect wrong letters, and try several spellings before you write "not found". A single page as an image is at `https://archive.org/download/ID/page/n120_w1400.jpg` (n120 counts the scans, not the printed pages). Use it where the text is damaged.
 
@@ -14,6 +14,7 @@ Works on archive.org are given by their id. The full text is at `https://archive
 | Wikisource | Tacitus, [Annals](https://en.wikisource.org/wiki/The_Annals_%28Tacitus%29) and [Histories](https://en.wikisource.org/wiki/The_Histories_%28Tacitus%29); [Periplus of the Erythraean Sea](https://en.wikisource.org/wiki/The_Periplus_of_the_Erythr%C3%A6an_Sea) |
 | Project Gutenberg | Strabo ([1](https://www.gutenberg.org/ebooks/44884), [2](https://www.gutenberg.org/ebooks/44885), [3](https://www.gutenberg.org/ebooks/44886)), [Caesar](https://www.gutenberg.org/ebooks/10657), Herodotus ([1-4](https://www.gutenberg.org/ebooks/2707), [5-9](https://www.gutenberg.org/ebooks/2456)), [Arrian](https://www.gutenberg.org/ebooks/46976), Josephus ([War](https://www.gutenberg.org/ebooks/2850), [Antiquities](https://www.gutenberg.org/ebooks/2848)), [Tacitus, Germania and Agricola](https://www.gutenberg.org/ebooks/7524), [Ammianus](https://www.gutenberg.org/ebooks/28587), [Jordanes](https://www.gutenberg.org/ebooks/14809), Procopius, Wars ([1-2](https://www.gutenberg.org/ebooks/16764), [3-4](https://www.gutenberg.org/ebooks/16765), [5-6](https://www.gutenberg.org/ebooks/20298)). Best for searching a whole work |
 | ToposText | [Ptolemy, Geography 2-6](https://topostext.org/work/209), [Pliny, Natural History](https://topostext.org/work/148), [Strabo](https://topostext.org/work/144). Peoples and places |
+| ToposText, [Hyginus, Astronomica](https://topostext.org/work/207) | Kings in Greek myths about the stars, e.g. Carnabon of the Getae |
 | Attalus, https://www.attalus.org/translate/index.html | Justin, [Pliny book 6](https://www.attalus.org/pliny/hn6c.html), lists of consuls |
 | Perseus, https://www.perseus.tufts.edu/hopper/collection?collection=Perseus:collection:Greco-Roman | Greek and Latin originals. Use it for the original spelling of a name |
 | LacusCurtius, http://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/home.html | Strabo in the Loeb translation with notes. The https certificate has expired, http works |
@@ -26,6 +27,7 @@ Works on archive.org are given by their id. The full text is at `https://archive
 | Epigraphic Database Heidelberg (EDH), https://edh.ub.uni-heidelberg.de/data/api | Latin inscriptions with dates. Search by text and year, e.g. https://edh.ub.uni-heidelberg.de/data/api/inschrift/suche?atext1=Reburrus&jahr_a=1&jahr_e=100 |
 | EDH persons, https://edh.ub.uni-heidelberg.de/data/download/edh_data_pers.csv | 93,646 persons as a table (praenomen, nomen, cognomen, origin). The quickest check for a Roman or provincial name |
 | Roman Inscriptions of Britain, https://romaninscriptionsofbritain.org | Britain, including the Vindolanda tablets. Name search: https://romaninscriptionsofbritain.org/inscriptions/search?qv=Bellicianus |
+| Prosopographia Imperii Romani, 2nd ed. (1933-2015), index: https://pir.bbaw.de [PIR2] | Newest list of senators, knights and client kings. Names and numbers only, the articles are in the printed volumes. At most 60 requests a minute |
 | Prosopographia Imperii Romani, 1st ed.: `prosopographiaim01akaduoft` (A-C), `prosopographiaim02akaduoft` (D-O), `prosopographiaim03akaduoft` (P-Z) | Senators, knights and client kings |
 | Dessau, Inscriptiones Latinae Selectae I (1892): `inscriptioneslat01dess` | Emperors, kings, senators |
 | Inscriptiones Graecae ad res Romanas pertinentes (IGR): `inscriptionesgra01cagnuoft` (I), `inscriptionesgra03cagnuoft` (III) | I: Bosporus and Tanais. III: Cappadocia and Armenia. Greek text is readable |
@@ -41,15 +43,21 @@ Works on archive.org are given by their id. The full text is at `https://archive
 
 | Source | Use for |
 |---|---|
+| Lexicon of Greek Personal Names (LGPN) online, https://search.lgpn.ox.ac.uk [LGPN] | Greek names, and all names in Greek inscriptions, with place and date. Volume IV (numbers with V4) covers Thrace, Dacia and the Bosporus |
+| Schmitt, Iranische Anthroponyme in den erhaltenen Resten von Ktesias' Werk (2006), free: https://austriaca.at/3606-4inhalt [Schmitt] | Persian names of the 6th-4th c. BC. Page images only |
 | Justi, Iranisches Namenbuch (1895): `iranischesnamenb00just` | Iranian, Parthian, Sarmatian, Armenian and Caucasian names |
 | Encyclopaedia Iranica: [Parthian names](https://www.iranicaonline.org/articles/personal-names-iranian-iv-parthian), [names in general](https://www.iranicaonline.org/articles/personal-names-iranian-i-pre-islamic-names), [Armenia](https://www.iranicaonline.org/articles/armenia-ii), [Albania](https://www.iranicaonline.org/articles/albania-iranian-aran-arm), [Georgia](https://www.iranicaonline.org/articles/georgia-ii), [Characene](https://www.iranicaonline.org/articles/characene-and-charax-spasinou-in-pre-islamic-times) | Modern articles with literature |
+| Dictionary of Medieval Names from European Sources (ed. 2023), https://dmnes.org/names [DMNES] | Germanic names in charters from the 7th c. on, with exact year. Nothing earlier |
 | Förstemann, Altdeutsches Namenbuch I (1900): `bub_gb_doEFT5vbo2kC` | Germanic names of all periods |
 | Schönfeld, Wörterbuch der altgermanischen Personen- und Völkernamen (1911): `wrterbuchderaltg00schn` | Germanic names in ancient authors, closer to the period than Förstemann |
 | Holder, Alt-celtischer Sprachschatz: [I, A-H](https://www.digitale-sammlungen.de/en/view/bsb10931773?page=443) (1896, page images only), `bub_gb_62g9AAAAYAAJ` (II, I-T, 1904) | Celtic names. Volume III was not found |
 | Celtic Personal Names of Roman Britain, https://www.asnc.cam.ac.uk/personalnames/ | Celtic names on inscriptions in Britain, with name elements |
 | Dana and Matei-Popescu, "Soldats d'origine dace dans les diplômes militaires", Chiron 39 (2009), pp. 209-256, https://publications.dainst.org/journals/chiron/403/5011 | Dacian names with commentary, by the author of [Dana 2003] |
+| Dana, Onomasticon Thracicum, supplement 12 (Dec 2025): https://www.hisoma.mom.fr/sites/hisoma.mom.fr/files/OnomThracSupplversion12-bis_0.pdf | New finds of Thracian and Dacian names since 2014. The main volume is not online |
+| Lica, "Pompeius and Oroles, Dacorum rex", Tyche 13 (1998), pp. 135-151, https://tyche.univie.ac.at/index.php/tyche/article/view/4650 | Dacian kings before Burebista |
 | Tomaschek, Die alten Thraker: https://archive.org/stream/DieAltenThraker/Die-alten-Thraker_djvu.txt | Thracian and Dacian names. Old, compare with Dana |
 | Schulze, Zur Geschichte lateinischer Eigennamen: `Zur-Geschichte-lateinischer-Eigennamen-PHAIDRA_o_77420` | Roman family names |
+| Jongeling, North-African Names from Latin Sources (1994), list of names: https://punic.co.uk/phoenician/latnames/latnames.html [Jongeling] | Berber and Punic names in Latin inscriptions and authors |
 | Adams, Dictionary of Tocharian B, https://aeb.win.tue.nl/natlang/ie/tochB.html | Tocharian names, 5th-8th c. AD |
 | Hübschmann, Armenische Grammatik I (1897): https://archive.org/stream/ArmenischeGrammatik/Armenische_Grammatik_djvu.txt | Armenian names of Iranian origin |
 | Pape and Benseler, Wörterbuch der griechischen Eigennamen: `wrterbuchdergr01papeuoft`, `wrterbuchdergr02papeuoft` | Greek names. Read the page images, the Greek is lost in the text |
@@ -88,20 +96,49 @@ Works on archive.org are given by their id. The full text is at `https://archive
 | Arab | OCIANA, Cooke, CAL, Josephus |
 | Meroitic | Griffith, Pliny 6, Strabo 17 |
 | Cushitic | Vanhove, Reinisch, Procopius 1 (Blemmyes) |
-| Dacian | Dana and Matei-Popescu, Tomaschek, Dio 51, Jordanes, EDH, RIB (e.g. [Decibalus](https://romaninscriptionsofbritain.org/inscriptions/1920)) |
+| Dacian | Dana and Matei-Popescu, Dana (supplement 12), LGPN, Tomaschek, Dio 51, Jordanes, EDH, RIB (e.g. [Decibalus](https://romaninscriptionsofbritain.org/inscriptions/1920)) |
 | Britonic and Irish | Celtic Personal Names of Roman Britain, RIB, Holder, Ptolemy 2, Rhys |
-| Bosporan, Sarmatian, Scythian | IOSPE, IGR I, RPC, Minns, Justi, Strabo 7 and 11, Herodotus 4 |
-| Germanic | Schönfeld, Förstemann, Tacitus |
+| Bosporan, Sarmatian, Scythian | LGPN, IOSPE, IGR I, RPC, Minns, Justi, Strabo 7 and 11, Herodotus 4 |
+| Germanic | Schönfeld, DMNES, Förstemann, Tacitus |
 | Caucasian | Justi, Iranica, Hübschmann, Langlois, Georgian Chronicle |
-| Parthian and Osrhoenian | Justi, Iranica, Annals 6 and 11-15, Josephus, Cureton |
+| Parthian and Osrhoenian | Schmitt, Justi, Iranica, Annals 6 and 11-15, Josephus, Cureton |
 | Judean | Josephus, Cooke |
-| Berber | Gsell, Chabot, Annals 2-4, Pliny 5, Corippus |
-| Roman | EDH persons, PIR, Dessau, Schulze, Histories |
+| Berber | Jongeling, Gsell, Chabot, Annals 2-4, Pliny 5, Corippus |
+| Roman | EDH persons, PIR (2nd ed. index, then 1st ed.), Dessau, Schulze, Histories |
 
 Wikipedia and Wiktionary are fine for finding names and literature, but cite the work behind them.
 
-## Did not work on 23 Dec 2026
+## Wanted: works that could not be read
+
+Newer standard works that are not freely readable for an agent. If you can get one, look up the names in the last column and correct the rows in [sources.md](sources.md).
+
+Free, but only for a person in a browser (bot check or refusal on 24 Dec 2026). Saving the PDF and passing it on is enough:
+
+| Work | Look up |
+|---|---|
+| Dana, "Notices épigraphiques et onomastiques (Dacie romaine) (I)" (2016), https://shs.hal.science/halshs-01405126, and "(II)" (2020), https://hal.science/hal-03067929 | Dacian lords |
+| Dana, "Les noms d'assonance thrace" (2020), https://hal.science/hal-03066597; "Provinciaux en Dacie, provinciaux de Dacie" (2022), https://hal.science/hal-03899879 | Dacian lords |
+| Rebuffat, Recueil onomastique d'épigraphie libyque (2018), https://halshs.archives-ouvertes.fr/halshs-01707234 | Berber lords: Ouksem, Pishamelki, Yuba |
+| Papyri.info, https://papyri.info: ostraca O. Krok. and O. Claud. | Avizina, Bastiza, Dadas, Damanais, Thiadicem |
+| PHI Greek Inscriptions, https://inscriptions.packhum.org (forbids automated reading) | Rhemaxos in the decree of Histria, Bosporan lords (CIRB) |
+
+To borrow or buy, the most useful first:
+
+| Work | Look up |
+|---|---|
+| Dana, Onomasticon Thracicum (Meletemata 70), Athens 2014 | All Dacian lords |
+| Reichert, Lexikon der altgermanischen Namen, 2 vols., Vienna 1987-1990 | All Germanic lords, first Sunger, Hraugmund, Tramric, Walrauc |
+| Dana, "Les Daces dans les ostraca du désert oriental de l'Égypte", Zeitschrift für Papyrologie und Epigraphik 143 (2003), pp. 166-186 (JSTOR) | [Dana 2003], so far cited after Wikipedia: Avizina, Bastiza, Dadas, Thiadicem |
+| Schmitt, Personennamen in parthischen epigraphischen Quellen (Iranisches Personennamenbuch II/5), Vienna 2016 | Parthian lords |
+| Delamarre, Noms de personnes celtiques dans l'épigraphie classique, Paris 2007 | British and Irish lords, first Cattulanus, Aiorix, Cartorites |
+| Zgusta, Die Personennamen griechischer Städte der nördlichen Schwarzmeerküste, Prague 1955 | Bosporan and Sarmatian lords |
+| Solin and Salomies, Repertorium nominum gentilium et cognominum Latinorum, 2nd ed., 1994 | Rimolus, Totul and the reconstructed Romans |
+| Prosopographia Imperii Romani, 2nd ed., Berlin 1933-2015 | Lives of the Roman legates, where only the number is cited |
+| Dana, "Oroles ou Rholès?", Dacia NS 51 (2007), pp. 233-239 | Oroles, Roles |
+
+## Did not work on 23 and 24 Dec 2026
 - **Closed until 4 Jan 2027:** all Huma-Num sites, so the Thematic Dictionary of Ancient Arabia ([Yule]) and DICONAB.
-- **No connection from a cloud session:** HAL, OpenEdition Journals, SabaWeb, web.archive.org, dokumen.pub. They may work from another machine.
-- **Only for people in a browser** (bot check or refusal): Academia.edu, eScholarship, Wiley, Brill, Britannica, Numista, Trismegistos, Thesaurus Linguae Aegyptiae. If an agent needs one of these, someone has to open it and pass on the text.
+- **No connection from a cloud session:** OpenEdition Journals, SabaWeb, web.archive.org, dokumen.pub, the Epigraphik-Datenbank Clauss/Slaby, Nomen et Gens, the inscriptions of Roman Tripolitania and Cyrenaica. They may work from another machine.
+- **Under maintenance on 24 Dec 2026:** the NYU archive with O. Claud. II as a free PDF, https://archive.nyu.edu/bitstream/2451/63146/1/E60-OClaud2.pdf. Try again, Wikipedia cites nos. 402 and 403 for Dacian names.
+- **Only for people in a browser** (bot check or refusal): HAL, Papyri.info, Academia.edu, eScholarship, Wiley, Brill, Britannica, Numista, Trismegistos, Thesaurus Linguae Aegyptiae. If an agent needs one of these, someone has to open it and pass on the text.
 - **Hardly usable:** Hommel, Süd-arabische Chrestomathie (handwritten, page images only); Bechtel, Historische Personennamen (Greek lost in the text, and the page images broke off).
