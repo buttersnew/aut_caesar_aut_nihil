@@ -42,7 +42,6 @@ Short titles used in the tables:
 - [Schmitt] R. Schmitt, Iranische Anthroponyme in den erhaltenen Resten von Ktesias' Werk (Wien 2006), open access, https://austriaca.at/3606-4inhalt
 - [Schönfeld] M. Schönfeld, Wörterbuch der altgermanischen Personen- und Völkernamen (Heidelberg 1911), https://archive.org/details/wrterbuchderaltg00schn
 - [Smith] W. Smith (ed.), Dictionary of Greek and Roman Biography and Mythology, 3 vols., https://archive.org/details/dictionaryofgre01smituoft (A-D), https://archive.org/details/dictionaryofgree02smituoft (E-N), https://archive.org/details/dictionaryofgree03smituoft (O-Z)
-- [Strabo] Strabo, Geography (Hamilton and Falconer tr.), books 1-7 https://www.gutenberg.org/ebooks/44884, books 8-13 https://www.gutenberg.org/ebooks/44885
 - [Suetonius] Suetonius, Lives of the Caesars (Rolfe tr.), https://lexundria.com
 - [Vanhove] M. Vanhove and M.-T. Hamid Ahmed, A dictionary and grammatical sketch of Beja (Language Science Press 2026), https://doi.org/10.5281/zenodo.22814625
 - [Yule] P. Yule, "Warfare", Thematic Dictionary of Ancient Arabia (2023), https://doi.org/10.60667/tdaa-0146
@@ -101,7 +100,7 @@ Grouped by culture. Each culture lists its characters, locations, titles and tro
 
 ### 1.1 Southern Semitic (Axum, Himyar, Hadramawt, Ma'in)
 
-Checked 2026-12-09; religion 2026-12-19; troops and renamed characters 2026-12-22.
+Checked 2026-12-09; religion 2026-12-19; troops and renamed characters 2026-12-22; Waqah'il Yathi', Ma'rib, Najran, Sana'a, Nashq and the equipment 2026-12-24.
 
 #### Characters
 
@@ -127,7 +126,7 @@ Checked 2026-12-09; religion 2026-12-19; troops and renamed characters 2026-12-2
 | Rabbshams | Hadramawt | `knight_35_3` | attested | partly | Prioletta 2013 (Hadrami royal name, Ja 969, 3rd c.); Arbach et al. 2021 (Sabaean qayl Rabbshams Nimran, 2nd c.) | Plausible. |
 | Malikhalak | Hadramawt | `kingdom_35_lady_1` | attested | no, early 3rd c. AD | Frantsouzoff 2023, https://ancientarabia.huma-num.fr/dictionary/definition/iliazz-yalut-bin-ammidhakhar; Ir 13 | Wife of the later Ili'azz Yalut and sister of Sha'rum Awtar, king of Saba. |
 | Lagarat | Hadramawt | `kingdom_35_lady_2` | attested | undated | DASI ATM 570 (lgrt), https://dasi.cnr.it/corpus/1/epigraphs/9607 | Daughter of Qathum, funerary stela from Shabwa. |
-| Waqah'il Yathi' | Ma'in | `ma_in_king` | attested | no, late 1st c. BC | Arbach, Chroniques yemenites 10 (2002), https://doi.org/10.4000/cy.135 (inscription M 222) | One of the last kings of Ma'in, with his son Iliyafa' Yashur. Arbach dates the end of Ma'in to the end of the 1st c. BC. Weimar (2021) argues for a later end; not read. |
+| Waqah'il Yathi' | Ma'in | `ma_in_king` | attested | no, c. 60-1 BC | Arbach and Schiettecatte, "La chronologie du royaume de Maʿīn", in: Arabian Antiquities (2020), pp. 266-267 and 271, https://hal.science/hal-03043012 (inscriptions RÉS 3016, Lion 1, RÉS 2999) | Last king but one of Ma'in. The latest inscription with kings of Ma'in names him and his son Iliyafa' Yashur. The kingdom disappeared c. 1-50 AD, shortly before the period of the mod. Weimar (2021) argues for a later end; not read. |
 
 #### Locations
 
@@ -140,12 +139,12 @@ Checked 2026-12-09; religion 2026-12-19; troops and renamed characters 2026-12-2
 | Ambe | Axum | `castle_86` | attested | partly, c. 150 AD | Ptolemy, Geography 6.7.6 (Ambe polis); location near Jizan (Villeneuve 2004, Marion de Proce 2022), summarised in https://www.ancientportsantiques.com/wp-content/uploads/Documents/AUTHORS/AdG/RedSeaPorts.pdf | On the Arabian coast. Other proposal: Al Qahma. Axumite rule there is known only from about 200 AD. Before: Jabal al-Ass (no source). |
 | Jurash | Axum | `village_275` | attested later | site: yes | Harrell, Arabian Archaeology and Epigraphy (2024), https://doi.org/10.1111/aae.12259 (remains from the 3rd c. BC to the 7th c. AD) | Caravan town in Asir. The name itself is known from early Islamic sources. Axumite rule there in the 1st c. is not attested. Before: Jaras (misspelling). |
 | Zafar | Himyar | `town_58` | attested | yes | DASI site 244, https://dasi.cnr.it/project/1/sites/244; Periplus 23 "Saphar" |  |
-| Ma'rib | Himyar | `castle_90` | attested | yes | Gajda, "Himyar", Thematic Dictionary of Ancient Arabia (2023), https://ancientarabia.huma-num.fr/dictionary/definition/himyar | Seat of the kings of Saba and dhu-Raydan in the 1st c. AD. |
-| Najran | Himyar | `village_282` | attested | yes | Strabo 16.4.24 "Negrana"; Pliny 6.160 | Taken by Aelius Gallus around 25/24 BC. |
+| Ma'rib | Himyar | `castle_90` | attested (Mryb, later Mrb) | yes | Schiettecatte, "Maʾrib", Thematic Dictionary of Ancient Arabia (2023), https://hal.science/hal-04860708; [Pliny] 6.160 "Mariba" | Capital of Saba. In the 1st c. AD its palace also served the kings of Himyar, who then ruled Saba too. The Sabaic name was Maryab; Marib gradually replaced it by the 2nd c. AD. |
+| Najran | Himyar | `village_282` | attested (Sabaic Nagran) | yes | Schiettecatte, "Najrān", Thematic Dictionary of Ancient Arabia (2023), https://hal.science/hal-04860721; Arbach and Schiettecatte, "Premiers échos de l'expédition romaine d'Ælius Gallus dans la documentation sudarabique", CRAI 2017, p. 680 n. 15, https://hal.science/hal-04672307; [Pliny] 6.160 "Negrana" | Oasis and caravan town. When Aelius Gallus took it in 26-25 BC, it probably was still a kingdom of its own, Amir. Under Saba a few decades later. |
 | Adan | Himyar | `village_286` | attested | yes | Periplus 26 (Eudaimon Arabia) | Destroyed by Charibael shortly before the Periplus was written, so a small place. |
 | Mawazaah | Himyar | `village_284` | attested | yes | Periplus 21, 24 (Muza); Shuaib, Darah J. 2024, https://brill.com/view/journals/djap/2/1/article-p120_6.xml | Periplus 22 also gives Saua (Mapharitis) and its chief Cholaebus. |
-| Sana'a | Himyar | `village_283` | attested (Sn'w) | yes, from the 1st c. AD | Gl A 452, Ja 644; Schiettecatte, Thematic Dictionary of Ancient Arabia (2023), https://ancientarabia.huma-num.fr/dictionary/definition/sana; https://dasi.cnr.it/project/1/sites/63 | Name kept. Royal palace only from the 3rd c. |
-| Nashq | Himyar | `castle_89` | attested (Ns2qm) | yes | DASI, https://dasi.cnr.it/project/1/sites/40; Strabo 16.4.24 "Aska"; [Pliny] 6.160 "Nesca" | Al-Bayda in the Jawf, west of Qarnaw. Walled town, taken by Aelius Gallus, then a Sabaean garrison. Before: Toba (no source). |
+| Sana'a | Himyar | `village_283` | attested (Sn'w) | yes, from the 1st c. AD | Gl A 452, Ja 644; Schiettecatte, "Ṣanʿāʾ", Thematic Dictionary of Ancient Arabia (2023), https://hal.science/hal-04860724; https://dasi.cnr.it/project/1/sites/63 | Name kept. Royal palace only from the 3rd c. |
+| Nashq | Himyar | `castle_89` | attested (Ns2qm) | yes | DASI, https://dasi.cnr.it/project/1/sites/40; Arbach and Schiettecatte (as Najran), p. 677 n. 9; [Pliny] 6.160 "Nesca" | Al-Bayda in the Jawf, west of Qarnaw. Walled town, taken by Aelius Gallus, then a Sabaean garrison. Before: Toba (no source). |
 | Okelis | Himyar | `village_285` | attested | yes | Periplus 25; [Pliny] 6.104; https://en.wikipedia.org/wiki/Ocelis | Village, anchorage and watering place at the strait, subject to the same chief as Muza. Before: Al As'a (no source). |
 | Sabwat (Shabwa) | Hadramawt | `town_59` | attested | yes | DASI, https://dasi.cnr.it/corpus/1/sites/60; Periplus 27 |  |
 | Qana (Kane) | Hadramawt | `village_287` | attested | yes | Schiettecatte, thesis (2006), pp. 291-297, https://theses.hal.science/tel-00120900/document; Periplus 27 | Founded 1st c. BC. |
@@ -164,7 +163,7 @@ Checked 2026-12-09; religion 2026-12-19; troops and renamed characters 2026-12-2
 
 #### Troops
 
-Equipment: Strabo 16.4.24 names bows, spears, swords, slings and mostly double-edged axes for the South Arabians (25/24 BC).
+Equipment: grave 3 in the Wadi Dura (Hadramawt), probably of the second half of the 1st or the 2nd c. AD, held the arms of a noble who probably fought on foot: a single-edged cleaver of 55 cm with a silver hilt, three fighting knives and a halberd with a broad axe blade (M. Kazanski, "Weapons from the burial of a military leader, 1st-2nd centuries AD, Wadi Dura (Hadhramaut)", in: Military Archaeology (St Petersburg 2026), pp. 205-209, in Russian, https://hal.science/hal-05899339). They may be partly ceremonial or booty. Inscriptions of the 2nd-3rd c. also mention weapons with a short blade (Beeston 1976, p. 12, after Kazanski, p. 208). Nothing from the 1st c. on bows, spears and slings was found; works still to read are on the [list of wanted works](research_sources.md#wanted-works-that-could-not-be-read).
 
 | Name (singular / plural) | Faction | Used as | Status | Source | Note |
 |---|---|---|---|---|---|
@@ -191,7 +190,7 @@ Equipment: Strabo 16.4.24 names bows, spears, swords, slings and mostly double-e
 
 ### 1.2 Arab (Nabatu, A'rab, Gerrha)
 
-Checked 2026-12-09; troops and renamed characters 2026-12-22.
+Checked 2026-12-09; troops and renamed characters 2026-12-22; Hegra, Aila, Leuke Kome, Egra Kome and Gerrha 2026-12-24.
 
 Faction names: A'rab (ʾʿrb) is attested as a group name for the desert nomads in two Safaitic inscriptions of about the turn of the era: Al-Jallad, AAE 2020, https://doi.org/10.1111/aae.12157. It replaces the Classical Arabic phrase Ahl al-Badiyah. In the mod the faction holds the Hejaz.
 
@@ -217,17 +216,17 @@ Faction names: A'rab (ʾʿrb) is attested as a group name for the desert nomads 
 | Name | Faction | Used as | Status | Period | Source | Note |
 |---|---|---|---|---|---|---|
 | Petra | Nabatu | `castle_47` | attested | yes | Periplus 19 | Native name Raqmu. |
-| Hegra | Nabatu | `castle_87` | attested | yes | Strabo 16.4.24 "Egra", https://www.philipharland.com/Blog/2024/05/arabians-strabo-on-aelius-gallus-imperial-expedition-early-first-century-ce; Malichus II inscriptions at Mada'in Salih | Nabataean hgrw (JSNab 17). |
-| Aila | Nabatu | `village_164` | attested | yes | https://www.livius.org/articles/place/aila-akaba (Strabo 16.2.30, 16.4.4; Pliny 6.156) | Also Ailana, Aelana. |
-| Leuke Kome | Nabatu | `village_276` | attested | yes | Periplus 19; Strabo 16.4.24, via https://en.wikipedia.org/wiki/Leuke_Kome | Location disputed: Aynuna (Ingraham et al., Atlal 5, 1981) or al-Wajh (Nappo, JRA 23, 2010, pp. 335-348). |
-| Egra Kome | Nabatu | `village_277` | attested | yes | Strabo 16.4.24; Fiema et al., al-'Ula - al-Wajh Survey 2016, https://hdl.handle.net/10138/324485 | Port in Nabataean territory from which Aelius Gallus sailed home. Probably al-Qusayr, 45 km south of al-Wajh, with Nabataean remains of the mid-1st c. BC to mid-1st c. AD (others see Leuke Kome there). Port of Hegra, which owns the village in the mod. Before: Al Wajh (modern name). |
+| Hegra | Nabatu | `castle_87` | attested | yes | [Pliny] 6.157 "Haegra"; Nehmé, "Ancient Hegra, a Nabataean Site in a Semi-arid Environment", Bollettino di archeologia on line (2010), pp. 13 and 18, https://bollettinodiarcheologiaonline.cultura.gov.it/wp-content/uploads/2021/09/3_NEHME.pdf; Fiema and Villeneuve, "The Roman Military Camp in Ancient Hegra", in: LIMES XXIII (Mainz 2018), p. 702, http://hdl.handle.net/10138/310292; Malichus II inscriptions at Mada'in Salih | Nabataean hgrw (JSNab 17). Its wall, 2,937 m long, was built in the 1st c. AD. |
+| Aila | Nabatu | `village_164` | attested | yes | [Pliny] 6.156 "Laeana, or as others call it Aelana"; https://www.livius.org/articles/place/aila-akaba | Also Ailana. |
+| Leuke Kome | Nabatu | `village_276` | attested | yes | Periplus 19; Fiema et al., "The 2016 Season of the Al-Wajh - Al-'Ula Survey Project", Atlal 29 (2020), p. 83, https://hdl.handle.net/10138/324485 | Location disputed: Aynuna (Ingraham et al., Atlal 5, 1981) or al-Wajh (Nappo, JRA 23, 2010, pp. 335-348; also Fiema et al.). |
+| Egra Kome | Nabatu | `village_277` | attested | partly, 26-25 BC | Fiema et al. (as Leuke Kome), pp. 82-83; date: Arbach and Schiettecatte (as Najran), p. 675 | Port in Nabataean territory from which Aelius Gallus sailed home. The name is known only from Strabo (16.4.24), so no better witness can be given. Its place is uncertain: perhaps al-Qusayr, 45 km south of al-Wajh, with a monumental building and Nabataean pottery of the mid-1st c. BC to the first third of the 1st c. AD (p. 91; others see Leuke Kome there). Port of Hegra, which owns the village in the mod. Before: Al Wajh (modern name). |
 | Dadan | A'rab | `castle_88` | attested | yes | Harran inscription of Nabonidus (Gadd, Anatolian Studies 8, 1958), https://www.islamic-awareness.org/history/islam/inscriptions/yathrib1 | Akkadian Dadanu. |
 | Khaybar | A'rab | `village_278` | attested as Hibra | yes | same Gadd passage | The Arabic name is not attested before Islam. |
 | Yathrib | A'rab | `village_279` | attested | yes | Gadd 1958 "Iatribu"; Ptolemy Iathrippa, https://ancientarabia.huma-num.fr/dictionary/definition/medina |  |
 | Macoraba | A'rab | `village_281` | attested | partly, 2nd c. source | Ptolemy, Geography 6.7.32, via Morris 2018, Al-Usur al-Wusta 26, pp. 1-60, https://www.middleeastmedievalists.com/wp-content/uploads/2018/11/UW-26-Morris.pdf | Identification with Mecca is rejected by Crone 1987 and Morris. |
 | Zabram | A'rab | `town_57` | attested | partly, c. 150 AD | [Ptolemy] 6.7.5 "Zabram, royal seat"; Stephanus of Byzantium "Zadrame", royal seat of the Kinaidokolpitai; [Ports] no. 37 | Capital of the Arabs of this coast. The place is disputed: near Jeddah (Cuvigny and Robin 1996), al-Lith ([Barrington] map 4) or Mastura (Bukharin 2012). Before: Jeddah, founded as Mecca's port in 646 AD. |
 | Kopar | A'rab | `village_280` | attested | partly, c. 150 AD | [Ptolemy] 6.7.5 "Kopar kome"; [Ports] no. 40 | Identified with al-Jar by Cuvigny and Robin 1996 and Bukharin 2012. Perhaps also Pliny's Coboea. Before: Al Jar (Islamic period name). |
-| Gerrha | Gerrha | `gerrha_town_1` | attested | yes | Polybius 13.9 (https://topostext.org/place/269487UGer, search snippet); Strabo's description quoted at https://en.wikipedia.org/wiki/Gerrha | Location disputed: Hofuf/Hagar or Thaj. Strabo and Pliny passage numbers not verified. |
+| Gerrha | Gerrha | `gerrha_town_1` | attested | yes | [Pliny] 6.147 "Gerra"; Robin and Prioletta, "Nouveaux arguments en faveur d'une identification de la cité de Gerrha avec le royaume de Hagar", Semitica et Classica 6 (2013), pp. 131-185, abstract, https://shs.hal.science/halshs-00949459 | Pliny gives it a circuit of five miles and towers of squared blocks of salt. Location disputed: Hofuf/Hagar (Robin and Prioletta) or Thaj. |
 
 #### Titles
 
@@ -260,7 +259,7 @@ Faction names: A'rab (ʾʿrb) is attested as a group name for the desert nomads 
 
 ### 1.3 Meroitic (Medewi)
 
-Checked 2026-12-22.
+Checked 2026-12-22; equipment 2026-12-24.
 
 #### Characters
 
@@ -315,7 +314,7 @@ List: `module_system/strings_character_names/module_names_nubian.py` (60 men, 40
 
 #### Troops
 
-Equipment: Strabo 17.1.54, https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0099.tlg001.perseus-eng4/section:17.1.54/, names large oblong shields of raw ox-hide, axes, pikes and swords for the army of the Candace (c. 24 BC).
+Equipment: a relief in a pyramid chapel at Meroe shows a ruler with a longbow and long arrows. The only complete Meroitic arrows, from grave W.122 at Meroe, are 50 cm long and so made for shorter bows (Ł. Zieliński, "New insights into Nubian archery", Polish Archaeology in the Mediterranean 24/1 (2015), pp. 793-794, https://www.asor.org/wp-content/uploads/2022/04/Zielinkski_New_insights_into_Nubian_archery.pdf). Arrows and quivers in graves often honoured an official and do not prove that he was an archer (V. Francigny, "Death and Burial in the Kingdom of Meroe" (2021), p. 601, https://shs.hal.science/halshs-03070236). No open modern study of shields, swords and spears of the 1st c. was found.
 
 No Meroitic word for "soldier" or "archer" is known, so there are two groups of names:
 
@@ -342,9 +341,9 @@ Peasants, looters, bandits, deserters, slaves and town walkers (`nubian_peasant`
 
 ### 1.4 Cushitic (Blemmyes)
 
-Checked 2026-12-22.
+Checked 2026-12-22; Suche 2026-12-24.
 
-Strabo (cited on the Blemmyes page) places the Blemmyes south of Syene in the 1st c. AD as nomadic raiders. No Blemmyan name of the 1st c. is known. Their kingdom, titles and king names come from the 3rd-6th c.
+The Blemmyes were nomads of the Eastern Desert and related to the Beja of today (J. Cooper, "A Nomadic State? The 'Blemmyean-Beja' Polity of the Ancient Eastern Desert", Journal of African History 61.3 (2020), pp. 383-407, abstract, https://doi.org/10.1017/S0021853720000602). No Blemmyan name of the 1st c. is known. Their kingdom, titles and king names come from the 3rd-6th c.
 
 #### Characters
 
@@ -356,7 +355,7 @@ Strabo (cited on the Blemmyes page) places the Blemmyes south of Syene in the 1s
 
 | Name | Used as | Status | Period | Source | Note |
 |---|---|---|---|---|---|
-| Suche | `blemmyes_town_1` | attested | partly, c. 100 BC | Strabo 16.4.8 (after Artemidorus): fort of Suchus in the interior, https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0099.tlg001.perseus-eng4/section:16.4.8/; Pauly-Wissowa, "Sabaitikon stoma": to be sought near Suakin, https://de.wikisource.org/wiki/RE:Σαβαϊτικὸν_στόμα | Founded by a Ptolemaic officer. The Loeb edition reads "Tosuches". That the Blemmyes held it is invented. Before: Erkwoti (Erkowit, modern name), in the hills near Suakin. |
+| Suche | `blemmyes_town_1` | attested | yes | Pliny 6.172 "the town of Suche" (Bostock tr., https://topostext.org/work/148); [Pliny] reads "Sacae"; Pauly-Wissowa, "Sabaitikon stoma", https://de.wikisource.org/wiki/RE:Σαβαϊτικὸν_στόμα | Pliny names it on the coast before Adulis; the exact place is unknown. In the game it stands near Suakin, where Pauly-Wissowa looks for the similar name "fort of Suchus". That the Blemmyes held it is invented. Before: Erkwoti (Erkowit, modern name), in the hills near Suakin. |
 
 #### Titles
 
@@ -458,11 +457,11 @@ Checked 2026-12-24; lords only. 15 lords carry names from Tocharian B manuscript
 | Farzoy (Pharzoios) | Sauromatae | `kingdom_11_lord` | attested | yes | Gold staters struck at Olbia: RPC II 492A, https://rpc.ashmus.ox.ac.uk/coins/2/492A; https://numista.com/435573 (search snippet) | Dates disputed: from the 50s AD or Flavian; [LGPN] V4-22348 gives 50-99 AD. An older view makes him an ancestor of the Scythian king Skiluros ([Justi], s.v. Skiluros). |
 | Ambare | Sauromatae | `knight_3_9` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. | Name of a king. Better: Eunones, king of the Aorsi c. 49 AD ([Annals] 12.15-20). |
 | Kentarske | Sauromatae | `knight_3_10` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. | Personal name in monastic records. Also used for `sarmatian_myth_hero_2`. |
-| Uttaraphalguni | Sauromatae | `knight_3_12` | attested (as a lunar mansion) | no, c. 5th-8th c. AD | [Adams], s.v. | Not a person: one of the lunar mansions of Indian astronomy. Alternative: Spadines, king of the Aorsi in the 1st c. BC ([Strabo] 11.5.8). |
+| Uttaraphalguni | Sauromatae | `knight_3_12` | attested (as a lunar mansion) | no, c. 5th-8th c. AD | [Adams], s.v. | Not a person: one of the lunar mansions of Indian astronomy. Alternative: Phodakos, a Scythian from Phanagoria, 16 AD ([Justi], p. 100). |
 | Kercapiske | Sauromatae | `knight_3_13` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. | Personal name in a graffito. |
 | Zorsines | Sirakoi | `kingdom_12_lord` | attested | yes, c. 49 AD | [Annals] 12.15-19 | King of the Siraci. Fits exactly. |
-| Amratodane | Sirakoi | `knight_3_15` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. Amprätodane | An uncle of the Buddha. Alternative: Abeacus, king of the Siraces in the 1st c. BC ([Strabo] 11.5.8). |
-| Kereptanne | Sirakoi | `knight_3_16` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. | Personal name in a caravan pass. The lord is labelled Roxolanian; alternative: Tasius, leader of the Roxolani c. 110 BC ([Strabo] 7.3.17). |
+| Amratodane | Sirakoi | `knight_3_15` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. Amprätodane | An uncle of the Buddha. Alternative: Pourthakes, a name of several men in Olbia, 1st-2nd c. AD, from the word for son (Schmitt, "Die Sprache der Skythen", Nartamongæ 13 (2018), p. 79, https://doi.org/10.23671/vnc.2018.1-2.37869). |
+| Kereptanne | Sirakoi | `knight_3_16` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. | Personal name in a caravan pass. The lord is labelled Roxolanian; alternative: Susagus, leader of the Roxolani who raided Moesia in 101-102 AD (Carbó García, Studia Historica. Historia Antigua 25 (2007), pp. 293, 299 and 301, https://revistas.usal.es/uno/index.php/0213-2052/article/download/1187/1263/2291, on Pliny the Younger, Letters 10.74). |
 | Varddhane | Sirakoi | `knight_3_18` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. | Personal name, Sanskrit Vardhana. Alternative: Rasparaganus, king of the Roxolani under Hadrian ([ILS] 853 names him as king of the Sarmatians; CIL V 32-33, in [Justi]). |
 | Anande | Sirakoi | `knight_3_19` | attested (Tocharian B) | no, c. 5th-8th c. AD | [Adams], s.v. | Personal name, Sanskrit Ananda. |
 | Banadaspus | Iazyges | `kingdom_18_lord` | attested | no, deposed 174 AD | Cassius Dio 72.16 (71.16 in older editions), https://www.gutenberg.org/ebooks/10890; https://en.wikipedia.org/wiki/Iazyges | Leader of the Iazyges in the Marcomannic Wars. No Iazygian king of the 1st c. was found. |

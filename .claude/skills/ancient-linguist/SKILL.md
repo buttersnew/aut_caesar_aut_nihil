@@ -71,15 +71,15 @@ Read the top of the file first: the meaning of the columns, the short titles and
 
 ### Steps
 1. Search the file and the module files for the entry id and the old name. One entry has one row: change the row, never add a second one.
-2. Research first, then decide. Only cite what you checked in this session or what is already in the file. Never write a citation from memory.
+2. Research first, then decide. Only cite what you checked in this session or what is already in the file. Never write a citation from memory. If a useful work exists but cannot be opened, add it to the wanted works in `docs/research_sources.md`.
 3. `unverified` means "not found yet", not "does not exist". Before you write that there is no source, look in:
+   - recent specialist literature
    - the works used in neighbouring rows and in the list of short titles
-   - ancient authors who describe the region
    - collections of inscriptions, papyri and coins
    - dictionaries and grammars of the language
    - historical atlases and gazetteers
-   - recent specialist literature
-4. Compare several sources. If scholars disagree, choose one view and name the other in the note.
+   - ancient authors of the period who describe the region
+4. Compare several sources. If scholars disagree, choose one view and name the other in the note. Modern research comes before ancient authors. An ancient author is a witness for a people, its customs or its language only if they wrote in or near the period. Older ones count only for persons and names of their own time.
 5. If the file was wrong, correct the row and tell the user what was wrong.
 6. Remove rows of entries that are no longer in the game. A good alternative that is not used belongs in the note of the entry it could replace.
 7. A work cited in three or more rows gets a short title in the alphabetical list at the top.
