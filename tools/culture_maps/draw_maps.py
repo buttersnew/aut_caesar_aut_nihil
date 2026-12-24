@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Draw the culture map and the language map of the mod, about AD 50-70, on the terrain of the campaign map.
+"""Draw the culture map and the language map of the mod, about AD 50-70, on the terrain of the campaign map, and the
+maps with the proposals for names and places of settlements.
 
-    python tools/culture_maps/draw_maps.py            # writes docs/maps/cultures.png and docs/maps/languages.png
+    python tools/culture_maps/draw_maps.py            # writes docs/maps/cultures.png, languages.png and proposals*.png
     python tools/culture_maps/draw_maps.py --list     # every settlement: culture today, researched culture, languages
 
 data.py says which culture and which languages every settlement and every named people has; the reasons and sources
 are in docs/cultures_and_languages.md. Land belongs to the nearest settlement or people of data.py, measured as
-travel over the terrain. The borders are therefore approximate. Needs numpy and Pillow.
+travel over the terrain. The borders are therefore approximate. The proposals stand at the end of data.py and are
+explained in docs/map_proposals.md. Needs numpy and Pillow.
 """
 import argparse
 import heapq
@@ -30,7 +32,7 @@ import mapinfo  # noqa: E402
 MAP_TXT = os.path.join(ROOT, "Aut_Caesar_Aut_Nihil", "map.txt")
 OUT = os.path.join(ROOT, "docs", "maps")
 
-X0, X1, Y0, Y1 = -335, 335, -262, 232  # part of the campaign map that is drawn, in map units
+FRAME = X0, X1, Y0, Y1 = -335, 335, -262, 232  # part of the campaign map that is drawn, in map units
 SCALE = 4  # pixels per map unit
 HEAD = 150  # height of the title band in pixels
 
@@ -44,6 +46,7 @@ HUES = {"blue": "#257de0", "orange": "#f47230", "aqua": "#00b894", "yellow": "#f
         "green": "#008a17", "violet": "#6a4ce2", "red": "#ec4647", "grey": "#7a7a7a"}
 TINTS = {1: 0.16, 2: 0.34, 3: 0.52, 4: 0.70}  # share of the hue in the area colour, the rest is white
 SEA_COLOR, EMPTY_COLOR, RIVER_COLOR = (237, 241, 245), (250, 250, 249), (128, 152, 178)
+LAND_COLOR, STAYS = (236, 233, 224), "#9b9b9b"  # maps of the proposals: land, settlements that stay as they are
 INK, INK_2 = (25, 25, 25), (90, 90, 90)
 
 FONTS = {
@@ -121,14 +124,26 @@ def differs(s):
 
 # --- areas ---------------------------------------------------------------------------------------------------------
 
-def raster(V, F, T, scale):
+def raster(V, F, T, scale, frame=FRAME):
     """Terrain code of every pixel."""
-    im = Image.new("L", ((X1 - X0) * scale, (Y1 - Y0) * scale), 0)
+    x0, x1, y0, y1 = frame
+    im = Image.new("L", ((x1 - x0) * scale, (y1 - y0) * scale), 0)
     draw = ImageDraw.Draw(im)
-    P = np.stack([(V[:, 0] - X0) * scale, (Y1 - V[:, 1]) * scale], axis=1)
+    P = np.stack([(V[:, 0] - x0) * scale, (y1 - V[:, 1]) * scale], axis=1)
     for code, tri in zip(T.tolist(), P[F].reshape(len(F), 6).tolist()):
         draw.polygon(tri, fill=code)
     return np.asarray(im)
+
+
+def ground(V, F, T, scale, frame=FRAME):
+    """Land, mountains and rivers of a part of the map as soft masks, 0-1. Wide parts of rivers count as lakes."""
+    fine = raster(V, F, T, scale * 2, frame)
+    image = lambda mask: Image.fromarray((mask * 255).astype(np.uint8))  # noqa: E731
+    half = lambda mask: np.asarray(image(mask).reduce(2), np.float32) / 255  # noqa: E731
+    wide = np.asarray(image(fine == RIVER).filter(ImageFilter.BoxBlur(scale * 2))) > 253
+    lake = (np.asarray(image(wide).filter(ImageFilter.BoxBlur(scale * 3))) > 0) & (fine == RIVER)
+    relief = np.asarray(image(half(fine == MOUNTAIN)).filter(ImageFilter.GaussianBlur(scale)), np.float32) / 255
+    return half(~np.isin(fine, WATER) & ~lake), relief, half(fine == RIVER)
 
 
 def grow(terrain, seeds):
@@ -259,15 +274,27 @@ class Labels:
         return (x + w / 2) * SCALE, (y + h / 2) * SCALE
 
 
-def dot(hue, ring, big):
+def dot(hue, ring, big, diamond=False):
     """Marker of a settlement: filled = as in the mod today, ring = another culture in the mod today."""
     r, s = (8 if big else 6), 8
+    if diamond:
+        r += 2
     im = Image.new("RGBA", ((2 * r + 6) * s,) * 2, (0, 0, 0, 0))
     draw, m = ImageDraw.Draw(im), (r + 3) * s
-    for radius, color in ((r + 1.5, (255, 255, 255)), (r, INK if big else rgb(HUES[hue])), (r - 2, rgb(HUES[hue]))):
-        draw.ellipse([m - radius * s, m - radius * s, m + radius * s, m + radius * s], fill=color + (255,))
+
+    def shape(radius, color):
+        d = radius * s
+        if diamond:
+            draw.polygon([(m - d, m), (m, m - d), (m + d, m), (m, m + d)], fill=color + (255,))
+        else:
+            draw.ellipse([m - d, m - d, m + d, m + d], fill=color + (255,))
+
+    color = rgb(HUES.get(hue, hue))
+    shape(r + 1.5, (255, 255, 255))
+    shape(r, INK if big else color)
+    shape(r - (2.8 if diamond else 2), color)
     if ring:
-        draw.ellipse([m - 2.6 * s, m - 2.6 * s, m + 2.6 * s, m + 2.6 * s], fill=(255, 255, 255, 255))
+        shape(4 if diamond else 2.6, (255, 255, 255))
     return im.resize((2 * r + 6,) * 2, Image.LANCZOS)
 
 
@@ -443,8 +470,166 @@ def legend(draw, full, kind, groups, used):
     draw.multiline_text((x, y), note, font=font("regular", 22), fill=INK_2, spacing=8)
 
 
+# --- proposals -----------------------------------------------------------------------------------------------------
+
+# file, title, part of the campaign map, pixels per map unit
+PROPOSAL_MAPS = [
+    ("proposals", "Proposals for the campaign map", FRAME, SCALE),
+    ("proposals_danube", "Proposals: Germania and Danube", (-172, 14, 20, 142), 14),
+    ("proposals_east", "Proposals: Black Sea, Anatolia, Armenia", (20, 200, -12, 92), 14),
+]
+RENAMED, MOVED, NEW = "blue", "orange", "aqua"
+
+
+def proposals(places):
+    """The proposals of data.py as marks: name, note, place, old place, colour, second choice."""
+    today = {s["id"]: s for s in places}
+    result, unknown = [], []
+    for pid, (old, name, spot, choice) in data.PROPOSALS.items():
+        s = today.get(pid)
+        if not s or s["name"] != old:
+            unknown.append(f"{pid}: called {s['name'] if s else 'nothing'} in the module, not {old}")
+            continue
+        x, y = spot or (s["x"], s["y"])
+        result.append({"id": pid, "name": name or old, "note": f"was {old}" if name else "", "x": x, "y": y,
+                       "from": (s["x"], s["y"]) if spot else None, "hue": RENAMED if name else MOVED,
+                       "second": choice == 2})
+    for name, x, y, choice in data.NEW_SETTLEMENTS:
+        result.append({"id": None, "name": name, "note": "", "x": x, "y": y, "from": None, "hue": NEW,
+                       "second": choice == 2})
+    if unknown:
+        sys.exit("PROPOSALS in data.py does not fit the module:\n  " + "\n  ".join(unknown))
+    return result
+
+
+def arrow(full, a, b, hue, gap=12):
+    """Arrow in pixels from an old place to a new one. It starts with a small ring and ends before the mark."""
+    length = math.hypot(b[0] - a[0], b[1] - a[1])
+    ux, uy = (b[0] - a[0]) / length, (b[1] - a[1]) / length
+    s, pad = 4, 14
+    left, top = math.floor(min(a[0], b[0])) - pad, math.floor(min(a[1], b[1])) - pad
+    size = [math.ceil(max(a[i], b[i])) + pad - (left, top)[i] for i in (0, 1)]
+    im = Image.new("RGBA", (size[0] * s, size[1] * s), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    ax, ay, bx, by = (a[0] - left) * s, (a[1] - top) * s, (b[0] - left) * s, (b[1] - top) * s
+    color = rgb(HUES[hue]) + (255,)
+    tip = (bx - ux * gap * s, by - uy * gap * s)
+    neck = (tip[0] - ux * 13 * s, tip[1] - uy * 13 * s)
+    if length > gap + 14:
+        draw.line([(ax, ay), neck], fill=color, width=3 * s)
+        draw.polygon([tip, (neck[0] - uy * 6 * s, neck[1] + ux * 6 * s), (neck[0] + uy * 6 * s, neck[1] - ux * 6 * s)],
+                     fill=color)
+    draw.ellipse([ax - 5 * s, ay - 5 * s, ax + 5 * s, ay + 5 * s], fill=color)
+    draw.ellipse([ax - 2.6 * s, ay - 2.6 * s, ax + 2.6 * s, ay + 2.6 * s], fill=(255, 255, 255, 255))
+    im = im.resize(size, Image.LANCZOS)
+    full.paste(im, (left, top), im)
+
+
+def draw_proposals(title, frame, scale, places, marks, terrain):
+    x0, x1, y0, y1 = frame
+    land, relief, river = ground(*terrain, scale, frame)
+    image = np.empty(land.shape + (3,), np.float32)
+    image[:] = LAND_COLOR
+    image[raster(*terrain, scale, frame) == EMPTY] = EMPTY_COLOR
+    mix(image, (60, 60, 60), relief * 0.12)
+    mix(image, RIVER_COLOR, river * 0.45)
+    mix(image, SEA_COLOR, 1 - land)
+    mix(image, (150, 160, 170), edges((land > 0.5).astype(int), 1) * 0.8)
+    full = Image.new("RGB", (image.shape[1], image.shape[0] + HEAD), (255, 255, 255))
+    full.paste(Image.fromarray(np.clip(image, 0, 255).astype(np.uint8)), (0, HEAD))
+    draw = ImageDraw.Draw(full)
+    labels = Labels(draw, (image.shape[0] // SCALE + 1, image.shape[1] // SCALE + 1))
+    at = lambda x, y: ((x - x0) * scale, (y1 - y) * scale)  # noqa: E731
+    inside = lambda x, y, f=frame: f[0] <= x < f[1] and f[2] <= y < f[3]  # noqa: E731
+    detail = scale > SCALE
+
+    def paste(mark, x, y):
+        full.paste(mark, (round(x - mark.width / 2), round(y - mark.height / 2) + HEAD), mark)
+
+    def name(s, x, y, style, size, color, limit):
+        """Write the name of a settlement beside its mark, where there is room."""
+        f, small, note = font(style, size), font("regular", size - 4), s.get("note", "")
+        w, h = labels.size(s["name"], f)
+        h = size
+        if note:
+            w, h = max(w, labels.size(note, small)[0]), h + size
+        spots = [(x + d + w / 2, y + e, "l") for d in (15, 24) for e in (0, -h / 2, h / 2)]
+        spots += [(x - d - w / 2, y + e, "r") for d in (15, 24) for e in (0, -h / 2, h / 2)]
+        spots += [(x, y + e * (14 + h / 2), "m") for e in (1, -1)]
+        spots = [p for p in spots if w / 2 + 4 < p[0] < image.shape[1] - w / 2 - 4
+                 and h / 2 + 4 < p[1] < image.shape[0] - h / 2 - 4]
+        order = {p: i for i, p in enumerate(spots)}
+        spot = min(spots, key=lambda p: labels.room(p[:2], w, h) + order[p] * 0.4)
+        if labels.room(spot[:2], w, h) > limit:
+            return
+        px = {"l": spot[0] - w / 2, "m": spot[0], "r": spot[0] + w / 2}[spot[2]]
+        lines = [(s["name"], f, color)] + ([(note, small, INK_2)] if note else [])
+        for i, (text, face, fill) in enumerate(lines):
+            draw.text((px, HEAD + spot[1] + (i - (len(lines) - 1) / 2) * size), text, font=face, fill=fill,
+                      anchor=spot[2] + "m", stroke_width=3, stroke_fill=(255, 255, 255))
+        labels.reserve(spot[0], spot[1], w, h)
+
+    boxes = [] if detail else [(i, title.split(": ")[1], f) for i, (_, title, f, _) in enumerate(PROPOSAL_MAPS, 1) if i > 1]
+    changed = {m["id"] for m in marks}
+    marks = [m for m in marks if inside(m["x"], m["y"])]
+    stay = [s for s in places if s["id"] not in changed and inside(s["x"], s["y"])]
+    for s in stay:
+        x, y = at(s["x"], s["y"])
+        paste(dot(STAYS, False, False), x, y)
+        labels.reserve(x, y, 14, 14, 0.6)
+    for m in marks:
+        if m["from"]:
+            a, b = at(*m["from"]), at(m["x"], m["y"])
+            arrow(full, (a[0], a[1] + HEAD), (b[0], b[1] + HEAD), m["hue"])
+            for t in np.linspace(0, 1, 12):
+                labels.reserve(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 8, 8, 0.5 if t else 2)
+    for m in marks:
+        x, y = at(m["x"], m["y"])
+        paste(dot(m["hue"], m["second"], True, m["hue"] == NEW), x, y)
+        labels.reserve(x, y, 18, 18, 1.5)
+    for i, text, f in boxes:
+        (a, b), (c, d), text, face = at(f[0], f[3]), at(f[1], f[2]), f"Map {i}: {text}", font("bold", 20)
+        w, h = labels.size(text, face)[0] + 16, 26
+        draw.rectangle([a, b + HEAD, c, d + HEAD], outline=INK_2, width=2)
+        x, y = min(((x, y) for y in (b + 16, d - 16, b - 16, d + 16) for x in (a + w / 2, c - w / 2)),
+                   key=lambda p: labels.room(p, w, h))
+        draw.text((x, y + HEAD), text, font=face, fill=INK, anchor="mm", stroke_width=3, stroke_fill=(255, 255, 255))
+        labels.reserve(x, y, w, h, 3)
+    for m in sorted(marks, key=lambda m: m["second"]):
+        if not any(inside(m["x"], m["y"], f) for _, _, f in boxes):
+            name(m, *at(m["x"], m["y"]), "bold", 23 if detail else 21, INK, 1e9)
+    if detail:
+        for s in stay:
+            name(s, *at(s["x"], s["y"]), "regular", 18, INK_2, 4)
+
+    draw.text((40, 28), title, font=font("bold", 50), fill=INK)
+    draw.text((40, 96), "Nothing of this is in the game yet. Reasons: docs/map_proposals.md", font=font("regular", 26),
+              fill=INK_2)
+    f = font("regular", 23)
+    left = image.shape[1] - 1160
+    for column, rows in enumerate((((STAYS, False, "Stays as it is"), (RENAMED, False, "New name, same place"),
+                                    (MOVED, True, "Same name, new place")),
+                                   ((RENAMED, True, "New name and new place"), (NEW, False, "New settlement"),
+                                    (None, False, "White centre: second choice")))):
+        for row, (hue, moved, text) in enumerate(rows):
+            x, y = left + column * 540, 36 + row * 39
+            if moved:
+                arrow(full, (x - 46, y), (x, y), hue)
+            if hue:
+                mark = dot(hue, False, hue != STAYS, hue == NEW)
+                full.paste(mark, (x - mark.width // 2, y - mark.height // 2), mark)
+            else:
+                for i, h in enumerate((RENAMED, MOVED, NEW)):
+                    mark = dot(h, True, True, h == NEW)
+                    full.paste(mark, (x - 46 + 23 * i - mark.width // 2, y - mark.height // 2), mark)
+            draw.text((x + 22, y), text, font=f, fill=INK, anchor="lm")
+    return full
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("maps", nargs="*", choices=["cultures", "languages", "proposals", []],
+                        help="maps to draw (default: all)")
     parser.add_argument("--list", action="store_true", help="print the table of settlements and draw nothing")
     args = parser.parse_args()
     places = settlements()
@@ -457,26 +642,31 @@ def main():
                   f"| {s['second'] or ''} |")
         return
     V, F, T = mapinfo.load(MAP_TXT)
-    terrain = raster(V, F, T, 1)
-    seeds = [(s["x"], s["y"]) for s in places if not s["alone"]] + [(p[1], p[2]) for p in data.PEOPLES]
-    owner = grow(terrain, seeds)
-    fine = raster(V, F, T, SCALE * 2)
-    half = lambda mask: np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).reduce(2), np.float32) / 255  # noqa: E731
-    wide = np.asarray(Image.fromarray(((fine == RIVER) * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8))) > 253
-    lake = np.asarray(Image.fromarray((wide * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(12))) > 0
-    lake &= fine == RIVER
-    land, river = half(~np.isin(fine, WATER) & ~lake), half(fine == RIVER)
-    relief = np.asarray(Image.fromarray((half(fine == MOUNTAIN) * 255).astype(np.uint8))
-                        .filter(ImageFilter.GaussianBlur(4)), np.float32) / 255
     os.makedirs(OUT, exist_ok=True)
-    for kind, title, subtitle in (
-            ("culture", "Cultures about AD 50–70", "Way of life of the peoples on the campaign map"),
-            ("language", "Languages about AD 50–70", "Language spoken at home, on the campaign map")):
-        image, missing = draw_map(kind, title, subtitle, places, terrain, owner, land, relief, river)
-        path = os.path.join(OUT, kind + "s.png")
+
+    def save(image, name, missing=()):
+        path = os.path.join(OUT, name + ".png")
         image.save(path, optimize=True)
         print(f"{os.path.relpath(path, ROOT)}: {image.width} x {image.height}, {os.path.getsize(path) // 1024} KB"
               + (f"; areas without a name: {', '.join(sorted(missing))}" if missing else ""))
+
+    wanted = args.maps or ["cultures", "languages", "proposals"]
+    if "proposals" in wanted:
+        marks = proposals(places)
+        for name, title, frame, scale in PROPOSAL_MAPS:
+            save(draw_proposals(title, frame, scale, places, marks, (V, F, T)), name)
+    if not {"cultures", "languages"} & set(wanted):
+        return
+    terrain = raster(V, F, T, 1)
+    seeds = [(s["x"], s["y"]) for s in places if not s["alone"]] + [(p[1], p[2]) for p in data.PEOPLES]
+    owner = grow(terrain, seeds)
+    land, relief, river = ground(V, F, T, SCALE)
+    for kind, title, subtitle in (
+            ("culture", "Cultures about AD 50–70", "Way of life of the peoples on the campaign map"),
+            ("language", "Languages about AD 50–70", "Language spoken at home, on the campaign map")):
+        if kind + "s" in wanted:
+            image, missing = draw_map(kind, title, subtitle, places, terrain, owner, land, relief, river)
+            save(image, kind + "s", missing)
 
 
 if __name__ == "__main__":

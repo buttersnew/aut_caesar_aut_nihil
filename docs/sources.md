@@ -89,7 +89,7 @@ Short titles used in the tables:
     - [Characters](#characters-11)
   - [1.13 Roman (Imperium Romanum)](#113-roman-imperium-romanum)
     - [Characters](#characters-12)
-  - [1.14 Scythian (Geloni, Dahae)](#114-scythian-geloni-dahae)
+  - [1.14 Other peoples (Geloni, Dahae)](#114-other-peoples-geloni-dahae)
     - [Characters](#characters-13)
 - [2. Adventure quest characters](#2-adventure-quest-characters)
 - [3. Other named NPCs](#3-other-named-npcs)
@@ -694,16 +694,16 @@ Checked 2026-12-24; lords only. 51 of the 80 names are attested, most of them fo
 | Cornelius Laco | `aux_commander_new_17` | attested | yes, died 69 AD | [Histories] 1.6, 1.13-14; [PIR2], C 1374 | Praetorian prefect under Galba. |
 | Titus Vespasianus | `aux_commander_new_18` | attested | yes, 39-81 AD | [Histories] 2.1; https://en.wikipedia.org/wiki/Titus | Titus Flavius Vespasianus, son of Vespasian, the later emperor. |
 
-### 1.14 Scythian (Geloni, Dahae)
+### 1.14 Other peoples (Geloni, Dahae)
 
-Checked 2026-12-23; lords only.
+Checked 2026-12-24; lords only. Why they are no longer called Scythian: [cultures_and_languages.md](cultures_and_languages.md#5-the-20-cultures-of-the-game).
 
 #### Characters
 
 | Name | Faction | Used as | Status | Period | Source | Note |
 |---|---|---|---|---|---|---|
-| Karovit | Geloni | `slavic_king` | unverified | no | - | The closest name is Karevit, a false Slavic god in a list of 1820 that goes back to the forged Prillwitz idols (https://en.wikipedia.org/wiki/List_of_Slavic_pseudo-deities). Slavic names do not fit the Geloni, who according to Herodotus were of Greek origin ([Herodotus] 4.108). |
-| Skunxa the Great (Skunkha) | Dahae | `saka_king` | attested | no, 519 BC | Inscription of Darius at Behistun, after https://en.wikipedia.org/wiki/Skunkha | King of the Saka with pointed caps, prisoner of Darius. "The Great" is invented. |
+| Karovit | Geloni | `slavic_king` | unverified | no | - | The closest name is Karevit, a false Slavic god in a list of 1820 that goes back to the forged Prillwitz idols (https://en.wikipedia.org/wiki/List_of_Slavic_pseudo-deities). A Slavic name does not fit the period: the first reliable report on Slavs is of 551 (Kara, Slavia Antiqua 63 (2022), pp. 66, 84, https://doi.org/10.14746/sa.2022.63.3). Better: Deldo, king of the Bastarnae, killed in 29 BC (Cassius Dio 51.24, https://lexundria.com/dio/51.24). |
+| Skunxa the Great (Skunkha) | Dahae | `saka_king` | attested | no, 519 BC | Inscription of Darius at Behistun, after https://en.wikipedia.org/wiki/Skunkha | King of the Saka with pointed caps, prisoner of Darius, more than 500 years before the mod. "The Great" is invented. Better for a Sogdian king: Ashtat, ruler of Samarkand on coins, 1st-3rd c. (?) (Lurje, Personal Names in Sogdian Texts (2010), no. 182, pp. 112-113, https://austriaca.at/0xc1aa5572_0x0024e905). |
 
 ## 2. Adventure quest characters
 

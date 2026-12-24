@@ -2,7 +2,7 @@
 
 Who lived on the campaign map about AD 50-70, what "culture" means in the mod, and which language belongs to which culture. The single names and their sources are in [sources.md](sources.md).
 
-Checked 2026-12-24. This is research and a proposal. **The game itself is unchanged:** it still has its 20 cultures, and no settlement and no name list was touched.
+Checked 2026-12-24. This is research and a proposal. **The game itself is unchanged:** it still has its 20 cultures, and no settlement and no name list was touched. Proposals for names and places on the campaign map are in [map_proposals.md](map_proposals.md).
 
 - [1. In short](#1-in-short)
 - [2. What culture means](#2-what-culture-means)
@@ -21,7 +21,8 @@ Checked 2026-12-24. This is research and a proposal. **The game itself is unchan
 
 - **Until now nothing said what a culture is, and the game knows no languages.** A culture is a set of troops, scenes, buildings and names. Most settlements simply have the culture of their first owner, so Lutetia and Alexandria are "Roman".
 - **Culture and language are two different things.** In this document every people has one culture (how it lives) and one main language (what it speaks, and what its people are called).
-- **Most of the 20 cultures are a good choice.** 15 can stay. 3 need a better name: Saka, Southern Semitic, Cushitic. 2 cover too many peoples: Roman and Caucasian.
+- **Most of the 20 cultures are a good choice.** 15 can stay. 3 need a better name: Saka becomes Sogdian, Southern Semitic becomes South Arabian, Cushitic becomes Blemmyan. 2 cover too many peoples: Roman and Caucasian.
+- **No Scythians, no Slavs:** the Geloni fit best as a Germanic people mixed with Sarmatians, the Dahae belong to the Sarmatians, and pointed hats and lamellar armour to the Sogdians. See [section 5](#5-the-20-cultures-of-the-game).
 - **8 cultures are missing:** Gallic (25 settlements), Armenian (15), Hispanic (12), Anatolian (10), Punic (9), Illyrian (8), Thracian (7), Aksumite (3).
 - **130 of the 447 settlements have a culture that does not fit.** 40 of them can be corrected with cultures the game already has.
 - **Some name lists do not fit their culture.** The worst case: the "Sarmatian" names are Tocharian and Buddhist names from Central Asia, more than 300 years too late.
@@ -84,12 +85,12 @@ If only the language differs, it needs its own names, not its own culture. The I
 | Britonic | Britain without the far north, Ireland | Round houses (O'Driscoll 2011, p. 76, on Wales), war chariots (Tacitus, Agricola 12). Mela and Pliny also name blue body paint, but no find confirms it so far (Dantas 2023, p. 1) | British, Irish |
 | Caledonian | Northern Britain, about today's Scotland | Round houses of stone in the north and west, some as high as towers (*brochs*), of timber in the south and east; houses on artificial islands (*crannogs*); no towns (Hunter and Carruthers 2012, pp. 48, 50, 84). Heavy metal armlets in a style of its own in the north-east (pp. 97, 100). Tacitus sets the people apart from the other Britons: red hair, large limbs (Agricola 11) | Caledonian |
 | Hispanic \* | Celtiberians, Lusitanians, Gallaeci, Astures, Cantabri, Vascones, Aquitani | Hill-forts. Graves of Celtiberian nobles with swords, knives, lances and shields. Stone boars and bulls in the land of the Vettones. Statues of warriors in the north-west with small round shields, daggers and neck rings (Lorrio and Ruiz Zapatero 2005, pp. 208, 213-216, 226) | Celtiberian, Lusitanian, Aquitanian, and Latin |
-| Germanic | Germania, lower Rhine, Scandinavia, Bastarnae | Long houses with people and cattle under one roof, on the lower Rhine (Roymans et al. 2020, p. 275) as in Scandinavia (Norr 1996, p. 157). On the lower Elbe the dead were burnt. Noble riders had sword, lance, spear, shield and spurs with them, a few also mail, but a helmet is unique (Voß 2007, pp. 58-61, on graves from Claudius on). In a common cemetery shield and lance are the usual weapons and swords are rare (Jonsson 2016, p. 35). Swords and shields were much the same from people to people, spearheads differed (Kontny 2019, p. 168). In Jutland the bones of an estimated 380 or more men, fallen in one battle between 2 BC and AD 54, were gathered and sunk in a lake (Holst et al. 2018). Tacitus adds that they have no cities and wear a cloak with a clasp (Germania 16-17) | Germanic |
+| Germanic | Germania, lower Rhine, Scandinavia, Bastarnae, the Geloni of the game | Long houses with people and cattle under one roof, on the lower Rhine (Roymans et al. 2020, p. 275) as in Scandinavia (Norr 1996, p. 157). On the lower Elbe the dead were burnt. Noble riders had sword, lance, spear, shield and spurs with them, a few also mail, but a helmet is unique (Voß 2007, pp. 58-61, on graves from Claudius on). In a common cemetery shield and lance are the usual weapons and swords are rare (Jonsson 2016, p. 35). Swords and shields were much the same from people to people, spearheads differed (Kontny 2019, p. 168). In Jutland the bones of an estimated 380 or more men, fallen in one battle between 2 BC and AD 54, were gathered and sunk in a lake (Holst et al. 2018). Tacitus adds that they have no cities and wear a cloak with a clasp (Germania 16-17) | Germanic |
 | Dacian | Getae and Daci from the Tisza to the Black Sea | Hill-forts with walls of stone and timber (*murus Dacicus*) and tower houses for the nobles (Oltean 2004, pp. 73, 86-87), whole mountains cut into terraces (Pețan 2026). Sarmatians settled between the lower Danube and the Carpathians only from the last decade of the 1st c. on (Oţa 2026, p. 70) | Dacian |
 | Thracian \* | Thracians and Moesi south of the Danube | Chamber tombs under mounds, fields of pits (Valeva et al. 2015, after the review). A god or hero on horseback, on more than 2,000 reliefs (Dimitrova 2002, p. 210) | Thracian, Dacian (Moesi), and Greek |
 | Illyrian \* | Dalmatia, Pannonia, Dardania | "Illyrian" is what Greeks and Romans called many different peoples (Džino 2008, p. 375). One of them, the Iapodes, has its own art and warlike burials (p. 376). In Pannonia the hats and tunics of the women differ from region to region, and no common identity can be seen (Rothe 2012, pp. 212-213) | Illyrian, and Latin |
-| Sarmatian | Steppe from the Danube to beyond the Volga: Iazyges, Roxolani, Siraces, Aorsi | Ancient writers describe armoured riders with a long lance (*contus*), scale or mail armour, helmet, long sword, bow and lasso (Nagy 2007, pp. 152-160). The weapons in graves near the lower Danube are mostly daggers with a ring-shaped or straight pommel, and armour is never found (Oţa 2026, p. 86). Clan signs (*tamga*) marked what the nobles owned; King Pharzoios put his on gold coins about AD 50-75 (Halamus 2024, section 3). That all these tribes are "Sarmatian" is a modern idea (Dan 2017, p. 102) | Sarmatian |
-| Scythian | Dahae, Massagetae, Geloni, Scythians of the Crimea | Nomads. The graves of the Dahae are very much like those of the southern Urals (Olbrycht 2015, p. 272). The nobles of the Crimea lie in chambers dug into the earth, with gold wreaths, sword and bow (Mordvintseva and Trufanov 2017, abstract) | Scythian, Khwarezmian |
+| Sarmatian | Steppe from the Danube to the Syr Darya: Iazyges, Roxolani, Siraces, Aorsi, Dahae, Kangju; Scythians of the Crimea | Ancient writers describe armoured riders with a long lance (*contus*), scale or mail armour, helmet, long sword, bow and lasso (Nagy 2007, pp. 152-160). The weapons in graves near the lower Danube are mostly daggers with a ring-shaped or straight pommel, and armour is never found (Oţa 2026, p. 86). Clan signs (*tamga*) marked what the nobles owned; King Pharzoios put his on gold coins about AD 50-75 (Halamus 2024, section 3). The graves of the Dahae are very much like those of the southern Urals (Olbrycht 2015, p. 272), and those of the Kangju nomads like Sarmatian ones (Li Weiwei and Arziyev 2026, p. 76). The nobles of the Crimea lie in chambers dug into the earth, with gold wreaths, sword and bow (Mordvintseva and Trufanov 2017, abstract). That all these tribes are "Sarmatian" is a modern idea (Dan 2017, p. 102) | Sarmatian |
+| Sogdian | Sogdians, Khwarezmians | Men in caftan and tall pointed cap, on clay figures from the 1st c. AD on (Omelchenko 2021, pp. 268, 273). Riders in full armour on a belt plaque from Orlat near Samarkand (Suleimanov 2021, p. 64). The land was ruled by the nomads of Kangju. Four of their five minor kings are placed in Sogdiana, the fifth perhaps in Khwarezm (Li Weiwei and Arziyev 2026, p. 69) | Sogdian, Khwarezmian |
 | Caucasian | Iberia, Albania, Colchis, mountain peoples | Iberian nobles hunt on horseback, as bone plates from the palace of Dedoplis Gora show (Preud'homme 2022, pp. 407-408). They write Greek and a local form of Aramaic (Preud'homme 2019, p. 55). Many small peoples live in the mountains (p. 22). Albania too was a kingdom of many peoples (Bais 2023, section 3) | One per people |
 | Armenian \* | Armenia | Gods such as Vahagn, Anahit and Astghik (Parsamyan 2018, pp. 32-35), clay figures of riders from Artaxata (p. 61) | Armenian |
 | Parthian | Iran | Horse archers and armoured lancers, vaulted halls that are open in front (*iwan*), domes, round cities, a hall of ancestors at Nisa (Ellerbrock and Winkelmann 2012, after the review) | Parthian, Median, Persian, Elymaean |
@@ -105,7 +106,7 @@ If only the language differs, it needs its own names, not its own culture. The I
 | Berber | Moors, Numidians, Gaetuli, Nasamones, Marmaridae | Not one people; language was perhaps the strongest tie (McCarty 2023). Own script with more than 1,200 inscriptions (Ould-Braham and Souag 2022, p. 9). Many were herders and farmers at the same time, and part of the Musulamii lived in farming villages all year (Vanacker 2015, p. 11 of the manuscript). Pliny saw only the nomads, who carried their huts on waggons (5.22) | Libyan, Punic near the coast |
 | Garamantian | Fazzan | Oases with fields and underground water channels, hill-forts and fortified villages, riders and chariots, later camels, trade (Mattingly and Sterry 2020, p. 22). Probably a real state (p. 36), at its height under the Roman Empire (p. 21). Large rectangular tombs (Mattingly 2010, after the review) | Unknown |
 
-The Aestii, Venedi, Fenni, Bactrians, Sogdians, Nubae and Barbaroi are on the map only so that their land is not given to a neighbour. None of them has a faction, and only the Barbaroi have a settlement (Avalites). They need no culture.
+The Aestii, Venedi, Fenni, Bactrians, Nubae and Barbaroi are on the map only so that their land is not given to a neighbour. None of them has a faction, and only the Barbaroi have a settlement (Avalites). They need no culture.
 
 ## 4. Map and table of languages
 
@@ -139,11 +140,10 @@ The Aestii, Venedi, Fenni, Bactrians, Sogdians, Nubae and Barbaroi are on the ma
 | Paphlagonian ? | Pompeiopolis | No text is known, only names. Some of them resemble names of the older Kaška people (Demir and Aydoğan Demir 2024, p. 76) |
 | Armenian | Armenia | Full of Parthian words, because Parthian was "the language of culture and administration" there (Meyer 2016, p. 13 of the manuscript) |
 | Baltic ? | Aestii | "More resembles the British" (Tacitus, Germania 45). The Sudini, a tribe of the Aestii, count as Balts (Jovaiša 2025) |
-| Slavic ? | Venedi | Most archaeologists look for the early Slavs in the east, on the middle and upper Dnieper (Kazanski 2020; Kara 2022, p. 83). Tacitus does not know where the Venedi belong (Germania 46). The first reliable report on the Slavs is of 551: Jordanes says that all of them were once called Veneti (Kara 2022, p. 84) |
+| Unknown | Venedi | No word of their language is known. Tacitus does not know where they belong (Germania 46). Many archaeologists see in them the forefathers of the Slavs, whom they look for on the middle and upper Dnieper (Kazanski 2020; Kara 2022, p. 83). Others think that their name came from the Veneti of Gaul (Shuvalov 2022, pp. 211-212). The first reliable report on the Slavs is of 551: Jordanes says that all of them were once called Veneti (Kara 2022, p. 84) |
 | **Iranian** | | |
-| Sarmatian | Steppe | Ancient texts keep only one word of it, the war cry *marha*; the rest are names (Dan 2017, p. 101). Most of them stand in Greek inscriptions of the Roman period, for example Baiorasp(os) in Tanais, "with ten thousands of horses" (Schmitt 2018, p. 79) |
-| Scythian | Dahae, Massagetae, Geloni, Crimea | Only names are left. The languages of the steppe cannot be told apart with certainty (Dan 2017, pp. 101-102). Clearly related to today's Ossetic (Schmitt 2018, p. 77). Most of the Dahae spoke much like the Sarmatians (Suleimanov 2021, p. 61) |
-| Khwarezmian | Kath | Eastern Iranian, on coins from the 2nd c. on (Pandey 2018) |
+| Sarmatian | Steppe, Dahae, Crimea | Ancient texts keep only one word of it, the war cry *marha*; the rest are names (Dan 2017, p. 101). Most of them stand in Greek inscriptions of the Roman period, for example Baiorasp(os) in Tanais, "with ten thousands of horses" (Schmitt 2018, p. 79). The languages of the steppe cannot be told apart with certainty (Dan 2017, pp. 101-102), and most of the Dahae spoke much like the Sarmatians (Suleimanov 2021, p. 61). The older Scythian is clearly related to today's Ossetic (Schmitt 2018, p. 77) |
+| Khwarezmian | Khwarezm | Eastern Iranian, on coins from the 2nd c. on (Pandey 2018) |
 | Parthian | North-eastern Iran | Closest to Bactrian, and perhaps to Sogdian (Korn 2016, pp. 415, 418) |
 | Median, Persian, Bactrian, Sogdian | Rest of Iran, Bactria, Sogdiana | Neighbours influenced each other. The old division into a western and an eastern branch no longer holds (Korn 2016, p. 418; Korn 2019, p. 249) |
 | **Semitic** | | |
@@ -181,8 +181,8 @@ The Aestii, Venedi, Fenni, Bactrians, Sogdians, Nubae and Barbaroi are on the ma
 | Dacian | Getai | Keep | Dacian |
 | Britonic | Dumnones, Corieltauvi, Brigantes, Ebdani | Keep. The Irish Ebdani live like Britons but need Irish names | British; Ebdani: Irish |
 | Caledonian | Kaledonoi, Piktoi | Keep | Caledonian; British names are close enough |
-| Sarmatian | Sauromatae, Sirakoi, Iazyges | Keep, with a new name list | Sarmatian |
-| Germanic | Fris, Leugoz, Markommanoz, Rygir, Coadui, Batava, Heruli, Teutones, Geloni | Keep, but the Geloni belong to the Scythians. The game's own text calls them "an ancient Scythian people", and Pliny names them among the peoples of the steppe (4.88). Big hill-forts of the forest steppe were Scythian centres too (Ivantchik, abstract) | Germanic; Geloni: Scythian |
+| Sarmatian | Sauromatae, Sirakoi, Iazyges; new: Dahae | Keep, with a new name list | Sarmatian |
+| Germanic | Fris, Leugoz, Markommanoz, Rygir, Coadui, Batava, Heruli, Teutones, Geloni | Keep. The Geloni stay here too, see [below](#the-geloni-neither-scythian-nor-slavic) | Germanic; Geloni: also Sarmatian |
 | Caucasian | Hayastan, Kartli, Aghwank, Kolcha, Diduroi | **Split.** Hayastan becomes Armenian. The others stay together, but every kingdom has its own language | Hayastan: Armenian; Kartli: Iberian; Aghwank: Albanian; Kolcha: Colchian; Diduroi: Dido |
 | Parthian | Parthaion | Keep. Its text says "You are a Persian", but the Persians were only one of the peoples under the Parthians | Parthian |
 | Roman | Imperium Romanum, parties of the civil war, Rebelles | **Keep for the Latin-speaking lands only.** Today it also covers Gauls, Hispani, Illyrians, Thracians, Anatolians and Punic towns | Latin |
@@ -192,12 +192,47 @@ The Aestii, Venedi, Fenni, Bactrians, Sogdians, Nubae and Barbaroi are on the ma
 | Berber | Gaetuli, Baquates, Autololes | Keep. The word is modern; writers of the time say Numidians, Moors or Gaetuli. The Nasamones belong here | Libyan |
 | Garamantian | Garamantes, Nasamones | Keep for the Fazzan only. The Nasamones live far away on the coast of the Syrtis (Pliny 5.33) and are Libyans | Unknown; Nasamones: Libyan |
 | Meroitic | Medewi | Keep | Meroitic |
-| Saka | Dahae | **Rename to Scythian.** "Saka" is what the Persians called all Scythians (Schmitt 2018, p. 78). Pliny knows this too and names Sacae, Massagetae and Dahae as different peoples of Scythia (6.50). The new name also fits the Geloni | Scythian |
+| Saka | Dahae | **Becomes Sogdian,** and the Dahae go to the Sarmatians, see [below](#the-saka-culture-becomes-sogdian-and-the-dahae-sarmatian) | Sogdian |
 | Syrian | Osrhoene | Keep, with a new name list. Babylonia belongs here too | Aramaic, with Arab and a few Iranian names |
 | Egyptian | Remetjw-men-Maat | Keep | Egyptian; Greek for officials |
 | Greek | none | Keep. Alexandria, Antiochia, Cyrene, Byzantium and others belong here | Greek |
 | Southern Semitic | Axum, Himyar, Hadramawt, Ma'in | **Rename to South Arabian.** "Semitic" is a language family to which Arabs, Syrians and Judeans belong as well. Other texts of the game already say "South Arabian". Axum gets its own culture | Himyar: Sabaic; Hadramawt: Hadramitic; Ma'in: Minaic; Axum: Ge'ez |
 | Cushitic | Blemmyes | **Rename to Blemmyan.** "Cushitic" is a language family too, not a people. Other texts of the game already say "Blemmyan" | Blemmyan |
+
+### The Geloni: neither Scythian nor Slavic
+
+In the code this faction is called "slavic", and its text in the game calls the Geloni "an ancient Scythian people". Neither fits AD 50-70.
+
+- **The text describes another time.** It speaks of the 6th century BC and follows Herodotus. His town of Gelonus is mostly looked for in the great hill-fort of Bilsk in Ukraine, mainly because of its size, but there is no good reason to trust his numbers (Bilynskyi 2025, p. 7). Pliny (4.88) and Ptolemy (3.5.10) still list the Geloni, beside other old names from books. Nothing shows that the people still existed in the time of the mod.
+- **There were no Slavs yet.** The first reliable report on them is of 551, and in the 6th c. they are clearly formed (Kara 2022, pp. 66, 84). Old DNA fits this: large groups of newcomers from eastern Europe reached the Balkans, Austria, Poland and the Volga between AD 500 and 900 (Gretzinger 2026, p. 38). Many archaeologists see their forefathers in the Venedi (Kazanski 2020). Others think that the Venedi got their name from the Veneti of Gaul, or that they were a people of their own before the Germans (Shuvalov 2022, pp. 211-212; Kazanski 2020b, p. 143, on Wołągiewicz). So there may have been forefathers, but no Slavs.
+- **A Germanic people mixed with Sarmatians fits the place very well.** The town stands in the west of today's Belarus, between Germans and Sarmatians. Tacitus describes two such peoples nearby. The Bastarnae are "like Germans in their language, mode of life, and in the permanence of their settlements", but through the marriages of their chiefs they become like the Sarmatians. The Venedi "have borrowed largely from the Sarmatian character", yet he counts them with the Germans, because they have houses, carry shields and go on foot (Germania 46). The troops of the game show the same mix: Germanic shields and spears, Sarmatian helmets and scale armour.
+- **It stays a guess.** Tacitus speaks of the neighbours, not of the Geloni. And the hill-forts of the forests a little further north and east are ascribed to the ancestors of the eastern Balts (Lang 2018, p. 16).
+
+**Proposal:** the culture stays Germanic, and so do troops and equipment. The names become Germanic, those of the nobles partly Sarmatian. For the people there are three possible names:
+
+| Name | For it | Against it |
+|---|---|---|
+| **Geloni** (as today) | Nothing to change, and Ptolemy puts the name into this forest region | A name from old books |
+| **Bastarnae** | The mix is described for them, and they were well known in the time of the mod | They lived almost 500 km further south. The town would have to move and would leave a hole in the north |
+| **Venedi** | At home in these forests, and known to Pliny (4.97), Tacitus and Ptolemy | Their language is unknown, and many players would take them for Slavs |
+
+Keeping "Geloni" is the smallest change. In any case "Slavic Raiders" and King "Karovit" need new names, for example "Gelonian Raiders" and **Deldo**, after a king of the Bastarnae who fell against Rome in 29 BC (Cassius Dio 51.24). The text needs a new beginning, for example: "The Geloni live in the forests between the Germanic tribes and the Sarmatians. Old books know their name, but little is said about them. Like their neighbours, the Bastarnae, they speak and build like the Germans, while their nobles take wives, horses and armour from the Sarmatians."
+
+### The Saka culture becomes Sogdian, and the Dahae Sarmatian
+
+The equipment of this culture is good. Only its name points to the wrong time and the wrong people: "Saka" is what the Persians called all Scythians (Schmitt 2018, p. 78), and King Skunkha with his "Saka with pointed hats" was a prisoner of Darius, more than 500 years before the mod (Olbrycht 2015, p. 270).
+
+- **The lamellar armour** most likely goes back to the bone plaque from **Orlat**, a cemetery near Samarkand, found in 1981. It belonged to the belt of a nomad of Kangju, a people "along the borders of Sogdiana in the 1st-2nd century A.D." (Ilyasov 2012, p. 127). Others date it between the 1st c. BC and the 1st c. AD (Olbrycht 2024, p. 137). Its armoured riders are compared with the cataphracts of the Dahae, Sarmatians and Parthians (Suleimanov 2021, p. 64). So the armour fits the period, and its place is Sogdiana.
+- **The pointed hats are no anachronism.** On clay figures of Sogdiana, men in caftans and tall pointed caps appear after the turn of the era, and this cap (*kuloh*) is traditional for Sogdians and Saka alike (Omelchenko 2021, pp. 268, 273). A plate with the dress of Sogdian men of the 1st to 3rd c. shows seven kinds of headgear, and five of them are pointed (Yatsenko 2003, plate 4, after Meshkeris).
+- **The Dahae fit the Sarmatians.** "Almost all scholars believe in the common origin of the Dahae and the Sarmatians, and the unity of their material culture" (Suleimanov 2021, p. 61). Their graves are very much like those of the southern Urals (Olbrycht 2015, p. 272).
+
+**Proposal:**
+
+1. **The culture "Saka" becomes Sogdian.** It keeps its troops, hats and armour. Only names and texts change. No numbers move, so old savegames do not break.
+2. **The Dahae get the Sarmatian culture** with its troops and names (in new games only). Their camp needs another name, because Kath was the capital of Khwarezm and is known only from Islamic times (Borjian 2013). One possible name is **Asaak**, "in which Arsaces was first proclaimed king" (Isidore, Parthian Stations 11). His family, the kings of Parthia, came from the Dahae (Olbrycht 2015, p. 258). The town itself can stay where it is.
+3. **The Sogdians become a new small faction** with the town Marakanda (Samarkand), a king and raiders. The best place is at (290, 98), see [map_proposals.md](map_proposals.md#4-new-settlements). A good name for the king is **Ashtat**. It stands on silver coins of a ruler of Samarkand, probably of the 1st to 3rd c., though the reading is not quite certain (Lurje 2010, pp. 112-113). The same book has more than 1,600 Sogdian names and is free online. Most of them are of the 4th c. or later (pp. 6-9). King "Skunxa" and the names with "Saka" and "Sacae" have to go. Like every new faction, this needs a new game.
+
+If a new faction is too much work, points 1 and 2 also work alone. The Sogdian culture then belongs to mercenaries and raiders only.
 
 ## 6. Missing cultures
 
@@ -232,7 +267,7 @@ A new culture is a lot of work: about 20 troops, name lists, titles, texts for b
 | Caucasian | 1 | Torik (Sarmatian) |
 | Egyptian | 1 | Hermopolis (Roman) |
 | Germanic | 1 | Mederiacum (Roman) |
-| Scythian | 1 | Gelonos (Germanic) |
+| Sarmatian | 1 | Kath (Saka) |
 
 **These 90 need a culture that the game does not have.** Only Avalites can stay as it is: one settlement is not worth a culture.
 
@@ -248,7 +283,7 @@ A new culture is a lot of work: about 20 troops, name lists, titles, texts for b
 | Aksumite | 3 | Adulis, Axum, Koloe (Southern Semitic) |
 | Barbaroi | 1 | Avalites (Southern Semitic) |
 
-`python tools/culture_maps/draw_maps.py --list` prints all 447 settlements with id, province, culture today, culture and languages.
+`python tools/culture_maps/draw_maps.py --list` prints all 447 settlements with id, province, culture today, culture and languages. The tables use the names of today; [map_proposals.md](map_proposals.md) proposes better names for some of them.
 
 ## 8. Names that fit the language
 
@@ -269,16 +304,16 @@ The script for random names, `get_character_name_for_troop`, knows only two thin
 | `garamantian` | Garamantian | Partly words and titles of the Kanuri and Teda, for example *mai* (king), *yerima* (prince), *derde* (chief). They are medieval or modern. 13 names are shared with the Berber list | Doubtful. It follows one theory about the language, but titles are not names |
 | `nubian` | Meroitic, Cushitic | Meroitic names from Karanog, see [sources.md](sources.md#random-names) | Yes for Medewi. **No** for the Blemmyes |
 | `britannic` | Britonic, Caledonian | British names mixed with Gauls known from Caesar, for example Dumnorix, Orgetorix, Indutiomarus | Mostly, but not for the Irish. A good start for a Gaulish list |
-| `saka` | Saka | Saka rulers of north-western India, for example Nahapana, Bhumaka and Aspavarma (in the list with the ending -e) | Roughly: related people, other region |
+| `saka` | Saka | Saka rulers of north-western India, for example Nahapana, Bhumaka and Aspavarma (in the list with the ending -e) | **No** for Sogdians, and not for the Dahae either |
 | `roman` | Roman, and every culture without a list | Latin names | Yes for Romans |
 | `dacian`, `germanic`, `greek`, `hebrew`, `berber`, `egyptian` | own culture | Right language, but not checked name by name | Yes. The Germanic names are probably too late, like those of the lords |
 
 ### Proposal
 
-1. **Give every faction a name language.** The culture sets the default. Only these factions differ from it: Ebdani, Hayastan, Kartli, Aghwank, Kolcha, Diduroi, Axum, Gerrha, Geloni, Nasamones. One small script can do this, if the script for names also gets the faction. It needs no new culture and moves no numbers.
-2. **Replace the worst lists first:** Sarmatian, then Arab and Syrian. After that Parthian, Georgian and Albanian, Irish, Ge'ez and Blemmyan. The Armenian and South Arabian lists already exist under other names. One Arabic list fits the desert tribes and the Nabataeans. For Syria and Osrhoene there are free lists of names from Hatra (Marcato 2018) and Palmyra.
+1. **Give every faction a name language.** The culture sets the default. Only these factions differ from it: Ebdani, Hayastan, Kartli, Aghwank, Kolcha, Diduroi, Axum, Gerrha, Nasamones. One small script can do this, if the script for names also gets the faction. It needs no new culture and moves no numbers.
+2. **Replace the worst lists first:** Sarmatian, then Arab and Syrian. After that Parthian, Sogdian, Georgian and Albanian, Irish, Ge'ez and Blemmyan. The Armenian and South Arabian lists already exist under other names. One Arabic list fits the desert tribes and the Nabataeans. For Syria and Osrhoene there are free lists of names from Hatra (Marcato 2018) and Palmyra, for the Sogdians the book of Lurje (2010).
 3. **Correct the 40 settlements** of section 7.
-4. **Rename three cultures** (Scythian, South Arabian, Blemmyan) and correct their texts.
+4. **Rename three cultures** (Sogdian, South Arabian, Blemmyan) and correct their texts and that of the Geloni.
 5. **Then decide about new cultures.** Lists for Gaulish, Thracian, Illyrian, Punic and the languages of Spain and Anatolia are needed only then.
 
 Two details to decide with it:
@@ -290,7 +325,7 @@ Where to look for names in each language: [research_sources.md](research_sources
 
 ## 9. How the maps are made
 
-- `python tools/culture_maps/draw_maps.py` draws both maps in about 15 seconds. It needs Pillow and numpy.
+- `python tools/culture_maps/draw_maps.py` draws these two maps and the maps of [map_proposals.md](map_proposals.md) in about half a minute. It needs Pillow and numpy.
 - `tools/culture_maps/data.py` holds every decision: cultures, languages, the default of each province, all exceptions, and the named peoples. To correct something, change it there and draw the maps again. The script names every settlement and province that is missing there.
 - Coasts, rivers, mountains and settlements come from the campaign map of the game, so the maps fit the mod and not a real atlas.
 - A town that stands in the wrong region of the game map (see [section 11](#11-slips-in-the-game-data)) gets the culture of that region, not of the real town.
@@ -300,12 +335,12 @@ Where to look for names in each language: [research_sources.md](research_sources
 
 ## 10. What is uncertain
 
-- **Eleven languages with a "?"** on the map: Baltic, Slavic, Garamantian, Cushitic of the Horn, Colchian, Dido, Maeotian, Elymaean, Nubian, Finnic and Paphlagonian. For them the colour shows only a possible family.
+- **Ten languages with a "?"** on the map: Baltic, Garamantian, Cushitic of the Horn, Colchian, Dido, Maeotian, Elymaean, Nubian, Finnic and Paphlagonian. For them the colour shows only a possible family. For the language of the Venedi not even that can be said.
 - **Ireland:** it is not certain that Irish was already spoken there in the 1st c.
 - **Dacian and Thracian:** research cannot decide whether they are two languages or two dialects (Sowa 2020, pp. 796-798). The names differ, so the map keeps them apart.
 - **"Illyrian", "Sarmatian", "Maeotian" and "North Arabian"** are collective words for several peoples and languages. Greeks, Romans or modern scholars put them together.
 - **The Aquitani** stand between Gaul and Spain. The south-west of Gaul had a mixed culture in which the ties to the Celts of the continent prevail, but the land from the Landes to the Pyrenees had a strong character of its own (Gardes et al. 2020, pp. 257, 261). The map puts it with Hispanic because of its language and its neighbours, the Vascones.
-- **The Dahae** were close relatives of the Sarmatians, with similar finds, myths and dialects (Suleimanov 2021, p. 61). If the mod wants one culture less, they fit there too.
+- **Khwarezm** stands with the Sogdians only because both obeyed the kings of Kangju. It had its own language (Pandey 2018).
 - **Ma'in** had probably ceased to be a kingdom when the mod begins: it disappears about AD 1-50, and its last known kings ruled until about 1 BC (Arbach and Schiettecatte 2020, p. 271). The people were still there: about AD 70 a Minaean owned houses and fields in the two old towns, Qarnaw and Yathill (p. 268).
 - **Peoples that left no writing** are known from graves, houses and names, and from Greeks and Romans who looked at them from outside.
 - **Not every book could be opened.** "(after the review)", "(abstract)" and "(summary)" say what was read instead. The books themselves are on the [list of wanted works](research_sources.md#wanted-works-that-could-not-be-read).
@@ -318,7 +353,7 @@ Found on the way and not changed:
 - **Provinces:** Tocolisda lies in Morocco but belongs to Africa. Tavium and Komana belong to Syria, Iconium to Cilicia. All three towns lie in inner Anatolia.
 - **Names run together:** "AccoAddedomarus" in the British list and "BagayashBayad" in the Persian list are two names each.
 - **Doubled names:** 12 Saka women's names stand in the list twice, the second time with an A at the end ("KhanaA").
-- **Places in the wrong region:** Brigetio and Narona lie in Dacia, Sirmium among the Coadui, Kerman in Mesopotamia. Ratiaria lies west of Viminacium in Pannonia; the real town stood east of it on the Danube, in Moesia ([Pleiades](https://pleiades.stoa.org/places/207376)). Durostor and Durostorum, Toms and Tomis are the same place twice.
+- **Places in the wrong region:** Brigetio and Narona lie in Dacia, Sirmium among the Coadui, Kerman in Mesopotamia. Ratiaria lies west of Viminacium in Pannonia; the real town stood east of it on the Danube, in Moesia ([Pleiades](https://pleiades.stoa.org/places/207376)). Durostor and Durostorum, Toms and Tomis are the same place twice. Zinkekara and Aghrom Nodharif stand on ground that the game itself calls "Unpassable Desert". Better names and places: [map_proposals.md](map_proposals.md).
 - **Text of the Saka culture:** "Yasak" is the law of the Mongols under Genghis Khan (Wikipedia: Yassa).
 
 ## 12. Sources
@@ -326,7 +361,7 @@ Found on the way and not changed:
 **Which sources count**
 
 1. Modern research comes first. Every work below was opened, and the page given in the text was read.
-2. An ancient writer is used only if he wrote in or near the period: Mela (about AD 43), the Periplus (about AD 50), Pliny (AD 77), Josephus (from about AD 75), the Acts (late 1st c.), Tacitus (from AD 98) and Dio Chrysostom (about AD 100).
+2. An ancient writer is used only if he wrote in or near the period: Mela (about AD 43), the Periplus (about AD 50), Pliny (AD 77), Josephus (from about AD 75), the Acts (late 1st c.), Tacitus (from AD 98) and Dio Chrysostom (about AD 100). Isidore (between 26 BC and AD 77), Ptolemy (about AD 150) and Cassius Dio (early 3rd c.) only help with names and places.
 3. Strabo, Caesar and everything older are not used. They describe the peoples one to six centuries before the mod, and Strabo often copied still older books. Relying on him for the "barbarians" of his own time is already "a risky matter" (Džino 2008, p. 377). They are only named where a name list of the game took its names from them ([section 8](#8-names-that-fit-the-language)).
 4. "(after the review)", "(abstract)", "(summary)" and "(Wikipedia)" mean that only this was read, not the work itself.
 5. Works that could not be opened are on the [list of wanted works](research_sources.md#wanted-works-that-could-not-be-read).
@@ -346,7 +381,9 @@ PH 20 stands for the journal Palaeohispanica 20 (2020), a survey of all old writ
 - T. Bekker-Nielsen (ed.), Space, Place and Identity in Northern Anatolia (Stuttgart 2014); review: https://bmcr.brynmawr.edu/2015/2015.04.32/
 - F. Beltrán Lloris, "El final de las lenguas y de las culturas epigráficas paleoeuropeas", PH 20, pp. 167-196, https://doi.org/10.36707/palaeohispanica.v0i20.397
 - F. Beltrán Lloris and C. Jordán Cólera, "Celtibérico", PH 20, pp. 631-688, https://zaguan.unizar.es/record/147064/files/texto_completo.pdf
+- O. O. Bilynskyi, "Processes of Early Iron Age Urbanisation in the Eastern European Forest-Steppe: Introduction to the Topic", Arheologia 2025, no. 2, from p. 5, https://arheologia.com.ua/index.php/arheologia/article/download/412/422
 - R. Blench, "The Linguistic Prehistory of the Sahara", in: M. C. Gatto et al. (eds.), Burials, Migration and Identity in the Ancient Sahara and Beyond (Cambridge 2019), pp. 431-463 (summary), https://doi.org/10.1017/9781108634311.014
+- H. Borjian, "Kāṯ", Encyclopaedia Iranica XVI 2 (2013), pp. 119-121, https://www.iranicaonline.org/articles/kat-city/
 - S. Chandrasekaran, "Identifying the Tribes of the Eastern Black Sea Region", in: M. Manoledakis (ed.), Exploring the Hospitable Sea (Oxford 2013), pp. 95-117, https://www.abkhazworld.com/aw/Pdf/Chandrasekaran_2013_Identifying_the_tribes_of_the_Eastern_Black_sea_region.pdf. Her pp. 100-101 follow A. Mayor, J. Colarusso and D. Saunders (2012)
 - T. Chezum, On the Endurance of Indigenous Religious Culture in Ptolemaic and Roman Egypt (PhD Oxford 2014), https://ora.ox.ac.uk/objects/uuid:d6bee2aa-49a5-42db-9617-394ea1f73cf5
 - J. Cooper, "A Nomadic State? The 'Blemmyean-Beja' Polity of the Ancient Eastern Desert", Journal of African History 61.3 (2020), pp. 383-407 (abstract), https://doi.org/10.1017/S0021853720000602
@@ -368,6 +405,7 @@ PH 20 stands for the journal Palaeohispanica 20 (2020), a survey of all old writ
 - J. Gippert and W. Schulze, "The Language of the Caucasian Albanians", in: J. Gippert and J. Dum-Tragut (eds.), Caucasian Albania. An International Handbook (Berlin 2023, open access), https://doi.org/10.1515/9783110794687
 - J. Gorrochategui, "Aquitano y Vascónico", PH 20, pp. 721-748, https://doi.org/10.36707/palaeohispanica.v0i20.405
 - D. Grbić on the native names of Dalmatia, Rhesis 7.1 (2016), pp. 56-65, https://ojs.unica.it/index.php/rhesis/article/download/5594/5463
+- J. Gretzinger, "The Dead don't speak: Connecting language and ancient DNA" (Reichert Verlag 2026), from p. 25, https://reichert-verlag.de/de/file/9783752003659_003.pdf
 - Greek in Italy, research project, University of Cambridge, https://www.classics.cam.ac.uk/research/projects/greek-in-italy
 - H. Gzella, "Aramaic, the English of the Levant in Antiquity" (2015), https://bibleinterp.arizona.edu/articles/2015/01/gze398010
 - C. G. Häberl, "Iranian Scripts for Aramaic Languages: The Origin of the Mandaic Script", Bulletin of the American Schools of Oriental Research 341 (2006), pp. 53-62 (abstract), https://doi.org/10.1086/basor25066933
@@ -377,18 +415,21 @@ PH 20 stands for the journal Palaeohispanica 20 (2020), a survey of all old writ
 - M. K. Holst et al., "Direct evidence of a large Northern European Roman period martial event and postbattle corpse manipulation", PNAS 115.23 (2018), pp. 5920-5925, https://pmc.ncbi.nlm.nih.gov/articles/PMC6003345/
 - F. Hunter and M. Carruthers (eds.), Iron Age Scotland: ScARF Panel Report (2012), https://scarf.scot/wp-content/uploads/sites/15/2015/12/ScARF%20Iron%20Age%20Sept%202012.pdf
 - S. M. Shidad Hussein, "Social and Economic Developments in Pre-Islamic Somalia: Introducing African-Arabian-Mediterranean Interaction" (2023), https://doi.org/10.5772/intechopen.110866
-- A. Ivantchik, "Grandes agglomérations fortifiées des Scythes (VIIe-IVe siècles a.C.)", pp. 381-389 (abstract), https://publications.hse.ru/en/chapters/891551779
+- J. Ya. Ilyasov, "The Vulture on the Bone Plaque from the Orlat Cemetery", Anabasis 3 (2012), from p. 127, https://journals.ur.edu.pl/anabasis/article/view/10174
 - R. Jonsson, Separated by gender? A contribution to the debate on Roman Imperial Period burial grounds in northern Germany (Master's thesis Stockholm 2016), https://su.diva-portal.org/smash/get/diva2:936311/FULLTEXT01.pdf
 - E. Jovaiša on the Sudini, Archaeologia Lituana 26 (2025), pp. 42-67, https://doi.org/10.15388/ArchLit.2025.26.1
 - M. Kara, "Archaeology, Mainly Polish, in the Current Discussion on the Ethnogenesis of the Slavs", Slavia Antiqua 63 (2022), https://doi.org/10.14746/sa.2022.63.3
 - R. Karasiewicz-Szczypiorski, "Neighbours of the Apsaros Fort", Cambridge Archaeological Journal 35.1 (2025), pp. 169-187, https://doi.org/10.1017/S0959774324000271
-- M. Kazanski, "Archaeology of the Slavic Migrations", Encyclopedia of Slavic Languages and Linguistics Online (2020), https://hal.science/hal-02902087; on the weapons from a grave in the Wadi Dura, in: E. O. Stoyanov and V. B. Trubnikova (eds.), Military Archaeology (St. Petersburg 2026), pp. 205-209, in Russian, https://hal.science/hal-05899339
+- M. Kazanski, "Archaeology of the Slavic Migrations", Encyclopedia of Slavic Languages and Linguistics Online (2020), https://hal.science/hal-02902087; on the Slavs and the Venedi, Scripta Antiqua 8 (2020), pp. 131-146, in Russian, cited as 2020b, https://hal.science/hal-02505724; on the weapons from a grave in the Wadi Dura, in: E. O. Stoyanov and V. B. Trubnikova (eds.), Military Archaeology (St. Petersburg 2026), pp. 205-209, in Russian, https://hal.science/hal-05899339
 - D. Konstan, "Defining Ancient Greek Ethnicity", Diaspora 6.1 (1997), pp. 97-110, https://doi.org/10.1353/dsp.1997.0020
 - B. Kontny, "Not only the Tisa River basin. The martial activities of the Przeworsk culture peoples and their allies in the Roman Period", Acta Archaeologica Carpathica 54 (2019), pp. 159-190, https://etalpykla.lituanistika.lt/fedora/objects/LT-LDB-0001:J.04~2019~1658238507611/datastreams/DS.002.1.01.ARTIC/content
 - A. Korn, "A partial tree of Central Iranian", Indogermanische Forschungen 121 (2016), pp. 401-434, https://shs.hal.science/halshs-01333448; "Isoglosses and subdivisions of Iranian", Journal of Historical Linguistics 9.2 (2019), pp. 239-281, https://shs.hal.science/halshs-02266255
 - G. Labarre, M. Özsait, İ. Güceren and Ö. Çomak, "Colonisation et interculturalité en Pisidie et Phrygie Parorée", Epigraphica Anatolica 48 (2015), pp. 87-114, https://ifa.phil-fak.uni-koeln.de/sites/IfA/EpiAna_pdfs/087-114_labarre.pdf
+- V. Lang, "Fortified Settlements in the Eastern Baltic: From Earlier Research to New Interpretations", Archaeologia Lituana 19 (2018), pp. 13-33, https://doi.org/10.15388/ArchLit.2018.19.2
+- Li Weiwei and K. Arziyev on the tombs of the Kangju culture in Sogdiana, O'zbekiston arxeologiyasi 2 (35) (2026), from p. 68, https://archeouz.com/index.php/journal/article/download/230/158
 - T. Looijenga on the runes, PH 20, pp. 819-853, https://doi.org/10.36707/palaeohispanica.v0i20.371
 - A. J. Lorrio and G. Ruiz Zapatero, "The Celts in Iberia: An Overview", e-Keltoi 6 (2005), pp. 167-254, https://rua.ua.es/dspace/handle/10045/20403
+- P. B. Lurje, Personal Names in Sogdian Texts, Iranisches Personennamenbuch II 8 (Wien 2010), free chapter by chapter, https://austriaca.at/6838-6inhalt
 - M. C. A. Macdonald, "Arabs, Arabias, and Arabic before Late Antiquity", Topoi 16 (2009), pp. 277-332, https://www.persee.fr/doc/topoi_1161-9473_2009_num_16_1_2306
 - F. Machuca Prieto, Una forma fenicia de ser romano (Sevilla 2019); review: https://bmcr.brynmawr.edu/2020/2020.08.15/
 - E. Marcato, Personal Names in the Aramaic Inscriptions of Hatra (Venice 2018, open access), https://doi.org/10.30687/978-88-6969-231-4, read at https://hdl.handle.net/10278/3700879
@@ -409,8 +450,9 @@ PH 20 stands for the journal Palaeohispanica 20 (2020), a survey of all old writ
 - N. Nebes and P. Stein, "Ancient South Arabian", in: R. D. Woodard (ed.), The Ancient Languages of Syria-Palestine and Arabia (Cambridge 2008), pp. 145-178 (summary), https://www.cambridge.org/core/books/abs/ancient-languages-of-syriapalestine-and-arabia/ancient-south-arabian/3A8879EA1495E6C7702F71A2CCC258C2
 - S. Norr, "A Place for Proletarians?", Current Swedish Archaeology 4 (1996), from p. 157, https://publicera.kb.se/csa/article/download/1105/1060/1270
 - K. O'Driscoll, Daily Life and Emergent Identities: Western Britain in the Late Iron Age and Roman Period (PhD Sheffield 2011), https://etheses.whiterose.ac.uk/id/eprint/14557/
-- M. J. Olbrycht, "Persia Beyond the Imperial Frontiers", Anabasis 6 (2015), from p. 257, https://journals.ur.edu.pl/anabasis/article/download/10273/9359
+- M. J. Olbrycht, "Persia Beyond the Imperial Frontiers", Anabasis 6 (2015), from p. 257, https://journals.ur.edu.pl/anabasis/article/download/10273/9359; "Parthian Weapons and Military Equipment: Some Remarks", Anabasis 14-15 (2023-2024), cited as 2024, https://journals.ur.edu.pl/anabasis/article/download/12303/11191
 - I. A. Oltean, Later Prehistoric and Roman Rural Settlement and Land-use in Western Transylvania (PhD Glasgow 2004), http://theses.gla.ac.uk/971/
+- A. V. Omelchenko, "On the terracotta plastics of antique Sogdiana", Arkheologicheskie vesti 32 (2021), pp. 255-273, in Russian with an English summary, https://doi.org/10.31600/1817-6976-2021-32-255-273
 - L. Oţa, "Sarmatian Graves with Weapons Discovered in Wallachia and Moldavia", Archaeology and Early History of Ukraine 59 (2026), pp. 70-95, https://doi.org/10.37445/adiu.2026.02.06
 - O. Ould-Braham and L. Souag, "Pour une histoire de la langue berbère dans sa diversité et sa complexité", Études et documents berbères 45-46 (2022), pp. 5-35, https://shs.hal.science/halshs-03908049
 - A. Pandey, "Proposal to encode the Khwarezmian script in Unicode", L2/18-010R (2018), https://www.unicode.org/L2/L2018/18010r-khwarezmian.pdf
@@ -431,6 +473,7 @@ PH 20 stands for the journal Palaeohispanica 20 (2020), a survey of all old writ
 - J. Schiettecatte, "La civilisation sudarabique", in: G. Charloux and J. Schiettecatte (eds.), Yémen. Terre d'archéologie (Paris 2016), pp. 99-111, https://shs.hal.science/halshs-01387552
 - R. Schmitt, "Die Sprache der Skythen", Nartamongæ 13 (2018), pp. 77-86, https://doi.org/10.23671/vnc.2018.1-2.37869
 - P. Scholz and D. Wiegandt (eds.), Das kaiserzeitliche Gymnasion (Berlin 2015); review: https://bmcr.brynmawr.edu/2016/2016.09.34/
+- P. V. Shuvalov, "One Boudini Beaver for a Celtic Grivna? On the Question of the Prehistory of Commercial Hunting and Fur Trade in Eastern Europe", Stratum plus 2022, pp. 191-219, in Russian, https://doi.org/10.55086/SL22191219
 - W. Sowa, "Thracian", PH 20, pp. 787-817, https://doi.org/10.36707/palaeohispanica.v0i20.377
 - D. Stifter on Ogam, PH 20, pp. 855-885, https://doi.org/10.36707/palaeohispanica.v0i20.381
 - B. D. Suchard, "What can Nabataean Aramaic tell us about Pre-Islamic Arabic?", Arabian Archaeology and Epigraphy 34.1 (2023), pp. 158-172, https://hdl.handle.net/1887/3716330
@@ -442,16 +485,20 @@ PH 20 stands for the journal Palaeohispanica 20 (2020), a survey of all old writ
 - A. von Lieven, "Some Observations on Multilingualism in Graeco-Roman Egypt", in: J. Braarvig and M. J. Geller (eds.), Studies in Multilingualism, Lingua Franca and Lingua Sacra (Berlin 2018), https://mprl-series.mpg.de/media/studies/10/15/Studies10Chap12.pdf
 - H.-U. Voß, "From the Baltic to the Danube: Early Roman Iron Age Warriors from Hagenow, Mecklenburg, and their Relations with the Barbarian and Roman Worlds", Archaeologia Baltica 8 (2007), pp. 58-68, https://e-journals.ku.lt/journal/AB/article/1276
 - D. S. Wodtko, "Lusitanisch", PH 20, pp. 689-719, https://doi.org/10.36707/palaeohispanica.v0i20.379
+- S. A. Yatsenko, "The Late Sogdian Costume (the 5th - 8th cc. AD)", in: Ērān ud Anērān. Webfestschrift Marshak (2003), http://www.transoxiana.org/Eran/Articles/yatsenko.html
 - Ł. Zieliński, "New insights into Nubian archery", Polish Archaeology in the Mediterranean 24.1 (2015), pp. 791-801, https://www.asor.org/wp-content/uploads/2022/04/Zielinkski_New_insights_into_Nubian_archery.pdf
 
-**Writers of the period**
+**Ancient writers**
 
 - Acts of the Apostles, https://en.wikisource.org/wiki/Bible_(World_English)/Acts
+- Cassius Dio, Roman History 51.24, only for the name Deldo, https://lexundria.com/dio/51.24
 - Dio Chrysostom, Discourse 36, <http://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dio_Chrysostom/Discourses/36*.html>
+- Isidore of Charax, Parthian Stations, https://topostext.org/work/583; on his date: R. Schmitt, "Isidorus of Charax", Encyclopaedia Iranica XIV 2 (2007), https://www.iranicaonline.org/articles/isidorus-of-charax
 - Josephus, Jewish War, https://www.gutenberg.org/ebooks/2850
 - Mela, only after Dantas 2023
 - Periplus of the Erythraean Sea, https://sourcebooks.fordham.edu/ancient/periplus.asp
 - Pliny, Natural History, https://topostext.org/work/148
+- Ptolemy, Geography, https://topostext.org/work/209
 - Tacitus, Germania and Agricola https://www.gutenberg.org/ebooks/7524, Annals 4 https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_4
 
 **Wikipedia**

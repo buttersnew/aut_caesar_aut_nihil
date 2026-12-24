@@ -1,6 +1,7 @@
-"""Cultures and languages about AD 50-70: which settlement and which people belongs to which.
+"""Cultures and languages about AD 50-70: which settlement and which people belongs to which. At the end stand the
+proposals for names and places on the campaign map.
 
-The reasons and the sources are in docs/cultures_and_languages.md. draw_maps.py reads this file.
+The reasons and the sources are in docs/cultures_and_languages.md and docs/map_proposals.md. draw_maps.py reads this file.
 A new settlement or a new province needs a line here; draw_maps.py names every key it does not know.
 """
 
@@ -19,7 +20,7 @@ CULTURES = {
     "thracian": ("Thracian", "aqua", 4, None),
     "illyrian": ("Illyrian", "aqua", 3, None),
     "sarmatian": ("Sarmatian", "violet", 3, "sarmatian"),
-    "scythian": ("Scythian", "violet", 3, "saka"),
+    "sogdian": ("Sogdian", "violet", 2, "saka"),
     "caucasian": ("Caucasian", "violet", 1, "caucasian"),
     "armenian": ("Armenian", "violet", 2, None),
     "parthian": ("Parthian", "violet", 1, "parthian"),
@@ -70,7 +71,6 @@ LANGUAGES = {
     "germanic": ("Germanic", "orange", 3, True),
     "lusitanian": ("Lusitanian", "aqua", 1, True),
     "baltic": ("Baltic", "aqua", 1, False),
-    "venedic": ("Slavic", "aqua", 3, False),
     "dacian": ("Dacian", "aqua", 1, True),
     "thracian": ("Thracian", "aqua", 4, True),
     "illyrian": ("Illyrian", "aqua", 3, True),
@@ -81,7 +81,6 @@ LANGUAGES = {
     "paphlagonian": ("Paphlagonian", "aqua", 3, False),
     "armenian": ("Armenian", "aqua", 4, True),
     "sarmatian": ("Sarmatian", "violet", 3, True),
-    "scythian": ("Scythian", "violet", 3, True),
     "khwarezmian": ("Khwarezmian", "violet", 2, True),
     "parthian": ("Parthian", "violet", 1, True),
     "median": ("Median", "violet", 3, True),
@@ -111,6 +110,7 @@ LANGUAGES = {
     "meroitic": ("Meroitic", "grey", 4, True),
     "nubian": ("Nubian", "grey", 1, False),
     "finnic": ("Finnic", "grey", 3, False),
+    "venedic": ("Unknown", "grey", 1, True),  # nothing of it is known, not even a possible family
     "hispano_iberian": ("Iberian (Spain)", "grey", 1, True),
 }
 
@@ -123,7 +123,7 @@ LANGUAGE_FAMILIES = [
     ("violet", "Iranian"),
     ("yellow", "Semitic"),
     ("magenta", "Egyptian, Libyan and Cushitic"),
-    ("grey", "Other families and isolated languages"),
+    ("grey", "Other families, isolated and unknown languages"),
 ]
 
 ALONE = "alone"  # a colony, camp or Greek city in a foreign country: a dot only, the area around it stays local
@@ -146,7 +146,7 @@ PROVINCES = {
     "asia_assy": ("parthian", "median", None),
     "asia_capa": ("anatolian", "cappadocian", "greek"),
     "asia_cauc": ("caucasian", "iberian", None),
-    "asia_chor": ("scythian", "khwarezmian", None),
+    "asia_chor": ("sarmatian", "sarmatian", None),
     "asia_cili": ("greek", "greek", None),
     "asia_jude": ("judean", "aramaic", None),
     "asia_media": ("parthian", "median", None),
@@ -270,7 +270,7 @@ PLACES = {
     # Steppe and Caucasus
     "Netindava": ("dacian", "dacian", None),
     "Vizontion": ("dacian", "dacian", None),
-    "Gelonos": ("scythian", "scythian", None),
+    "Gelonos": ("germanic", "germanic", "sarmatian"),
     "Torik": ("caucasian", "maeotian", None),
     "Derbent": ("caucasian", "albanian", None),
     "Shamakha": ("caucasian", "albanian", None),
@@ -349,14 +349,15 @@ PEOPLES = [
     ("Roxolani", 39, 112, "sarmatian", "sarmatian", None, "Pliny 4.80"),
     ("Aorsi", 110, 128, "sarmatian", "sarmatian", None, "Pliny 4.80, 6.48"),
     ("Aorsi", 153, 149, "sarmatian", "sarmatian", None, "Pliny 4.80, 6.48"),
-    ("Crimean Scythians", 43, 78, "scythian", "scythian", None, "Pliny 4.85; Mordvintseva 2019, pp. 179-190"),
+    ("Crimean Scythians", 43, 78, "sarmatian", "sarmatian", None, "Pliny 4.85; Mordvintseva 2019, pp. 179-190"),
     ("Maeotae", 76, 90, "bosporan", "maeotian", "greek", "Pliny 4.88, 6.19; Mordvintseva 2022, pp. 81-83"),
     ("Achaei, Zygi, Heniochi", 86, 73, "caucasian", "maeotian", None, "Pliny 6.16, 6.19, 6.30"),
     ("Soanes", 109, 74, "caucasian", "colchian", None, "Pliny 6.14, 6.30; Preud'homme 2019, p. 22"),
     ("Sanni", 98, 44, "caucasian", "colchian", None, "Pliny 6.12; Karasiewicz-Szczypiorski 2025"),
-    ("Dahae", 208, 78, "scythian", "scythian", None, "Pliny 6.50; Olbrycht 2015, p. 270"),
-    ("Massagetae", 246, 142, "scythian", "scythian", None, "Pliny 6.50; Olbrycht 2015, p. 270"),
-    ("Sogdians", 301, 134, "bactrians", "sogdian", None, "Pliny 6.49; Korn 2016, pp. 415, 418"),
+    ("Dahae", 208, 78, "sarmatian", "sarmatian", None, "Pliny 6.50; Suleimanov 2021, p. 61; Olbrycht 2015, p. 272"),
+    ("Kangju", 254, 152, "sarmatian", "sarmatian", None, "Li Weiwei and Arziyev 2026, pp. 69, 76"),
+    ("Khwarezmians", 243, 127, "sogdian", "khwarezmian", None, "Pandey 2018; Li Weiwei and Arziyev 2026, p. 69"),
+    ("Sogdians", 301, 134, "sogdian", "sogdian", None, "Pliny 6.49; Li Weiwei and Arziyev 2026, p. 69"),
     ("Bactrians", 318, 106, "bactrians", "bactrian", None, "Pliny 6.48; Korn 2016, pp. 415, 418"),
     ("Pisidians", 36, -8, "anatolian", "pisidian", "greek", "Pliny 5.94; Labarre et al. 2015, p. 102"),
     ("Cappadocians", 72, 15, "anatolian", "cappadocian", "greek", "Pliny 5.84-85"),
@@ -371,4 +372,90 @@ PEOPLES = [
     ("Autololes", -282, -55, "berber", "libyan", None, "Pliny 5.5"),
     ("Pharusii", -303, -82, "berber", "libyan", None, "Pliny 5.10, 5.43"),
     ("Gaetuli", -195, -63, "berber", "libyan", None, "Pliny 5.9-10, 5.17"),
+]
+
+# Proposals for the campaign map; docs/map_proposals.md gives the reasons and sources. The game has none of them yet.
+# Settlement id: (name today, new name or None, new position or None, 1 = first choice, 2 = second choice)
+PROPOSALS = {
+    # Gaul, Germania and the Alps
+    "castle_9": ("Augusta Vindelicorum", None, (-130, 86), 1),
+    "castle_16": ("Colonia Agrippina", None, (-157.8, 115.2), 1),
+    "castle_24": ("Mogontiacum", None, (-152, 104), 1),
+    "castle_32": ("Sirmium", "Meliodunum", None, 1),
+    "castle_33": ("Ekolisma", "Eburodunum", None, 1),
+    "village_8": ("Pola", "Emona", None, 2),
+    "village_16": ("Kabillon", "Marobudum", None, 1),
+    "village_46": ("Aleria", "Amisia", None, 1),
+    "village_75": ("Sigidun", "Boiodurum", (-112, 89), 1),
+    "village_78": ("Iuvavum", None, (-114.8, 80.2), 1),
+    # Danube and Balkans
+    "castle_19": ("Potaissa", "Candanum", None, 1),
+    "castle_20": ("Heraclea", "Singidunum", (-58, 52), 1),
+    "castle_39": ("Singidunum", "Siscia", None, 1),
+    "castle_59": ("Oium", "Amadoca", None, 2),
+    "village_17": ("Mursa", "Savaria", None, 2),
+    "village_19": ("Tirana", "Rhuconium", None, 1),
+    "village_22": ("Toms", "Harpis", None, 1),
+    "village_41": ("Plotinopolis", "Cypsela", None, 1),
+    "village_49": ("Durostor", "Buridava", None, 1),
+    "village_62": ("Ratiaria", "Sirmium", None, 1),
+    "village_67": ("Narona", "Zusidava", None, 1),
+    "village_156": ("Serdica", None, (-34, 34), 1),
+    "village_158": ("Nicopolis", "Prista", (-16, 48), 1),
+    "village_160": ("Segestica", "Hedum", None, 1),
+    "village_176": ("Galtis", "Pessium", None, 2),
+    "village_231": ("Brigetio", "Patridava", None, 2),
+    # Britain
+    "village_117": ("Trimonium", None, (-223, 175), 1),
+    # Black Sea, Caucasus and Anatolia
+    "castle_27": ("Polemonion", "Sinope", None, 2),
+    "castle_68": ("Derbent", "Albana", None, 2),
+    "town_7": ("Chersonesus", None, (37.5, 70.5), 1),
+    "village_12": ("Nymphaion", "Taphrae", None, 1),
+    "village_63": ("Eumenia", "Iconium", None, 1),
+    "village_81": ("Amorium", "Archelais", None, 1),
+    "village_85": ("Iconium", "Mazaca", (68, 15), 1),
+    "village_163": ("Tavium", "Komana", None, 1),
+    "village_165": ("Bithynium", "Amastris", None, 2),
+    "village_199": ("Komana", "Zeugma", None, 1),
+    # Armenia, Mesopotamia and Iran
+    "town_39": ("Ecbatana", None, (185, 11), 1),
+    "village_83": ("Randea", "Nisibis", None, 1),
+    "village_93": ("Sabrata", "Gazaca", None, 1),
+    "village_130": ("Kerman", "Carmana", (275, -5), 1),
+    "village_235": ("Amida", "Randea", None, 1),
+    "village_251": ("Semnan", "Hecatompylos", None, 1),
+    "dahae_town_1": ("Kath", "Asaak", None, 2),
+    # Africa and Arabia
+    "castle_43": ("Utica", "Ammaedara", None, 1),
+    "castle_87": ("Hegra", None, (125, -99), 1),
+    "castle_88": ("Dadan", None, (136, -106), 1),
+    "town_21": ("Cirta", None, (-168, -38), 2),
+    "town_56": ("Axum", None, (171, -220), 1),
+    "nasamones_town_1": ("Samah", "Augila", (-36, -109.5), 1),
+    "village_48": ("Tigisis", "Saldae", None, 2),
+    "village_105": ("Siga", "Portus Magnus", None, 1),
+    "village_106": ("Portus Magnus", "Iol Caesarea", None, 1),
+    "village_108": ("Appolonia", "Berenice", None, 1),
+    "village_133": ("Hadaura", "Utica", None, 1),
+    "village_263": ("Zinkekara", None, (-93, -151), 1),
+    "village_264": ("Aghrom Nodharif", None, (-125, -151), 1),
+    "village_273": ("Koloe", None, (183, -213), 1),
+}
+
+# (name, x, y, 1 = first choice, 2 = second choice)
+NEW_SETTLEMENTS = [
+    ("Ammonium", 10, -97, 1),
+    ("Dumatha", 139, -66, 1),
+    ("Marakanda", 290, 98, 1),
+    ("Mothis", 49, -136, 1),
+    ("Antiochia Margiana", 277, 92, 2),
+    ("Forum Iulii", -161, 39, 2),
+    ("Heraclea Pontica", 31, 30, 2),
+    ("Hibis", 62, -128, 2),
+    ("Lucus Augusti", -275.5, 46.5, 2),
+    ("Ptolemais Theron", 150.8, -180.2, 2),
+    ("Sala", -280.5, -48.5, 2),
+    ("Thaima", 128, -88, 2),
+    ("Volubilis", -269, -48, 2),
 ]
