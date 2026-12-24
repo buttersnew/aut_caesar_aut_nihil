@@ -14,6 +14,7 @@ This skill describes the method only. Cultures, languages, sources and decisions
 |---|---|
 | Period of the mod | Setting line in `AGENTS.md` |
 | Names already researched, their sources and works already in use | `docs/sources.md` |
+| Sources to start a search with (not a limit) | `docs/research_sources.md` |
 | Language and meaning of existing troop names | `website_content/data/troop_translations.csv` |
 | Names in the game | module files, by entry id |
 

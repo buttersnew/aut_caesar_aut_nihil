@@ -1,0 +1,107 @@
+# Sources to start with
+
+A starting point, not a limit. Use any other good source as well, and add it here once you have opened and checked it. The rules for citing in the `ancient-linguist` skill still apply: cite the passage or page you read yourself, never the list.
+
+Checked 2026-12-23: every source was opened, and a name, passage or entry was looked up in it. Short titles in brackets, e.g. [Yule], are explained in [sources.md](sources.md).
+
+Works on archive.org are given by their id. The full text is at `https://archive.org/stream/ID/ID_djvu.txt`. If that page is empty, the text file has another name, which is listed at `https://archive.org/download/ID`. The text is a machine reading of the scan, so expect wrong letters, and try several spellings before you write "not found". A single page as an image is at `https://archive.org/download/ID/page/n120_w1400.jpg` (n120 counts the scans, not the printed pages). Use it where the text is damaged.
+
+## Ancient authors
+
+| Source | Use for |
+|---|---|
+| Lexundria, https://lexundria.com | Cassius Dio, Suetonius, Josephus, Plutarch, Ammianus. Links go to the chapter, e.g. https://lexundria.com/dio/51.26 |
+| Wikisource | Tacitus, [Annals](https://en.wikisource.org/wiki/The_Annals_%28Tacitus%29) and [Histories](https://en.wikisource.org/wiki/The_Histories_%28Tacitus%29); [Periplus of the Erythraean Sea](https://en.wikisource.org/wiki/The_Periplus_of_the_Erythr%C3%A6an_Sea) |
+| Project Gutenberg | Strabo ([1](https://www.gutenberg.org/ebooks/44884), [2](https://www.gutenberg.org/ebooks/44885), [3](https://www.gutenberg.org/ebooks/44886)), [Caesar](https://www.gutenberg.org/ebooks/10657), Herodotus ([1-4](https://www.gutenberg.org/ebooks/2707), [5-9](https://www.gutenberg.org/ebooks/2456)), [Arrian](https://www.gutenberg.org/ebooks/46976), Josephus ([War](https://www.gutenberg.org/ebooks/2850), [Antiquities](https://www.gutenberg.org/ebooks/2848)), [Tacitus, Germania and Agricola](https://www.gutenberg.org/ebooks/7524), [Ammianus](https://www.gutenberg.org/ebooks/28587), [Jordanes](https://www.gutenberg.org/ebooks/14809), Procopius, Wars ([1-2](https://www.gutenberg.org/ebooks/16764), [3-4](https://www.gutenberg.org/ebooks/16765), [5-6](https://www.gutenberg.org/ebooks/20298)). Best for searching a whole work |
+| ToposText | [Ptolemy, Geography 2-6](https://topostext.org/work/209), [Pliny, Natural History](https://topostext.org/work/148), [Strabo](https://topostext.org/work/144). Peoples and places |
+| Attalus, https://www.attalus.org/translate/index.html | Justin, [Pliny book 6](https://www.attalus.org/pliny/hn6c.html), lists of consuls |
+| Perseus, https://www.perseus.tufts.edu/hopper/collection?collection=Perseus:collection:Greco-Roman | Greek and Latin originals. Use it for the original spelling of a name |
+| LacusCurtius, http://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/home.html | Strabo in the Loeb translation with notes. The https certificate has expired, http works |
+| Paulys Realencyclopädie (RE) on Wikisource, e.g. https://de.wikisource.org/wiki/RE:Garamantes | German articles that name the ancient passages. Not all articles are there |
+
+## Inscriptions and persons
+
+| Source | Use for |
+|---|---|
+| Epigraphic Database Heidelberg (EDH), https://edh.ub.uni-heidelberg.de/data/api | Latin inscriptions with dates. Search by text and year, e.g. https://edh.ub.uni-heidelberg.de/data/api/inschrift/suche?atext1=Reburrus&jahr_a=1&jahr_e=100 |
+| EDH persons, https://edh.ub.uni-heidelberg.de/data/download/edh_data_pers.csv | 93,646 persons as a table (praenomen, nomen, cognomen, origin). The quickest check for a Roman or provincial name |
+| Roman Inscriptions of Britain, https://romaninscriptionsofbritain.org | Britain, including the Vindolanda tablets. Name search: https://romaninscriptionsofbritain.org/inscriptions/search?qv=Bellicianus |
+| Prosopographia Imperii Romani, 1st ed.: `prosopographiaim01akaduoft` (A-C), `prosopographiaim02akaduoft` (D-O), `prosopographiaim03akaduoft` (P-Z) | Senators, knights and client kings |
+| Dessau, Inscriptiones Latinae Selectae I (1892): `inscriptioneslat01dess` | Emperors, kings, senators |
+| Inscriptiones Graecae ad res Romanas pertinentes (IGR): `inscriptionesgra01cagnuoft` (I), `inscriptionesgra03cagnuoft` (III) | I: Bosporus and Tanais. III: Cappadocia and Armenia. Greek text is readable |
+| Dittenberger, OGIS (1903): `orientisgraeciin01ditt` (I), `orientisgraeciin02ditt` (II) | I: Adulis. II: Palmyra and Armenia. Greek text is readable |
+| Cooke, Text-book of North-Semitic Inscriptions (1903): `textbookofnorths00cookuoft` | Nabataean (Hegra, Petra), Palmyrene and Jewish inscriptions with commentary |
+| DASI, e.g. https://dasi.cnr.it/project/1/epigraphs/1662 | South Arabian inscriptions with translation. The connection breaks off at times, try again later |
+| OCIANA, e.g. https://ociana.osu.edu/inscriptions/17747 | Ancient North Arabian inscriptions (Safaitic etc.) |
+| Roman Provincial Coinage, https://rpc.ashmus.ox.ac.uk | Coins of cities and client kings. Search: https://rpc.ashmus.ox.ac.uk/search/browse?q=Pharzoios |
+| Latyshev, IOSPE: `inscriptionesan00petegoog` (II, 1890), `LatyshevInscriptionesAntiquaeOraeSeptentrionalisPontiEuxiniGraecaeEtLatinaeVol4IV` (IV, 1901) | II: Bosporus. IV: additions for the whole north coast. Read the page images, the Greek is damaged in the text |
+| Chabot, Recueil des inscriptions libyques: `RILRecueilDesInscriptionsLibyques` | Libyan (Berber) names, consonants only. Read the page images |
+
+## Name dictionaries
+
+| Source | Use for |
+|---|---|
+| Justi, Iranisches Namenbuch (1895): `iranischesnamenb00just` | Iranian, Parthian, Sarmatian, Armenian and Caucasian names |
+| Encyclopaedia Iranica: [Parthian names](https://www.iranicaonline.org/articles/personal-names-iranian-iv-parthian), [names in general](https://www.iranicaonline.org/articles/personal-names-iranian-i-pre-islamic-names), [Armenia](https://www.iranicaonline.org/articles/armenia-ii), [Albania](https://www.iranicaonline.org/articles/albania-iranian-aran-arm), [Georgia](https://www.iranicaonline.org/articles/georgia-ii), [Characene](https://www.iranicaonline.org/articles/characene-and-charax-spasinou-in-pre-islamic-times) | Modern articles with literature |
+| Förstemann, Altdeutsches Namenbuch I (1900): `bub_gb_doEFT5vbo2kC` | Germanic names of all periods |
+| Schönfeld, Wörterbuch der altgermanischen Personen- und Völkernamen (1911): `wrterbuchderaltg00schn` | Germanic names in ancient authors, closer to the period than Förstemann |
+| Holder, Alt-celtischer Sprachschatz: [I, A-H](https://www.digitale-sammlungen.de/en/view/bsb10931773?page=443) (1896, page images only), `bub_gb_62g9AAAAYAAJ` (II, I-T, 1904) | Celtic names. Volume III was not found |
+| Celtic Personal Names of Roman Britain, https://www.asnc.cam.ac.uk/personalnames/ | Celtic names on inscriptions in Britain, with name elements |
+| Dana and Matei-Popescu, "Soldats d'origine dace dans les diplômes militaires", Chiron 39 (2009), pp. 209-256, https://publications.dainst.org/journals/chiron/403/5011 | Dacian names with commentary, by the author of [Dana 2003] |
+| Tomaschek, Die alten Thraker: https://archive.org/stream/DieAltenThraker/Die-alten-Thraker_djvu.txt | Thracian and Dacian names. Old, compare with Dana |
+| Schulze, Zur Geschichte lateinischer Eigennamen: `Zur-Geschichte-lateinischer-Eigennamen-PHAIDRA_o_77420` | Roman family names |
+| Adams, Dictionary of Tocharian B, https://aeb.win.tue.nl/natlang/ie/tochB.html | Tocharian names, 5th-8th c. AD |
+| Hübschmann, Armenische Grammatik I (1897): https://archive.org/stream/ArmenischeGrammatik/Armenische_Grammatik_djvu.txt | Armenian names of Iranian origin |
+| Pape and Benseler, Wörterbuch der griechischen Eigennamen: `wrterbuchdergr01papeuoft`, `wrterbuchdergr02papeuoft` | Greek names. Read the page images, the Greek is lost in the text |
+| Comprehensive Aramaic Lexicon, e.g. https://cal.huc.edu/oneentry.php?lemma=mlk+N&cits=all | Aramaic words, also Nabataean |
+| Coptic Dictionary Online, https://coptic-dictionary.org | Coptic words. Needs a browser with JavaScript |
+| Smith, Dictionary of Greek and Roman Biography: `dictionaryofgre01smituoft` (A-D), `dictionaryofgree02smituoft` (E-N), `dictionaryofgree03smituoft` (O-Z); Geography: `dictionaryofgree01smituoft` (A-H), `dictionaryofgree02smit_1` (I-Z) | Finding the ancient passages about a person or place. Old, so cite the passage |
+
+## Works on single regions
+
+| Source | Use for |
+|---|---|
+| Glaser, Skizze der Geschichte und Geographie Arabiens II (1890): `skizzedergeschic02glasuoft`; Die Abessinier in Arabien und Afrika (1895): `dieabessinierina00glas` | South Arabia and Axum. Old, compare with newer work |
+| Griffith, Karanòg: the Meroitic Inscriptions (1911): `karangmeroitic00grifuoft` | Meroitic names. The English part is readable, the transliterations are damaged |
+| Reinisch, Wörterbuch der Beḍauye-Sprache (1895): `wrterbuchderbea00reingoog` | Beja-German dictionary with a German index |
+| Vanhove and Hamid Ahmed, dictionary of Beja (2026), https://doi.org/10.5281/zenodo.22814625 | Modern Beja dictionary and grammar, free PDF |
+| Minns, Scythians and Greeks (1913): `b29009844` | Scythians, Sarmatians, Olbia, Bosporus |
+| Müllenhoff, Deutsche Altertumskunde III (1892): `11830596bsb` | Origin and language of Scythians and Sarmatians |
+| Langlois, Historiens de l'Arménie II (1869): `collectiondeshi00langgoog` | Armenian historians of the 5th c. in French |
+| Hübschmann, Die altarmenischen Ortsnamen: `diealtarmenisch00hbgoog` | Armenian place names with index |
+| Marquart, Eranšahr (1901): https://archive.org/stream/Eranshahr/Iranshahr_nach_der_Geographie_djvu.txt | Geography of Iran and Armenia |
+| Moses of Khorene, vol. 1 in French (1841): https://archive.org/stream/MoiseDeKhoreneAuteurDuVSiecleHistoireDarmenieVol.1/MX_Grabar_Frenchvol1_djvu.txt | Armenian legends about the kings, also Abgar |
+| The Georgian Chronicle (Bedrosian tr. of the Armenian version): https://archive.org/stream/TheGeorgianChronicle/Georgian_Chronicle_djvu.txt | Early kings, e.g. Aderk and his sons Bartom and Kartam. Medieval |
+| Brosset, Histoire de la Géorgie (1849): `bub_gb_TmtpAAAAMAAJ` | The Georgian chronicles in French, with king Aderk. Medieval, so weak for the 1st c. |
+| Cureton, Ancient Syriac Documents (1864): `ancientsyriacdoc00cure` | Names from Edessa. Legends, written later than their setting |
+| Gsell, Histoire ancienne de l'Afrique du Nord: `histoireancienne01gsel` (I), `histoireancienn07gsel` (VII) | Berber peoples and kings |
+| Corippus, Iohannis (ed. 1820): `flaviicresconiic00cori` | Many Moorish names, but 6th c. AD |
+| Rhys, Lectures on Welsh Philology (1877): `lecturesonwelsh00rhysgoog` | Ogam and early British names |
+| Paul the Deacon, History of the Langobards (Foulke tr.): `historyoflangoba00pauluoft` | Germanic names, 8th c. source |
+| Pleiades, e.g. https://pleiades.stoa.org/places/698596572/json; all places: https://atlantides.org/downloads/pleiades/json/ | Ancient places with position and literature, all regions |
+
+## Where to begin for each culture
+
+| Culture | Begin with |
+|---|---|
+| Southern Semitic | DASI, Periplus, Pliny 6, Ptolemy 6, OGIS I, Glaser |
+| Arab | OCIANA, Cooke, CAL, Josephus |
+| Meroitic | Griffith, Pliny 6, Strabo 17 |
+| Cushitic | Vanhove, Reinisch, Procopius 1 (Blemmyes) |
+| Dacian | Dana and Matei-Popescu, Tomaschek, Dio 51, Jordanes, EDH, RIB (e.g. [Decibalus](https://romaninscriptionsofbritain.org/inscriptions/1920)) |
+| Britonic and Irish | Celtic Personal Names of Roman Britain, RIB, Holder, Ptolemy 2, Rhys |
+| Bosporan, Sarmatian, Scythian | IOSPE, IGR I, RPC, Minns, Justi, Strabo 7 and 11, Herodotus 4 |
+| Germanic | Schönfeld, Förstemann, Tacitus |
+| Caucasian | Justi, Iranica, Hübschmann, Langlois, Georgian Chronicle |
+| Parthian and Osrhoenian | Justi, Iranica, Annals 6 and 11-15, Josephus, Cureton |
+| Judean | Josephus, Cooke |
+| Berber | Gsell, Chabot, Annals 2-4, Pliny 5, Corippus |
+| Roman | EDH persons, PIR, Dessau, Schulze, Histories |
+
+Wikipedia and Wiktionary are fine for finding names and literature, but cite the work behind them.
+
+## Did not work on 23 Dec 2026
+- **Closed until 4 Jan 2027:** all Huma-Num sites, so the Thematic Dictionary of Ancient Arabia ([Yule]) and DICONAB.
+- **No connection from a cloud session:** HAL, OpenEdition Journals, SabaWeb, web.archive.org, dokumen.pub. They may work from another machine.
+- **Only for people in a browser** (bot check or refusal): Academia.edu, eScholarship, Wiley, Brill, Britannica, Numista, Trismegistos, Thesaurus Linguae Aegyptiae. If an agent needs one of these, someone has to open it and pass on the text.
+- **Hardly usable:** Hommel, Süd-arabische Chrestomathie (handwritten, page images only); Bechtel, Historische Personennamen (Greek lost in the text, and the page images broke off).
