@@ -55,9 +55,12 @@ Works on archive.org are given by their id. The full text is at `https://archive
 | Dana and Matei-Popescu, "Soldats d'origine dace dans les diplômes militaires", Chiron 39 (2009), pp. 209-256, https://publications.dainst.org/journals/chiron/403/5011 | Dacian names with commentary, by the author of [Dana 2003] |
 | Dana, Onomasticon Thracicum, supplement 12 (Dec 2025): https://www.hisoma.mom.fr/sites/hisoma.mom.fr/files/OnomThracSupplversion12-bis_0.pdf | New finds of Thracian and Dacian names since 2014. The main volume is not online |
 | Lica, "Pompeius and Oroles, Dacorum rex", Tyche 13 (1998), pp. 135-151, https://tyche.univie.ac.at/index.php/tyche/article/view/4650 | Dacian kings before Burebista |
+| Dana, "Notices épigraphiques et onomastiques (Dacie romaine)" I (2016), https://shs.hal.science/halshs-01405126/document, and II (2020), https://hal.science/hal-03067929/document | Names in inscriptions from Roman Dacia, among them a few Dacian ones |
+| Dana, "Les noms d'assonance thrace" (2020), https://hal.science/hal-03066597/document; "Provinciaux en Dacie, provinciaux de Dacie" (2022), https://hal.science/hal-03899879/document | Greek and Latin names chosen because they sound like Thracian ones; people from and in Dacia |
 | Tomaschek, Die alten Thraker: https://archive.org/stream/DieAltenThraker/Die-alten-Thraker_djvu.txt | Thracian and Dacian names. Old, compare with Dana |
 | Schulze, Zur Geschichte lateinischer Eigennamen: `Zur-Geschichte-lateinischer-Eigennamen-PHAIDRA_o_77420` | Roman family names |
 | Jongeling, North-African Names from Latin Sources (1994), list of names: https://punic.co.uk/phoenician/latnames/latnames.html [Jongeling] | Berber and Punic names in Latin inscriptions and authors |
+| Rebuffat, Recueil onomastique d'épigraphie libyque (2018), https://shs.hal.science/halshs-01707234/document | Libyan (Berber) names in alphabetical order, consonants only, with Latin parallels. Page images without text, 258 pages. Not yet searched for Ouksem, Pishamelki and Yuba |
 | Adams, Dictionary of Tocharian B, https://aeb.win.tue.nl/natlang/ie/tochB.html | Tocharian names, 5th-8th c. AD |
 | Hübschmann, Armenische Grammatik I (1897): https://archive.org/stream/ArmenischeGrammatik/Armenische_Grammatik_djvu.txt | Armenian names of Iranian origin |
 | Pape and Benseler, Wörterbuch der griechischen Eigennamen: `wrterbuchdergr01papeuoft`, `wrterbuchdergr02papeuoft` | Greek names. Read the page images, the Greek is lost in the text |
@@ -103,26 +106,48 @@ Works on archive.org are given by their id. The full text is at `https://archive
 | Caucasian | Justi, Iranica, Hübschmann, Langlois, Georgian Chronicle |
 | Parthian and Osrhoenian | Schmitt, Justi, Iranica, Annals 6 and 11-15, Josephus, Cureton |
 | Judean | Josephus, Cooke |
-| Berber | Jongeling, Gsell, Chabot, Annals 2-4, Pliny 5, Corippus |
+| Berber | Jongeling, Rebuffat, Gsell, Chabot, Annals 2-4, Pliny 5, Corippus |
 | Roman | EDH persons, PIR (2nd ed. index, then 1st ed.), Dessau, Schulze, Histories |
 
 Wikipedia and Wiktionary are fine for finding names and literature, but cite the work behind them.
 
 ## Wanted: works that could not be read
 
-Newer standard works that are not freely readable for an agent. If you can get one, look up the names in the last column and correct the rows in [sources.md](sources.md).
+Works that an agent could not open. If you can get one, look up the names in the last column and correct the rows in [sources.md](sources.md). Works marked with * are already cited there, but could not be opened on 24 Dec 2026, so their rows were not checked again.
 
-Free, but only for a person in a browser (bot check or refusal on 24 Dec 2026). Saving the PDF and passing it on is enough:
+### Free, but only for a person in a browser
+
+These sites ask for a human check or refuse agents (24 Dec 2026). Saving the PDF and passing it on is enough.
 
 | Work | Look up |
 |---|---|
-| Dana, "Notices épigraphiques et onomastiques (Dacie romaine) (I)" (2016), https://shs.hal.science/halshs-01405126, and "(II)" (2020), https://hal.science/hal-03067929 | Dacian lords |
-| Dana, "Les noms d'assonance thrace" (2020), https://hal.science/hal-03066597; "Provinciaux en Dacie, provinciaux de Dacie" (2022), https://hal.science/hal-03899879 | Dacian lords |
-| Rebuffat, Recueil onomastique d'épigraphie libyque (2018), https://halshs.archives-ouvertes.fr/halshs-01707234 | Berber lords: Ouksem, Pishamelki, Yuba |
 | Papyri.info, https://papyri.info: ostraca O. Krok. and O. Claud. | Avizina, Bastiza, Dadas, Damanais, Thiadicem |
 | PHI Greek Inscriptions, https://inscriptions.packhum.org (forbids automated reading) | Rhemaxos in the decree of Histria, Bosporan lords (CIRB) |
+| Kuckertz, "Amanakhareqerema - a Meroitic King of the 1st Century AD", MittSAG 29 (2018), pp. 119-144, https://journals.ub.uni-heidelberg.de/index.php/mittsag/article/view/90585 * | Meroitic kings and princes |
+| UCLA Encyclopedia of Egyptology: Rilly, "Meroitic" (2016), https://escholarship.org/uc/item/3128r3sw *; Kuckertz, "Meroe and Egypt" (2021), https://escholarship.org/uc/item/6061m848 *; Schneider, "Language Contact" (2022), https://escholarship.org/uc/item/1px3x3fq * | Meroitic characters and titles; Kalashire |
+| Robin, "Before Ḥimyar. Epigraphic Evidence for the Kingdoms of South Arabia", in: Fisher (ed.), Arabs and Empires before Islam (Oxford 2015), pp. 90-126, https://www.academia.edu/37672335 * | Sharahum Ayman |
+| Macdonald, "The 'Abiel' Coins of Eastern Arabia", in: Huth and van Alfen (eds.), Coinage of the Caravan Kingdoms (New York 2010), pp. 403-547, https://www.academia.edu/4421626 * | Abiel of Gerrha |
+| Maraqten, "Some Women's Inscriptions from Ancient Yemen", Athirat 1 (2025), pp. 300-324, https://doi.org/10.1163/30504880-12340017 * | Hawfa'at; temple of Almaqah |
+| Shuaib, "The Ports of the Eastern Red Sea Before Islam", Darah Journal 2 (2024), pp. 120-149, https://doi.org/10.1163/29501768-20240104 * | Mawazaah |
+| Harrell, "Archaeological Geology of Jurash", Arabian Archaeology and Epigraphy 36 (online 2024), pp. 230-244, https://doi.org/10.1111/aae.12259 * | Jurash |
 
-To borrow or buy, the most useful first:
+### Free, but the site did not answer
+
+Try these again later or from another machine.
+
+| Work | Look up |
+|---|---|
+| Thematic Dictionary of Ancient Arabia, https://ancientarabia.huma-num.fr, closed until 4 Jan 2027: Yule, "Warfare" *; Gajda, "Himyar" *; Schiettecatte, "Sana" *; Frantsouzoff, "Ili'azz Yalut" *; "Hasaitic" *; "Medina" * | South Arabian troops; Ma'rib, Sana'a, Yathrib; Malikhalak, Amat-Hanilat |
+| DICONAB, dictionary of Nabataean names, https://diconab.huma-num.fr, closed until 4 Jan 2027 * | Wahballah |
+| Sabaic Online Dictionary, http://sabaweb.uni-jena.de * | South Arabian titles and troops |
+| Arbach, "La chronologie du royaume de Qatabân", Chroniques yéménites 10 (2002), https://doi.org/10.4000/cy.135 * | Waqah'il Yathi' |
+| Anfray, "Matara", P@lethnology 4 (2012), https://doi.org/10.4000/palethnologie.5690 * | Agaz |
+| Raafat Abbas, "The Bodyguard of Ramesses II and the Battle of Kadesh", ENiM 9 (2016), pp. 113-123, http://www.enim-egyptologie.fr/revue/2016/8/Raafat_ENiM9_113-123.pdf (the https certificate is not valid) * | Matoi-em-Perro |
+| Ostraca from Mons Claudianus (O. Claud.) II, https://archive.nyu.edu/bitstream/2451/63146/1/E60-OClaud2.pdf | Dacian names, nos. 402 and 403 after Wikipedia |
+
+### To borrow or buy
+
+The most useful first. Libraries can often send a copy of a single article.
 
 | Work | Look up |
 |---|---|
@@ -135,10 +160,20 @@ To borrow or buy, the most useful first:
 | Solin and Salomies, Repertorium nominum gentilium et cognominum Latinorum, 2nd ed., 1994 | Rimolus, Totul and the reconstructed Romans |
 | Prosopographia Imperii Romani, 2nd ed., Berlin 1933-2015 | Lives of the Roman legates, where only the number is cited |
 | Dana, "Oroles ou Rholès?", Dacia NS 51 (2007), pp. 233-239 | Oroles, Roles |
+| Rilly and de Voogt, The Meroitic Language and Writing System, Cambridge 2012 * | Meroitic names and titles |
+| Holder, Alt-celtischer Sprachschatz III (U-Z and additions to volume I) | Celtic names from U on, additions for Cattulanus. Volumes I and II are open |
+| Weimar, "The Minaeans after Ma'in?", Arabian Archaeology and Epigraphy 32 (2021), pp. 376-387, https://doi.org/10.1111/aae.12176 | Waqah'il Yathi': how long Ma'in existed |
+| Robin, "Kulayb Yuha'min est-il le Cholaibos du Périple de la mer Érythrée?", Raydan 6 (1994), pp. 91-99 | Kulayb Yuha'min |
+| Al-Jallad in Arabian Archaeology and Epigraphy: "An ancient Arabian zodiac, Part I", 25 (2014), pp. 214-230, https://doi.org/10.1111/aae.12042 *; "ʿArab, ʾAʿrāb, and Arabic in Ancient North Arabia", 31 (2020), pp. 422-435, https://doi.org/10.1111/aae.12157 * | Zayd'il; the faction name A'rab |
+| Bechtel, Die historischen Personennamen des Griechischen, Halle 1917, reprint 1964 | Greek names of Bosporan lords. The open scan is damaged |
+| O'Rahilly, Early Irish History and Mythology, Dublin 1946 (loan on archive.org: `earlyirishhistor0000thom`) | Mogha, so far cited after Wikipedia |
+| Mitchiner, The Ancient and Classical World, London 1978 (loan on archive.org: `orientalcoinsthe00mitc_0`) | Rhescuporis, so far cited after Wikipedia |
+| Law, "North Africa in the Hellenistic and Roman periods", Cambridge History of Africa 2 (1979), pp. 148-209 | Massinissa, so far cited after Wikipedia |
 
 ## Did not work on 23 and 24 Dec 2026
+- The single works on these sites are in the list of wanted works above.
+- **Unstable:** HAL did not answer on 23 Dec, but its PDFs opened on 24 Dec. Use the link that ends in `/document`.
 - **Closed until 4 Jan 2027:** all Huma-Num sites, so the Thematic Dictionary of Ancient Arabia ([Yule]) and DICONAB.
 - **No connection from a cloud session:** OpenEdition Journals, SabaWeb, web.archive.org, dokumen.pub, the Epigraphik-Datenbank Clauss/Slaby, Nomen et Gens, the inscriptions of Roman Tripolitania and Cyrenaica. They may work from another machine.
-- **Under maintenance on 24 Dec 2026:** the NYU archive with O. Claud. II as a free PDF, https://archive.nyu.edu/bitstream/2451/63146/1/E60-OClaud2.pdf. Try again, Wikipedia cites nos. 402 and 403 for Dacian names.
-- **Only for people in a browser** (bot check or refusal): HAL, Papyri.info, Academia.edu, eScholarship, Wiley, Brill, Britannica, Numista, Trismegistos, Thesaurus Linguae Aegyptiae. If an agent needs one of these, someone has to open it and pass on the text.
+- **Only for people in a browser** (bot check or refusal): Papyri.info, the journals of Heidelberg University Library, Academia.edu, eScholarship, Wiley, Brill, Britannica, Numista, Trismegistos, Thesaurus Linguae Aegyptiae. If an agent needs one of these, someone has to open it and pass on the text.
 - **Hardly usable:** Hommel, Süd-arabische Chrestomathie (handwritten, page images only); Bechtel, Historische Personennamen (Greek lost in the text, and the page images broke off).
