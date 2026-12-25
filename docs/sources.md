@@ -1,6 +1,6 @@
 # Name sources
 
-Sources for names, titles, places and troop names used in the mod.
+Sources for names, titles, places and troop names used in the mod. The list of all settlements with a source for each is [settlements.md](settlements.md).
 
 - **Status:** `attested` (found in a source; for troops: found with this military meaning), `reconstructed` (built from attested elements), `coined` (made up for the story, e.g. a nickname) or `unverified` (no source found yet).
 - **Period:** whether the attested person or word fits c. 50-70 AD.
