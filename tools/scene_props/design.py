@@ -160,6 +160,13 @@ def basket_of(basket, heap, x, y, base, rz=0, above=ABOVE_RIM):
     return fruit(basket, heap, x, y, base, rz, above)
 
 
+def filled(bowl, heap, x=0.0, y=0.0, base=0.0, depth=0.03, dome=0.015, rz=0):
+    """A bowl filled to its inner wall with a heap of fruit (prop.fill_cavity)."""
+    g = f"{bowl}@{x},{y}"
+    return [it(bowl, x, y, base=base, rz=rz, group=g),
+            dict(item=heap, at=[x, y], base=base, rz=rz, group=g,
+                 fill=dict(container=bowl, base=base, rz=rz, depth=depth, dome=dome))]
+
 
 def bolts(x, y, base, rz=90, scale=0.6, kinds=("linen.24", "velvet.24", "linen.24"), group=None):
     """Two cloth bolts side by side and one on top."""
@@ -378,7 +385,7 @@ def palace_chicken(meshes):
     """Feast: a stone mixing bowl heaped with grapes, a platter of roast chicken, bread and cheese."""
     t = PT_L
     return ([dict(item="roman_palace_table_large")]
-            + basket_of("x_amphorae_9", "grapes_plane", -0.34, -0.04, t, rz=10)
+            + filled("x_amphorae_9", "grapes_plane", -0.34, -0.04, t, depth=0.05, dome=0.03, rz=10)
             + [it("roman_palace_plate_real", 0.44, 0.46, base=t, group="chicken"),
                it("chicken_roasted", 0.44, 0.46, base=t + 0.03, rz=30, scale=1.2, group="chicken"),
                it("roman_palace_cup_1", 0.10, -0.80, base=t), it("roman_palace_cup_1", 0.66, 0.10, base=t),
@@ -403,7 +410,7 @@ def palace_small_wine(meshes):
     """Side table: a bowl of dates, two golden goblets and a wine amphora on the floor beside it."""
     t = PT_S
     return ([dict(item="roman_palace_table_small")]
-            + basket_of("bowl_small", "date_fruit_plane", -0.10, 0.10, t, rz=0)
+            + filled("bowl_small", "date_fruit_plane", -0.10, 0.10, t, depth=0.02, dome=0.01)
             + [it("roman_palace_cup_1", 0.17, -0.17, base=t), it("roman_palace_cup_1", -0.03, -0.22, base=t),
                it("x_amphorae_12", 0.62, 0.22, base=0.0, rz=200)])
 
@@ -426,6 +433,38 @@ def palace_tables(meshes):
             "roman_palace_table_large_meal_b": palace_chicken(meshes),
             "roman_palace_table_large_meal_c": palace_olives(meshes),
             "roman_palace_table_small_meal_a": palace_small_wine(meshes)}
+
+
+PLATE_GOLD, PLATE_WOOD = "roman_palace_plate_real", "plate_a"
+
+
+def served(plate, *food, scale=1.0, lift=0.009):
+    """A plate standing on z = 0 with its middle at the origin; food = it() arguments (base is set here)."""
+    return ([it(plate, 0.0, 0.0, base=0.0, scale=scale, group="plate")]
+            + [it(n, x, y, base=lift + up, rz=rz, scale=s, group="plate") for n, x, y, up, rz, s in food])
+
+
+def food_plates(meshes):
+    """Plates and bowls with food, to be put on any table, bench or floor (no collision body)."""
+    return {
+        "plate_gold_fruit": served(PLATE_GOLD, ("grape_a", -0.07, 0.0, 0, 10, 0.75), ("apple_a", 0.10, 0.07, 0, 0, 1),
+                                   ("apple_b", 0.12, -0.04, 0, 70, 1), ("apple_a", 0.03, -0.10, 0, 140, 0.95)),
+        "plate_gold_chicken": served(PLATE_GOLD, ("chicken_roasted", 0, 0, 0, 25, 1.1)),
+        "plate_gold_fish": served(PLATE_GOLD, ("fish_roasted_a", 0, 0.06, 0, 8, 1), ("fish_roasted_a", 0.01, -0.01, 0, -5, 1),
+                                  ("fish_roasted_a", 0, -0.08, 0, 6, 1)),
+        "plate_gold_bread_cheese": served(PLATE_GOLD, ("bread_b", -0.075, 0.0, 0, 200, 0.45), ("cheese_b", 0.085, 0.05, 0, 150, 0.34),
+                                          ("cheese_slice_a", 0.075, -0.075, 0, 80, 0.5)),
+        "plate_wood_bread": served(PLATE_WOOD, ("bread_b", 0, 0, 0, 30, 0.62), scale=1.3, lift=0.008),
+        "plate_wood_cheese_grapes": served(PLATE_WOOD, ("cheese_b", -0.055, 0.01, 0.01, 20, 0.36), ("grape_b", 0.09, -0.01, 0.005, 10, 0.6),
+                                           scale=1.4, lift=0.008),
+        # heaps are open shells with uneven edges: only in bowls, on a flat plate they hover
+        "bowl_gold_dates": filled("roman_palace_plate_1", "date_fruit_plane"),
+        "bowl_clay_grapes": filled("x_amphorae_10", "grapes_plane", depth=0.05, dome=0.03),
+        "bowl_clay_dates": filled("x_amphorae_10", "date_fruit_plane", depth=0.05, dome=0.03),
+        "bowl_gold_olives": filled("roman_palace_plate_1", "olive_plane"),
+        "plate_gold_wine": served(PLATE_GOLD, ("roman_palace_jug_2", -0.08, 0, 0, 0, 0.6), ("roman_palace_cup_1", 0.09, 0.07, 0, 0, 0.6),
+                                  ("roman_palace_cup_1", 0.10, -0.08, 0, 40, 0.6)),
+    }
 
 
 # Weapon stand, one per culture (weapons.py). In game a single placeable prop "weapon_stand" is
@@ -498,6 +537,9 @@ def main(mod, out_brf, preview_dir, names=None):
     PROPS.update(stand_variations(meshes))
     PROPS.update(tavern_tables(meshes))
     PROPS.update(palace_tables(meshes))
+    plates = food_plates(meshes)
+    PROPS.update(plates)
+    PROP_GROUND.update({n: 0 for n in plates})
     PROPS.update(weapon_stands(meshes))
     if names:  # wildcards: "weapon_stand_*", "market_stand_*_b"
         import fnmatch

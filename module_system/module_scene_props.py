@@ -3676,4 +3676,16 @@ scene_props = [
 
 ("Sabean_Temple_Main_closed", 0, "Sabean_Temple_Main_closed", "bo_Sabean_Temple_Main_closed", []),
 
+# plates and bowls with food (tools/scene_props/design.py), origin at the bottom
+("bowl_clay_dates", 0, "bowl_clay_dates", "0", []),
+("bowl_gold_olives", 0, "bowl_gold_olives", "0", []),
+("plate_gold_fruit", 0, "plate_gold_fruit", "0", []),
+("plate_gold_chicken", 0, "plate_gold_chicken", "0", []),
+("plate_gold_fish", 0, "plate_gold_fish", "0", []),
+("plate_gold_bread_cheese", 0, "plate_gold_bread_cheese", "0", []),
+("plate_gold_wine", 0, "plate_gold_wine", "0", []),
+("plate_wood_bread", 0, "plate_wood_bread", "0", []),
+("plate_wood_cheese_grapes", 0, "plate_wood_cheese_grapes", "0", []),
+("bowl_gold_dates", 0, "bowl_gold_dates", "0", []),
+("bowl_clay_grapes", 0, "bowl_clay_grapes", "0", []),
 ]

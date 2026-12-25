@@ -23,6 +23,8 @@ from compose import compose, sorted_parts, save  # noqa: E402
 from render import project, png, mesh_tris, mesh_uvs, text  # noqa: E402,F401  (png, text used by design.py)
 from dds import decode  # noqa: E402
 
+EMBED = 0.006  # a filled heap ends this far inside the wall of its bowl
+
 
 def _resolve(meshes, item):
     """compose() takes dz; turn base/top into dz from the scaled bounding box of the chosen parts."""
@@ -95,7 +97,58 @@ def place_item(meshes, piece, key):
         k = f"{key}#{i}"
         meshes[k] = dict(m, name=k, pos=[tuple(v) for v in p + d], verts=verts, frames=[], bones=[])
         out.append(k)
+    if "fill" in piece:
+        fill_cavity(meshes, out, piece)
     return out
+
+
+def cavity_radius(C, z, n=72, step=0.002):
+    """Radius of the open cavity of a container (triangles C, centred on the origin) at height z, for
+    n directions: how far out from the middle its surface stays below z."""
+    ang = np.arange(n) * 2 * np.pi / n
+    r = np.arange(0, np.abs(C[:, :, :2]).max() * 1.5, step)
+    pts = np.stack([np.outer(np.cos(ang), r).ravel(), np.outer(np.sin(ang), r).ravel()], 1)
+    H = surface_height(C, pts).reshape(n, -1)
+    wall = np.isnan(H) | (H >= z)
+    if wall[:, 0].any() or not wall.any(1).all():
+        raise ValueError(f"no closed cavity at height {z}")
+    return ang, r[wall.argmax(1)]
+
+
+def fill_cavity(meshes, keys, piece):
+    """Shape a placed heap to its container: its uneven outline is stretched to the inner wall in every
+    direction and levelled at one height, the fruits in the middle keep their relief on a low dome.
+    piece["fill"] = dict(container, base, rz, depth (edge below the rim), dome). The edge ends a little
+    inside the wall (EMBED), so no gap is left."""
+    f = piece["fill"]
+    C = local_tris(meshes, f["container"], f.get("rz", 0))
+    level = C[:, :, 2].max() - f["depth"]
+    ang, wall = cavity_radius(C, level)
+    c = np.array(piece["at"], np.float64)
+    T = np.concatenate([mesh_tris(meshes[k]) for k in keys]).astype(np.float64)
+    T[:, :, :2] -= c
+    # outline of the heap: farthest point of its edges in every direction, and the height there
+    w = np.linspace(0, 1, 9)[:, None, None]
+    S = np.concatenate([(T[:, i] * (1 - w) + T[:, (i + 1) % 3] * w).reshape(-1, 3) for i in range(3)])
+    n = len(ang)
+    b = np.round(np.arctan2(S[:, 1], S[:, 0]) / (2 * np.pi / n)).astype(int) % n
+    r = np.hypot(S[:, 0], S[:, 1])
+    rim, edge = np.zeros(n), np.zeros(n)
+    for i in range(n):
+        q = np.flatnonzero(b == i)
+        j = q[r[q].argmax()]
+        rim[i], edge[i] = r[j], S[j, 2]
+    mid = np.median(S[r < 0.25 * rim.mean(), 2])
+    per = 2 * np.pi
+    for k in keys:
+        P = np.array(meshes[k]["pos"], np.float64)
+        d = P[:, :2] - c
+        a, rr = np.arctan2(d[:, 1], d[:, 0]) % per, np.hypot(d[:, 0], d[:, 1])
+        t = np.minimum(rr / np.interp(a, ang, rim, period=per), 1)
+        relief = P[:, 2] - (mid * (1 - t) + np.interp(a, ang, edge, period=per) * t)
+        R = np.interp(a, ang, wall, period=per) + EMBED
+        z = f["base"] + level + f["dome"] * (1 - t ** 2) + relief * (1 - t ** 4)
+        meshes[k]["pos"] = [tuple(v) for v in np.stack([c[0] + np.cos(a) * R * t, c[1] + np.sin(a) * R * t, z], 1)]
 
 
 def surface_height(T, pts, chunk=256):
