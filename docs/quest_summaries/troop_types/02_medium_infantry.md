@@ -320,7 +320,7 @@ Armor: `caligea`, `judean_tunic`
 Level: 23
 Melee: `war_spear`
 Ranged: `throwing_spears_east`
-Shields: `arabian_oval_shield`
+Shields: `arabian_oval_shield`, `arabian_pointed_shield_lattice`, `arabian_pointed_shield_cross`, `arabian_pointed_shield_wicker`
 Headgear: `tuareg_new_1_green`, `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_green`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`
 Armor: `caligea`, `arabian_tunic`, `arabian_armor_b`, `skirmisher_armor`, `sarranid_leather_armor`
 

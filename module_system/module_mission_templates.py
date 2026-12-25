@@ -5737,7 +5737,7 @@ adjust_equipment = (1, 0, 0, [], [
             (neg|is_between, ":shield", itm_roman_shield_1, itm_roman_shield_6 + 1),
             (neg|is_between, ":shield", itm_officer_shield, itm_officer_shield_3 + 1),
             (neg|is_between, ":shield", itm_leather_covered_round_shield, itm_hide_covered_round_shield_3 + 1),
-            (neg|is_between, ":shield", "itm_nabatean_shield_medusa", arabian_shields_end),
+            (neg|is_between, ":shield", "itm_nabatean_shield_flower", arabian_shields_end),
 
             (agent_set_wielded_item, ":agent_no", -1), #this will unequip all items
             (agent_set_wielded_item, ":agent_no", ":wielded_item"), #reequip bow

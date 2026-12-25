@@ -77484,7 +77484,7 @@ scripts = scripts_hardcoded + [
     (else_try), # Maliku
         (eq, ":king", "trp_kingdom_33_lord"),
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_nabatean_sword_90"),
-        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_nabatean_shield_medusa"),
+        (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_nabatean_shield_flower"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_mail_coif"),
         (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_2"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_centurio_east_graves"),

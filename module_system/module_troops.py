@@ -647,7 +647,7 @@ desert_turbans_2 = ["itm_turban", "itm_turban_2", "itm_tuareg_new_1_blue", "itm_
 syrian_bow = ["itm_syrian_barbed_arrows", "itm_arabian_bow_1", "itm_arabian_bow_2"]
 syrian_shield_studs = ["itm_syrian_shield_studs_1", "itm_syrian_shield_studs_2"]
 syrian_shield_round = ["itm_old_round_shield_2", "itm_old_round_shield_4"]+jew_shields_poor+syrian_shield_studs
-syrian_shield_round_noble = ["itm_syrian_shield_rosette", "itm_syrian_shield_rosette"]+syrian_shield_studs #Palmyra, cavalry
+syrian_shield_round_noble = ["itm_syrian_shield_ornament", "itm_syrian_shield_ornament"]+syrian_shield_studs #Palmyra, cavalry
 syrian_shield_oval = ["itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_eastern_shield_inf_light1", "itm_eastern_shield_inf_light2", "itm_eastern_shield_inf_light3", "itm_eastern_shield_inf_light4"]
 
 syrian_helm = ["itm_pilos_simple", "itm_pilos_simple_2", "itm_eastern_helm1", "itm_eastern_helm2", "itm_eastern_helm5", "itm_eastern_helm6"]
@@ -842,9 +842,15 @@ arab_foot = ["itm_caligea"]
 arab_foot_noble = ["itm_caligea", "itm_centurio_east_graves"]
 arab_shield_tribal = ["itm_arabian_shield_lattice", "itm_arabian_shield_cross"]
 arab_shield_round = arab_shield_tribal+arab_shield_tribal+arabian_shields_plain
-nabatean_shields = ["itm_nabatean_shield_medusa", "itm_nabatean_shield_rosette"] #veterans and nobles
-gerrhaean_shields = ["itm_gerrhaean_shield_eagle", "itm_gerrhaean_shield_shin"]
+nabatean_shields = ["itm_nabatean_shield_flower", "itm_nabatean_shield_branches"] #veterans and nobles
+gerrhaean_shields = ["itm_gerrhaean_shield_leaves", "itm_gerrhaean_shield_shin"]
 arab_shield_oval = ["itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4"]
+#pointed shields: foot only
+arab_shield_pointed_plain = ["itm_arabian_pointed_shield_rings", "itm_arabian_pointed_shield_plain_red"]
+arab_shield_pointed = ["itm_arabian_pointed_shield_lattice", "itm_arabian_pointed_shield_cross", "itm_arabian_pointed_shield_wicker"]
+nabatean_shields_pointed = ["itm_nabatean_pointed_shield_flower", "itm_nabatean_pointed_shield_branches"] #veterans and guards
+gerrhaean_shields_pointed = ["itm_gerrhaean_pointed_shield_leaves", "itm_gerrhaean_pointed_shield_leaves"]
+syrian_shields_pointed = ["itm_syrian_pointed_shield_ornament", "itm_syrian_pointed_shield_ornament"] #Palmyra, infantry
 arab_javelins = ["itm_throwing_spears_east", "itm_throwing_spears_east"]
 arab_light_spears = ["itm_shortened_spear", "itm_old_spear_1"]
 arab_spears = ["itm_war_spear", "itm_old_spear_2"]
@@ -1393,7 +1399,7 @@ troops = [
     ["itm_arabian_bow_2", "itm_arrows", "itm_syrian_barbed_arrows"]+arab_short_swords+arab_simple_tunic+arab_foot+desert_turbans_1,
     attrib_level_23_warrior, wpe(140, 170, 170, 170), knows_archer_exp, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_arab_spearman", "Ragil", "Ragl", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_gerrha,
-    ["itm_throwing_spears_east", "itm_syrian_spear_2_150"]+arab_spears+arab_armour_light+arab_shield_oval+gerrhaean_shields+arab_foot+arab_helm_light,
+    ["itm_throwing_spears_east", "itm_syrian_spear_2_150"]+arab_spears+arab_armour_light+arab_shield_oval+gerrhaean_shields+gerrhaean_shields_pointed+arab_foot+arab_helm_light,
     attrib_level_23_warrior, wp(170), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["eastern_arab_rider", "Parrasha", "Parrashe", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_gerrha,
     ["itm_syrian_spear_2_150"]+horse_arab+arab_javelins+arab_light_spears+arab_simple_tunic+gerrhaean_shields+arabian_shields_plain+arab_foot+desert_turbans_1,
@@ -1522,7 +1528,7 @@ troops = [
 ["arab_spearmen", "Ramih", "Ramihin", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
     ["itm_throwing_spears_east", "itm_throwing_spears_east", "itm_war_spear", "itm_caligea", "itm_arabian_tunic_1", "itm_arabian_tunic_2", "itm_arabian_tunic_3",
         "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4", "itm_arabian_armor_b", "itm_skirmisher_armor",
-        "itm_sarranid_leather_armor"]+desert_turbans_1,
+        "itm_sarranid_leather_armor"]+arab_shield_pointed+desert_turbans_1,
     attrib_level_23, wp(140), knows_level_23, eastern_man_face_middle_1, eastern_man_face_old_2],
 
 ["desert_bandit", "Faris", "Farisin", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
@@ -1540,7 +1546,7 @@ troops = [
 ["palmyra_infantry", "Palmyraius Pedes", "Palmyraii Pedites", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, no_scene, reserved, fac_culture_syrian,
     ["itm_palmyran_gladius", "itm_old_spear_2", "itm_syrian_spear_2_150", "itm_graves_simple_2", "itm_armenian_helm_heavy_3", "itm_mak_helm_3", "itm_mak_helm_4", "itm_throwing_spears_roman", "itm_throwing_spears_roman",
         "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4", "itm_sarranid_cloth_robe_b", "itm_sarranid_cloth_robe_c",
-        "itm_pilos_chad", "itm_palmyran_lamellar_armor", "itm_palmyran_lamellar_armor_2", "itm_palmyran_lamellar_armor_3"]+syrian_shield_round_noble+desert_turbans_1,
+        "itm_pilos_chad", "itm_palmyran_lamellar_armor", "itm_palmyran_lamellar_armor_2", "itm_palmyran_lamellar_armor_3"]+syrian_shield_round_noble+syrian_shields_pointed+desert_turbans_1,
     attrib_level_29, wp(180), knows_level_29, eastern_man_face_young_1, eastern_man_face_middle_2],
 
 ["palmyra_cataphract", "Palmyraius Cataphractus", "Palmyraii Cataphracti", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_polearm|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_horse, no_scene, reserved, fac_culture_syrian,
@@ -2036,23 +2042,23 @@ troops = [
     attrib_level_26_warrior, wp(190), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 
 ["arab_bedouin_spearman", "Ragil A'rab", "Ragl A'rab", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
-    []+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    []+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_shield_pointed_plain+arab_foot+desert_turbans_1,
     attrib_level_18_warrior, wp(150), knows_level_18_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["arab_bedouin_spearman_exp", "Ragil A'rab (exp)", "Ragl A'rab (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
-    ["itm_throwing_spears_east"]+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_foot+desert_turbans_1,
+    ["itm_throwing_spears_east"]+arab_light_spears+arab_simple_tunic+arab_shield_round+arab_shield_pointed_plain+arab_shield_pointed+arab_foot+desert_turbans_1,
     attrib_level_23_warrior, wp(170), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["arab_bedouin_spearman_vet", "Ragil A'rab (vet)", "Ragl A'rab (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
-    ["itm_throwing_spears_east"]+arab_spears+arab_simple_tunic+arab_noble_tunic+arab_shield_round+arab_foot+arab_helm_light,
+    ["itm_throwing_spears_east"]+arab_spears+arab_simple_tunic+arab_noble_tunic+arab_shield_round+arab_shield_pointed_plain+arab_shield_pointed+arab_foot+arab_helm_light,
     attrib_level_26_warrior, wp(190), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 
 ["arab_levy_spearman", "Ragil", "Ragl", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
-    []+arab_spears+arab_simple_tunic+arab_shield_oval+arab_foot+desert_turbans_open,
+    []+arab_spears+arab_simple_tunic+arab_shield_oval+arab_shield_pointed_plain+arab_shield_pointed+arab_foot+desert_turbans_open,
     attrib_level_20_warrior, wp(155), knows_level_20_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["arab_levy_spearman_exp", "Ragil (exp)", "Ragl (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
-    []+arab_spears+arab_short_swords+arab_simple_tunic+arab_noble_tunic+arab_shield_oval+arab_foot+arab_helm_light,
+    []+arab_spears+arab_short_swords+arab_simple_tunic+arab_noble_tunic+arab_shield_oval+arab_shield_pointed+arab_foot+arab_helm_light,
     attrib_level_23_warrior, wp(175), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["arab_levy_spearman_vet", "Ragil (vet)", "Ragl (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
-    []+arab_spears+arab_short_swords+arab_noble_tunic+arab_armour_light+arab_shield_oval+arab_foot+arab_helm,
+    []+arab_spears+arab_short_swords+arab_noble_tunic+arab_armour_light+arab_shield_oval+arab_shield_pointed+nabatean_shields_pointed+arab_foot+arab_helm,
     attrib_level_26_warrior, wp(195), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 
 ["arab_peltast", "Qatil", "Qatilin", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield, no_scene, reserved, fac_culture_arabian,
@@ -2066,13 +2072,13 @@ troops = [
     attrib_level_26_warrior, wp(195), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 
 ["arab_heavy_infantry", "Bar Mashrita", "Bnay Mashrita", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
-    []+arab_spears+arab_short_swords+arab_armour_light+arab_shield_oval+arab_foot+arab_helm,
+    []+arab_spears+arab_short_swords+arab_armour_light+arab_shield_oval+arab_shield_pointed+arab_foot+arab_helm,
     attrib_level_23_warrior, wp(160), knows_level_23_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["arab_heavy_infantry_exp", "Bar Mashrita (exp)", "Bnay Mashrita (exp)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
-    []+arab_spears+arab_short_swords+arab_armour_light+arab_armour+arab_shield_oval+arab_foot_noble+arab_helm,
+    []+arab_spears+arab_short_swords+arab_armour_light+arab_armour+arab_shield_oval+arab_shield_pointed+nabatean_shields_pointed+arab_foot_noble+arab_helm,
     attrib_level_26_warrior, wp(175), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["arab_heavy_infantry_vet", "Bar Mashrita (vet)", "Bnay Mashrita (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
-    []+arab_spears+arab_short_swords+arab_armour+arab_shield_oval+arab_foot_noble+arab_helm_heavy,
+    []+arab_spears+arab_short_swords+arab_armour+arab_shield_oval+nabatean_shields_pointed+nabatean_shields_pointed+arab_foot_noble+arab_helm_heavy,
     attrib_level_29_warrior, wp(190), knows_level_29_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 
 ["arab_camel_rider", "Rakib Gamal", "Rakibin Gamal", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_arabian,
@@ -2664,13 +2670,13 @@ troops = [
     ["itm_centurio_east_graves", "itm_eastern_helm1", "itm_eastern_helm2", "itm_eastern_helm3", "itm_eastern_helm4",
         "itm_arabian_short_sword_58", "itm_arabian_short_sword_52", "itm_spear",
         "itm_sarranid_cavalry_robe", "itm_archers_vest", "itm_sarranid_mail_shirt", "itm_arabian_armor_b",
-        "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4"]+arab_shield_tribal,
+        "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4"]+arab_shield_tribal+nabatean_shields_pointed,
     attrib_level_31, wp(180), knows_level_31, eastern_man_face_middle_1, eastern_man_face_middle_2],
 ["arabian_castle_guard", "Castle Guard", "Castle Guard", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_arabian,
     ["itm_centurio_east_graves", "itm_eastern_helm1", "itm_eastern_helm2", "itm_eastern_helm3", "itm_eastern_helm4",
         "itm_arabian_short_sword_58", "itm_arabian_short_sword_52", "itm_spear",
         "itm_sarranid_cavalry_robe", "itm_archers_vest", "itm_sarranid_mail_shirt", "itm_arabian_armor_b",
-        "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4"]+arab_shield_tribal,
+        "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4"]+arab_shield_tribal+nabatean_shields_pointed,
     attrib_level_31, wp(180), knows_level_31, eastern_man_face_middle_1, eastern_man_face_middle_2],
 
 ["berber_prison_guard", "Prison Guard", "Prison Guard", tf_male_north_african|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm, no_scene, reserved, fac_culture_berber,
@@ -4900,7 +4906,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     ["itm_sarranid_mail_shirt", "itm_desert_tunic_9", "itm_sarranid_helmet1", "itm_southern_semitic_sword_91_noble", "itm_southern_semitic_lance_200", "itm_arabian_oval_shield_2", "itm_eastern_shoe_r", "itm_arabian_horse_a", "itm_ring_1"],
     knight_attrib_4, wp(270), knight_skills_4|knows_trainer_5, 0x000000003f00f4c1555d7269228ec6db00000000001d38a10000000000000000],
 ["kingdom_33_lord", "Maliku", "Maliku", tf_hero, no_scene, reserved, fac_kingdom_33,
-    ["itm_arabian_lamellar_armor_2", "itm_desert_tunic_12", "itm_sarranid_helmet1", "itm_nabatean_sword_90", "itm_war_spear", "itm_nabatean_shield_medusa", "itm_centurio_east_graves", "itm_camel", "itm_arabian_horse_c", "itm_ring_1"],
+    ["itm_arabian_lamellar_armor_2", "itm_desert_tunic_12", "itm_sarranid_helmet1", "itm_nabatean_sword_90", "itm_war_spear", "itm_nabatean_shield_flower", "itm_centurio_east_graves", "itm_camel", "itm_arabian_horse_c", "itm_ring_1"],
     knight_attrib_4, wp(270), knight_skills_4|knows_trainer_5, 0x0000000b7e00654837ea7a135c75bb09000000000019b5a30000000000000000],
 ["kingdom_34_lord", "Karib'il Watar Yuhan'im", "Karib'il Watar Yuhan'im", tf_hero, no_scene, reserved, fac_kingdom_34,
     ["itm_arabian_lamellar_armor_3", "itm_desert_tunic_10", "itm_pilos_brass_with_turban_red", "itm_southern_semitic_sword_91_noble", "itm_southern_semitic_lance_200", "itm_southern_semitic_shield_bull", "itm_eastern_shoe_r", "itm_arabian_horse_a", "itm_ring_1"],
@@ -5293,10 +5299,10 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     knight_attrib_3, wp(200), knight_skills_3, 0x00000002c00144c13b1269a913cda11b000000000012a72a0000000000000000],
 #Nabatu lords
 ["knight_33_1", "Nabataean Lord", "Rabbel", tf_hero, no_scene, reserved, fac_kingdom_33,
-    ["itm_arabian_lamellar_armor_3", "itm_desert_tunic_7", "itm_sarranid_helmet1", "itm_nabatean_sword_93", "itm_war_spear", "itm_nabatean_shield_rosette", "itm_centurio_east_graves", "itm_camel", "itm_arabian_horse_c"],
+    ["itm_arabian_lamellar_armor_3", "itm_desert_tunic_7", "itm_sarranid_helmet1", "itm_nabatean_sword_93", "itm_war_spear", "itm_nabatean_shield_branches", "itm_centurio_east_graves", "itm_camel", "itm_arabian_horse_c"],
     knight_attrib_4, wp(230), knight_skills_4|knows_trainer_3, 0x00000000640021cf3eb349cb65cda16c00000000000ebb1c0000000000000000],
 ["knight_33_2", "Nabataean Lord", "Abd-Obodat", tf_hero, no_scene, reserved, fac_kingdom_33,
-    ["itm_arabian_lamellar_armor_3", "itm_desert_tunic_9", "itm_sarranid_helmet1", "itm_nabatean_sword_90", "itm_war_spear", "itm_nabatean_shield_medusa", "itm_centurio_east_graves", "itm_camel", "itm_arabian_horse_c"],
+    ["itm_arabian_lamellar_armor_3", "itm_desert_tunic_9", "itm_sarranid_helmet1", "itm_nabatean_sword_90", "itm_war_spear", "itm_nabatean_shield_flower", "itm_centurio_east_graves", "itm_camel", "itm_arabian_horse_c"],
     knight_attrib_3, wp(200), knight_skills_3, 0x00000006bf0060c252b34597ada7782100000000000915510000000000000000],
 #Himyar lords
 ["knight_34_1", "Himyarite Lord", "Kulayb Yuha'min", tf_hero, no_scene, reserved, fac_kingdom_34,

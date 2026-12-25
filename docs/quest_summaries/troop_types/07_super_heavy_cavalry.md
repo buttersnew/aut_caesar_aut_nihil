@@ -102,7 +102,7 @@ Horses: `cataphract_horse_steppe`
 ### Palmyraius Cataphractus (`palmyra_cataphract`)
 Level: 29
 Melee: `palmyran_gladius_rich`, `old_spear`, `syrian_lance`
-Shields: `old_round_shield`, `syrian_shield_rosette`, `syrian_shield_studs`
+Shields: `old_round_shield`, `syrian_shield_ornament`, `syrian_shield_studs`
 Headgear: `mak_helm`, `pilos_chad`
 Armor: `graves_simple`, `palmyran_lamellar_armor_heavy`, `musculata_statue_heavy`
 Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`

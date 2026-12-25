@@ -534,7 +534,7 @@ Armor: `gauntles`, `nubian_padded_armour`, `nubian_kilt`
 Level: 29
 Melee: `palmyran_gladius`, `old_spear`, `syrian_spear_2`
 Ranged: `throwing_spears_roman`
-Shields: `arabian_oval_shield`, `syrian_shield_rosette`, `syrian_shield_studs`
+Shields: `arabian_oval_shield`, `syrian_shield_ornament`, `syrian_shield_studs`, `syrian_pointed_shield_ornament`
 Headgear: `armenian_helm_heavy`, `mak_helm`, `pilos_chad`, `tuareg_new_1_green`, `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_green`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`
 Armor: `graves_simple`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `palmyran_lamellar_armor`
 

@@ -141,7 +141,7 @@ Horses: `cataphract_horse_steppe`
 ### Rakkaba D-Dayyaqa (vet) (`syrian_horseman_vet`)
 Level: 29
 Melee: `syrian_lance`, `syrian_spear_2`
-Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`, `syrian_shield_rosette`
+Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`, `syrian_shield_ornament`
 Headgear: `pilos_simple`, `eastern_helm`
 Armor: `syrian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`, `musculata_statue`
 Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`
