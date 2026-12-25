@@ -1,4 +1,4 @@
-6310
+6311
 qstr_Recieved_damage_from Recieved_damage_from_fire!
 qstr_{s1}_has_thrown_his_ {s1}_has_thrown_his_spear_{reg19}_units_far.
 qstr_You_rescued_Mathildi You_rescued_Mathildiz!
@@ -6309,3 +6309,4 @@ qstr_Avaritia_and_Superbus_w Avaritia_and_Superbus_were_blackmailed_by_a_gang,_w
 qstr_Your_minister_wants_ Your_minister_wants_to_discuss_a_problem_with_Avaritia_and_Superbus_with_you.
 qstr_{!}Wind_strength:_{r {!}Wind_strength:_{reg1}_(0_=_calm,_4_=_storm)
 qstr_{!}Wind_strength:_{re {!}Wind_strength:_{reg1}_(0_=_calm,_4_=_storm),_direction:_{reg2}_degrees
+qstr_Hint:_To_find_the_temp Hint:_To_find_the_temple,_travel_through_the_provinces_of_Media_Magna_and_Media_Atropatene_(villages_near_{s10})_and_ask_elders_in_the_villages.

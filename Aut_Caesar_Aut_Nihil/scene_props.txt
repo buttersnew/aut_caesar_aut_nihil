@@ -1,5 +1,5 @@
 scene_propsfile version 1
- 1723
+ 1741
 spr_invalid_object 0 0 question_mark 0 0
 
 
@@ -4323,7 +4323,7 @@ spr_roman_palace_painting_13 0 0 wall_painting_13 0 0
 spr_arabian_pyramid 0 0 arabian_pyramid bo_arabian_pyramid 0
 
 
-spr_triumphal_arch02_statue 0 0 triumphal_arch02_statue 0 0
+spr_triumphal_arch02_statue 0 0 triumphal_arch02_statue bo_triumphal_arch02_statue 0
 
 
 spr_colosseum_full_outside 0 0 colosseum_full_outside bo_colosseum_full_o 0
@@ -4336,15 +4336,15 @@ spr_artemis_statue 0 0 artemis_statue bo_artemis_statue 0
 
 
 spr_wall_painting_heroglyphs 0 0 wall_painting_heroglyphs bo_wall_painting_heroglyphs 1
--44.000000  7 2172 3 1224979098644774912 360287970189639680 2 4 0 30 2 1224979098644774912 16 1120 1 216172782113789516 5 0 1120 1 216172782113789512 3 0 
+-44.000000  7 2172 3 1224979098644774912 360287970189639680 2 4 0 30 2 1224979098644774912 16 1120 1 216172782113789523 5 0 1120 1 216172782113789519 3 0 
 
 
 spr_arminius_tomb 65536 0 runestone bo_runestone 1
--44.000000  2 540 3 360287970189642569 10 0 1121 3 216172782113789515 216172782113789513 216172782113789514 
+-44.000000  2 540 3 360287970189642594 10 0 1121 3 216172782113789522 216172782113789520 216172782113789521 
 
 
 spr_wall_painting_heroglyphs2 0 0 wall_painting_heroglyphs2 bo_wall_painting_heroglyphs 1
--44.000000  7 2172 3 1224979098644774912 360287970189639680 2 4 0 30 2 1224979098644774912 16 1120 1 216172782113789517 5 0 1120 1 216172782113789512 3 0 
+-44.000000  7 2172 3 1224979098644774912 360287970189639680 2 4 0 30 2 1224979098644774912 16 1120 1 216172782113789524 5 0 1120 1 216172782113789519 3 0 
 
 
 spr_roman_palace_bed 0 0 roman_palace_bed bo_bed_e 0
@@ -4903,7 +4903,7 @@ spr_roman_bath_pool_3 0 0 roman_bath_pool_3 bo_bath_pool 0
 
 
 spr_roman_undress 268435456 0 chest_gothic_2 bochest_gothic 1
--44.000000  23 1700 1 1224979098644774912 1712 1 1224979098644774912 2133 2 1224979098644774913 0 6 3 1224979098644774914 0 8 1804 3 1224979098644774915 1224979098644774912 1224979098644774914 32 2 1224979098644774915 -1 1774 2 1224979098644774912 1224979098644774915 2105 2 1224979098644774913 1 3 0 4 0 31 2 1224979098644774913 0 4 0 1 1 936748722493063875 2133 2 1224979098644774916 360287970189642494 5 0 2133 2 1224979098644774916 360287970189639680 3 0 6 3 1224979098644774914 0 8 1541 3 1224979098644774915 1224979098644774916 1224979098644774914 32 2 1224979098644774915 -1 1779 2 1224979098644774912 1224979098644774915 3 0 3 0 
+-44.000000  23 1700 1 1224979098644774912 1712 1 1224979098644774912 2133 2 1224979098644774913 0 6 3 1224979098644774914 0 8 1804 3 1224979098644774915 1224979098644774912 1224979098644774914 32 2 1224979098644774915 -1 1774 2 1224979098644774912 1224979098644774915 2105 2 1224979098644774913 1 3 0 4 0 31 2 1224979098644774913 0 4 0 1 1 936748722493063875 2133 2 1224979098644774916 360287970189642519 5 0 2133 2 1224979098644774916 360287970189639680 3 0 6 3 1224979098644774914 0 8 1541 3 1224979098644774915 1224979098644774916 1224979098644774914 32 2 1224979098644774915 -1 1779 2 1224979098644774912 1224979098644774915 3 0 3 0 
 
 
 spr_box_a_open 0 0 box_a_open bo_box_a 0
@@ -5271,5 +5271,59 @@ spr_arabian_castle_stairs_2_c 11 0 arabian_castle_stairs_2_c bo_arabian_castle_s
 
 
 spr_Sabean_Temple_Main_closed 0 0 Sabean_Temple_Main_closed bo_Sabean_Temple_Main_closed 0
+
+
+spr_bowl_clay_dates 0 0 bowl_clay_dates 0 0
+
+
+spr_bowl_gold_olives 0 0 bowl_gold_olives 0 0
+
+
+spr_plate_gold_fruit 0 0 plate_gold_fruit 0 0
+
+
+spr_plate_gold_chicken 0 0 plate_gold_chicken 0 0
+
+
+spr_plate_gold_fish 0 0 plate_gold_fish 0 0
+
+
+spr_plate_gold_bread_cheese 0 0 plate_gold_bread_cheese 0 0
+
+
+spr_plate_gold_wine 0 0 plate_gold_wine 0 0
+
+
+spr_plate_wood_bread 0 0 plate_wood_bread 0 0
+
+
+spr_plate_wood_cheese_grapes 0 0 plate_wood_cheese_grapes 0 0
+
+
+spr_bowl_gold_dates 0 0 bowl_gold_dates 0 0
+
+
+spr_bowl_clay_grapes 0 0 bowl_clay_grapes 0 0
+
+
+spr_nabatean_palace 0 0 nabatean_palace bo_nabatean_palace 0
+
+
+spr_nabatean_gateway 0 0 nabatean_gateway bo_nabatean_gateway 0
+
+
+spr_nabatean_shrine 0 0 nabatean_shrine bo_nabatean_shrine 0
+
+
+spr_nabatean_column_a 0 0 nabatean_column_a bo_column_standart 0
+
+
+spr_nabatean_column_b 0 0 nabatean_column_b bo_column_standart 0
+
+
+spr_nabatean_tomb_facade_a 0 0 nabatean_tomb_facade_a bo_nabatean_tomb_facade_a 0
+
+
+spr_nabatean_tomb_facade_b 0 0 nabatean_tomb_facade_b bo_nabatean_tomb_facade_b 0
 
 

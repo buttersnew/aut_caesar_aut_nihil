@@ -50,8 +50,8 @@ pt_taiga_bandits Illyrian_Rebels 562949953421313 0 68 360 684 14 58 0 56 3 20 0 
 pt_desert_bandits Arab_Raiders 8444249301319681 0 69 360 116 14 68 0 117 5 20 0 -1 -1 -1 -1 
 pt_forest_bandits Iberian_Rebels 562949953421313 0 67 360 680 24 72 0 54 2 30 0 60 2 50 0 61 1 30 0 -1 -1 
 pt_judean_rebels_party Judean_Rebels 562949953421313 0 66 95 679 4 80 0 154 0 30 0 678 1 40 0 -1 -1 -1 
-pt_sea_raiders Sea_Raiders 562949953421313 0 2 360 681 15 75 0 2818 5 10 0 -1 -1 -1 -1 
-pt_black_sea_pirates Pirates 562949953421841 0 2 360 682 75 110 0 2818 10 25 0 -1 -1 -1 -1 
+pt_sea_raiders Sea_Raiders 562949953421313 0 2 360 681 15 75 0 2843 5 10 0 -1 -1 -1 -1 
+pt_black_sea_pirates Pirates 562949953421841 0 2 360 682 75 110 0 2843 10 25 0 -1 -1 -1 -1 
 pt_egyptian_rebels Egyptian_Rebels 2251799813685249 0 72 360 113 2 4 0 110 15 40 0 111 25 60 0 112 25 60 0 140 2 4 0 139 2 4 0 
 pt_nasamones Nasamones_Raiders 8444249301319681 0 75 360 102 50 120 0 103 30 70 0 -1 -1 -1 -1 
 pt_baquates Baquates_Raiders 8444249301319681 0 76 360 104 50 120 0 105 30 70 0 -1 -1 -1 -1 
@@ -98,9 +98,9 @@ pt_village_illyrian Villagers 67108865 0 4 7 43 10 15 0 -1 -1 -1 -1 -1
 pt_village_gaul Villagers 67108865 0 4 7 45 10 15 0 -1 -1 -1 -1 -1 
 pt_village_nubian Villagers 67108865 0 4 7 46 10 15 0 -1 -1 -1 -1 -1 
 pt_village_saka Villagers 67108865 0 4 7 47 10 15 0 -1 -1 -1 -1 -1 
-pt_spy_partners Unremarkable_Travellers 2814749767434241 0 3 7 2491 1 1 0 50 5 11 0 -1 -1 -1 -1 
-pt_runaway_serfs Runaway_slaves 2251799814012929 0 3 7 2529 6 7 0 2555 3 3 0 -1 -1 -1 -1 
-pt_spy Ordinary_Townsman 1125899907170305 0 3 7 2490 1 1 0 -1 -1 -1 -1 -1 
+pt_spy_partners Unremarkable_Travellers 2814749767434241 0 3 7 2516 1 1 0 50 5 11 0 -1 -1 -1 -1 
+pt_runaway_serfs Runaway_slaves 2251799814012929 0 3 7 2554 6 7 0 2580 3 3 0 -1 -1 -1 -1 
+pt_spy Ordinary_Townsman 1125899907170305 0 3 7 2515 1 1 0 -1 -1 -1 -1 -1 
 pt_sacrificed_messenger Sacrificed_Messenger 844424930459649 0 3 7 -1 -1 -1 -1 -1 -1 
 pt_forager_party Foraging_Party 1407374887747585 0 1 7 -1 -1 -1 -1 -1 -1 
 pt_scout_party Scouts 281474980904961 0 1 360 -1 -1 -1 -1 -1 -1 
@@ -117,7 +117,7 @@ pt_mercenary_guard Mercenary_Guard 0 0 1 0 49 30 30 0 50 15 15 0 53 15 15 0 -1 -
 pt_mercenary_warband Mercenary_Warband 0 0 1 0 51 30 30 0 52 15 15 0 53 15 15 0 -1 -1 -1 
 pt_mercenary_cav Mercenary_Cavalry 0 0 1 0 54 20 20 0 55 30 30 0 -1 -1 -1 -1 
 pt_mercenary_illyrian Illyrian_Mercenaries 0 0 1 0 57 40 40 0 56 20 20 0 -1 -1 -1 -1 
-pt_gladiatores Gladiatores 0 0 1 0 2723 20 20 0 2724 10 10 0 2727 15 15 0 2725 25 25 0 -1 -1 
+pt_gladiatores Gladiatores 0 0 1 0 2748 20 20 0 2749 10 10 0 2752 15 15 0 2750 25 25 0 -1 -1 
 pt_mercenary_rhodos Mercenaries_from_Rhodos 0 0 1 0 58 60 60 0 -1 -1 -1 -1 -1 
 pt_mercenary_kreta Mercenaries_from_Kreta 0 0 1 0 59 60 60 0 -1 -1 -1 -1 -1 
 pt_mercenary_hispanic Hispanic_Mercenaries 0 0 1 0 60 40 40 0 61 20 20 0 -1 -1 -1 -1 
@@ -143,9 +143,9 @@ pt_mercenary_palmyra Palmyrean_Mercenaries 0 0 1 0 118 40 40 0 119 20 20 0 -1 -1
 pt_mercenary_caucasia North_Caucasian_Raiders 8444249301319681 0 1 0 87 40 40 0 86 20 20 0 -1 -1 -1 -1 
 pt_mercenary_dahae Saka_Raiders 8444249301319681 0 1 0 97 35 35 0 98 25 25 0 -1 -1 -1 -1 
 pt_mercenary_saka_amazon Saka_Amazons 8444249301319681 0 1 0 99 50 50 0 -1 -1 -1 -1 -1 
-pt_custom_infantry_retinue Infantry_retinue_(custom) 1 0 1 15 2744 1 1 0 2746 1 1 0 2738 80 80 0 -1 -1 -1 
-pt_custom_cavalry_retinue Cavalry_retinue_(custom) 1 0 1 15 2752 1 1 0 2754 30 30 0 2748 30 30 0 -1 -1 -1 
-pt_custom_skirmisher_retinue Skirmisher_retinue_(custom) 1 0 1 15 2766 1 1 0 2768 1 1 0 2758 40 40 0 2762 40 40 0 -1 -1 
+pt_custom_infantry_retinue Infantry_retinue_(custom) 1 0 1 15 2769 1 1 0 2771 1 1 0 2763 80 80 0 -1 -1 -1 
+pt_custom_cavalry_retinue Cavalry_retinue_(custom) 1 0 1 15 2777 1 1 0 2779 30 30 0 2773 30 30 0 -1 -1 -1 
+pt_custom_skirmisher_retinue Skirmisher_retinue_(custom) 1 0 1 15 2791 1 1 0 2793 1 1 0 2783 40 40 0 2787 40 40 0 -1 -1 
 pt_culture_1_town_watch Dacian_Townwatch 0 0 1 0 360 25 25 0 363 15 15 0 378 10 10 0 381 25 25 0 -1 -1 
 pt_culture_2_town_watch Celtic_Townwatch 0 0 1 0 318 25 25 0 321 15 15 0 327 10 10 0 330 25 25 0 -1 -1 
 pt_culture_2_1_town_watch Caledonian_Townwatch 0 0 1 0 339 15 15 0 342 25 25 0 348 10 10 0 351 25 25 0 -1 -1 
@@ -226,22 +226,22 @@ pt_kingdom_15_reinforcements_b Blemmyan_Raiders 0 0 1 0 288 25 25 0 291 15 15 0 
 pt_kingdom_15_reinforcements_c Blemmyan_Chief's_Retinue 0 0 1 0 285 30 30 0 292 15 15 0 289 15 15 0 -1 -1 -1 
 pt_steppe_bandit_lair Alan_Camp 5629499536311322 0 70 360 683 30 90 0 -1 -1 -1 -1 -1 
 pt_taiga_bandit_lair Illyrian_Lair 5629499536311322 0 68 360 684 30 90 0 -1 -1 -1 -1 -1 
-pt_desert_bandit_lair Arabic_Camp 5629499536311322 0 69 360 116 30 90 0 -1 -1 -1 -1 -1 
+pt_desert_bandit_lair Thauba 5629499536311322 0 69 360 116 30 90 0 -1 -1 -1 -1 -1 
 pt_egyptian_bandit_lair Old_Egyptian_Fortress 5629499536311322 0 72 360 113 2 2 0 112 15 30 0 110 15 30 0 111 15 30 0 -1 -1 
-pt_gerrhaean_lair Arab_Village 5629499536311334 0 77 360 90 15 40 0 89 15 40 0 -1 -1 -1 -1 
-pt_blemmyan_lair Blemmyan_Village 5629499536311334 0 78 360 287 20 50 0 290 10 40 0 284 5 20 0 -1 -1 -1 
-pt_ma_in_lair Arab_Village 5629499536311334 0 84 360 93 20 50 0 94 10 30 0 -1 -1 -1 -1 
-pt_nasamones_bandit_lair Awjilah 5629499536311334 0 75 360 102 30 90 0 -1 -1 -1 -1 -1 
-pt_baquates_bandit_lair Volubilis 5629499536311334 0 76 360 104 30 90 0 -1 -1 -1 -1 -1 
+pt_gerrhaean_lair Bilbana 5629499536311334 0 77 360 90 15 40 0 89 15 40 0 -1 -1 -1 -1 
+pt_blemmyan_lair Berenike_Panchrysos 5629499536311334 0 78 360 287 20 50 0 290 10 40 0 284 5 20 0 -1 -1 -1 
+pt_ma_in_lair Yathill 5629499536311334 0 84 360 93 20 50 0 94 10 30 0 -1 -1 -1 -1 
+pt_nasamones_bandit_lair Magri 5629499536311334 0 75 360 102 30 90 0 -1 -1 -1 -1 -1 
+pt_baquates_bandit_lair Gilda 5629499536311334 0 76 360 104 30 90 0 -1 -1 -1 -1 -1 
 pt_autololes_bandit_lair Campus_Autololes 5629499536311329 0 74 360 104 50 90 0 -1 -1 -1 -1 -1 
 pt_forest_bandit_lair Hispanic_Hideout 5629499536311322 0 67 360 680 30 90 0 -1 -1 -1 -1 -1 
 pt_mountain_bandit_lair Judean_Hideout 5629499536311322 0 66 360 679 30 90 0 -1 -1 -1 -1 -1 
 pt_sea_raider_lair Sea_Raider_Landing 5629499536311322 0 2 360 681 30 90 0 -1 -1 -1 -1 -1 
 pt_black_sea_pirates_lair Pirate_hideout 5629499536311318 0 2 360 682 30 90 0 -1 -1 -1 -1 -1 
-pt_saka_camp Saka_Camp 5629499536311316 0 83 360 97 30 90 0 -1 -1 -1 -1 -1 
+pt_saka_camp Dara 5629499536311316 0 83 360 97 30 90 0 -1 -1 -1 -1 -1 
 pt_looter_lair Kidnappers'_Hideout 5629499536311322 0 3 360 628 15 30 0 -1 -1 -1 -1 -1 
 pt_bandit_lair_templates_end {!}bandit_lair_templates_end 562949953422337 0 2 360 681 15 30 0 -1 -1 -1 -1 -1 
-pt_leaded_looters Band_of_robbers 2251799813947393 0 3 31 2522 1 1 0 628 3 3 0 -1 -1 -1 -1 
+pt_leaded_looters Band_of_robbers 2251799813947393 0 3 31 2547 1 1 0 628 3 3 0 -1 -1 -1 -1 
 pt_dplmc_gift_caravan Your_Caravan 7036874421960705 0 1 11 741 1 1 0 50 5 25 0 742 3 10 0 -1 -1 -1 
 pt_refugees Refugees 67239937 0 4 7 -1 -1 -1 -1 -1 -1 
 pt_legio_xxii_primigenia_staff Cohors_Prima_Legio_I_Adjuterix 1 0 34 154 523 160 160 0 535 1 1 0 547 1 1 0 564 1 1 0 563 1 1 0 561 1 1 0 
@@ -256,7 +256,7 @@ pt_legio_v_macedonia_staff Cohors_Prima_Legio_V_Macedonica 1 0 34 154 531 160 16
 pt_legio_vi_ferrata_staff Cohors_Prima_Legio_VI_Ferrata 1 0 34 154 532 160 160 0 544 1 1 0 556 1 1 0 564 1 1 0 563 1 1 0 561 1 1 0 
 pt_legio_x_fretensis_staff Cohors_Prima_Legio_X_Fretensis 1 0 34 154 533 160 160 0 545 1 1 0 557 1 1 0 564 1 1 0 563 1 1 0 561 1 1 0 
 pt_praetoriani_staff Cohors_Prima_Praetoriani 1 0 34 154 534 160 160 0 546 1 1 0 558 1 1 0 564 1 1 0 563 1 1 0 561 1 1 0 
-pt_player_legion_staff Staff 1 0 26 15 2770 160 160 0 2778 1 1 0 2782 1 1 0 2784 1 1 0 2786 1 1 0 2780 1 1 0 
+pt_player_legion_staff Staff 1 0 26 15 2795 160 160 0 2803 1 1 0 2807 1 1 0 2809 1 1 0 2811 1 1 0 2805 1 1 0 
 pt_legio_xxii_primigenia_cohors Cohors_Legio_I_Adjuterix 1 0 34 154 523 80 80 0 559 1 1 0 562 1 1 0 561 1 1 0 -1 -1 
 pt_legio_iii_augusta_cohors Cohors_Legio_III_Augusta 1 0 34 154 524 80 80 0 559 1 1 0 562 1 1 0 561 1 1 0 -1 -1 
 pt_legio_v_alaudae_cohors Cohors_Legio_V_Alaudae 1 0 34 154 525 80 80 0 559 1 1 0 562 1 1 0 561 1 1 0 -1 -1 
@@ -269,7 +269,7 @@ pt_legio_v_macedonia_cohors Cohors_Legio_V_Macedonica 1 0 34 154 531 80 80 0 559
 pt_legio_vi_ferrata_cohors Cohors_Legio_VI_Ferrata 1 0 34 154 532 80 80 0 559 1 1 0 562 1 1 0 561 1 1 0 -1 -1 
 pt_legio_x_fretensis_cohors Cohors_Legio_X_Fretensis 1 0 34 154 533 80 80 0 559 1 1 0 562 1 1 0 561 1 1 0 -1 -1 
 pt_praetoriani_cohors Cohors_Praetoriani 1 0 34 154 534 80 80 0 560 1 1 0 562 1 1 0 561 1 1 0 -1 -1 
-pt_player_cohort cohort 1 0 26 15 2770 80 80 0 2776 1 1 0 2780 1 1 0 2788 1 1 0 -1 -1 
+pt_player_cohort cohort 1 0 26 15 2795 80 80 0 2801 1 1 0 2805 1 1 0 2813 1 1 0 -1 -1 
 pt_cohors_aux Cohors_Auxiliarum 1 0 34 154 569 1 1 0 562 1 1 0 570 1 1 0 599 80 80 0 -1 -1 
 pt_cohors_alp Cohors_Alporum 1 0 34 154 562 1 1 0 569 1 1 0 570 1 1 0 575 80 80 0 -1 -1 
 pt_cohors_afr Cohors_Maurorum 1 0 34 154 562 1 1 0 569 1 1 0 570 1 1 0 577 80 80 0 -1 -1 
@@ -287,11 +287,11 @@ pt_ala_syr Ala_Ituraeorum 1 0 34 154 567 5 5 0 594 80 80 0 566 1 1 0 -1 -1 -1
 pt_ala_aux Ala_Auxiliarum 1 0 34 154 567 5 5 0 571 60 60 0 572 60 60 0 566 1 1 0 -1 -1 
 pt_ala_preat Ala_Praetoriani 1 0 34 154 568 5 5 0 573 80 80 0 566 1 1 0 -1 -1 -1 
 pt_ala_preat_2 Ala_Germani_Corporis_Custodes 1 0 34 154 568 5 5 0 574 80 80 0 566 1 1 0 -1 -1 -1 
-pt_player_aux_inf infantry 1 0 26 15 2790 1 1 0 2798 1 1 0 2796 1 1 0 2804 40 40 0 2806 40 40 0 -1 
-pt_player_aux_cav cavalry 1 0 26 15 2794 1 1 0 2792 5 5 0 2802 40 40 0 2800 40 40 0 -1 -1 
+pt_player_aux_inf infantry 1 0 26 15 2815 1 1 0 2823 1 1 0 2821 1 1 0 2829 40 40 0 2831 40 40 0 -1 
+pt_player_aux_cav cavalry 1 0 26 15 2819 1 1 0 2817 5 5 0 2827 40 40 0 2825 40 40 0 -1 -1 
 pt_praetoriani_archer_cohors Cohors_Sagittarii_Praetoriani 1 0 34 154 597 80 80 0 560 1 1 0 562 1 1 0 561 1 1 0 -1 -1 
 pt_engineer_cohort Manipulus_Ballistarium 1 0 34 154 603 25 25 0 -1 -1 -1 -1 -1 
-pt_engineer_cohort_custom Manipulus_Ballistarium_(custom) 1 0 34 154 2808 25 25 0 -1 -1 -1 -1 -1 
+pt_engineer_cohort_custom Manipulus_Ballistarium_(custom) 1 0 34 154 2833 25 25 0 -1 -1 -1 -1 -1 
 pt_cohors_aux_archer Cohors_Auxiliarum 1 0 34 154 569 1 1 0 562 1 1 0 570 1 1 0 596 80 80 0 -1 -1 
 pt_cohors_alp_archer Cohors_Alporum 1 0 34 154 562 1 1 0 569 1 1 0 570 1 1 0 576 80 80 0 -1 -1 
 pt_cohors_afr_archer Cohors_Maurorum 1 0 34 154 562 1 1 0 569 1 1 0 570 1 1 0 578 80 80 0 -1 -1 
@@ -302,7 +302,7 @@ pt_cohors_bata_archer Cohors_Batavorum 1 0 34 154 569 1 1 0 562 1 1 0 570 1 1 0 
 pt_cohors_brit_archer Cohors_Brittonum 1 0 34 154 562 1 1 0 569 1 1 0 570 1 1 0 587 80 80 0 -1 -1 
 pt_cohors_thrac_archer Cohors_Thracum 1 0 34 154 562 1 1 0 569 1 1 0 570 1 1 0 589 80 80 0 -1 -1 
 pt_cohors_jud_archer Cohors_Petreorum 1 0 34 154 562 1 1 0 569 1 1 0 570 1 1 0 595 80 80 0 -1 -1 
-pt_player_aux_archer infantry 1 0 26 15 2790 1 1 0 2798 1 1 0 2796 1 1 0 2810 80 80 0 -1 -1 
+pt_player_aux_archer infantry 1 0 26 15 2815 1 1 0 2823 1 1 0 2821 1 1 0 2835 80 80 0 -1 -1 
 pt_germans Germanic_Revolt 14073748839727105 0 1 255 309 250 350 0 293 350 450 0 296 350 450 0 308 150 250 0 299 200 300 0 305 100 200 0 
 pt_brits Celtic_Revolt 14073748839727105 0 1 255 336 250 350 0 318 350 450 0 321 350 450 0 324 150 250 0 327 200 300 0 330 100 200 0 
 pt_nomads Tribal_Revolt 14073748839727105 0 1 255 436 250 350 0 424 350 450 0 430 350 450 0 433 150 250 0 418 200 300 0 421 100 200 0 
@@ -327,4 +327,4 @@ pt_slave_revolt Albus_party 562949953421313 0 3 31 659 20 25 0 629 10 15 0 688 5
 pt_grove Sacred_Grove 2098207 0 3 154 -1 -1 -1 -1 -1 -1 
 pt_latifundium Latifundium 1066109 0 3 154 -1 -1 -1 -1 -1 -1 
 pt_parthian_exp Expedition_Force 56294995346325505 0 1 255 506 600 800 0 509 600 800 0 494 400 500 0 512 400 500 0 518 300 400 0 500 400 500 0 
-pt_barbarus_fleet Barbarus_Rufus_fleet 2533274790789137 0 3 31 681 80 120 0 2818 30 50 0 -1 -1 -1 -1 
+pt_barbarus_fleet Barbarus_Rufus_fleet 2533274790789137 0 3 31 681 80 120 0 2843 30 50 0 -1 -1 -1 -1 

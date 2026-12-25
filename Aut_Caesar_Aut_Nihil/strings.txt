@@ -1,5 +1,5 @@
 stringsfile version 1
-10155
+10162
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -5118,14 +5118,14 @@ str_province_begin No_province
 str_tarraco Tarraconensis
 str_baetica Baetica
 str_lusitania Lusitania
-str_mauretania Mauretania
+str_mauretania Mauretania_Caesariensis
 str_africa Africa_Proconsularis
 str_cyrenaica Cyrenaica
 str_aegyptus Aegyptus
 str_arabia Arabia_Petraea
 str_judea Iudea
 str_syria Syria
-str_cilicia Cilica
+str_cilicia Cilicia
 str_cappadaokia Cappadocia
 str_pontus Pontus
 str_asia Asia
@@ -5140,7 +5140,7 @@ str_sicilia Sicilia
 str_magna_greacia Magna_Graecia
 str_italia Italia
 str_cisalpina Gallia_Cisalpina
-str_narabonensis Narabonensis
+str_narabonensis Narbonensis
 str_aquitania Aquitania
 str_lugdunensis Lugdunensis
 str_belgica Belgica
@@ -5149,7 +5149,7 @@ str_germania_sup Germania_Superior
 str_raetia Raetia
 str_noricum Noricum
 str_pannonia Pannonia
-str_britannia Britannia
+str_britannia Britannia_Superior
 str_caledonia Caledonia
 str_germania_magna Magna_Germania
 str_hercynia Hercynia
@@ -5170,12 +5170,19 @@ str_media Media_Magna
 str_nubia Nubia
 str_garamantia Garamantia
 str_chorasmia Chorasmia
-str_osreon Osreon
+str_osreon Osrhoene
 str_adiabene Adiabene
 str_mauritania_tingitana Mauretania_Tingitana
 str_arabia_magna Arabia_Magna
 str_arabia_felix Arabia_Felix
 str_axum_province Axum
+str_britannia_inferior Britannia_Inferior
+str_ingaevonia Ingaevonia
+str_lugia Lugia
+str_numidia Numidia
+str_gallaecia Gallaecia
+str_dacia_porolissensis Dacia_Porolissensis
+str_hadramautum Hadramautum
 str_simple_names_begin No_region
 str_hispania_simple HS
 str_gallia_simple GL
