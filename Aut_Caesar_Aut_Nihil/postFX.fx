@@ -80,6 +80,13 @@ static const float3 LUMINANCE_WEIGHTS = float3(0.299h, 0.587h, 0.114h);
 static const float min_exposure = 0.15f;
 static const float max_exposure = 3.0f;
 
+// Exposure of the final picture. The scene is brightened towards SCENE_MIDDLE, at most by
+// SCENE_MAX_EXPOSURE. In game the measured average is close to 0, so this maximum is what counts
+// (tested 23.12.2026). With 3.0, sunlit skin and cloth ended up at one flat brightness; with 1.35 the
+// picture was too dark.
+static const float SCENE_MIDDLE = 0.75f;
+static const float SCENE_MAX_EXPOSURE = 2.1f;
+
 #pragma warning(disable: 3571) // pow(f,e) warning
 
 // --- Sampler Definitions ---
@@ -144,15 +151,19 @@ float g_DOF_Range = 5.19876;
 #define HDRRangeInv 		(1.0f / HDRRange)
 
 // --- Helper Functions ---
+static const float HIGHLIGHT_FADE = 0.75f; // 0 = highlights keep their colour, 1 = they fade to white
+
 half vignette(half2 pos, half inner, half outer)
 {
   half r = dot(pos,pos);
   return 1.0h - smoothstep(inner, outer, r);
 }
 
-// Soft highlight shoulder. Values below the knee are untouched; above it the brightest
-// channel approaches 1.0 asymptotically instead of clipping. All channels are scaled by the
-// same factor, so the hue is kept (a bright blue sky stays blue instead of bleaching to white).
+// Soft highlight shoulder. Values below the knee are untouched; above it they approach 1.0
+// asymptotically instead of clipping. Two versions are mixed: scaling all channels by the same
+// factor keeps the hue (a bright blue sky stays blue), but alone it turns bright skin into flat
+// orange plastic. Rolling off every channel for itself lets bright colours fade towards white, as
+// light does on real skin, cloth and metal.
 // Branch-free because ps_2_b has no dynamic branching; the max() guards keep a knee of 1.0
 // (room 0) and black pixels (m 0) away from a division by zero.
 half3 highlight_shoulder(half3 c, half knee)
@@ -160,7 +171,10 @@ half3 highlight_shoulder(half3 c, half knee)
 	half m = max(max(c.r, c.g), max(c.b, 1e-4h));
 	half room = max(1.0h - knee, 1e-3h);
 	half over = max(m - knee, 0.0h);
-	return c * ((min(m, knee) + room * over / (over + room)) / m);
+	half3 same_hue = c * ((min(m, knee) + room * over / (over + room)) / m);
+	half3 over3 = max(c - knee, 0.0h);
+	half3 per_channel = min(c, knee) + room * over3 / (over3 + room);
+	return lerp(same_hue, per_channel, HIGHLIGHT_FADE);
 }
 
 // Midtone lift: a gamma curve that keeps 0.0 and 1.0 fixed. Gives back the overall brightness
@@ -173,9 +187,8 @@ half3 midtone_lift(half3 c, half lift)
 half3 tonemapping(const half3 scene_color, const half2 luminanceAvgMax, const int tonemapOp)
 {
 	half lum_avg = luminanceAvgMax.x * LuminanceAverageScaler;
-	static const half MiddleValue = 0.85h;
-	half exposure = MiddleValue / (Epsilon + lum_avg);
-	exposure = clamp(exposure * HDRExposureScaler, min_exposure, max_exposure);
+	half exposure = SCENE_MIDDLE / (Epsilon + lum_avg);
+	exposure = clamp(exposure * HDRExposureScaler, min_exposure, SCENE_MAX_EXPOSURE);
 
 	half3 scene_color_exposed = scene_color * exposure;
 	half3 final_color;
@@ -517,7 +530,7 @@ half4 FinalScenePassPS(uniform const bool use_dof, uniform const int use_hdr, un
 		color = scene;
 
 		// 4. COLOR CORRECTION for "Antique/Roman" Look
-        static const half CONTRAST_POWER = 1.325h;
+        static const half CONTRAST_POWER = 1.12h;
 
 		half3 AlteredColor;
 		half greyscale = dot(color.rgb, LUMINANCE_WEIGHTS);
@@ -533,7 +546,9 @@ half4 FinalScenePassPS(uniform const bool use_dof, uniform const int use_hdr, un
 		AlteredColor.r = color.r * (1.0h + LowTones * 0.09h);
 
 		color.rgb = lerp(color.rgb, AlteredColor.rgb, WarmthLerp);
-		color.rgb = pow(color.rgb, CONTRAST_POWER); // Add a gentle contrast curve.
+		// Gentle contrast curve on the brightness only. Applied to each channel for itself it also
+		// raises the saturation a lot (red cloth lost its green and blue completely).
+		color.rgb *= pow(max(dot(color.rgb, LUMINANCE_WEIGHTS), 1e-4h), CONTRAST_POWER - 1.0h);
 
 		// Add bloom back in.
 		color.rgb += blur.rgb * BlurAmount;
@@ -560,7 +575,7 @@ half4 FinalScenePassPS(uniform const bool use_dof, uniform const int use_hdr, un
         static const half SATURATION_MULTIPLIER = 1.15h;
         static const half DESATURATION_LERP = 0.90h;
 		half3 hsv = RGBtoHSV(color.rgb);
-		hsv.y *= SATURATION_MULTIPLIER;
+		hsv.y = saturate(hsv.y * SATURATION_MULTIPLIER);
 		color.rgb = HSVtoRGB(hsv);
 		half greyscale = dot(color.rgb, LUMINANCE_WEIGHTS);
 		color.rgb = lerp(greyscale, color.rgb, DESATURATION_LERP);
