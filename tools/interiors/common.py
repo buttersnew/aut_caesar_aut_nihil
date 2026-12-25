@@ -43,17 +43,23 @@ def load_order():
     return out
 
 
+def _uv(verts):
+    """Texture coordinates: the last pair of a vertex; many plants have zeros there and use the pair before."""
+    a = np.array([struct.unpack_from("<4f", x[1], len(x[1]) - 16) for x in verts], np.float32)
+    return a[:, 2:] if a[:, 2:].any() else a[:, :2]
+
+
 def cache():
     """(meshes, materials) of all loaded BRF files; read again when one of them changed (about 15 s)."""
     p = os.path.join(TMP, "meshes.pkl")
-    key = [(f, os.path.getmtime(f), os.path.getsize(f)) for f in load_order()]
+    key = ["uv 2"] + [(f, os.path.getmtime(f), os.path.getsize(f)) for f in load_order()]
     if os.path.exists(p):
         with open(p, "rb") as fh:
             old, meshes, mats = pickle.load(fh)
         if old == key:
             return meshes, mats
     meshes, mats = {}, {}
-    for f, _, _ in key:
+    for f, _, _ in key[1:]:
         try:
             for m in brfany.read_meshes(f):
                 if m["name"] in meshes or ".lod" in m["name"] or not m["verts"]:
@@ -64,7 +70,7 @@ def cache():
                     pos=np.array(m["pos"], np.float32)[[x[0] for x in v]],
                     nor=np.array([struct.unpack_from("<3f", x[1], 4) for x in v], np.float32),
                     col=np.array([struct.unpack_from("<I", x[1], 0)[0] for x in v], np.uint32),
-                    uv=np.array([struct.unpack_from("<2f", x[1], len(x[1]) - 8) for x in v], np.float32),
+                    uv=_uv(v),
                     tri=np.array(m["tris"], np.int32).reshape(-1, 3))
             for t, d in brf_tool.read_brf(f):
                 if t == "material":

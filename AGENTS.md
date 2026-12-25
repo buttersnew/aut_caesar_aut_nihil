@@ -13,6 +13,7 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 | `tools/aimesh/` | AI mesh builders and `.sco` scene file tools |
 | `tools/armor/` | Builders, texture painters and tests for skinned armour meshes |
 | `tools/interiors/` | Interior scenes from props: finding parts, placing, previews, checks, installing |
+| `tools/exteriors/` | Exterior scenes from terrain, props and plants: scene scripts, AI mesh, checks, prop heights, pictures without the game |
 | `tools/scene_gen/` | Scene generator: scenes from heightmaps, colour maps and real-world data |
 | `tools/culture_maps/` | Culture and language of every settlement and people, the changed names, places, regions and provinces, and the new settlements of the campaign map (`data.py`), and the scripts that draw all these maps (`draw_maps.py`, `draw_regions.py`) |
 | `data_sourcefiles/` | Flora and skybox definitions |
@@ -39,6 +40,7 @@ Load the matching skill before starting the task.
 | `warband-aimesh` | Automatic AI meshes for scenes, replacing props in `.sco` files, scene terrain from the terrain code |
 | `warband-scene-gen` | Generated scenes from heightmaps, colour maps and real-world data; the `--demo` test kinds |
 | `warband-interior-scenes` | Interior scenes (halls, prisons, taverns, houses) put together from props: concept, matching parts, light, entry points, checks |
+| `warband-exterior-scenes` | Exterior scenes (castles, towns, villages) from terrain, props and plants: layout, stairs, cliffs, fields, gardens, AI limiters, ground paint, entry points, checks |
 | `warband-companions` | Creating, changing, or balancing companions |
 | `warband-factions` | New kingdoms, minor factions, bandit factions, and cultures |
 | `ancient-linguist` | Researching historical names, titles, places and troop terms, and documenting their sources in `docs/sources.md` |
