@@ -3058,7 +3058,7 @@ scene_props = [
 ("roman_palace_painting_12", 0, "wall_painting_12", "0", []),
 ("roman_palace_painting_13", 0, "wall_painting_13", "0", []),
 ("arabian_pyramid", 0, "arabian_pyramid", "bo_arabian_pyramid", []),
-("triumphal_arch02_statue", 0, "triumphal_arch02_statue", "0", []),
+("triumphal_arch02_statue", 0, "triumphal_arch02_statue", "bo_triumphal_arch02_statue", []),
 ("colosseum_full_outside", 0, "colosseum_full_outside", "bo_colosseum_full_o", []),
 ("artemis_temple", 0, "artemis_temple", "bo_artemis_temple", []),
 ("artemis_statue", 0, "artemis_statue", "bo_artemis_statue", []),
