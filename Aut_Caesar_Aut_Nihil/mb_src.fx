@@ -4530,6 +4530,38 @@ VS_OUTPUT_STANDART vs_main_standart_sails (uniform const int PcfMode, uniform co
 	return Out;
 }
 
+// --- Metal shine ---
+// Used by the high quality shaders with a normal map and a specular map (armour, helmets, weapons).
+// Only strong specular counts as metal (specular colour * 0.1 * specular map); cloth, leather, wood
+// and stone stay below METAL_START and look as before.
+static const float METAL_START = 0.30f;
+static const float METAL_FULL = 0.70f;
+// The engine sets spec_coef to about 0.1 (measured in game, December 2026), so highlights had a tenth of
+// the strength the materials were made for. Metal uses its own values instead.
+static const float METAL_HIGHLIGHT = 0.50f;	// wide highlight of the sun
+static const float METAL_SPARKLE = 1.6f;	// small, bright highlight on top of the wide one
+static const float METAL_REFLECTION = 1.1f;	// reflection of sky and ground, also visible in the shade
+static const float METAL_DARKEN = 0.35f;	// less diffuse light, so that the shine stands out
+
+// spec: specular colour * 0.1 * specular map, without spec_coef
+half get_metal(half3 spec)
+{
+	return smoothstep(METAL_START, METAL_FULL, dot(spec, 0.333h));
+}
+
+// Bright where the surface mirrors the sky, dark where it mirrors the ground; stronger at the edges.
+// n: normal, v: direction to the camera, up: direction to the sky, all in the same space.
+half3 get_metal_reflection(half3 n, half3 v, half3 up, half3 tex_col, half sun_amount)
+{
+	half nv = dot(n, v);
+	half r_up = 2.0h * nv * dot(n, up) - dot(v, up);
+	// Most skyboxes have no sky light colour, so the brightness of the sky is taken from ambient and sun.
+	half3 sky = vSkyLightColor.rgb + 2.0h * vAmbientColor.rgb + (0.12h + 0.13h * sun_amount) * vSunColor.rgb;
+	half3 env = lerp(vGroundAmbientColor.rgb, sky, smoothstep(-0.25h, 0.65h, r_up));
+	half edge = 1.0h - saturate(nv);
+	return env * (tex_col + edge * edge * 0.35h) * METAL_REFLECTION;
+}
+
 PS_OUTPUT ps_main_standart ( VS_OUTPUT_STANDART In, uniform const int PcfMode,
 									uniform const bool use_bumpmap, uniform const bool use_specularfactor,
 									uniform const bool use_specularmap, uniform const bool ps2x,
@@ -4615,6 +4647,7 @@ PS_OUTPUT ps_main_standart ( VS_OUTPUT_STANDART In, uniform const int PcfMode,
 
 	// 6. SPECULAR HIGHLIGHTS
 	if(use_specularfactor) {
+		const bool use_metal = ps2x && use_bumpmap && use_specularmap;
 		half4 fSpecular = 0;
 		half4 specColor = 0.1h * spec_coef * vSpecularColor;
 
@@ -4632,7 +4665,19 @@ PS_OUTPUT ps_main_standart ( VS_OUTPUT_STANDART In, uniform const int PcfMode,
 		// Sun specular
 		half3 vHalf = normalize( In.ViewDir + (use_bumpmap ? In.SunLightDir : -vSunDir) );
         // Note: pow() is computationally expensive.
-		fSpecular = sun_specColor * pow(saturate(dot(vHalf, normal)), fMaterialPower);
+		half lobe = pow(saturate(dot(vHalf, normal)), fMaterialPower);
+		fSpecular = sun_specColor * lobe;
+		if(use_metal)
+		{
+			half3 metal_spec = 0.1h * vSpecularColor.rgb * dot(tex2D(SpecularTextureSampler, In.Tex0).rgb, 0.33h);
+			half metal = get_metal(metal_spec);
+			metal_spec /= 0.5h + dot(metal_spec, 0.333h);	// keeps very strong materials from turning white
+			half sparkle = lobe * lobe;
+			sparkle *= sparkle;
+			fSpecular.rgb += metal_spec * vSunColor.rgb * (sun_amount * metal * (lobe * METAL_HIGHLIGHT + sparkle * METAL_SPARKLE));
+			Output.RGBColor.rgb *= 1.0h - METAL_DARKEN * metal;
+			Output.RGBColor.rgb += get_metal_reflection(normalize(normal), In.ViewDir, In.SkyLightDir, tex_col.rgb, sun_amount) * In.VertexColor.rgb * metal;
+		}
 
 		if(PcfMode != PCF_DEFAULT)	// This logic seems intended to save instructions on the default shadow path.
 		{
@@ -4766,6 +4811,7 @@ PS_OUTPUT ps_main_standart_fresnel ( VS_OUTPUT_STANDART In, uniform const int Pc
 	Output.RGBColor.rgb *= In.VertexColor.rgb;
 
 	if(use_specularfactor) {
+		const bool use_metal = ps2x && use_bumpmap && use_specularmap;
 		half4 fSpecular = 0;
 		half4 specColor = 0.1h * spec_coef * vSpecularColor;
 		if(use_specularmap) {
@@ -4779,7 +4825,19 @@ PS_OUTPUT ps_main_standart_fresnel ( VS_OUTPUT_STANDART In, uniform const int Pc
 
 		half4 sun_specColor = specColor * vSunColor * sun_amount;
 		half3 vHalf = normalize( In.ViewDir + (use_bumpmap ? In.SunLightDir : -vSunDir) );
-		fSpecular = sun_specColor * pow(saturate(dot(vHalf, normal)), fMaterialPower);
+		half lobe = pow(saturate(dot(vHalf, normal)), fMaterialPower);
+		fSpecular = sun_specColor * lobe;
+		if(use_metal)
+		{
+			half3 metal_spec = 0.1h * vSpecularColor.rgb * dot(tex2D(SpecularTextureSampler, In.Tex0).rgb, 0.33h);
+			half metal = get_metal(metal_spec);
+			metal_spec /= 0.5h + dot(metal_spec, 0.333h);	// keeps very strong materials from turning white
+			half sparkle = lobe * lobe;
+			sparkle *= sparkle;
+			fSpecular.rgb += metal_spec * vSunColor.rgb * (sun_amount * metal * (lobe * METAL_HIGHLIGHT + sparkle * METAL_SPARKLE));
+			Output.RGBColor.rgb *= 1.0h - METAL_DARKEN * metal;
+			Output.RGBColor.rgb += get_metal_reflection(normalize(normal), In.ViewDir, In.SkyLightDir, tex_col.rgb, sun_amount) * In.VertexColor.rgb * metal;
+		}
 
 		if(PcfMode != PCF_DEFAULT)
 		{
