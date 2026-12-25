@@ -4406,7 +4406,14 @@ p_asia_arab_magna = 59
 p_asia_arab_felix = 60
 p_afrc_axum = 61
 
-p_provinces_end = p_afrc_axum + 1
+# parts of the provinces that became too big. Scripts with lists of provinces name them next to the old one
+p_brit_inf = 62 # from p_brit_brita, which is Britannia Superior now
+p_germ_ingae = 63 # from p_germ_magna
+p_germ_lugia = 64 # from p_germ_sueb
+p_afrc_numid = 65 # from p_afrc_afrc
+p_hisp_gallae = 66 # from p_hisp_tarraco
+
+p_provinces_end = p_hisp_gallae + 1
 
 
 #new province system:
