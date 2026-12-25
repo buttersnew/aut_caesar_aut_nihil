@@ -141,6 +141,7 @@ PROVINCES = {
     "afrc_maur": ("berber", "libyan", "punic"),
     "afrc_maur_ting": ("berber", "libyan", None),
     "afrc_nubia": ("meroitic", "meroitic", None),
+    "afrc_numid": ("punic", "punic", "latin"),
     "asia_arab": ("arabian", "old_arabic", "aramaic"),
     "asia_arab_felix": ("south_arabian", "sabaic", None),
     "asia_arab_magna": ("arabian", "north_arabian", None),
@@ -168,6 +169,7 @@ PROVINCES = {
     "balk_thrac": ("thracian", "thracian", "greek"),
     "brit_brita": ("britonic", "british", None),
     "brit_cale": ("caledonian", "caledonian", None),
+    "brit_inf": ("britonic", "british", None),
     "cauc_scyth": ("sarmatian", "sarmatian", None),
     "cent_dac": ("dacian", "dacian", None),
     "cent_panno": ("illyrian", "illyrian", "latin"),
@@ -179,12 +181,15 @@ PROVINCES = {
     "gaul_narab": ("roman", "latin", "gaulish"),
     "germ_herc": ("germanic", "germanic", None),
     "germ_inf": ("germanic", "germanic", "latin"),
+    "germ_ingae": ("germanic", "germanic", None),
+    "germ_lugia": ("germanic", "germanic", None),
     "germ_magna": ("germanic", "germanic", None),
     "germ_noric": ("gallic", "noric", "latin"),
     "germ_reat": ("gallic", "gaulish", "latin"),
     "germ_sueb": ("germanic", "germanic", None),
     "germ_sup": ("germanic", "germanic", None),
     "hisp_baetica": ("roman", "latin", None),
+    "hisp_gallae": ("hispanic", "celtiberian", "latin"),
     "hisp_lusit": ("hispanic", "lusitanian", "latin"),
     "hisp_tarraco": ("hispanic", "celtiberian", "latin"),
     "ins_oc": ("roman", "latin", None),
@@ -457,7 +462,7 @@ CHANGES = {
     "nasamones_town_1": ("Samah", "Augila", (-55.993, -123.971), 1),
     "village_48": ("Tigisis", "Saldae", None, 2),
     "village_105": ("Siga", "Portus Magnus", None, 1),
-    "village_106": ("Portus Magnus", "Cirta", (-197.38, -33.32), 1),
+    "castle_98": ("Portus Magnus", "Cirta", (-197.38, -33.32), 1),  # was village_106, a castle since the provinces were divided
     "village_108": ("Appolonia", "Berenice", None, 1),
     "village_133": ("Hadaura", "Utica", None, 1),
     "village_263": ("Zinkekara", "Zinkekara", (-92.334, -154.972), 1),
@@ -479,7 +484,7 @@ ADDED = {
     "village_292": ("Thaima", 2),
     "village_293": ("Ammonium", 1),
     "village_294": ("Lucus Augusti", 2),
-    "village_295": ("Ptolemais Theron", 2),
+    "village_106": ("Ptolemais Theron", 2),
 }
 
 # New settlements that are only proposed; the game has none of them: (name, x, y, 1 = first choice, 2 = second choice)
@@ -525,15 +530,14 @@ REGIONS = {
     # Egypt
     "village_206": ("Syene", "town_48", "Thebae"),
     "village_207": ("Memphis", "town_48", "Thebae"),
-    # Africa: the town of Cirta became Iol Caesarea, see TOWN_BEFORE
+    # Africa: the town of Cirta became Iol Caesarea, see TOWN_BEFORE; Cirta itself is a castle now
     "village_48": ("Saldae", "town_21", "Iol Caesarea"),
     "village_104": ("Hippo Regius", "town_21", "Iol Caesarea"),
     "village_105": ("Portus Magnus", "town_21", "Iol Caesarea"),
-    "village_106": ("Cirta", "town_21", "Iol Caesarea"),
 }
 
-# A town that changed places with a village: before the change it stood where the village stands now
-TOWN_BEFORE = {"town_21": "village_106"}
+# A town that moved: before the change it stood where the other settlement stands now
+TOWN_BEFORE = {"town_21": "castle_98"}
 
 # Regions that could still be changed. Village id: (its name, better town or castle, name of that one)
 OPEN_REGIONS = {
@@ -559,25 +563,31 @@ NEW_PROVINCES = {
     "castle_81": ("Turres", "afrc_maur"),
     "town_53": ("Larbas", "afrc_maur_ting"),
     "baquates_town_1": ("Tocolisda", "afrc_afrc"),
+    # the big provinces were divided: Britannia Inferior, Ingaevonia, Lugia, Numidia, Gallaecia
+    "castle_5": ("Eboracum", "brit_brita"),
+    "castle_8": ("Flevum", "germ_magna"),
+    "castle_22": ("Nuithonum", "germ_magna"),
+    "castle_36": ("Treva", "germ_magna"),
+    "castle_52": ("Silingum", "germ_sueb"),
+    "town_49": ("Kalissia", "germ_sueb"),
+    "castle_43": ("Ammaedara", "afrc_afrc"),
+    "castle_98": ("Cirta", "afrc_maur"),
+    "town_3": ("Augusta", "hisp_tarraco"),
 }
+
+# Labels of provinces that were called differently before they were divided
+LABELS_BEFORE = {"brit_brita": "Britannia"}
 
 # Provinces that could still be changed. Town, castle or minor town: (its name, better province)
 OPEN_PROVINCES = {
     "castle_19": ("Candanum", "cent_dac"),
 }
 
-# Plan for the big provinces: new province: (step, towns, castles and minor towns that would go to it). Not in the game;
-# docs/regions_and_provinces.md gives the reasons
+# Provinces that could still be divided: new province: (step, towns, castles and minor towns that would go to it). Not in
+# the game; docs/regions_and_provinces.md gives the reasons
 PLANNED_PROVINCES = {
-    "Brigantia": (1, ["town_44", "castle_5"]),
-    "Ordovicia": (1, ["town_1", "castle_14"]),
-    "Dacia Porolissensis": (2, ["town_42", "castle_67"]),
-    "Getia": (2, ["castle_18", "castle_7"]),
-    "Agri Decumates": (3, ["town_45"]),
-    "Ingaevonia": (3, ["castle_8", "castle_22", "castle_36", "danish_town_1"]),
-    "Lugia": (3, ["town_49", "castle_52"]),
-    "Numidia": (4, ["castle_43", "castle_81"]),
-    "Asturia et Callaecia": (4, ["town_3"]),
-    "Sophene": (4, ["town_17", "castle_38"]),
-    "Hadramautum": (4, ["town_59"]),
+    "Dacia Porolissensis": (1, ["town_42", "castle_67"]),
+    "Getia": (1, ["castle_18", "castle_7"]),
+    "Sophene": (2, ["town_17", "castle_38"]),
+    "Hadramautum": (2, ["town_59"]),
 }

@@ -2,7 +2,7 @@
 
 Better names, better places and new settlements for the campaign map, for about AD 50-70. Who lived where is in [cultures_and_languages.md](cultures_and_languages.md).
 
-Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. So are the new settlements of [section 4](#4-new-settlements), except Marakanda. All of it works in new games only. Which villages belong to which town, and which town to which province, was checked and changed after that, see [regions_and_provinces.md](regions_and_provinces.md). Three more changes came from there: Cirta and Iol Caesarea changed places, and so did the names of Scodra and Lissus.
+Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. So are the new settlements of [section 4](#4-new-settlements), except Marakanda. All of it works in new games only. Which villages belong to which town, and which town to which province, was checked and changed after that, see [regions_and_provinces.md](regions_and_provinces.md). Three more changes came from there: Cirta and Iol Caesarea changed places (and Cirta is a castle now), and so did the names of Scodra and Lissus.
 
 - [1. In short](#1-in-short)
 - [2. Better names](#2-better-names)
@@ -109,7 +109,7 @@ The table counts the new settlements too, with Marakanda. Without it the game ha
 | `castle_43` | Utica | **Ammaedara** | 26 → 8 | The camp of the only legion in Africa, from Augustus to Vespasian (Lex: Ammaedara). Now this inland dot has the name of a coastal town |
 | `village_133` | Hadaura | **Utica** | 15 → 7 | A town of Roman citizens on the coast (Pliny 5.24) |
 | `town_21` | Cirta | **Iol Caesarea**, moved from (-190, -46) to (-197.4, -33.3) | 28 → 4 | The residence of King Juba and a colony of Claudius (Pliny 5.20), the main town of Mauretania. First Cirta itself moved, but then its villages lay up to 51 units away, see [regions_and_provinces.md](regions_and_provinces.md#4-cirta-and-iol-caesarea) |
-| `village_106` | Portus Magnus | **Cirta**, moved from (-197.4, -33.3) to (-168, -38) | 24 → 4 | A colony "of the Sitiani" (Pliny 5.22), at its real place |
+| `castle_98` (was `village_106`) | Portus Magnus | **Cirta**, moved from (-197.4, -33.3) to (-168, -38) | 24 → 4 | A colony "of the Sitiani" (Pliny 5.22), at its real place. First a village, now a castle |
 | `village_105` | Siga | **Portus Magnus** | 13 → 3 | A port with Roman citizens (Pliny 5.19) |
 | `village_108` | Appolonia | **Berenice** | 24 → 7 | One of the five cities of Cyrenaica (Pliny 5.31). The Berenike on the Red Sea (`castle_91`) is another town |
 | `nasamones_town_1` | Samah | **Augila**, moved from (-56, -124) to (-36, -109.5) | 35 → 10 | The game says itself that the Nasamones harvest dates at the oasis of Awjila. No ancient place called Samah was found. Pliny (5.26-27) knows the people of the oasis, the Augylae |
@@ -167,7 +167,7 @@ The reasons describe the map before the change.
 | **Heraclea Pontica** | `castle_97` | (30, 33) | castle, took Amastris from Sinope | Pontus, Rome | A town on the Black Sea with the harbour Acone (Pliny 6.4). A port. It was proposed at (31, 30), but that is inland on the game map |
 | **Ammonium** (Siwa) | `village_293` | (10, -97) | Thebae | Aegyptus, Rome | Famous for the oracle of Hammon (Pliny 5.31). First choice |
 | **Lucus Augusti** (Lugo) | `village_294` | (-275.5, 46.5) | Augusta | Tarraconensis, Rome | The seat of a district of north-western Spain (Pliny 3.28) |
-| **Ptolemais Theron** | `village_295` | (150.8, -180.2) | Axum | Axum, Axum | "A little market-town on the shore", without a harbour (Periplus 3; Schneider 2019). The coast there is empty. No port in the game either |
+| **Ptolemais Theron** | `village_106` | (150.8, -180.2) | Axum | Axum, Axum | "A little market-town on the shore", without a harbour (Periplus 3; Schneider 2019). The coast there is empty. No port in the game either |
 
 They use scenes that exist already, from other places of the same culture. The regions are explained in [regions_and_provinces.md](regions_and_provinces.md#3-regions).
 

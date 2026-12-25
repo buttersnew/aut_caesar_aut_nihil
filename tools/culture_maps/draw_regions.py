@@ -39,7 +39,7 @@ MAPS = {
     "regions_east": ("regions", "Regions: the East", (-10, 300, -150, 128), 8, "now"),
     "provinces": ("provinces", "Provinces", FRAME, 4, "now"),
     "provinces_before": ("provinces", "Provinces before the changes", FRAME, 4, "before"),
-    "provinces_plan": ("provinces", "Plan: big provinces divided", FRAME, 4, "plan"),
+    "provinces_plan": ("provinces", "Plan: what could still be divided", FRAME, 4, "plan"),
 }
 
 
@@ -341,6 +341,7 @@ def draw_provinces(world, title, frame, scale, terrain, when):
     old, new, now = world.provinces("before"), world.provinces(), world.provinces(when)
     before, plan, color = when == "before", when == "plan", BEFORE if when == "before" else NOW
     names = {**province_names(), **{name: name for name in data.PLANNED_PROVINCES}}
+    names_before = {**names, **data.LABELS_BEFORE}
     image, areas, land, cells, units, keys = background(world, terrain, frame, scale, now.get, REACH["provinces"])
     mix(image, (255, 255, 255), dm.edges(areas, 7) * 0.9)
     mix(image, (60, 60, 60), dm.edges(areas, 3) * 0.8)
@@ -364,7 +365,7 @@ def draw_provinces(world, title, frame, scale, terrain, when):
         labels.reserve(x, y, 14, 14, 0.7 if s in flagged else 0.15)
     for s, (name, province) in flagged.items():
         note = f"or {names[province]}" if s in data.OPEN_PROVINCES else f"now {names[new[s]]}" if before else \
-            f"was {names[old[s]]}"
+            f"was {names_before[old[s]]}"
         labels.beside(name, *at(s), "bold", 20, color, note)
     on_land = ~np.isin(units, WATER)
     jobs = []
@@ -374,7 +375,7 @@ def draw_provinces(world, title, frame, scale, terrain, when):
             if size >= (1 if i == 0 else 500):
                 jobs.append((size, k, part))
     for size, k, part in sorted(jobs, key=lambda j: -j[0]):
-        text = names[keys[k]]
+        text = (names_before if before else names)[keys[k]]
         f = font("bold", 34 if size > 5000 else 28 if size > 1800 else 23 if size > 600 else 20)
         if labels.size(text, f)[0] > 1.5 * scale * math.sqrt(size) and " " in text:
             half = min((i for i, c in enumerate(text) if c == " "), key=lambda i: abs(i - len(text) / 2))
