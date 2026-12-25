@@ -79180,6 +79180,7 @@ I will need 500 denarii.", "bardo_sing2", []],
 [anyone|plyr, "village_elder_talk", [
     (check_quest_active, "qst_rhodogune"),
     (neg|check_quest_concluded, "qst_rhodogune"),
+    (this_or_next|party_slot_eq, "$current_town", slot_center_province, p_asia_media), ##media_magna
     (party_slot_eq, "$current_town", slot_center_province, p_asia_assy), ##media_atropatane
     (quest_slot_eq, "qst_rhodogune", slot_quest_current_state, 0),
 ], "Do you know of any ruined temple in the Zagros mountains? Legends say Queen Rhodogune is associated with such a temple.",
@@ -105024,14 +105025,14 @@ WOOOH!!!!!", "event_3_pret_talk_7", []],
     "pamphile_pretalk", []],
 
 [anyone, "pamphile_rhodogune_quest_accepted", [],
-    "Magnificent! I knew I could count on you. To find the temple, travel through the province of Media Atropatene and ask in the villages. Be wary in the Zagros mountains; ruins like that are seldom unguarded. May Fortuna guide your path!",
+    "Magnificent! I knew I could count on you. To find the temple, travel through the provinces of Media Magna and Media Atropatene and ask in the villages. Be wary in the Zagros mountains; ruins like that are seldom unguarded. May Fortuna guide your path!",
     "close_window", [
         (str_store_party_name_link, s10, "p_town_39"),
         (str_store_string, s2, "@Find the battle spear of the ancient Parthian Queen Rhodogune. The queen swore an oath not to braid her hair until a rebellion in Media was crushed, and rode into battle with a throwing spear. Pamphile's research points to the spear being held in a ruined temple complex in the Zagros mountains, near the old capital of {s10}."),
         (quest_set_slot, "qst_rhodogune", slot_quest_current_state, 0),
         (call_script, "script_start_quest", "qst_rhodogune", "$g_talk_troop"),
 
-        (add_quest_note_from_sreg, "qst_rhodogune", 4, "@Hint: To find the temple, travel through the province of Media Atropatene (villages near {s10}) and ask elders in the villages.", 0),
+        (add_quest_note_from_sreg, "qst_rhodogune", 4, "@Hint: To find the temple, travel through the provinces of Media Magna and Media Atropatene (villages near {s10}) and ask elders in the villages.", 0),
     ]],
 
 [anyone, "pamphile_talk_quests", [

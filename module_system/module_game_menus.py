@@ -61796,7 +61796,7 @@ It is said, that she lives now together with the goat.",
 ##END: IAZYGES SETTLEMENT EVENTS
 
 ("batava_revolt", 0,
-    "Batava revolt!^^The Germanic tribes living in the province of Germania Inferior have revolted against Roman rule! Roman garrisons in the province have been attacked by the Germanic tribes of the Batava and their allies."
+    "Batava revolt!^^The Germanic tribes living in the province of Germania Inferior have revolted against Roman rule! Roman garrisons in the province, and in Mogontiacum in Germania Superior, have been attacked by the Germanic tribes of the Batava and their allies."
     +" The following speech of their leader Julius Civilis is distributed among the population:"
     +" ^^'Let Syria, Asia Minor, and the East, habituated as it is to despotism, submit to slavery. But freedom is a gift bestowed by nature even on the dumb animals. Courage is the peculiar excellence of man, and the gods help the braver side! Let us fight brothers! Fight for our home, our families and our future!'",
     "none", [

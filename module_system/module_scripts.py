@@ -4292,6 +4292,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_21", slot_center_wine_presses, 0),
     (party_set_slot, "p_town_21", slot_center_pottery_kilns, 24),
     (party_set_slot, "p_town_21", slot_center_salt_pans, 1),
+    (party_set_slot, "p_town_21", slot_center_fishing_fleet, 20),
 
     #Bariyye (salt, pottery, spice) ## antiochia
     (party_set_slot, "p_town_22", slot_center_breweries, 5),
@@ -4622,7 +4623,6 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_village_103", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_228", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_105", slot_center_fishing_fleet, 10),
-    (party_set_slot, "p_village_106", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_133", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_104", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_137", slot_center_fishing_fleet, 10),
@@ -63745,6 +63745,10 @@ scripts = scripts_hardcoded + [
         (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_228"), #tingis
         (lt, ":distance1", 10),
         (assign, reg0, "p_jetty_4c"),
+    (else_try),
+        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_baquates_town_1"), #Tocolisda, not over Carthago like the rest of Mauretania
+        (lt, ":distance1", 10),
+        (assign, reg0, "p_jetty_4c"),
     (else_try), ##africa
         (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_48"),
         (le, ":distance1", 10),
@@ -64884,12 +64888,12 @@ scripts = scripts_hardcoded + [
     (party_add_members, "p_dahae_town_1", "trp_saka_king", 1),
     (party_add_leader, "p_ma_in_town_1", "trp_ma_in_king"),
 
-    (party_set_slot, "p_baquates_town_1", slot_center_province, p_afrc_afrc),
+    (party_set_slot, "p_baquates_town_1", slot_center_province, p_afrc_maur_ting),
     (party_set_slot, "p_nasamones_town_1", slot_center_province, p_afrc_garam),
     (party_set_slot, "p_gerrha_town_1", slot_center_province, p_asia_arab_magna),
     (party_set_slot, "p_blemmyes_town_1", slot_center_province, p_afrc_nubia),
     (party_set_slot, "p_irish_town_1", slot_center_province, p_brit_cale),
-    (party_set_slot, "p_danish_town_1", slot_center_province, p_germ_herc),
+    (party_set_slot, "p_danish_town_1", slot_center_province, p_germ_magna),
     (party_set_slot, "p_slavic_town_1", slot_center_province, p_east_sam),
     (party_set_slot, "p_georgian_town_1", slot_center_province, p_asia_cauc),
     (party_set_slot, "p_dahae_town_1", slot_center_province, p_asia_chor),
@@ -67242,12 +67246,23 @@ scripts = scripts_hardcoded + [
     (try_end),
 
     (try_for_range, ":center", centers_begin, centers_end),
-        (party_slot_eq, ":center", slot_center_province, p_germ_inf),
+        #Germania inferior, and Mogontiacum with its villages in Germania superior
+        (assign, ":joins_revolt", 0),
+        (try_begin),
+            (this_or_next|eq, ":center", "p_castle_24"),
+            (party_slot_eq, ":center", slot_center_province, p_germ_inf),
+            (assign, ":joins_revolt", 1),
+        (else_try),
+            (is_between, ":center", villages_begin, villages_end),
+            (party_slot_eq, ":center", slot_village_bound_center, "p_castle_24"),
+            (assign, ":joins_revolt", 1),
+        (try_end),
+        (eq, ":joins_revolt", 1),
 
         # (store_faction_of_party, ":roman_faction", ":center"),
 
         (party_clear, ":center"),
-        (party_set_slot, "p_castle_67", slot_center_culture, "fac_culture_germanic"),
+        (party_set_slot, ":center", slot_center_culture, "fac_culture_germanic"),
         (try_begin),
             (party_slot_eq, ":center", slot_party_type, spt_village),
             (call_script, "script_update_volunteer_troops_in_village", ":center"),
@@ -74246,9 +74261,9 @@ scripts = scripts_hardcoded + [
 
     # mauritania and mauritania tingitana
     (troop_set_slot, "trp_province_array", p_afrc_maur_ting, "trp_statthalter_11_3"),
-    (party_set_slot, "p_town_53", slot_center_province, p_afrc_maur_ting),
+    (party_set_slot, "p_town_53", slot_center_province, p_afrc_maur),
     (party_set_slot, "p_castle_64", slot_center_province, p_afrc_maur_ting),
-    (party_set_slot, "p_castle_81", slot_center_province, p_afrc_maur),
+    (party_set_slot, "p_castle_81", slot_center_province, p_afrc_afrc),
 
     # garamantia
     (party_set_slot, "p_castle_82", slot_center_province, p_afrc_garam),
@@ -74318,16 +74333,16 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_31", slot_center_auxilia, "pt_cohors_hisp"),
     (party_set_slot, "p_town_31", slot_center_province, p_hisp_lusit),
 
-    #legionsprovinz mauretania: p_town_21
-    (store_add, ":slot", slot_legion_home_begin, 2), #augusta
-    (troop_set_slot, "trp_province_array", ":slot", "p_town_21"),
+    #kaiserliche provinz mauretania: p_town_21, p_town_53 (Gaetuli)
     (troop_set_slot, "trp_province_array", p_afrc_maur, "trp_statthalter_new_1"),
 
     (party_set_slot, "p_town_21", slot_center_auxilia, "pt_cohors_afr"),
     (party_set_slot, "p_town_21", slot_center_has_barracks, "trp_kingdom_7_lord"),
     (party_set_slot, "p_town_21", slot_center_province, p_afrc_maur),
 
-    #senatorische provinz africa: p_town_28, p_castle_43, p_town_29
+    #senatorische provinz africa: p_town_28, p_castle_43, p_town_29, p_castle_81
+    (store_add, ":slot", slot_legion_home_begin, 2), #augusta
+    (troop_set_slot, "trp_province_array", ":slot", "p_castle_43"),
     (troop_set_slot, "trp_province_array", p_afrc_afrc, "trp_senator_3"),
 
     (party_set_slot, "p_town_28", slot_center_province, p_afrc_afrc),
@@ -74336,6 +74351,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_28", slot_center_auxilia, "pt_cohors_afr"),
     (party_set_slot, "p_town_29", slot_center_auxilia, "pt_cohors_afr"),
     (party_set_slot, "p_castle_43", slot_center_auxilia, "pt_cohors_afr"),
+    (party_set_slot, "p_castle_43", slot_center_has_barracks, "trp_kingdom_7_lord"), # legion headquarter
 
     #senatorische provinz cyrenaica: p_castle_41
     (troop_set_slot, "trp_province_array", p_afrc_cyre, "trp_senator_6"),
@@ -74433,10 +74449,10 @@ scripts = scripts_hardcoded + [
     # (party_set_slot, "p_castle_54", slot_center_province, p_asia_arme),
 
     #assyria
-    (party_set_slot, "p_castle_54", slot_center_province, p_asia_assy),
+    (party_set_slot, "p_castle_54", slot_center_province, p_asia_arme),
     (party_set_slot, "p_castle_65", slot_center_province, p_asia_persia), #susa
     (party_set_slot, "p_castle_48", slot_center_province, p_asia_assy),
-    (party_set_slot, "p_town_39", slot_center_province, p_asia_assy),
+    (party_set_slot, "p_town_39", slot_center_province, p_asia_media),
 
     #persia
     (party_set_slot, "p_castle_74", slot_center_province, p_asia_persia),
@@ -74449,12 +74465,12 @@ scripts = scripts_hardcoded + [
 
     #media
     (party_set_slot, "p_town_52", slot_center_province, p_asia_media),
-    (party_set_slot, "p_castle_80", slot_center_province, p_asia_media),
+    (party_set_slot, "p_castle_80", slot_center_province, p_asia_assy),
     (party_set_slot, "p_castle_77", slot_center_province, p_asia_media),
 
     #osreon
     (party_set_slot, "p_castle_40", slot_center_province, p_asia_osreon), #edessa
-    (party_set_slot, "p_town_40", slot_center_province, p_asia_osreon), #duro europos
+    (party_set_slot, "p_town_40", slot_center_province, p_asia_meso), #duro europos
 
     ##Adiabene
     (party_set_slot, "p_castle_30", slot_center_province, p_adiabene),
@@ -74504,7 +74520,7 @@ scripts = scripts_hardcoded + [
 
     (troop_set_slot, "trp_province_array", p_balk_moesia_sup, "trp_aux_commander_15"),
 
-    (party_set_slot, "p_castle_20", slot_center_province, p_cent_panno),
+    (party_set_slot, "p_castle_20", slot_center_province, p_balk_moesia_sup),
 
     (party_set_slot, "p_castle_29", slot_center_province, p_balk_moesia_sup),
 
@@ -74516,7 +74532,7 @@ scripts = scripts_hardcoded + [
 
     (party_set_slot, "p_castle_29", slot_center_has_barracks, "trp_kingdom_7_lord"),
 
-    (party_set_slot, "p_town_9", slot_center_province, p_balk_moesia_sup),
+    (party_set_slot, "p_town_9", slot_center_province, p_cent_dac),
     #dacia
     (party_set_slot, "p_town_11", slot_center_province, p_cent_dac),
     (party_set_slot, "p_town_42", slot_center_province, p_cent_dac),
@@ -74526,7 +74542,7 @@ scripts = scripts_hardcoded + [
     #samatia
     (party_set_slot, "p_castle_66", slot_center_province, p_east_sam),
     (party_set_slot, "p_castle_59", slot_center_province, p_east_sam),
-    (party_set_slot, "p_castle_7", slot_center_province, p_east_sam),
+    (party_set_slot, "p_castle_7", slot_center_province, p_cent_dac),
     (party_set_slot, "p_town_25", slot_center_province, p_east_sam),
     #crimmea
     (party_set_slot, "p_castle_71", slot_center_province, p_east_bos),
@@ -74601,14 +74617,14 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_10", slot_center_province, p_gaul_belg),
     (party_set_slot, "p_castle_10", slot_center_auxilia, "pt_cohors_tung"),
 
-    #legionsprovinz germania inferior: p_castle_16, p_castle_24
+    #legionsprovinz germania inferior: p_castle_16
     (store_add, ":slot", slot_legion_home_begin, 4), #Rapax
     # (troop_set_slot, "trp_province_array", ":slot", "p_castle_16"),# from Colonia Agrippina to Veldidena
     (troop_set_slot, "trp_province_array", ":slot", "p_castle_73"),
     (troop_set_slot, "trp_province_array", p_germ_inf, "trp_aux_commander_7"),
 
     (party_set_slot, "p_castle_16", slot_center_province, p_germ_inf),
-    (party_set_slot, "p_castle_24", slot_center_province, p_germ_inf),
+    (party_set_slot, "p_castle_24", slot_center_province, p_germ_sup),
     (party_set_slot, "p_castle_16", slot_center_auxilia, "pt_cohors_tung"),
     (party_set_slot, "p_castle_49", slot_center_auxilia, "pt_cohors_tung"),
     (party_set_slot, "p_castle_8", slot_center_auxilia, "pt_cohors_tung"),
@@ -74619,7 +74635,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_24", slot_center_has_barracks, "trp_kingdom_7_lord"),
     (party_set_slot, "p_castle_73", slot_center_has_barracks, "trp_kingdom_7_lord"), # legion headquarter
 
-    #legionsprovinz germania superior: p_castle_34
+    #legionsprovinz germania superior: p_castle_34, p_castle_24
     (store_add, ":slot", slot_legion_home_begin, 1), #Primigenia
     (troop_set_slot, "trp_province_array", ":slot", "p_castle_34"),
     (troop_set_slot, "trp_province_array", p_germ_sup, "trp_aux_commander_6"),
@@ -74627,7 +74643,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_34", slot_center_province, p_germ_sup),
     (party_set_slot, "p_castle_34", slot_center_has_barracks, "trp_kingdom_7_lord"),
 
-    (party_set_slot, "p_town_45", slot_center_province, p_germ_sup),
+    (party_set_slot, "p_town_45", slot_center_province, p_germ_magna),
     ##germania magna
     (party_set_slot, "p_castle_36", slot_center_province, p_germ_magna),
     (party_set_slot, "p_castle_8", slot_center_province, p_germ_magna),
@@ -74664,13 +74680,13 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_72", slot_center_province, p_germ_noric),
     (party_set_slot, "p_castle_72", slot_center_auxilia, "pt_cohors_alp"),
 
-    #legionsprovinz noricum: p_castle_4
+    #noricum: p_castle_72, legionsprovinz pannonia: p_castle_4, p_castle_12, p_castle_39
     (store_add, ":slot", slot_legion_home_begin, 3), #Alaudae
     # (troop_set_slot, "trp_province_array", ":slot", "p_castle_4"), # Vindobona to Colonia Agrippina
     (troop_set_slot, "trp_province_array", ":slot", "p_castle_16"),
     (troop_set_slot, "trp_province_array", p_germ_noric, "trp_statthalter_new_2"),
 
-    (party_set_slot, "p_castle_4", slot_center_province, p_germ_noric),
+    (party_set_slot, "p_castle_4", slot_center_province, p_cent_panno),
     (party_set_slot, "p_castle_4", slot_center_auxilia, "pt_cohors_alp"),
     (party_set_slot, "p_castle_4", slot_center_has_barracks, "trp_kingdom_7_lord"),
 
@@ -74695,7 +74711,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_14", slot_center_province, p_brit_brita),
     (party_set_slot, "p_castle_5", slot_center_province, p_brit_brita),
 
-    (party_set_slot, "p_town_44", slot_center_province, p_brit_cale),
+    (party_set_slot, "p_town_44", slot_center_province, p_brit_brita),
     (party_set_slot, "p_town_24", slot_center_province, p_brit_cale),
     (party_set_slot, "p_castle_58", slot_center_province, p_brit_cale),
 
@@ -81097,7 +81113,7 @@ scripts = scripts_hardcoded + [
             (assign, ":companion", "trp_npc40"),
         (try_end),
     (else_try),
-        (eq, ":town", "p_town_21"), #Cirta
+        (eq, ":town", "p_town_21"), #Iol Caesarea
     (else_try),
         (eq, ":town", "p_town_22"), #Antiochia
         (eq, ":location", location_center),

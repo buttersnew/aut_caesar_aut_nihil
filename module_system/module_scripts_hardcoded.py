@@ -356,17 +356,17 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_75", "p_castle_9"),
     (call_script, "script_give_village_to_center", "p_village_78", "p_castle_72"),
 
-    (call_script, "script_give_village_to_center", "p_village_195", "p_castle_12"),
+    (call_script, "script_give_village_to_center", "p_village_195", "p_castle_4"),
 
-    (call_script, "script_give_village_to_center", "p_village_17", "p_castle_39"),
+    (call_script, "script_give_village_to_center", "p_village_17", "p_castle_12"),
 
-    (call_script, "script_give_village_to_center", "p_village_8", "p_castle_35"),
+    (call_script, "script_give_village_to_center", "p_village_8", "p_castle_39"),
 
 
     ##illyricum
-    # (call_script, "script_give_village_to_center", "p_village_248", "p_castle_78"),
+    (call_script, "script_give_village_to_center", "p_village_248", "p_castle_78"),
     (call_script, "script_give_village_to_center", "p_village_74", "p_castle_35"),
-    (call_script, "script_give_village_to_center", "p_village_160", "p_castle_78"),
+    (call_script, "script_give_village_to_center", "p_village_160", "p_castle_35"),
     (call_script, "script_give_village_to_center", "p_village_62", "p_castle_20"),
     #thracia
     (call_script, "script_give_village_to_center", "p_village_86", "p_castle_29"),
@@ -377,13 +377,12 @@ scripts_hardcoded = [
 
     ##greece
     (call_script, "script_give_village_to_center", "p_village_50", "p_town_35"),
-    (call_script, "script_give_village_to_center", "p_village_156", "p_town_35"),
+    (call_script, "script_give_village_to_center", "p_village_156", "p_town_16"),
     (call_script, "script_give_village_to_center", "p_village_155", "p_town_35"),
     (call_script, "script_give_village_to_center", "p_village_33", "p_town_35"),
 
     (call_script, "script_give_village_to_center", "p_village_159", "p_town_36"),
     (call_script, "script_give_village_to_center", "p_village_69", "p_town_36"),
-    (call_script, "script_give_village_to_center", "p_village_248", "p_town_36"),
 
 
     (call_script, "script_give_village_to_center", "p_village_161", "p_town_37"),
@@ -394,7 +393,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_41", "p_town_13"),
     ##anatolia
     (call_script, "script_give_village_to_center", "p_village_65", "p_town_38"),
-    (call_script, "script_give_village_to_center", "p_village_165", "p_town_38"),
+    (call_script, "script_give_village_to_center", "p_village_165", "p_castle_27"),
     (call_script, "script_give_village_to_center", "p_village_45", "p_town_38"),
     (call_script, "script_give_village_to_center", "p_village_52", "p_town_38"),
 
@@ -438,7 +437,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_205", "p_town_20"),
 
     (call_script, "script_give_village_to_center", "p_village_204", "p_town_48"),
-    (call_script, "script_give_village_to_center", "p_village_207", "p_town_48"),
+    (call_script, "script_give_village_to_center", "p_village_207", "p_town_20"),
     (call_script, "script_give_village_to_center", "p_village_206", "p_town_48"),
     (call_script, "script_give_village_to_center", "p_village_242", "p_town_48"),
     ##cyrene
@@ -457,9 +456,9 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_131", "p_castle_43"),
 
     (call_script, "script_give_village_to_center", "p_village_105", "p_town_21"),
-    (call_script, "script_give_village_to_center", "p_village_106", "p_town_21"),
+    (call_script, "script_give_village_to_center", "p_village_106", "p_castle_43"),
     (call_script, "script_give_village_to_center", "p_village_48", "p_town_21"),
-    (call_script, "script_give_village_to_center", "p_village_104", "p_town_21"),
+    (call_script, "script_give_village_to_center", "p_village_104", "p_castle_43"),
     #gaul
     (call_script, "script_give_village_to_center", "p_village_39", "p_town_4"),
     (call_script, "script_give_village_to_center", "p_village_36", "p_town_4"),
@@ -478,19 +477,19 @@ scripts_hardcoded = [
 
     (call_script, "script_give_village_to_center", "p_village_77", "p_town_12"),
     (call_script, "script_give_village_to_center", "p_village_82", "p_town_12"),
-    (call_script, "script_give_village_to_center", "p_village_54", "p_town_12"),
-    (call_script, "script_give_village_to_center", "p_village_70", "p_town_12"),
+    (call_script, "script_give_village_to_center", "p_village_54", "p_town_2"),
+    (call_script, "script_give_village_to_center", "p_village_70", "p_castle_34"),
     (call_script, "script_give_village_to_center", "p_village_47", "p_town_12"),
 
     (call_script, "script_give_village_to_center", "p_village_27", "p_castle_16"),
-    (call_script, "script_give_village_to_center", "p_village_61", "p_castle_24"),
+    (call_script, "script_give_village_to_center", "p_village_61", "p_castle_16"),
     (call_script, "script_give_village_to_center", "p_village_38", "p_castle_10"),
     (call_script, "script_give_village_to_center", "p_village_68", "p_castle_10"),
-    (call_script, "script_give_village_to_center", "p_village_84", "p_castle_34"),
+    (call_script, "script_give_village_to_center", "p_village_84", "p_castle_24"),
 
     ##spain
     (call_script, "script_give_village_to_center", "p_village_24", "p_town_3"),
-    (call_script, "script_give_village_to_center", "p_village_23", "p_town_3"),
+    (call_script, "script_give_village_to_center", "p_village_23", "p_castle_3"),
     (call_script, "script_give_village_to_center", "p_village_145", "p_town_3"),
     (call_script, "script_give_village_to_center", "p_village_144", "p_town_3"),
 
@@ -501,16 +500,16 @@ scripts_hardcoded = [
 
     (call_script, "script_give_village_to_center", "p_village_141", "p_town_30"),
     (call_script, "script_give_village_to_center", "p_village_6", "p_town_30"),
-    (call_script, "script_give_village_to_center", "p_village_140", "p_town_30"),
+    (call_script, "script_give_village_to_center", "p_village_140", "p_town_31"),
     (call_script, "script_give_village_to_center", "p_village_139", "p_town_30"),
 
     (call_script, "script_give_village_to_center", "p_village_146", "p_castle_3"),
     (call_script, "script_give_village_to_center", "p_village_138", "p_castle_2"),
     (call_script, "script_give_village_to_center", "p_village_7", "p_castle_1"),
-    (call_script, "script_give_village_to_center", "p_village_229", "p_castle_1"),
+    (call_script, "script_give_village_to_center", "p_village_229", "p_town_32"),
 
     (call_script, "script_give_village_to_center", "p_village_14", "p_town_32"),
-    (call_script, "script_give_village_to_center", "p_village_147", "p_town_32"),
+    (call_script, "script_give_village_to_center", "p_village_147", "p_castle_1"),
     (call_script, "script_give_village_to_center", "p_village_148", "p_town_32"),
     (call_script, "script_give_village_to_center", "p_village_13", "p_town_32"),
     (call_script, "script_give_village_to_center", "p_village_29", "p_town_32"),
@@ -589,14 +588,14 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_79", "p_town_45"),
 
     (call_script, "script_give_village_to_center", "p_village_113", "p_town_23"),
-    (call_script, "script_give_village_to_center", "p_village_112", "p_town_23"),
+    (call_script, "script_give_village_to_center", "p_village_112", "p_castle_60"),
     (call_script, "script_give_village_to_center", "p_village_225", "p_town_23"),
 
     #east germania
     (call_script, "script_give_village_to_center", "p_village_111", "p_town_49"),
     (call_script, "script_give_village_to_center", "p_village_223", "p_town_49"),
-    (call_script, "script_give_village_to_center", "p_village_224", "p_town_49"),
-    (call_script, "script_give_village_to_center", "p_village_114", "p_castle_60"),
+    (call_script, "script_give_village_to_center", "p_village_224", "p_castle_52"),
+    (call_script, "script_give_village_to_center", "p_village_114", "p_town_23"),
 
     ##Dacia
     (call_script, "script_give_village_to_center", "p_village_67", "p_town_9"),
@@ -610,7 +609,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_89", "p_town_11"),
     (call_script, "script_give_village_to_center", "p_village_178", "p_town_11"),
     (call_script, "script_give_village_to_center", "p_village_21", "p_town_11"),
-    (call_script, "script_give_village_to_center", "p_village_231", "p_town_11"),
+    (call_script, "script_give_village_to_center", "p_village_231", "p_castle_67"),
 
     (call_script, "script_give_village_to_center", "p_village_176", "p_castle_19"),
     (call_script, "script_give_village_to_center", "p_village_179", "p_castle_18"),
@@ -628,7 +627,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_37", "p_castle_21"),
 
     (call_script, "script_give_village_to_center", "p_village_12", "p_town_7"),
-    (call_script, "script_give_village_to_center", "p_village_25", "p_town_7"),
+    (call_script, "script_give_village_to_center", "p_village_25", "p_castle_71"),
     (call_script, "script_give_village_to_center", "p_village_28", "p_town_7"),
 
     (call_script, "script_give_village_to_center", "p_village_122", "p_town_25"),
@@ -678,9 +677,9 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_129", "p_town_27"),
     (call_script, "script_give_village_to_center", "p_village_246", "p_town_27"),
 
-    (call_script, "script_give_village_to_center", "p_village_93", "p_town_39"),
+    (call_script, "script_give_village_to_center", "p_village_93", "p_castle_80"),
     (call_script, "script_give_village_to_center", "p_village_169", "p_town_39"),
-    (call_script, "script_give_village_to_center", "p_village_136", "p_town_39"),
+    (call_script, "script_give_village_to_center", "p_village_136", "p_castle_30"),
 
     (call_script, "script_give_village_to_center", "p_village_216", "p_castle_48"),
     (call_script, "script_give_village_to_center", "p_village_170", "p_castle_30"),
@@ -701,7 +700,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_250", "p_town_51"),
     (call_script, "script_give_village_to_center", "p_village_249", "p_town_51"),
     (call_script, "script_give_village_to_center", "p_village_254", "p_town_51"),
-    (call_script, "script_give_village_to_center", "p_village_253", "p_town_52"),
+    (call_script, "script_give_village_to_center", "p_village_253", "p_town_51"),
     (call_script, "script_give_village_to_center", "p_village_252", "p_town_52"),
     (call_script, "script_give_village_to_center", "p_village_251", "p_town_52"),
 
@@ -743,7 +742,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_289", "p_town_59"),
 
     (call_script, "script_give_village_to_center", "p_village_255", "p_castle_79"),
-    (call_script, "script_give_village_to_center", "p_village_256", "p_castle_80"),
+    (call_script, "script_give_village_to_center", "p_village_256", "p_town_39"),
 
     ##Holy Sides
     (call_script, "script_init_barbarian_holy_sides"),
@@ -3179,7 +3178,6 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_78", slot_town_center, "scn_roman_village_mountain"),
 
     #african coastal villages
-    (party_set_slot, "p_village_106", slot_town_center, "scn_village_africa_coastal"),
     (party_set_slot, "p_village_104", slot_town_center, "scn_village_africa_coastal"),
     (party_set_slot, "p_village_103", slot_town_center, "scn_village_africa_coastal"),
     (party_set_slot, "p_village_137", slot_town_center, "scn_village_africa_coastal"),
@@ -3193,6 +3191,7 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_48", slot_town_center, "scn_roman_village_african"),
     (party_set_slot, "p_village_133", slot_town_center, "scn_roman_village_african"),
     (party_set_slot, "p_village_131", slot_town_center, "scn_roman_village_african"),
+    (party_set_slot, "p_village_106", slot_town_center, "scn_roman_village_african"),
     (party_set_slot, "p_village_132", slot_town_center, "scn_roman_village_african"),
     (party_set_slot, "p_village_91", slot_town_center, "scn_roman_village_african"),
 

@@ -223,7 +223,7 @@ which the enemy has laid. Additionally, on the battlefield you will encounter bu
 
 ("aor", "AOR Recruitment", "All Auxiliary cohorts are listed here:^^\
 Cohors Alporum: recruitable in barracks in: Augusta Vindelicorum, Vindobona, Mediolanum, Genua^\
-Cohors Maurorum: recruitable in barracks in: Cirta, Carthago, Leptis Magna, Ammaedara^\
+Cohors Maurorum: recruitable in barracks in: Iol Caesarea, Carthago, Leptis Magna, Ammaedara^\
 Cohors Hispanorum: recruitable in barracks in: Augusta, Tarraco, Tolosa, Carthago Nova, Cordoba, Gades, Augusta Emerita^\
 Cohors Tungrorum: recruitable in barracks in: Treverorum,  Colonia Agrippina, Tulisurquium, Flevum Tulifurdum^\
 Cohors Gallorum: recruitable in barracks in: Lugdunum, Burdigala, Massalia, Lutetia^\
