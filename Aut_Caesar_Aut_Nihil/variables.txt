@@ -1205,3 +1205,6 @@ g_rr_building_rewards
 g_rr_mine_prosperity
 g_cohort_claim_stamp
 g_bound_village_index_ready
+g_scene_wind_power
+g_scene_wind_direction
+g_wind_direction

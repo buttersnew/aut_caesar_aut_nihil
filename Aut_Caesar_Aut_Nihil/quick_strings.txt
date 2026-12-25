@@ -1,4 +1,4 @@
-6308
+6310
 qstr_Recieved_damage_from Recieved_damage_from_fire!
 qstr_{s1}_has_thrown_his_ {s1}_has_thrown_his_spear_{reg19}_units_far.
 qstr_You_rescued_Mathildi You_rescued_Mathildiz!
@@ -6307,3 +6307,5 @@ qstr_{s11}^^This_building_ {s11}^^This_building_has_already_been_built.^^{s33}
 qstr_{s10}_tears_down_the {s10}_tears_down_the_{s0}_in_{s4}_and_recovers_{reg7}_denarii.
 qstr_Avaritia_and_Superbus_w Avaritia_and_Superbus_were_blackmailed_by_a_gang,_which_has_been_crushed._Keep_an_eye_on_the_couple.
 qstr_Your_minister_wants_ Your_minister_wants_to_discuss_a_problem_with_Avaritia_and_Superbus_with_you.
+qstr_{!}Wind_strength:_{r {!}Wind_strength:_{reg1}_(0_=_calm,_4_=_storm)
+qstr_{!}Wind_strength:_{re {!}Wind_strength:_{reg1}_(0_=_calm,_4_=_storm),_direction:_{reg2}_degrees
