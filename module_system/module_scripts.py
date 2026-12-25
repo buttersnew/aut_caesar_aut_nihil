@@ -74466,14 +74466,16 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_28", slot_center_auxilia, "pt_cohors_afr"),
     (party_set_slot, "p_town_29", slot_center_auxilia, "pt_cohors_afr"),
 
-    #kaiserliche legionsprovinz numidia: p_castle_43, p_castle_81 (Gaetuli)
+    #kaiserliche legionsprovinz numidia: p_castle_43, p_castle_98, p_castle_81 (Gaetuli)
     (store_add, ":slot", slot_legion_home_begin, 2), #augusta
     (troop_set_slot, "trp_province_array", ":slot", "p_castle_43"),
     (troop_set_slot, "trp_province_array", p_afrc_numid, "trp_statthalter_new_5"),
 
     (party_set_slot, "p_castle_43", slot_center_province, p_afrc_numid),
+    (party_set_slot, "p_castle_98", slot_center_province, p_afrc_numid), # Cirta
     (party_set_slot, "p_castle_81", slot_center_province, p_afrc_numid),
     (party_set_slot, "p_castle_43", slot_center_auxilia, "pt_cohors_afr"),
+    (party_set_slot, "p_castle_98", slot_center_auxilia, "pt_cohors_afr"),
     (party_set_slot, "p_castle_43", slot_center_has_barracks, "trp_kingdom_7_lord"), # legion headquarter
 
     #senatorische provinz cyrenaica: p_castle_41

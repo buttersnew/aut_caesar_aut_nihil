@@ -456,9 +456,8 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_131", "p_castle_43"),
 
     (call_script, "script_give_village_to_center", "p_village_105", "p_town_21"),
-    (call_script, "script_give_village_to_center", "p_village_106", "p_castle_43"),
     (call_script, "script_give_village_to_center", "p_village_48", "p_town_21"),
-    (call_script, "script_give_village_to_center", "p_village_104", "p_castle_43"),
+    (call_script, "script_give_village_to_center", "p_village_104", "p_castle_98"), # Hippo Regius, Cirta
     #gaul
     (call_script, "script_give_village_to_center", "p_village_39", "p_castle_96"), # Batiana, Forum Iulii
     (call_script, "script_give_village_to_center", "p_village_36", "p_town_4"),
@@ -747,7 +746,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_292", "p_castle_94"), # Thaima, Dumatha
     (call_script, "script_give_village_to_center", "p_village_293", "p_town_48"), # Ammonium, Thebae
     (call_script, "script_give_village_to_center", "p_village_294", "p_town_3"), # Lucus Augusti, Augusta
-    (call_script, "script_give_village_to_center", "p_village_295", "p_town_56"), # Ptolemais Theron, Axum
+    (call_script, "script_give_village_to_center", "p_village_106", "p_town_56"), # Ptolemais Theron, Axum
 
     (call_script, "script_give_village_to_center", "p_village_255", "p_castle_79"),
     (call_script, "script_give_village_to_center", "p_village_256", "p_town_39"),
@@ -1085,6 +1084,7 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_castle_95", "fac_kingdom_6"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_96", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_97", "fac_kingdom_7"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_98", "fac_kingdom_7"),
 
     #set original factions
     (try_for_range, ":center_no", centers_begin, centers_end),
@@ -1168,7 +1168,7 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_290", slot_center_culture, "fac_culture_berber"),
     (party_set_slot, "p_castle_43", slot_center_culture, "fac_culture_berber"),
     (party_set_slot, "p_village_48", slot_center_culture, "fac_culture_berber"),
-    (party_set_slot, "p_village_106", slot_center_culture, "fac_culture_berber"),
+    (party_set_slot, "p_castle_98", slot_center_culture, "fac_culture_berber"),
     (party_set_slot, "p_village_104", slot_center_culture, "fac_culture_berber"),
     (party_set_slot, "p_village_105", slot_center_culture, "fac_culture_berber"),
     (party_set_slot, "p_village_131", slot_center_culture, "fac_culture_berber"),
@@ -3038,6 +3038,10 @@ scripts_hardcoded = [
     (party_set_slot, "p_castle_93", slot_town_castle, "scn_castle_bosporan_in"),
     (party_set_slot, "p_castle_93", slot_town_prison, "scn_roman_african_castle_prison"),
 
+    (party_set_slot, "p_castle_98", slot_town_center, "scn_roman_african_castle_ex"), # Cirta
+    (party_set_slot, "p_castle_98", slot_town_castle, "scn_castle_bosporan_in"),
+    (party_set_slot, "p_castle_98", slot_town_prison, "scn_roman_african_castle_prison"),
+
     (party_set_slot, "p_castle_43", slot_town_center, "scn_africa_roman_castle"),
     (party_set_slot, "p_castle_43", slot_town_castle, "scn_africa_in"),
     (party_set_slot, "p_castle_43", slot_town_prison, "scn_africa_prison"),
@@ -3227,7 +3231,6 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_48", slot_town_center, "scn_roman_village_african"),
     (party_set_slot, "p_village_133", slot_town_center, "scn_roman_village_african"),
     (party_set_slot, "p_village_131", slot_town_center, "scn_roman_village_african"),
-    (party_set_slot, "p_village_106", slot_town_center, "scn_roman_village_african"),
     (party_set_slot, "p_village_132", slot_town_center, "scn_roman_village_african"),
     (party_set_slot, "p_village_91", slot_town_center, "scn_roman_village_african"),
 
