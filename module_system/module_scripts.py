@@ -63720,6 +63720,39 @@ scripts = scripts_hardcoded + [
 
         (assign, reg0, "p_town_4"),
 
+    (else_try), # Ravenna from the western sea: land in Rome, the way around Italy is long
+        (party_slot_ge, ":cur_party", slot_party_on_water, 1),
+        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_60"),
+        (le, ":distance1", 11),
+        (party_get_position, pos1, ":cur_party"),
+        (position_get_x, ":x", pos1),
+        (position_get_y, ":y", pos1),
+        (lt, ":x", -100),
+        (this_or_next|lt, ":x", -122),
+        (lt, ":y", 25), # south of this line the sea west of -100 is the Tyrrhenian Sea, north of it the Adriatic
+        (assign, reg0, "p_town_6"),
+    (else_try),
+        # village harbours: the target is close to one (up to 11 units), and no other port is closer
+        (assign, ":closest_port", -1),
+        (assign, ":min_dist", 12),
+        (store_add, ":end", "$g_number_ports", p_port_centers_begin),
+        (try_for_range, ":slot", p_port_centers_begin, ":end"),
+            (troop_get_slot, ":port_center", "trp_player_camp_chest_end", ":slot"),
+            (store_distance_to_party_from_party, ":distance", ":target_party", ":port_center"),
+            (lt, ":distance", ":min_dist"),
+            (assign, ":in_red_sea", 0),
+            (try_begin),
+                (call_script, "script_cf_party_is_in_red_sea", ":port_center"),
+                (assign, ":in_red_sea", 1),
+            (try_end),
+            (eq, ":in_red_sea", 0),
+            (assign, ":min_dist", ":distance"),
+            (assign, ":closest_port", ":port_center"),
+        (try_end),
+        (is_between, ":closest_port", villages_begin, villages_end),
+        (this_or_next|neq, ":closest_port", "p_village_227"), # Rhodos is a small island, the mainland is close
+        (le, ":min_dist", 7),
+        (assign, reg0, ":closest_port"),
     (else_try),
         (store_distance_to_party_from_party, ":distance1", ":target_party", "p_castle_6"), #sizilien
         (store_distance_to_party_from_party, ":distance2", ":target_party", "p_village_53"),
@@ -63730,10 +63763,6 @@ scripts = scripts_hardcoded + [
         (store_distance_to_party_from_party, ":distance1", ":target_party", "p_castle_61"), #sardinia
         (lt, ":distance1", 10),
         (assign, reg0, "p_castle_61"),
-    (else_try), ##Balearen Palma
-        (store_distance_to_party_from_party, ":distance2", ":target_party", "p_village_229"),
-        (lt, ":distance2", 10),
-        (assign, reg0, "p_jetty_12f"),
     (else_try),
         (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_73"), #kreta
         (store_distance_to_party_from_party, ":distance2", ":target_party", "p_castle_63"), #kreta
@@ -63741,81 +63770,54 @@ scripts = scripts_hardcoded + [
         (lt, ":distance2", 9),
         (assign, reg0, "p_castle_63"),
     (else_try),
-        (store_distance_to_party_from_party, ":distance2", ":target_party", "p_castle_64"), #tingis
-        (lt, ":distance2", 10),
+        # Africa from the Atlantic to Carthago (Mauretania, Numidia): the closest landing place of this coast
+        (party_get_position, pos1, ":target_party"),
+        (position_get_x, ":x", pos1),
+        (position_get_y, ":y", pos1),
+        (is_between, ":x", -300, -123),
+        (is_between, ":y", -90, -26),
         (assign, reg0, "p_jetty_4c"),
-    (else_try),
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_228"), #tingis
-        (lt, ":distance1", 10),
-        (assign, reg0, "p_jetty_4c"),
-    (else_try),
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_baquates_town_1"), #Tocolisda, not over Carthago like the rest of Mauretania
-        (lt, ":distance1", 10),
-        (assign, reg0, "p_jetty_4c"),
-    (else_try), ##africa
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_48"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_town_28"),
-    (else_try), # ravenna, use Rome port
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_60"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_town_6"),
-    (else_try), ##africa
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_106"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_town_28"),
-    (else_try), ##africa
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_104"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_town_28"),
-    (else_try), ##africa
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_105"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_town_28"),
-    (else_try), ##africa
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_town_21"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_town_28"),
-        # (else_try),##africa
-        # (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_132"),
-        # (le, ":distance1", 10),
-        # (assign, reg0, "p_town_28"),
-        # (else_try),##africa
-        # (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_91"),
-        # (le, ":distance1", 10),
-        # (assign, reg0, "p_town_28"),
+        (store_distance_to_party_from_party, ":min_dist", ":target_party", "p_jetty_4c"),
+        (try_begin),
+            (store_distance_to_party_from_party, ":distance", ":target_party", "p_village_105"), # Portus Magnus
+            (lt, ":distance", ":min_dist"),
+            (assign, reg0, "p_village_105"),
+            (assign, ":min_dist", ":distance"),
+        (try_end),
+        (try_begin),
+            (store_distance_to_party_from_party, ":distance", ":target_party", "p_village_48"), # Saldae
+            (lt, ":distance", ":min_dist"),
+            (assign, reg0, "p_village_48"),
+            (assign, ":min_dist", ":distance"),
+        (try_end),
+        (try_begin),
+            (store_distance_to_party_from_party, ":distance", ":target_party", "p_village_104"), # Hippo Regius
+            (lt, ":distance", ":min_dist"),
+            (assign, reg0, "p_village_104"),
+            (assign, ":min_dist", ":distance"),
+        (try_end),
+        (try_begin),
+            (store_distance_to_party_from_party, ":distance", ":target_party", "p_town_28"), # Carthago
+            (lt, ":distance", ":min_dist"),
+            (assign, reg0, "p_town_28"),
+        (try_end),
     (else_try),
         #2.britannia
         (is_between, ":target_party", centers_begin, centers_end),
         (this_or_next | party_slot_eq, ":target_party", slot_center_province, p_brit_brita),
         (party_slot_eq, ":target_party", slot_center_province, p_brit_cale),
         (assign, reg0, "p_jetty_3b"),
-    (else_try), ##tingis
-        (this_or_next|eq, ":target_party", "p_village_228"),
-        (eq, ":target_party", "p_castle_64"),
-        (assign, reg0, "p_jetty_4c"),
     (else_try), # on way to Dyrrachium
         (party_slot_ge, ":cur_party", slot_party_on_water, 1),
         (store_distance_to_party_from_party, ":distance1", ":target_party", "p_town_36"),
         (le, ":distance1", 10),
         (assign, reg0, "p_town_36"),
-    (else_try), # Brundisium, Italy
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_56"),
-        (this_or_next|eq, ":target_party", "p_village_56"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_town_33"), #Tarentum
     (else_try), #nikomedia
         (this_or_next|eq, ":target_party", "p_town_38"),
         (this_or_next|eq, ":target_party", "p_village_94"),
-        (this_or_next|eq, ":target_party", "p_village_165"),
         #(this_or_next|eq, ":target_party", "p_village_45"),
         (eq, ":target_party", "p_village_65"),
         (assign, reg0, "p_jetty_1a"),
-    (else_try), #Rhegium
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_151"),
-        (this_or_next|eq, ":target_party", "p_village_151"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_town_33"),
     (else_try),
         #Asia
         (party_slot_eq, ":target_party", slot_center_province, p_asia_minor),
@@ -63825,35 +63827,23 @@ scripts = scripts_hardcoded + [
         (party_slot_eq, ":target_party", slot_center_province, p_asia_cili),
         (assign, reg0, "p_town_10"),
     (else_try),
-        #3.africa I Mauretania
-        (this_or_next|party_slot_eq, ":target_party", slot_center_province, p_afrc_maur_ting),
-        (party_slot_eq, ":target_party", slot_center_province, p_afrc_maur),
-        (assign, reg0, "p_town_28"),
-    (else_try),
         #3.africa II Cyrene
         (store_distance_to_party_from_party, ":distance1", "p_castle_41", ":target_party"),
-        (lt, ":distance1", 10),
-        (assign, reg0, "p_castle_41"),
-    (else_try),
-        (store_distance_to_party_from_party, ":distance1", "p_village_102", ":target_party"),
-        (lt, ":distance1", 10),
-        (assign, reg0, "p_town_29"),
-    (else_try),
-        (store_distance_to_party_from_party, ":distance1", "p_village_108", ":target_party"),
         (lt, ":distance1", 10),
         (assign, reg0, "p_castle_41"),
     (else_try),
         #3.africa III Egypt
         (party_slot_eq, ":target_party", slot_center_province, p_afrc_egyp),
         (assign, reg0, "p_town_20"),
+        (try_begin), # the way to Ammonium starts in Paretonium
+            (store_distance_to_party_from_party, ":distance1", ":target_party", "p_town_20"),
+            (store_distance_to_party_from_party, ":distance2", ":target_party", "p_village_102"),
+            (lt, ":distance2", ":distance1"),
+            (assign, reg0, "p_village_102"),
+        (try_end),
     (else_try),
         #Anatolia, Trapezunt
         (store_distance_to_party_from_party, ":distance1", ":target_party", "p_castle_27"),
-        (le, ":distance1", 10),
-        (assign, reg0, "p_castle_27"),
-    (else_try),
-        #Anatolia, Trapezunt
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_165"),
         (le, ":distance1", 10),
         (assign, reg0, "p_castle_27"),
     (else_try),
@@ -63867,11 +63857,6 @@ scripts = scripts_hardcoded + [
         (le, ":distance1", 10),
         (assign, reg0, "p_castle_27"),
     (else_try),
-        #rhodos
-        (store_distance_to_party_from_party, ":distance1", ":target_party", "p_village_227"),
-        (le, ":distance1", 7),
-        (assign, reg0, "p_jetty_8e"),
-    (else_try),
         #genua
         (store_distance_to_party_from_party, ":distance1", ":target_party", "p_castle_11"),
         (le, ":distance1", 15),
@@ -63883,6 +63868,7 @@ scripts = scripts_hardcoded + [
             (eq, ":score_to_beat", 99999), # nothing found yet
             (try_for_range, ":slot", p_port_centers_begin, ":end"), # store slots for performance
                 (troop_get_slot, ":walled_center", "trp_player_camp_chest_end", ":slot"),
+                (neg|is_between, ":walled_center", villages_begin, villages_end), # village harbours serve only what is close, see above
                 (store_distance_to_party_from_party, ":distance", ":target_party", ":walled_center"),
                 (lt, ":distance", ":score_to_beat"),
                 (assign, ":in_red_sea", 0), # Mediterranean ships: skip Red Sea ports
@@ -64030,6 +64016,7 @@ scripts = scripts_hardcoded + [
 ("cf_party_is_eastern_port", [
     (store_script_param, ":party_no", 1),
     (this_or_next | eq, ":party_no", "p_castle_27"),
+    (this_or_next | eq, ":party_no", "p_castle_97"),
     (this_or_next | eq, ":party_no", "p_castle_71"),
     (this_or_next | eq, ":party_no", "p_castle_21"),
     (this_or_next | eq, ":party_no", "p_town_13"),
@@ -64041,6 +64028,9 @@ scripts = scripts_hardcoded + [
 # Component: Ships and sea (map)
 ("cf_party_is_western_port", [
     (store_script_param, ":party_no", 1),
+    # village ports lie in the Mediterranean or in the Red Sea; callers test script_cf_party_is_in_red_sea first
+    (this_or_next | is_between, ":party_no", villages_begin, villages_end),
+    (this_or_next | eq, ":party_no", "p_castle_96"),
     (this_or_next | eq, ":party_no", "p_castle_6"),
     (this_or_next | eq, ":party_no", "p_castle_61"),
     (this_or_next | eq, ":party_no", "p_castle_1"),
@@ -64345,6 +64335,29 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_35", slot_town_port, 1),
     (party_set_slot, "p_town_36", slot_town_port, 1),
     (party_set_slot, "p_town_37", slot_town_port, 1),
+    (party_set_slot, "p_castle_96", slot_town_port, 1), # Forum Iulii
+    (party_set_slot, "p_castle_97", slot_town_port, 1), # Heraclea Pontica
+    # villages with a harbour of their time
+    (party_set_slot, "p_village_29", slot_town_port, 1), # Emporiae
+    (party_set_slot, "p_village_36", slot_town_port, 1), # Narbo Martius
+    (party_set_slot, "p_village_48", slot_town_port, 1), # Saldae
+    (party_set_slot, "p_village_51", slot_town_port, 1), # Sidon
+    (party_set_slot, "p_village_53", slot_town_port, 1), # Lilybaeum
+    (party_set_slot, "p_village_56", slot_town_port, 1), # Brundisium
+    (party_set_slot, "p_village_60", slot_town_port, 1), # Ravenna
+    (party_set_slot, "p_village_88", slot_town_port, 1), # Attalia
+    (party_set_slot, "p_village_97", slot_town_port, 1), # Gaza
+    (party_set_slot, "p_village_102", slot_town_port, 1), # Paretonium
+    (party_set_slot, "p_village_104", slot_town_port, 1), # Hippo Regius
+    (party_set_slot, "p_village_105", slot_town_port, 1), # Portus Magnus
+    (party_set_slot, "p_village_108", slot_town_port, 1), # Berenice
+    (party_set_slot, "p_village_134", slot_town_port, 1), # Sabratha
+    (party_set_slot, "p_village_151", slot_town_port, 1), # Rhegium
+    (party_set_slot, "p_village_162", slot_town_port, 1), # Patrae
+    (party_set_slot, "p_village_166", slot_town_port, 1), # Ephesus
+    (party_set_slot, "p_village_226", slot_town_port, 1), # Aleria
+    (party_set_slot, "p_village_227", slot_town_port, 1), # Rhodos
+    (party_set_slot, "p_village_229", slot_town_port, 1), # Palma
     # Red Sea (separate sea, see script_cf_party_is_in_red_sea)
     (party_set_slot, "p_town_57", slot_town_port, 1), # Zabram
     (party_set_slot, "p_castle_86", slot_town_port, 1), # Ambe
@@ -64447,6 +64460,95 @@ scripts = scripts_hardcoded + [
                 (eq, ":cur_center", "p_town_33"),
                 (position_set_x, pos2, -8146),
                 (position_set_y, pos2, 821),
+                # new castles and villages: open water next to them, measured on map.txt
+            (else_try),
+                (eq, ":cur_center", "p_castle_96"), # Forum Iulii
+                (position_set_x, pos2, -16019),
+                (position_set_y, pos2, 3744),
+            (else_try),
+                (eq, ":cur_center", "p_castle_97"), # Heraclea Pontica
+                (position_set_x, pos2, 2881),
+                (position_set_y, pos2, 3481),
+            (else_try),
+                (eq, ":cur_center", "p_village_29"), # Emporiae
+                (position_set_x, pos2, -18819),
+                (position_set_y, pos2, 2669),
+            (else_try),
+                (eq, ":cur_center", "p_village_36"), # Narbo Martius
+                (position_set_x, pos2, -18794),
+                (position_set_y, pos2, 3619),
+            (else_try),
+                (eq, ":cur_center", "p_village_48"), # Saldae
+                (position_set_x, pos2, -17531),
+                (position_set_y, pos2, -3219),
+            (else_try),
+                (eq, ":cur_center", "p_village_51"), # Sidon
+                (position_set_x, pos2, 8219),
+                (position_set_y, pos2, -3169),
+            (else_try),
+                (eq, ":cur_center", "p_village_53"), # Lilybaeum
+                (position_set_x, pos2, -11744),
+                (position_set_y, pos2, -2194),
+            (else_try),
+                (eq, ":cur_center", "p_village_56"), # Brundisium
+                (position_set_x, pos2, -6806),
+                (position_set_y, pos2, 581),
+            (else_try),
+                (eq, ":cur_center", "p_village_60"), # Ravenna
+                (position_set_x, pos2, -11894),
+                (position_set_y, pos2, 4881),
+            (else_try),
+                (eq, ":cur_center", "p_village_88"), # Attalia
+                (position_set_x, pos2, 3519),
+                (position_set_y, pos2, -1356),
+            (else_try),
+                (eq, ":cur_center", "p_village_97"), # Gaza
+                (position_set_x, pos2, 7731),
+                (position_set_y, pos2, -6206),
+            (else_try),
+                (eq, ":cur_center", "p_village_102"), # Paretonium
+                (position_set_x, pos2, 94),
+                (position_set_y, pos2, -7581),
+            (else_try),
+                (eq, ":cur_center", "p_village_104"), # Hippo Regius
+                (position_set_x, pos2, -15956),
+                (position_set_y, pos2, -2894),
+            (else_try),
+                (eq, ":cur_center", "p_village_105"), # Portus Magnus
+                (position_set_x, pos2, -22056),
+                (position_set_y, pos2, -3656),
+            (else_try),
+                (eq, ":cur_center", "p_village_108"), # Berenice
+                (position_set_x, pos2, -4831),
+                (position_set_y, pos2, -8419),
+            (else_try),
+                (eq, ":cur_center", "p_village_134"), # Sabratha
+                (position_set_x, pos2, -11431),
+                (position_set_y, pos2, -7181),
+            (else_try),
+                (eq, ":cur_center", "p_village_151"), # Rhegium
+                (position_set_x, pos2, -9106),
+                (position_set_y, pos2, -1331),
+            (else_try),
+                (eq, ":cur_center", "p_village_162"), # Patrae
+                (position_set_x, pos2, -4031),
+                (position_set_y, pos2, -1119),
+            (else_try),
+                (eq, ":cur_center", "p_village_166"), # Ephesus
+                (position_set_x, pos2, 31),
+                (position_set_y, pos2, -194),
+            (else_try),
+                (eq, ":cur_center", "p_village_226"), # Aleria
+                (position_set_x, pos2, -14094),
+                (position_set_y, pos2, 1906),
+            (else_try),
+                (eq, ":cur_center", "p_village_227"), # Rhodos
+                (position_set_x, pos2, 1594),
+                (position_set_y, pos2, -2494),
+            (else_try),
+                (eq, ":cur_center", "p_village_229"), # Palma
+                (position_set_x, pos2, -19281),
+                (position_set_y, pos2, -406),
                 # Red Sea ports: nearest Red Sea water, measured on map.txt
             (else_try),
                 (eq, ":cur_center", "p_town_57"), # Zabram

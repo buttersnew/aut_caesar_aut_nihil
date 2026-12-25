@@ -4471,7 +4471,7 @@ cb3_dull = 3
 # Slot layout of trp_player_camp_chest_end (nothing else may write troop slots on this troop):
 #   1 .. p_port_centers_begin-1                  raider parties of the minor factions (script_store_party)
 #   p_port_centers_begin .. p_port_centers_end-1  port centers (script_add_ports_jetty_and_ferry_system),
-#                                                 one slot per center with slot_town_port, so at most 50 ports
+#                                                 one slot per center with slot_town_port, so at most 80 ports
 s_gerrhaean_parties_begin = 1
 s_gerrhaean_parties_end = s_gerrhaean_parties_begin+5
 s_blemmyan_parties_begin = s_gerrhaean_parties_end
@@ -4487,7 +4487,7 @@ s_saka_parties_end = s_saka_parties_begin+5
 s_ma_in_parties_begin = s_saka_parties_end
 s_ma_in_parties_end = s_ma_in_parties_begin+5
 p_port_centers_begin = s_ma_in_parties_end
-p_port_centers_end = p_port_centers_begin + 50 # reserve 50
+p_port_centers_end = p_port_centers_begin + 80 # reserve 80
 
 # Seas that ships can not sail between (separate water bodies on the world map)
 sea_mediterranean = 0 # Mediterranean, Pontos Euxeinos, Atlantic coast
