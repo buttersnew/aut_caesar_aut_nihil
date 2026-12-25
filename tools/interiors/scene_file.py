@@ -14,7 +14,8 @@ import shutil
 import subprocess
 
 from common import *  # noqa: F403
-import compile_config  # noqa: E402  (module_system, on the path through sync_assets)
+sys.path.append(os.path.join(REPO, "module_system"))
+import compile_config  # noqa: E402
 
 
 def objects(name):
