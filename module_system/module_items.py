@@ -2886,15 +2886,15 @@ items = [
     toga_a_noble_armor_price, toga_a_noble_armor, imodbits_none,
     [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_roman, fac_culture_greek, fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean]],
 
-["arabian_lamellar_armor_1", "Arabian Lamellar Armour", [("arabian_lamellar_armor_1", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
+["arabian_lamellar_armor_1", "Arabian Lamellar Armour", [("arab_lamellar_1", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
     pants_with_mail_price, pants_with_mail_armor, imodbits_cloth,
-    [(ti_on_init_item, [skin_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
-["arabian_lamellar_armor_2", "Arabian Lamellar Armour", [("arabian_lamellar_armor_2", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
+    [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
+["arabian_lamellar_armor_2", "Arabian Lamellar Armour", [("arab_lamellar_2", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
     pants_with_mail_price, pants_with_mail_armor, imodbits_cloth,
-    [(ti_on_init_item, [skin_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
-["arabian_lamellar_armor_3", "Arabian Lamellar Armour", [("arabian_lamellar_armor_3", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
+    [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
+["arabian_lamellar_armor_3", "Arabian Lamellar Armour", [("arab_lamellar_3", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
     pants_with_mail_price, pants_with_mail_armor, imodbits_cloth,
-    [(ti_on_init_item, [skin_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
+    [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
 
 ["arabian_armor_b", "Arabian Lamellar Armour", [("arabian_armor_b", 0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs, 0,
     pants_linothorax_price, pants_linothorax_armor, imodbits_armor,
@@ -7324,6 +7324,18 @@ items = [
             (val_add, "$temp4", 1),
         ]),
     ]], #cambiado chief
+["arab_noble_tunic_3", "Noble Robe", [("arabian_noble_cloth_3", 0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs|itp_civilian, 0,
+    toga_a_noble_armor_price, toga_a_noble_armor, imodbits_none,
+    [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_roman, fac_culture_greek, fac_culture_syrian, fac_culture_egyptian, fac_culture_parthian, fac_culture_judean]],
+["palmyran_tunic_1", "Palmyrene Tunic", [("palmyrene_tunic_1", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+    toga_a_noble_armor_price, toga_a_noble_armor, imodbits_none,
+    [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian]],
+["palmyran_tunic_2", "Palmyrene Tunic", [("palmyrene_tunic_2", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+    toga_a_noble_armor_price, toga_a_noble_armor, imodbits_none,
+    [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian]],
+["palmyran_tunic_3", "Palmyrene Tunic", [("palmyrene_tunic_3", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+    toga_a_noble_armor_price, toga_a_noble_armor, imodbits_none,
+    [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian]],
 ["items_end", "Items End", [("shield_round_a", 0)], 0, 0, 1, 0, 0], ##important for find item cheat, everything after this wont appear in find items cheat
 
 ]

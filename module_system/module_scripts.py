@@ -77248,7 +77248,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_player", ek_gloves, "itm_leather_gloves"),
         (troop_set_inventory_slot, "trp_player", ek_horse, "itm_cataphract_horse_parthian_2"),
         ## civilian
-        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_arab_noble_tunic_2"),
+        (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_body, "itm_palmyran_tunic_1"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_foot, "itm_eastern_shoe_b"),
         (troop_set_inventory_slot, "trp_pseudo_troop_end", ek_gloves, "itm_ring_2"),
     (else_try), # Massinissa
