@@ -16867,12 +16867,15 @@ game_menus = [
                 (ge, reg2, 66),
                 # (store_current_day, ":day"),
                 # (ge, ":day", 90),
+                (troop_slot_eq, "trp_global_variables", g_iazyges_event, 0),
+                (assign, ":pannonia", 0), # the delegation comes only to an emperor who holds a center in Pannonia
                 (try_for_range, ":center", walled_centers_begin, walled_centers_end),
                     (party_slot_eq, ":center", slot_center_province, p_cent_panno),
                     (store_faction_of_party, ":faction", ":center"),
                     (eq, ":faction", "$players_kingdom"),
+                    (assign, ":pannonia", 1),
                 (try_end),
-                (troop_slot_eq, "trp_global_variables", g_iazyges_event, 0),
+                (eq, ":pannonia", 1),
                 (jump_to_menu, "mnu_iazyges_delegation"),
             (else_try),
                 (call_script, "script_enter_palace"),
@@ -53801,6 +53804,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
             (assign, "$temp1", "trp_illyrian_rebell"),
         (else_try),
             (le, ":distance", 25),
+            (this_or_next|party_slot_eq, ":town", slot_center_province, p_hisp_gallae),
             (this_or_next|party_slot_eq, ":town", slot_center_province, p_hisp_tarraco),
             (this_or_next|party_slot_eq, ":town", slot_center_province, p_hisp_lusit),
             (party_slot_eq, ":town", slot_center_province, p_hisp_baetica),
@@ -53809,6 +53813,7 @@ After some time, Lykos comes and informs you that the Pythia can now be consulte
             (le, ":distance", 25),
             (this_or_next|party_slot_eq, ":town", slot_center_province, p_afrc_maur_ting),
             (this_or_next|party_slot_eq, ":town", slot_center_province, p_afrc_maur),
+            (this_or_next|party_slot_eq, ":town", slot_center_province, p_afrc_numid),
             (party_slot_eq, ":town", slot_center_province, p_afrc_afrc),
             (assign, "$temp1", "trp_gaetuli_horseman_merc"),
         (else_try),
@@ -61796,7 +61801,7 @@ It is said, that she lives now together with the goat.",
 ##END: IAZYGES SETTLEMENT EVENTS
 
 ("batava_revolt", 0,
-    "Batava revolt!^^The Germanic tribes living in the province of Germania Inferior have revolted against Roman rule! Roman garrisons in the province have been attacked by the Germanic tribes of the Batava and their allies."
+    "Batava revolt!^^The Germanic tribes living in the province of Germania Inferior have revolted against Roman rule! Roman garrisons in the province, and in Mogontiacum in Germania Superior, have been attacked by the Germanic tribes of the Batava and their allies."
     +" The following speech of their leader Julius Civilis is distributed among the population:"
     +" ^^'Let Syria, Asia Minor, and the East, habituated as it is to despotism, submit to slavery. But freedom is a gift bestowed by nature even on the dumb animals. Courage is the peculiar excellence of man, and the gods help the braver side! Let us fight brothers! Fight for our home, our families and our future!'",
     "none", [

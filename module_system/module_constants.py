@@ -4408,7 +4408,16 @@ p_asia_arab_magna = 59
 p_asia_arab_felix = 60
 p_afrc_axum = 61
 
-p_provinces_end = p_afrc_axum + 1
+# parts of the provinces that became too big. Scripts with lists of provinces name them next to the old one
+p_brit_inf = 62 # from p_brit_brita, which is Britannia Superior now
+p_germ_ingae = 63 # from p_germ_magna
+p_germ_lugia = 64 # from p_germ_sueb
+p_afrc_numid = 65 # from p_afrc_afrc
+p_hisp_gallae = 66 # from p_hisp_tarraco
+p_cent_dac_poro = 67 # from p_cent_dac
+p_asia_hadra = 68 # from p_asia_arab_felix
+
+p_provinces_end = p_asia_hadra + 1
 
 
 #new province system:
@@ -4477,7 +4486,7 @@ cb3_dull = 3
 # Slot layout of trp_player_camp_chest_end (nothing else may write troop slots on this troop):
 #   1 .. p_port_centers_begin-1                  raider parties of the minor factions (script_store_party)
 #   p_port_centers_begin .. p_port_centers_end-1  port centers (script_add_ports_jetty_and_ferry_system),
-#                                                 one slot per center with slot_town_port, so at most 50 ports
+#                                                 one slot per center with slot_town_port, so at most 80 ports
 s_gerrhaean_parties_begin = 1
 s_gerrhaean_parties_end = s_gerrhaean_parties_begin+5
 s_blemmyan_parties_begin = s_gerrhaean_parties_end
@@ -4493,7 +4502,7 @@ s_saka_parties_end = s_saka_parties_begin+5
 s_ma_in_parties_begin = s_saka_parties_end
 s_ma_in_parties_end = s_ma_in_parties_begin+5
 p_port_centers_begin = s_ma_in_parties_end
-p_port_centers_end = p_port_centers_begin + 50 # reserve 50
+p_port_centers_end = p_port_centers_begin + 80 # reserve 80
 
 # Seas that ships can not sail between (separate water bodies on the world map)
 sea_mediterranean = 0 # Mediterranean, Pontos Euxeinos, Atlantic coast

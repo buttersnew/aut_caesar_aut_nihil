@@ -221,23 +221,21 @@ which the enemy has laid. Additionally, on the battlefield you will encounter bu
     +"To land your boat, either sail into a friendly port or, while on water and close to shore, right click your party on the world map and choose 'Find landing point'. This option cannot be used too close to a port. After disembarking, your ships remain on the coast and can be used to embark again. Enemy ports cannot be entered."
 ),
 
-("aor", "AOR Recruitment", "All Auxiliary cohorts are listed here:^^\
-Cohors Alporum: recruitable in barracks in: Augusta Vindelicorum, Vindobona, Mediolanum, Genua^\
-Cohors Maurorum: recruitable in barracks in: Cirta, Carthago, Leptis Magna, Utika^\
-Cohors Hispanorum: recruitable in barracks in: Augusta, Tarraco, Tolosa, Carthago Nova, Cordoba, Gades, Augusta Emerita^\
-Cohors Tungrorum: recruitable in barracks in: Treverorum,  Colonia Agrippina, Tulisurquium, Flevum Tulifurdum^\
-Cohors Gallorum: recruitable in barracks in: Lugdunum, Burdigala, Massalia, Lutetia^\
-Cohors Batavorum: recruitable in barracks in: Mogantiacum, Argentorate, Rhetindovinum, Lugidunum, Ekolisma, Uburzis^\
-Cohors Brittonum: recruitable in barracks in: Londinium, Deva, Castellum, Eboracum, Durnovaria^\
-Cohors Thracum: recruitable in barracks in: Byzantium, Novae, Tomis, Nicopolis_ad_Haemun, Heraclea,  Viminacium^\
-Cohors Petreorum (recruitable in barracks in: Petra, Masada, Tyrus, Hierosolyma, Miletus^\
-Ala Batavorum: recruitable in barracks in: can be recruited where cohors batavorum can be recruited^\
-Ala Commagenorum: recruitable in barracks in: Panticapaeum, Melitene, Trapezus, Nikomedia ^\
-Ala Gallorum: recruitable in barracks in where cohors gallorum can be recruited^\
-Ala Ituraeorum: recruitable in barracks in: Antiochia, Jotapata, Tarsus^\
-Ala Auxiliarum: can be recruited in every barrack^\
-Cohors Auxiliarum: can be recruited in every barrack^\
-Ala Praetoriani: can be recruited in every barrack"),
+("aor", "AOR Recruitment", "Most auxiliary cohorts can only be recruited in barracks of their home region. The town or castle needs Roman barracks.^^\
+Cohors Alporum: Augusta Vindelicorum, Genua, Mediolanum, Veldidena, Vindobona, Virunum^\
+Cohors Maurorum: Ammaedara, Carthago, Iol Caesarea, Leptis Magna, Volubilis^\
+Cohors Hispanorum: Araceli, Augusta, Augusta Emerita, Carthago Nova, Corduba, Gades, Tarraco^\
+Cohors Tungrorum: Colonia Agrippina, Durocortorum, Flevum, Tulifurdum, Tulisurquium^\
+Cohors Gallorum: Burdigala, Forum Iulii, Lugdunum, Lutetia, Massilia^\
+Cohors Batavorum: Eburodunum, Lugidunum, Mogontiacum, Rhetindovinum, Uburzis, Vindonissa^\
+Cohors Brittonum: Deva, Durnovaria, Eboracum, Londinium, Venonis^\
+Cohors Thracum: Byzantium, Novae, Philippopolis, Tomis, Viminacium^\
+Cohors Petreorum: Caesarea, Hierosolyma, Masada^\
+Ala Commagenorum: Ancyra, Heraclea Pontica, Melitene, Miletus, Nicomedia, Samosata, Sinope^\
+Ala Ituraeorum: Antiochia, Jotapata, Palmyra, Tarsus^\
+Ala Batavorum: where Cohors Batavorum can be recruited^\
+Ala Gallorum: where Cohors Gallorum can be recruited^\
+Ala Auxiliarum, Cohors Auxiliarum and Ala Praetoriani: in all barracks"),
 
 ("formations", "Advanced Formations", "The Complex Formations on the Battle Menu are:^^\
 - RANKS with best troops up front^\
