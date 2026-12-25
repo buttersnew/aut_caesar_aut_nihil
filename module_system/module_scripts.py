@@ -74470,7 +74470,7 @@ scripts = scripts_hardcoded + [
 
     #osreon
     (party_set_slot, "p_castle_40", slot_center_province, p_asia_osreon), #edessa
-    (party_set_slot, "p_town_40", slot_center_province, p_asia_meso), #duro europos
+    (party_set_slot, "p_town_40", slot_center_province, p_asia_osreon), #duro europos, on purpose: Osrhoene is small
 
     ##Adiabene
     (party_set_slot, "p_castle_30", slot_center_province, p_adiabene),
@@ -74680,7 +74680,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_72", slot_center_province, p_germ_noric),
     (party_set_slot, "p_castle_72", slot_center_auxilia, "pt_cohors_alp"),
 
-    #noricum: p_castle_72, legionsprovinz pannonia: p_castle_4, p_castle_12, p_castle_39
+    #noricum: p_castle_72, legionsprovinz pannonia: p_castle_4, p_castle_12
     (store_add, ":slot", slot_legion_home_begin, 3), #Alaudae
     # (troop_set_slot, "trp_province_array", ":slot", "p_castle_4"), # Vindobona to Colonia Agrippina
     (troop_set_slot, "trp_province_array", ":slot", "p_castle_16"),
@@ -74693,9 +74693,7 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_province_array", p_cent_panno, "trp_statthalter_new_10"),
 
     (party_set_slot, "p_castle_12", slot_center_province, p_cent_panno),
-    (party_set_slot, "p_castle_39", slot_center_province, p_cent_panno),
     (party_set_slot, "p_castle_12", slot_center_has_barracks, "trp_kingdom_7_lord"),
-    (party_set_slot, "p_castle_39", slot_center_has_barracks, "trp_kingdom_7_lord"),
 
     #legionsprovinz  britannia: p_castle_23
     (store_add, ":slot", slot_legion_home_begin, 5), #valeria victrix
@@ -74726,6 +74724,8 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_province_array", p_balk_dalm, "trp_statthalter_7"),
     (party_set_slot, "p_castle_35", slot_center_province, p_balk_dalm),
     (party_set_slot, "p_castle_78", slot_center_province, p_balk_dalm),
+    (party_set_slot, "p_castle_39", slot_center_province, p_balk_dalm), # Siscia with Emona
+    (party_set_slot, "p_castle_39", slot_center_has_barracks, "trp_kingdom_7_lord"),
 
     #senatorial provinces START
     (store_add, ":slot", slot_province_senatorial_begin, p_hisp_baetica),

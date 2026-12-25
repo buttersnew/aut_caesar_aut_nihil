@@ -438,7 +438,7 @@ scripts_hardcoded = [
 
     (call_script, "script_give_village_to_center", "p_village_204", "p_town_48"),
     (call_script, "script_give_village_to_center", "p_village_207", "p_town_20"),
-    (call_script, "script_give_village_to_center", "p_village_206", "p_town_48"),
+    (call_script, "script_give_village_to_center", "p_village_206", "p_castle_91"), # Syene, the only village of Berenike
     (call_script, "script_give_village_to_center", "p_village_242", "p_town_48"),
     ##cyrene
     (call_script, "script_give_village_to_center", "p_village_102", "p_castle_41"),
@@ -3149,6 +3149,9 @@ scripts_hardcoded = [
 
     # emesa
     (party_set_slot, "p_village_110", slot_town_center, "scn_village_emesa"),
+
+    # Egyptian village that does not belong to Thebae
+    (party_set_slot, "p_village_206", slot_town_center, "scn_village_egypt"), # Syene
 
     # some syrian and anatolian villages
     (party_set_slot, "p_village_199", slot_town_center, "scn_village_syria_1"),
