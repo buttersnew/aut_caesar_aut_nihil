@@ -5,6 +5,7 @@
     python tools/culture_maps/draw_regions.py provinces        # only some of the maps, see MAPS
     python tools/culture_maps/draw_regions.py --list           # every region: villages, distances, province; no maps
     python tools/culture_maps/draw_regions.py --far            # villages that are far away or nearer to another center
+    python tools/culture_maps/draw_regions.py --sizes          # number of villages per town and castle, size of the provinces
 
 A region is a town or castle with the villages that are bound to it. A province is all centers with the same province id.
 Both are read from the module. The end of data.py says what was changed and what could still be changed; the reasons are
@@ -30,14 +31,15 @@ REACH = {"regions": 24, "provinces": 40}  # land farther from every settlement t
 FILLS = [(247, 236, 208), (217, 232, 213), (208, 224, 240), (235, 220, 236), (226, 222, 212), (250, 222, 205)]
 BEFORE, NOW, LINE = (214, 40, 40), (20, 92, 200), (88, 88, 88)
 
-# file: (what, title, part of the campaign map, pixels per map unit, before the changes)
+# file: (what, title, part of the campaign map, pixels per map unit, provinces of which time: before, now or plan)
 MAPS = {
-    "regions": ("regions", "Regions: villages and their towns and castles", FRAME, 4, False),
-    "regions_west": ("regions", "Regions: the West", (-290, -100, -88, 112), 11, False),
-    "regions_middle": ("regions", "Regions: Germania, Danube, Balkans", (-172, 12, -20, 166), 12, False),
-    "regions_east": ("regions", "Regions: the East", (-10, 300, -150, 128), 8, False),
-    "provinces": ("provinces", "Provinces", FRAME, 4, False),
-    "provinces_before": ("provinces", "Provinces before the changes", FRAME, 4, True),
+    "regions": ("regions", "Regions: villages and their towns and castles", FRAME, 4, "now"),
+    "regions_west": ("regions", "Regions: the West", (-290, -100, -88, 112), 11, "now"),
+    "regions_middle": ("regions", "Regions: Germania, Danube, Balkans", (-172, 12, -20, 166), 12, "now"),
+    "regions_east": ("regions", "Regions: the East", (-10, 300, -150, 128), 8, "now"),
+    "provinces": ("provinces", "Provinces", FRAME, 4, "now"),
+    "provinces_before": ("provinces", "Provinces before the changes", FRAME, 4, "before"),
+    "provinces_plan": ("provinces", "Plan: big provinces divided", FRAME, 4, "plan"),
 }
 
 
@@ -80,12 +82,14 @@ class World:
     def bound_open(self):
         return {**self.today, **{v: row[1] for v, row in data.OPEN_REGIONS.items()}}
 
-    def provinces(self, before=False):
+    def provinces(self, when="now"):
         """Villages take the province of their center (loop over the villages in the script game_start)."""
         own = {s: self.all[s]["province"] for s in self.centers + list(self.model.minor_towns)}
-        if before:
+        if when == "before":
             own.update({c: row[1] for c, row in data.NEW_PROVINCES.items()})
-        return {**own, **{v: own[c] for v, c in (self.bound_before() if before else self.today).items()}}
+        if when == "plan":
+            own.update({c: name for name, (_, centers) in data.PLANNED_PROVINCES.items() for c in centers})
+        return {**own, **{v: own[c] for v, c in (self.bound_before() if when == "before" else self.today).items()}}
 
     def check(self):
         """Errors in the lists of data.py, and towns and castles without an owner."""
@@ -106,6 +110,9 @@ class World:
                 errors.append(f"{name}: unknown province {province}")
             elif self.all[c]["province"] == province:
                 errors.append(f"{name} is in {province}, so nothing was or would be changed")
+        planned = [c for _, centers in data.PLANNED_PROVINCES.values() for c in centers]
+        errors += [f"{c} in PLANNED_PROVINCES: no such center, or twice" for c in planned
+                   if c not in self.all or c.startswith("village") or planned.count(c) > 1]
         errors += [f"{self.name(v)}: center {self.name(c)} has no owner" for v, c in self.today.items()
                    if not self.model.owner.get(c)]
         left = set(self.today.values()) - set(self.bound_open().values())
@@ -133,6 +140,29 @@ def table(world, far):
     for c in sorted(world.centers, key=lambda c: (names[now[c]], c)):
         print(f"| {names[now[c]]} | {world.name(c)} (`{c}`) | {world.owner(c)} | "
               + ", ".join(f"{world.name(v)} {world.far(v, c):.0f}" for v in villages[c]) + " |")
+
+
+def sizes(world):
+    """How many villages belong to every town and castle, and how many settlements to every province, now and planned."""
+    count = {c: list(world.today.values()).count(c) for c in world.centers}
+    for what in ("town", "castle"):
+        row = {c: n for c, n in count.items() if c.startswith(what)}
+        print(f"{len(row)} {what}s, {sum(row.values())} villages, on average {sum(row.values()) / len(row):.1f}")
+        for n in sorted(set(row.values()), reverse=True):
+            found = [world.name(c) for c in row if row[c] == n]
+            print(f"  {n} villages: {len(found)}" + (f" ({', '.join(sorted(found))})" if len(found) < 20 else ""))
+    names = {**province_names(), **{name: name for name in data.PLANNED_PROVINCES}}
+    for when in ("now", "plan"):
+        members = defaultdict(list)
+        for s, p in world.provinces(when).items():
+            members[p].append(s)
+        print(f"\n{len(members)} provinces, {when}\n| Province | Settlements | Towns | Castles | Villages | Minor towns | Owners |")
+        print("|---|---|---|---|---|---|---|")
+        for p in sorted(members, key=lambda p: (-len(members[p]), names[p])):
+            kinds = [kind_of(s) for s in members[p]]
+            owners = sorted({world.owner(s) or "minor" for s in members[p]})
+            print(f"| {names[p]} | {len(kinds)} | {kinds.count('town')} | {kinds.count('castle')} | {kinds.count('village')} "
+                  f"| {kinds.count('minor')} | {', '.join(owners)} |")
 
 
 def numbers(world):
@@ -307,10 +337,10 @@ def draw_regions(world, title, frame, scale, terrain):
     return full
 
 
-def draw_provinces(world, title, frame, scale, terrain, before):
-    old, new = world.provinces(before=True), world.provinces()
-    now, color = (old, BEFORE) if before else (new, NOW)
-    names = province_names()
+def draw_provinces(world, title, frame, scale, terrain, when):
+    old, new, now = world.provinces("before"), world.provinces(), world.provinces(when)
+    before, plan, color = when == "before", when == "plan", BEFORE if when == "before" else NOW
+    names = {**province_names(), **{name: name for name in data.PLANNED_PROVINCES}}
     image, areas, land, cells, units, keys = background(world, terrain, frame, scale, now.get, REACH["provinces"])
     mix(image, (255, 255, 255), dm.edges(areas, 7) * 0.9)
     mix(image, (60, 60, 60), dm.edges(areas, 3) * 0.8)
@@ -319,13 +349,13 @@ def draw_provinces(world, title, frame, scale, terrain, before):
     at = lambda s: ((world.all[s]["x"] - x0) * scale, (y1 - world.all[s]["y"]) * scale)  # noqa: E731
     draw = ImageDraw.Draw(full)
     labels = dm.Labels(draw, cells.shape)
-    flagged = {**data.NEW_PROVINCES, **data.OPEN_PROVINCES}
+    flagged = {} if plan else {**data.NEW_PROVINCES, **data.OPEN_PROVINCES}
     for s in sorted(world.all, key=lambda s: (kind_of(s) != "village", s in flagged)):
         kind = kind_of(s)
         size = {"town": 6, "castle": 5, "village": 3, "minor": 5}[kind]
         if s in flagged:
             sign = mark("village", 8, color, s in data.OPEN_PROVINCES)
-        elif old[s] != new[s]:
+        elif (new[s] != now[s]) if plan else (old[s] != new[s]):
             sign = mark(kind, size + 1, color)
         else:
             sign = mark(kind, size, LINE if kind == "village" else INK)
@@ -350,18 +380,23 @@ def draw_provinces(world, title, frame, scale, terrain, before):
             half = min((i for i, c in enumerate(text) if c == " "), key=lambda i: abs(i - len(text) / 2))
             text = text[:half] + "\n" + text[half + 1:]
         labels.put(text, *labels.in_area(text, (cells == k) & on_land, part, f), f)
-    heading(full, title, "Labels as in the game. Reasons: docs/regions_and_provinces.md", [
-        (mark("town", 6), "Town"), (mark("castle", 5), "Castle"), (mark("village", 3, LINE), "Village"),
+    signs = [(mark("town", 6), "Town"), (mark("castle", 5), "Castle"), (mark("village", 3, LINE), "Village")]
+    if plan:
+        heading(full, title, "Not in the game. Reasons: docs/regions_and_provinces.md", signs + [
+            (mark("town", 7, color), "Town in a new province"), (mark("castle", 6, color), "Castle in a new province"),
+            (mark("village", 4, color), "Village in a new province")])
+        return full
+    heading(full, title, "Labels as in the game. Reasons: docs/regions_and_provinces.md", signs + [
         (mark("village", 8, color), "Center that got a new province"), (mark("village", 8, color, True), "Could change too"),
         (mark("village", 4, color), "Village that moved with it")])
     return full
 
 
 def render(name):
-    what, title, frame, scale, before = MAPS[name]
+    what, title, frame, scale, when = MAPS[name]
     world, terrain = World(), dm.mapinfo.load(dm.MAP_TXT)
     image = draw_regions(world, title, frame, scale, terrain) if what == "regions" else \
-        draw_provinces(world, title, frame, scale, terrain, before)
+        draw_provinces(world, title, frame, scale, terrain, when)
     path = os.path.join(OUT, name + ".png")
     image.save(path, optimize=True)
     return f"{os.path.relpath(path, ROOT)}: {image.width} x {image.height}, {os.path.getsize(path) // 1024} KB"
@@ -372,6 +407,7 @@ def main():
     parser.add_argument("maps", nargs="*", help="maps to draw (default: all): " + ", ".join(MAPS))
     parser.add_argument("--list", action="store_true", help="print the table of all regions and draw nothing")
     parser.add_argument("--far", action="store_true", help="print the villages that lie badly and draw nothing")
+    parser.add_argument("--sizes", action="store_true", help="print the sizes of regions and provinces and draw nothing")
     args = parser.parse_args()
     if set(args.maps) - set(MAPS):
         parser.error(f"unknown map; there are {', '.join(MAPS)}")
@@ -381,6 +417,9 @@ def main():
         sys.exit("data.py does not fit the module:\n  " + "\n  ".join(errors))
     if args.list or args.far:
         table(world, args.far)
+        return
+    if args.sizes:
+        sizes(world)
         return
     numbers(world)
     os.makedirs(OUT, exist_ok=True)

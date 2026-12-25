@@ -2,7 +2,7 @@
 
 Better names, better places and new settlements for the campaign map, for about AD 50-70. Who lived where is in [cultures_and_languages.md](cultures_and_languages.md).
 
-Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. They work in new games only. The new settlements of [section 4](#4-new-settlements) are still proposals. Which villages belong to which town, and which town to which province, was checked and changed after that, see [regions_and_provinces.md](regions_and_provinces.md). Three more changes came from there: Cirta and Iol Caesarea changed places, and so did the names of Scodra and Lissus.
+Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. So are the new settlements of [section 4](#4-new-settlements), except Marakanda. All of it works in new games only. Which villages belong to which town, and which town to which province, was checked and changed after that, see [regions_and_provinces.md](regions_and_provinces.md). Three more changes came from there: Cirta and Iol Caesarea changed places, and so did the names of Scodra and Lissus.
 
 - [1. In short](#1-in-short)
 - [2. Better names](#2-better-names)
@@ -17,8 +17,8 @@ Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game s
 
 - **The settlements were spread well.** From one to the next it is usually about 11 units (1 unit is about 10 km), there are few clusters, and most gaps are deserts.
 - **The names were the problem.** Many dots carried the name of a town that lies somewhere else. So a new name was mostly better than a new place: it costs one line and leaves no hole.
-- **First choice:** 50 changes. 28 settlements only get a better name, 14 only a better place, 8 both. 4 more settlements are proposed. They would close three large gaps.
-- **Second choice:** 10 more changes, and 9 more settlements are proposed. They are good too, but less urgent or less certain.
+- **First choice:** 50 changes. 28 settlements only get a better name, 14 only a better place, 8 both. 4 new settlements close three large gaps, but Marakanda is not in the game yet.
+- **Second choice:** 10 more changes and 9 more settlements.
 
 The worst mistakes that are now gone:
 
@@ -38,7 +38,7 @@ The worst mistakes that are now gone:
 | Usual distance to the next settlement (median) | 10.6 units | 10.7 | 10.8 |
 | Pairs closer than 7 units | 32 | 28 | 28 |
 
-The table counts the proposed new settlements too. It was measured before Scodra and Lissus changed names, and Cirta still counts as second choice in it.
+The table counts the new settlements too, with Marakanda. Without it the game has 459. It was measured before Scodra and Lissus changed names, and Cirta still counts as second choice in it.
 
 **Map 1: all changes and proposals**
 
@@ -152,28 +152,30 @@ The reasons describe the map before the change.
 
 ## 4. New settlements
 
-Proposals, not in the game. They fill real gaps. The map even shows painted oases without a town at Dumatha and Mothis already.
+**Twelve of the thirteen proposals are in the game now**, six castles and six villages. They fill real gaps. Where it was possible, a castle came together with a village of its own. Only Marakanda is still a proposal.
+
+| Name | Id | Place | Belongs to | Province, owner | Why |
+|---|---|---|---|---|---|
+| **Volubilis** | `castle_92` | (-269, -48) | castle with Sala | Mauretania Tingitana, Rome | Fought for Rome in the war of Aedemon and was rewarded by Claudius in AD 44 (IAM II 448) |
+| **Sala** (Rabat) | `village_290` | (-280.5, -48.5) | Volubilis | the same | A town on the Atlantic near the southern border of the province (Camporeale et al. 2022, pp. 1-2 of the free copy), "upon the very verge of the desert" (Pliny 5.5) |
+| **Hibis** (Kharga) | `castle_93` | (62, -128) | castle with Mothis | Aegyptus, Rome | The town of the oasis of Kharga, between Mothis and the Nile |
+| **Mothis** (Dakhla) | `village_291` | (49, -136) | Hibis | the same | The "ancient and modern capital of the oasis" (Bagnall et al. 2015, introduction). First choice |
+| **Dumatha** (Dumat al-Jandal) | `castle_94` | (139, -66) | castle with Thaima | Arabia Petraea, Nabatu | Closes a gap of 43 units. In AD 45 there were a temple of Dushara and a fort under King Malichos II (Charloux and Loreto). First choice |
+| **Thaima** (Tayma) | `village_292` | (128, -88) | Dumatha | the same | An oasis on the way from Hegra to Dumatha (Ptolemy 6.7.29), part of the Nabataean kingdom by the turn of the era at the latest (Watkins 2020, p. 23) |
+| **Antiochia Margiana** (Merv) | `castle_95` | (277, 92) | castle, took Sarakhs from Nishapur | Parthia, Parthians | A large oasis town (Pliny 6.46-47) |
+| **Forum Iulii** (Fréjus) | `castle_96` | (-161, 39) | castle, took Batiana from Massilia | Narbonensis, Rome | A Roman colony on the coast (Pliny 3.35). A port |
+| **Heraclea Pontica** | `castle_97` | (30, 33) | castle, took Amastris from Sinope | Pontus, Rome | A town on the Black Sea with the harbour Acone (Pliny 6.4). A port. It was proposed at (31, 30), but that is inland on the game map |
+| **Ammonium** (Siwa) | `village_293` | (10, -97) | Thebae | Aegyptus, Rome | Famous for the oracle of Hammon (Pliny 5.31). First choice |
+| **Lucus Augusti** (Lugo) | `village_294` | (-275.5, 46.5) | Augusta | Tarraconensis, Rome | The seat of a district of north-western Spain (Pliny 3.28) |
+| **Ptolemais Theron** | `village_295` | (150.8, -180.2) | Axum | Axum, Axum | "A little market-town on the shore", without a harbour (Periplus 3; Schneider 2019). The coast there is empty. No port in the game either |
+
+They use scenes that exist already, from other places of the same culture. The regions are explained in [regions_and_provinces.md](regions_and_provinces.md#3-regions).
+
+**Still a proposal**
 
 | Name | Place | As | Why |
 |---|---|---|---|
-| **Marakanda** (Samarkand) | (290, 98) | Town of the Sogdians, a new small faction | Closes the largest gap inside the map: 56 units to the next settlement. The home of the [Sogdians](cultures_and_languages.md#the-saka-culture-becomes-sogdian-and-the-dahae-sarmatian) (Ptolemy 6.11.9) |
-| **Dumatha** (Dumat al-Jandal) | (139, -66) | Village or castle of the Nabatu | Closes a gap of 43 units. In AD 45 there were a temple of Dushara and a fort under King Malichos II (Charloux and Loreto) |
-| **Ammonium** (Siwa) | (10, -97) | Village of Alexandria | Together with Mothis it closes a gap of 50 units. Famous for the oracle of Hammon (Pliny 5.31) |
-| **Mothis** (Dakhla) | (49, -136) | Village of Thebae | The "ancient and modern capital of the oasis" (Bagnall et al. 2015, introduction) |
-
-**Second choice**
-
-| Name | Place | As | Why |
-|---|---|---|---|
-| Antiochia Margiana (Merv) | (277, 92) | Village of the Parthians | A large oasis town (Pliny 6.46-47). Only 14 units from Marakanda |
-| Volubilis | (-269, -48) | Village of Tingis | Fought for Rome in the war of Aedemon and was rewarded by Claudius in AD 44 (IAM II 448) |
-| Sala (Rabat) | (-280.5, -48.5) | Village of Tingis | A town on the Atlantic near the southern border of the province (Camporeale et al. 2022, pp. 1-2 of the free copy), "upon the very verge of the desert" (Pliny 5.5). Makes the gap on the coast of Morocco smaller |
-| Hibis (Kharga) | (62, -128) | Village of Thebae | The town of the oasis of Kharga, between Mothis and the Nile |
-| Thaima (Tayma) | (128, -88) | Village of Hegra | An oasis on the way from Hegra to Dumatha (Ptolemy 6.7.29), part of the Nabataean kingdom by the turn of the era at the latest (Watkins 2020, p. 23) |
-| Ptolemais Theron | (150.8, -180.2) | Village of Axum or Medewi | "A little market-town on the shore", without a harbour (Periplus 3; Schneider 2019). The coast there is empty |
-| Heraclea Pontica | (31, 30) | Village of Nicomedia | A town on the Black Sea (Pliny 6.4) |
-| Forum Iulii (Fréjus) | (-161, 39) | Village of Massilia | A Roman colony on the coast (Pliny 3.35) |
-| Lucus Augusti (Lugo) | (-275.5, 46.5) | Village of Augusta | The seat of a district of north-western Spain (Pliny 3.28) |
+| **Marakanda** (Samarkand) | (290, 98) | Town of the Sogdians, a new small faction | Closes the largest gap inside the map: 56 units to the next settlement before Antiochia Margiana was added, now 14. The home of the [Sogdians](cultures_and_languages.md#the-saka-culture-becomes-sogdian-and-the-dahae-sarmatian) (Ptolemy 6.11.9) |
 
 **Samarkand itself** cannot be reached: the land north of the Oxus is closed on the game map. So Marakanda stands 37 units south-west of its real place, on this side of the river. To put it right, `map.txt` needs a ford across the Oxus, made with the map editor. Without the editor, Omana in the Gulf, the ports of Oman and Malta are out of reach as well.
 
@@ -201,11 +203,11 @@ Some gaps should stay empty too: the Empty Quarter of Arabia (55 units to the ne
 | Komana (`village_163`) | Antiochia | Melitene, province Cappadocia |
 | Carmana (`village_130`) | Ctesiphon | Hormirzad, province Persia |
 
-  27 more villages and 15 provinces were changed afterwards, among them Mogontiacum, which is in Germania Superior now. See [regions_and_provinces.md](regions_and_provinces.md).
+  30 more villages and 15 provinces were changed afterwards, among them Mogontiacum, which is in Germania Superior now. See [regions_and_provinces.md](regions_and_provinces.md).
 
 - **The culture** in the game was not changed. What the research says mostly stays as in [section 7 of the other document](cultures_and_languages.md#7-settlements-with-the-wrong-culture). With the new names it changes for six: Nisibis and Zeugma are Syrian, Candanum and Pessium Sarmatian, Ammaedara Roman, and Carmana can stay Parthian.
 - **Chersonesus is a port.** Its harbour still faces the sea: the icon looks to 240 degrees, and the water is 1.2 units away there. It was not tested in the game yet.
-- **A new village** needs an elder, a scene and a town it belongs to. **A new castle** also needs a seneschal, a slave trader, a hall and a prison. The Sogdians need a [small faction](../.claude/skills/warband-factions/references/minor-and-bandit.md): one town, a ruler and raiders. New settlements move the numbers of all later ones.
+- **A new village** needs an elder, a scene and a town it belongs to. **A new castle** also needs a seneschal, a slave trader, a hall and a prison. The twelve new settlements have all of that. The Sogdians need a [small faction](../.claude/skills/warband-factions/references/minor-and-bandit.md): one town, a ruler and raiders. New settlements move the numbers of all later ones.
 - **A new game is needed** for all of it, because savegames keep the names and places of the settlements.
 - After another change in the game, the names in [sources.md](sources.md) and in `tools/culture_maps/data.py` must follow.
 
@@ -215,7 +217,7 @@ Some gaps should stay empty too: the Empty Quarter of Arabia (55 units to the ne
 - **From degrees to the game map:** 96 well-known towns serve as fixed points. Every one of them was predicted from the other 95. The mean error is 5 units, and 9 of 10 are less than 8.3 units off. So "off" below about 8 means: it fits.
 - **Every proposed place** lies on land that can be reached on foot, at least half a unit from water and mountains. That was measured on the terrain of the game map itself (`map.txt`). No proposal makes a new pair closer than 7 units.
 - **A gap** is measured from the point on reachable land that is farthest from all settlements.
-- The changes stand in `CHANGES` and the proposed settlements in `NEW_SETTLEMENTS` in `tools/culture_maps/data.py`. `python tools/culture_maps/draw_maps.py proposals` draws the three maps.
+- The changes stand in `CHANGES`, the new settlements in `ADDED` and the proposed ones in `NEW_SETTLEMENTS` in `tools/culture_maps/data.py`. `python tools/culture_maps/draw_maps.py proposals` draws the three maps.
 
 ## 8. Sources
 

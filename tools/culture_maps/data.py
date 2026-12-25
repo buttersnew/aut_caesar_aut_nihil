@@ -245,6 +245,7 @@ PLACES = {
     "Valentia": ("roman", "latin", "hispano_iberian"),
     "Larnum": ("roman", "latin", "hispano_iberian"),
     "Emporiae": ("roman", "latin", "greek"),
+    "Lucus Augusti": ("hispanic", "lusitanian", "latin"),
     "Caesaraugusta": ("roman", "latin", "hispano_iberian"),
     "Carca": ("roman", "latin", "hispano_iberian"),
     "Carthago Nova": ("roman", "latin", None),
@@ -294,6 +295,7 @@ PLACES = {
     "Iconium": ("anatolian", "lycaonian", "greek"),
     "Pompeiopolis": ("anatolian", "paphlagonian", "greek"),
     "Amastris": ("greek", "greek", None),
+    "Heraclea Pontica": ("greek", "greek", None),
     # Syria, Mesopotamia, Iran
     "Sidon": ("syrian", "aramaic", "greek"),
     "Zeugma": ("syrian", "aramaic", "greek"),
@@ -330,6 +332,9 @@ PLACES = {
     "Tingis": ("berber", "libyan", "latin"),
     "Tocolisda": ("berber", "libyan", None),
     "Paretonium": ("berber", "libyan", "greek"),
+    "Ammonium": ("egyptian", "egyptian", "libyan"),
+    "Volubilis": ("berber", "libyan", "punic"),
+    "Ptolemais Theron": ("blemmyan", "blemmyan", "greek"),
     "Berenike": ("egyptian", "egyptian", "greek", ALONE),
     "Suche": ("blemmyan", "blemmyan", None),
     "Avalites": ("barbaroi", "barbaroi", None),
@@ -460,21 +465,26 @@ CHANGES = {
     "village_273": ("Koloe", "Koloe", (163.186, -222.394), 1),
 }
 
+# Settlements that were added to the campaign map; docs/map_proposals.md gives the reasons and sources.
+# Settlement id: (its name, 1 = first choice, 2 = second choice)
+ADDED = {
+    "castle_92": ("Volubilis", 2),
+    "castle_93": ("Hibis", 2),
+    "castle_94": ("Dumatha", 1),
+    "castle_95": ("Antiochia Margiana", 2),
+    "castle_96": ("Forum Iulii", 2),
+    "castle_97": ("Heraclea Pontica", 2),
+    "village_290": ("Sala", 2),
+    "village_291": ("Mothis", 1),
+    "village_292": ("Thaima", 2),
+    "village_293": ("Ammonium", 1),
+    "village_294": ("Lucus Augusti", 2),
+    "village_295": ("Ptolemais Theron", 2),
+}
+
 # New settlements that are only proposed; the game has none of them: (name, x, y, 1 = first choice, 2 = second choice)
 NEW_SETTLEMENTS = [
-    ("Ammonium", 10, -97, 1),
-    ("Dumatha", 139, -66, 1),
     ("Marakanda", 290, 98, 1),
-    ("Mothis", 49, -136, 1),
-    ("Antiochia Margiana", 277, 92, 2),
-    ("Forum Iulii", -161, 39, 2),
-    ("Heraclea Pontica", 31, 30, 2),
-    ("Hibis", 62, -128, 2),
-    ("Lucus Augusti", -275.5, 46.5, 2),
-    ("Ptolemais Theron", 150.8, -180.2, 2),
-    ("Sala", -280.5, -48.5, 2),
-    ("Thaima", 128, -88, 2),
-    ("Volubilis", -269, -48, 2),
 ]
 
 # Regions that were changed: the village belongs to another town or castle now; docs/regions_and_provinces.md gives the
@@ -486,6 +496,7 @@ REGIONS = {
     "village_147": ("Carca", "town_32", "Tarraco"),
     "village_229": ("Palma", "castle_1", "Carthago Nova"),
     # Gaul and the Rhine
+    "village_39": ("Batiana", "town_4", "Massilia"),
     "village_54": ("Cenabum", "town_12", "Lugdunum"),
     "village_61": ("Treverorum", "castle_24", "Mogontiacum"),
     "village_70": ("Viviscus", "town_12", "Lugdunum"),
@@ -508,9 +519,11 @@ REGIONS = {
     # Iran
     "village_93": ("Gazaca", "town_39", "Ecbatana"),
     "village_136": ("Syrazur", "town_39", "Ecbatana"),
+    "village_250": ("Sarakhs", "town_51", "Nishapur"),
     "village_253": ("Birjand", "town_52", "Rhagae"),
     "village_256": ("Ghazwin", "castle_80", "Meyaneh"),
     # Egypt
+    "village_206": ("Syene", "town_48", "Thebae"),
     "village_207": ("Memphis", "town_48", "Thebae"),
     # Africa: the town of Cirta became Iol Caesarea, see TOWN_BEFORE
     "village_48": ("Saldae", "town_21", "Iol Caesarea"),
@@ -527,7 +540,6 @@ OPEN_REGIONS = {
     "village_2": ("Seria Fama Iulia", "castle_2", "Gades"),
     "village_6": ("Cecilionicum", "town_31", "Augusta Emerita"),
     "village_47": ("Avaricum", "town_2", "Lutetia"),
-    "village_206": ("Syene", "castle_91", "Berenike"),
 }
 
 # Provinces that were changed. Town, castle or minor town: (its name, province before)
@@ -538,12 +550,12 @@ NEW_PROVINCES = {
     "town_44": ("Lavatinae", "brit_cale"),
     "castle_4": ("Vindobona", "germ_noric"),
     "castle_20": ("Singidunum", "cent_panno"),
+    "castle_39": ("Siscia", "cent_panno"),
     "town_9": ("Drobeta", "balk_moesia_sup"),
     "castle_7": ("Netindava", "east_sam"),
     "castle_54": ("Hara", "asia_assy"),
     "town_39": ("Ecbatana", "asia_assy"),
     "castle_80": ("Meyaneh", "asia_media"),
-    "town_40": ("Dura Europos", "asia_osreon"),
     "castle_81": ("Turres", "afrc_maur"),
     "town_53": ("Larbas", "afrc_maur_ting"),
     "baquates_town_1": ("Tocolisda", "afrc_afrc"),
@@ -552,4 +564,20 @@ NEW_PROVINCES = {
 # Provinces that could still be changed. Town, castle or minor town: (its name, better province)
 OPEN_PROVINCES = {
     "castle_19": ("Candanum", "cent_dac"),
+}
+
+# Plan for the big provinces: new province: (step, towns, castles and minor towns that would go to it). Not in the game;
+# docs/regions_and_provinces.md gives the reasons
+PLANNED_PROVINCES = {
+    "Brigantia": (1, ["town_44", "castle_5"]),
+    "Ordovicia": (1, ["town_1", "castle_14"]),
+    "Dacia Porolissensis": (2, ["town_42", "castle_67"]),
+    "Getia": (2, ["castle_18", "castle_7"]),
+    "Agri Decumates": (3, ["town_45"]),
+    "Ingaevonia": (3, ["castle_8", "castle_22", "castle_36", "danish_town_1"]),
+    "Lugia": (3, ["town_49", "castle_52"]),
+    "Numidia": (4, ["castle_43", "castle_81"]),
+    "Asturia et Callaecia": (4, ["town_3"]),
+    "Sophene": (4, ["town_17", "castle_38"]),
+    "Hadramautum": (4, ["town_59"]),
 }

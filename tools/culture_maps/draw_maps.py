@@ -514,11 +514,18 @@ def proposals(places):
             continue
         result.append({"id": pid, "name": name, "note": f"was {old}" if name != old else "", "x": s["x"], "y": s["y"],
                        "from": spot, "hue": RENAMED if name != old else MOVED, "second": choice == 2})
+    for pid, (name, choice) in data.ADDED.items():
+        s = today.get(pid)
+        if not s or s["name"] != name:
+            unknown.append(f"{pid}: called {s['name'] if s else 'nothing'} in the module, not {name}")
+            continue
+        result.append({"id": pid, "name": name, "note": "", "x": s["x"], "y": s["y"], "from": None, "hue": NEW,
+                       "second": choice == 2})
     for name, x, y, choice in data.NEW_SETTLEMENTS:
-        result.append({"id": None, "name": name, "note": "", "x": x, "y": y, "from": None, "hue": NEW,
+        result.append({"id": None, "name": name, "note": "proposal", "x": x, "y": y, "from": None, "hue": NEW,
                        "second": choice == 2})
     if unknown:
-        sys.exit("CHANGES in data.py does not fit the module:\n  " + "\n  ".join(unknown))
+        sys.exit("CHANGES or ADDED in data.py does not fit the module:\n  " + "\n  ".join(unknown))
     return result
 
 
@@ -600,13 +607,13 @@ def draw_proposals(title, frame, scale, places, marks, terrain):
             labels.beside(s["name"], *at(s["x"], s["y"]), "regular", 18, INK_2, limit=4)
 
     draw.text((40, 28), title, font=font("bold", 50), fill=INK)
-    draw.text((40, 96), "Names and places are in the game, the new settlements are not. Reasons: docs/map_proposals.md", font=font("regular", 26),
+    draw.text((40, 96), "In the game, except the settlement marked as a proposal. Reasons: docs/map_proposals.md", font=font("regular", 26),
               fill=INK_2)
     f = font("regular", 23)
     left = image.shape[1] - 1160
     for column, rows in enumerate((((STAYS, False, "Stays as it is"), (RENAMED, False, "New name, same place"),
                                     (MOVED, True, "Same name, new place")),
-                                   ((RENAMED, True, "New name and new place"), (NEW, False, "New settlement (proposal)"),
+                                   ((RENAMED, True, "New name and new place"), (NEW, False, "New settlement"),
                                     (None, False, "White centre: second choice")))):
         for row, (hue, moved, text) in enumerate(rows):
             x, y = left + column * 540, 36 + row * 39
