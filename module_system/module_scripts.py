@@ -64320,7 +64320,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_31", slot_town_port, 1), # Miletus
     (party_set_slot, "p_castle_11", slot_town_port, 1), # Genua
     (party_set_slot, "p_castle_46", slot_town_port, 1), # Caesarea
-    (party_set_slot, "p_castle_27", slot_town_port, 1), # Polemonion
+    (party_set_slot, "p_castle_27", slot_town_port, 1), # Sinope
     (party_set_slot, "p_castle_35", slot_town_port, 1), # selona
     (party_set_slot, "p_town_4", slot_town_port, 1),
     (party_set_slot, "p_town_6", slot_town_port, 1),

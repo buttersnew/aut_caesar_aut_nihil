@@ -354,9 +354,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_240", "p_castle_72"),
 
     (call_script, "script_give_village_to_center", "p_village_75", "p_castle_9"),
-    (call_script, "script_give_village_to_center", "p_village_78", "p_castle_9"),
-
-    (call_script, "script_give_village_to_center", "p_village_78", "p_castle_4"),
+    (call_script, "script_give_village_to_center", "p_village_78", "p_castle_72"),
 
     (call_script, "script_give_village_to_center", "p_village_195", "p_castle_12"),
 
@@ -406,7 +404,7 @@ scripts_hardcoded = [
 
     (call_script, "script_give_village_to_center", "p_village_90", "p_town_10"),
     (call_script, "script_give_village_to_center", "p_village_88", "p_town_10"),
-    (call_script, "script_give_village_to_center", "p_village_85", "p_town_10"),
+    (call_script, "script_give_village_to_center", "p_village_85", "p_town_8"),
 
     (call_script, "script_give_village_to_center", "p_village_166", "p_castle_31"),
     (call_script, "script_give_village_to_center", "p_village_43", "p_castle_27"),
@@ -414,7 +412,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_157", "p_castle_28"),
     ##syria
     (call_script, "script_give_village_to_center", "p_village_201", "p_town_22"),
-    (call_script, "script_give_village_to_center", "p_village_163", "p_town_22"),
+    (call_script, "script_give_village_to_center", "p_village_163", "p_castle_28"),
     (call_script, "script_give_village_to_center", "p_village_199", "p_town_22"),
     (call_script, "script_give_village_to_center", "p_village_110", "p_town_22"),
     ##judea
@@ -672,7 +670,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_99", "p_town_40"),
     (call_script, "script_give_village_to_center", "p_village_171", "p_town_40"),
 
-    (call_script, "script_give_village_to_center", "p_village_130", "p_town_27"),
+    (call_script, "script_give_village_to_center", "p_village_130", "p_castle_79"),
     (call_script, "script_give_village_to_center", "p_village_172", "p_castle_55"),
     (call_script, "script_give_village_to_center", "p_village_257", "p_castle_65"),
     (call_script, "script_give_village_to_center", "p_village_127", "p_town_27"),

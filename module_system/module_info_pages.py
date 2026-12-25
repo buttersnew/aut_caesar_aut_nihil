@@ -223,13 +223,13 @@ which the enemy has laid. Additionally, on the battlefield you will encounter bu
 
 ("aor", "AOR Recruitment", "All Auxiliary cohorts are listed here:^^\
 Cohors Alporum: recruitable in barracks in: Augusta Vindelicorum, Vindobona, Mediolanum, Genua^\
-Cohors Maurorum: recruitable in barracks in: Cirta, Carthago, Leptis Magna, Utika^\
+Cohors Maurorum: recruitable in barracks in: Cirta, Carthago, Leptis Magna, Ammaedara^\
 Cohors Hispanorum: recruitable in barracks in: Augusta, Tarraco, Tolosa, Carthago Nova, Cordoba, Gades, Augusta Emerita^\
 Cohors Tungrorum: recruitable in barracks in: Treverorum,  Colonia Agrippina, Tulisurquium, Flevum Tulifurdum^\
 Cohors Gallorum: recruitable in barracks in: Lugdunum, Burdigala, Massalia, Lutetia^\
-Cohors Batavorum: recruitable in barracks in: Mogantiacum, Argentorate, Rhetindovinum, Lugidunum, Ekolisma, Uburzis^\
+Cohors Batavorum: recruitable in barracks in: Mogantiacum, Argentorate, Rhetindovinum, Lugidunum, Eburodunum, Uburzis^\
 Cohors Brittonum: recruitable in barracks in: Londinium, Deva, Castellum, Eboracum, Durnovaria^\
-Cohors Thracum: recruitable in barracks in: Byzantium, Novae, Tomis, Nicopolis_ad_Haemun, Heraclea,  Viminacium^\
+Cohors Thracum: recruitable in barracks in: Byzantium, Novae, Tomis, Prista, Singidunum, Viminacium^\
 Cohors Petreorum (recruitable in barracks in: Petra, Masada, Tyrus, Hierosolyma, Miletus^\
 Ala Batavorum: recruitable in barracks in: can be recruited where cohors batavorum can be recruited^\
 Ala Commagenorum: recruitable in barracks in: Panticapaeum, Melitene, Trapezus, Nikomedia ^\
