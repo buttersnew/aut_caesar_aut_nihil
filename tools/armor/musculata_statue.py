@@ -64,13 +64,15 @@ def waist(lod):
     n, cols, steps = ((24, (-1, 1), 2), (18, (-1, 1), 2), (14, (-1, 1), 1))[lod]
     knee = lambda a: rim(a)[0][2] - KNEE
     gap, out = ((-.012, 0), (-.014, .002), (-.014, .008))[lod]     # coarse straps need more room between the tiers
-    K.tier(b, SKIRT, n, (lambda a: rim(a)[0][2] - .012) if lod < 2 else knee, .598, gap, rng, shift=.5, columns=(-1, 1), steps=max(1, steps - 1), width=1.06, ao=(.35, .92), tuck=.014, bend=(knee, BEND) if lod < 2 else (), weight=hanging,
+    K.tier(b, SKIRT, n, knee, .598, gap, rng, shift=.5, columns=(-1, 1), steps=max(1, steps - 1), width=1.06, ao=(.35, .92), tuck=.014, bend=(BEND,) if lod < 2 else (), weight=hanging, back=lod < 2,
            swing=({-24: -11, 33: -13, 152: 12, -118: -11} if lod < 2 else None))
-    K.tier(b, SKIRT, n, lambda a: rim(a)[0][2] - .012, .742, out, rng, columns=cols, steps=steps, width=1.06, ao=(.35, .95), bend=(knee, BEND) if lod < 2 else (knee,), weight=hanging,
+    K.tier(b, SKIRT, n, lambda a: rim(a)[0][2] - .012, .742, out, rng, columns=cols, steps=steps, width=1.06, ao=(.35, .95), bend=(knee, BEND) if lod < 2 else (knee,), weight=hanging, back=lod == 0,
            swing=({-42: -14, 12: -14, -140: 12, 168: -13} if lod < 2 else None))
     weight = hanging
     m = (26, 18, 14)[lod]
-    K.lappets(b, SKIRT, m, lambda a: rim(a, .002), 0, [2, 0, 3, 1], .5, .019, weight, top=.17, down=.035, reach=.046, ao=(.30, .95), detail=0)
+    if lod < 2:
+        K.ceiling(b, 12, lambda a, z: SKIRT.point(a, z, -.004)[0], lambda a: BEND, .30, weight)
+    K.lappets(b, SKIRT, m, lambda a: rim(a, .002), 0, [2, 0, 3, 1], .5, .019, weight, top=.17, down=.035, reach=.046, ao=(.30, .95), detail=0, back=lod == 0)
     K.lappets(b, SKIRT, m, lambda a: rim(a, .007), 0, [0, 1, 2, 3], 0, .027, weight, top=.10, down=-.006, ao=(.55, 1.0), detail=lod == 0)
     return b.skin()
 
@@ -179,7 +181,7 @@ def girdle(lod, body):
     return b.skin()
 
 
-FOLDS = {0: ([0, .05, .20, .35, .50, .65, .80, .93, 1], [0, .8, 1, .25, 1, .25, 1, .75, 0]),      # place and height
+FOLDS = {0: ([0, .06, .22, .38, .54, .72, .90, 1], [0, .9, 1, .2, 1, .2, .85, 0]),      # place and height
          1: ([0, .10, .32, .55, .80, 1], [0, 1, .1, 1, .7, 0]), 2: ([0, .10, .35, .65, 1], [0, 1, .2, .9, 0])}
 
 
@@ -247,7 +249,7 @@ def cloak(lod, solid, near=None, wide=1.0, drop=0.0):
         line = [((p[0], p[1], p[2] - drop * np.sin(np.pi * i / 10) * (i < 10)), w * (1 + (wide - 1) * min(1, i / 4)), a, g) for i, (p, w, a, g) in enumerate(line)]
     if near:
         line = [((p[0], min(p[1], near(p[0], p[2])), p[2]), *q) if q[2] < 30 else (p, *q) for p, *q in line]
-    line = [line[i] for i in ((0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 14), (0, 2, 4, 6, 8, 10, 12, 14), (0, 3, 5, 8, 10, 12, 14))[lod]]
+    line = [line[i] for i in ((0, 2, 3, 5, 6, 8, 9, 10, 12, 14), (0, 2, 4, 6, 8, 10, 12, 14), (0, 3, 5, 8, 10, 12, 14))[lod]]
     swag(b, line, solid, weight, .016, (640, None, 170, 860), FOLDS[lod], (.012, .013, .018)[lod])
     back = [((.150, .066, 1.525), .036, .4, 45), ((.150, .022, 1.545), .076, .9, 80), ((.150, -.035, 1.546), .112, .9, 105), ((.144, -.095, 1.525), .130, .7, 135),
             ((.134, -.155, 1.490), .130, .3, 155)]
@@ -260,7 +262,7 @@ def pin(lod, solid):
     b = S.Builder()
     n = unit(np.array([.22, .72, .66])); c = S.closest([(.150, .068, 1.535)], solid)[0][0] + n * .024
     w = S.sample_weights([c], solid)[0]
-    K.brooch(b, c, n, np.array([0, 0, 1.0]), .031, lambda p: w, 0, .009, (10, 8, 6)[lod], back=True)
+    K.brooch(b, c, n, np.array([0, 0, 1.0]), .031, lambda p: w, 0, .009, (8, 8, 6)[lod], back=True)
     return b.skin()
 
 
@@ -295,7 +297,7 @@ def fit_tunic(t, body, lod=0):
 
 def mantle(b, lod, hang):
     """Back of the cloak: hangs from shoulder to shoulder in deep folds, seen from both sides, with a woven hem."""
-    n = (15, 11, 7)[lod]
+    n = (13, 11, 7)[lod]
     heights = ((1.530, 1.568, 1.52, 1.36, 1.02, .622, .600), (1.530, 1.568, 1.50, 1.20, .622, .600), (1.53, 1.568, 1.42, .600))[lod]
     u = np.linspace(-1, 1, n)
     rng = np.random.default_rng(3)
@@ -334,7 +336,7 @@ def mantle(b, lod, hang):
         def row(r, tex):
             out = []
             for j in range(n):
-                q = P[r, j] - N[r, j] * (.0 if sgn > 0 else .004)
+                q = P[r, j] - N[r, j] * (0 if sgn > 0 or j in (0, n - 1) or r == len(heights) - 1 else .004)     # the edges are shared
                 shade = dim * ((.52 + .48 * ridge[j]) if sgn > 0 else (.72 - .16 * (j // 2 % 2)))
                 out.append(b.vert(q, N[r, j] * sgn, tex(r, j), shade, w[r, j]))
             return out
@@ -342,10 +344,20 @@ def mantle(b, lod, hang):
         rows = [row(r, body) for r in range(0 if sgn > 0 else 1, hem + 1)]
         # behind, only the folds that lie next to the body: flat cloth between them stays inside the front side
         near = [j for j in range(n) if sgn > 0 or j in (0, n - 1) or wave[j] < 0]
-        b.grid([[r[j] for j in near] for r in rows])
+        b.grid([[r[j] for j in near] for r in rows[:-1]])
+        up, low = rows[-2:]
+        if sgn > 0:                                              # split like the back side, or the two cut through each other
+            for j in range(n - 1):
+                b.tri(up[j], up[j + 1], low[j + (wave[j] < 0)]); b.tri(low[j], low[j + 1], up[j + (wave[j] > 0)])
+        else:                                                    # the hem has all folds again, or one looks into them from below
+            for i0, i1 in zip(near, near[1:]):
+                half = (i0 + i1 + 1) // 2
+                for q in range(i0, i1):
+                    b.tri(up[i0 if q < half else i1], low[q], low[q + 1])
+                b.tri(up[i0], up[i1], low[half])
         if hem < len(heights) - 1:                               # woven border along the hem, taken from the side of the picture
             band = lambda r, j: K.uv(seam(260 + 560 * (u[j] + 1) / 2) + 30 - 37 * (r - hem), 260 + 560 * (u[j] + 1) / 2)
-            b.grid([[r[j] for j in near] for r in (row(hem, band), row(hem + 1, band))])
+            b.grid([row(hem, band), row(hem + 1, band)])
 
 
 def build(src, lod, heavy=False):
@@ -353,7 +365,7 @@ def build(src, lod, heavy=False):
     get = lambda n: S.Skin.from_brf(src[n])
     body = simplify(get(f"{BODY}{ext}.3"), (.72, .75, 1)[lod])
     solid0 = get(f"{BODY}.3")
-    tunic = fit_tunic(simplify(get(f"{TUNIC}{ext}"), (.62, .72, 1)[lod], joints=.035), solid0, lod)
+    tunic = fit_tunic(simplify(get(f"{TUNIC}{ext}"), (.52, .66, 1)[lod], joints=.035), solid0, lod)
     tunic0 = fit_tunic(get(TUNIC), solid0)
     hang = get(f"{CAPE}.1")                                       # only its weights are used
     solid = S.join([solid0, tunic0])
@@ -368,6 +380,11 @@ def build(src, lod, heavy=False):
     if heavy:                                                     # no sleeves under the iron
         q = tunic.pos[tunic.tris]
         tunic = tunic.keep(~((np.abs(q[..., 0]).max(1) > .290) & (q[..., 2].min(1) > 1.25)))
+    # The inner side of the source is a flat bowl that comes through the skirt when a leg swings.
+    q = tunic.pos[tunic.tris]; f = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+    tunic = tunic.keep(~((q[..., 2].max(1) < .80) & ((f * q.mean(1))[:, :2].sum(1) < 0)))
+    q = tunic.pos[tunic.tris]
+    tunic = S.join([tunic, S.lining(tunic.keep(q[..., 2].min(1) < .90), .80)])
     b = S.Builder(); mantle(b, lod, hang); back = b.skin()
     folds = cloak(lod, solid)
     brooch = pin(lod, solid)

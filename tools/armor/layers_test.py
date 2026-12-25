@@ -22,7 +22,9 @@ def main(brf, names, skeletons, common):
         straps = next(S.Skin.from_brf(m) for m in ms if m["material"].startswith("pteruges"))
         cloth = next(S.Skin.from_brf(m) for m in ms if "tunic" in m["material"] or "cloth" in m["material"])
         y = (1 - straps.uv[straps.tris][..., 1].mean(1)) * 1024
-        low = straps.pos[straps.tris][..., 2].max(1) < 1.07
+        q = straps.pos[straps.tris]
+        front = (np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]) * q.mean(1))[:, :2].sum(1) > 0       # back sides always face the tunic
+        low = (q[..., 2].max(1) < 1.07) & front
         x = straps.uv[straps.tris][..., 0].mean(1) * 1024
         lap = low & (y > min(K.LAP_Y)) & (y < max(K.LAP_Y) + K.LAP_H) & (x < 960)
         L, T = straps.keep(lap), straps.keep(low & (y < K.END + 5) & (x < 960))

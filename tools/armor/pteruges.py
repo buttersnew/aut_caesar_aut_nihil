@@ -128,6 +128,7 @@ def stations(points, normals, widths, rows, shades):
 
 def strap(b, st, cell, weight, columns=(-1, 0, 1), sink=.008, edge=.80, back=False, roundness=.55, stiff=True):
     """Strap with a curved cross-section. columns: positions across, sink: how far the edges lie behind the middle.
+    back: the strap also gets a back side, "end": only its last piece, which one sees from below.
     stiff: one weight for the whole width, so the strap keeps its width and the straps slide apart when the legs spread."""
     rows, rear = [], []
     for s in st:
@@ -143,11 +144,11 @@ def strap(b, st, cell, weight, columns=(-1, 0, 1), sink=.008, edge=.80, back=Fal
         rows.append(r); rear.append(q)
     b.grid(rows)
     if back:
-        b.grid([q[::-1] for q in rear[1:]])
+        b.grid([q[::-1] for q in (rear[-2:] if back == "end" else rear[1:])])
 
 
-def lappet(b, c, n, down, width, row, cell, weight, top=0.0, bulge=.004, ao=(.6, 1.0), detail=2):
-    """Round-ended lappet hanging from c. top: share of the texture that is skipped at the upper end."""
+def lappet(b, c, n, down, width, row, cell, weight, top=0.0, bulge=.004, ao=(.6, 1.0), detail=2, back=False):
+    """Round-ended lappet hanging from c. top: share of the texture that is skipped at the upper end. back: with a back side."""
     n = unit(n - down * (n @ down)); t = unit(np.cross(n, down))
     m = width / (2 * (HALF - 1))                       # metres per texture pixel
     y0, yc, r = top * LAP_H, LAP_H - 4 - (HALF - 1), HALF - 1
@@ -157,9 +158,16 @@ def lappet(b, c, n, down, width, row, cell, weight, top=0.0, bulge=.004, ao=(.6,
         k = np.clip((y - y0) / (LAP_H - 4 - y0), 0, 1)
         shade = ao[0] + (ao[1] - ao[0]) * k ** .7
         return b.vert(p, unit(n + t * x / r * .5 + down * .25 * (k > .6)), uv(cell * CELL + CELL / 2 + x, LAP_Y[row] + y), shade, weight(p - t * x * m))
+
+    def behind(o):                                                    # same points as the front, so the edge is closed
+        q = [b.vert(b.v[i][0], -b.v[i][1], b.v[i][2], .35, b.v[i][4]) for i in o]
+        for i in range(1, len(q) - 1):
+            b.tri(q[0], q[i], q[i + 1])
     if detail == 0:
         o = [v(-r, y0 + 1, 0), v(r, y0 + 1, 0), v(r, yc + 8, 0), v(.45 * r, yc + r, 0), v(-.45 * r, yc + r, 0), v(-r, yc + 8, 0)]
         b.tri(o[0], o[1], o[2]); b.tri(o[0], o[2], o[5]); b.tri(o[5], o[2], o[3]); b.tri(o[5], o[3], o[4])
+        if back:
+            behind(o)
         return
     arc = [(-1, .02), (-.71, .755), (0, 1.02), (.71, .755), (1, .02)]
     if detail > 1:
@@ -172,6 +180,8 @@ def lappet(b, c, n, down, width, row, cell, weight, top=0.0, bulge=.004, ao=(.6,
     else:
         o = [v(-r, y0 + 1, 0)] + [v(x * r, yc + y * r, 0) for x, y in arc] + [v(r, y0 + 1, 0)]
         b.quad(o[0], o[6], o[5], o[1]); b.quad(o[1], o[5], o[4], o[2]); b.tri(o[2], o[3], o[4])
+        if back:
+            behind([o[0], o[2], o[3], o[4], o[6]])
 
 
 def cord(b, path, normals, radius, weight, ao=1.0, columns=4, closed=False, x0=960, scale=None, ends=None):
@@ -244,10 +254,11 @@ QUIET = [0, 1, 2, 3, 9]
 
 
 def tier(b, surf, count, z_top, z_end, off, rng, cells=QUIET, shift=0.0, width=1.0, columns=(-1, 0, 1), steps=2,
-         ao=(.45, .9), weight=skirt_weights, z_ring=None, sway=1.6, swing=None, bend=(), place=None, tuck=0.0):
+         ao=(.45, .9), weight=skirt_weights, z_ring=None, sway=1.6, swing=None, bend=(), place=None, tuck=0.0, back=False):
     """One row of straps. z_top / z_end: upper end and tip of the fringe (numbers or functions of the angle).
     bend: heights of vertex rows in between (numbers or functions of the angle), the same for all tiers, see hanging().
     tuck: how much deeper the rows above the last bend lie, for a tier under another one.
+    back: the ends of the straps have a back side, or one looks through them from below.
     place(angle, z): point between the edge and the last bend, instead of the surface.
     swing {angle: degrees}: the strap next to the angle is thrown to the side, lies on its neighbour and lifts off."""
     top = z_top if callable(z_top) else (lambda a: z_top)
@@ -280,10 +291,19 @@ def tier(b, surf, count, z_top, z_end, off, rng, cells=QUIET, shift=0.0, width=1
         px = CELL / 1.09 / np.mean(w)                                  # pixels per metre
         y = np.maximum(END - 1 - (d[-1] - d) * px, 2)
         st = stations(c, np.array(n) + (0 if dev else .10 * jit[3]) * np.cross(n, UP), w, y, sh)
-        strap(b, st, cells[i % len(cells)], weight, columns, sink=.005 if dev else .008 if len(columns) > 2 else .003, back=bool(dev))
+        strap(b, st, cells[i % len(cells)], weight, columns, sink=.005 if dev else .008 if len(columns) > 2 else .003, back=bool(dev) or (back and "end"))
 
 
-def lappets(b, surf, count, rim, row, cells, shift, off, weight, reach=.055, width=1.06, top=0.0, down=0.0, ao=(.55, 1.0), detail=2, z_ring=.97, place=None):
+def ceiling(b, count, point, z, depth, weight, texture=(48, 60)):
+    """Dark ring that faces down between the tunic and the straps: from below one would look through the backs of the straps.
+    point(angle, z): just inside the upper tier, z: height as function of the angle, best at the bend of the straps."""
+    a = np.arange(count + 1) * 360 / count
+    out = [point(x, z(x)) for x in a]
+    b.grid([[b.vert(p * [f, f, 1], -UP, uv(texture[0], texture[1] + 60 * i), .34, weight(p)) for p in out]
+            for i, f in enumerate((1, 1 - depth))])
+
+
+def lappets(b, surf, count, rim, row, cells, shift, off, weight, reach=.055, width=1.06, top=0.0, down=0.0, ao=(.55, 1.0), detail=2, z_ring=.97, place=None, back=False):
     """Row of lappets under an edge. rim(angle) = (point, normal) of the edge, down: metres below it, off: distance of
     the tips from the surface `reach` metres below the edge."""
     ang, ring = surf.spread(count, z_ring, shift)
@@ -294,4 +314,4 @@ def lappets(b, surf, count, rim, row, cells, shift, off, weight, reach=.055, wid
             tip = place(a, c[2] - reach - down) + q * off
         d = unit(tip - c)
         nn = unit(n - d * (n @ d))
-        lappet(b, c + d * down, nn, d, ring / count * width, row, cells[i % len(cells)], weight, top, ao=ao, detail=detail)
+        lappet(b, c + d * down, nn, d, ring / count * width, row, cells[i % len(cells)], weight, top, ao=ao, detail=detail, back=back)

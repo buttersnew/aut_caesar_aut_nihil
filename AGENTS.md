@@ -11,6 +11,7 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 | `Aut_Caesar_Aut_Nihil/` | Mod folder: assets, exported data, and shaders (`mb_src.fx`, `postFX.fx`, `fx_configuration.h`) |
 | `tools/` | Python helper and check scripts, the module formatter, and `companion_dialogues_input/` drafts |
 | `tools/aimesh/` | AI mesh builders and `.sco` scene file tools |
+| `tools/armor/` | Builders, texture painters and tests for skinned armour meshes |
 | `tools/scene_gen/` | Scene generator: scenes from heightmaps, colour maps and real-world data |
 | `data_sourcefiles/` | Flora and skybox definitions |
 | `docs/` | Documentation: `companions.md`, changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
@@ -31,6 +32,7 @@ Load the matching skill before starting the task.
 | `warband-brf` | BRF resource files: textures, materials, shaders; finding resources |
 | `warband-savegame` | Reading and repairing `.sav` savegames: header/version, party records, troops, slots, stacks; back up and verify edits |
 | `warband-map-icons` | Settlement map icons built from existing mesh parts: towns, castles, villages, harbours, icon assignment |
+| `warband-armour` | Skinned body armour in `tools/armor/`: new armours, variants, LODs, skinning, see-through places |
 | `warband-scene-props` | New scene props combined from existing meshes as submeshes (max 5000 vertices, all in `props_acan.brf`) |
 | `warband-aimesh` | Automatic AI meshes for scenes, replacing props in `.sco` files, scene terrain from the terrain code |
 | `warband-scene-gen` | Generated scenes from heightmaps, colour maps and real-world data; the `--demo` test kinds |

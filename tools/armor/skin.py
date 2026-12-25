@@ -200,6 +200,15 @@ def push_out(points, skin, gap, rounds=3):
 
 def rays(o, d, skin, far=1e9, cull=True, chunk=2500):
     """Nearest hit distance of rays o + t*d (inf = none). cull: a triangle only blocks rays that leave through its front."""
+    if far < 1 and len(o) > 300:                                    # short rays: neighbours together, each group only with the triangles near it
+        q = skin.pos[skin.tris]; lo, hi = q.min(1), q.max(1); res = np.full(len(o), np.inf)
+        order = np.lexsort((o[:, 0], np.floor(o[:, 1] / .08), np.floor(o[:, 2] / .08)))
+        for i in np.array_split(order, len(o) // 150):
+            a, b = np.minimum(o[i], o[i] + d[i] * far).min(0) - 1e-3, np.maximum(o[i], o[i] + d[i] * far).max(0) + 1e-3
+            near = ((hi > a) & (lo < b)).all(1)
+            if near.any():
+                res[i] = rays(o[i], d[i], Skin(skin.pos, skin.nrm, skin.uv, skin.col, skin.w, skin.tris[near]), far, cull)
+        return res
     A = skin.pos[skin.tris[:, 0]]
     e1, e2 = skin.pos[skin.tris[:, 1]] - A, skin.pos[skin.tris[:, 2]] - A
     n = np.cross(e1, e2)
@@ -354,3 +363,49 @@ def deform(skin, rest, G):
     out.pos = np.einsum("nij,nj->ni", X[:, :3, :3], skin.pos) + X[:, :3, 3]
     out.nrm = unit(np.einsum("nij,nj->ni", X[:, :3, :3], skin.nrm))
     return out
+
+
+def weld(k, turn=.5):
+    """Merges vertices with the same place and UV whose normals do not differ much. Weights, normals and colours are averaged."""
+    _, inv = np.unique(np.c_[k.pos.round(5), k.uv.round(4)], axis=0, return_inverse=True); inv = inv.ravel(); n = unit(k.nrm)
+    to = np.arange(len(k.pos)); seen = {}
+    for i in range(len(to)):
+        for j in seen.setdefault(inv[i], []):
+            if n[i] @ n[j] > turn:
+                to[i] = j
+                break
+        else:
+            seen[inv[i]].append(i)
+    first, to = np.unique(to, return_inverse=True); count = np.bincount(to)[:, None]
+    mean = lambda v: np.stack([np.bincount(to, v[:, c]) for c in range(v.shape[1])], 1) / count
+    r = Skin(k.pos[first], unit(mean(n)), k.uv[first], mean(k.col), mean(k.w), to[k.tris])
+    return r.keep((np.diff(np.sort(r.tris, axis=1), axis=1) > 0).all(1))
+
+
+def lining(k, top, thick=.004, shade=.45):
+    """Inner side of a skirt with a ceiling between the legs, cut from its outer side k: the same points and weights, so nothing opens
+    in any pose, and the points of the hem are shared, so there is no slit between the two. top: height of the ceiling."""
+    from lamellar import split
+    s, _ = split(k, k.pos[:, 2].copy(), top)
+    s = s.keep(s.pos[s.tris][..., 2].max(1) < top + 1e-4)
+    _, first, inv = np.unique(np.round(s.pos, 4), axis=0, return_index=True, return_inverse=True); inv = inv.ravel()
+    n = np.zeros((len(first), 3)); np.add.at(n, inv, s.nrm); n = unit(n * [1, 1, 0] + [0, 0, 1e-9])
+    pos, w, t = s.pos[first].copy(), s.w[first], inv[s.tris]
+    e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); key = np.sort(e, axis=1)
+    _, back, count = np.unique(key, axis=0, return_inverse=True, return_counts=True); e = e[count[back.ravel()] == 1]
+    hem = pos[e][..., 2].mean(1) < pos[:, 2].min() + .3 * (top - pos[:, 2].min())
+    free = np.ones(len(pos), bool); free[e[hem].ravel()] = False
+    pos -= n * thick * free[:, None]
+    s.pos, s.w, s.nrm, s.tris = pos[inv], w[inv], -s.nrm, s.tris[:, ::-1].copy()
+    s.col = s.col * shade
+    e = e[~hem]                                                     # (from, to) of every edge at the top
+    rim = np.unique(e); mid = len(rim); at = np.searchsorted(rim, e)
+    c = pos[rim].mean(0); cw = w[rim].mean(0)
+    p = np.r_[pos[rim], [c]]; cw = np.where(np.argsort(np.argsort(-cw)) < 4, cw, 0); ww = np.r_[w[rim], [cw / cw.sum()]]
+    uv = s.uv[first[rim]].mean(0)
+    fan = Skin(p, np.repeat([[0, 0, -1.0]], mid + 1, 0), np.repeat([uv], mid + 1, 0), np.full((mid + 1, 3), shade * .55), ww, np.c_[at, np.full(len(at), mid)])
+    f = np.cross(p[fan.tris[:, 1]] - p[fan.tris[:, 0]], p[fan.tris[:, 2]] - p[fan.tris[:, 0]])[:, 2]
+    if f.sum() > 0:
+        fan.tris = fan.tris[:, ::-1].copy()
+    r = join([s, fan]); q = r.pos[r.tris]
+    return r.keep(np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1) > 1e-7)

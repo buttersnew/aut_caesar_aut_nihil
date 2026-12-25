@@ -11,10 +11,14 @@ import numpy as np
 import skin as S
 
 
-def simplify(skin, share, joints=.012, limit=.012):
-    """joints: metres of error that a full change of the weights counts, limit: largest error in metres of one step."""
+def simplify(skin, share, joints=.012, limit=.012, fixed=None):
+    """joints: metres of error that a full change of the weights counts, limit: largest error in metres of one step.
+    fixed: mask of vertices that stay."""
     _, g = np.unique(np.round(skin.pos, 5), axis=0, return_inverse=True); g = g.ravel()
     ng = g.max() + 1
+    stay = np.zeros(ng, bool)
+    if fixed is not None:
+        stay[g[fixed]] = True
     P = np.zeros((ng, 3)); P[g] = skin.pos
     W = np.zeros((ng, skin.w.shape[1])); W[g] = skin.w
     tris = {i: list(t) for i, t in enumerate(skin.tris) if len({g[v] for v in t}) == 3}
@@ -56,7 +60,7 @@ def simplify(skin, share, joints=.012, limit=.012):
     def plan(a, b):
         """Replacement for every vertex at a, or None if the step is not allowed."""
         both, hard = edge_kind(a, b)
-        if not both or len(both) > 2:
+        if stay[a] or not both or len(both) > 2:
             return None
         rim = [x for x in around(a) if edge_kind(a, x)[1]]
         if rim and (not hard or len(rim) != 2):

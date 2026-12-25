@@ -33,8 +33,8 @@ def source(src, ext=""):
     up = v[s.tris].mean(1) > HEM
     body, skirt = s.keep(up), s.keep(~up)
     u = k.uv[k.tris]
-    inside = (u[..., 0].min(1) > .56) & (u[..., 0].max(1) < .716) & (u[..., 1].max(1) < .11) & (z.max(1) < .76)   # inner side of the skirt at the hem
-    return body, k.keep(~trunk & ~guards & ~inside), k.keep(inside), skirt
+    inside = (u[..., 0].min(1) > .56) & (u[..., 0].max(1) < .716) & (u[..., 1].max(1) < .11) & (z.max(1) < .76)   # old inner side of the skirt, replaced
+    return body, k.keep(~trunk & ~guards & ~inside), skirt
 
 
 def cuirass(body):
@@ -73,9 +73,11 @@ def skirt(rim, lod):
     def place(a, z):                                              # straight from the edge to the bend
         e, (q, _) = rim(a, .003)[0], M.SKIRT.point(a, BEND)
         return e + (q - e) * np.clip((e[2] - z) / (e[2] - BEND), 0, 1)
-    K.tier(b, M.SKIRT, n, top if lod < 2 else knee, .722, gap, rng, shift=.5, columns=(-1, 1), steps=1, width=1.06, ao=(.35, .92), tuck=.005, bend=(knee, BEND) if lod < 2 else (), weight=weight, place=place)
-    K.tier(b, M.SKIRT, n, top, .820, out, rng, columns=cols, steps=1, width=1.06, ao=(.35, .95), bend=(knee, BEND) if lod < 2 else (knee,), weight=weight, place=place)
-    K.lappets(b, M.SKIRT, (26, 18, 14)[lod], lambda a: rim(a, .004), 1, [0, 4, 2, 6], 0, .014, weight, top=.12, down=-.004, reach=.050, ao=(.5, 1), detail=lod == 0, place=place)
+    K.tier(b, M.SKIRT, n, knee, .722, gap, rng, shift=.5, columns=(-1, 1), steps=1, width=1.06, ao=(.35, .92), tuck=.005, bend=(BEND,) if lod < 2 else (), weight=weight, place=place, back=lod < 2)
+    K.tier(b, M.SKIRT, n, top, .820, out, rng, columns=cols, steps=1, width=1.06, ao=(.35, .95), bend=(knee, BEND) if lod < 2 else (knee,), weight=weight, place=place, back=lod == 0)
+    if lod < 2:
+        K.ceiling(b, 12, lambda a, z: place(a, z) * [.98, .98, 1], lambda a: BEND, .30, weight)
+    K.lappets(b, M.SKIRT, (26, 18, 14)[lod], lambda a: rim(a, .004), 1, [0, 4, 2, 6], 0, .014, weight, top=.12, down=-.004, reach=.050, ao=(.5, 1), detail=lod == 0, place=place, back=lod == 0)
     if lod < 2:
         ring = [rim(a, -.001) for a in np.arange(0, 360, (18, 30)[lod])]
         K.cord(b, [c + [0, 0, .002] for c, _ in ring], [n for _, n in ring], .0085, weight, .95, 2, closed=True, x0=992)
@@ -115,7 +117,7 @@ def guards(body, lod, kind, k, cloak=False):
         q, tri, _ = S.closest(G.reshape(-1, 3), body)
         face = unit(np.cross(body.pos[body.tris[:, 1]] - body.pos[body.tris[:, 0]], body.pos[body.tris[:, 2]] - body.pos[body.tris[:, 0]]))
         N = unit(face[tri].reshape(G.shape) + .8 * unit((G - centre) * [0, 1, 1]))
-        flat = S.push_out((G + N * .010).reshape(-1, 3), body, (.009, .012, .016)[lod]).reshape(G.shape)
+        flat = S.push_out((G + N * .014).reshape(-1, 3), body, (.013, .014, .016)[lod]).reshape(G.shape)
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(flat[:, 1], axis=0), axis=1))]
         V = s / .040
         b = S.Builder(); UV, g = [], []
@@ -177,21 +179,46 @@ def dress(cloth, k):
     return s
 
 
-BAND, REPEAT = .372, 4                                             # upper edge of the patterned hem in the old picture, repeats around
+def around(b, k, ang, point, zs, ys, part, weight, shade, flip=False, light=lambda a: 1):
+    """Rows zs (functions of the angle) around the body with one part of the sheet, evenly laid along each quarter."""
+    fine = np.arange(0, 361, 2.0); q = np.array([point(a, zs[-1](a)) for a in fine])
+    way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; way = lambda a, s=way: np.interp(a, fine, s)
+    A_ = np.r_[ang, 360 + ang[0]]
+    for a0, a1 in zip(A_, A_[1:]):
+        lo = a0 // 90 * 90
+        rows = []
+        for z, y, s in zip(zs, ys, shade):
+            r = []
+            for a in (a0, a1):
+                zz = z(a); p = point(a, zz)
+                t = point(a + 4, zz) - point(a - 4, zz); d = point(a, zz + .01) - point(a, zz - .01)
+                n = unit(np.cross(d, t)); n = n if n @ [p[0], p[1], 0] > 0 else -n
+                f = (way(a) - way(lo)) / (way(lo + 90) - way(lo))
+                r.append(b.vert(p, -n if flip else n, column_uv(k, f, part, y), s * light(a), weight(p)))
+            rows.append(r)
+        b.grid(rows)
 
 
-def skirt_cloth(skirt, k):
-    s = skirt.copy()
-    s.uv = np.c_[(s.uv[:, 0] - U0) / (U1 - U0) * REPEAT, s.uv[:, 1]]
-    s, _ = L.split(s, s.uv[:, 1].copy(), BAND)
-    for level in range(1, REPEAT):
-        s, _ = L.split(s, s.uv[:, 0].copy(), level)
-    c = s.uv[s.tris].mean(1); tile, up = np.floor(c[:, 0]).clip(0, REPEAT - 1), c[:, 1] > BAND
-    key, inv = np.unique(np.c_[s.tris.ravel(), np.repeat(tile, 3), np.repeat(up, 3)].astype(int), axis=0, return_inverse=True)
-    i, f, v = key[:, 0], s.uv[key[:, 0], 0] - key[:, 1], s.uv[key[:, 0], 1]
-    low = .343
-    uv = np.where(key[:, 2:] == 1, column_uv(k, f, C.PLAIN, (HEM + .005 - v) / (HEM + .005 - BAND)), column_uv(k, f, C.HEM, np.clip((BAND - v) / (BAND - low), 0, 1)))
-    return S.Skin(s.pos[i], s.nrm[i], uv, s.col[i], s.w[i], inv.reshape(-1, 3))
+def tunic_skirt(old, edge_at, lod, k):
+    """Skirt of the tunic in clean rings with the shape of the old one, inside the straps and with their weights. Its inner side is cut
+    from it, so both share the hem."""
+    b = S.Builder(); weight = K.hanging(edge_at, KNEE, BEND)
+    q = old.pos[old.rim() & (old.pos[:, 2] < .72)]; f = np.degrees(np.arctan2(q[:, 0], q[:, 1])) % 360; o = np.argsort(f)
+    hem = lambda a: np.interp(a % 360, f[o], q[o, 2], period=360)
+
+    def point(a, z):
+        d = np.array([np.sin(np.radians(a)), np.cos(np.radians(a)), 0])
+        r = S.rays(np.array([[0, 0, max(z, hem(a) + .003)]]), d[None], old)[0]
+        c = edge_at(a)[0]; t = np.clip((c[2] - z) / (c[2] - BEND), 0, 1)       # the lower straps run straight from the edge to their bend
+        line = np.hypot(c[0], c[1]) * (1 - t) + (M.SKIRT.r(a, BEND) - .016) * t
+        front, back = K.smooth(d[1], .3, .9), K.smooth(-d[1], .2, .8) * K.smooth(z, .80, .88)
+        return d * min(r, min(line, M.SKIRT.r(a, max(z, .66)) - .016) - .024 - .012 * front - .020 * back) + [0, 0, z]
+    ang = np.arange(0, 360, (22.5, 30, 30)[lod]); band = lambda a: hem(a) + .060
+    rows = [lambda a: edge_at(a)[0][2] - KNEE + .012, lambda a: BEND, band]
+    around(b, k, ang, point, rows, [.04, .25, .97], C.PLAIN, weight, [1, 1, 1])
+    around(b, k, ang, point, [band, hem], [.02, .98], C.HEM, weight, [1, 1])
+    s = b.skin()
+    return S.join([s, S.lining(s, BEND)])
 
 
 def ribbon(b, k, P, N, wide, thick, weight, u, cols=4, shade=1.0, part=C.SASH):
@@ -216,7 +243,7 @@ def sash(body, k, lod):
     """Knotted sash (zona) of coloured cloth: two bights hang from the knot, the ends below it."""
     b, w = S.Builder(), S.Later(body)
     z0, front = 1.250, np.array([0, 1.0, 0])
-    n = (24, 16, 12)[lod]                                          # four pieces for one length of the picture
+    n = (16, 16, 12)[lod]                                          # four pieces for one length of the picture
     P, N = M.ring(body, z0, n)
     P, N = np.r_[P, P[:1]], np.r_[N, N[:1]]
     f = np.arange(n + 1) / n * 2 * np.pi
@@ -229,8 +256,8 @@ def sash(body, k, lod):
     for side in (-1, 1):
         # bight: out from the knot, round and back to it
         pts = [(.005, .005, .014), (.022, .004, .017), (.037, -.012, .016), (.041, -.036, .013), (.032, -.055, .011), (.019, -.047, .010), (.010, -.024, .012), (.003, -.004, .012)]
-        few = slice(None, None, 1 + lod)
-        pts, wide, dark = pts[few], (.016, .023, .026, .026, .024, .020, .016, .013)[few], (.7, 1, 1, 1, .9, .7, .55, .5)[few]
+        few = range(8) if lod == 0 else [0, 2, 4, 6]
+        pts, wide, dark = ([q[i] for i in few] for q in (pts, (.016, .023, .026, .026, .024, .020, .016, .013), (.7, 1, 1, 1, .9, .7, .55, .5)))
         ribbon(b, k, [on(side * x, z0 + z * (1.0 if side > 0 else 1.12), o) for x, z, o in pts], [front] * len(pts), wide, .009, w,
                .08 + np.linspace(0, .84, len(pts)), 3, dark)
         # end
@@ -242,26 +269,11 @@ def sash(body, k, lod):
     return b.skin()
 
 
-def fit_cloth(cloth, inner, skirt, body, edge_at):
-    """Tunic under the armour: the skirt moves exactly like the straps and reaches up under the cuirass, the sleeves reach into
-    the armholes."""
+def fit_cloth(cloth, body):
+    """The sleeves reach into the armholes."""
     p, rim = cloth.pos, cloth.rim()
-    tail = np.zeros(len(p), bool); tail[-inner - skirt:] = True      # join() puts the skirt last, its inner side before it
     edge = body.pos[body.rim()]
-    a, r = np.degrees(np.arctan2(p[:, 0], p[:, 1])), np.hypot(p[:, 0], p[:, 1])
-    def most(x, z):                                                 # the lower straps run straight from the edge to their bend
-        c, _ = edge_at(x)
-        k = np.clip((c[2] - z) / (c[2] - BEND), 0, 1)
-        line = np.hypot(c[0], c[1]) * (1 - k) + (M.SKIRT.r(x, BEND) - .016) * k
-        return min(line, M.SKIRT.r(x, max(z, .66)) - .016) - .024 - .012 * K.smooth(np.cos(np.radians(x)), .3, .9) - .020 * K.smooth(-np.cos(np.radians(x)), .2, .8) * K.smooth(z, .80, .88)
-    most = np.array([most(x, z) for x, z in zip(a, p[:, 2])])
-    p[tail, :2] *= np.minimum(1, most / r)[tail, None]
-    weight = K.hanging(edge_at, KNEE, BEND)
-    p[-inner - skirt:-skirt] *= [.985, .985, 1]
-    cloth.w[tail] = [weight(q) for q in p[tail]]
-    top = tail & rim & (p[:, 2] > .9)
-    p[top] = p[top] * [.95, .95, 1] + [0, 0, .03]
-    arm = ~tail & rim & (p[:, 2] > 1.3) & (np.abs(p[:, 0]) < .26)
+    arm = rim & (p[:, 2] > 1.3) & (np.abs(p[:, 0]) < .26)
     hole = edge[edge[:, 2] > 1.3]
     q = hole[np.linalg.norm(p[arm][:, None] - hole[None], axis=2).argmin(1)]
     p[arm] = q - np.sign(q[:, :1]) * [.025, 0, 0]
@@ -282,29 +294,27 @@ def over_back(mantle, body, lod):
     p = mantle.pos
     up = K.smooth(p[:, 2], 1.10, 1.32) * (p[:, 1] < -.02)
     q = S.push_out(p, body, (.030, .036, .046)[lod])
-    move = up.copy(); move[:(15, 11, 7)[lod]] = 0                     # the first row is turned in at the neck and stays there
+    move = up.copy(); move[:(13, 11, 7)[lod]] = 0                     # the first row is turned in at the neck and stays there
     p += (q - p) * move[:, None]
     w = S.sample_weights(p, body)
     mantle.w = mantle.w * (1 - .85 * up[:, None]) + w * .85 * up[:, None]
     return mantle
 
 
-def base(src, ext, k, full=False):
+def base(src, ext, k, full=False, heavy=False):
     """Cuirass, edge and tunic of one level of detail."""
-    body, cloth, inner, tail = source(src, ext)
+    body, cloth, tail = source(src, ext); lod = ("", ".lod1", ".lod2").index(ext)
     if not full:
-        lod = ("", ".lod1", ".lod2").index(ext)
-        body, cloth, tail = (simplify(q, f[lod], joints=j) for q, f, j in ((body, (.66, .80, 1), .012), (cloth, (.66, .76, 1), .040), (tail, (.50, .70, 1), .012)))
+        body, cloth = (simplify(q, f[lod], joints=j) for q, f, j in ((body, (.66, .80, 1), .012), (cloth, (.66, .76, 1) if heavy else (.55, .70, 1), .040)))
     body = cuirass(body)
     rim = hem(body)
-    tail = skirt_cloth(tail, k)
-    return body, rim, fit_cloth(S.join([dress(cloth, k), dress(inner, k), tail]), len(inner.pos), len(tail.pos), body, rim)
+    return body, rim, S.join([fit_cloth(dress(cloth, k), body), tunic_skirt(tail, rim, lod, k)])
 
 
 def build(src, lod, k, plates, strips, cloak=False, heavy=False):
     ext = ("", ".lod1", ".lod2")[lod]
     get = lambda n: S.Skin.from_brf(src[n])
-    body, rim, cloth = base(src, ext, k)
+    body, rim, cloth = base(src, ext, k, heavy=heavy)              # under iron sleeves a coarser tunic comes through
     body0, _, cloth0 = base(src, "", k)
     strip, edge, metal = guards(body0, lod, strips, k, cloak)
     U = (body.uv[:, 0] - U0) / (U1 - U0) * L.PLATES[plates] * 3

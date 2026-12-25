@@ -13,7 +13,15 @@ All meshes made here go into `Resource/armors_acan.brf`.
 | `lamellar.py` | `lay()` puts one of the four kinds on any skinned mesh; it cuts the triangles where the tile repeats |
 | `palmyrene_cloth_tex.py` | Paints `palmyrene_cloth` (1024, with normal map): three tunics with trousers, the spiral and dotted hems and the sashes. `python palmyrene_cloth_tex.py <Textures> <folder> [--png]` |
 | `palmyrene_lamellar.py` | `palmyrene_lamellar_1` to `_3` and, with the arm guards of a cataphract, `palmyrene_lamellar_heavy_1` to `_3`, each with two LODs. `python palmyrene_lamellar.py <Resource> <out.brf> [levels]`; every line in `ARMOURS` is one armour. Append the meshes to `armors_acan.brf` |
+| `arab_cloth_tex.py` | Paints `arab_cloth` (1024, normal map 512): three tunics with trousers, scroll and plaque borders, trim, belt leather and brooch. `python arab_cloth_tex.py <Textures> <folder> [--png]` |
+| `arab_lamellar.py` | `arab_lamellar_1` to `_3`, each with two LODs, on the sheets `lamellar_acan` and `arab_cloth`. `python arab_lamellar.py <Resource> <out.brf> [levels]` |
 | `cloth_tex.py` | Recolours the legate's tunic and the cloak: `acan_tunic_*`, `acan_cape_*`. `python cloth_tex.py <Textures> <out folder>` |
+| `arab_tunic.py` | The tunics `arabian_cloth_1` to `_3` on the sheet of `arab_cloth_tex.py`, blue and green by vertex colours. `python arab_tunic.py <out.brf> [levels]` |
+| `arab_noble_tex.py` | Paints `arab_noble_cloth` (1024): pale cloth for dyeing by vertex colours, vine, rosette and chevron bands, cuffs, cloth with suns, and its normal map. `python arab_noble_tex.py <Textures> <folder> [--png]` |
+| `arab_noble.py` | The noble tunics `arabian_noble_cloth_1` to `_3` on that sheet, body and loose cloth from `arab_tunic.py`. `python arab_noble.py <out.brf> [levels]` |
+| `palmyrene_tunic.py` | `palmyrene_tunic_1` to `_3` on `palmyrene_cloth`, one mesh each: tunics with the bands of the sheet down the front, around cuffs and upper arms, sash or shawl. `python palmyrene_tunic.py <out.brf> [levels]` |
+| `shawl_test.py` | Measures over whole animations how much of the shawl and sash of these tunics the tunic covers. With `--poses` it writes `source/tunic_poses.npz`, the frames the cloth is fitted to |
+| `holes_test.py` | Finds see-through places from below, the side and above in five poses. `python holes_test.py <brf> <mesh,...> <skeletons.brf> <CommonRes> [out.png]` |
 | `pose_test.py` | Writes copies of an armour posed with animations of the game (stand, run, walk, ride, strike, crouch) into a BRF for a preview |
 
 ## Giving another armour new pteruges
@@ -28,7 +36,7 @@ All meshes made here go into `Resource/armors_acan.brf`.
 - The material needs alpha test for the fringes (flags `0x2720`, like `cape_optio`).
 - One weight for the whole width of a strap keeps its width: the straps slide apart over the thighs of a rider instead of stretching.
 - Two rows of straps need the same upper end and the same `bend` height. Otherwise the lower row cuts through the upper one when a leg moves.
-- Triangles are only visible from the front. Thrown straps and the cloak have a back side of their own.
+- Triangles are only visible from the front. Every open edge needs something behind it, also seen from below: inner side and ceiling of the tunic, ends of the straps, hem of the cloak. The rules are in the skill `warband-armour`.
 
 `simplify.py` removes triangles from the source meshes (body, tunic, trousers, iron sleeves) before the armours are built. Seams, open edges and the rings at the joints stay; the shares are set in `base`/`build` of the armour scripts.
 
