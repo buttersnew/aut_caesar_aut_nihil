@@ -151,6 +151,7 @@ PROVINCES = {
     "asia_cauc": ("caucasian", "iberian", None),
     "asia_chor": ("sarmatian", "sarmatian", None),
     "asia_cili": ("greek", "greek", None),
+    "asia_hadra": ("south_arabian", "sabaic", None),
     "asia_jude": ("judean", "aramaic", None),
     "asia_media": ("parthian", "median", None),
     "asia_meso": ("syrian", "aramaic", None),
@@ -172,6 +173,7 @@ PROVINCES = {
     "brit_inf": ("britonic", "british", None),
     "cauc_scyth": ("sarmatian", "sarmatian", None),
     "cent_dac": ("dacian", "dacian", None),
+    "cent_dac_poro": ("dacian", "dacian", None),
     "cent_panno": ("illyrian", "illyrian", "latin"),
     "east_bos": ("bosporan", "greek", "sarmatian"),
     "east_sam": ("sarmatian", "sarmatian", None),
@@ -563,8 +565,10 @@ NEW_PROVINCES = {
     "castle_81": ("Turres", "afrc_maur"),
     "town_53": ("Larbas", "afrc_maur_ting"),
     "baquates_town_1": ("Tocolisda", "afrc_afrc"),
-    # the big provinces were divided: Britannia Inferior, Ingaevonia, Lugia, Numidia, Gallaecia
+    # the big provinces were divided: Britannia Inferior, Ingaevonia, Lugia, Numidia, Gallaecia,
+    # Dacia Porolissensis, Hadramautum
     "castle_5": ("Eboracum", "brit_brita"),
+    "town_1": ("Deva", "brit_brita"),
     "castle_8": ("Flevum", "germ_magna"),
     "castle_22": ("Nuithonum", "germ_magna"),
     "castle_36": ("Treva", "germ_magna"),
@@ -573,6 +577,9 @@ NEW_PROVINCES = {
     "castle_43": ("Ammaedara", "afrc_afrc"),
     "castle_98": ("Cirta", "afrc_maur"),
     "town_3": ("Augusta", "hisp_tarraco"),
+    "town_42": ("Dacidava", "cent_dac"),
+    "castle_67": ("Porulissum", "cent_dac"),
+    "town_59": ("Sabwat", "asia_arab_felix"),
 }
 
 # Labels of provinces that were called differently before they were divided
@@ -581,13 +588,4 @@ LABELS_BEFORE = {"brit_brita": "Britannia"}
 # Provinces that could still be changed. Town, castle or minor town: (its name, better province)
 OPEN_PROVINCES = {
     "castle_19": ("Candanum", "cent_dac"),
-}
-
-# Provinces that could still be divided: new province: (step, towns, castles and minor towns that would go to it). Not in
-# the game; docs/regions_and_provinces.md gives the reasons
-PLANNED_PROVINCES = {
-    "Dacia Porolissensis": (1, ["town_42", "castle_67"]),
-    "Getia": (1, ["castle_18", "castle_7"]),
-    "Sophene": (2, ["town_17", "castle_38"]),
-    "Hadramautum": (2, ["town_59"]),
 }

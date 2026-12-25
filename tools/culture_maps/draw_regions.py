@@ -31,7 +31,7 @@ REACH = {"regions": 24, "provinces": 40}  # land farther from every settlement t
 FILLS = [(247, 236, 208), (217, 232, 213), (208, 224, 240), (235, 220, 236), (226, 222, 212), (250, 222, 205)]
 BEFORE, NOW, LINE = (214, 40, 40), (20, 92, 200), (88, 88, 88)
 
-# file: (what, title, part of the campaign map, pixels per map unit, provinces of which time: before, now or plan)
+# file: (what, title, part of the campaign map, pixels per map unit, provinces of which time: before or now)
 MAPS = {
     "regions": ("regions", "Regions: villages and their towns and castles", FRAME, 4, "now"),
     "regions_west": ("regions", "Regions: the West", (-290, -100, -88, 112), 11, "now"),
@@ -39,7 +39,6 @@ MAPS = {
     "regions_east": ("regions", "Regions: the East", (-10, 300, -150, 128), 8, "now"),
     "provinces": ("provinces", "Provinces", FRAME, 4, "now"),
     "provinces_before": ("provinces", "Provinces before the changes", FRAME, 4, "before"),
-    "provinces_plan": ("provinces", "Plan: what could still be divided", FRAME, 4, "plan"),
 }
 
 
@@ -87,8 +86,6 @@ class World:
         own = {s: self.all[s]["province"] for s in self.centers + list(self.model.minor_towns)}
         if when == "before":
             own.update({c: row[1] for c, row in data.NEW_PROVINCES.items()})
-        if when == "plan":
-            own.update({c: name for name, (_, centers) in data.PLANNED_PROVINCES.items() for c in centers})
         return {**own, **{v: own[c] for v, c in (self.bound_before() if when == "before" else self.today).items()}}
 
     def check(self):
@@ -110,9 +107,6 @@ class World:
                 errors.append(f"{name}: unknown province {province}")
             elif self.all[c]["province"] == province:
                 errors.append(f"{name} is in {province}, so nothing was or would be changed")
-        planned = [c for _, centers in data.PLANNED_PROVINCES.values() for c in centers]
-        errors += [f"{c} in PLANNED_PROVINCES: no such center, or twice" for c in planned
-                   if c not in self.all or c.startswith("village") or planned.count(c) > 1]
         errors += [f"{self.name(v)}: center {self.name(c)} has no owner" for v, c in self.today.items()
                    if not self.model.owner.get(c)]
         left = set(self.today.values()) - set(self.bound_open().values())
@@ -143,7 +137,7 @@ def table(world, far):
 
 
 def sizes(world):
-    """How many villages belong to every town and castle, and how many settlements to every province, now and planned."""
+    """How many villages belong to every town and castle, and how many settlements to every province, before and now."""
     count = {c: list(world.today.values()).count(c) for c in world.centers}
     for what in ("town", "castle"):
         row = {c: n for c, n in count.items() if c.startswith(what)}
@@ -151,8 +145,8 @@ def sizes(world):
         for n in sorted(set(row.values()), reverse=True):
             found = [world.name(c) for c in row if row[c] == n]
             print(f"  {n} villages: {len(found)}" + (f" ({', '.join(sorted(found))})" if len(found) < 20 else ""))
-    names = {**province_names(), **{name: name for name in data.PLANNED_PROVINCES}}
-    for when in ("now", "plan"):
+    for when in ("before", "now"):
+        names = {**province_names(), **(data.LABELS_BEFORE if when == "before" else {})}
         members = defaultdict(list)
         for s, p in world.provinces(when).items():
             members[p].append(s)
@@ -339,8 +333,8 @@ def draw_regions(world, title, frame, scale, terrain):
 
 def draw_provinces(world, title, frame, scale, terrain, when):
     old, new, now = world.provinces("before"), world.provinces(), world.provinces(when)
-    before, plan, color = when == "before", when == "plan", BEFORE if when == "before" else NOW
-    names = {**province_names(), **{name: name for name in data.PLANNED_PROVINCES}}
+    before, color = when == "before", BEFORE if when == "before" else NOW
+    names = province_names()
     names_before = {**names, **data.LABELS_BEFORE}
     image, areas, land, cells, units, keys = background(world, terrain, frame, scale, now.get, REACH["provinces"])
     mix(image, (255, 255, 255), dm.edges(areas, 7) * 0.9)
@@ -350,13 +344,13 @@ def draw_provinces(world, title, frame, scale, terrain, when):
     at = lambda s: ((world.all[s]["x"] - x0) * scale, (y1 - world.all[s]["y"]) * scale)  # noqa: E731
     draw = ImageDraw.Draw(full)
     labels = dm.Labels(draw, cells.shape)
-    flagged = {} if plan else {**data.NEW_PROVINCES, **data.OPEN_PROVINCES}
+    flagged = {**data.NEW_PROVINCES, **data.OPEN_PROVINCES}
     for s in sorted(world.all, key=lambda s: (kind_of(s) != "village", s in flagged)):
         kind = kind_of(s)
         size = {"town": 6, "castle": 5, "village": 3, "minor": 5}[kind]
         if s in flagged:
             sign = mark("village", 8, color, s in data.OPEN_PROVINCES)
-        elif (new[s] != now[s]) if plan else (old[s] != new[s]):
+        elif old[s] != new[s]:
             sign = mark(kind, size + 1, color)
         else:
             sign = mark(kind, size, LINE if kind == "village" else INK)
@@ -382,11 +376,6 @@ def draw_provinces(world, title, frame, scale, terrain, when):
             text = text[:half] + "\n" + text[half + 1:]
         labels.put(text, *labels.in_area(text, (cells == k) & on_land, part, f), f)
     signs = [(mark("town", 6), "Town"), (mark("castle", 5), "Castle"), (mark("village", 3, LINE), "Village")]
-    if plan:
-        heading(full, title, "Not in the game. Reasons: docs/regions_and_provinces.md", signs + [
-            (mark("town", 7, color), "Town in a new province"), (mark("castle", 6, color), "Castle in a new province"),
-            (mark("village", 4, color), "Village in a new province")])
-        return full
     heading(full, title, "Labels as in the game. Reasons: docs/regions_and_provinces.md", signs + [
         (mark("village", 8, color), "Center that got a new province"), (mark("village", 8, color, True), "Could change too"),
         (mark("village", 4, color), "Village that moved with it")])

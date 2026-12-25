@@ -2,7 +2,7 @@
 
 Does every village belong to the right town, and every town to the right province? Checked for about AD 50-70, after the names and places of [map_proposals.md](map_proposals.md) were changed.
 
-Checked and changed on 2026-12-25. **The first choice of all proposals is in the game now**, with the corrections to the scripts it needed, and so are twelve [new settlements](map_proposals.md#4-new-settlements) and more [ports](#7-ports). Five [big provinces](#8-the-big-provinces) were divided after that. It works in new games only. The second choice is still open, and so is Dacia.
+Checked and changed on 2026-12-25. **The first choice of all proposals is in the game now**, with the corrections to the scripts it needed, and so are twelve [new settlements](map_proposals.md#4-new-settlements) and more [ports](#7-ports). Seven [big provinces](#8-the-big-provinces) were divided after that. It works in new games only. The second choice is still open.
 
 - [1. In short](#1-in-short)
 - [2. What the two words mean in the game](#2-what-the-two-words-mean-in-the-game)
@@ -23,7 +23,7 @@ Checked and changed on 2026-12-25. **The first choice of all proposals is in the
 - **Provinces were mostly good.** 15 of 160 towns and castles (with the towns of the minor peoples) stood in the wrong province and got another one. With their villages, 42 settlements have a new province. 1 more could change. Four labels were corrected.
 - **The two belong together.** A village always takes the province of its center. So a wrong region also makes a wrong province. Emona, for example, was in Dalmatia.
 - **Three scripts were adapted:** the Rhodogune quest, the Batavian revolt, and the landing places of ships. See [section 6](#6-what-the-changes-do-in-the-game).
-- **Five big provinces were divided:** Britannia, Magna Germania, Suebia, Africa and Tarraconensis. There are 66 provinces now, before 61. Dacia is still very big with 19 settlements, see [section 8](#8-the-big-provinces).
+- **Seven big provinces were divided:** Britannia, Magna Germania, Suebia, Africa, Tarraconensis, Dacia and Arabia Felix. There are 68 provinces now, before 61. The largest has 14 settlements, before 20. See [section 8](#8-the-big-provinces).
 
 | | Before | Now |
 |---|---|---|
@@ -214,7 +214,7 @@ The icon of the town stands 1.3 units from the sea. Roma stands 2.6 units away, 
 | Larbas (`town_53`) | Mauretania Tingitana | **Mauretania Caesariensis** | East of the Mulucha, the border between the two (Wikipedia: Mauretania Tingitana). Only its village Tazagourt lies in the west |
 | Tocolisda (`baquates_town_1`) | Africa Proconsularis | **Mauretania Tingitana** | Lies in Morocco; Tocolosida was a camp near Volubilis (Wikipedia: Mauretania Tingitana) |
 
-Nine more centers got a new province when the [big provinces](#8-the-big-provinces) were divided.
+Thirteen more centers got a new province when the [big provinces](#8-the-big-provinces) were divided.
 
 **Second choice, still open:** Candanum (`castle_19`) from Pannonia to **Dacia**. It lies beyond the Danube and is owned by the Dacians. But a comment in the module says "give it to pannonia", so this was done on purpose.
 
@@ -254,7 +254,7 @@ Some provinces are not right by the book, but fit the game:
 
 - **Civil war of the Romans.** The sides go by province. Singidunum and Siscia change from the side of Otho (Pannonia) to that of Vitellius (Moesia Superior, Dalmatia). Which province is on which side was chosen on purpose.
 - **Senate and governors.** In the game Baetica, Asia, Macedonia, Epirus and Africa belong to the senate. Egitania, Amastris, Serdica, Scodra, Ammaedara and Sicca Veneria leave it. A governor or usurper of a province gets the new set of towns.
-- **Wars of Rome.** An empire claims every town in a province where it holds another one, and its armies prefer targets in provinces that have a governor of its own. So Rome loses its claim to Drobeta, Uburzis and Eboracum.
+- **Wars of Rome.** An empire claims every town in a province where it holds another one, and its armies prefer targets in provinces that have a governor of its own. So Rome loses its claim to Drobeta, Uburzis, Eboracum and Deva.
 - **Mercenaries.** Ecbatana and Meyaneh change theirs: cataphracts are in Meyaneh, Indians in Ecbatana.
 - **Spices** grow in both Mauretanias, but not in Africa and Numidia. So Turres and its region lose them, Tocolisda gets them.
 - **Iazyges.** Their event asks whether Rome holds a center in Pannonia. This stays true with Vindobona and Carnuntum.
@@ -309,12 +309,12 @@ For free peoples a province is mostly a label. So the size matters most where Ro
 
 ### What was divided
 
-The author chose these five from a longer plan. They are in the game.
+The author chose these seven from a longer plan. They are in the game.
 
 | Province before | Now | Centers | Settlements | Why |
 |---|---|---|---|---|
-| Britannia (19) | **Britannia Superior** | Londinium, Camulodunum, Durnovaria, Venonis, Deva | 13 | The real later division, see below |
-| | **Britannia Inferior** | Eboracum, Lavatinae | 6 | Exactly the land of the Brigantes in the game |
+| Britannia (19) | **Britannia Superior** | Londinium, Camulodunum, Durnovaria, Venonis | 10 | The real later division, see below |
+| | **Britannia Inferior** | Eboracum, Lavatinae, Deva | 9 | The north. Deva belongs to the Corieltauvi, the other two to the Brigantes |
 | Magna Germania (20) | Magna Germania | Tulifurdum, Tulisurquium, Uburzis | 12 | The inland |
 | | **Ingaevonia** | Flevum, Treva, Nuithonum, Alabu | 8 | The coast. Pliny (4.99-100) calls the peoples of the coast, with the Chauci, Cimbri and Teutoni, Ingaevones. The form of the name is made like Suebia and is not attested |
 | Suebia (14) | Suebia | Lupfurdum, Budorgis, Truso | 8 | All of the Rygir |
@@ -323,6 +323,10 @@ The author chose these five from a longer plan. They are in the game.
 | | **Numidia** | Ammaedara, Cirta, Turres | 6 | Since Caligula the legion of Africa was not under the proconsul, but under a legate of its own (Tacitus, Histories 4.48). It stands in Ammaedara |
 | Tarraconensis (17) | Tarraconensis | Tarraco, Araceli, Carthago Nova | 12 | |
 | | **Gallaecia** | Augusta | 5 | The north-west. It had a procurator of its own, probably since the Flavians |
+| Dacia (19) | Dacia | Sarmizegetuza, Drobeta, Petrodava, Netindava | 12 | The heart of the kingdom, and the east |
+| | **Dacia Porolissensis** | Dacidava, Porulissum | 7 | The later Roman province of the north, named after Porolissum. Hadrian made it by AD 123 (Wikipedia: Roman Dacia), so it is too late, like Moesia Superior |
+| Arabia Felix (13) | Arabia Felix | Zafar, Nashq, Ma'rib, Qarnaw | 9 | The land of Himyar, and Ma'in |
+| | **Hadramautum** | Sabwat | 4 | Exactly the kingdom of Hadramawt. The name is modern Latin. Pliny (6.154-155) calls the people Chatramotitae and Atramitae, with the capital Sabota |
 
 **The border in Britain.** The division is later than the game, like the two Germaniae and the two Moesiae. Mann (1997) finds two forms of it:
 
@@ -331,7 +335,7 @@ The author chose these five from a longer plan. They are in the game.
 | AD 197, Severus | London, Caerleon | York and **Chester** |
 | About AD 215, Caracalla (Cassius Dio 55.23) | London, Caerleon and **Chester** | York. The border runs from north of Chester to south of Lincoln |
 
-The game has the second form, because Dio describes it. So Deva (Chester) is in Superior, Lindum (Lincoln) in Inferior. The first form would put Deva and its two villages into Inferior. It is only Mann's explanation, but the provinces would be more even: 10 and 9 settlements.
+The game has the first form, so Deva (Chester) is in Inferior. The author decided so, because it makes the provinces even: 10 and 9 settlements. Dio describes only the second form. The first is Mann's explanation of Herodian (3.8.2).
 
 **Governors of Rome.** Two of the new provinces belong to Rome at the start and needed one:
 
@@ -342,35 +346,24 @@ The game has the second form, because Dio describes it. So Deva (Chester) is in 
 
 **What changes for the player:**
 
-- Rome claims Camulodunum, Durnovaria, Venonis and Deva at the start, but no longer the land of the Brigantes. It must win a foothold in Britannia Inferior first.
+- Rome claims Camulodunum, Durnovaria and Venonis at the start, but no longer Deva and the land of the Brigantes. It must win a foothold in Britannia Inferior first. The same is true for the north of Dacia.
 - Conquered land is shared among more governors.
 - A town has the recruits of fewer villages.
 - Numidia belongs to the emperor. So Ammaedara leaves the land of the senate.
 
 Everything else stays as it was. In every list of the scripts the new part stands next to the old province: abbreviations, prices, mercenaries, sides in the civil war, landing places, earthquakes, winter and the labels of the peoples.
 
-### What could still be divided
+### What stays whole
 
-**Map 7: what is open.** Nothing of this is in the game.
+- **Armenia** (14). Sophene, with Tigranocerta and Arsamosata, could be a province of 6. In AD 54 Nero gave it its own king, Sohaemus (Tacitus, Annals 13.7).
+- **Aegyptus** (14). One prefect ruled all of it.
+- **The east of Dacia**, Petrodava and Netindava. Rome never held it, but it would be a province of only 4.
 
-![Plan for the provinces](maps/provinces_plan.png)
-
-| Province now | New part | Centers | Settlements | Why |
-|---|---|---|---|---|
-| **Dacia** (19) | **Dacia Porolissensis** | Porulissum, Dacidava | 7 | The later Roman province of the north, named after Porolissum. It is of about AD 120-124, so too late, like Moesia Superior |
-| | **Getia** | Petrodava, Netindava | 4, Dacia keeps 8 | The east, beyond the Carpathians. Rome never held it. The form of the name is not attested |
-| Armenia (14) | **Sophene** | Tigranocerta, Arsamosata | 6, Armenia keeps 8 | In AD 54 Nero gave Sophene its own king, Sohaemus (Tacitus, Annals 13.7) |
-| Arabia Felix (13) | **Hadramautum** | Sabwat | 4, Arabia Felix keeps 9 | Exactly the kingdom of Hadramawt |
-
-**Dacia is by far the largest province now** and would be the most useful next step.
-
-**Aegyptus** (14) should stay whole. One prefect ruled all of it. **Britannia Superior** (13) could give Deva to Inferior, see the border in Britain above.
-
-| | Before | Now | With the open ones |
-|---|---|---|---|
-| Provinces | 61 | 66 | 70 |
-| Largest province | 20 | 19 (Dacia) | 14 (Aegyptus) |
-| Provinces with more than 12 settlements | 9 | 5 | 2 |
+| | Before | Now |
+|---|---|---|
+| Provinces | 61 | 68 |
+| Largest province | 20 | 14 (Aegyptus, Armenia) |
+| Provinces with more than 12 settlements | 9 | 2 |
 
 ### What one new province needs
 
@@ -383,16 +376,15 @@ Lists on the screen, the page with all provinces, the senate and the census read
 
 ## 9. Open points
 
-- **Test in the game**, in a new game: the twelve new settlements and their icons, the castle Cirta, the five new provinces and their governors, a trip by ship to some of the new ports and back, an army that sails to Mauretania, the icon of Iol Caesarea on the coast, the Batavian revolt, the elders in the Rhodogune quest, and the door to the Domus Augusti.
+- **Test in the game**, in a new game: the twelve new settlements and their icons, the castle Cirta, the seven new provinces and the governors of Numidia and Gallaecia, a trip by ship to some of the new ports and back, an army that sails to Mauretania, the icon of Iol Caesarea on the coast, the Batavian revolt, the elders in the Rhodogune quest, and the door to the Domus Augusti.
 - **Second choice:** 3 villages ([section 3](#second-choice-still-open)) and Candanum ([section 5](#what-was-changed-1)).
-- **Dacia** has 19 settlements. [Section 8](#what-could-still-be-divided) shows how it could be divided, with Armenia and Arabia Felix.
 - **Tazagourt** lies in the far west of Morocco, 50 units from its town Larbas. So Mauretania Caesariensis has a second part there. A town of the Gaetuli in the west would solve it. Ships to it land at Tingis now.
 - **Pontus** has two parts as well: the coast from Heraclea to Sinope is Roman, Colchis belongs to the Kolcha.
 - **Iol Caesarea is no port** in the game, although it was one, see [section 7](#7-ports).
 
 ## 10. How it was checked
 
-- `tools/culture_maps/draw_regions.py` reads the regions, owners and provinces from the module and draws the seven maps. The end of `tools/culture_maps/data.py` holds what was changed (`REGIONS`, `NEW_PROVINCES`), what is still open (`OPEN_REGIONS`, `OPEN_PROVINCES`) and which provinces could still be divided (`PLANNED_PROVINCES`).
+- `tools/culture_maps/draw_regions.py` reads the regions, owners and provinces from the module and draws the six maps. The end of `tools/culture_maps/data.py` holds what was changed (`REGIONS`, `NEW_PROVINCES`) and what is still open (`OPEN_REGIONS`, `OPEN_PROVINCES`).
 - It stops if this list does not fit the module, if an open change would give a village a center of another owner, or if a center would lose its last village.
 - `--far` prints every village that is far away or nearer to another center, `--list` prints all regions, `--sizes` counts the villages of each center and the settlements of each province.
 - Distances are straight lines. The areas on the maps are measured as travel over the terrain, so their borders are approximate.
