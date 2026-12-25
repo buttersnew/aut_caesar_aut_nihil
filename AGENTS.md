@@ -12,9 +12,9 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 | `tools/` | Python helper and check scripts, the module formatter, and `companion_dialogues_input/` drafts |
 | `tools/aimesh/` | AI mesh builders and `.sco` scene file tools |
 | `tools/scene_gen/` | Scene generator: scenes from heightmaps, colour maps and real-world data |
-| `tools/culture_maps/` | Culture and language of every settlement and people, and the proposals for the campaign map (`data.py`), and the script that draws all these maps |
+| `tools/culture_maps/` | Culture and language of every settlement and people, the changed names and places and the proposed settlements of the campaign map (`data.py`), and the scripts that draw all these maps (`draw_maps.py`, `draw_regions.py`) |
 | `data_sourcefiles/` | Flora and skybox definitions |
-| `docs/` | Documentation: `companions.md`, `cultures_and_languages.md` (definition, maps, language of each culture), `map_proposals.md` (better names and places on the campaign map), changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
+| `docs/` | Documentation: `companions.md`, `cultures_and_languages.md` (definition, maps, language of each culture), `map_proposals.md` (changed names and places on the campaign map, proposed settlements), `regions_and_provinces.md` (check of the villages of each town and of the provinces, with maps), changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
 | `quest_summaries/` | Summaries of quests, equipment types, and troop types |
 | `tests/` | Test framework for module changes (`tests/check.py`) and its own tests |
 | `website_code/` | Website source: pages, styles, manifest, CI snippets, and vendored JS (`lib/`) |

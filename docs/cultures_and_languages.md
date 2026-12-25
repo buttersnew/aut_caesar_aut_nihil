@@ -2,7 +2,7 @@
 
 Who lived on the campaign map about AD 50-70, what "culture" means in the mod, and which language belongs to which culture. The single names and their sources are in [sources.md](sources.md).
 
-Checked 2026-12-24. This is research and a proposal. **The game itself is unchanged:** it still has its 20 cultures, and no settlement and no name list was touched. Proposals for names and places on the campaign map are in [map_proposals.md](map_proposals.md).
+Checked 2026-12-24, settlement names updated 2026-12-25. This is research and a proposal. **The cultures of the game are unchanged:** it still has its 20 cultures, and no culture and no name list was touched. Only the names and places of 58 settlements were changed, see [map_proposals.md](map_proposals.md). Provinces and regions are in [regions_and_provinces.md](regions_and_provinces.md).
 
 - [1. In short](#1-in-short)
 - [2. What culture means](#2-what-culture-means)
@@ -23,8 +23,8 @@ Checked 2026-12-24. This is research and a proposal. **The game itself is unchan
 - **Culture and language are two different things.** In this document every people has one culture (how it lives) and one main language (what it speaks, and what its people are called).
 - **Most of the 20 cultures are a good choice.** 15 can stay. 3 need a better name: Saka becomes Sogdian, Southern Semitic becomes South Arabian, Cushitic becomes Blemmyan. 2 cover too many peoples: Roman and Caucasian.
 - **No Scythians, no Slavs:** the Geloni fit best as a Germanic people mixed with Sarmatians, the Dahae belong to the Sarmatians, and pointed hats and lamellar armour to the Sogdians. See [section 5](#5-the-20-cultures-of-the-game).
-- **8 cultures are missing:** Gallic (25 settlements), Armenian (15), Hispanic (12), Anatolian (10), Punic (9), Illyrian (8), Thracian (7), Aksumite (3).
-- **130 of the 447 settlements have a culture that does not fit.** 40 of them can be corrected with cultures the game already has.
+- **8 cultures are missing:** Gallic (25 settlements), Armenian (14), Hispanic (12), Anatolian (9), Punic (8), Illyrian (8), Thracian (7), Aksumite (3).
+- **131 of the 447 settlements have a culture that does not fit.** 44 of them can be corrected with cultures the game already has.
 - **Some name lists do not fit their culture.** The worst case: the "Sarmatian" names are Tocharian and Buddhist names from Central Asia, more than 300 years too late.
 - **Cheapest next step:** choose names by language instead of culture. This needs no new culture. See [section 8](#8-names-that-fit-the-language).
 - **Modern research comes first.** An ancient writer is used only if he wrote in or near the period, so not Strabo, Caesar or Herodotus. See [section 12](#12-sources).
@@ -126,7 +126,7 @@ The Aestii, Venedi, Fenni, Bactrians, Nubae and Barbaroi are on the map only so 
 | Caledonian | Northern Britain | The later Pictish, a "northern sibling of British Celtic" (Stifter and White 2023, p. 206) |
 | Irish | Ireland | Only a few place names are older than the first inscribed stones of about AD 400 (Stifter 2020, pp. 857, 861). Other languages may have been spoken in Ireland too (p. 858). Schrijver thinks that Irish came to Ireland only in the 1st c. AD (Stifter and White 2023, p. 210) |
 | Celtiberian | Inner Spain; names also in Cantabria and Asturia | Last texts in the 1st c. AD (Beltrán and Jordán 2020, pp. 636, 638). In 25 AD a peasant of Termes still cried out "in the language of his country" (Tacitus, Annals 4.45) |
-| Galatian | Ancyra, Gordium, Tavium | No texts, only names. Celtic names stayed common until the later 1st c. AD and disappear in the 3rd c. (Coşkun 2012, p. 51) |
+| Galatian | Ancyra, Gordium | No texts, only names. Celtic names stayed common until the later 1st c. AD and disappear in the 3rd c. (Coşkun 2012, p. 51) |
 | **Germanic** | Germania, Scandinavia, Bastarnae | One language with dialects. The language of the oldest inscriptions, from the 2nd c. on, is "remarkable for its uniformity" (Looijenga 2020, pp. 820, 824). About AD 1 it began to split into branches (McColl et al. 2026, p. 1022) |
 | **Other Indo-European languages** | | |
 | Lusitanian | Lusitania, Gallaecia | A few inscriptions and many names, 2nd c. BC to about 2nd c. AD. The names of Gallaecia agree with it (Wodtko 2020, p. 690) |
@@ -229,7 +229,7 @@ The equipment of this culture is good. Only its name points to the wrong time an
 **Proposal:**
 
 1. **The culture "Saka" becomes Sogdian.** It keeps its troops, hats and armour. Only names and texts change. No numbers move, so old savegames do not break.
-2. **The Dahae get the Sarmatian culture** with its troops and names (in new games only). Their camp needs another name, because Kath was the capital of Khwarezm and is known only from Islamic times (Borjian 2013). One possible name is **Asaak**, "in which Arsaces was first proclaimed king" (Isidore, Parthian Stations 11). His family, the kings of Parthia, came from the Dahae (Olbrycht 2015, p. 258). The town itself can stay where it is.
+2. **The Dahae get the Sarmatian culture** with its troops and names (in new games only). Their camp is now called **Asaak** instead of Kath, because Kath was the capital of Khwarezm and is known only from Islamic times (Borjian 2013). Asaak is the town "in which Arsaces was first proclaimed king" (Isidore, Parthian Stations 11). His family, the kings of Parthia, came from the Dahae (Olbrycht 2015, p. 258). The camp stays where it is.
 3. **The Sogdians become a new small faction** with the town Marakanda (Samarkand), a king and raiders. The best place is at (290, 98), see [map_proposals.md](map_proposals.md#4-new-settlements). A good name for the king is **Ashtat**. It stands on silver coins of a ruler of Samarkand, probably of the 1st to 3rd c., though the reading is not quite certain (Lurje 2010, pp. 112-113). The same book has more than 1,600 Sogdian names and is free online. Most of them are of the 4th c. or later (pp. 6-9). King "Skunxa" and the names with "Saka" and "Sacae" have to go. Like every new faction, this needs a new game.
 
 If a new faction is too much work, points 1 and 2 also work alone. The Sogdian culture then belongs to mercenaries and raiders only.
@@ -238,12 +238,12 @@ If a new faction is too much work, points 1 and 2 also work alone. The Sogdian c
 
 | Culture | Settlements | Own faction? | Names in |
 |---|---|---|---|
-| Armenian | 15 | Hayastan, with 10 lords | Armenian |
+| Armenian | 14 | Hayastan, with 10 lords | Armenian |
 | Aksumite | 3 | Axum, with 4 lords | Ge'ez |
 | Gallic | 25 | no | Gaulish, Noric |
 | Hispanic | 12 | rebels (Rebelles Hispanicus) | Celtiberian, Lusitanian, Aquitanian |
-| Anatolian | 10 | no | Galatian, Phrygian, Cappadocian and others, many Greek |
-| Punic | 9 | no | Punic |
+| Anatolian | 9 | no | Galatian, Phrygian, Cappadocian and others, many Greek |
+| Punic | 8 | no | Punic |
 | Illyrian | 8 | rebels (Rebelles Illyrius) | Illyrian |
 | Thracian | 7 | no | Thracian |
 
@@ -255,35 +255,36 @@ A new culture is a lot of work: about 20 troops, name lists, titles, texts for b
 
 ## 7. Settlements with the wrong culture
 
-**These 40 can be corrected with cultures the game already has.** Each needs one line in the block "change culture for some occupied centers" in `module_scripts_hardcoded.py`. It works in new games only.
+**These 44 can be corrected with cultures the game already has.** Each needs one line in the block "change culture for some occupied centers" in `module_scripts_hardcoded.py`. It works in new games only.
 
 | Should be | Number | Settlements (culture today) |
 |---|---|---|
-| Greek | 22 | Alexandria, Antiochia, Bithynium, Byzantium, Cyrene, Issus, Massilia, Neapolis, Pergamum, Polemonion, Prusa, Rhegium, Sardes, Tarentum, Tomis (Roman); Caesarea, Gaza (Judean); Trapezus (Caucasian); Tiras (Dacian); Ptolemais (Egyptian); Appolonia (Garamantian); Dioscurias (Sarmatian) |
-| Syrian | 6 | Artemita, Babylon, Hira, Kerman (Parthian); Sidon (Judean); Emesa (Roman) |
-| Berber | 4 | Arae Philenorum, Gerisa, Paretonium, Samah (Garamantian) |
+| Greek | 22 | Alexandria, Amastris, Antiochia, Byzantium, Cyrene, Issus, Massilia, Neapolis, Pergamum, Prusa, Rhegium, Sardes, Sinope, Tarentum, Tomis (Roman); Caesarea, Gaza (Judean); Tiras (Dacian); Trapezus (Caucasian); Berenice (Garamantian); Dioscurias (Sarmatian); Ptolemais (Egyptian) |
+| Syrian | 7 | Artemita, Babylon, Hira (Parthian); Emesa, Zeugma (Roman); Sidon (Judean); Nisibis (Caucasian) |
+| Berber | 4 | Arae Philenorum, Augila, Gerisa, Paretonium (Garamantian) |
+| Sarmatian | 3 | Candanum, Pessium (Dacian); Asaak (Saka) |
 | Arab | 3 | Ambe, Jurash (Southern Semitic); Elusa (Judean) |
-| Britonic | 1 | Dubris (Roman) |
 | Caucasian | 1 | Torik (Sarmatian) |
-| Egyptian | 1 | Hermopolis (Roman) |
+| Roman | 1 | Ammaedara (Berber) |
+| Britonic | 1 | Dubris (Roman) |
 | Germanic | 1 | Mederiacum (Roman) |
-| Sarmatian | 1 | Kath (Saka) |
+| Egyptian | 1 | Hermopolis (Roman) |
 
-**These 90 need a culture that the game does not have.** Only Avalites can stay as it is: one settlement is not worth a culture.
+**These 87 need a culture that the game does not have.** Only Avalites can stay as it is: one settlement is not worth a culture.
 
 | Should be | Number | Settlements (culture today) |
 |---|---|---|
-| Gallic | 25 | Augusta Vindelicorum, Augustodunum, Augustonemetum, Avaricum, Biolindum, Brigantium, Burdigala, Cenabum, Condivincum, Divodurum, Durocortorum, Iuvavum, Juliobona, Lutetia, Nemetacum, Noviomagus, Novioregum, Sigidun, Teurnia, Treverorum, Veldidena, Vindobona, Virunum, Viviscus, Vorganium (Roman) |
-| Armenian | 15 | Alashkert, Amazari, Amida, Arsamosata, Artaxata, Hara, Naxouna, Olana, Randea, Sangara, Satala, Tigranocerta, Zarehavan, Zoaranda (Caucasian); Tushpa (Parthian) |
+| Gallic | 25 | Augusta Vindelicorum, Augustodunum, Augustonemetum, Avaricum, Biolindum, Boiodurum, Brigantium, Burdigala, Cenabum, Condivincum, Divodurum, Durocortorum, Iuvavum, Juliobona, Lutetia, Nemetacum, Noviomagus, Novioregum, Teurnia, Treverorum, Veldidena, Vindobona, Virunum, Viviscus, Vorganium (Roman) |
+| Armenian | 14 | Alashkert, Amazari, Arsamosata, Artaxata, Hara, Naxouna, Olana, Randea, Sangara, Satala, Tigranocerta, Zarehavan, Zoaranda (Caucasian); Tushpa (Parthian) |
 | Hispanic | 12 | Aquae Tarbellicae, Araceli, Augusta, Cecilionicum, Eburobritium, Egitania, Felicitas Julia, Limia, Paesici, Segobriga, Vendella, Venictia (Roman) |
-| Anatolian | 10 | Amasia, Amorium, Ancyra, Eumenia, Gordium, Iconium, Komana, Melitene, Pompeiopolis, Tavium (Roman) |
-| Punic | 9 | Hadaura, Hadrumetum, Leptis Magna, Thapsus (Roman); Sicca Veneria, Siptimunicia, Utica (Berber); Garbia, Sabratha (Garamantian) |
-| Illyrian | 8 | Doclea, Heraclea, Mursa, Ratiaria, Segestica, Singidunum (Roman); Lissus, Scodra (Greek) |
-| Thracian | 7 | Durostorum, Naissus, Nicopolis, Orestia, Philippopolis (Roman); Plotinopolis, Serdica (Greek) |
+| Anatolian | 9 | Amasia, Ancyra, Archelais, Gordium, Iconium, Komana, Mazaca, Melitene, Pompeiopolis (Roman) |
+| Punic | 8 | Hadrumetum, Leptis Magna, Thapsus, Utica (Roman); Sicca Veneria, Siptimunicia (Berber); Garbia, Sabratha (Garamantian) |
+| Illyrian | 8 | Doclea, Hedum, Savaria, Singidunum, Sirmium, Siscia (Roman); Lissus, Scodra (Greek) |
+| Thracian | 7 | Durostorum, Naissus, Orestia, Philippopolis, Prista (Roman); Cypsela, Serdica (Greek) |
 | Aksumite | 3 | Adulis, Axum, Koloe (Southern Semitic) |
 | Barbaroi | 1 | Avalites (Southern Semitic) |
 
-`python tools/culture_maps/draw_maps.py --list` prints all 447 settlements with id, province, culture today, culture and languages. The tables use the names of today; [map_proposals.md](map_proposals.md) proposes better names for some of them.
+`python tools/culture_maps/draw_maps.py --list` prints all 447 settlements with id, province, culture today, culture and languages. The names before 2026-12-25 stand in [map_proposals.md](map_proposals.md).
 
 ## 8. Names that fit the language
 
@@ -312,7 +313,7 @@ The script for random names, `get_character_name_for_troop`, knows only two thin
 
 1. **Give every faction a name language.** The culture sets the default. Only these factions differ from it: Ebdani, Hayastan, Kartli, Aghwank, Kolcha, Diduroi, Axum, Gerrha, Nasamones. One small script can do this, if the script for names also gets the faction. It needs no new culture and moves no numbers.
 2. **Replace the worst lists first:** Sarmatian, then Arab and Syrian. After that Parthian, Sogdian, Georgian and Albanian, Irish, Ge'ez and Blemmyan. The Armenian and South Arabian lists already exist under other names. One Arabic list fits the desert tribes and the Nabataeans. For Syria and Osrhoene there are free lists of names from Hatra (Marcato 2018) and Palmyra, for the Sogdians the book of Lurje (2010).
-3. **Correct the 40 settlements** of section 7.
+3. **Correct the 44 settlements** of section 7.
 4. **Rename three cultures** (Sogdian, South Arabian, Blemmyan) and correct their texts and that of the Geloni.
 5. **Then decide about new cultures.** Lists for Gaulish, Thracian, Illyrian, Punic and the languages of Spain and Anatolia are needed only then.
 
@@ -347,13 +348,13 @@ Where to look for names in each language: [research_sources.md](research_sources
 
 ## 11. Slips in the game data
 
-Found on the way and not changed:
+Found on the way and, unless it says otherwise, not changed:
 
 - **Province label:** Cyrene and its region are shown as "Garamantian" (`subculture_african_cyrenaican`). "Greek" would be right for the cities.
-- **Provinces:** Tocolisda lies in Morocco but belongs to Africa. Tavium and Komana belong to Syria, Iconium to Cilicia. All three towns lie in inner Anatolia.
+- **Provinces:** Tocolisda lies in Morocco but belongs to Africa. All provinces are checked in [regions_and_provinces.md](regions_and_provinces.md).
 - **Names run together:** "AccoAddedomarus" in the British list and "BagayashBayad" in the Persian list are two names each.
 - **Doubled names:** 12 Saka women's names stand in the list twice, the second time with an A at the end ("KhanaA").
-- **Places in the wrong region:** Brigetio and Narona lie in Dacia, Sirmium among the Coadui, Kerman in Mesopotamia. Ratiaria lies west of Viminacium in Pannonia; the real town stood east of it on the Danube, in Moesia ([Pleiades](https://pleiades.stoa.org/places/207376)). Durostor and Durostorum, Toms and Tomis are the same place twice. Zinkekara and Aghrom Nodharif stand on ground that the game itself calls "Unpassable Desert". Better names and places: [map_proposals.md](map_proposals.md).
+- **Places in the wrong region and doubled names** were corrected on 2026-12-25, see [map_proposals.md](map_proposals.md).
 - **Text of the Saka culture:** "Yasak" is the law of the Mongols under Genghis Khan (Wikipedia: Yassa).
 
 ## 12. Sources

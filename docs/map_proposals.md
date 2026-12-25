@@ -1,35 +1,35 @@
-# Proposals for the campaign map
+# Names and places on the campaign map
 
 Better names, better places and new settlements for the campaign map, for about AD 50-70. Who lived where is in [cultures_and_languages.md](cultures_and_languages.md).
 
-Checked 2026-12-24. **Nothing of this is in the game yet.** Every line can be taken or left on its own.
+Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. They work in new games only. The new settlements of [section 4](#4-new-settlements) are still proposals. Which villages belong to which town, and which town to which province, is checked in [regions_and_provinces.md](regions_and_provinces.md).
 
 - [1. In short](#1-in-short)
 - [2. Better names](#2-better-names)
 - [3. Same name, better place](#3-same-name-better-place)
 - [4. New settlements](#4-new-settlements)
 - [5. What should stay](#5-what-should-stay)
-- [6. What it costs](#6-what-it-costs)
+- [6. What it cost, and what is left](#6-what-it-cost-and-what-is-left)
 - [7. How it was measured](#7-how-it-was-measured)
 - [8. Sources](#8-sources)
 
 ## 1. In short
 
-- **The settlements are spread well.** From one to the next it is usually about 11 units (1 unit is about 10 km), there are few clusters, and most gaps are deserts.
-- **The names are the problem.** Many dots carry the name of a town that lies somewhere else. So a new name is mostly better than a new place: it costs one line and leaves no hole.
-- **First choice:** 47 changes. 27 settlements only get a better name, 14 only a better place, 6 both. 4 settlements are new and close three large gaps.
-- **Second choice:** 11 more changes and 9 more settlements. They are good too, but less urgent or less certain.
+- **The settlements were spread well.** From one to the next it is usually about 11 units (1 unit is about 10 km), there are few clusters, and most gaps are deserts.
+- **The names were the problem.** Many dots carried the name of a town that lies somewhere else. So a new name was mostly better than a new place: it costs one line and leaves no hole.
+- **First choice:** 47 changes. 27 settlements only get a better name, 14 only a better place, 6 both. 4 more settlements are proposed. They would close three large gaps.
+- **Second choice:** 11 more changes, and 9 more settlements are proposed. They are good too, but less urgent or less certain.
 
-If that is too much, begin with these:
+The worst mistakes that are now gone:
 
-1. **Zinkekara and Aghrom Nodharif**, the two villages of Garama, stand on ground that the game calls "Unpassable Desert". By the terrain of the map nobody can walk there.
-2. **Kerman** stands in Mesopotamia, almost 1,200 km from its real place.
-3. **Heraclea, Singidunum, Ratiaria, Sirmium and Segestica** all stand wrong. Five new names put the towns on the Save and the Danube in order.
-4. **Five names stand on the map twice:** Aleria, Durostor (Durostorum), Sabrata (Sabratha), Sigidun (Singidunum) and Toms (Tomis).
-5. **Three names are too late:** Tirana is modern, Nicopolis and Plotinopolis were founded by Trajan after AD 98.
-6. **Koloe and Axum** stand in the wrong order, and **Ecbatana** almost 200 km from its real place.
+1. **Zinkekara and Aghrom Nodharif**, the two villages of Garama, stood on ground that the game calls "Unpassable Desert". By the terrain of the map nobody could walk there.
+2. **Kerman** stood in Mesopotamia, almost 1,200 km from its real place.
+3. **Heraclea, Singidunum, Ratiaria, Sirmium and Segestica** all stood wrong. Five new names put the towns on the Save and the Danube in order.
+4. **Five names stood on the map twice:** Aleria, Durostor (Durostorum), Sabrata (Sabratha), Sigidun (Singidunum) and Toms (Tomis).
+5. **Three names were too late:** Tirana is modern, Nicopolis and Plotinopolis were founded by Trajan after AD 98.
+6. **Koloe and Axum** stood in the wrong order, and **Ecbatana** almost 200 km from its real place.
 
-| | Today | First choice | With second choice |
+| | Before | First choice | With second choice |
 |---|---|---|---|
 | Settlements | 447 | 451 | 460 |
 | Usual distance from the real place (median) | 6.2 units | 5.3 | 5.0 |
@@ -38,21 +38,23 @@ If that is too much, begin with these:
 | Usual distance to the next settlement (median) | 10.6 units | 10.7 | 10.8 |
 | Pairs closer than 7 units | 32 | 28 | 28 |
 
-**Map 1: all proposals**
+The table counts the proposed new settlements too.
 
-![Map of all proposals](maps/proposals.png)
+**Map 1: all changes and proposals**
+
+![Map of all changes and proposals](maps/proposals.png)
 
 **Map 2: Germania and the Danube**
 
-![Proposals for Germania and the Danube](maps/proposals_danube.png)
+![Changes in Germania and on the Danube](maps/proposals_danube.png)
 
 **Map 3: Black Sea, Anatolia and Armenia**
 
-![Proposals for the Black Sea, Anatolia and Armenia](maps/proposals_east.png)
+![Changes around the Black Sea, in Anatolia and Armenia](maps/proposals_east.png)
 
 ## 2. Better names
 
-"Off" is the distance from the real place in map units, today and afterwards. "?" means that the place is unknown. The places of the tribes outside the empire are often known from Ptolemy only, so there the name fits the region, but not the exact spot. In free Germania nobody can check his positions (Bekker-Nielsen 2011, pp. 4-6).
+"Off" is the distance from the real place in map units, before and after the change. The reasons describe the map before the change. "?" means that the place is unknown. The places of the tribes outside the empire are often known from Ptolemy only, so there the name fits the region, but not the exact spot. In free Germania nobody can check his positions (Bekker-Nielsen 2011, pp. 4-6).
 
 ### First choice
 
@@ -126,11 +128,13 @@ If that is too much, begin with these:
 
 ## 3. Same name, better place
 
+The reasons describe the map before the change.
+
 | Id | Settlement | From | To | Off | Why |
 |---|---|---|---|---|---|
 | `castle_9` | Augusta Vindelicorum | (-113, 93) | (-130, 86) | 18 → 1 | Now stands where Boiodurum (Passau) belongs |
-| `village_78` | Iuvavum | (-102, 88) | (-114.8, 80.2) | 15 → 0 | Makes room for Boiodurum |
-| `castle_16` | Colonia Agrippina | (-162, 122) | (-157.8, 115.2) | 9 → 0 | Up the Rhine, to the place of Cologne |
+| `village_78` | Iuvavum | (-102, 88) | (-114.35, 80.2) | 15 → 0 | Makes room for Boiodurum. Set half a unit beside the real place, because the icon would stand in the Salzach |
+| `castle_16` | Colonia Agrippina | (-162, 122) | (-159.5, 114.5) | 9 → 2 | Up the Rhine, to the place of Cologne. The exact place (-157.8, 115.2) is the ford across the Rhine on the game map, so the town stands beside it on the left bank |
 | `castle_24` | Mogontiacum | (-160, 114) | (-152, 104) | 14 → 3 | Further up the Rhine, and out of the way of Colonia |
 | `village_156` | Serdica | (-28, 22) | (-34, 34) | 13 → 0 | Now only 10 units from Thessalonica |
 | `village_117` | Trimonium | (-222, 184) | (-223, 175) | 13 → 7 | Only 3.4 units from Pinnata Castra, the closest pair of the map |
@@ -143,11 +147,11 @@ If that is too much, begin with these:
 | `village_273` | Koloe | (163, -222) | (183, -213) | 21 → 5 | From Adulis it is three days to Koloe and five more to Axum (Periplus 4). So Koloe belongs between them. Now Axum is almost as close to Adulis as Koloe is |
 | `town_56` | Axum | (183, -227) | (171, -220) | 12 → 5 | See Koloe |
 
-**Second choice:** Cirta (`town_21`) from (-190, -46) to (-168, -38), 28 → 4 units off. The town would be right, but its villages Portus Magnus and Iol Caesarea would lie 51 and 30 units away.
+**Second choice:** Cirta (`town_21`) from (-190, -46) to (-168, -38), 28 → 4 units off. The town is right now, but its villages Portus Magnus and Iol Caesarea lie 51 and 30 units away. A way out is in [regions_and_provinces.md](regions_and_provinces.md).
 
 ## 4. New settlements
 
-These fill real gaps. The map even shows painted oases without a town at Dumatha and Mothis already.
+Proposals, not in the game. They fill real gaps. The map even shows painted oases without a town at Dumatha and Mothis already.
 
 | Name | Place | As | Why |
 |---|---|---|---|
@@ -174,7 +178,7 @@ These fill real gaps. The map even shows painted oases without a town at Dumatha
 
 ## 5. What should stay
 
-Some settlements stand far off, but moving them would make the map worse:
+Some settlements still stand far off, but moving them would make the map worse:
 
 - **At the real place they would stand on top of a neighbour.** After the first choice, 61 settlements are still more than 12 units off. For 32 of them the real place is less than 7 units from another settlement, for example Edessa (2 units from Samosata), Kish (3 from Ctesiphon), Riskephas (4 from Nisibis), Khaybar (4 from Dadan), Sarmizegetuza (6 from Berzobis) and Sardes (7 from Pergamum).
 - **They divide an empty coast:** Paretonium and Arae Philenorum.
@@ -184,24 +188,25 @@ Some settlements stand far off, but moving them would make the map worse:
 
 Some gaps should stay empty too: the Empty Quarter of Arabia (55 units to the next settlement), the Sahara south of Augila (43), the land south of Axum (45), the Atlantic coast south of Sala (about 40) and the far north. No town of the time is known there, or there is no way in.
 
-## 6. What it costs
+## 6. What it cost, and what is left
 
-- **A new name** is one line in `module_parties.py`. Scripts use the ids, so nothing else breaks. Two texts name some of these places and must be changed as well: "Cohors Batavorum" (Ekolisma) and "Cohors Thracum" (Nicopolis, Heraclea), both in `module_info_pages.py`.
-- **A new place** is the same line. A village belongs to a town and takes its province from it. So these need one more line each:
+- **A new name** is one line in `module_parties.py`. Scripts use the ids, so nothing else breaks. Three texts in `module_info_pages.py` named some of these places and were changed as well: "Cohors Batavorum" (Ekolisma), "Cohors Thracum" (Nicopolis, Heraclea) and "Cohors Maurorum" (Utika).
+- **A new place** is the same line. A village belongs to a town and takes its province from it. So four villages got another town:
 
-| Settlement | Belongs to, today | Better |
+| Settlement | Belonged to | Belongs to now |
 |---|---|---|
 | Iuvavum | Vindobona (the line before says Augusta Vindelicorum) | Virunum, the main town of Noricum |
 | Mazaca (`village_85`) | Tarsus | Ancyra, province Cappadocia |
 | Komana (`village_163`) | Antiochia | Melitene, province Cappadocia |
 | Carmana (`village_130`) | Ctesiphon | Hormirzad, province Persia |
-| Mogontiacum | province Germania inferior | province Germania superior |
 
-- **The culture** mostly stays as in [section 7 of the other document](cultures_and_languages.md#7-settlements-with-the-wrong-culture). With the new names it changes for six: Nisibis and Zeugma are Syrian, Candanum and Pessium Sarmatian, Ammaedara Roman, and Carmana can stay Parthian.
-- **Chersonesus is a port.** After the move its harbour must be tested in the game.
+  **Mogontiacum is still in the province Germania inferior.** Germania superior would be right, but the Batavian revolt takes every settlement of Germania inferior, so the rebels would start with one castle less. See [regions_and_provinces.md](regions_and_provinces.md).
+
+- **The culture** in the game was not changed. What the research says mostly stays as in [section 7 of the other document](cultures_and_languages.md#7-settlements-with-the-wrong-culture). With the new names it changes for six: Nisibis and Zeugma are Syrian, Candanum and Pessium Sarmatian, Ammaedara Roman, and Carmana can stay Parthian.
+- **Chersonesus is a port.** Its harbour still faces the sea: the icon looks to 240 degrees, and the water is 1.2 units away there. It was not tested in the game yet.
 - **A new village** needs an elder, a scene and a town it belongs to. **A new castle** also needs a seneschal, a slave trader, a hall and a prison. The Sogdians need a [small faction](../.claude/skills/warband-factions/references/minor-and-bandit.md): one town, a ruler and raiders. New settlements move the numbers of all later ones.
 - **A new game is needed** for all of it, because savegames keep the names and places of the settlements.
-- After a change in the game, the names in [sources.md](sources.md) and in `tools/culture_maps/data.py` must follow.
+- After another change in the game, the names in [sources.md](sources.md) and in `tools/culture_maps/data.py` must follow.
 
 ## 7. How it was measured
 
@@ -209,7 +214,7 @@ Some gaps should stay empty too: the Empty Quarter of Arabia (55 units to the ne
 - **From degrees to the game map:** 96 well-known towns serve as fixed points. Every one of them was predicted from the other 95. The mean error is 5 units, and 9 of 10 are less than 8.3 units off. So "off" below about 8 means: it fits.
 - **Every proposed place** lies on land that can be reached on foot, at least half a unit from water and mountains. That was measured on the terrain of the game map itself (`map.txt`). No proposal makes a new pair closer than 7 units.
 - **A gap** is measured from the point on reachable land that is farthest from all settlements.
-- The proposals stand in `PROPOSALS` and `NEW_SETTLEMENTS` in `tools/culture_maps/data.py`. `python tools/culture_maps/draw_maps.py proposals` draws the three maps.
+- The changes stand in `CHANGES` and the proposed settlements in `NEW_SETTLEMENTS` in `tools/culture_maps/data.py`. `python tools/culture_maps/draw_maps.py proposals` draws the three maps.
 
 ## 8. Sources
 

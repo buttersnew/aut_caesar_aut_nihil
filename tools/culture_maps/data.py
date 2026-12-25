@@ -1,7 +1,9 @@
 """Cultures and languages about AD 50-70: which settlement and which people belongs to which. At the end stand the
-proposals for names and places on the campaign map.
+changed names and places on the campaign map, the new settlements that are proposed, and the proposed regions and
+provinces.
 
-The reasons and the sources are in docs/cultures_and_languages.md and docs/map_proposals.md. draw_maps.py reads this file.
+The reasons and the sources are in docs/cultures_and_languages.md, docs/map_proposals.md and
+docs/regions_and_provinces.md. draw_maps.py and draw_regions.py read this file.
 A new settlement or a new province needs a line here; draw_maps.py names every key it does not know.
 """
 
@@ -208,8 +210,9 @@ PLACES = {
     "Londinium": ("roman", "latin", "british", ALONE),
     "Salona": ("roman", "latin", "illyrian", ALONE),
     "Iader": ("roman", "latin", "illyrian", ALONE),
-    "Pola": ("roman", "latin", None),
+    "Emona": ("roman", "latin", None),
     "Carthago": ("roman", "latin", "punic", ALONE),
+    "Ammaedara": ("roman", "latin", None, ALONE),
     # Greek cities among other peoples
     "Massilia": ("greek", "greek", "latin", ALONE),
     "Neapolis": ("greek", "greek", "latin", ALONE),
@@ -226,7 +229,7 @@ PLACES = {
     "Alexandria": ("greek", "greek", "egyptian", ALONE),
     "Ptolemais": ("greek", "greek", "egyptian", ALONE),
     "Issus": ("greek", "greek", "aramaic"),
-    "Polemonion": ("greek", "greek", None),
+    "Sinope": ("greek", "greek", None),
     "Dyrrachium": ("greek", "greek", "latin"),
     # Hispania and Gaul
     "Corduba": ("roman", "latin", None),
@@ -257,12 +260,11 @@ PLACES = {
     "Mamercus": ("britonic", "british", None),
     "Dun Ailinne": ("britonic", "irish", None),
     # Danube and Balkans
-    "Potaissa": ("dacian", "dacian", None),
-    "Galtis": ("dacian", "dacian", None),
+    "Candanum": ("sarmatian", "sarmatian", None),
+    "Pessium": ("sarmatian", "sarmatian", None),
     "Naissus": ("thracian", "thracian", "latin"),
-    "Nicopolis": ("thracian", "thracian", "greek"),
     "Troesmis": ("dacian", "dacian", None),
-    "Toms": ("dacian", "dacian", None),
+    "Harpis": ("dacian", "dacian", None),
     "Clepidava": ("dacian", "dacian", None),
     "Serdica": ("thracian", "thracian", None),
     "Scodra": ("illyrian", "illyrian", "latin"),
@@ -272,7 +274,7 @@ PLACES = {
     "Vizontion": ("dacian", "dacian", None),
     "Gelonos": ("germanic", "germanic", "sarmatian"),
     "Torik": ("caucasian", "maeotian", None),
-    "Derbent": ("caucasian", "albanian", None),
+    "Albana": ("caucasian", "albanian", None),
     "Shamakha": ("caucasian", "albanian", None),
     "Shaporan": ("caucasian", "albanian", None),
     "Khorsan": ("caucasian", "albanian", None),
@@ -285,18 +287,16 @@ PLACES = {
     # Anatolia
     "Ancyra": ("anatolian", "galatian", "greek"),
     "Gordium": ("anatolian", "galatian", "greek"),
-    "Tavium": ("anatolian", "galatian", "greek"),
-    "Eumenia": ("anatolian", "phrygian", "greek"),
-    "Amorium": ("anatolian", "phrygian", "greek"),
     "Iconium": ("anatolian", "lycaonian", "greek"),
-    "Komana": ("anatolian", "cappadocian", "greek"),
     "Pompeiopolis": ("anatolian", "paphlagonian", "greek"),
     # Syria, Mesopotamia, Iran
     "Sidon": ("syrian", "aramaic", "greek"),
+    "Zeugma": ("syrian", "aramaic", "greek"),
+    "Nisibis": ("syrian", "aramaic", None),
     "Elusa": ("arabian", "old_arabic", "aramaic"),
     "Dura Europos": ("syrian", "aramaic", "greek"),
     "Ctesiphon": ("parthian", "parthian", "aramaic", ALONE),
-    "Semnan": ("parthian", "parthian", None),
+    "Hecatompylos": ("parthian", "parthian", None),
     "Sari": ("parthian", "parthian", None),
     "Birjand": ("parthian", "parthian", None),
     "Susa": ("parthian", "elymaean", "aramaic"),
@@ -312,7 +312,7 @@ PLACES = {
     # Africa
     "Arae Philenorum": ("berber", "libyan", "punic"),
     "Gerisa": ("berber", "libyan", "punic"),
-    "Samah": ("berber", "libyan", None),
+    "Augila": ("berber", "libyan", None),
     "Tingis": ("berber", "libyan", "latin"),
     "Tocolisda": ("berber", "libyan", None),
     "Paretonium": ("berber", "libyan", "greek"),
@@ -359,6 +359,7 @@ PEOPLES = [
     ("Khwarezmians", 243, 127, "sogdian", "khwarezmian", None, "Pandey 2018; Li Weiwei and Arziyev 2026, p. 69"),
     ("Sogdians", 301, 134, "sogdian", "sogdian", None, "Pliny 6.49; Li Weiwei and Arziyev 2026, p. 69"),
     ("Bactrians", 318, 106, "bactrians", "bactrian", None, "Pliny 6.48; Korn 2016, pp. 415, 418"),
+    ("Phrygians", 33, 8, "anatolian", "phrygian", "greek", "Vassileva 2006; Labarre et al. 2015, p. 102"),
     ("Pisidians", 36, -8, "anatolian", "pisidian", "greek", "Pliny 5.94; Labarre et al. 2015, p. 102"),
     ("Cappadocians", 72, 15, "anatolian", "cappadocian", "greek", "Pliny 5.84-85"),
     ("Scenite Arabs", 113, -42, "arabian", "old_arabic", None, "Pliny 5.65, 5.87; Al-Jallad 2020, p. 38"),
@@ -374,23 +375,23 @@ PEOPLES = [
     ("Gaetuli", -195, -63, "berber", "libyan", None, "Pliny 5.9-10, 5.17"),
 ]
 
-# Proposals for the campaign map; docs/map_proposals.md gives the reasons and sources. The game has none of them yet.
-# Settlement id: (name today, new name or None, new position or None, 1 = first choice, 2 = second choice)
-PROPOSALS = {
+# Names and places that were changed on the campaign map; docs/map_proposals.md gives the reasons and sources.
+# Settlement id: (name before, name now, place before or None if it did not move, 1 = first choice, 2 = second choice)
+CHANGES = {
     # Gaul, Germania and the Alps
-    "castle_9": ("Augusta Vindelicorum", None, (-130, 86), 1),
-    "castle_16": ("Colonia Agrippina", None, (-157.8, 115.2), 1),
-    "castle_24": ("Mogontiacum", None, (-152, 104), 1),
+    "castle_9": ("Augusta Vindelicorum", "Augusta Vindelicorum", (-113.17, 92.97), 1),
+    "castle_16": ("Colonia Agrippina", "Colonia Agrippina", (-162.37, 122.14), 1),
+    "castle_24": ("Mogontiacum", "Mogontiacum", (-159.8, 114.09), 1),
     "castle_32": ("Sirmium", "Meliodunum", None, 1),
     "castle_33": ("Ekolisma", "Eburodunum", None, 1),
     "village_8": ("Pola", "Emona", None, 2),
     "village_16": ("Kabillon", "Marobudum", None, 1),
     "village_46": ("Aleria", "Amisia", None, 1),
-    "village_75": ("Sigidun", "Boiodurum", (-112, 89), 1),
-    "village_78": ("Iuvavum", None, (-114.8, 80.2), 1),
+    "village_75": ("Sigidun", "Boiodurum", (-127.53, 89.13), 1),
+    "village_78": ("Iuvavum", "Iuvavum", (-101.62, 87.8), 1),
     # Danube and Balkans
     "castle_19": ("Potaissa", "Candanum", None, 1),
-    "castle_20": ("Heraclea", "Singidunum", (-58, 52), 1),
+    "castle_20": ("Heraclea", "Singidunum", (-62.29, 57.56), 1),
     "castle_39": ("Singidunum", "Siscia", None, 1),
     "castle_59": ("Oium", "Amadoca", None, 2),
     "village_17": ("Mursa", "Savaria", None, 2),
@@ -400,50 +401,50 @@ PROPOSALS = {
     "village_49": ("Durostor", "Buridava", None, 1),
     "village_62": ("Ratiaria", "Sirmium", None, 1),
     "village_67": ("Narona", "Zusidava", None, 1),
-    "village_156": ("Serdica", None, (-34, 34), 1),
-    "village_158": ("Nicopolis", "Prista", (-16, 48), 1),
+    "village_156": ("Serdica", "Serdica", (-28.32, 22.15), 1),
+    "village_158": ("Nicopolis", "Prista", (-18.88, 44.95), 1),
     "village_160": ("Segestica", "Hedum", None, 1),
     "village_176": ("Galtis", "Pessium", None, 2),
     "village_231": ("Brigetio", "Patridava", None, 2),
     # Britain
-    "village_117": ("Trimonium", None, (-223, 175), 1),
+    "village_117": ("Trimonium", "Trimonium", (-222.05, 183.61), 1),
     # Black Sea, Caucasus and Anatolia
     "castle_27": ("Polemonion", "Sinope", None, 2),
     "castle_68": ("Derbent", "Albana", None, 2),
-    "town_7": ("Chersonesus", None, (37.5, 70.5), 1),
+    "town_7": ("Chersonesus", "Chersonesus", (36.69, 77.4), 1),
     "village_12": ("Nymphaion", "Taphrae", None, 1),
     "village_63": ("Eumenia", "Iconium", None, 1),
     "village_81": ("Amorium", "Archelais", None, 1),
-    "village_85": ("Iconium", "Mazaca", (68, 15), 1),
+    "village_85": ("Iconium", "Mazaca", (76.26, 5.81), 1),
     "village_163": ("Tavium", "Komana", None, 1),
     "village_165": ("Bithynium", "Amastris", None, 2),
     "village_199": ("Komana", "Zeugma", None, 1),
     # Armenia, Mesopotamia and Iran
-    "town_39": ("Ecbatana", None, (185, 11), 1),
+    "town_39": ("Ecbatana", "Ecbatana", (168.35, 19.02), 1),
     "village_83": ("Randea", "Nisibis", None, 1),
     "village_93": ("Sabrata", "Gazaca", None, 1),
-    "village_130": ("Kerman", "Carmana", (275, -5), 1),
+    "village_130": ("Kerman", "Carmana", (157.56, -8.77), 1),
     "village_235": ("Amida", "Randea", None, 1),
     "village_251": ("Semnan", "Hecatompylos", None, 1),
     "dahae_town_1": ("Kath", "Asaak", None, 2),
     # Africa and Arabia
     "castle_43": ("Utica", "Ammaedara", None, 1),
-    "castle_87": ("Hegra", None, (125, -99), 1),
-    "castle_88": ("Dadan", None, (136, -106), 1),
-    "town_21": ("Cirta", None, (-168, -38), 2),
-    "town_56": ("Axum", None, (171, -220), 1),
-    "nasamones_town_1": ("Samah", "Augila", (-36, -109.5), 1),
+    "castle_87": ("Hegra", "Hegra", (136.744, -105.915), 1),
+    "castle_88": ("Dadan", "Dadan", (146.705, -113.73), 1),
+    "town_21": ("Cirta", "Cirta", (-190.15, -45.87), 2),
+    "town_56": ("Axum", "Axum", (182.616, -226.517), 1),
+    "nasamones_town_1": ("Samah", "Augila", (-55.993, -123.971), 1),
     "village_48": ("Tigisis", "Saldae", None, 2),
     "village_105": ("Siga", "Portus Magnus", None, 1),
     "village_106": ("Portus Magnus", "Iol Caesarea", None, 1),
     "village_108": ("Appolonia", "Berenice", None, 1),
     "village_133": ("Hadaura", "Utica", None, 1),
-    "village_263": ("Zinkekara", None, (-93, -151), 1),
-    "village_264": ("Aghrom Nodharif", None, (-125, -151), 1),
-    "village_273": ("Koloe", None, (183, -213), 1),
+    "village_263": ("Zinkekara", "Zinkekara", (-92.334, -154.972), 1),
+    "village_264": ("Aghrom Nodharif", "Aghrom Nodharif", (-141.37, -148.846), 1),
+    "village_273": ("Koloe", "Koloe", (163.186, -222.394), 1),
 }
 
-# (name, x, y, 1 = first choice, 2 = second choice)
+# New settlements that are only proposed; the game has none of them: (name, x, y, 1 = first choice, 2 = second choice)
 NEW_SETTLEMENTS = [
     ("Ammonium", 10, -97, 1),
     ("Dumatha", 139, -66, 1),
@@ -459,3 +460,72 @@ NEW_SETTLEMENTS = [
     ("Thaima", 128, -88, 2),
     ("Volubilis", -269, -48, 2),
 ]
+
+# Regions that are only proposed: which town or castle a village should belong to; docs/regions_and_provinces.md gives
+# the reasons. Village id: (name, new town or castle, its name, 1 = first choice, 2 = second choice)
+REGIONS = {
+    # Hispania
+    "village_23": ("Vendella", "castle_3", "Araceli", 1),
+    "village_140": ("Egitania", "town_31", "Augusta Emerita", 1),
+    "village_147": ("Carca", "castle_1", "Carthago Nova", 1),
+    "village_229": ("Palma", "town_32", "Tarraco", 1),
+    "village_2": ("Seria Fama Iulia", "castle_2", "Gades", 2),
+    "village_6": ("Cecilionicum", "town_31", "Augusta Emerita", 2),
+    # Gaul and the Rhine
+    "village_54": ("Cenabum", "town_2", "Lutetia", 1),
+    "village_61": ("Treverorum", "castle_16", "Colonia Agrippina", 1),
+    "village_70": ("Viviscus", "castle_34", "Vindonissa", 1),
+    "village_84": ("Argentorate", "castle_24", "Mogontiacum", 1),
+    "village_47": ("Avaricum", "town_2", "Lutetia", 2),
+    # Free Germania
+    "village_112": ("Vidrium", "castle_60", "Truso", 1),
+    "village_114": ("Talavium", "town_23", "Lupfurdum", 1),
+    "village_224": ("Carrodunum", "castle_52", "Silingum", 1),
+    # Danube and Balkans
+    "village_8": ("Emona", "castle_39", "Siscia", 1),
+    "village_17": ("Savaria", "castle_12", "Carnuntum", 1),
+    "village_195": ("Poetovio", "castle_4", "Vindobona", 1),
+    "village_156": ("Serdica", "town_16", "Philippopolis", 1),
+    "village_160": ("Hedum", "castle_35", "Salona", 1),
+    "village_231": ("Patridava", "castle_67", "Porulissum", 1),
+    "village_248": ("Lissus", "castle_78", "Doclea", 1),
+    # Black Sea and Anatolia
+    "village_25": ("Tanais", "castle_71", "Phanagoria", 1),
+    "village_165": ("Amastris", "castle_27", "Sinope", 1),
+    # Iran
+    "village_93": ("Gazaca", "castle_80", "Meyaneh", 1),
+    "village_136": ("Syrazur", "castle_30", "Arbela", 1),
+    "village_253": ("Birjand", "town_51", "Nishapur", 1),
+    "village_256": ("Ghazwin", "town_39", "Ecbatana", 1),
+    # Egypt
+    "village_207": ("Memphis", "town_20", "Alexandria", 1),
+    "village_206": ("Syene", "castle_91", "Berenike", 2),
+}
+
+# Provinces that are only proposed: town, castle or minor town: (name, new province, 1 = first choice, 2 = second choice)
+NEW_PROVINCES = {
+    "castle_24": ("Mogontiacum", "germ_sup", 1),
+    "town_45": ("Uburzis", "germ_magna", 1),
+    "danish_town_1": ("Alabu", "germ_magna", 1),
+    "town_44": ("Lavatinae", "brit_brita", 1),
+    "castle_4": ("Vindobona", "cent_panno", 1),
+    "castle_20": ("Singidunum", "balk_moesia_sup", 1),
+    "town_9": ("Drobeta", "cent_dac", 1),
+    "castle_7": ("Netindava", "cent_dac", 1),
+    "castle_19": ("Candanum", "cent_dac", 2),
+    "castle_54": ("Hara", "asia_arme", 1),
+    "town_39": ("Ecbatana", "asia_media", 1),
+    "castle_80": ("Meyaneh", "asia_assy", 1),
+    "town_40": ("Dura Europos", "asia_meso", 1),
+    "castle_81": ("Turres", "afrc_afrc", 1),
+    "town_53": ("Larbas", "afrc_maur", 1),
+    "baquates_town_1": ("Tocolisda", "afrc_maur_ting", 1),
+}
+
+# Labels of provinces in module_strings.py that are misspelt or misleading: province: better label
+PROVINCE_LABELS = {
+    "asia_cili": "Cilicia",
+    "gaul_narab": "Narbonensis",
+    "asia_osreon": "Osrhoene",
+    "afrc_maur": "Mauretania Caesariensis",
+}

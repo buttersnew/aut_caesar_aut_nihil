@@ -15,7 +15,7 @@
 ```python
 ("town_54", "Garama", icon_garamantian_town|pf_town, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-110.41, -146.35), []),
 ("castle_82", "Gerisa", icon_garamantian_town|pf_castle, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-105.691, -103.508), []),
-("village_264", "Aghrom Nodharif", icon_village_desert|pf_village, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-141.370, -148.846), []),
+("village_264", "Aghrom Nodharif", icon_village_desert|pf_village, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-125, -151), []),
 ```
 - Fields: id, name, flags (icon + `pf_town`/`pf_castle`/`pf_village`), menu, template, **faction always `fac_neutral`** (ownership is set in `game_start`; commit `9d7b670` reverted the real factions of `6d28b06`), personality, AI behaviour, target, position `(x, y)`, empty list, optional rotation in degrees.
 - Copy flags and icon style from a neighbouring entry of the same type. The icon of towns and castles is replaced at game start (section 5).

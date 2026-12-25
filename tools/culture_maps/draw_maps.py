@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Draw the culture map and the language map of the mod, about AD 50-70, on the terrain of the campaign map, and the
-maps with the proposals for names and places of settlements.
+maps of the changed names and places of settlements and of the new settlements that are proposed.
 
     python tools/culture_maps/draw_maps.py            # writes docs/maps/cultures.png, languages.png and proposals*.png
     python tools/culture_maps/draw_maps.py --list     # every settlement: culture today, researched culture, languages
 
 data.py says which culture and which languages every settlement and every named people has; the reasons and sources
 are in docs/cultures_and_languages.md. Land belongs to the nearest settlement or people of data.py, measured as
-travel over the terrain. The borders are therefore approximate. The proposals stand at the end of data.py and are
-explained in docs/map_proposals.md. Needs numpy and Pillow.
+travel over the terrain. The borders are therefore approximate. The changes and proposals for the campaign map stand at
+the end of data.py and are explained in docs/map_proposals.md. Needs numpy and Pillow.
 """
 import argparse
 import heapq
@@ -146,7 +146,7 @@ def ground(V, F, T, scale, frame=FRAME):
     return half(~np.isin(fine, WATER) & ~lake), relief, half(fine == RIVER)
 
 
-def grow(terrain, seeds):
+def grow(terrain, seeds, reach=REACH):
     """Index of the nearest seed for every map unit, by travel cost; -1 where none is in reach."""
     h, w = terrain.shape
     cost = np.ones(256)
@@ -170,16 +170,16 @@ def grow(terrain, seeds):
         for d, length in moves:
             n = cell + d
             new = c + length * step[n]
-            if new < best[n] and new <= REACH:
+            if new < best[n] and new <= reach:
                 best[n], owner[n] = new, owner[cell]
                 heapq.heappush(heap, (new, n))
     return np.array(owner).reshape(h + 2, W)[1:-1, 1:-1]
 
 
-def smooth(classes, count):
+def smooth(classes, count, scale=SCALE):
     """Class map in map units -> class map in pixels with rounded borders."""
     h, w = classes.shape
-    best = np.full((h * SCALE, w * SCALE), 0.08, np.float32)
+    best = np.full((h * scale, w * scale), 0.08, np.float32)
     winner = np.full(best.shape, -1, np.int16)
     kernel = np.array([1, 4, 6, 4, 1], np.float32) / 16
     for k in range(count):
@@ -190,9 +190,9 @@ def smooth(classes, count):
         field = (classes[a:b, c:d] == k).astype(np.float32)
         for axis in (0, 1):
             field = np.apply_along_axis(np.convolve, axis, field, kernel, mode="same")
-        size = ((d - c) * SCALE, (b - a) * SCALE)
+        size = ((d - c) * scale, (b - a) * scale)
         big = np.asarray(Image.fromarray(field.astype(np.float32)).resize(size, Image.BICUBIC))
-        view = (slice(a * SCALE, b * SCALE), slice(c * SCALE, d * SCALE))
+        view = (slice(a * scale, b * scale), slice(c * scale, d * scale))
         better = big > best[view]
         best[view][better] = big[better]
         winner[view][better] = k
@@ -260,6 +260,28 @@ class Labels:
                                  stroke_width=3, stroke_fill=(255, 255, 255))
         self.reserve(x, y, *self.size(text, f))
 
+    def beside(self, text, x, y, style, size, color=INK, note="", limit=1e9):
+        """Write the name of a settlement, and a note below it, beside its mark (pixels), where there is room."""
+        f, small = font(style, size), font("regular", size - 4)
+        w, h = self.size(text, f)[0], size
+        if note:
+            w, h = max(w, self.size(note, small)[0]), h + size
+        spots = [(x + d + w / 2, y + e, "l") for d in (15, 24) for e in (0, -h / 2, h / 2)]
+        spots += [(x - d - w / 2, y + e, "r") for d in (15, 24) for e in (0, -h / 2, h / 2)]
+        spots += [(x, y + e * (14 + h / 2), "m") for e in (1, -1)]
+        width, height = self.draw.im.size[0], self.draw.im.size[1] - HEAD
+        spots = [p for p in spots if w / 2 + 4 < p[0] < width - w / 2 - 4 and h / 2 + 4 < p[1] < height - h / 2 - 4]
+        order = {p: i for i, p in enumerate(spots)}
+        spot = min(spots, key=lambda p: self.room(p[:2], w, h) + order[p] * 0.4, default=None)
+        if not spot or self.room(spot[:2], w, h) > limit:
+            return
+        px = {"l": spot[0] - w / 2, "m": spot[0], "r": spot[0] + w / 2}[spot[2]]
+        lines = [(text, f, color)] + ([(note, small, INK_2)] if note else [])
+        for i, (line, face, fill) in enumerate(lines):
+            self.draw.text((px, HEAD + spot[1] + (i - (len(lines) - 1) / 2) * size), line, font=face, fill=fill,
+                           anchor=spot[2] + "m", stroke_width=3, stroke_fill=(255, 255, 255))
+        self.reserve(spot[0], spot[1], w, h)
+
     def in_area(self, text, mask, part, f):
         """Best position (pixels) for the text in one part of an area: most of the box inside, nothing covered."""
         w, h = (int(math.ceil(v / SCALE)) + 1 for v in self.size(text, f))
@@ -304,7 +326,7 @@ FIXED = {"Roman": (-134, 56), "Latin": (-134, 56)}
 # Towns that are named for orientation
 TOWNS = """Roma,Londinium,Lutetia,Lugdunum,Massilia,Corduba,Gades,Tarraco,Carthago,Leptis Magna,Athenae,Alexandria,Byzantium,
 Ephesus,Ancyra,Antiochia,Palmyra,Hierosolyma,Petra,Ctesiphon,Babylon,Ecbatana,Istakhr,Susa,Artaxata,Mtskheta,Panticapeum,
-Olbia,Sarmizegetuza,Carnuntum,Colonia Agrippina,Truso,Garama,Medewi,Axum,Zafar,Sabwat,Gerrha,Yathrib,Kath,Nishapur,
+Olbia,Sarmizegetuza,Carnuntum,Colonia Agrippina,Truso,Garama,Medewi,Axum,Zafar,Sabwat,Gerrha,Yathrib,Asaak,Nishapur,
 Thebae,Tingis,Cirta,Dun Ailinne,Pinnata Castra,Cyrene,Suche,Tarsus,Trapezus,Salona,Syracusae,Augusta,Burdigala,Gelonos""".replace(
     "\n", "").split(",")
 
@@ -474,31 +496,29 @@ def legend(draw, full, kind, groups, used):
 
 # file, title, part of the campaign map, pixels per map unit
 PROPOSAL_MAPS = [
-    ("proposals", "Proposals for the campaign map", FRAME, SCALE),
-    ("proposals_danube", "Proposals: Germania and Danube", (-172, 14, 20, 142), 14),
-    ("proposals_east", "Proposals: Black Sea, Anatolia, Armenia", (20, 200, -12, 92), 14),
+    ("proposals", "Changes to the campaign map", FRAME, SCALE),
+    ("proposals_danube", "Changes: Germania and Danube", (-172, 14, 20, 142), 14),
+    ("proposals_east", "Changes: Black Sea, Anatolia, Armenia", (20, 200, -12, 92), 14),
 ]
 RENAMED, MOVED, NEW = "blue", "orange", "aqua"
 
 
 def proposals(places):
-    """The proposals of data.py as marks: name, note, place, old place, colour, second choice."""
+    """The changes and proposals of data.py as marks: name, note, place, old place, colour, second choice."""
     today = {s["id"]: s for s in places}
     result, unknown = [], []
-    for pid, (old, name, spot, choice) in data.PROPOSALS.items():
+    for pid, (old, name, spot, choice) in data.CHANGES.items():
         s = today.get(pid)
-        if not s or s["name"] != old:
-            unknown.append(f"{pid}: called {s['name'] if s else 'nothing'} in the module, not {old}")
+        if not s or s["name"] != name:
+            unknown.append(f"{pid}: called {s['name'] if s else 'nothing'} in the module, not {name}")
             continue
-        x, y = spot or (s["x"], s["y"])
-        result.append({"id": pid, "name": name or old, "note": f"was {old}" if name else "", "x": x, "y": y,
-                       "from": (s["x"], s["y"]) if spot else None, "hue": RENAMED if name else MOVED,
-                       "second": choice == 2})
+        result.append({"id": pid, "name": name, "note": f"was {old}" if name != old else "", "x": s["x"], "y": s["y"],
+                       "from": spot, "hue": RENAMED if name != old else MOVED, "second": choice == 2})
     for name, x, y, choice in data.NEW_SETTLEMENTS:
         result.append({"id": None, "name": name, "note": "", "x": x, "y": y, "from": None, "hue": NEW,
                        "second": choice == 2})
     if unknown:
-        sys.exit("PROPOSALS in data.py does not fit the module:\n  " + "\n  ".join(unknown))
+        sys.exit("CHANGES in data.py does not fit the module:\n  " + "\n  ".join(unknown))
     return result
 
 
@@ -546,29 +566,6 @@ def draw_proposals(title, frame, scale, places, marks, terrain):
     def paste(mark, x, y):
         full.paste(mark, (round(x - mark.width / 2), round(y - mark.height / 2) + HEAD), mark)
 
-    def name(s, x, y, style, size, color, limit):
-        """Write the name of a settlement beside its mark, where there is room."""
-        f, small, note = font(style, size), font("regular", size - 4), s.get("note", "")
-        w, h = labels.size(s["name"], f)
-        h = size
-        if note:
-            w, h = max(w, labels.size(note, small)[0]), h + size
-        spots = [(x + d + w / 2, y + e, "l") for d in (15, 24) for e in (0, -h / 2, h / 2)]
-        spots += [(x - d - w / 2, y + e, "r") for d in (15, 24) for e in (0, -h / 2, h / 2)]
-        spots += [(x, y + e * (14 + h / 2), "m") for e in (1, -1)]
-        spots = [p for p in spots if w / 2 + 4 < p[0] < image.shape[1] - w / 2 - 4
-                 and h / 2 + 4 < p[1] < image.shape[0] - h / 2 - 4]
-        order = {p: i for i, p in enumerate(spots)}
-        spot = min(spots, key=lambda p: labels.room(p[:2], w, h) + order[p] * 0.4)
-        if labels.room(spot[:2], w, h) > limit:
-            return
-        px = {"l": spot[0] - w / 2, "m": spot[0], "r": spot[0] + w / 2}[spot[2]]
-        lines = [(s["name"], f, color)] + ([(note, small, INK_2)] if note else [])
-        for i, (text, face, fill) in enumerate(lines):
-            draw.text((px, HEAD + spot[1] + (i - (len(lines) - 1) / 2) * size), text, font=face, fill=fill,
-                      anchor=spot[2] + "m", stroke_width=3, stroke_fill=(255, 255, 255))
-        labels.reserve(spot[0], spot[1], w, h)
-
     boxes = [] if detail else [(i, title.split(": ")[1], f) for i, (_, title, f, _) in enumerate(PROPOSAL_MAPS, 1) if i > 1]
     changed = {m["id"] for m in marks}
     marks = [m for m in marks if inside(m["x"], m["y"])]
@@ -597,19 +594,19 @@ def draw_proposals(title, frame, scale, places, marks, terrain):
         labels.reserve(x, y, w, h, 3)
     for m in sorted(marks, key=lambda m: m["second"]):
         if not any(inside(m["x"], m["y"], f) for _, _, f in boxes):
-            name(m, *at(m["x"], m["y"]), "bold", 23 if detail else 21, INK, 1e9)
+            labels.beside(m["name"], *at(m["x"], m["y"]), "bold", 23 if detail else 21, note=m["note"])
     if detail:
         for s in stay:
-            name(s, *at(s["x"], s["y"]), "regular", 18, INK_2, 4)
+            labels.beside(s["name"], *at(s["x"], s["y"]), "regular", 18, INK_2, limit=4)
 
     draw.text((40, 28), title, font=font("bold", 50), fill=INK)
-    draw.text((40, 96), "Nothing of this is in the game yet. Reasons: docs/map_proposals.md", font=font("regular", 26),
+    draw.text((40, 96), "Names and places are in the game, the new settlements are not. Reasons: docs/map_proposals.md", font=font("regular", 26),
               fill=INK_2)
     f = font("regular", 23)
     left = image.shape[1] - 1160
     for column, rows in enumerate((((STAYS, False, "Stays as it is"), (RENAMED, False, "New name, same place"),
                                     (MOVED, True, "Same name, new place")),
-                                   ((RENAMED, True, "New name and new place"), (NEW, False, "New settlement"),
+                                   ((RENAMED, True, "New name and new place"), (NEW, False, "New settlement (proposal)"),
                                     (None, False, "White centre: second choice")))):
         for row, (hue, moved, text) in enumerate(rows):
             x, y = left + column * 540, 36 + row * 39
