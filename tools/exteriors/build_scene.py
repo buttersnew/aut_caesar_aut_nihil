@@ -8,10 +8,13 @@ Nothing is written outside <out.sco>; exit code 1 when the checks of the AI mesh
 import argparse
 import collections
 import importlib.util
+import math
 import os
 import struct
 import sys
 import tempfile
+
+import numpy as np
 
 import exterior
 from common import M
@@ -29,6 +32,35 @@ def load(path):
     return mod
 
 
+def bend_ladders(mesh, faces, objs):
+    """The builder leads a ladder face straight from the ground to the walk, through the parapet. Bend it over the top of
+    the ladder, as in the hand-made meshes: up along the ladder, then down to the walk."""
+    for o in objs:
+        if o["type"] != 0 or not o["name"].startswith("spr_siege_ladder"):
+            continue
+        length = float(o["name"].rsplit("_", 1)[1][:-1]) * o["scale"][2]
+        foot, up = np.array(o["pos"]), np.array(o["rot"][6:9])
+        top = foot + (length - .2) * up
+        way = up[:2] / np.linalg.norm(up[:2])
+        for k in faces:
+            f = list(mesh.faces[k])
+            p = np.array([mesh.verts[i] for i in f])
+            if len(f) != 4 or math.dist(p.mean(0)[:2], (foot[:2] + top[:2]) / 2) > 2.5:
+                continue
+            i = next(i for i in range(4) if max(p[i][2], p[i - 3][2]) < min(p[i - 2][2], p[i - 1][2]))   # i, i+1 on the ground
+            a, b, c, d = (f[(i + n) % 4] for n in range(4))
+            new = []
+            for low, high in ((a, d), (b, c)):
+                low, high = np.array(mesh.verts[low]), np.array(mesh.verts[high])
+                t = ((top - low)[:2] @ way) / ((high - low)[:2] @ way)
+                if .5 < t < .98:
+                    new.append(len(mesh.verts))
+                    mesh.verts.append(np.array([*(low + t * (high - low))[:2], top[2]]))
+            if len(new) == 2:
+                mesh.faces[k] = [a, b, new[1], new[0]]
+                mesh.faces.append([new[0], new[1], c, d])
+
+
 def ai_mesh(sco, scene, png=None):
     """The AI mesh of a flat scene: (bytes of the block, errors)."""
     table = aimesh_common.prop_table
@@ -39,6 +71,7 @@ def ai_mesh(sco, scene, png=None):
     finally:
         aimesh_common.prop_table = table
     mesh = report["mesh"]
+    bend_ladders(mesh, report["ladder_faces"], exterior.objects(sco)[1])
     if png:
         sco_aivec.G.draw(png, mesh.verts, mesh.faces, highlight=report["ladder_faces"], marks=report["marks"])
     print(f"AI mesh: {len(mesh.faces)} faces, {len(mesh.edge_use())} edges (the editor shows {aimesh_common.EDITOR_EDGES})")

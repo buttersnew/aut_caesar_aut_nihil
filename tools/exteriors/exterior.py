@@ -3,7 +3,7 @@
 
 World coordinates in metres, z up, yaw counter-clockwise in degrees. Entry points look along their +y axis: yaw 0 looks
 north, 90 west, 180 south, -90 east. `flat` is True while the AI mesh is built: date fields stay level then, and
-blocks and even AI floors are added (see block and ai_floor)."""
+blocks, cuts and even AI floors are added (see block, cut and ai_floor)."""
 import math
 import os
 import random
@@ -61,7 +61,7 @@ class Exterior:
         self.nx, self.ny = self.z.shape
         self.x, self.y = np.meshgrid(np.arange(self.nx) * self.cell, np.arange(self.ny) * self.cell, indexing="ij")
         self.names = {n: i for i, n in enumerate(props())}
-        self.objs, self.blocks, self.ai_floors, self.fields = [], [], [], []
+        self.objs, self.blocks, self.ai_floors, self.fields, self.cuts = [], [], [], [], []
         path = os.path.join(REPO, "Aut_Caesar_Aut_Nihil", "Data", "flora_kinds.txt")
         self.kinds = {}
         for k in kinds_file.read_kinds(path):
@@ -148,6 +148,40 @@ class Exterior:
     def ai_floor(self, x0, x1, y0, y1, z):
         """An even floor for the AI mesh on a bumpy cliff top. Block everything around it."""
         self.ai_floors.append((x0, x1, y0, y1, z))
+
+    # ---- siege ----------------------------------------------------------------------------------
+    def siege_ladder(self, x, y, toward, ground, walk):
+        """siege_ladder_move_14m for a walk about 9 m above the ground. (x, y) = on the walk just behind the parapet, in the
+        middle of a gap between two merlons; toward = direction from the attackers to the wall (0 east, 90 north). Its top
+        ends above the parapet, so two boxes under it make a step down to the walk. AI limiters on both sides."""
+        def at(u, v):
+            dx, dy = turn(u, v, toward)
+            return x + dx, y + dy
+
+        dx, dy = turn(1, 0, toward)
+        self.prop("siege_ladder_move_14m", *at(-9.42, 0), ground,
+                  rot=[dy, -dx, 0, .79 * dx, .79 * dy, -.613, .613 * dx, .613 * dy, .79])
+        for v, a in ((-.75, 179), (.75, -1)):
+            self.prop(LIMITER, *at(-5.17, v), ground + 6.4, toward + a, (2.05, 1, 6))
+        for v in (-.58, .58):
+            self.prop("box_a", *at(.02, v), walk, toward + 90, 1.32)
+
+    def siege_walls(self, x, y, yaw_, n=6):
+        """A row of n siege walls 1.5 m in front of an entry point where the attackers' archers stand. They are only
+        there when the player has built mantlets."""
+        for i in range(n):
+            dx, dy = turn((i - (n - 1) / 2) * 3.85, 1.5, yaw_)
+            self.prop("siege_wall_a_remove", x + dx, y + dy, None, yaw_ + 180, dz=-1.1)
+
+    def cut(self, points, width=6., top=None):
+        """No AI mesh on a strip of ground along the points: it keeps groups of attackers apart, so that each uses its own
+        ladder. Start it at the wall. top = height it must stay under, for a strip that starts below a wall walk. Only
+        used while the AI mesh is built."""
+        for a, b in zip(points, points[1:]):
+            n = max(1, round(math.dist(a, b) / 8))
+            for i in range(n):
+                p, q = ([a[k] + (b[k] - a[k]) * j / n for k in (0, 1)] for j in (i, i + 1))
+                self.cuts.append((p, q, width, top))
 
     # ---- stairs ---------------------------------------------------------------------------------
     def stair(self, x, y, yaw_, s, top, ground=None, wall=0):
@@ -241,6 +275,11 @@ class Exterior:
         a = self.rng.uniform(0, 6.28) if angle is None else angle
         self.objs.append(flora(k["index"], kind, v, (x, y, self.height(x, y) + dz), a, s))
 
+    def clear(self, kind, x0, x1, y0, y1):
+        """Take the plants of a kind out of an area again. The others stay as they are."""
+        self.objs = [o for o in self.objs if not (o["type"] == 4 and o["name"] == kind and x0 < o["pos"][0] < x1
+                                                  and y0 < o["pos"][1] < y1)]
+
     def wheat(self, x0, x1, y0, y1, gap=1.):
         """Wheat field of single plants, which follow the ground by themselves."""
         r = self.rng
@@ -292,6 +331,8 @@ class Exterior:
                 self._box("barrier_20m", *box)
             for x0, x1, y0, y1, z in self.ai_floors:
                 self._box(AI_FLOOR, x0, x1, y0, y1, z, z + .15)
+            for strip in self.cuts:
+                self._strip(*strip)
         write_scene(path, self.objs, ground.paint_block(ground.quantize(w, b), elevation, self.nx, self.ny))
         self.objs = objs
         print(f"{os.path.basename(path)}: {sum(o['type'] == 0 for o in objs)} props, "
@@ -300,6 +341,19 @@ class Exterior:
     def _box(self, name, x0, x1, y0, y1, z0, z1):
         """barrier_20m (20 x 0.3 x 5 m, z -2..3) as a box."""
         self.prop(name, (x0 + x1) / 2, (y0 + y1) / 2, z0 + .4 * (z1 - z0), 0, ((x1 - x0) / 20, (y1 - y0) / .3, (z1 - z0) / 5))
+
+    def _strip(self, a, b, width, top):
+        """barrier_20m as a box over the ground from a to b."""
+        ang, length = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), math.dist(a, b)
+        hs = []
+        for t in np.linspace(0, 1, 5):
+            for v in (-.5, 0, .5):
+                dx, dy = turn(0, v * width, ang)
+                hs.append(self.height(a[0] + (b[0] - a[0]) * t + dx, a[1] + (b[1] - a[1]) * t + dy))
+        z0, z1 = min(hs) - 1, max(hs) + 3
+        z1 = z1 if top is None else min(z1, top)
+        self.prop("barrier_20m", (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z0 + .4 * (z1 - z0), ang,
+                  ((length + .3) / 20, width / .3, (z1 - z0) / 5))
 
 
 def cliff_chain(x, y, yaws, widths=1., step=14., back=-2.8, sign=1):
