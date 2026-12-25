@@ -7401,6 +7401,8 @@ strings = [
 ("lugia", "Lugia"),
 ("numidia", "Numidia"),
 ("gallaecia", "Gallaecia"),
+("dacia_porolissensis", "Dacia Porolissensis"),
+("hadramautum", "Hadramautum"),
 
 ("simple_names_begin", "No region"),
 ("hispania_simple", "HS"),

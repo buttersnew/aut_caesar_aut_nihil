@@ -170,6 +170,7 @@ scripts = scripts_hardcoded + [
         (eq, ":province", p_germ_herc),
         (str_store_string, s32, "str_gaermania_magna_simple"),
     (else_try), ##Dacia
+        (this_or_next|eq, ":province", p_cent_dac_poro),
         (eq, ":province", p_cent_dac),
         (str_store_string, s32, "str_dacia_simple"),
     (else_try), ##sarmatia
@@ -201,6 +202,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s32, "str_persia_simple"),
     (else_try),
         (this_or_next|eq, ":province", p_asia_arab_magna),
+        (this_or_next|eq, ":province", p_asia_hadra),
         (eq, ":province", p_asia_arab_felix),
         (str_store_string, s32, "str_arabia_simple"),
     (else_try),
@@ -62113,6 +62115,7 @@ scripts = scripts_hardcoded + [
         (party_slot_eq, ":center", slot_center_province, p_asia_arab),
         (val_add, ":modifier", 5),
     (else_try),
+        (this_or_next|party_slot_eq, ":center", slot_center_province, p_asia_hadra),
         (party_slot_eq, ":center", slot_center_province, p_asia_arab_felix),
         (val_add, ":modifier", 10),
     (else_try),
@@ -62215,6 +62218,7 @@ scripts = scripts_hardcoded + [
         (party_slot_eq, ":center", slot_center_province, p_germ_sueb),
         (val_add, ":modifier", -2),
     (else_try),
+        (this_or_next|party_slot_eq, ":center", slot_center_province, p_cent_dac_poro),
         (party_slot_eq, ":center", slot_center_province, p_cent_dac),
         (val_add, ":modifier", 1),
     (else_try),
@@ -74391,7 +74395,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_56", slot_center_province, p_afrc_axum),
     (party_set_slot, "p_town_57", slot_center_province, p_asia_arab_magna),
     (party_set_slot, "p_town_58", slot_center_province, p_asia_arab_felix),
-    (party_set_slot, "p_town_59", slot_center_province, p_asia_arab_felix),
+    (party_set_slot, "p_town_59", slot_center_province, p_asia_hadra),
     (party_set_slot, "p_castle_83", slot_center_province, p_afrc_nubia),
     (party_set_slot, "p_castle_84", slot_center_province, p_afrc_nubia),
     (party_set_slot, "p_castle_85", slot_center_province, p_afrc_nubia),
@@ -74423,9 +74427,9 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_village_284", slot_center_province, p_asia_arab_felix),
     (party_set_slot, "p_village_285", slot_center_province, p_asia_arab_felix),
     (party_set_slot, "p_village_286", slot_center_province, p_asia_arab_felix),
-    (party_set_slot, "p_village_287", slot_center_province, p_asia_arab_felix),
-    (party_set_slot, "p_village_288", slot_center_province, p_asia_arab_felix),
-    (party_set_slot, "p_village_289", slot_center_province, p_asia_arab_felix),
+    (party_set_slot, "p_village_287", slot_center_province, p_asia_hadra),
+    (party_set_slot, "p_village_288", slot_center_province, p_asia_hadra),
+    (party_set_slot, "p_village_289", slot_center_province, p_asia_hadra),
 
     #kaiserliche provinz terraconensis: p_castle_3, p_town_32, p_castle_1
     (troop_set_slot, "trp_province_array", p_hisp_tarraco, "trp_statthalter_1"),
@@ -74664,10 +74668,10 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_9", slot_center_province, p_cent_dac),
     #dacia
     (party_set_slot, "p_town_11", slot_center_province, p_cent_dac),
-    (party_set_slot, "p_town_42", slot_center_province, p_cent_dac),
+    (party_set_slot, "p_town_42", slot_center_province, p_cent_dac_poro),
     (party_set_slot, "p_castle_19", slot_center_province, p_cent_panno), # give it to pannonia
     (party_set_slot, "p_castle_18", slot_center_province, p_cent_dac),
-    (party_set_slot, "p_castle_67", slot_center_province, p_cent_dac),
+    (party_set_slot, "p_castle_67", slot_center_province, p_cent_dac_poro),
     #samatia
     (party_set_slot, "p_castle_66", slot_center_province, p_east_sam),
     (party_set_slot, "p_castle_59", slot_center_province, p_east_sam),
@@ -74834,7 +74838,7 @@ scripts = scripts_hardcoded + [
 
     (party_set_slot, "p_castle_23", slot_center_province, p_brit_brita),
 
-    (party_set_slot, "p_town_1", slot_center_province, p_brit_brita),
+    (party_set_slot, "p_town_1", slot_center_province, p_brit_inf), # Deva
     (party_set_slot, "p_castle_57", slot_center_province, p_brit_brita),
     (party_set_slot, "p_town_43", slot_center_province, p_brit_brita),
     (party_set_slot, "p_castle_14", slot_center_province, p_brit_brita),
@@ -75034,6 +75038,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|eq, ":province", p_balk_thrac),
         (this_or_next|eq, ":province", p_balk_moesia_inf),
         (this_or_next|eq, ":province", p_cent_panno),
+        (this_or_next|eq, ":province", p_cent_dac_poro),
         (this_or_next|eq, ":province", p_cent_dac),
         (eq, ":province", p_balk_moesia_sup),
         (assign, ":easy_to_rule", 1),
@@ -75124,6 +75129,7 @@ scripts = scripts_hardcoded + [
         (str_store_string, s0, "@Among Roman nobles, the provine of {s1} is considered to be unruly. You lose some relation with the person whom you appoint as governor."),
     (else_try),
         (this_or_next|eq, ":province", p_asia_arab_magna),
+        (this_or_next|eq, ":province", p_asia_hadra),
         (this_or_next|eq, ":province", p_asia_arab_felix),
         (this_or_next|eq, ":province", p_afrc_axum),
         (this_or_next|eq, ":province", p_asia_arab),
@@ -75136,6 +75142,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|eq, ":province", p_germ_lugia),
         (this_or_next|eq, ":province", p_germ_sueb),
         (this_or_next|eq, ":province", p_germ_herc),
+        (this_or_next|eq, ":province", p_cent_dac_poro),
         (this_or_next|eq, ":province", p_cent_dac),
         (this_or_next|eq, ":province", p_east_sam),
         (this_or_next|eq, ":province", p_east_bos),
@@ -79481,6 +79488,7 @@ scripts = scripts_hardcoded + [
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_east_sam),
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_east_bos),
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_cauc_scyth),
+        (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_cent_dac_poro),
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_cent_dac),
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_balk_moesia_inf),
         (this_or_next|party_slot_eq, ":center_no", slot_center_province, p_balk_thrac),
@@ -85681,6 +85689,7 @@ scripts = scripts_hardcoded + [
             (neq, ":province", p_germ_sueb),
             (neq, ":province", p_germ_lugia),
             (neq, ":province", p_cent_dac),
+            (neq, ":province", p_cent_dac_poro),
             (neq, ":province", p_gaul_narab),
             (neq, ":province", p_gaul_aqua),
             (neq, ":province", p_gaul_lugd),
@@ -90841,6 +90850,7 @@ scripts = scripts_hardcoded + [
         (eq, ":province_id", p_germ_sueb),
         (assign, reg0, "str_subculture_suebian_germanian"),
     (else_try),
+        (this_or_next|eq, ":province_id", p_cent_dac_poro),
         (eq, ":province_id", p_cent_dac),
         (assign, reg0, "str_subculture_dacian"), # Or a more specific regional Dacian if needed
     (else_try),
@@ -90892,6 +90902,7 @@ scripts = scripts_hardcoded + [
         (eq, ":province_id", p_asia_arab_magna),
         (assign, reg0, "str_subculture_arabian_magna"),
     (else_try),
+        (this_or_next|eq, ":province_id", p_asia_hadra),
         (eq, ":province_id", p_asia_arab_felix),
         (assign, reg0, "str_subculture_arabian_felix"),
     (else_try),

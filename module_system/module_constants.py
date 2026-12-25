@@ -4412,8 +4412,10 @@ p_germ_ingae = 63 # from p_germ_magna
 p_germ_lugia = 64 # from p_germ_sueb
 p_afrc_numid = 65 # from p_afrc_afrc
 p_hisp_gallae = 66 # from p_hisp_tarraco
+p_cent_dac_poro = 67 # from p_cent_dac
+p_asia_hadra = 68 # from p_asia_arab_felix
 
-p_provinces_end = p_hisp_gallae + 1
+p_provinces_end = p_asia_hadra + 1
 
 
 #new province system:
