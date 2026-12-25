@@ -1,6 +1,6 @@
 # Settlements and their sources
 
-All 459 settlements of the campaign map (59 towns, 98 castles, 292 villages and 10 towns of minor peoples) with a source for the name. State: December 2026. This is documentation only: it lists what was found and proposes nothing.
+All 459 settlements of the campaign map (59 towns, 104 castles, 286 villages and 10 towns of minor peoples) with a source for the name. State: December 2026. This is documentation only: it lists what was found and proposes nothing.
 
 - [Summary](#summary)
 - [How the sources were found](#how-the-sources-were-found)
@@ -65,7 +65,7 @@ For these 27 settlements the name, or the place itself, is not known from the ti
 | Alashkert | `castle_70` | Armenia | Armenian name of today's Eleşkirt; Vagharshakert in medieval sources |
 | Arawa | `village_257` | Persia | City in Elam, 3rd millennium BC; the place is unknown |
 | Bampur | `village_255` | Persia | Modern name of a prehistoric site |
-| Birjand | `village_253` | Parthia | First named in the 13th c. |
+| Birjand | `village_253` | Persia | First named in the 13th c. |
 | Charef | `village_259` | Mauretania Caesariensis | Pleiades gives no ancient name for this site |
 | Dun Ailinne | `irish_town_1` | Caledonia | Pleiades gives no ancient name for this site |
 | Fereydunshahr | `village_247` | Media Magna | Modern town |
@@ -80,7 +80,7 @@ For these 27 settlements the name, or the place itself, is not known from the ti
 | Sarakhs | `village_250` | Parthia | Pleiades gives no ancient name for this site |
 | Shamakha | `castle_69` | Caucasia | Pleiades gives no ancient name for this site |
 | Shaporan | `village_232` | Caucasia | Founded by King Shapur II (309–379) |
-| Tazagourt | `village_258` | Mauretania Caesariensis | Berber name of Mount Zagora, still used today |
+| Tazagourt | `castle_102` | Mauretania Tingitana | Berber name of Mount Zagora, still used today |
 | Truso | `castle_60` | Suebia | Trading place of the Viking Age |
 | Turla | `village_9` | Sarmatia | Turkish name of the river Dniester |
 | Uburzis | `town_45` | Magna Germania | Form of the name Würzburg in the Geographer of Ravenna, about 700 |
@@ -115,14 +115,15 @@ Within a province: towns, castles, towns of minor peoples, villages.
 |---|---|---|---|---|
 | Alexandria | `town_20` | Place | [Pleiades: Alexandria](https://pleiades.stoa.org/places/727070); Pliny 5.64; Ptolemy 4.5.46 |  |
 | Thebae | `town_48` | Place | [Pleiades: Diospolis Magna/Thebai](https://pleiades.stoa.org/places/786017); Pliny 5.60 |  |
+| Ammonium | `castle_99` | Place | [Pleiades: Ammon](https://pleiades.stoa.org/places/716520); Ptolemy 4.5.33 |  |
 | Berenike | `castle_91` | Place | [Pleiades: Berenice/Berenike](https://pleiades.stoa.org/places/785986); Pliny 6.103; Ptolemy 4.5.15 |  |
 | Hibis | `castle_93` | Place | [Pleiades: Hibis](https://pleiades.stoa.org/places/776181) |  |
-| Ammonium | `village_293` | Place | [Pleiades: Ammon](https://pleiades.stoa.org/places/716520); Ptolemy 4.5.33 |  |
 | Athribis | `village_203` | Place | [Pleiades: Athribis (Lower Egypt)](https://pleiades.stoa.org/places/727078); Pliny 5.64; Ptolemy 4.5.51 |  |
 | Heracleopolis | `village_204` | Place | [Pleiades: Herakleopolis](https://pleiades.stoa.org/places/736920) |  |
 | Hermopolis | `village_205` | Place | [Pleiades: Hermopolis](https://pleiades.stoa.org/places/727122); Ptolemy 4.5.46 |  |
 | Memphis | `village_207` | Place | [Pleiades: Memphis](https://pleiades.stoa.org/places/736963); Pliny 5.61; Ptolemy 4.5.55 |  |
 | Mothis | `village_291` | Place | [Pleiades: Mothis](https://pleiades.stoa.org/places/776202) |  |
+| Paretonium | `village_102` | Place | [Pleiades: Paraetonium/Ammonia](https://pleiades.stoa.org/places/716615); Pliny 5.39; Ptolemy 4.5.6 |  |
 | Pelusium | `village_95` | Place | [Pleiades: Pelusium](https://pleiades.stoa.org/places/727192); Pliny 5.64; Ptolemy 4.5.11 |  |
 | Pharbaetus | `village_202` | Place | [Pleiades: Pharbaithos](https://pleiades.stoa.org/places/727196); Pliny 5.64; Ptolemy 4.5.52 |  |
 | Ptolemais | `village_242` | Place | [Pleiades: Ptolemais Hermiou/Psoi](https://pleiades.stoa.org/places/756635); Pliny 5.61; Ptolemy 4.5.66 |  |
@@ -149,7 +150,6 @@ Within a province: towns, castles, towns of minor peoples, villages.
 | Burdigala | `town_46` | Place | [Pleiades: Burdigala](https://pleiades.stoa.org/places/138248); Ptolemy 2.7.6 |  |
 | Aquae Tarbellicae | `village_31` | Place | [Pleiades: Aquae Terebellicae](https://pleiades.stoa.org/places/246173) |  |
 | Biolindum | `village_196` | Place | [Pleiades: Diolindum?](https://pleiades.stoa.org/places/138328) |  |
-| Condivincum | `village_35` | Place | [Pleiades: Civitas Namnetum/Kondeouinkon?](https://pleiades.stoa.org/places/138298); Ptolemy 2.8.8 |  |
 | Novioregum | `village_32` | Place | [Pleiades: Novioregum](https://pleiades.stoa.org/places/138496) |  |
 
 ### Arabia Felix
@@ -227,10 +227,10 @@ Within a province: towns, castles, towns of minor peoples, villages.
 | Settlement | Id | Kind | Source | Note |
 |---|---|---|---|---|
 | Axum | `town_56` | Place | [Pleiades: A(u)xoume](https://pleiades.stoa.org/places/39303); Ptolemy 4.7.25 (Auxoume); Periplus 4; [sources.md](sources.md) |  |
+| Ptolemais Theron | `castle_104` | Place | [Pleiades: Ptolemais Theron](https://pleiades.stoa.org/places/39409); Periplus 3; [sources.md](sources.md) |  |
 | Adulis | `village_272` | Place | [Pleiades: Adouli](https://pleiades.stoa.org/places/39271); Ptolemy 4.7.8; [sources.md](sources.md) |  |
 | Avalites | `village_274` | Place | [Pleiades: Aualites](https://pleiades.stoa.org/places/39304); Periplus 7; [sources.md](sources.md) |  |
 | Koloe | `village_273` | Place | [Pleiades: Koloe](https://pleiades.stoa.org/places/39363); Ptolemy 4.7.25 (Koloe); Periplus 4; [sources.md](sources.md) |  |
-| Ptolemais Theron | `village_106` | Place | [Pleiades: Ptolemais Theron](https://pleiades.stoa.org/places/39409); Periplus 3; [sources.md](sources.md) |  |
 
 ### Baetica
 
@@ -369,7 +369,6 @@ Within a province: towns, castles, towns of minor peoples, villages.
 |---|---|---|---|---|
 | Cyrene | `castle_41` | Place | [Pleiades: Cyrene](https://pleiades.stoa.org/places/373778); Pliny 5.32; Ptolemy 4.4.11 |  |
 | Berenice | `village_108` | Place | [Pleiades: Berenice](https://pleiades.stoa.org/places/373757); Pliny 5.32; Ptolemy 4.4.4 |  |
-| Paretonium | `village_102` | Place | [Pleiades: Paraetonium/Ammonia](https://pleiades.stoa.org/places/716615); Pliny 5.39; Ptolemy 4.5.6 |  |
 
 ### Dacia
 
@@ -474,9 +473,9 @@ Within a province: towns, castles, towns of minor peoples, villages.
 | Settlement | Id | Kind | Source | Note |
 |---|---|---|---|---|
 | Sabwat | `town_59` | Place | [Pleiades: Sabat(h)a](https://pleiades.stoa.org/places/39418); Pliny 6.155 (Sabota); Periplus 27; [sources.md](sources.md) |  |
+| Shibam | `castle_103` | Place | [DASI: Shibām](https://dasi.cnr.it/project/1/sites/57); [sources.md](sources.md) |  |
 | Qana | `village_287` | Place | [Pleiades: Kane](https://pleiades.stoa.org/places/39355); Periplus 27; [sources.md](sources.md) |  |
 | Raybun | `village_288` | Place | [DASI: Raybūn](https://dasi.cnr.it/index.php?colId=0&corId=0&id=dasi_prj_sit&navId=0&prjId=1&recId=52); [sources.md](sources.md) |  |
-| Shibam | `village_289` | Place | [DASI: Shibām](https://dasi.cnr.it/project/1/sites/57); [sources.md](sources.md) |  |
 
 ### Hercynia
 
@@ -534,13 +533,14 @@ Within a province: towns, castles, towns of minor peoples, villages.
 |---|---|---|---|---|
 | Lugdunum | `town_12` | Place | [Pleiades: Col. Lugdunum](https://pleiades.stoa.org/places/167717); Pliny 4.107; Ptolemy 2.8.12 |  |
 | Lutetia | `town_2` | Place | [Pleiades: Lutetia](https://pleiades.stoa.org/places/109126); Ptolemy 2.8.10 |  |
+| Vorganium | `castle_100` | Place | [Pleiades: Vorganium](https://pleiades.stoa.org/places/69584) |  |
 | Augustodunum | `village_77` | Place | [Pleiades: Augustodunum](https://pleiades.stoa.org/places/177460); Ptolemy 2.8.12 |  |
 | Augustonemetum | `village_82` | Place | [Pleiades: Augustonemetum](https://pleiades.stoa.org/places/138202); Ptolemy 2.7.10 |  |
 | Avaricum | `village_47` | Place | [Pleiades: Avaricum/Biturigae](https://pleiades.stoa.org/places/138207); Ptolemy 2.7.10 |  |
 | Cenabum | `village_54` | Place | [Pleiades: Cenabum](https://pleiades.stoa.org/places/138281); Ptolemy 2.8.10 |  |
+| Condivincum | `village_35` | Place | [Pleiades: Civitas Namnetum/Kondeouinkon?](https://pleiades.stoa.org/places/138298); Ptolemy 2.8.8 |  |
 | Juliobona | `village_15` | Place | [Pleiades: Iuliobona](https://pleiades.stoa.org/places/109069); Ptolemy 2.8.5 |  |
 | Noviomagus | `village_34` | Place | [Pleiades: Noviomagus Lexoviorum](https://pleiades.stoa.org/places/69540); Ptolemy 2.8.2 |  |
-| Vorganium | `village_72` | Place | [Pleiades: Vorganium](https://pleiades.stoa.org/places/69584) |  |
 
 ### Lugia
 
@@ -612,13 +612,13 @@ Within a province: towns, castles, towns of minor peoples, villages.
 | Charef | `village_259` | Other time | [Pleiades: Charef](https://pleiades.stoa.org/places/334529) | Pleiades gives no ancient name for this site |
 | Portus Magnus | `village_105` | Place | [Pleiades: Portus Magnus](https://pleiades.stoa.org/places/285503); Pliny 5.19; Ptolemy 4.2.2 |  |
 | Saldae | `village_48` | Place | [Pleiades: Saldae](https://pleiades.stoa.org/places/305142); Pliny 5.20; Ptolemy 4.2.9 |  |
-| Tazagourt | `village_258` | Other time | [Wikipedia: Mount Zagora](https://en.wikipedia.org/wiki/Mount_Zagora) | Berber name of Mount Zagora, still used today |
 | Zabi | `village_260` | Place | [Pleiades: Zabi (Iustiniana)](https://pleiades.stoa.org/places/334668) |  |
 
 ### Mauretania Tingitana
 
 | Settlement | Id | Kind | Source | Note |
 |---|---|---|---|---|
+| Tazagourt | `castle_102` | Other time | [Wikipedia: Mount Zagora](https://en.wikipedia.org/wiki/Mount_Zagora) | Berber name of Mount Zagora, still used today |
 | Tingis | `castle_64` | Place | [Pleiades: Tingi](https://pleiades.stoa.org/places/275736); Pliny 5.2; Ptolemy 4.1.5 |  |
 | Volubilis | `castle_92` | Place | [Pleiades: Volubilis](https://pleiades.stoa.org/places/275740); Pliny 5.5; Ptolemy 4.1.14 |  |
 | Tocolisda | `baquates_town_1` | Place | [Pleiades: Tocolosida](https://pleiades.stoa.org/places/275737) |  |
@@ -758,7 +758,6 @@ Within a province: towns, castles, towns of minor peoples, villages.
 | Nishapur | `town_51` | Other time | [Pleiades: Nev-Shapur/Nishapur](https://pleiades.stoa.org/places/952092); [Wikipedia: Nishapur](https://en.wikipedia.org/wiki/Nishapur) | Founded by King Shapur I in the 3rd c. |
 | Antiochia Margiana | `castle_95` | Place | [Pleiades: Alexandria/Antiochia/Merv](https://pleiades.stoa.org/places/961873); Pliny 6.47 |  |
 | Abiward | `village_249` | Place | [Pleiades: ((A)Bivard)/Apauarktike](https://pleiades.stoa.org/places/952058) |  |
-| Birjand | `village_253` | Other time | [Pleiades: Bīrǧand](https://pleiades.stoa.org/places/318484512); [Wikipedia: Birjand](https://en.wikipedia.org/wiki/Birjand) | First named in the 13th c. |
 | Gurgan | `village_254` | Place | [Pleiades: (Jurjan)/G(o)urgan?](https://pleiades.stoa.org/places/942281) |  |
 | Sarakhs | `village_250` | Other time | [Pleiades: Serakhs](https://pleiades.stoa.org/places/961963) | Pleiades gives no ancient name for this site |
 
@@ -766,6 +765,7 @@ Within a province: towns, castles, towns of minor peoples, villages.
 
 | Settlement | Id | Kind | Source | Note |
 |---|---|---|---|---|
+| Carmana | `castle_101` | Place | [Pleiades: Karmana](https://pleiades.stoa.org/places/29626) |  |
 | Elymais | `castle_76` | People, river, region | [Pleiades: Elymais/Susiana](https://pleiades.stoa.org/places/912843); Pliny 6.135 (Elymais); Ptolemy 6.3.3 (Elymaians) | Name of a region |
 | Hormirzad | `castle_79` | Name only | [Wikipedia: Bandar Abbas](https://en.wikipedia.org/wiki/Bandar_Abbas) | Weak source: the page gives it as the name of Bandar Abbas in the time of Alexander, but without a reference ("citation needed") |
 | Istakhr | `castle_74` | Place | [Pleiades: (I)Stakhr](https://pleiades.stoa.org/places/922662) |  |
@@ -774,7 +774,7 @@ Within a province: towns, castles, towns of minor peoples, villages.
 | Arawa | `village_257` | Other time | [History Files: Urua](https://www.historyfiles.co.uk/KingListsMiddEast/EasternUrua.htm) | City in Elam, 3rd millennium BC; the place is unknown |
 | Aspadana | `village_244` | Place | [Pleiades: Aspadana/(I)Spahan/Gay/Gabai?](https://pleiades.stoa.org/places/902990) |  |
 | Bampur | `village_255` | Other time | [Wikipedia: Bampur](https://en.wikipedia.org/wiki/Bampur) | Modern name of a prehistoric site |
-| Carmana | `village_130` | Place | [Pleiades: Karmana](https://pleiades.stoa.org/places/29626) |  |
+| Birjand | `village_253` | Other time | [Pleiades: Bīrǧand](https://pleiades.stoa.org/places/318484512); [Wikipedia: Birjand](https://en.wikipedia.org/wiki/Birjand) | First named in the 13th c. |
 | Darab-gird | `village_243` | Place | [Pleiades: Darabgird](https://pleiades.stoa.org/places/29542) |  |
 | Orebatis | `village_245` | Name only | [Pleiades: Orobatis](https://pleiades.stoa.org/places/930222); Ptolemy 6.4.6 (Orobatis) |  |
 

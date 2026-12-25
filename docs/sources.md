@@ -87,10 +87,12 @@ Short titles used in the tables:
     - [Characters](#characters-10)
   - [1.12 Berber (Gaetuli, Garamantes, Nasamones, Baquates)](#112-berber-gaetuli-garamantes-nasamones-baquates)
     - [Characters](#characters-11)
+    - [Locations](#locations-4)
   - [1.13 Roman (Imperium Romanum)](#113-roman-imperium-romanum)
     - [Characters](#characters-12)
   - [1.14 Other peoples (Geloni, Dahae)](#114-other-peoples-geloni-dahae)
     - [Characters](#characters-13)
+    - [Locations](#locations-5)
 - [2. Adventure quest characters](#2-adventure-quest-characters)
 - [3. Other named NPCs](#3-other-named-npcs)
 
@@ -138,7 +140,7 @@ Checked 2026-12-09; religion 2026-12-19; troops and renamed characters 2026-12-2
 | Avalites | Axum | `village_274` | attested | yes | Periplus 7, https://depts.washington.edu/silkroad/texts/periplus/periplus.html | Small market town at the narrowest part of the strait. Periplus 5 lets the rule of Zoskales reach "the other Berber country", so its place at the edge of his realm is an assumption. Before: Wuoro (no source). |
 | Ambe | Axum | `castle_86` | attested | partly, c. 150 AD | Ptolemy, Geography 6.7.6 (Ambe polis); location near Jizan (Villeneuve 2004, Marion de Proce 2022), summarised in https://www.ancientportsantiques.com/wp-content/uploads/Documents/AUTHORS/AdG/RedSeaPorts.pdf | On the Arabian coast. Other proposal: Al Qahma. Axumite rule there is known only from about 200 AD. Before: Jabal al-Ass (no source). |
 | Jurash | Axum | `village_275` | attested later | site: yes | Harrell, Arabian Archaeology and Epigraphy (2024), https://doi.org/10.1111/aae.12259 (remains from the 3rd c. BC to the 7th c. AD) | Caravan town in Asir. The name itself is known from early Islamic sources. Axumite rule there in the 1st c. is not attested. Before: Jaras (misspelling). |
-| Ptolemais Theron | Axum | `village_106` | attested | yes | Periplus 3, https://depts.washington.edu/silkroad/texts/periplus/periplus.html; Schneider, Carnets de Recherches de l'océan Indien 3 (2019), pp. 5-33, https://shs.hal.science/halshs-02300756 | "Ptolemais of the Hunts", a small market town without a harbour, founded for the hunt for elephants. That it belongs to Axum is an assumption. |
+| Ptolemais Theron | Axum | `castle_104` | attested | yes | Periplus 3, https://depts.washington.edu/silkroad/texts/periplus/periplus.html; Schneider, Carnets de Recherches de l'océan Indien 3 (2019), pp. 5-33, https://shs.hal.science/halshs-02300756 | "Ptolemais of the Hunts", a small market town without a harbour, founded for the hunt for elephants. That it belongs to Axum is an assumption. |
 | Zafar | Himyar | `town_58` | attested | yes | DASI site 244, https://dasi.cnr.it/project/1/sites/244; Periplus 23 "Saphar" |  |
 | Ma'rib | Himyar | `castle_90` | attested (Mryb, later Mrb) | yes | Schiettecatte, "Maʾrib", Thematic Dictionary of Ancient Arabia (2023), https://hal.science/hal-04860708; [Pliny] 6.160 "Mariba" | Capital of Saba. In the 1st c. AD its palace also served the kings of Himyar, who then ruled Saba too. The Sabaic name was Maryab; Marib gradually replaced it by the 2nd c. AD. |
 | Najran | Himyar | `village_282` | attested (Sabaic Nagran) | yes | Schiettecatte, "Najrān", Thematic Dictionary of Ancient Arabia (2023), https://hal.science/hal-04860721; Arbach and Schiettecatte, "Premiers échos de l'expédition romaine d'Ælius Gallus dans la documentation sudarabique", CRAI 2017, p. 680 n. 15, https://hal.science/hal-04672307; [Pliny] 6.160 "Negrana" | Oasis and caravan town. When Aelius Gallus took it in 26-25 BC, it probably was still a kingdom of its own, Amir. Under Saba a few decades later. |
@@ -150,8 +152,9 @@ Checked 2026-12-09; religion 2026-12-19; troops and renamed characters 2026-12-2
 | Sabwat (Shabwa) | Hadramawt | `town_59` | attested | yes | DASI, https://dasi.cnr.it/corpus/1/sites/60; Periplus 27 |  |
 | Qana (Kane) | Hadramawt | `village_287` | attested | yes | Schiettecatte, thesis (2006), pp. 291-297, https://theses.hal.science/tel-00120900/document; Periplus 27 | Founded 1st c. BC. |
 | Raybun | Hadramawt | `village_288` | attested (rybn) | partly | DASI site 52, https://dasi.cnr.it/index.php?colId=0&corId=0&id=dasi_prj_sit&navId=0&prjId=1&recId=52 | Destroyed in the mid-1st c. BC and largely abandoned, so only a small place in 50-70 AD. |
-| Shibam | Hadramawt | `village_289` | attested (S2bm) | partly | RF-Alim 1; DASI, https://dasi.cnr.it/project/1/sites/57; Schiettecatte 2006, https://kanazawa-u.repo.nii.ac.jp/record/6480/files/AN10407034-28-2.pdf | Town in the main valley. Schiettecatte has its people make pilgrimages to Shabwa from the turn of the era; Prioletta 2013 dates the inscription to the 2nd-3rd c. AD. Before: Libna, a modern name for the pass wall of Qalat near the coast, which does not fit the map position. |
+| Shibam | Hadramawt | `castle_103` | attested (S2bm) | partly | RF-Alim 1; DASI, https://dasi.cnr.it/project/1/sites/57; Schiettecatte 2006, https://kanazawa-u.repo.nii.ac.jp/record/6480/files/AN10407034-28-2.pdf | Town in the main valley. Schiettecatte has its people make pilgrimages to Shabwa from the turn of the era; Prioletta 2013 dates the inscription to the 2nd-3rd c. AD. Before: Libna, a modern name for the pass wall of Qalat near the coast, which does not fit the map position. |
 | Qarnaw | Ma'in | `ma_in_town_1` | attested | yes | https://en.wikipedia.org/wiki/Ma'in | Capital. |
+| Yathill (Yathull) | Ma'in | `ma_in_lair` | attested (Ytl) | yes | Schiettecatte, "Baraqish [ancient Yathill]", https://hal.science/hal-04860699v1/document (search snippet); Strabo 16.4.24 "Athrula", https://topostext.org/work/144; [Pleiades 39300](https://pleiades.stoa.org/places/39300) (search snippet) | Baraqish in the Jawf, the second town of Ma'in after Qarnaw. Aelius Gallus took it without resistance and left a garrison there. Given up in the 1st-2nd c. AD. That raiders camp there is invented. Before: Arab Village. |
 
 #### Titles
 
@@ -191,7 +194,7 @@ Equipment: grave 3 in the Wadi Dura (Hadramawt), probably of the second half of 
 
 ### 1.2 Arab (Nabatu, A'rab, Gerrha)
 
-Checked 2026-12-09; troops and renamed characters 2026-12-22; Hegra, Aila, Leuke Kome, Egra Kome and Gerrha 2026-12-24.
+Checked 2026-12-09; troops and renamed characters 2026-12-22; Hegra, Aila, Leuke Kome, Egra Kome and Gerrha 2026-12-24; Bilbana and Thauba 2026-12-25.
 
 Faction names: A'rab (ʾʿrb) is attested as a group name for the desert nomads in two Safaitic inscriptions of about the turn of the era: Al-Jallad, AAE 2020, https://doi.org/10.1111/aae.12157. It replaces the Classical Arabic phrase Ahl al-Badiyah. In the mod the faction holds the Hejaz.
 
@@ -230,6 +233,8 @@ Faction names: A'rab (ʾʿrb) is attested as a group name for the desert nomads 
 | Zabram | A'rab | `town_57` | attested | partly, c. 150 AD | [Ptolemy] 6.7.5 "Zabram, royal seat"; Stephanus of Byzantium "Zadrame", royal seat of the Kinaidokolpitai; [Ports] no. 37 | Capital of the Arabs of this coast. The place is disputed: near Jeddah (Cuvigny and Robin 1996), al-Lith ([Barrington] map 4) or Mastura (Bukharin 2012). Before: Jeddah, founded as Mecca's port in 646 AD. |
 | Kopar | A'rab | `village_280` | attested | partly, c. 150 AD | [Ptolemy] 6.7.5 "Kopar kome"; [Ports] no. 40 | Identified with al-Jar by Cuvigny and Robin 1996 and Bukharin 2012. Perhaps also Pliny's Coboea. Before: Al Jar (Islamic period name). |
 | Gerrha | Gerrha | `gerrha_town_1` | attested | yes | [Pliny] 6.147 "Gerra"; Robin and Prioletta, "Nouveaux arguments en faveur d'une identification de la cité de Gerrha avec le royaume de Hagar", Semitica et Classica 6 (2013), pp. 131-185, abstract, https://shs.hal.science/halshs-00949459 | Pliny gives it a circuit of five miles and towers of squared blocks of salt. Location disputed: Hofuf/Hagar (Robin and Prioletta) or Thaj. |
+| Bilbana | Gerrha | `gerrhaean_lair` | attested | partly, c. 150 AD | [Ptolemy] 6.7.16 | One of three towns that Ptolemy gives to the Gerrhaei, with Magindanata and Gerra. The place is unknown; he puts it on or near the Gulf, in the game it lies inland in the north. Before: Arab Village. |
+| Thauba (Thaua) | Qaydar | `desert_bandit_lair` | attested | partly, c. 150 AD | [Ptolemy] 5.19.6 | Town of Arabia Deserta. The place is unknown, but Ptolemy puts it north-west of Dumatha (Doumetha, 5.19.7), as it stands in the game. That it belonged to Qaydar is invented. Before: Arabic Camp. |
 
 #### Titles
 
@@ -344,7 +349,7 @@ Peasants, looters, bandits, deserters, slaves and town walkers (`nubian_peasant`
 
 ### 1.4 Cushitic (Blemmyes)
 
-Checked 2026-12-22; Suche 2026-12-24.
+Checked 2026-12-22; Suche 2026-12-24; Berenike Panchrysos 2026-12-25.
 
 The Blemmyes were nomads of the Eastern Desert and related to the Beja of today (J. Cooper, "A Nomadic State? The 'Blemmyean-Beja' Polity of the Ancient Eastern Desert", Journal of African History 61.3 (2020), pp. 383-407, abstract, https://doi.org/10.1017/S0021853720000602). No Blemmyan name of the 1st c. is known. Their kingdom, titles and king names come from the 3rd-6th c.
 
@@ -359,6 +364,7 @@ The Blemmyes were nomads of the Eastern Desert and related to the Beja of today 
 | Name | Used as | Status | Period | Source | Note |
 |---|---|---|---|---|---|
 | Suche | `blemmyes_town_1` | attested | yes | Pliny 6.172 "the town of Suche" (Bostock tr., https://topostext.org/work/148); [Pliny] reads "Sacae"; Pauly-Wissowa, "Sabaitikon stoma", https://de.wikisource.org/wiki/RE:Σαβαϊτικὸν_στόμα | Pliny names it on the coast before Adulis; the exact place is unknown. In the game it stands near Suakin, where Pauly-Wissowa looks for the similar name "fort of Suchus". That the Blemmyes held it is invented. Before: Erkwoti (Erkowit, modern name), in the hills near Suakin. |
+| Berenike Panchrysos | `blemmyan_lair` | attested | yes | Pliny 6.170 "surnamed Panchrysos" (Bostock tr., https://topostext.org/work/148); [Pleiades 40080](https://pleiades.stoa.org/places/40080) | "Berenike all of gold", a Greek name. Mostly identified with Deraheib in the Wadi Allaqi, near the gold mines, since the expedition of A. and A. Castiglioni in 1989, but this is disputed (Bérénice "comblée d'or", CRAI 145.2 (2001), https://www.persee.fr/doc/crai_0065-0536_2001_num_145_2_16329, search snippet). The lair stands in this region, south of Berenike. That the Blemmyes held it in the 1st c. is invented; no name in their own language is known. Before: Blemmyan Village. |
 
 #### Titles
 
@@ -593,7 +599,7 @@ Checked 2026-12-23; lords only.
 
 ### 1.12 Berber (Gaetuli, Garamantes, Nasamones, Baquates)
 
-Checked 2026-12-24; lords only. No personal name of a king of the Garamantes was found: the sources mention an unnamed king who travelled with Julius Maternus (https://en.wikipedia.org/wiki/Garamantes).
+Checked 2026-12-24; lords, and two locations 2026-12-25. No personal name of a king of the Garamantes was found: the sources mention an unnamed king who travelled with Julius Maternus (https://en.wikipedia.org/wiki/Garamantes).
 
 #### Characters
 
@@ -607,6 +613,13 @@ Checked 2026-12-24; lords only. No personal name of a king of the Garamantes was
 | Kabaon (Cabaon) | Garamantes | `knight_29_2` | attested | no, c. 523 AD | Procopius, Vandal War, after https://en.wikipedia.org/wiki/Cabaon | Berber chief in Tripolitania who defeated the Vandals. |
 | Pishamelki | Nasamones | `nasamones_king` | unverified | - | - | Nothing found, also not in [Jongeling]. The second part looks like Semitic mlk "king", but this is only a guess; for the title Kacalla no ancient source was found either. |
 | Susus Yuba | Baquates | `baquates_king` | unverified | - | - | Nothing found for the full name, and no Susus in [Jongeling]. Yuba may be meant as Juba, a Berber name of two kings that also stands in inscriptions (CIL VIII 9924, 21086-21087, in [Jongeling]), but no source with this form was found. Better: Aedemon, freedman of king Ptolemy and leader of the Moorish revolt under Claudius ([EDH] HD026001 from Volubilis; Pliny 5.11, https://topostext.org/work/148). Chiefs of the Baquates themselves are later: Ucmetius and Canarta (IAM II 384, 349, in [Jongeling]). |
+
+#### Locations
+
+| Name | Faction | Used as | Status | Period | Source | Note |
+|---|---|---|---|---|---|---|
+| Magri (Place of Magros) | Nasamones | `nasamones_bandit_lair` | attested | partly, c. 150 AD | [Ptolemy] 4.5.30; "Magri place" in the Stevenson tr., https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/5*.html | The only other place that Ptolemy names "among the Augilae and Nasamones", a little south-east of Augila, as in the game. The exact place is unknown. Before: Awjilah, the modern name of Augila, which is the town of the Nasamones already. |
+| Gilda | Baquates | `baquates_bandit_lair` | attested | yes | Pomponius Mela 3.92 (3.107 in other editions), https://www.thelatinlibrary.com/pomponius3.html; [Ptolemy] 4.1.13 (Silda); [Pleiades 275693](https://pleiades.stoa.org/places/275693) (search snippet) | Mela names it beside Volubilis among the richest of the small towns far from the sea. Perhaps Rirha. That the Baquates held it is invented. Before: Volubilis, which is a Roman castle on the map now. |
 
 ### 1.13 Roman (Imperium Romanum)
 
@@ -699,7 +712,7 @@ Checked 2026-12-24; lords only. 51 of the 80 names are attested, most of them fo
 
 ### 1.14 Other peoples (Geloni, Dahae)
 
-Checked 2026-12-24; lords only. Why they are no longer called Scythian: [cultures_and_languages.md](cultures_and_languages.md#5-the-20-cultures-of-the-game).
+Checked 2026-12-24; lords, and Dara 2026-12-25. Why they are no longer called Scythian: [cultures_and_languages.md](cultures_and_languages.md#5-the-20-cultures-of-the-game).
 
 #### Characters
 
@@ -707,6 +720,12 @@ Checked 2026-12-24; lords only. Why they are no longer called Scythian: [culture
 |---|---|---|---|---|---|---|
 | Karovit | Geloni | `slavic_king` | unverified | no | - | The closest name is Karevit, a false Slavic god in a list of 1820 that goes back to the forged Prillwitz idols (https://en.wikipedia.org/wiki/List_of_Slavic_pseudo-deities). A Slavic name does not fit the period: the first reliable report on Slavs is of 551 (Kara, Slavia Antiqua 63 (2022), pp. 66, 84, https://doi.org/10.14746/sa.2022.63.3). Better: Deldo, king of the Bastarnae, killed in 29 BC (Cassius Dio 51.24, https://lexundria.com/dio/51.24). |
 | Skunxa the Great (Skunkha) | Dahae | `saka_king` | attested | no, 519 BC | Inscription of Darius at Behistun, after https://en.wikipedia.org/wiki/Skunkha | King of the Saka with pointed caps, prisoner of Darius, more than 500 years before the mod. "The Great" is invented. Better for a Sogdian king: Ashtat, ruler of Samarkand on coins, 1st-3rd c. (?) (Lurje, Personal Names in Sogdian Texts (2010), no. 182, pp. 112-113, https://austriaca.at/0xc1aa5572_0x0024e905). |
+
+#### Locations
+
+| Name | Faction | Used as | Status | Period | Source | Note |
+|---|---|---|---|---|---|---|
+| Dara (Dareium) | Dahae | `saka_camp` | attested | yes | Justin 41.5.2 "Daram in monte Apaorteno", https://www.thelatinlibrary.com/justin/41.html; Pliny 6.46 "Dareium" (Bostock tr., https://topostext.org/work/148); [Pleiades 952077](https://pleiades.stoa.org/places/952077) | A strong town that Arsaces founded on a steep mountain in Apavortene, near Abiward. He came from the Aparni, a tribe of the Dahae (Strabo 11.9.2, https://topostext.org/work/144). The exact place is disputed. In the game it lies a little north of Abiward. That the Dahae still held it is invented. Before: Saka Camp. |
 
 ## 2. Adventure quest characters
 

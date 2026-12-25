@@ -99,7 +99,7 @@ The table counts the new settlements too, with Marakanda. Without it the game ha
 | `village_83` | Randea | **Nisibis** | 20 → 3 | King Vologeses was here when Corbulo's envoy came to him (Tacitus, Annals 15.5) |
 | `village_235` | Amida | **Randea** | 8 → 5 | So the place where the Romans gave up in AD 62 stays on the map. Their camp lay on the Arsanias, not far from Arsamosata (Tacitus, Annals 15.10, 15.15; Wikipedia: Battle of Rhandeia). The dot is 5 units from the real Arsamosata |
 | `village_93` | Sabrata | **Gazaca** | ? → 6 | Sabratha lies in Africa, where the map has it as well. "Gazae" was the chief city of Atropatene (Pliny 6.42) |
-| `village_130` | Kerman | **Carmana**, moved from (158, -9) to (275, -5) | 118 → 16 | Now in Mesopotamia. Carmana is the main town of Carmania in Ptolemy (6.8.13). The new place lies next to the modern Kerman and fills a thin region |
+| `castle_101` (was `village_130`) | Kerman | **Carmana**, moved from (158, -9) to (275, -5) | 118 → 16 | Now in Mesopotamia. Carmana is the main town of Carmania in Ptolemy (6.8.13). The new place lies next to the modern Kerman and fills a thin region |
 | `village_251` | Semnan | **Hecatompylos** | 5 → 6 | "The capital of Parthia" (Pliny 6.44) is missing on the map |
 
 **Africa**
@@ -152,7 +152,7 @@ The reasons describe the map before the change.
 
 ## 4. New settlements
 
-**Twelve of the thirteen proposals are in the game now**, six castles and six villages. They fill real gaps. Where it was possible, a castle came together with a village of its own. Only Marakanda is still a proposal.
+**Twelve of the thirteen proposals are in the game now**, six castles and six villages. Two of the villages, Ammonium and Ptolemais Theron, became castles later. They fill real gaps. Where it was possible, a castle came together with a village of its own. Only Marakanda is still a proposal.
 
 | Name | Id | Place | Belongs to | Province, owner | Why |
 |---|---|---|---|---|---|
@@ -165,9 +165,9 @@ The reasons describe the map before the change.
 | **Antiochia Margiana** (Merv) | `castle_95` | (277, 92) | castle, took Sarakhs from Nishapur | Parthia, Parthians | A large oasis town (Pliny 6.46-47) |
 | **Forum Iulii** (Fréjus) | `castle_96` | (-161, 39) | castle, took Batiana from Massilia | Narbonensis, Rome | A Roman colony on the coast (Pliny 3.35). A port |
 | **Heraclea Pontica** | `castle_97` | (30, 33) | castle, took Amastris from Sinope | Pontus, Rome | A town on the Black Sea with the harbour Acone (Pliny 6.4). A port. It was proposed at (31, 30), but that is inland on the game map |
-| **Ammonium** (Siwa) | `village_293` | (10, -97) | Thebae | Aegyptus, Rome | Famous for the oracle of Hammon (Pliny 5.31). First choice |
+| **Ammonium** (Siwa) | `castle_99` (was `village_293`) | (10, -97) | castle with Paretonium | Aegyptus, Rome | Famous for the oracle of Hammon (Pliny 5.31). First choice |
 | **Lucus Augusti** (Lugo) | `village_294` | (-275.5, 46.5) | Augusta | Tarraconensis, Rome | The seat of a district of north-western Spain (Pliny 3.28) |
-| **Ptolemais Theron** | `village_106` | (150.8, -180.2) | Axum | Axum, Axum | "A little market-town on the shore", without a harbour (Periplus 3; Schneider 2019). The coast there is empty. No port in the game either |
+| **Ptolemais Theron** | `castle_104` (was `village_106`) | (150.8, -180.2) | castle without a village | Axum, Axum | "A little market-town on the shore", without a harbour (Periplus 3; Schneider 2019). The coast there is empty. No port in the game either |
 
 They use scenes that exist already, from other places of the same culture. The regions are explained in [regions_and_provinces.md](regions_and_provinces.md#3-regions).
 
@@ -201,7 +201,7 @@ Some gaps should stay empty too: the Empty Quarter of Arabia (55 units to the ne
 | Iuvavum | Vindobona (the line before says Augusta Vindelicorum) | Virunum, the main town of Noricum |
 | Mazaca (`village_85`) | Tarsus | Ancyra, province Cappadocia |
 | Komana (`village_163`) | Antiochia | Melitene, province Cappadocia |
-| Carmana (`village_130`) | Ctesiphon | Hormirzad, province Persia |
+| Carmana (`castle_101`, then `village_130`) | Ctesiphon | Hormirzad, province Persia; a castle of its own now |
 
   30 more villages and 15 provinces were changed afterwards, among them Mogontiacum, which is in Germania Superior now. See [regions_and_provinces.md](regions_and_provinces.md).
 

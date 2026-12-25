@@ -441,7 +441,7 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_206", "p_castle_91"), # Syene, the only village of Berenike
     (call_script, "script_give_village_to_center", "p_village_242", "p_town_48"),
     ##cyrene
-    (call_script, "script_give_village_to_center", "p_village_102", "p_castle_41"),
+    (call_script, "script_give_village_to_center", "p_village_102", "p_castle_99"), # Paretonium, Ammonium
     (call_script, "script_give_village_to_center", "p_village_108", "p_castle_41"),
     ##africa
     (call_script, "script_give_village_to_center", "p_village_137", "p_town_29"),
@@ -466,11 +466,10 @@ scripts_hardcoded = [
 
     (call_script, "script_give_village_to_center", "p_village_31", "p_town_46"),
     (call_script, "script_give_village_to_center", "p_village_32", "p_town_46"),
-    (call_script, "script_give_village_to_center", "p_village_35", "p_town_46"),
+    (call_script, "script_give_village_to_center", "p_village_35", "p_castle_100"), # Condivincum, Vorganium
     (call_script, "script_give_village_to_center", "p_village_196", "p_town_46"),
 
     (call_script, "script_give_village_to_center", "p_village_34", "p_town_2"),
-    (call_script, "script_give_village_to_center", "p_village_72", "p_town_2"),
     (call_script, "script_give_village_to_center", "p_village_15", "p_town_2"),
     (call_script, "script_give_village_to_center", "p_village_38", "p_town_2"),
 
@@ -668,7 +667,6 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_99", "p_town_40"),
     (call_script, "script_give_village_to_center", "p_village_171", "p_town_40"),
 
-    (call_script, "script_give_village_to_center", "p_village_130", "p_castle_79"),
     (call_script, "script_give_village_to_center", "p_village_172", "p_castle_55"),
     (call_script, "script_give_village_to_center", "p_village_257", "p_castle_65"),
     (call_script, "script_give_village_to_center", "p_village_127", "p_town_27"),
@@ -699,11 +697,10 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_250", "p_castle_95"), # Sarakhs, Antiochia Margiana
     (call_script, "script_give_village_to_center", "p_village_249", "p_town_51"),
     (call_script, "script_give_village_to_center", "p_village_254", "p_town_51"),
-    (call_script, "script_give_village_to_center", "p_village_253", "p_town_51"),
+    (call_script, "script_give_village_to_center", "p_village_253", "p_castle_101"), # Birjand, Carmana
     (call_script, "script_give_village_to_center", "p_village_252", "p_town_52"),
     (call_script, "script_give_village_to_center", "p_village_251", "p_town_52"),
 
-    (call_script, "script_give_village_to_center", "p_village_258", "p_town_53"),
     (call_script, "script_give_village_to_center", "p_village_259", "p_town_53"),
     (call_script, "script_give_village_to_center", "p_village_260", "p_town_53"),
 
@@ -737,16 +734,13 @@ scripts_hardcoded = [
     (call_script, "script_give_village_to_center", "p_village_285", "p_town_58"),
     (call_script, "script_give_village_to_center", "p_village_286", "p_town_58"),
     (call_script, "script_give_village_to_center", "p_village_287", "p_town_59"),
-    (call_script, "script_give_village_to_center", "p_village_288", "p_town_59"),
-    (call_script, "script_give_village_to_center", "p_village_289", "p_town_59"),
+    (call_script, "script_give_village_to_center", "p_village_288", "p_castle_103"), # Raybun, Shibam
 
     # new towns and villages
     (call_script, "script_give_village_to_center", "p_village_290", "p_castle_92"), # Sala, Volubilis
     (call_script, "script_give_village_to_center", "p_village_291", "p_castle_93"), # Mothis, Hibis
     (call_script, "script_give_village_to_center", "p_village_292", "p_castle_94"), # Thaima, Dumatha
-    (call_script, "script_give_village_to_center", "p_village_293", "p_town_48"), # Ammonium, Thebae
     (call_script, "script_give_village_to_center", "p_village_294", "p_town_3"), # Lucus Augusti, Augusta
-    (call_script, "script_give_village_to_center", "p_village_106", "p_town_56"), # Ptolemais Theron, Axum
 
     (call_script, "script_give_village_to_center", "p_village_255", "p_castle_79"),
     (call_script, "script_give_village_to_center", "p_village_256", "p_town_39"),
@@ -1085,6 +1079,12 @@ scripts_hardcoded = [
     (call_script, "script_give_center_to_faction_aux", "p_castle_96", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_97", "fac_kingdom_7"),
     (call_script, "script_give_center_to_faction_aux", "p_castle_98", "fac_kingdom_7"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_99", "fac_kingdom_7"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_100", "fac_kingdom_7"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_101", "fac_kingdom_6"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_102", "fac_kingdom_28"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_103", "fac_kingdom_35"),
+    (call_script, "script_give_center_to_faction_aux", "p_castle_104", "fac_kingdom_32"),
 
     #set original factions
     (try_for_range, ":center_no", centers_begin, centers_end),
@@ -1129,7 +1129,7 @@ scripts_hardcoded = [
     (party_set_slot, "p_castle_91", slot_center_culture, "fac_culture_egyptian"),
     (party_set_slot, "p_castle_93", slot_center_culture, "fac_culture_egyptian"),
     (party_set_slot, "p_village_291", slot_center_culture, "fac_culture_egyptian"),
-    (party_set_slot, "p_village_293", slot_center_culture, "fac_culture_egyptian"),
+    (party_set_slot, "p_castle_99", slot_center_culture, "fac_culture_egyptian"),
 
     #greek
     (party_set_slot, "p_town_35", slot_center_culture, "fac_culture_greek"),
@@ -2456,8 +2456,16 @@ scripts_hardcoded = [
         (party_set_slot, ":town_no", slot_town_store, "scn_town_2_store"),
         (party_set_slot, ":town_no", slot_town_arena, "scn_town_2_arena"),
     (else_try),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_south_semitic"),
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_south_arabian_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_south_arabian_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_south_arabian_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_south_arabian_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_south_arabian_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_south_arabian_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_south_arabian_arena"),
+    (else_try),
         (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_arabian"),
-        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_south_semitic"),
         (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_berber"),
         (party_set_slot, ":town_no", slot_town_center, "scn_town_berber_center"),
         (party_set_slot, ":town_no", slot_town_castle, "scn_town_berber_castle"),
@@ -2467,7 +2475,15 @@ scripts_hardcoded = [
         (party_set_slot, ":town_no", slot_town_store, "scn_town_berber_store"),
         (party_set_slot, ":town_no", slot_town_arena, "scn_town_berber_arena"),
     (else_try),
-        (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_nubian"),
+        (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_nubian"),
+        (party_set_slot, ":town_no", slot_town_center, "scn_town_medewi_center"),
+        (party_set_slot, ":town_no", slot_town_castle, "scn_town_medewi_castle"),
+        (party_set_slot, ":town_no", slot_town_prison, "scn_town_medewi_prison"),
+        (party_set_slot, ":town_no", slot_town_walls, "scn_town_medewi_walls"),
+        (party_set_slot, ":town_no", slot_town_tavern, "scn_town_medewi_tavern"),
+        (party_set_slot, ":town_no", slot_town_store, "scn_town_medewi_store"),
+        (party_set_slot, ":town_no", slot_town_arena, "scn_town_medewi_arena"),
+    (else_try),
         (this_or_next|party_slot_eq, ":town_no", slot_center_culture, "fac_culture_cushitic"),
         (party_slot_eq, ":town_no", slot_center_culture, "fac_culture_garamantian"),
         (party_set_slot, ":town_no", slot_town_center, "scn_town_garamantian_center"),
@@ -2479,6 +2495,22 @@ scripts_hardcoded = [
         (party_set_slot, ":town_no", slot_town_arena, "scn_town_garamantian_arena"),
     (try_end),
     #special towns
+    (party_set_slot, "p_town_57", slot_town_center, "scn_town_zabram_center"), # Zabram
+    (party_set_slot, "p_town_57", slot_town_castle, "scn_town_zabram_castle"),
+    (party_set_slot, "p_town_57", slot_town_prison, "scn_town_zabram_prison"),
+    (party_set_slot, "p_town_57", slot_town_walls, "scn_town_zabram_walls"),
+    (party_set_slot, "p_town_57", slot_town_tavern, "scn_town_zabram_tavern"),
+    (party_set_slot, "p_town_57", slot_town_store, "scn_town_zabram_store"),
+    (party_set_slot, "p_town_57", slot_town_arena, "scn_town_zabram_arena"),
+
+    (party_set_slot, "p_town_56", slot_town_center, "scn_town_axum_center"), # Axum
+    (party_set_slot, "p_town_56", slot_town_castle, "scn_town_axum_castle"),
+    (party_set_slot, "p_town_56", slot_town_prison, "scn_town_axum_prison"),
+    (party_set_slot, "p_town_56", slot_town_walls, "scn_town_axum_walls"),
+    (party_set_slot, "p_town_56", slot_town_tavern, "scn_town_axum_tavern"),
+    (party_set_slot, "p_town_56", slot_town_store, "scn_town_axum_store"),
+    (party_set_slot, "p_town_56", slot_town_arena, "scn_town_axum_arena"),
+
     (party_set_slot, "p_town_43", slot_town_center, "scn_town_26_center"),
     (party_set_slot, "p_town_43", slot_town_castle, "scn_town_26_castle"),
     (party_set_slot, "p_town_43", slot_town_prison, "scn_town_26_prison"),
@@ -2815,14 +2847,22 @@ scripts_hardcoded = [
         (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_6_interior"),
         (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_6_prison"),
     (else_try),
+        (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_south_semitic"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_south_arabian_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_south_arabian_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_south_arabian_prison"),
+    (else_try),
         (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_arabian"),
-        (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_south_semitic"),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_berber"),
         (party_set_slot, ":castle_no", slot_town_center, "scn_castle_berber_exterior"),
         (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_berber_interior"),
         (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_berber_prison"),
     (else_try),
-        (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_nubian"),
+        (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_nubian"),
+        (party_set_slot, ":castle_no", slot_town_center, "scn_castle_medewi_exterior"),
+        (party_set_slot, ":castle_no", slot_town_castle, "scn_castle_medewi_interior"),
+        (party_set_slot, ":castle_no", slot_town_prison, "scn_castle_medewi_prison"),
+    (else_try),
         (this_or_next|party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_cushitic"),
         (party_slot_eq, ":castle_no", slot_center_culture, "fac_culture_garamantian"),
         (party_set_slot, ":castle_no", slot_town_center, "scn_castle_garamantian_exterior"),
@@ -3036,9 +3076,17 @@ scripts_hardcoded = [
     (party_set_slot, "p_castle_92", slot_town_castle, "scn_africa_in"),
     (party_set_slot, "p_castle_92", slot_town_prison, "scn_africa_prison"),
 
-    (party_set_slot, "p_castle_93", slot_town_center, "scn_roman_african_castle_ex"), # Hibis
-    (party_set_slot, "p_castle_93", slot_town_castle, "scn_castle_bosporan_in"),
-    (party_set_slot, "p_castle_93", slot_town_prison, "scn_roman_african_castle_prison"),
+    (party_set_slot, "p_castle_93", slot_town_center, "scn_castle_hibis_exterior"), # Hibis
+    (party_set_slot, "p_castle_93", slot_town_castle, "scn_castle_hibis_interior"),
+    (party_set_slot, "p_castle_93", slot_town_prison, "scn_castle_hibis_prison"),
+
+    (party_set_slot, "p_castle_87", slot_town_center, "scn_castle_nabatean_exterior"), # Hegra
+    (party_set_slot, "p_castle_87", slot_town_castle, "scn_castle_nabatean_interior"),
+    (party_set_slot, "p_castle_87", slot_town_prison, "scn_castle_nabatean_prison"),
+
+    (party_set_slot, "p_castle_94", slot_town_center, "scn_castle_nabatean_exterior"), # Dumatha
+    (party_set_slot, "p_castle_94", slot_town_castle, "scn_castle_nabatean_interior"),
+    (party_set_slot, "p_castle_94", slot_town_prison, "scn_castle_nabatean_prison"),
 
     (party_set_slot, "p_castle_98", slot_town_center, "scn_roman_african_castle_ex"), # Cirta
     (party_set_slot, "p_castle_98", slot_town_castle, "scn_castle_bosporan_in"),
@@ -3276,7 +3324,6 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_30", slot_town_center, "scn_village_104"),
     (party_set_slot, "p_village_38", slot_town_center, "scn_village_103"),
     (party_set_slot, "p_village_54", slot_town_center, "scn_village_104"),
-    (party_set_slot, "p_village_72", slot_town_center, "scn_village_103"),
     (party_set_slot, "p_village_196", slot_town_center, "scn_village_104"),
     (party_set_slot, "p_village_195", slot_town_center, "scn_village_103"),
     (party_set_slot, "p_village_61", slot_town_center, "scn_village_104"),
@@ -3316,7 +3363,6 @@ scripts_hardcoded = [
     (party_set_slot, "p_village_166", slot_town_center, "scn_village_ephesus"),
 
     (party_set_slot, "p_village_262", slot_town_center, "scn_village_garamantian_3"),
-    (party_set_slot, "p_village_258", slot_town_center, "scn_village_garamantian_3"),
 
     (party_set_extra_icon, "p_village_166", "icon_wonder_artemis", 0, 0, 0, 0),
 

@@ -451,7 +451,7 @@ CHANGES = {
     "town_39": ("Ecbatana", "Ecbatana", (168.35, 19.02), 1),
     "village_83": ("Randea", "Nisibis", None, 1),
     "village_93": ("Sabrata", "Gazaca", None, 1),
-    "village_130": ("Kerman", "Carmana", (157.56, -8.77), 1),
+    "castle_101": ("Kerman", "Carmana", (157.56, -8.77), 1),  # was village_130
     "village_235": ("Amida", "Randea", None, 1),
     "village_251": ("Semnan", "Hecatompylos", None, 1),
     "dahae_town_1": ("Kath", "Asaak", None, 2),
@@ -484,9 +484,9 @@ ADDED = {
     "village_290": ("Sala", 2),
     "village_291": ("Mothis", 1),
     "village_292": ("Thaima", 2),
-    "village_293": ("Ammonium", 1),
+    "castle_99": ("Ammonium", 1),  # was village_293
     "village_294": ("Lucus Augusti", 2),
-    "village_106": ("Ptolemais Theron", 2),
+    "castle_104": ("Ptolemais Theron", 2),  # was village_106
 }
 
 # New settlements that are only proposed; the game has none of them: (name, x, y, 1 = first choice, 2 = second choice)
@@ -508,6 +508,7 @@ REGIONS = {
     "village_61": ("Treverorum", "castle_24", "Mogontiacum"),
     "village_70": ("Viviscus", "town_12", "Lugdunum"),
     "village_84": ("Argentorate", "castle_34", "Vindonissa"),
+    "village_35": ("Condivincum", "town_46", "Burdigala"),
     # Free Germania
     "village_112": ("Vidrium", "town_23", "Lupfurdum"),
     "village_114": ("Talavium", "castle_60", "Truso"),
@@ -532,6 +533,9 @@ REGIONS = {
     # Egypt
     "village_206": ("Syene", "town_48", "Thebae"),
     "village_207": ("Memphis", "town_48", "Thebae"),
+    "village_102": ("Paretonium", "castle_41", "Cyrene"),
+    # Arabia
+    "village_288": ("Raybun", "town_59", "Sabwat"),
     # Africa: the town of Cirta became Iol Caesarea, see TOWN_BEFORE; Cirta itself is a castle now
     "village_48": ("Saldae", "town_21", "Iol Caesarea"),
     "village_104": ("Hippo Regius", "town_21", "Iol Caesarea"),
@@ -580,6 +584,7 @@ NEW_PROVINCES = {
     "town_42": ("Dacidava", "cent_dac"),
     "castle_67": ("Porulissum", "cent_dac"),
     "town_59": ("Sabwat", "asia_arab_felix"),
+    "castle_103": ("Shibam", "asia_arab_felix"),
 }
 
 # Labels of provinces that were called differently before they were divided

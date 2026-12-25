@@ -74,7 +74,13 @@ Scene families at HEAD (`faction_inventory.py scenes` lists all, with `.sco` sta
 | caucasian, parthian, judean, syrian, egyptian | `town_2_*` | `castle_6_*` | various |
 | berber | `town_berber_*` | `castle_berber_*` | `village_berber` |
 | garamantian | `town_garamantian_*` | `castle_garamantian_*` | `village_garamantian_2` |
-| arabian, nubian, saka | **none** | **none** | Roman fallback |
+| arabian | `town_berber_*` (Zabram: `town_zabram_*`) | `castle_berber_*` (Hegra, Dumatha: `castle_nabatean_*`; Petra: `petra_*`) | `arabian_town_1`, next scene |
+| south_semitic | `town_south_arabian_*` (Axum: `town_axum_*`) | `castle_south_arabian_*` | `village_south_semitic_1` / `_2` |
+| nubian | `town_medewi_*` | `castle_medewi_*` | `nubian_town_1`, next scene |
+| cushitic | `town_garamantian_*` | `castle_garamantian_*` | `nubian_town_1`, next scene |
+| saka | **none** | **none** | Roman fallback |
+
+**Empty scenes** (since 2026-12-25): `castle_hibis`, `castle_nabatean`, `town_zabram`, `castle_south_arabian`, `town_south_arabian`, `town_axum`, `town_medewi` and `castle_medewi` have only terrain or a room. Props, entry points and AI meshes are still to be made in the scene editor; remove this note when they are.
 
 Other complete town sets can be reused per center (e.g. `town_7`, `town_26`, `town_34`, `town_germanic_east`); castle sets such as `castle_caledonian`, `castle_parthian`, `castle_africa_roman`. Check them with the `scenes` view.
 

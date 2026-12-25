@@ -74454,6 +74454,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_64", slot_center_province, p_afrc_maur_ting),
     (party_set_slot, "p_castle_92", slot_center_province, p_afrc_maur_ting), # Volubilis
     (party_set_slot, "p_castle_92", slot_center_auxilia, "pt_cohors_afr"),
+    (party_set_slot, "p_castle_102", slot_center_province, p_afrc_maur_ting), # Tazagourt (Gaetuli)
 
     # garamantia
     (party_set_slot, "p_castle_82", slot_center_province, p_afrc_garam),
@@ -74474,6 +74475,8 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_88", slot_center_province, p_asia_arab_magna),
     (party_set_slot, "p_castle_89", slot_center_province, p_asia_arab_felix),
     (party_set_slot, "p_castle_90", slot_center_province, p_asia_arab_felix),
+    (party_set_slot, "p_castle_103", slot_center_province, p_asia_hadra), # Shibam
+    (party_set_slot, "p_castle_104", slot_center_province, p_afrc_axum), # Ptolemais Theron
     (party_set_slot, "p_village_265", slot_center_province, p_afrc_nubia),
     (party_set_slot, "p_village_266", slot_center_province, p_afrc_nubia),
     (party_set_slot, "p_village_267", slot_center_province, p_afrc_nubia),
@@ -74498,7 +74501,6 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_village_286", slot_center_province, p_asia_arab_felix),
     (party_set_slot, "p_village_287", slot_center_province, p_asia_hadra),
     (party_set_slot, "p_village_288", slot_center_province, p_asia_hadra),
-    (party_set_slot, "p_village_289", slot_center_province, p_asia_hadra),
 
     #kaiserliche provinz terraconensis: p_castle_3, p_town_32, p_castle_1
     (troop_set_slot, "trp_province_array", p_hisp_tarraco, "trp_statthalter_1"),
@@ -74563,6 +74565,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_48", slot_center_province, p_afrc_egyp),
     (party_set_slot, "p_castle_91", slot_center_province, p_afrc_egyp), # Berenike
     (party_set_slot, "p_castle_93", slot_center_province, p_afrc_egyp), # Hibis
+    (party_set_slot, "p_castle_99", slot_center_province, p_afrc_egyp), # Ammonium
 
     #legionsprovinz arabia: p_castle_47 (Petra belongs to the Nabataeans, so no Roman governor)
     (store_add, ":slot", slot_legion_home_begin, 10), #ferrata
@@ -74660,6 +74663,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_75", slot_center_province, p_asia_persia),
     (party_set_slot, "p_castle_76", slot_center_province, p_asia_persia),
     (party_set_slot, "p_castle_79", slot_center_province, p_asia_persia),
+    (party_set_slot, "p_castle_101", slot_center_province, p_asia_persia), # Carmana
 
     ##parthia
     (party_set_slot, "p_town_51", slot_center_province, p_asia_parthia),
@@ -74811,8 +74815,10 @@ scripts = scripts_hardcoded + [
 
     (party_set_slot, "p_town_12", slot_center_province, p_gaul_lugd),
     (party_set_slot, "p_town_2", slot_center_province, p_gaul_lugd),
+    (party_set_slot, "p_castle_100", slot_center_province, p_gaul_lugd), # Vorganium
     (party_set_slot, "p_town_12", slot_center_auxilia, "pt_cohors_gal"),
     (party_set_slot, "p_town_2", slot_center_auxilia, "pt_cohors_gal"),
+    (party_set_slot, "p_castle_100", slot_center_auxilia, "pt_cohors_gal"),
     (party_set_slot, "p_town_2", slot_center_has_barracks, "trp_kingdom_7_lord"),
 
     #kaiserliche provinz belgica: p_castle_10

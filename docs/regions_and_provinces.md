@@ -18,22 +18,22 @@ Checked and changed on 2026-12-25. **The first choice of all proposals is in the
 
 ## 1. In short
 
-- **Regions were mostly good.** 198 of 287 villages belonged to the nearest town or castle, and the usual distance was 14 units (1 unit is about 10 km). 30 villages got another center: 25 from the check, two around Cirta, and three because a new castle needed a village. Then Cirta itself became a castle. 3 more could change.
+- **Regions were mostly good.** 198 of 287 villages belonged to the nearest town or castle, and the usual distance was 14 units (1 unit is about 10 km). 30 villages got another center: 25 from the check, two around Cirta, and three because a new castle needed a village. Then Cirta itself became a castle, and after it [six more villages](#six-villages-became-castles) that stood far from their town; four villages follow the new castles. 3 more could change.
 - **Cirta and Iol Caesarea changed places.** The town is Iol Caesarea now, Cirta is a castle with the village Hippo Regius, see [section 4](#4-cirta-and-iol-caesarea).
 - **Provinces were mostly good.** 15 of 160 towns and castles (with the towns of the minor peoples) stood in the wrong province and got another one. With their villages, 42 settlements have a new province. 1 more could change. Four labels were corrected.
 - **The two belong together.** A village always takes the province of its center. So a wrong region also makes a wrong province. Emona, for example, was in Dalmatia.
 - **Three scripts were adapted:** the Rhodogune quest, the Batavian revolt, and the landing places of ships. See [section 6](#6-what-the-changes-do-in-the-game).
-- **Seven big provinces were divided:** Britannia, Magna Germania, Suebia, Africa, Tarraconensis, Dacia and Arabia Felix. There are 68 provinces now, before 61. The largest has 14 settlements, before 20. See [section 8](#8-the-big-provinces).
+- **Seven big provinces were divided:** Britannia, Magna Germania, Suebia, Africa, Tarraconensis, Dacia and Arabia Felix. There are 68 provinces now, before 61. The largest has 15 settlements, before 20. See [section 8](#8-the-big-provinces).
 
 | | Before | Now |
 |---|---|---|
-| Villages | 287 | 292 |
-| Usual distance from a village to its center (median) | 13.9 units | 13.5 |
-| Villages more than 25 units away | 42 | 29 |
-| Villages more than 30 units away | 19 | 12 |
-| Longest distance | 67 units | 76 (Ammonium) |
-| Villages that belong to the nearest center | 198 | 215 |
-| Centers without a village | Vindobona, Berenike | none |
+| Villages | 287 | 286 |
+| Usual distance from a village to its center (median) | 13.9 units | 13.4 |
+| Villages more than 25 units away | 42 | 21 |
+| Villages more than 30 units away | 19 | 6 |
+| Longest distance | 67 units | 48 (Rhodos) |
+| Villages that belong to the nearest center | 198 | 216 |
+| Centers without a village | Vindobona, Berenike | Tazagourt, Ptolemais Theron |
 
 The second choice hardly changes these numbers.
 
@@ -118,9 +118,24 @@ All villages keep the owner they have at the start of the game. The distance is 
 | Gazaca (`village_93`) | Ecbatana | **Meyaneh** | 29 → 12 | The chief city of Atropatene (Pliny 6.42). Goes together with the [provinces](#5-provinces) |
 | Ghazwin (`village_256`) | Meyaneh | **Ecbatana** | 15 → 12 | Changes places with Gazaca |
 | Syrazur (`village_136`) | Ecbatana | **Arbela** | 30 → 19 | Much nearer |
-| Birjand (`village_253`) | Rhagae | **Nishapur** | 67 → 45 | The longest way of the map. Tabae (41) is a little nearer, but Birjand and Nishapur both lie in Khorasan |
+| Birjand (`village_253`) | Rhagae | **Nishapur**, then [Carmana](#six-villages-became-castles) | 67 → 45 → 22 | The longest way of the map. Tabae (41) is a little nearer, but Birjand and Nishapur both lie in Khorasan |
 | Memphis (`village_207`) | Thebae | **Alexandria** | 45 → 19 | Much nearer |
 | Syene (`village_206`) | Thebae | **Berenike** | 22 → 27 | Berenike had no village. The way on foot is longer than the line: about 46 units instead of 23 |
+
+### Six villages became castles
+
+Five villages of towns stood more than 40 units from their town, with no castle of their own near them: Ammonium, Tazagourt, Birjand, Ptolemais Theron and Vorganium. They are castles now (for Birjand its neighbour Carmana), and take a village that was far from its center too, where there is one. Shibam is the sixth: Hadramawt had no castle at all. Rhodos stays a village, see [below](#what-should-stay).
+
+| Castle | Was | Village of | Distance | Village it has now |
+|---|---|---|---|---|
+| Ammonium (`castle_99`) | `village_293` | Thebae | 76 | Paretonium (22, before 41 from Cyrene). It comes to Aegyptus |
+| Vorganium (`castle_100`) | `village_72` | Lutetia | 43 | Condivincum (15, before 20 from Burdigala). It comes to Lugdunensis, its real province |
+| Carmana (`castle_101`) | `village_130` | Hormirzad | 27 | Birjand (22, before 45 from Nishapur). Birjand was the lonely village, but Carmana was the main town of the land (Ptolemy 6.8.13), and the name Birjand is medieval |
+| Tazagourt (`castle_102`) | `village_258` | Larbas | 50 | none. It is in Mauretania Tingitana now |
+| Shibam (`castle_103`) | `village_289` | Sabwat | 26 | Raybun (14, before 21 from Sabwat) |
+| Ptolemais Theron (`castle_104`) | `village_106` | Axum | 45 | none |
+
+The Markommanoz are the only kingdom without a castle now: two towns with four villages each.
 
 ### Second choice, still open
 
@@ -132,28 +147,28 @@ All villages keep the owner they have at the start of the game. The distance is 
 
 ### Villages per town and castle
 
-59 towns have 178 villages (on average 3.0), 98 castles have 114 (on average 1.2). Every center has at least one. Ammaedara had three until Cirta became a castle.
+59 towns have 170 villages (on average 2.9), 104 castles have 116 (on average 1.1). Ammaedara had three until Cirta became a castle.
 
 | | Villages | Number | Which |
 |---|---|---|---|
 | **Towns** | 5 | 3 | **Alexandria, Augusta Emerita, Tarraco** |
-| | 4 | 10 | Ancyra, Augusta, Axum, Burdigala, Carthago, Dura Europos, Lutetia, Medewi, Tulifurdum, Uburzis |
-| | 3 | 32 | |
-| | 2 | 13 | |
-| | 1 | 1 | Byzantium |
-| **Castles** | 2 | 16 | Araceli, Arbela, Carthago Nova, Charax Spasinu, Colonia Agrippina, Cyrene, Durocortorum, Hormirzad, Melitene, Nuithonum, Petra, Phanagoria, Porulissum, Salona, Silingum, Virunum |
-| | 1 | 82 | |
+| | 4 | 7 | Ancyra, Augusta, Carthago, Dura Europos, Medewi, Tulifurdum, Uburzis |
+| | 3 | 31 | |
+| | 2 | 16 | |
+| | 1 | 2 | Byzantium, Sabwat |
+| **Castles** | 2 | 14 | Araceli, Arbela, Carthago Nova, Charax Spasinu, Colonia Agrippina, Durocortorum, Melitene, Nuithonum, Petra, Phanagoria, Porulissum, Salona, Silingum, Virunum |
+| | 1 | 88 | |
+| | 0 | 2 | Ptolemais Theron, Tazagourt |
 
 `python tools/culture_maps/draw_regions.py --sizes` prints this and the size of every province.
 
 ### What should stay
 
-- **The province is right, although another town is nearer:** Vienna and Tolosa with Massilia (Pliny 3.36-37 for Narbonensis), Vorganium with Lutetia, Rhegium with Tarentum, Paretonium with Cyrene, Zusidava with Drobeta.
-- **Another owner:** Tazagourt, Zabi and Charef lie 27 to 50 units from Larbas, but the Gaetuli have nothing nearer.
+- **The province is right, although another town is nearer:** Vienna and Tolosa with Massilia (Pliny 3.36-37 for Narbonensis), Rhegium with Tarentum, Zusidava with Drobeta.
+- **Another owner:** Zabi and Charef lie 27 and 39 units from Larbas, but the Gaetuli have nothing nearer.
 - **The center would lose its last village:** Shaporan, Toreta, Avionum, Calancorum and Boiodurum.
 - **Rhodos** is the worst case that stays: 48 units from Salamis on Cyprus. Cnossus (24) would be better, but then Cyprus has no village. This needs a new village there first, for example Paphos. So it stays, by decision of the author. Miletus (19) is nearest, and nothing in the scripts speaks against it any more, see [section 6](#6-what-the-changes-do-in-the-game).
 - **Panticapeum** lies 7 units from Phanagoria, but without Tanais Chersonesus would keep only one village.
-- **Ammonium** is the farthest village of all: 76 units from Thebae. Alexandria (43) would be nearer, but it has five villages already. Its market town is Alexandria, so the peasants walk there.
 - **Saldae** lies 8 units from Cirta, but it belongs to Mauretania and Iol Caesarea (23), Cirta to Numidia.
 - **Thaima** lies 11 units from Hegra, but the new castle Dumatha (25) needs a village.
 
@@ -177,9 +192,9 @@ All six places stand in their right province now: Portus Magnus, Iol Caesarea an
 What moved with them:
 
 - **Legio III Augusta** has its headquarters in Ammaedara (`castle_43`) instead of the town, its real camp (Lex: Ammaedara). The text of the legion in the game says the same. The castle has barracks from the start, like most other headquarters. The town keeps its own barracks and its auxiliaries.
-- **Fishing boats** belong to the town on the coast now, not to the castle inland. The castle of Cirta has the scenes of Hibis and Cyrene, so it looks different from Ammaedara.
+- **Fishing boats** belong to the town on the coast now, not to the castle inland. The castle of Cirta has the scenes of Cyrene, so it looks different from Ammaedara.
 - **Goods of the villages** depend on the nearest town. Portus Magnus trades with Iol Caesarea instead of Corduba and gets silver and dates. Hippo Regius trades with Carthago instead of Cirta and becomes a large producer of grain, without silver.
-- **Numbers.** `village_106` was free then. Ptolemais Theron has it now, because the numbers of the villages must have no gap.
+- **Numbers.** `village_106` was free then. Ptolemais Theron had it until it became a castle too. Gaps in the numbers do no harm.
 - **The companion Ra Karak** (`npc31`), the grain quest and the trade routes use the id, so they belong to Iol Caesarea now.
 
 The icon of the town stands 1.3 units from the sea. Roma stands 2.6 units away, Carthago 1.2.
@@ -211,7 +226,7 @@ The icon of the town stands 1.3 units from the sea. Roma stands 2.6 units away, 
 | Meyaneh (`castle_80`) | Media Magna | **Media Atropatene** | Changes places with Ecbatana. Gazaca is its nearest neighbour |
 | Siscia (`castle_39`) | Pannonia | **Dalmatia** | Emona belongs to it and was in Dalmatia before. The author decided so; Pliny (3.147) counts both colonies with Pannonia. Savaria and the legions stay in Pannonia |
 | Turres (`castle_81`) | Mauretania | **Numidia** | Far east of the Ampsaga, where Mauretania ends (Pliny 5.21-22) |
-| Larbas (`town_53`) | Mauretania Tingitana | **Mauretania Caesariensis** | East of the Mulucha, the border between the two (Wikipedia: Mauretania Tingitana). Only its village Tazagourt lies in the west |
+| Larbas (`town_53`) | Mauretania Tingitana | **Mauretania Caesariensis** | East of the Mulucha, the border between the two (Wikipedia: Mauretania Tingitana). Tazagourt in the west is a castle of its own now, in Tingitana |
 | Tocolisda (`baquates_town_1`) | Africa Proconsularis | **Mauretania Tingitana** | Lies in Morocco; Tocolosida was a camp near Volubilis (Wikipedia: Mauretania Tingitana) |
 
 Thirteen more centers got a new province when the [big provinces](#8-the-big-provinces) were divided.
@@ -238,7 +253,7 @@ Some provinces are not right by the book, but fit the game:
 - **Osrhoene** has Dura Europos, on purpose. The town is Parthian, but the province is small without it.
 - **Caledonia** has the Irish town Dun Ailinne. There is no better province.
 - **Garamantia** has Augila. The oasis belonged to the Nasamones, and nobody knows where the border of Cyrenaica was there.
-- **Single villages:** Condivincum, Avaricum, Augustonemetum, Tushpa and Sirmium lie in another province than their center. A village cannot have its own province in the game.
+- **Single villages:** Avaricum, Augustonemetum, Tushpa and Sirmium lie in another province than their center. A village cannot have its own province in the game.
 
 ## 6. What the changes do in the game
 
@@ -263,7 +278,7 @@ Some provinces are not right by the book, but fit the game:
 **For later changes**
 
 - **A region** is one line, `script_give_village_to_center` in `module_scripts_hardcoded.py`. **A province** is one line, `slot_center_province` in `initialize_government_types` in `module_scripts.py`. A new game is needed for both.
-- **A province line for a village has no effect.** The villages 265 to 289 have one, but `game_start` overwrites it with the province of the center a little later. Here both are the same, so nothing is wrong today.
+- **A province line for a village has no effect.** The villages 265 to 288 have one, but `game_start` overwrites it with the province of the center a little later. Here both are the same, so nothing is wrong today.
 - **Rhodos could belong to Miletus now.** Before, all armies for the province Asia landed at the jetty near Miletus and would never have reached the island. Now the rule for its own harbour comes first.
 
 ## 7. Ports
@@ -326,7 +341,7 @@ The author chose these seven from a longer plan. They are in the game.
 | Dacia (19) | Dacia | Sarmizegetuza, Drobeta, Petrodava, Netindava | 12 | The heart of the kingdom, and the east |
 | | **Dacia Porolissensis** | Dacidava, Porulissum | 7 | The later Roman province of the north, named after Porolissum. Hadrian made it by AD 123 (Wikipedia: Roman Dacia), so it is too late, like Moesia Superior |
 | Arabia Felix (13) | Arabia Felix | Zafar, Nashq, Ma'rib, Qarnaw | 9 | The land of Himyar, and Ma'in |
-| | **Hadramautum** | Sabwat | 4 | Exactly the kingdom of Hadramawt. The name is modern Latin. Pliny (6.154-155) calls the people Chatramotitae and Atramitae, with the capital Sabota |
+| | **Hadramautum** | Sabwat, Shibam | 4 | Exactly the kingdom of Hadramawt. The name is modern Latin. Pliny (6.154-155) calls the people Chatramotitae and Atramitae, with the capital Sabota |
 
 **The border in Britain.** The division is later than the game, like the two Germaniae and the two Moesiae. Mann (1997) finds two forms of it:
 
@@ -356,13 +371,13 @@ Everything else stays as it was. In every list of the scripts the new part stand
 ### What stays whole
 
 - **Armenia** (14). Sophene, with Tigranocerta and Arsamosata, could be a province of 6. In AD 54 Nero gave it its own king, Sohaemus (Tacitus, Annals 13.7).
-- **Aegyptus** (14). One prefect ruled all of it.
+- **Aegyptus** (15). One prefect ruled all of it.
 - **The east of Dacia**, Petrodava and Netindava. Rome never held it, but it would be a province of only 4.
 
 | | Before | Now |
 |---|---|---|
 | Provinces | 61 | 68 |
-| Largest province | 20 | 14 (Aegyptus, Armenia) |
+| Largest province | 20 | 15 (Aegyptus) |
 | Provinces with more than 12 settlements | 9 | 2 |
 
 ### What one new province needs
@@ -376,9 +391,8 @@ Lists on the screen, the page with all provinces, the senate and the census read
 
 ## 9. Open points
 
-- **Test in the game**, in a new game: the twelve new settlements and their icons, the castle Cirta, the seven new provinces and the governors of Numidia and Gallaecia, a trip by ship to some of the new ports and back, an army that sails to Mauretania, the icon of Iol Caesarea on the coast, the Batavian revolt, the elders in the Rhodogune quest, and the door to the Domus Augusti.
+- **Test in the game**, in a new game: the twelve new settlements and their icons, the castle Cirta and the six castles that were villages, the seven new provinces and the governors of Numidia and Gallaecia, a trip by ship to some of the new ports and back, an army that sails to Mauretania, the icon of Iol Caesarea on the coast, the Batavian revolt, the elders in the Rhodogune quest, and the door to the Domus Augusti.
 - **Second choice:** 3 villages ([section 3](#second-choice-still-open)) and Candanum ([section 5](#what-was-changed-1)).
-- **Tazagourt** lies in the far west of Morocco, 50 units from its town Larbas. So Mauretania Caesariensis has a second part there. A town of the Gaetuli in the west would solve it. Ships to it land at Tingis now.
 - **Pontus** has two parts as well: the coast from Heraclea to Sinope is Roman, Colchis belongs to the Kolcha.
 - **Iol Caesarea is no port** in the game, although it was one, see [section 7](#7-ports).
 

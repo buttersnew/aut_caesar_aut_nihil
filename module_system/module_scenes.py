@@ -1292,5 +1292,58 @@ scenes = [
 # 15.4031 N 45.3542 E, flattened under the temple), buildings and entry points from arabian_holy_side_1.
 ("south_semitic_holy_side_1", sf_generate, "none", "none", (0, 0), (400, 400), -100, "0x000000025000000000064190000034560000234500001234", [], [], "outer_terrain_desert"),
 
+# Empty scenes: terrain or room only, no props, entry points or AI mesh yet. To be built in the scene editor.
+# Hibis: oasis in the desert, no harbour
+("castle_hibis_exterior", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500002800006419000005e6f00003c4d00001a2b", [], [], "outer_terrain_desert"),
+("castle_hibis_interior", sf_indoors, "egy_throneroom", "bo_egy_throneroom", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("castle_hibis_prison", sf_indoors, "interior_prison_n", "bo_interior_prison_n", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+
+# Nabatean castles: Hegra and Dumatha (Petra has its own scenes)
+("castle_nabatean_exterior", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x0000000150000c800006419000006f3700004d2500002b13", [], [], "outer_terrain_desert_mountain"),
+("castle_nabatean_interior", sf_indoors, "arabian_interior_keep_b", "bo_arabian_interior_keep_b", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("castle_nabatean_prison", sf_indoors, "interior_prison_i", "bo_interior_prison_i", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+
+# Zabram: harbour town, the sea is in the south of center and walls
+("town_zabram_arena", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500000000004b12c0000508500003e6300001c41", [], [], "outer_terrain_desert"),
+("town_zabram_castle", sf_indoors, "arabian_interior_keep_a", "bo_arabian_interior_keep_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_zabram_center", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002500005000007d1f400007308000052e6000031c4", [], [], "outer_terrain_beach_desert"),
+("town_zabram_prison", sf_indoors, "interior_prison_cell_a", "bo_interior_prison_cell_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_zabram_store", sf_indoors, "viking_interior_merchant_a", "bo_viking_interior_merchant_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_zabram_tavern", sf_indoors, "viking_interior_tavern_a", "bo_viking_interior_tavern_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_zabram_walls", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002500005000007d1f400007308000052e6000031c4", [], [], "outer_terrain_beach_desert"),
+
+# Southern Arabia: castles and towns of the southern Semitic culture
+("castle_south_arabian_exterior", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x0000000150000a000006419000005f8a00001b6800002d46", [], [], "outer_terrain_desert_mountain"),
+("castle_south_arabian_interior", sf_indoors, "arabian_interior_keep_b", "bo_arabian_interior_keep_b", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("castle_south_arabian_prison", sf_indoors, "interior_prison_i", "bo_interior_prison_i", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_south_arabian_arena", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500000000004b12c0000508500003e6300001c41", [], [], "outer_terrain_desert"),
+("town_south_arabian_castle", sf_indoors, "arabian_interior_keep_a", "bo_arabian_interior_keep_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_south_arabian_center", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002500005000007d1f400002c7900004a5700001f35", [], [], "outer_terrain_desert_mountain"),
+("town_south_arabian_prison", sf_indoors, "interior_prison_cell_a", "bo_interior_prison_cell_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_south_arabian_store", sf_indoors, "viking_interior_merchant_a", "bo_viking_interior_merchant_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_south_arabian_tavern", sf_indoors, "viking_interior_tavern_a", "bo_viking_interior_tavern_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_south_arabian_walls", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002500005000007d1f400002c7900004a5700001f35", [], [], "outer_terrain_desert_mountain"),
+
+# Axum
+("town_axum_arena", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500000000004b12c0000508500003e6300001c41", [], [], "outer_terrain_steppe"),
+("town_axum_castle", sf_indoors, "viking_interior_keep_a", "bo_viking_interior_keep_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_axum_center", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002200005000007d1f40000615b00002a3900004e17", [], [], "outer_terrain_steppe_mountain"),
+("town_axum_prison", sf_indoors, "interior_prison_cell_a", "bo_interior_prison_cell_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_axum_store", sf_indoors, "viking_interior_merchant_a", "bo_viking_interior_merchant_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_axum_tavern", sf_indoors, "viking_interior_tavern_a", "bo_viking_interior_tavern_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_axum_walls", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002200005000007d1f40000615b00002a3900004e17", [], [], "outer_terrain_steppe_mountain"),
+
+# Medewi: the town and the castles of the kingdom
+("town_medewi_arena", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500000000004b12c0000508500003e6300001c41", [], [], "outer_terrain_desert_b"),
+("town_medewi_castle", sf_indoors, "viking_interior_keep_a", "bo_viking_interior_keep_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_medewi_center", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002200002800007d1f40000126c0000334a00005d28", [], [], "outer_terrain_desert_b"),
+("town_medewi_prison", sf_indoors, "interior_prison_cell_a", "bo_interior_prison_cell_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_medewi_store", sf_indoors, "viking_interior_merchant_a", "bo_viking_interior_merchant_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_medewi_tavern", sf_indoors, "viking_interior_tavern_a", "bo_viking_interior_tavern_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("town_medewi_walls", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002200002800007d1f40000126c0000334a00005d28", [], [], "outer_terrain_desert_b"),
+("castle_medewi_exterior", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500005000006419000004a7d0000245b00006c39", [], [], "outer_terrain_desert_b"),
+("castle_medewi_interior", sf_indoors, "interior_castle_k", "bo_interior_castle_k", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("castle_medewi_prison", sf_indoors, "interior_prison_i", "bo_interior_prison_i", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+
 ] #end of file
 #
