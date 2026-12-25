@@ -8744,7 +8744,7 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     knows_common, 0x00000000000c311b712cf5b6db6db6db00000000001db6d80000000000000000],
 
 ["bandit_autololes_leader", "Garat", "Garat", tf_male_north_african|tf_hero|tf_randomize_face, no_scene, reserved, fac_autololes,
-    ["itm_caligea", "itm_centurio_east_graves", "itm_berber_breastplate_5", "itm_lion_head_helm", "itm_berber_spear_1", "itm_african_round_shield_4", "itm_roman_spatha_3", "itm_numidian_horse_3"],
+    ["itm_centurio_east_graves", "itm_berber_breastplate_5", "itm_lion_head_helm", "itm_berber_spear_1", "itm_african_round_shield_4", "itm_roman_spatha_3", "itm_numidian_horse_3", "itm_berber_noble_tunic_5", "itm_caligea"],
     attrib_level_31_warrior, wp_melee(250), knows_level_31_warrior, north_african_man_face_young_1, north_african_man_face_middle_2],
 
 ["senator_trump", "Aurantius Licinius Rumpus", "Aurantius Licinius Rumpus", tf_hero, 0, 0, fac_neutral,

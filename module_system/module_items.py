@@ -1461,13 +1461,13 @@ items = [
     tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item, [
         skin_upper_body,]),], [fac_culture_garamantian]],
 
-["lybian_breastplate_1", "Lybian Breastplate with Coat", [("lybian_breastplate_1", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["lybian_breastplate_1", "Lybian Breastplate with Coat", [("lybian_breastplate_1", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_garamantian]],
-["lybian_breastplate_2", "Lybian Breastplate with Coat", [("lybian_breastplate_2", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["lybian_breastplate_2", "Lybian Breastplate with Coat", [("lybian_breastplate_2", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_garamantian]],
-["lybian_breastplate_3", "Lybian Breastplate with Coat", [("lybian_breastplate_3", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["lybian_breastplate_3", "Lybian Breastplate with Coat", [("lybian_breastplate_3", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_garamantian]],
 
@@ -1506,29 +1506,29 @@ items = [
     tunic_armor_price, tunic_armor_armor, imodbits_cloth, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber]],
 
-["berber_mail_1", "Berber Mail Shirt", [("berber_mail_1", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["berber_mail_1", "Berber Mail Shirt", [("berber_mail_1", 0)], itp_type_body_armor|itp_covers_legs, 0,
     roman_scale_armor_price, roman_scale_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber,]],
-["berber_mail_2", "Berber Mail Shirt with Bands", [("berber_mail_2", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["berber_mail_2", "Berber Mail Shirt with Bands", [("berber_mail_2", 0)], itp_type_body_armor|itp_covers_legs, 0,
     roman_scale_armor_price, roman_scale_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber,]],
-["berber_mail_3", "Berber Mail Shirt with Bands", [("berber_mail_3", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["berber_mail_3", "Berber Mail Shirt with Bands", [("berber_mail_3", 0)], itp_type_body_armor|itp_covers_legs, 0,
     roman_scale_armor_price, roman_scale_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber,]],
 
-["berber_breastplate_1", "Berber Breastplate", [("berber_breastplate_1", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["berber_breastplate_1", "Berber Breastplate", [("berber_breastplate_1", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber,]],
-["berber_breastplate_2", "Berber Breastplate", [("berber_breastplate_2", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["berber_breastplate_2", "Berber Breastplate", [("berber_breastplate_2", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber,]],
-["berber_breastplate_3", "Berber Breastplate", [("berber_breastplate_3", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["berber_breastplate_3", "Berber Breastplate", [("berber_breastplate_3", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber,]],
-["berber_breastplate_4", "Berber Breastplate", [("berber_breastplate_4", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["berber_breastplate_4", "Berber Breastplate", [("berber_breastplate_4", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber,]],
-["berber_breastplate_5", "Berber Breastplate with Leopard Skin", [("berber_breastplate_5", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["berber_breastplate_5", "Berber Breastplate with Leopard Skin", [("berber_breastplate_5", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_berber,]],
 
@@ -1574,16 +1574,16 @@ items = [
     pants_price, pants_armor, imodbits_cloth, [(ti_on_init_item, [
         skin_upper_body,],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
 
-["numidian_armor_mail_1", "Nubian Scale Armour", [("nubian_armor", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["numidian_armor_mail_1", "Nubian Scale Armour", [("nubian_armor", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
-["numidian_armor_mail_2", "Nubian Scale Armour", [("nubian_armor_2", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["numidian_armor_mail_2", "Nubian Scale Armour", [("nubian_armor_2", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
-["numidian_armor_mail_3", "Nubian Scale Armour", [("nubian_armor_3", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["numidian_armor_mail_3", "Nubian Scale Armour", [("nubian_armor_3", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
-["numidian_armor_mail_4", "Nubian Scale Armour", [("nubian_armor_4", 0)], itp_type_body_armor|itp_covers_legs|itp_civilian, 0,
+["numidian_armor_mail_4", "Nubian Scale Armour", [("nubian_armor_4", 0)], itp_type_body_armor|itp_covers_legs, 0,
     breastplate_iron_armor_price, breastplate_iron_armor, imodbits_armor, [(ti_on_init_item, [
         skin_arms,],),], [fac_culture_nubian, fac_culture_egyptian, fac_culture_cushitic]],
 
