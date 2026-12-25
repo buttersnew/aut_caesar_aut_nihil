@@ -11,6 +11,7 @@ Builds new scene prop meshes by placing copies of existing meshes (moved, rotate
 | `bodies.py` | Bounding boxes of collision bodies: `python bodies.py <brf>... --grep stand` |
 | `counts.py` | Vertex and triangle counts of meshes: `python counts.py <brf>... [--grep REGEX]` |
 | `design.py` | The props of this mod (`market_stand_cloth`, `market_stand_food`, `market_stand_spices`, `weapon_stand_<culture>`, `table_tavern_meal_*` / `tavern_table_*_meal_*`, `roman_palace_table_large_meal_*` / `roman_palace_table_small_meal_a`). `python design.py <module> <module>/Resource/props_acan.brf <preview folder> [names, "weapon_stand_*"]`; also writes `_overview_N.png` sheets. |
+| `nabatean.py` | Nabataean castle props (`nabatean_palace`, `_gateway`, `_shrine`, `_column_a`/`_b`, `_tomb_facade_a`/`_b`): retextured buildings, columns painted with vertex colours, and generated rock facades with collision bodies. `python nabatean.py <module> <module>/Resource/props_acan.brf <preview folder>` |
 | `weapons.py` | Shields, blades, spears and extras per culture for the weapon stands. |
 
 AI meshes and `.sco` scene files (prop replacement in scenes, terrain heights, AI mesh builders) are in `tools/aimesh/` (see its `README.md`).

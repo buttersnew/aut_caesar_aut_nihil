@@ -3688,4 +3688,12 @@ scene_props = [
 ("plate_wood_cheese_grapes", 0, "plate_wood_cheese_grapes", "0", []),
 ("bowl_gold_dates", 0, "bowl_gold_dates", "0", []),
 ("bowl_clay_grapes", 0, "bowl_clay_grapes", "0", []),
+("nabatean_palace", 0, "nabatean_palace", "bo_seleucid_house_4", []),
+("nabatean_gateway", 0, "nabatean_gateway", "bo_service_forum07", []),
+("nabatean_shrine", 0, "nabatean_shrine", "bo_Sabean_Sidehall_1_a", []),
+("nabatean_column_a", 0, "nabatean_column_a", "bo_column_standart", []),
+("nabatean_column_b", 0, "nabatean_column_b", "bo_column_standart", []),
+("nabatean_tomb_facade_a", 0, "nabatean_tomb_facade_a", "bo_nabatean_tomb_facade_a", []),
+("nabatean_tomb_facade_b", 0, "nabatean_tomb_facade_b", "bo_nabatean_tomb_facade_b", []),
+
 ]
