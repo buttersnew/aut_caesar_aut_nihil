@@ -5111,11 +5111,11 @@ items = [
 
 #palmyrean gladius
 ["palmyran_gladius", "Palmyrene Gladius", [("palmyran_gladius2", 0), ("palmyran_gladius_scabbard2", ixmesh_carry)], itp_type_one_handed_wpn|itp_primary|itp_merchandise,
-    itc_gladius_2|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    itc_gladius_2|itcf_carry_dagger_front_left|itcf_show_holster_when_drawn,
     get_w_price(68, get_w_weight(68), get_1hw_speed(68), 26, 19),
     weight(get_w_weight(68))|difficulty(7)|spd_rtng(get_1hw_speed(68))|abundance(50)|weapon_length(68)|swing_damage(26, cut)|thrust_damage(19, pierce), imodbits_sword_high, [], [fac_culture_roman, fac_culture_greek, fac_culture_judean]],
 ["palmyran_gladius_rich", "Noble Palmyrene Gladius", [("palmyran_gladius", 0), ("palmyran_gladius_scabbard", ixmesh_carry)], itp_type_one_handed_wpn|itp_primary|itp_merchandise,
-    itc_gladius_2|itcf_carry_sword_left_hip|itcf_show_holster_when_drawn,
+    itc_gladius_2|itcf_carry_dagger_front_left|itcf_show_holster_when_drawn,
     get_w_price(68, get_w_weight(68), get_1hw_speed(68), 27, 20),
     weight(get_w_weight(68))|difficulty(7)|spd_rtng(get_1hw_speed(68))|abundance(50)|weapon_length(68)|swing_damage(27, cut)|thrust_damage(20, pierce), imodbits_sword_high, [], [fac_culture_roman, fac_culture_greek, fac_culture_judean]],
 ["palmyran_sword_97", "Palmyrene Spatha", [("palmyran_sword_97", 0), ("palmyran_sword_97_scab", ixmesh_carry)], itp_type_one_handed_wpn|itp_primary|itp_merchandise,
