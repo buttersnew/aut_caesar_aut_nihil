@@ -52,14 +52,31 @@ WRECK_VERSION = '1.1.4'
 # check for missing meshes in CommonRes and Resource folder - they're inside brf files, would need brf parser for that
 ##Lav comments end
 
+import errno
 import sys
 from copy import deepcopy
 
 sys.dont_write_bytecode = True
 
-from time import time as gettime
+from time import sleep, time as gettime
 from os import makedirs
 from traceback import extract_tb
+
+# A sync tool or virus scanner can briefly hold a freshly written file on Windows,
+# making the next open fail with Errno 22 (or a permission error). Retry a few times.
+TRANSIENT_WRITE_ERRORS = (errno.EACCES, errno.EPERM, errno.EINVAL, errno.EBUSY, errno.EAGAIN, errno.EDEADLK)
+
+
+def write_binary_file(filename, contents, attempts=8, delay=0.15):
+	for attempt in range(attempts):
+		try:
+			with open(filename, 'w+b') as f:
+				f.write(contents)
+			return
+		except OSError as e:
+			if e.errno not in TRANSIENT_WRITE_ERRORS or attempt + 1 >= attempts:
+				raise
+			sleep(delay * (attempt + 1))
 
 # Color support
 if 'bw' in sys.argv:
@@ -498,8 +515,7 @@ try:
 			folder = ('%s/%s' % (WRECK.destination, filename[0])) if filename[0] else WRECK.destination
 			if filename[0] and not (path_exists(folder)): makedirs(folder)
 			contents = contents.encode('utf-8')
-			with open('%s/%s' % (folder, filename[1]), 'w+b') as f:
-				f.write(contents)
+			write_binary_file('%s/%s' % (folder, filename[1]), contents)
 	except MSException:
 		export_done = False  # Skipped.
 		write_id_files = None  # Override any value that was there.
@@ -542,9 +558,7 @@ try:
 									  sorted([(i[0], int(i[1] & 0xFFFFFFFF)) for i in iter(entity[0].items())],
 											 key=lambda x: x[1])])
 				contents = contents.encode('utf-8')
-				with open(write_id_files % entity_name, 'w+b') as f:
-					f.write(contents)
-					f.write('\n'.encode('utf-8'))
+				write_binary_file(write_id_files % entity_name, contents + b'\n')
 		except Exception as e:
 			print('{1}FAILED.\nCOMPILER INTERNAL ERROR WHILE WRECKING {module!s}:\n{error!s}{0}'.format(*COLORAMA,
 																										module=write_id_files % entity_name,
