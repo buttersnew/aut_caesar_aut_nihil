@@ -4556,6 +4556,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_village_32", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_31", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_36", slot_center_fishing_fleet, 10),
+    (party_set_slot, "p_castle_96", slot_center_fishing_fleet, 15),
 
     #      #spain
     (party_set_slot, "p_village_13", slot_center_fishing_fleet, 10),
@@ -4597,6 +4598,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_village_166", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_castle_31", slot_center_fishing_fleet, 15),
     (party_set_slot, "p_castle_27", slot_center_fishing_fleet, 15),
+    (party_set_slot, "p_castle_97", slot_center_fishing_fleet, 15),
     #black sea
     (party_set_slot, "p_village_28", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_25", slot_center_fishing_fleet, 10),
@@ -4622,6 +4624,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_village_91", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_103", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_228", slot_center_fishing_fleet, 10),
+    (party_set_slot, "p_village_290", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_105", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_133", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_village_104", slot_center_fishing_fleet, 10),
@@ -74263,6 +74266,8 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_province_array", p_afrc_maur_ting, "trp_statthalter_11_3"),
     (party_set_slot, "p_town_53", slot_center_province, p_afrc_maur),
     (party_set_slot, "p_castle_64", slot_center_province, p_afrc_maur_ting),
+    (party_set_slot, "p_castle_92", slot_center_province, p_afrc_maur_ting), # Volubilis
+    (party_set_slot, "p_castle_92", slot_center_auxilia, "pt_cohors_afr"),
     (party_set_slot, "p_castle_81", slot_center_province, p_afrc_afrc),
 
     # garamantia
@@ -74280,6 +74285,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_castle_85", slot_center_province, p_afrc_nubia),
     (party_set_slot, "p_castle_86", slot_center_province, p_asia_arab_magna),
     (party_set_slot, "p_castle_87", slot_center_province, p_asia_arab),
+    (party_set_slot, "p_castle_94", slot_center_province, p_asia_arab), # Dumatha
     (party_set_slot, "p_castle_88", slot_center_province, p_asia_arab_magna),
     (party_set_slot, "p_castle_89", slot_center_province, p_asia_arab_felix),
     (party_set_slot, "p_castle_90", slot_center_province, p_asia_arab_felix),
@@ -74364,6 +74370,7 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_20", slot_center_province, p_afrc_egyp),
     (party_set_slot, "p_town_48", slot_center_province, p_afrc_egyp),
     (party_set_slot, "p_castle_91", slot_center_province, p_afrc_egyp), # Berenike
+    (party_set_slot, "p_castle_93", slot_center_province, p_afrc_egyp), # Hibis
 
     #legionsprovinz arabia: p_castle_47 (Petra belongs to the Nabataeans, so no Roman governor)
     (store_add, ":slot", slot_legion_home_begin, 10), #ferrata
@@ -74431,9 +74438,11 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_province_array", p_asia_pontus, "trp_statthalter_new_11"),
 
     (party_set_slot, "p_castle_27", slot_center_province, p_asia_pontus),
+    (party_set_slot, "p_castle_97", slot_center_province, p_asia_pontus), # Heraclea Pontica
     (party_set_slot, "p_castle_26", slot_center_province, p_asia_pontus),
     (party_set_slot, "p_town_14", slot_center_province, p_asia_pontus),
     (party_set_slot, "p_castle_27", slot_center_auxilia, "pt_ala_asia"),
+    (party_set_slot, "p_castle_97", slot_center_auxilia, "pt_ala_asia"),
     (party_set_slot, "p_castle_27", slot_center_has_barracks, "trp_kingdom_7_lord"),
 
     (party_set_slot, "p_castle_68", slot_center_province, p_asia_cauc),
@@ -74462,6 +74471,7 @@ scripts = scripts_hardcoded + [
 
     ##parthia
     (party_set_slot, "p_town_51", slot_center_province, p_asia_parthia),
+    (party_set_slot, "p_castle_95", slot_center_province, p_asia_parthia), # Antiochia Margiana
 
     #media
     (party_set_slot, "p_town_52", slot_center_province, p_asia_media),
@@ -74594,7 +74604,9 @@ scripts = scripts_hardcoded + [
     (troop_set_slot, "trp_province_array", p_gaul_narab, "trp_statthalter_12"),
 
     (party_set_slot, "p_town_4", slot_center_province, p_gaul_narab),
+    (party_set_slot, "p_castle_96", slot_center_province, p_gaul_narab), # Forum Iulii
     (party_set_slot, "p_town_4", slot_center_auxilia, "pt_cohors_gal"),
+    (party_set_slot, "p_castle_96", slot_center_auxilia, "pt_cohors_gal"),
 
     #kaiserliche provinz aquitania: p_town_46
     (troop_set_slot, "trp_province_array", p_gaul_aqua, "trp_statthalter_9"),

@@ -5927,6 +5927,12 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["castle_89_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x00000007df0022524a95aa372575c764000000000016d4f40000000000000000],
 ["castle_90_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000ae100440b38ac9a14f5a514a2000000000017591b0000000000000000],
 ["castle_91_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000c0001a590351acc2a912b971c00000000000eef6a0000000000000000],
+["castle_92_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000c2201a4d24762b682e1aa1b6a00000000000db5520000000000000000],
+["castle_93_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000c1d0040cc54dafacb338a14930000000000189c8e0000000000000000],
+["castle_94_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000c1600c008486690d985ceac9300000000000b486a0000000000000000],
+["castle_95_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000c3600415244d369d66486c94e00000000001038c90000000000000000],
+["castle_96_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000c1900110d4b738df82269b12d000000000013bac90000000000000000],
+["castle_97_slave_trader", "Slave Trader", "{!}Slave Trader", tf_hero|tf_is_merchant, 0, reserved, fac_neutral, ["itm_caligea"], def_attrib|level(2), wp(20), knows_common, 0x0000000c0d00d08c1a62a9a6ac65da6400000000001dd9a10000000000000000],
 
 #Seneschals
 ["town_1_seneschal", "Praefectus", "{!}Praefectus", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_roman_toga"], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
@@ -6080,6 +6086,12 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["castle_89_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_sarranid_cloth_robe_b"], def_attrib|level(2), wp(20), knows_common, arab_face_young, arab_face_old],
 ["castle_90_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_sarranid_cloth_robe_b"], def_attrib|level(2), wp(20), knows_common, arab_face_young, arab_face_old],
 ["castle_91_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_roman_toga"], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["castle_92_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_roman_toga"], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["castle_93_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_roman_poor2"], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["castle_94_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_sarranid_cloth_robe"], def_attrib|level(2), wp(20), knows_common, arab_face_young, arab_face_old],
+["castle_95_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_sarranid_cloth_robe"], def_attrib|level(2), wp(20), knows_common, arab_face_young, arab_face_old],
+["castle_96_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_roman_toga"], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
+["castle_97_seneschal", "Praefectus Castrorum", "{!}Praefectus Castrorum", tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_neutral, ["itm_caligea", "itm_roman_poor3"], def_attrib|level(2), wp(20), knows_common, roman_face1, roman_face2],
 
 #Arena Masters
 ["town_1_arena_master", "Auctor", "{!}Auctor", tf_hero, 0, reserved, fac_commoners, [], def_attrib|level(2), wp(20), knows_common, 0x0000000d1b08130b3753a6ace28eb76300000000001e59330000000000000000],
@@ -6804,6 +6816,12 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
 ["village_287_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000c950130d0369db33502c9d473000000000018bb210000000000000000],
 ["village_288_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000f2300424d2729e9e4f9b1b49d00000000001516d60000000000000000],
 ["village_289_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000eff00644517a3d90cda666b1300000000000ef64a0000000000000000],
+["village_290_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000e99015150649592b68b7244a200000000001195650000000000000000],
+["village_291_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000ebf006351267952c2e4b158a400000000001661aa0000000000000000],
+["village_292_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000ebf00600a35317139147ab995000000000017250d0000000000000000],
+["village_293_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000ea101a444795a6a9923555b1b0000000000115b620000000000000000],
+["village_294_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000e800110d026a24dab1bf1c763000000000015251b0000000000000000],
+["village_295_elder", "Local_Leader", "{!}Local_Leader", tf_hero|tf_is_merchant, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0x0000000ebd0064d0655c2d356ab4e5cc00000000000dcb6e0000000000000000],
 
 # Place extra merchants before this point
 ["merchants_end", "merchants_end", "merchants_end", tf_hero, 0, 0, fac_commoners, [], def_attrib|level(2), wp(20), knows_inventory_management_10, 0],
