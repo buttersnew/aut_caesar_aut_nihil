@@ -7,9 +7,8 @@
     python tools/culture_maps/draw_regions.py --far            # villages that are far away or nearer to another center
 
 A region is a town or castle with the villages that are bound to it. A province is all centers with the same province id.
-Both are read from the module. The proposed changes stand at the end of data.py and are explained in
-docs/regions_and_provinces.md. Before drawing, the script checks them: right names, same owner at the start of the game,
-and no town or castle that loses its last village. Land belongs to the nearest settlement, measured as travel over the
+Both are read from the module. The end of data.py says what was changed and what could still be changed; the reasons are
+in docs/regions_and_provinces.md. Before drawing, the script checks this list against the module. Land belongs to the nearest settlement, measured as travel over the
 terrain, so the borders are approximate. Needs numpy and Pillow.
 """
 import argparse
@@ -29,16 +28,16 @@ from draw_maps import EMPTY_COLOR, FRAME, HEAD, INK, INK_2, OUT, RIVER_COLOR, RO
 REACH = {"regions": 24, "provinces": 40}  # land farther from every settlement than this stays empty
 # Pale fills only keep neighbours apart; the names and the borders say what an area is
 FILLS = [(247, 236, 208), (217, 232, 213), (208, 224, 240), (235, 220, 236), (226, 222, 212), (250, 222, 205)]
-WRONG, BETTER, LINE = (214, 40, 40), (20, 92, 200), (88, 88, 88)
+BEFORE, NOW, LINE = (214, 40, 40), (20, 92, 200), (88, 88, 88)
 
-# file: (what, title, part of the campaign map, pixels per map unit, provinces after the proposals)
+# file: (what, title, part of the campaign map, pixels per map unit, before the changes)
 MAPS = {
     "regions": ("regions", "Regions: villages and their towns and castles", FRAME, 4, False),
     "regions_west": ("regions", "Regions: the West", (-290, -100, -88, 112), 11, False),
     "regions_middle": ("regions", "Regions: Germania, Danube, Balkans", (-172, 12, -20, 166), 12, False),
     "regions_east": ("regions", "Regions: the East", (-10, 300, -150, 128), 8, False),
-    "provinces": ("provinces", "Provinces today", FRAME, 4, False),
-    "provinces_proposed": ("provinces", "Provinces with the proposed changes", FRAME, 4, True),
+    "provinces": ("provinces", "Provinces", FRAME, 4, False),
+    "provinces_before": ("provinces", "Provinces before the changes", FRAME, 4, True),
 }
 
 
@@ -58,7 +57,7 @@ def province_names():
 
 
 class World:
-    """Settlements with their center, owner and province, today or with the proposals (choice 1, or 1 and 2)."""
+    """Settlements with their center, owner and province: today, before the changes, or with those that are still open."""
 
     def __init__(self):
         self.model = dm.faction_inventory.Model()
@@ -75,52 +74,57 @@ class World:
     def far(self, a, b):
         return math.dist((self.all[a]["x"], self.all[a]["y"]), (self.all[b]["x"], self.all[b]["y"]))
 
-    def bound(self, choice=0):
-        return {**self.today, **{v: row[1] for v, row in data.REGIONS.items() if row[3] <= choice}}
+    def bound_before(self):
+        return {**self.today, **{v: row[1] for v, row in data.REGIONS.items()}}
 
-    def provinces(self, choice=0):
+    def bound_open(self):
+        return {**self.today, **{v: row[1] for v, row in data.OPEN_REGIONS.items()}}
+
+    def provinces(self, before=False):
         """Villages take the province of their center (loop over the villages in the script game_start)."""
         own = {s: self.all[s]["province"] for s in self.centers + list(self.model.minor_towns)}
-        own.update({c: row[1] for c, row in data.NEW_PROVINCES.items() if row[2] <= choice})
-        return {**own, **{v: own[c] for v, c in self.bound(choice).items()}}
+        if before:
+            own.update({c: row[1] for c, row in data.NEW_PROVINCES.items()})
+        return {**own, **{v: own[c] for v, c in (self.bound_before() if before else self.today).items()}}
 
     def check(self):
-        """Errors in the proposals of data.py."""
+        """Errors in the lists of data.py, and towns and castles without an owner."""
         errors, known = [], province_names()
-        for v, (name, center, center_name, _) in data.REGIONS.items():
+        for v, (name, center, center_name) in {**data.REGIONS, **data.OPEN_REGIONS}.items():
             if v not in self.today or center not in self.centers:
                 errors.append(f"{v} or {center}: no such village, town or castle")
             elif (self.name(v), self.name(center)) != (name, center_name):
                 errors.append(f"{v}, {center}: called {self.name(v)}, {self.name(center)} in the module")
             elif self.owner(v) != self.owner(center):
                 errors.append(f"{name} belongs to {self.owner(v)}, {center_name} to {self.owner(center)}")
-            elif self.today[v] == center:
-                errors.append(f"{name} belongs to {center_name} already")
-        for c, (name, province, _) in data.NEW_PROVINCES.items():
+            elif self.today[v] == center and center not in data.TOWN_BEFORE:
+                errors.append(f"{name} belongs to {center_name}, so nothing was or would be changed")
+        for c, (name, province) in {**data.NEW_PROVINCES, **data.OPEN_PROVINCES}.items():
             if c not in self.all or self.name(c) != name:
                 errors.append(f"{c}: not called {name} in the module")
             elif province not in known:
                 errors.append(f"{name}: unknown province {province}")
             elif self.all[c]["province"] == province:
-                errors.append(f"{name} is in {province} already")
-        for choice in (1, 2):
-            left = set(self.today.values()) - set(self.bound(choice).values())
-            errors += [f"{self.name(c)} loses its last village (choice {choice})" for c in left]
+                errors.append(f"{name} is in {province}, so nothing was or would be changed")
+        errors += [f"{self.name(v)}: center {self.name(c)} has no owner" for v, c in self.today.items()
+                   if not self.model.owner.get(c)]
+        left = set(self.today.values()) - set(self.bound_open().values())
+        errors += [f"{self.name(c)} would lose its last village" for c in left]
         return errors
 
 
 def table(world, far):
-    names, now, new = province_names(), world.provinces(), world.bound(2)
+    names, now, new = province_names(), world.provinces(), world.bound_open()
     villages = defaultdict(list)
     for v, c in world.today.items():
         villages[c].append(v)
     if far:
-        print("| Village | Belongs to | Distance | Nearest center of the same owner | Distance | Proposed | Distance |")
+        print("| Village | Belongs to | Distance | Nearest center of the same owner | Distance | Could change to | Distance |")
         print("|---|---|---|---|---|---|---|")
         for v, c in sorted(world.today.items(), key=lambda p: -world.far(*p)):
             near = min((w for w in world.centers if world.owner(w) == world.owner(v)), key=lambda w: world.far(v, w))
-            if world.far(v, c) > 25 or world.far(v, c) - world.far(v, near) > 4 or v in data.REGIONS:
-                better = f"{world.name(new[v])} | {world.far(v, new[v]):.0f}" if v in data.REGIONS else "|"
+            if world.far(v, c) > 25 or world.far(v, c) - world.far(v, near) > 4 or v in data.OPEN_REGIONS:
+                better = f"{world.name(new[v])} | {world.far(v, new[v]):.0f}" if v in data.OPEN_REGIONS else "|"
                 print(f"| {world.name(v)} (`{v}`) | {world.name(c)} | {world.far(v, c):.0f} "
                       f"| {world.name(near)} | {world.far(v, near):.0f} | {better} |")
         return
@@ -132,11 +136,11 @@ def table(world, far):
 
 
 def numbers(world):
-    for choice, text in enumerate(("today", "first choice", "with second choice")):
-        d = sorted(world.far(v, c) for v, c in world.bound(choice).items())
+    for text, bound in (("today", world.today), ("with the open changes", world.bound_open())):
+        d = sorted(world.far(v, c) for v, c in bound.items())
         near = sum(world.far(v, c) - min(world.far(v, w) for w in world.centers) < 0.01
-                   for v, c in world.bound(choice).items())
-        empty = [world.name(c) for c in world.centers if c not in world.bound(choice).values()]
+                   for v, c in bound.items())
+        empty = [world.name(c) for c in world.centers if c not in bound.values()]
         print(f"{text}: median {d[len(d) // 2]:.1f}, over 25 units {sum(x > 25 for x in d)}, over 30 "
               f"{sum(x > 30 for x in d)}, longest {d[-1]:.0f}, nearest center {near} of {len(d)}, "
               f"no village: {', '.join(empty) or 'none'}")
@@ -250,7 +254,7 @@ def heading(full, title, subtitle, rows):
 
 
 def draw_regions(world, title, frame, scale, terrain):
-    now = world.bound()
+    now, before = world.today, world.bound_before()
     image, areas, land, _, _, _ = background(world, terrain, frame, scale, lambda s: now.get(s, s), REACH["regions"])
     mix(image, (110, 110, 110), dm.edges(areas, 3) * 0.55)
     full = finish(image, land)
@@ -263,10 +267,12 @@ def draw_regions(world, title, frame, scale, terrain):
     for v, c in now.items():
         if v not in data.REGIONS and (inside(v) or inside(c)):
             rows.append(at(v) + at(c) + (LINE, 1.6 if big else 1.2, False))
-    for v, (_, c, _, _) in data.REGIONS.items():
-        if inside(v):
-            rows.append(at(v) + at(now[v]) + (WRONG, 3 if big else 2.2, False))
-            rows.append(at(v) + at(c) + (BETTER, 3.4 if big else 2.6, True))
+    for v in filter(inside, data.OPEN_REGIONS):
+        rows.append(at(v) + at(data.OPEN_REGIONS[v][1]) + (NOW, 2.6 if big else 2, True))
+    for v in filter(inside, data.REGIONS):
+        old = data.TOWN_BEFORE.get(before[v], before[v])
+        rows += [at(v) + at(old) + (BEFORE, 2.6 if big else 2, True)] if old != v else []
+        rows.append(at(v) + at(now[v]) + (NOW, 3.4 if big else 2.6, False))
     lines(full, [(a, b + HEAD, c, d + HEAD, *rest) for a, b, c, d, *rest in rows])
     draw = ImageDraw.Draw(full)
     draw.rectangle([0, 0, full.width, HEAD - 1], fill=(255, 255, 255))
@@ -278,34 +284,33 @@ def draw_regions(world, title, frame, scale, terrain):
         kind = kind_of(s)
         size = {"town": 7, "castle": 6, "village": 4, "minor": 5}[kind] - (0 if big else 1)
         sign = mark(kind, size, LINE if kind == "village" else INK)
-        if s in data.REGIONS:
-            sign = mark(kind, size + 3, WRONG, data.REGIONS[s][3] == 2)
+        if s in data.REGIONS or s in data.OPEN_REGIONS:
+            sign = mark(kind, size + 3, NOW, s in data.OPEN_REGIONS)
         x, y = at(s)
         full.paste(sign, (round(x - sign.width / 2), round(y - sign.height / 2) + HEAD), sign)
         labels.reserve(x, y, 14, 14, 1.0)
-    ends = {c for v, row in data.REGIONS.items() for c in (now[v], row[1])}
-    for s in [s for s in shown if s in data.REGIONS]:
-        labels.beside(world.name(s), *at(s), "bold", 23 if big else 21, WRONG)
+    flagged = {**data.REGIONS, **data.OPEN_REGIONS}
+    ends = {c for v, row in flagged.items() for c in (now[v], row[1])}
+    for s in [s for s in shown if s in flagged]:
+        labels.beside(world.name(s), *at(s), "bold", 23 if big else 21, NOW)
     for s in [s for s in shown if s in ends]:
         labels.beside(world.name(s), *at(s), "bold", 21 if big else 18, INK)
     for s in [s for s in shown if s not in ends and kind_of(s) != "village"]:
         labels.beside(world.name(s), *at(s), "regular", 19 if big else 17, INK, limit=6 if detail else 2)
     if detail:
-        for s in [s for s in shown if kind_of(s) == "village" and s not in data.REGIONS]:
+        for s in [s for s in shown if kind_of(s) == "village" and s not in flagged]:
             labels.beside(world.name(s), *at(s), "regular", 16, INK_2, limit=6)
     heading(full, title, "Reasons: docs/regions_and_provinces.md", [
         (mark("town", 7), "Town"), (mark("castle", 6), "Castle"), (mark("village", 4, LINE), "Village, line to its center"),
-        (mark("village", 7, WRONG), "Should change (white: second choice)"), ((WRONG, 3, False), "Its center today"),
-        ((BETTER, 3.4, True), "Better center")])
+        (mark("village", 7, NOW), "Got a new center (white: could get one)"), ((NOW, 3.4, False), "Its new center"),
+        ((BEFORE, 2.6, True), "Its center before (blue: could be better)")])
     return full
 
 
-def draw_provinces(world, title, frame, scale, terrain, proposed):
-    before, after = world.provinces(), world.provinces(2)
-    now = after if proposed else before
+def draw_provinces(world, title, frame, scale, terrain, before):
+    old, new = world.provinces(before=True), world.provinces()
+    now, color = (old, BEFORE) if before else (new, NOW)
     names = province_names()
-    if proposed:
-        names.update(data.PROVINCE_LABELS)
     image, areas, land, cells, units, keys = background(world, terrain, frame, scale, now.get, REACH["provinces"])
     mix(image, (255, 255, 255), dm.edges(areas, 7) * 0.9)
     mix(image, (60, 60, 60), dm.edges(areas, 3) * 0.8)
@@ -314,21 +319,23 @@ def draw_provinces(world, title, frame, scale, terrain, proposed):
     at = lambda s: ((world.all[s]["x"] - x0) * scale, (y1 - world.all[s]["y"]) * scale)  # noqa: E731
     draw = ImageDraw.Draw(full)
     labels = dm.Labels(draw, cells.shape)
-    for s in sorted(world.all, key=lambda s: (kind_of(s) != "village", s in data.NEW_PROVINCES)):
-        kind, row = kind_of(s), data.NEW_PROVINCES.get(s)
+    flagged = {**data.NEW_PROVINCES, **data.OPEN_PROVINCES}
+    for s in sorted(world.all, key=lambda s: (kind_of(s) != "village", s in flagged)):
+        kind = kind_of(s)
         size = {"town": 6, "castle": 5, "village": 3, "minor": 5}[kind]
-        if row:
-            sign = mark("village", 8, BETTER if proposed else WRONG, row[2] == 2)
-        elif proposed and before[s] != after[s]:
-            sign = mark(kind, size + 1, BETTER)
+        if s in flagged:
+            sign = mark("village", 8, color, s in data.OPEN_PROVINCES)
+        elif old[s] != new[s]:
+            sign = mark(kind, size + 1, color)
         else:
             sign = mark(kind, size, LINE if kind == "village" else INK)
         x, y = at(s)
         full.paste(sign, (round(x - sign.width / 2), round(y - sign.height / 2) + HEAD), sign)
-        labels.reserve(x, y, 14, 14, 0.7 if row else 0.15)
-    for s, (name, province, _) in data.NEW_PROVINCES.items():
-        note = f"was {names[before[s]]}" if proposed else f"better: {data.PROVINCE_LABELS.get(province, names[province])}"
-        labels.beside(name, *at(s), "bold", 20, BETTER if proposed else WRONG, note)
+        labels.reserve(x, y, 14, 14, 0.7 if s in flagged else 0.15)
+    for s, (name, province) in flagged.items():
+        note = f"or {names[province]}" if s in data.OPEN_PROVINCES else f"now {names[new[s]]}" if before else \
+            f"was {names[old[s]]}"
+        labels.beside(name, *at(s), "bold", 20, color, note)
     on_land = ~np.isin(units, WATER)
     jobs = []
     for k in range(len(keys)):
@@ -343,20 +350,18 @@ def draw_provinces(world, title, frame, scale, terrain, proposed):
             half = min((i for i, c in enumerate(text) if c == " "), key=lambda i: abs(i - len(text) / 2))
             text = text[:half] + "\n" + text[half + 1:]
         labels.put(text, *labels.in_area(text, (cells == k) & on_land, part, f), f)
-    flagged = [(mark("village", 8, BETTER), "Center in a new province"), (mark("village", 8, BETTER, True), "Second choice"),
-               (mark("village", 4, BETTER), "Village that moves too")] if proposed else \
-        [(mark("village", 8, WRONG), "Center in the wrong province"), (mark("village", 8, WRONG, True), "Second choice"),
-         (mark("minor", 5), "Town of a minor people")]
-    heading(full, title, "Labels as in the game" if not proposed else "Both choices, with the better regions and labels", [
-        (mark("town", 6), "Town"), (mark("castle", 5), "Castle"), (mark("village", 3, LINE), "Village")] + flagged)
+    heading(full, title, "Labels as in the game. Reasons: docs/regions_and_provinces.md", [
+        (mark("town", 6), "Town"), (mark("castle", 5), "Castle"), (mark("village", 3, LINE), "Village"),
+        (mark("village", 8, color), "Center that got a new province"), (mark("village", 8, color, True), "Could change too"),
+        (mark("village", 4, color), "Village that moved with it")])
     return full
 
 
 def render(name):
-    what, title, frame, scale, proposed = MAPS[name]
+    what, title, frame, scale, before = MAPS[name]
     world, terrain = World(), dm.mapinfo.load(dm.MAP_TXT)
     image = draw_regions(world, title, frame, scale, terrain) if what == "regions" else \
-        draw_provinces(world, title, frame, scale, terrain, proposed)
+        draw_provinces(world, title, frame, scale, terrain, before)
     path = os.path.join(OUT, name + ".png")
     image.save(path, optimize=True)
     return f"{os.path.relpath(path, ROOT)}: {image.width} x {image.height}, {os.path.getsize(path) // 1024} KB"
@@ -373,7 +378,7 @@ def main():
     world = World()
     errors = world.check()
     if errors:
-        sys.exit("The proposals of data.py do not fit the module:\n  " + "\n  ".join(errors))
+        sys.exit("data.py does not fit the module:\n  " + "\n  ".join(errors))
     if args.list or args.far:
         table(world, args.far)
         return

@@ -327,7 +327,7 @@ FIXED = {"Roman": (-134, 56), "Latin": (-134, 56)}
 TOWNS = """Roma,Londinium,Lutetia,Lugdunum,Massilia,Corduba,Gades,Tarraco,Carthago,Leptis Magna,Athenae,Alexandria,Byzantium,
 Ephesus,Ancyra,Antiochia,Palmyra,Hierosolyma,Petra,Ctesiphon,Babylon,Ecbatana,Istakhr,Susa,Artaxata,Mtskheta,Panticapeum,
 Olbia,Sarmizegetuza,Carnuntum,Colonia Agrippina,Truso,Garama,Medewi,Axum,Zafar,Sabwat,Gerrha,Yathrib,Asaak,Nishapur,
-Thebae,Tingis,Cirta,Dun Ailinne,Pinnata Castra,Cyrene,Suche,Tarsus,Trapezus,Salona,Syracusae,Augusta,Burdigala,Gelonos""".replace(
+Thebae,Tingis,Iol Caesarea,Dun Ailinne,Pinnata Castra,Cyrene,Suche,Tarsus,Trapezus,Salona,Syracusae,Augusta,Burdigala,Gelonos""".replace(
     "\n", "").split(",")
 
 

@@ -2,7 +2,7 @@
 
 Better names, better places and new settlements for the campaign map, for about AD 50-70. Who lived where is in [cultures_and_languages.md](cultures_and_languages.md).
 
-Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. They work in new games only. The new settlements of [section 4](#4-new-settlements) are still proposals. Which villages belong to which town, and which town to which province, is checked in [regions_and_provinces.md](regions_and_provinces.md).
+Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. They work in new games only. The new settlements of [section 4](#4-new-settlements) are still proposals. Which villages belong to which town, and which town to which province, was checked and changed after that, see [regions_and_provinces.md](regions_and_provinces.md). Three more changes came from there: Cirta and Iol Caesarea changed places, and so did the names of Scodra and Lissus.
 
 - [1. In short](#1-in-short)
 - [2. Better names](#2-better-names)
@@ -17,8 +17,8 @@ Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game s
 
 - **The settlements were spread well.** From one to the next it is usually about 11 units (1 unit is about 10 km), there are few clusters, and most gaps are deserts.
 - **The names were the problem.** Many dots carried the name of a town that lies somewhere else. So a new name was mostly better than a new place: it costs one line and leaves no hole.
-- **First choice:** 47 changes. 27 settlements only get a better name, 14 only a better place, 6 both. 4 more settlements are proposed. They would close three large gaps.
-- **Second choice:** 11 more changes, and 9 more settlements are proposed. They are good too, but less urgent or less certain.
+- **First choice:** 50 changes. 28 settlements only get a better name, 14 only a better place, 8 both. 4 more settlements are proposed. They would close three large gaps.
+- **Second choice:** 10 more changes, and 9 more settlements are proposed. They are good too, but less urgent or less certain.
 
 The worst mistakes that are now gone:
 
@@ -38,7 +38,7 @@ The worst mistakes that are now gone:
 | Usual distance to the next settlement (median) | 10.6 units | 10.7 | 10.8 |
 | Pairs closer than 7 units | 32 | 28 | 28 |
 
-The table counts the proposed new settlements too.
+The table counts the proposed new settlements too. It was measured before Scodra and Lissus changed names, and Cirta still counts as second choice in it.
 
 **Map 1: all changes and proposals**
 
@@ -66,6 +66,8 @@ The table counts the proposed new settlements too.
 | `castle_39` | Singidunum | **Siscia** | 26 → 6 | A Roman colony on the Save (Pliny 3.147) |
 | `village_62` | Ratiaria | **Sirmium** | 30 → 4 | The real Ratiaria lies on the Danube, east of Viminacium. Here is the real place of Sirmium (Pliny 3.148) |
 | `village_160` | Segestica | **Hedum** | 16 → 5 | Segestica is the river island at Siscia (Pliny 3.148). Hedum was the fort of the Daesitiates. The road from Salona to it was finished in AD 19/20 (Bojanovski 1974, pp. 133, 183-184) |
+| `village_248` | Lissus | **Scodra** | 4 → 1 | Scodra lies north of Lissus (Pliny 3.144-145), on the map it was the other way round. Measured with 11 towns around it, less exactly than the others |
+| `village_159` | Scodra | **Lissus** | 12 → 10 | See Scodra |
 | `village_158` | Nicopolis | **Prista**, moved from (-19, 45) to (-16, 48) | 4 → 1 | Trajan founded Nicopolis about AD 110 (Poulter 2001, p. 39). Prista is a town on the Danube in Ptolemy (3.10.5) |
 | `village_41` | Plotinopolis | **Cypsela** | 1 → 4 | Trajan named Plotinopolis after his wife (Wikipedia: Plotinopolis). Cypsela stands in Pliny (4.43) |
 | `village_49` | Durostor | **Buridava** | 25 → 5 | Durostorum again. Buridava was a seat of Dacian princes (Bărbulescu et al. 2022, p. 150) |
@@ -106,7 +108,8 @@ The table counts the proposed new settlements too.
 |---|---|---|---|---|
 | `castle_43` | Utica | **Ammaedara** | 26 → 8 | The camp of the only legion in Africa, from Augustus to Vespasian (Lex: Ammaedara). Now this inland dot has the name of a coastal town |
 | `village_133` | Hadaura | **Utica** | 15 → 7 | A town of Roman citizens on the coast (Pliny 5.24) |
-| `village_106` | Portus Magnus | **Iol Caesarea** | 24 → 4 | The residence of King Juba and a colony of Claudius (Pliny 5.20) |
+| `town_21` | Cirta | **Iol Caesarea**, moved from (-190, -46) to (-197.4, -33.3) | 28 → 4 | The residence of King Juba and a colony of Claudius (Pliny 5.20), the main town of Mauretania. First Cirta itself moved, but then its villages lay up to 51 units away, see [regions_and_provinces.md](regions_and_provinces.md#4-cirta-and-iol-caesarea) |
+| `village_106` | Portus Magnus | **Cirta**, moved from (-197.4, -33.3) to (-168, -38) | 24 → 4 | A colony "of the Sitiani" (Pliny 5.22), at its real place |
 | `village_105` | Siga | **Portus Magnus** | 13 → 3 | A port with Roman citizens (Pliny 5.19) |
 | `village_108` | Appolonia | **Berenice** | 24 → 7 | One of the five cities of Cyrenaica (Pliny 5.31). The Berenike on the Red Sea (`castle_91`) is another town |
 | `nasamones_town_1` | Samah | **Augila**, moved from (-56, -124) to (-36, -109.5) | 35 → 10 | The game says itself that the Nasamones harvest dates at the oasis of Awjila. No ancient place called Samah was found. Pliny (5.26-27) knows the people of the oasis, the Augylae |
@@ -146,8 +149,6 @@ The reasons describe the map before the change.
 | `castle_88` | Dadan | (147, -114) | (136, -106) | 25 → 12 | The two were neighbours. The real distance is even smaller, but then they would stand on top of each other |
 | `village_273` | Koloe | (163, -222) | (183, -213) | 21 → 5 | From Adulis it is three days to Koloe and five more to Axum (Periplus 4). So Koloe belongs between them. Now Axum is almost as close to Adulis as Koloe is |
 | `town_56` | Axum | (183, -227) | (171, -220) | 12 → 5 | See Koloe |
-
-**Second choice:** Cirta (`town_21`) from (-190, -46) to (-168, -38), 28 → 4 units off. The town is right now, but its villages Portus Magnus and Iol Caesarea lie 51 and 30 units away. A way out is in [regions_and_provinces.md](regions_and_provinces.md).
 
 ## 4. New settlements
 
@@ -190,7 +191,7 @@ Some gaps should stay empty too: the Empty Quarter of Arabia (55 units to the ne
 
 ## 6. What it cost, and what is left
 
-- **A new name** is one line in `module_parties.py`. Scripts use the ids, so nothing else breaks. Three texts in `module_info_pages.py` named some of these places and were changed as well: "Cohors Batavorum" (Ekolisma), "Cohors Thracum" (Nicopolis, Heraclea) and "Cohors Maurorum" (Utika).
+- **A new name** is one line in `module_parties.py`. Scripts use the ids, so nothing else breaks. Three texts in `module_info_pages.py` named some of these places and were changed as well: "Cohors Batavorum" (Ekolisma), "Cohors Thracum" (Nicopolis, Heraclea) and "Cohors Maurorum" (Utika, Cirta).
 - **A new place** is the same line. A village belongs to a town and takes its province from it. So four villages got another town:
 
 | Settlement | Belonged to | Belongs to now |
@@ -200,7 +201,7 @@ Some gaps should stay empty too: the Empty Quarter of Arabia (55 units to the ne
 | Komana (`village_163`) | Antiochia | Melitene, province Cappadocia |
 | Carmana (`village_130`) | Ctesiphon | Hormirzad, province Persia |
 
-  **Mogontiacum is still in the province Germania inferior.** Germania superior would be right, but the Batavian revolt takes every settlement of Germania inferior, so the rebels would start with one castle less. See [regions_and_provinces.md](regions_and_provinces.md).
+  27 more villages and 15 provinces were changed afterwards, among them Mogontiacum, which is in Germania Superior now. See [regions_and_provinces.md](regions_and_provinces.md).
 
 - **The culture** in the game was not changed. What the research says mostly stays as in [section 7 of the other document](cultures_and_languages.md#7-settlements-with-the-wrong-culture). With the new names it changes for six: Nisibis and Zeugma are Syrian, Candanum and Pessium Sarmatian, Ammaedara Roman, and Carmana can stay Parthian.
 - **Chersonesus is a port.** Its harbour still faces the sea: the icon looks to 240 degrees, and the water is 1.2 units away there. It was not tested in the game yet.

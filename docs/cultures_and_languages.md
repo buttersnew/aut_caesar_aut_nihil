@@ -2,7 +2,7 @@
 
 Who lived on the campaign map about AD 50-70, what "culture" means in the mod, and which language belongs to which culture. The single names and their sources are in [sources.md](sources.md).
 
-Checked 2026-12-24, settlement names updated 2026-12-25. This is research and a proposal. **The cultures of the game are unchanged:** it still has its 20 cultures, and no culture and no name list was touched. Only the names and places of 58 settlements were changed, see [map_proposals.md](map_proposals.md). Provinces and regions are in [regions_and_provinces.md](regions_and_provinces.md).
+Checked 2026-12-24, settlement names updated 2026-12-25. This is research and a proposal. **The cultures of the game are unchanged:** it still has its 20 cultures, and no culture and no name list was touched. Only the names and places of 60 settlements were changed, see [map_proposals.md](map_proposals.md), and some regions and provinces, see [regions_and_provinces.md](regions_and_provinces.md).
 
 - [1. In short](#1-in-short)
 - [2. What culture means](#2-what-culture-means)
@@ -351,7 +351,7 @@ Where to look for names in each language: [research_sources.md](research_sources
 Found on the way and, unless it says otherwise, not changed:
 
 - **Province label:** Cyrene and its region are shown as "Garamantian" (`subculture_african_cyrenaican`). "Greek" would be right for the cities.
-- **Provinces:** Tocolisda lies in Morocco but belongs to Africa. All provinces are checked in [regions_and_provinces.md](regions_and_provinces.md).
+- **Provinces** in the wrong place, such as Tocolisda in Africa, were corrected on 2026-12-25, see [regions_and_provinces.md](regions_and_provinces.md).
 - **Names run together:** "AccoAddedomarus" in the British list and "BagayashBayad" in the Persian list are two names each.
 - **Doubled names:** 12 Saka women's names stand in the list twice, the second time with an A at the end ("KhanaA").
 - **Places in the wrong region and doubled names** were corrected on 2026-12-25, see [map_proposals.md](map_proposals.md).

@@ -2,33 +2,36 @@
 
 Does every village belong to the right town, and every town to the right province? Checked for about AD 50-70, after the names and places of [map_proposals.md](map_proposals.md) were changed.
 
-Checked 2026-12-25. **These are proposals. No region and no province was changed yet**, apart from the four villages that moved with their new place ([map_proposals.md, section 6](map_proposals.md#6-what-it-cost-and-what-is-left)).
+Checked and changed on 2026-12-25. **The first choice of all proposals is in the game now**, with the corrections to the scripts it needed. It works in new games only. The second choice is still open.
 
 - [1. In short](#1-in-short)
 - [2. What the two words mean in the game](#2-what-the-two-words-mean-in-the-game)
 - [3. Regions](#3-regions)
-- [4. The region of Cirta](#4-the-region-of-cirta)
+- [4. Cirta and Iol Caesarea](#4-cirta-and-iol-caesarea)
 - [5. Provinces](#5-provinces)
-- [6. What the changes would touch](#6-what-the-changes-would-touch)
-- [7. How it was checked](#7-how-it-was-checked)
-- [8. Sources](#8-sources)
+- [6. What the changes do in the game](#6-what-the-changes-do-in-the-game)
+- [7. Open points](#7-open-points)
+- [8. How it was checked](#8-how-it-was-checked)
+- [9. Sources](#9-sources)
 
 ## 1. In short
 
-- **Regions: mostly good, some need a change.** 198 of 287 villages belong to the nearest town or castle, and the usual distance is 14 units (1 unit is about 10 km). 25 villages should get another center, 4 more could.
-- **Cirta needs a decision.** Since the town stands at its real place, its region is stretched along the whole coast of Algeria. The way out is one more change of names, see [section 4](#4-the-region-of-cirta).
-- **Provinces: mostly good, some need a change.** 15 of 160 towns and castles (with the towns of the minor peoples) stand in the wrong province, 1 more could change. Four labels need a correction.
-- **The two belong together.** A village always takes the province of its center. So a wrong region also makes a wrong province, for example Emona in Dalmatia.
-- **Three things need care with the new provinces:** the hint of the Rhodogune quest, the strength of the Batavian revolt, and ships to Tocolisda. See [section 6](#6-what-the-changes-would-touch).
+- **Regions were mostly good.** 198 of 287 villages belonged to the nearest town or castle, and the usual distance was 14 units (1 unit is about 10 km). 27 villages got another center: 25 from the check, and two around Cirta. 4 more could change.
+- **Cirta and Iol Caesarea changed places.** The town is Iol Caesarea now, Cirta is a village of Ammaedara, see [section 4](#4-cirta-and-iol-caesarea).
+- **Provinces were mostly good.** 15 of 160 towns and castles (with the towns of the minor peoples) stood in the wrong province and got the right one. With their villages, 47 settlements have a new province. 1 more could change. Four labels were corrected.
+- **The two belong together.** A village always takes the province of its center. So a wrong region also makes a wrong province. Emona, for example, was in Dalmatia.
+- **Three scripts were adapted:** the Rhodogune quest, the Batavian revolt, and the ships to Tocolisda. See [section 6](#6-what-the-changes-do-in-the-game).
 
-| | Today | First choice | With second choice |
-|---|---|---|---|
-| Usual distance from a village to its center (median) | 13.9 units | 13.4 | 13.4 |
-| Villages more than 25 units away | 42 | 28 | 28 |
-| Villages more than 30 units away | 19 | 10 | 10 |
-| Longest distance | 67 units | 51 | 51 |
-| Villages that belong to the nearest center | 198 | 218 | 218 |
-| Centers without a village | Vindobona, Berenike | Berenike | none |
+| | Before | Now |
+|---|---|---|
+| Usual distance from a village to its center (median) | 13.9 units | 13.4 |
+| Villages more than 25 units away | 42 | 26 |
+| Villages more than 30 units away | 19 | 9 |
+| Longest distance | 67 units | 50 |
+| Villages that belong to the nearest center | 198 | 217 |
+| Centers without a village | Vindobona, Berenike | Berenike |
+
+The second choice hardly changes these numbers, but Berenike would get a village.
 
 ## 2. What the two words mean in the game
 
@@ -43,7 +46,7 @@ It does **not** decide where the peasants trade. The market town is always the n
 
 ## 3. Regions
 
-Red is the center of today, blue the better one.
+Red is the center before, blue the center now. A white point with a dashed blue line could still change.
 
 **Map 1: all regions**
 
@@ -61,13 +64,13 @@ Red is the center of today, blue the better one.
 
 ![Regions in the East and in Egypt](maps/regions_east.png)
 
-### First choice
+### What was changed
 
-All of these keep the owner they have at the start of the game. The distance is in map units, before and after.
+All villages keep the owner they have at the start of the game. The distance is in map units, before and after.
 
 **Hispania, Gaul and the Rhine**
 
-| Village | Center today | Better | Distance | Why |
+| Village | Center before | Now | Distance | Why |
 |---|---|---|---|---|
 | Vendella (`village_23`) | Augusta | **Araceli** | 27 → 15 | Much nearer |
 | Egitania (`village_140`) | Corduba | **Augusta Emerita** | 28 → 15 | Much nearer. The peoples on the Tagus belong to Lusitania (Pliny 4.116) |
@@ -76,33 +79,33 @@ All of these keep the owner they have at the start of the game. The distance is 
 | Cenabum (`village_54`) | Lugdunum | **Lutetia** | 34 → 12 | Much nearer, same province |
 | Viviscus (`village_70`) | Lugdunum | **Vindonissa** | 18 → 15 | Both lie in the land of the Helvetii, whom Pliny (4.106) counts with the Rhine, not with Lugdunensis |
 | Argentorate (`village_84`) | Vindonissa | **Mogontiacum** | 15 → 8 | Next to it on the Rhine |
-| Treverorum (`village_61`) | Mogontiacum | **Colonia Agrippina** | 12 → 10 | Then the Treveri still take part in the Batavian revolt, as in history (Tacitus, Histories 4.37). By the book they belong to Belgica (Pliny 4.106), so Durocortorum (15) would be right too |
+| Treverorum (`village_61`) | Mogontiacum | **Colonia Agrippina** | 12 → 10 | So the Treveri still take part in the Batavian revolt, as in history (Tacitus, Histories 4.37). By the book they belong to Belgica (Pliny 4.106), so Durocortorum (15) would be right too |
 
 **Free Germania and Dacia**
 
-| Village | Center today | Better | Distance | Why |
+| Village | Center before | Now | Distance | Why |
 |---|---|---|---|---|
 | Talavium (`village_114`) | Truso | **Lupfurdum** | 33 → 13 | The two are simply mixed up: each lies next to the center of the other |
 | Vidrium (`village_112`) | Lupfurdum | **Truso** | 31 → 14 | See Talavium |
 | Carrodunum (`village_224`) | Kalissia | **Silingum** | 26 → 15 | Much nearer |
-| Patridava (`village_231`) | Sarmizegetuza | **Porulissum** | 23 → 11 | Much nearer. The event of the Iazyges treats it as a village of Porulissum already: it gives both the Sarmatian culture. But only the villages of Porulissum change the owner, so today Patridava stays with the Dacians |
+| Patridava (`village_231`) | Sarmizegetuza | **Porulissum** | 23 → 11 | Much nearer. The event of the Iazyges treats it as a village of Porulissum already: it gives both the Sarmatian culture. But only the villages of Porulissum change the owner, so Patridava stayed with the Dacians. Now it goes along |
 
 **Danube and Balkans**
 
-| Village | Center today | Better | Distance | Why |
+| Village | Center before | Now | Distance | Why |
 |---|---|---|---|---|
-| Emona (`village_8`) | Salona | **Siscia** | 33 → 21 | Emona and Siscia are the two colonies of Pannonia in Pliny (3.147). Today Emona is in Dalmatia |
+| Emona (`village_8`) | Salona | **Siscia** | 33 → 21 | Emona and Siscia are the two colonies of Pannonia in Pliny (3.147). Emona was in Dalmatia |
 | Savaria (`village_17`) | Siscia | **Carnuntum** | 13 → 12 | Makes room, see Poetovio. Both lay on the Amber Road (Tóth 1980, summary) |
-| Poetovio (`village_195`) | Carnuntum | **Vindobona** | 16 → 14 | Vindobona has no village since Iuvavum moved to its real place |
+| Poetovio (`village_195`) | Carnuntum | **Vindobona** | 16 → 14 | Vindobona had no village since Iuvavum moved to its real place |
 | Hedum (`village_160`) | Doclea | **Salona** | 18 → 11 | The Roman road to it started at Salona (Bojanovski 1974, pp. 133, 183-184) |
-| Lissus (`village_248`) | Dyrrachium | **Doclea** | 18 → 12 | Nearer, and Dalmatia reached down to Lissus (Pliny 3.144-145). See the note on Scodra |
+| Scodra (`village_248`, was called Lissus) | Dyrrachium | **Doclea** | 18 → 12 | Nearer, and Dalmatia reached down to Lissus (Pliny 3.144-145). See the note below |
 | Serdica (`village_156`) | Thessalonica | **Philippopolis** | 19 → 19 | Serdica came to the province Thracia, not to Macedonia (World History Encyclopedia: Roman sites in Bulgaria) |
 
-**Scodra and Lissus have changed places.** Pliny (3.144-145) comes from the north, names Scodra first and then Lissus, where Macedonia begins. On the map Scodra stands south of Lissus. So `village_248` should be called Scodra and `village_159` Lissus. This was missed in [map_proposals.md](map_proposals.md).
+**Scodra and Lissus have changed names.** Pliny (3.144-145) comes from the north, names Scodra first and then Lissus, where Macedonia begins. On the map Scodra stood south of Lissus. So `village_248` is called Scodra now and `village_159` Lissus. Lissus stays with Dyrrachium.
 
 **Black Sea, Anatolia, Iran and Egypt**
 
-| Village | Center today | Better | Distance | Why |
+| Village | Center before | Now | Distance | Why |
 |---|---|---|---|---|
 | Tanais (`village_25`) | Chersonesus | **Phanagoria** | 45 → 23 | The other side of the Sea of Azov |
 | Amastris (`village_165`) | Nicomedia | **Sinope** | 32 → 23 | On the coast of Pontus (Pliny 6.5) |
@@ -112,9 +115,9 @@ All of these keep the owner they have at the start of the game. The distance is 
 | Birjand (`village_253`) | Rhagae | **Nishapur** | 67 → 45 | The longest way of the map. Tabae (41) is a little nearer, but Birjand and Nishapur both lie in Khorasan |
 | Memphis (`village_207`) | Thebae | **Alexandria** | 45 → 19 | Much nearer |
 
-### Second choice
+### Second choice, still open
 
-| Village | Center today | Better | Distance | Why, and what speaks against it |
+| Village | Center now | Better | Distance | Why, and what speaks against it |
 |---|---|---|---|---|
 | Avaricum (`village_47`) | Lugdunum | **Lutetia** | 25 → 13 | Nearer. But then Lugdunum keeps only two villages. By the book Avaricum belongs to Aquitania (Pliny 4.109) |
 | Seria Fama Iulia (`village_2`) | Augusta Emerita | **Gades** | 8 → 12 | A town of Baetica (Pliny 3.14), but Emerita is nearer |
@@ -123,45 +126,50 @@ All of these keep the owner they have at the start of the game. The distance is 
 
 ### What should stay
 
-- **The province is right, although another town is nearer:** Vienna and Tolosa with Massilia (Pliny 3.36-37 for Narbonensis), Vorganium with Lutetia, Rhegium with Tarentum, Paretonium with Cyrene, Zusidava with Drobeta (once Drobeta is in Dacia).
+- **The province is right, although another town is nearer:** Vienna and Tolosa with Massilia (Pliny 3.36-37 for Narbonensis), Vorganium with Lutetia, Rhegium with Tarentum, Paretonium with Cyrene, Zusidava with Drobeta.
 - **Another owner:** Tazagourt, Zabi and Charef lie 27 to 50 units from Larbas, but the Gaetuli have nothing nearer.
 - **The center would lose its last village:** Shaporan, Toreta, Avionum, Calancorum and Boiodurum.
-- **Rhodos** is the worst case that stays: 48 units from Salamis on Cyprus. Cnossus (24) would be better, but then Cyprus has no village. This needs a new village there first, for example Paphos. It should **not** go to Miletus, although that is nearest, see [section 6](#6-what-the-changes-would-touch).
-- **Panticapeum** lies 7 units from Phanagoria, but with Tanais gone Chersonesus would keep only one village.
+- **Rhodos** is the worst case that stays: 48 units from Salamis on Cyprus. Cnossus (24) would be better, but then Cyprus has no village. This needs a new village there first, for example Paphos. It should **not** go to Miletus, although that is nearest, see [section 6](#6-what-the-changes-do-in-the-game).
+- **Panticapeum** lies 7 units from Phanagoria, but without Tanais Chersonesus would keep only one village.
 
-## 4. The region of Cirta
+## 4. Cirta and Iol Caesarea
 
-The town of Cirta moved to its real place, 23 units to the east. Now it is close to Ammaedara, and Portus Magnus (51 units) and Iol Caesarea (30) are far away. The province does not fit either: Mauretania ends at the river Ampsaga, and Cirta lies east of it, in Numidia (Pliny 5.21-22), which belongs to Africa.
+The town of Cirta had moved to its real place, 23 units to the east. There it was close to Ammaedara, and its villages Portus Magnus (51 units) and Iol Caesarea (30) were far away. The province did not fit either: Mauretania ends at the river Ampsaga, and Cirta lies east of it, in Numidia (Pliny 5.21-22), which belongs to Africa.
 
-**Proposal:** the town and the village change places. The town becomes **Iol Caesarea**, the residence of King Juba and a colony of Claudius (Pliny 5.20), the real main town of Mauretania.
+So the town and the village changed places. The town is **Iol Caesarea** now, the residence of King Juba and a colony of Claudius (Pliny 5.20), the real main town of Mauretania.
 
-| Id | Today | Proposal |
+| Id | Before | Now |
 |---|---|---|
-| `town_21` | Cirta (-168, -38) | **Iol Caesarea** (-197.4, -33.3), with Portus Magnus (23) and Saldae (23) |
+| `town_21` | Cirta (-168, -38) | **Iol Caesarea** (-197.4, -33.3), with Portus Magnus (23 units) and Saldae (23) |
 | `village_106` | Iol Caesarea (-197.4, -33.3) | **Cirta** (-168, -38), village of Ammaedara (13) |
 | `village_104` | Hippo Regius, village of Cirta (11) | village of Ammaedara (13) |
 
-- The longest way falls from 51 to 23 units, and all six places stand in their right province: Portus Magnus, Iol Caesarea and Saldae in Mauretania, Cirta, Hippo Regius and Ammaedara in Africa (Pliny 5.19-22).
-- `town_21` is the home of the Legio III Augusta (`slot_legion_home_begin` + 2). It should go to `castle_43` Ammaedara, its real camp (Lex: Ammaedara).
-- `town_21` is also the home of a companion (`npc31`), sells grain in the grain quest and has trade routes. All of this uses the id and works with the new name too.
+All six places stand in their right province now: Portus Magnus, Iol Caesarea and Saldae in Mauretania, Cirta, Hippo Regius and Ammaedara in Africa (Pliny 5.19-22).
 
-**Or** Cirta goes back to its old place, (-190.2, -45.9). Then its four villages are 14 to 34 units away, but the town stands 28 units off, and in the wrong province.
+What moved with them:
+
+- **Legio III Augusta** has its headquarters in Ammaedara (`castle_43`) instead of the town, its real camp (Lex: Ammaedara). The text of the legion in the game says the same. The castle has barracks from the start, like most other headquarters. The town keeps its own barracks and its auxiliaries.
+- **Fishing boats** belong to the town on the coast now, not to the village inland. The village of Cirta has an inland scene.
+- **Goods of the villages** depend on the nearest town. Portus Magnus trades with Iol Caesarea instead of Corduba and gets silver and dates. Hippo Regius trades with Carthago instead of Cirta and becomes a large producer of grain, without silver.
+- **The companion Ra Karak** (`npc31`), the grain quest and the trade routes use the id, so they belong to Iol Caesarea now.
+
+The icon of the town stands 1.3 units from the sea. Roma stands 2.6 units away, Carthago 1.2.
 
 ## 5. Provinces
 
-**Map 5: provinces today**
+**Map 5: provinces before the changes**
 
-![Provinces of today](maps/provinces.png)
+![Provinces before the changes](maps/provinces_before.png)
 
-**Map 6: provinces with the proposed changes** (without section 4)
+**Map 6: provinces now**
 
-![Provinces with the proposed changes](maps/provinces_proposed.png)
+![Provinces now](maps/provinces.png)
 
-### First choice
+### What was changed
 
-| Center | Province today | Better | Why |
+| Center | Province before | Now | Why |
 |---|---|---|---|
-| Mogontiacum (`castle_24`) | Germania Inferior | **Germania Superior** | Later the seat of its governor (Livius: Mogontiacum); in AD 70 the camp of the army on the Upper Rhine (Tacitus, Histories 4.59). Touches the Batavian revolt |
+| Mogontiacum (`castle_24`) | Germania Inferior | **Germania Superior** | Later the seat of its governor (Livius: Mogontiacum); in AD 70 the camp of the army on the Upper Rhine (Tacitus, Histories 4.59). See the Batavian revolt in [section 6](#6-what-the-changes-do-in-the-game) |
 | Uburzis (`town_45`) | Germania Superior | **Magna Germania** | A town of the free Marcomanni east of the Rhine, like Tulifurdum of the same owner |
 | Alabu (`danish_town_1`) | Hercynia | **Magna Germania** | Lies in Jutland. Hercynia is Bohemia |
 | Lavatinae (`town_44`) | Caledonia | **Britannia** | A town of the Brigantes. Their other center, Eboracum, is in Britannia |
@@ -170,18 +178,18 @@ The town of Cirta moved to its real place, 23 units to the east. Now it is close
 | Drobeta (`town_9`) | Moesia Superior | **Dacia** | North of the Danube, and owned by the Dacians |
 | Netindava (`castle_7`) | Sarmatia | **Dacia** | Owned by the Dacians, next to Petrodava |
 | Hara (`castle_54`) | Media Atropatene | **Armenia** | Owned by Armenia. The Araxes separates Atropatene from Armenia (Pliny 6.42) |
-| Ecbatana (`town_39`) | Media Atropatene | **Media Magna** | The capital of Media (Pliny 6.43). Atropatene has Gazaca (6.42). Touches the Rhodogune quest |
+| Ecbatana (`town_39`) | Media Atropatene | **Media Magna** | The capital of Media (Pliny 6.43). Atropatene has Gazaca (6.42) |
 | Meyaneh (`castle_80`) | Media Magna | **Media Atropatene** | Changes places with Ecbatana. Gazaca is its nearest neighbour |
 | Dura Europos (`town_40`) | Osrhoene | **Mesopotamia** | Osrhoene is the small kingdom around Edessa, which exists in the game. Dura is Parthian |
 | Turres (`castle_81`) | Mauretania | **Africa Proconsularis** | Far east of the Ampsaga, where Mauretania ends (Pliny 5.21-22) |
-| Larbas (`town_53`) | Mauretania Tingitana | **Mauretania (Caesariensis)** | East of the Mulucha, the border between the two (Wikipedia: Mauretania Tingitana). Only its village Tazagourt lies in the west |
-| Tocolisda (`baquates_town_1`) | Africa Proconsularis | **Mauretania Tingitana** | Lies in Morocco; Tocolosida was a camp near Volubilis (Wikipedia: Mauretania Tingitana). Touches the ships |
+| Larbas (`town_53`) | Mauretania Tingitana | **Mauretania Caesariensis** | East of the Mulucha, the border between the two (Wikipedia: Mauretania Tingitana). Only its village Tazagourt lies in the west |
+| Tocolisda (`baquates_town_1`) | Africa Proconsularis | **Mauretania Tingitana** | Lies in Morocco; Tocolosida was a camp near Volubilis (Wikipedia: Mauretania Tingitana) |
 
-**Second choice:** Candanum (`castle_19`) from Pannonia to **Dacia**. It lies beyond the Danube and is owned by the Dacians. But a comment in the module says "give it to pannonia", so this was done on purpose.
+**Second choice, still open:** Candanum (`castle_19`) from Pannonia to **Dacia**. It lies beyond the Danube and is owned by the Dacians. But a comment in the module says "give it to pannonia", so this was done on purpose.
 
 ### Labels
 
-| Label in the game | Better | Why |
+| Label before | Now | Why |
 |---|---|---|
 | Cilica | **Cilicia** | Spelling |
 | Narabonensis | **Narbonensis** | Spelling |
@@ -199,29 +207,49 @@ Some provinces are not right by the book, but fit the game:
 - **Garamantia** has Augila. The oasis belonged to the Nasamones, and nobody knows where the border of Cyrenaica was there.
 - **Single villages:** Condivincum, Avaricum, Augustonemetum, Tushpa and Sirmium lie in another province than their center. A village cannot have its own province in the game.
 
-## 6. What the changes would touch
+## 6. What the changes do in the game
+
+**Scripts that were adapted**
+
+- **Batavian revolt.** The rebels take every settlement in Germania Inferior. Mogontiacum is no longer there, but in history they did take it for a short time in AD 70 (Tacitus, Histories 4.59; Livius: Mogontiacum). So the script now names Mogontiacum and its villages too. The rebels get Colonia Agrippina, Mogontiacum, Mederiacum, Treverorum and, new, Argentorate. The message at the start says so.
+- **A mistake in the same script** was corrected: it should give the rebel settlements the Germanic culture, but it named Porulissum in Dacia (`p_castle_67`) instead. So Porulissum became Germanic, and the rebel towns did not.
+- **Rhodogune quest.** The elders of Media Magna answer too now, and the hint names both provinces. Otherwise only Gazaca and Tushpa would be left, 29 and 47 units from Ecbatana.
+- **Ships to Tocolisda** land at the jetty of Tingis, 29 units away. All of Mauretania except the surroundings of Tingis and Rusaddir is sent to Carthago, 133 units away, so Tocolisda needed an exception. For the other 46 settlements with a new province the landing place stays the same.
+
+**What else is different**
+
+- **Civil war of the Romans.** The sides go by province. Singidunum changes from the side of Otho (Pannonia) to that of Vitellius (Moesia Superior).
+- **Senate and governors.** In the game Baetica, Asia, Macedonia, Epirus and Africa belong to the senate. Egitania, Amastris, Serdica and Scodra leave it, Cirta and Hippo Regius enter it. A governor or usurper of a province gets the new set of towns.
+- **Wars of Rome.** An empire claims every town in a province where it holds another one, and its armies prefer targets in provinces that have a governor of its own. So Rome loses its claim to Drobeta and Uburzis and wins one to Lavatinae.
+- **Mercenaries.** Dura Europos has Persian ones instead of those from Palmyra and Arabia. Ecbatana and Meyaneh change theirs: cataphracts are in Meyaneh, Indians in Ecbatana.
+- **Spices** grow in both Mauretanias, but not in Africa. So Turres and its region lose them, Tocolisda gets them.
+- **Iazyges.** Their event asks whether Rome holds a center in Pannonia. This stays true with Vindobona, Carnuntum and Siscia.
+- **Culture.** Nothing changed. Every settlement has its own line for it, so Scodra and Serdica are still Greek villages of Roman towns, and Syrazur is a Parthian village of Syrian Arbela.
+
+**For later changes**
 
 - **A region** is one line, `script_give_village_to_center` in `module_scripts_hardcoded.py`. **A province** is one line, `slot_center_province` in `initialize_government_types` in `module_scripts.py`. A new game is needed for both.
 - **A province line for a village has no effect.** The villages 265 to 289 have one, but `game_start` overwrites it with the province of the center a little later. Here both are the same, so nothing is wrong today.
-- **Rhodogune quest.** The player shall ask the elders "in the province of Media Atropatene (villages near Ecbatana)". After the change only Gazaca and Tushpa would answer, 29 and 47 units from Ecbatana. So either the hint names Gazaca, or the elders of Media Magna may answer too (`module_dialogs.py`, talk of the village elder and of Pamphile).
-- **Batavian revolt.** The rebels take every settlement in Germania Inferior. If Mogontiacum leaves the province, they start with one castle (Colonia Agrippina) and two villages, instead of two castles and two villages. In history they did take Mogontiacum for a short time in AD 70 (Tacitus, Histories 4.59; Livius: Mogontiacum). So the script of the revolt can also name `castle_24` directly. Treverorum only stays with the rebels if it goes to Colonia Agrippina, as proposed.
-- **Ships** choose the landing place by the province (`get_closest_port` in `module_scripts.py`). For 48 of the 49 settlements that would get another province, the landing place stays the same. Two places need care:
-  - **Tocolisda:** ships land 29 units away, at the jetty of Tingis. Everything in the two Mauretanias is sent to Carthago, 133 units away, except the surroundings of Tingis and Rusaddir. So Tocolisda needs an exception like theirs. Tazagourt has this problem today already.
-  - **Rhodos** must not get the province Asia. All targets in Asia are sent to the jetty near Miletus before the special rule for Rhodos is reached, so armies would never arrive on the island.
-- **Iazyges.** Their event asks whether Rome holds a center in Pannonia. This stays true with Vindobona, Carnuntum and Siscia.
-- **Senate and governors.** In the game Baetica, Asia, Macedonia, Epirus and Africa belong to the senate. So Egitania, Cecilionicum, Amastris, Serdica and Lissus leave a province of the senate, and Seria Fama Iulia enters one. Ecbatana, Drobeta, Turres and the others outside the empire only matter when Rome conquers them. Then they go to the governor of the new province.
+- **Rhodos must not get the province Asia.** All targets in Asia are sent to the jetty near Miletus before the special rule for Rhodos is reached, so armies would never arrive on the island.
 
-**A mistake found on the way** (not changed): the Batavian revolt should give the rebel settlements the Germanic culture. But the line names `p_castle_67`, which is Porulissum in Dacia, instead of the settlement. So Porulissum becomes Germanic, and Colonia Agrippina and the others stay as they are (`module_scripts.py`, the loop over `p_germ_inf`).
+## 7. Open points
 
-## 7. How it was checked
+- **Test in the game**, in a new game: the icon of Iol Caesarea on the coast, the scene of Cirta, the Batavian revolt, the elders in the Rhodogune quest, and an army or a trip by ship to Tocolisda.
+- **Second choice:** 4 villages ([section 3](#second-choice-still-open)) and Candanum ([section 5](#what-was-changed-1)).
+- **Rhodos** needs a new village on Cyprus first, **Berenike** has no village.
+- **Tazagourt** lies in the far west of Morocco, 50 units from its town Larbas. So Mauretania Caesariensis has a second part there. Ships to it land at Carthago, 149 units away. It had this problem before as well. A town of the Gaetuli in the west would solve both, or a rule for ships like the one for Tocolisda.
+- **Iol Caesarea is no port** in the game, although it was one. As a port it would need a harbour icon and a landing place.
+- **Door to the Domus Augusti.** The menu checks in a loop whether the player's kingdom holds a center in Pannonia before the delegation of the Iazyges can come. But nothing uses the result of the loop, so the check has no effect (`module_game_menus.py`, search for `p_cent_panno`). The trigger in `module_triggers.py` does it right.
 
-- `tools/culture_maps/draw_regions.py` reads the regions, owners and provinces from the module, checks the proposals and draws the six maps. The proposals stand in `REGIONS` and `NEW_PROVINCES` in `tools/culture_maps/data.py`.
-- It stops if a proposed center has another owner than the village, or if a center would lose its last village.
+## 8. How it was checked
+
+- `tools/culture_maps/draw_regions.py` reads the regions, owners and provinces from the module and draws the six maps. The end of `tools/culture_maps/data.py` holds what was changed (`REGIONS`, `NEW_PROVINCES`) and what is still open (`OPEN_REGIONS`, `OPEN_PROVINCES`).
+- It stops if this list does not fit the module, if an open change would give a village a center of another owner, or if a center would lose its last village.
 - `--far` prints every village that is far away or nearer to another center, `--list` prints all regions.
 - Distances are straight lines. The areas on the maps are measured as travel over the terrain, so their borders are approximate.
-- **Not tested in the game:** none of the proposals was built in. The landing places were read from the script and measured, not sailed.
+- `python tests/check.py` reports no new error. **It was not tested in the game.** The landing places were read from the script and measured, not sailed.
 
-## 8. Sources
+## 9. Sources
 
 The rules are those of [cultures_and_languages.md](cultures_and_languages.md#12-sources): modern research first, ancient writers only from the time.
 
