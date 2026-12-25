@@ -2,26 +2,28 @@
 
 New culture `culture_x` (lowercase, e.g. `culture_nasamonian`). **R** = required, **O** = optional or flavour. ⚠ = selected by offset or range.
 
+First check that the people needs its own culture: `docs/cultures_and_languages.md`, section 2 (definition and test) and section 6 (cultures already proposed). If only the language differs, a name list is enough.
+
 Best templates: `culture_garamantian` and `culture_berber`, which are complete. Do not copy `arabian`, `nubian` or `saka`: they miss scene, icon and building branches. `git grep -n fac_culture_garamantian -- module_system` lists every branch to mirror; the culture rename commit `c4f6f72` is a compact touch list.
 
 ## 0. Offset and numbering
-- Add `("culture_x", "<Name>", 0, 0.9, [], [], 0xRRGGBB),` directly **after the last culture** (`culture_greek`) and before `player_faction`. ⚠
-- The offset of a culture is its distance from `culture_dacian`. The inventory prints offset and numbered id: offsets 0, 1, 2 are numbered `1`, `2`, `2_1`, from 3 on the number equals the offset. The next culture is offset 18, numbered **`culture_18`**.
+- Add `("culture_x", "<Name>", 0, 0.9, [], [], 0xRRGGBB),` directly **after the last culture** (`culture_cushitic`) and before `player_faction`. ⚠
+- The offset of a culture is its distance from `culture_dacian`. The inventory prints offset and numbered id: offsets 0, 1, 2 are numbered `1`, `2`, `2_1`, from 3 on the number equals the offset. The next culture is offset 20, numbered **`culture_20`**. If the inventory prints another number, cultures were added since: use its number, and the new last culture, everywhere below.
 - All later faction ids shift; savegames break.
 
 ### Offset-indexed lists (all R ⚠), one entry per culture in culture order
 | Entry | File | Position |
 |-------|------|----------|
-| `culture_18_title_male` | `module_strings.py` | after `culture_17_title_male` |
-| `culture_18_title_male_leader` | `module_strings.py` | after `culture_17_title_male_leader` (before the civil war titles) |
-| `culture_18_title_female`, `culture_18_title_female_leader` | `module_strings.py` | after the `_17_` entries |
-| `culture_x` (character creation description) | `module_strings.py` | after `culture_greek` |
-| `male_face_culture_x`, `female_face_culture_x` (face code strings) | `module_strings.py` | after the `_greek` entries |
-| `culture_18_rized` (the culture word used for "Romanized" etc.) | `module_strings.py` | after `culture_17_rized` |
-| party template `culture_18_town_watch` | `module_party_templates.py` | after `culture_17_town_watch`, **before** `culture_4_1_town_watch` |
-| string `culture_18_town_watch` | `module_strings.py` | at the same position as the template (see cohort names below) |
+| `culture_20_title_male` | `module_strings.py` | after `culture_19_title_male` |
+| `culture_20_title_male_leader` | `module_strings.py` | after `culture_19_title_male_leader` (before the civil war titles) |
+| `culture_20_title_female`, `culture_20_title_female_leader` | `module_strings.py` | after the `_19_` entries |
+| `culture_x` (character creation description) | `module_strings.py` | after `culture_cushitic` |
+| `male_face_culture_x`, `female_face_culture_x` (face code strings) | `module_strings.py` | after the `_cushitic` entries |
+| `culture_20_rized` (the culture word used for "Romanized" etc.) | `module_strings.py` | after `culture_19_rized` |
+| party template `culture_20_town_watch` | `module_party_templates.py` | after `culture_19_town_watch`, **before** `culture_4_1_town_watch` |
+| string `culture_20_town_watch` | `module_strings.py` | at the same position as the template (see cohort names below) |
 
-**Cohort names:** `get_cohort_name_to_s5` uses `str_mercenary_guard + (template - pt_mercenary_guard)` for every template from `pt_mercenary_guard` to `pt_steppe_bandit_lair`: mercenaries, custom retinues, town watches and reinforcement templates. The strings must mirror that template block entry by entry, so add the `culture_18_town_watch` string after `culture_17_town_watch`, before `culture_4_1_town_watch`, exactly like the template. `faction_inventory.py --check` compares both lists.
+**Cohort names:** `get_cohort_name_to_s5` uses `str_mercenary_guard + (template - pt_mercenary_guard)` for every template from `pt_mercenary_guard` to `pt_steppe_bandit_lair`: mercenaries, custom retinues, town watches and reinforcement templates. The strings must mirror that template block entry by entry, so add the `culture_20_town_watch` string after `culture_19_town_watch`, before `culture_4_1_town_watch`, exactly like the template. `faction_inventory.py --check` compares both lists.
 
 ### Range tests that depend on culture order
 | Test | Meaning |
@@ -79,7 +81,7 @@ Set all of these on `fac_culture_x`. A slot left unset is 0, which is `trp_playe
 
 Also in the same style (O): `troop_to_slave_mapping`, `get_cultural_antiparty`, `refill_slave_trader_town`, `get_generic_rumour_string_to_s4`, `refresh_village_defenders`, `update_mercenary_units_of_towns`, `get_volunteer_limits`, `set_town_picture`, `get_background_pic_for_battle`, `cf_can_hire_cohort`, `initialize_custom_troops`, `player_is_lord`, `player_is_king`, `print_culture_word` and `dplmc_init_domestic_policy` (dplmc), the looter → culture mapping in `module_scripts_dplmc.py` (looters and bandits by troop id), menus `arena_duel_fight`, `barracks`, `latifundium`, dialogs `building_details_temple2`, `member_fief_grant_3`.
 
-Town watch and cohort icon troop: in `module_scripts.py` find `(eq, ":party_template", "pt_culture_1_town_watch")` and add a branch for `pt_culture_18_town_watch` and for new reinforcement templates.
+Town watch and cohort icon troop: in `module_scripts.py` find `(eq, ":party_template", "pt_culture_1_town_watch")` and add a branch for `pt_culture_20_town_watch` and for new reinforcement templates.
 
 ### Subcultures (provinces)
 `get_party_subculture_string_id` maps provinces to `str_subculture_*`, and `get_unit_according_to_subculture` picks walkers, peasants, villagers and looters by subculture, **overriding** the culture slots. Check the branches of every province the culture occupies; a new province needs a branch in both scripts and a `subculture_*` string.
@@ -88,7 +90,7 @@ Town watch and cohort icon troop: in `module_scripts.py` find `(eq, ":party_temp
 | Template | Position | Need |
 |----------|----------|------|
 | `kingdom_K_reinforcements_a/b/c` (K = next free template-set number, e.g. 12) | after `kingdom_11_reinforcements_c`, before `steppe_bandit_lair` | R, plus strings at the same position in the cohort string block |
-| `culture_18_town_watch` | see section 0 | R |
+| `culture_20_town_watch` | see section 0 | R |
 | `x_looters` / bandit template | looter block | O |
 | `village_x` | village farmers block | O |
 | `mercenary_x` | mercenary block (strings must stay aligned) | O |
@@ -110,4 +112,5 @@ Add `fac_culture_x` to the faction list (last element) of the items the culture 
 See `centers-and-scenes.md`: branches in `game_set_scenes_for_towns` (town, castle, village), `set_icon_for_walled_center`, `process_village_raids`, `update_party_icon`.
 
 ## 9. Docs
+Update `docs/cultures_and_languages.md` (table of cultures, list of missing cultures) and `tools/culture_maps/data.py`, then redraw the maps with `python tools/culture_maps/draw_maps.py`. Also:
 `docs/quest_summaries/troop_types/19_troop_class_cultural_summary.md` and `website_content/data/troop_translations.csv`.

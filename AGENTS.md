@@ -12,8 +12,9 @@ Mod for **Mount & Blade: Warband**. This is the single source of rules for AI ag
 | `tools/` | Python helper and check scripts, the module formatter, and `companion_dialogues_input/` drafts |
 | `tools/aimesh/` | AI mesh builders and `.sco` scene file tools |
 | `tools/scene_gen/` | Scene generator: scenes from heightmaps, colour maps and real-world data |
+| `tools/culture_maps/` | Culture and language of every settlement and people, the changed names, places, regions and provinces, and the new settlements of the campaign map (`data.py`), and the scripts that draw all these maps (`draw_maps.py`, `draw_regions.py`) |
 | `data_sourcefiles/` | Flora and skybox definitions |
-| `docs/` | Documentation: `companions.md`, changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
+| `docs/` | Documentation: `companions.md`, `cultures_and_languages.md` (definition, maps, language of each culture), `map_proposals.md` (changed names and places on the campaign map, proposed settlements), `regions_and_provinces.md` (which village belongs to which town, and which town to which province: what was changed and what is open, with maps), `settlements.md` (all settlements of the campaign map with the source of each name), changelogs, quest summaries, and the handbook (`.odt`/`.pdf`) |
 | `quest_summaries/` | Summaries of quests, equipment types, and troop types |
 | `tests/` | Test framework for module changes (`tests/check.py`) and its own tests |
 | `website_code/` | Website source: pages, styles, manifest, CI snippets, and vendored JS (`lib/`) |
