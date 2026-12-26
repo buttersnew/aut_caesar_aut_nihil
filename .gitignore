@@ -1,2 +1,8 @@
 copy_folders_to_github
+_site/
 *.pyc
+*.nbc
+*.nbi
+Aut_Caesar_Aut_Nihil/sco_backups/
+.claude/settings.local.json
+tools/scene_gen/out/

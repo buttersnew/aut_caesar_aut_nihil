@@ -1,5 +1,5 @@
 scene_propsfile version 1
- 1644
+ 1741
 spr_invalid_object 0 0 question_mark 0 0
 
 
@@ -517,16 +517,16 @@ spr_arena_archery_target_a 0 0 arena_archery_target_a bo_arena_archery_target_a 
 
 
 spr_archery_butt_a 0 0 archery_butt bo_archery_butt 1
--42.000000  23 2071 1 1224979098644774912 1850 2 2 1224979098644774912 1700 1 1224979098644774913 1710 2 3 1224979098644774913 710 3 1224979098644774914 3 2 717 3 4 2 1 730 2 4 0 729 2 2 0 730 2 2 0 731 2 2 0 710 3 1224979098644774915 4 2 2133 2 1224979098644774916 43 2106 2 1224979098644774916 1224979098644774915 2107 2 1224979098644774916 1299 2108 2 1224979098644774916 4300 4 0 2147483678 2 1224979098644774916 0 2133 2 1224979098644774916 0 3 0 2108 2 1224979098644774914 91 2133 2 72057594037927947 1224979098644774916 2133 2 72057594037927946 1224979098644774914 1106 1 216172782113783916 
+-42.000000  23 2071 1 1224979098644774912 1850 2 2 1224979098644774912 1700 1 1224979098644774913 1710 2 3 1224979098644774913 710 3 1224979098644774914 3 2 717 3 4 2 1 730 2 4 0 729 2 2 0 730 2 2 0 731 2 2 0 710 3 1224979098644774915 4 2 2133 2 1224979098644774916 43 2106 2 1224979098644774916 1224979098644774915 2107 2 1224979098644774916 1299 2108 2 1224979098644774916 4300 4 0 2147483678 2 1224979098644774916 0 2133 2 1224979098644774916 0 3 0 2108 2 1224979098644774914 91 2133 2 72057594037927947 1224979098644774916 2133 2 72057594037927946 1224979098644774914 1106 1 216172782113783922 
 
 
 spr_archery_target_with_hit_a 0 0 arena_archery_target_a bo_arena_archery_target_a 1
--42.000000  29 2124 1 100 2071 1 1224979098644774912 726 2 1224979098644774913 2 2108 2 1224979098644774913 100 1700 1 1224979098644774914 4 0 31 2 1224979098644774914 1224979098644774913 1850 2 2 1224979098644774912 1710 2 3 1224979098644774914 710 3 1224979098644774915 3 2 717 3 4 2 1 730 2 4 0 729 2 2 0 730 2 2 0 731 2 2 0 710 3 1224979098644774916 4 2 2133 2 1224979098644774917 43 2106 2 1224979098644774917 1224979098644774916 2107 2 1224979098644774917 1299 2108 2 1224979098644774917 4300 4 0 2147483678 2 1224979098644774917 0 2133 2 1224979098644774917 0 3 0 2108 2 1224979098644774915 91 2133 2 72057594037927947 1224979098644774917 2133 2 72057594037927946 1224979098644774915 1106 1 216172782113783916 3 0 
+-42.000000  29 2124 1 100 2071 1 1224979098644774912 726 2 1224979098644774913 2 2108 2 1224979098644774913 100 1700 1 1224979098644774914 4 0 31 2 1224979098644774914 1224979098644774913 1850 2 2 1224979098644774912 1710 2 3 1224979098644774914 710 3 1224979098644774915 3 2 717 3 4 2 1 730 2 4 0 729 2 2 0 730 2 2 0 731 2 2 0 710 3 1224979098644774916 4 2 2133 2 1224979098644774917 43 2106 2 1224979098644774917 1224979098644774916 2107 2 1224979098644774917 1299 2108 2 1224979098644774917 4300 4 0 2147483678 2 1224979098644774917 0 2133 2 1224979098644774917 0 3 0 2108 2 1224979098644774915 91 2133 2 72057594037927947 1224979098644774917 2133 2 72057594037927946 1224979098644774915 1106 1 216172782113783922 3 0 
 
 
 spr_dummy_a 98304 0 arena_archery_target_b bo_arena_archery_target_b 2
 -43.000000  12 2071 1 1224979098644774912 1851 2 1 1224979098644774912 1700 1 1224979098644774913 1710 2 2 1224979098644774913 2133 2 1224979098644774914 80 4 0 714 2 2 1 2107 2 1224979098644774914 -1 3 0 723 2 1 1224979098644774914 1860 3 1224979098644774912 1 70 600 1 1152921504606847140 
--42.000000  17 2071 1 1224979098644774912 2072 1 1224979098644774913 2133 2 72057594037927996 1224979098644774913 2108 2 1224979098644774913 8 1850 2 2 1224979098644774912 1700 1 1224979098644774914 1710 2 3 1224979098644774914 4 0 714 2 3 2 2107 2 1224979098644774913 -1 3 0 723 2 2 1224979098644774913 1106 1 216172782113783915 1860 3 1224979098644774912 2 30 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
+-42.000000  17 2071 1 1224979098644774912 2072 1 1224979098644774913 2133 2 72057594037927996 1224979098644774913 2108 2 1224979098644774913 8 1850 2 2 1224979098644774912 1700 1 1224979098644774914 1710 2 3 1224979098644774914 4 0 714 2 3 2 2107 2 1224979098644774913 -1 3 0 723 2 2 1224979098644774913 1106 1 216172782113783921 1860 3 1224979098644774912 2 30 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
 
 
 spr_band_a 0 0 band_a 0 0
@@ -876,6 +876,42 @@ spr_banner_41 0 0 banner_41 0 0
 spr_banner_42 0 0 banner_42 0 0
 
 
+spr_banner_43 0 0 banner_43 0 0
+
+
+spr_banner_44 0 0 banner_44 0 0
+
+
+spr_banner_45 0 0 banner_45 0 0
+
+
+spr_banner_46 0 0 banner_46 0 0
+
+
+spr_banner_47 0 0 banner_47 0 0
+
+
+spr_banner_48 0 0 banner_48 0 0
+
+
+spr_banner_49 0 0 banner_49 0 0
+
+
+spr_banner_50 0 0 banner_50 0 0
+
+
+spr_banner_51 0 0 banner_51 0 0
+
+
+spr_banner_52 0 0 banner_52 0 0
+
+
+spr_banner_53 0 0 banner_53 0 0
+
+
+spr_banner_54 0 0 banner_54 0 0
+
+
 spr_banner_legion_vexilium_italica_ii 0 0 banner_legion_vexilium_italica_ii 0 0
 
 
@@ -958,27 +994,6 @@ spr_banner_legion_vexilium_gemina_xiii 0 0 banner_legion_vexilium_gemina_xiii 0 
 
 
 spr_banner_legion_vexilium_galbiana_vii 0 0 banner_legion_vexilium_galbiana_vii 0 0
-
-
-spr_banner_kingdom_a 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_b 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_c 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_d 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_e 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_f 0 0 question_mark 0 0
-
-
-spr_banner_kingdom_g 0 0 question_mark 0 0
 
 
 spr_banner_f21 0 0 question_mark 0 0
@@ -2605,7 +2620,7 @@ spr_arabian_castle_corner_b 0 0 arabian_castle_corner_b bo_arabian_castle_corner
 
 spr_dummy_a_undestructable 32768 0 arena_archery_target_b bo_arena_archery_target_b 2
 -40.000000  2 2071 1 1224979098644774912 1814 2 1224979098644774912 10000000 
--42.000000  12 2072 1 1224979098644774912 4 0 2124 1 1 726 2 1224979098644774913 2 1700 1 1224979098644774914 31 2 1224979098644774914 1224979098644774913 2133 2 72057594037927996 1224979098644774912 1106 1 216172782113783915 3 0 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
+-42.000000  12 2072 1 1224979098644774912 4 0 2124 1 1 726 2 1224979098644774913 2 1700 1 1224979098644774914 31 2 1224979098644774914 1224979098644774913 2133 2 72057594037927996 1224979098644774912 1106 1 216172782113783921 3 0 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
 
 
 spr_cave_entrance_1 0 0 cave_entrance_1 bo_cave_entrance_1 0
@@ -4308,7 +4323,7 @@ spr_roman_palace_painting_13 0 0 wall_painting_13 0 0
 spr_arabian_pyramid 0 0 arabian_pyramid bo_arabian_pyramid 0
 
 
-spr_triumphal_arch02_statue 0 0 triumphal_arch02_statue 0 0
+spr_triumphal_arch02_statue 0 0 triumphal_arch02_statue bo_triumphal_arch02_statue 0
 
 
 spr_colosseum_full_outside 0 0 colosseum_full_outside bo_colosseum_full_o 0
@@ -4317,19 +4332,19 @@ spr_colosseum_full_outside 0 0 colosseum_full_outside bo_colosseum_full_o 0
 spr_artemis_temple 0 0 artemis_temple bo_artemis_temple 0
 
 
-spr_artemis_statue 0 0 artemis_statue 0 0
+spr_artemis_statue 0 0 artemis_statue bo_artemis_statue 0
 
 
 spr_wall_painting_heroglyphs 0 0 wall_painting_heroglyphs bo_wall_painting_heroglyphs 1
--44.000000  7 2172 3 1224979098644774912 360287970189639680 2 4 0 30 2 1224979098644774912 16 1120 1 216172782113789388 5 0 1120 1 216172782113789384 3 0 
+-44.000000  7 2172 3 1224979098644774912 360287970189639680 2 4 0 30 2 1224979098644774912 16 1120 1 216172782113789523 5 0 1120 1 216172782113789519 3 0 
 
 
 spr_arminius_tomb 65536 0 runestone bo_runestone 1
--44.000000  2 540 3 360287970189642183 10 0 1121 3 216172782113789387 216172782113789385 216172782113789386 
+-44.000000  2 540 3 360287970189642594 10 0 1121 3 216172782113789522 216172782113789520 216172782113789521 
 
 
 spr_wall_painting_heroglyphs2 0 0 wall_painting_heroglyphs2 bo_wall_painting_heroglyphs 1
--44.000000  7 2172 3 1224979098644774912 360287970189639680 2 4 0 30 2 1224979098644774912 16 1120 1 216172782113789389 5 0 1120 1 216172782113789384 3 0 
+-44.000000  7 2172 3 1224979098644774912 360287970189639680 2 4 0 30 2 1224979098644774912 16 1120 1 216172782113789524 5 0 1120 1 216172782113789519 3 0 
 
 
 spr_roman_palace_bed 0 0 roman_palace_bed bo_bed_e 0
@@ -4771,39 +4786,39 @@ spr_odysseia_alexanders_tomb 0 0 odysseia_alexanders_tomb bo_roman_temple_new_b 
 
 
 spr_rescue_door 0 0 door_a bo_door_a 1
--44.000000  6 200 1 504403158265495679 546 3 504403158265495679 11 9 546 3 504403158265495679 7 0 1120 1 1585267068834414594 506 3 504403158265495679 7 1 1 3 936748722493063378 360287970189640499 10 
+-44.000000  6 200 1 504403158265495679 546 3 504403158265495679 11 9 546 3 504403158265495679 7 0 1120 1 1585267068834414594 506 3 504403158265495679 7 1 1 3 936748722493063379 360287970189640621 10 
 
 
 spr_z_entry_courtier 16384 0 entry_courtier 0 1
--40.000000  1 1 1 936748722493064062 
+-40.000000  1 1 1 936748722493064074 
 
 
 spr_z_entry_courtier_female 16384 0 entry_courtier 0 1
--40.000000  1 1 1 936748722493064062 
+-40.000000  1 1 1 936748722493064074 
 
 
 spr_z_entry_dancer_female 16384 0 entry_dancer 0 1
--40.000000  1 1 1 936748722493064062 
+-40.000000  1 1 1 936748722493064074 
 
 
 spr_z_entry_female_kissing 16384 0 entry_kissing_female 0 1
--40.000000  1 1 1 936748722493064062 
+-40.000000  1 1 1 936748722493064074 
 
 
 spr_z_entry_male_kissing 16384 0 entry_kissing_male 0 1
--40.000000  1 1 1 936748722493064062 
+-40.000000  1 1 1 936748722493064074 
 
 
 spr_z_entry_courtier_female_lie 16384 0 entry_courtier 0 1
--40.000000  1 1 1 936748722493064062 
+-40.000000  1 1 1 936748722493064074 
 
 
 spr_z_entry_town_walker_sitting 16384 0 entry_courtier 0 1
--40.000000  1 1 1 936748722493064062 
+-40.000000  1 1 1 936748722493064074 
 
 
 spr_z_entry_town_walker_sitting_drinking 16384 0 entry_courtier 0 1
--40.000000  1 1 1 936748722493064062 
+-40.000000  1 1 1 936748722493064074 
 
 
 spr_roman_toilet 0 0 roman_toilet bo_roman_toilet 0
@@ -4858,7 +4873,7 @@ spr_roof_floor_wood 0 0 roof_floor_wood bo_roof_floor_concrete 0
 
 
 spr_roman_toilet_use 0 0 roman_toilet bo_roman_toilet 1
--44.000000  17 1700 1 1224979098644774912 1712 1 1224979098644774912 4 0 2147485377 2 1224979098644774912 288230376151713465 1120 1 1585267068834414595 5 0 2136 3 1224979098644774913 0 10 4 0 2147483680 2 1224979098644774913 1 1120 1 1585267068834420155 1 3 936748722493064075 360287970189639680 25 1528 2 360287970189639680 50 5 0 1120 1 1585267068834414597 1 3 936748722493064075 360287970189639680 25 3 0 3 0 
+-44.000000  17 1700 1 1224979098644774912 1712 1 1224979098644774912 4 0 2147485377 2 1224979098644774912 288230376151713622 1120 1 1585267068834414595 5 0 2136 3 1224979098644774913 0 10 4 0 2147483680 2 1224979098644774913 1 1120 1 1585267068834420155 1 3 936748722493064087 360287970189639680 25 1528 2 360287970189639680 50 5 0 1120 1 1585267068834414597 1 3 936748722493064087 360287970189639680 25 3 0 3 0 
 
 
 spr_roman_baths_1 0 0 roman_baths_1 bo_baths 0
@@ -4888,7 +4903,7 @@ spr_roman_bath_pool_3 0 0 roman_bath_pool_3 bo_bath_pool 0
 
 
 spr_roman_undress 268435456 0 chest_gothic_2 bochest_gothic 1
--44.000000  23 1700 1 1224979098644774912 1712 1 1224979098644774912 2133 2 1224979098644774913 0 6 3 1224979098644774914 0 8 1804 3 1224979098644774915 1224979098644774912 1224979098644774914 32 2 1224979098644774915 -1 1774 2 1224979098644774912 1224979098644774915 2105 2 1224979098644774913 1 3 0 4 0 31 2 1224979098644774913 0 4 0 1 1 936748722493063866 2133 2 1224979098644774916 360287970189642108 5 0 2133 2 1224979098644774916 360287970189639680 3 0 6 3 1224979098644774914 0 8 1541 3 1224979098644774915 1224979098644774916 1224979098644774914 32 2 1224979098644774915 -1 1779 2 1224979098644774912 1224979098644774915 3 0 3 0 
+-44.000000  23 1700 1 1224979098644774912 1712 1 1224979098644774912 2133 2 1224979098644774913 0 6 3 1224979098644774914 0 8 1804 3 1224979098644774915 1224979098644774912 1224979098644774914 32 2 1224979098644774915 -1 1774 2 1224979098644774912 1224979098644774915 2105 2 1224979098644774913 1 3 0 4 0 31 2 1224979098644774913 0 4 0 1 1 936748722493063875 2133 2 1224979098644774916 360287970189642519 5 0 2133 2 1224979098644774916 360287970189639680 3 0 6 3 1224979098644774914 0 8 1541 3 1224979098644774915 1224979098644774916 1224979098644774914 32 2 1224979098644774915 -1 1779 2 1224979098644774912 1224979098644774915 3 0 3 0 
 
 
 spr_box_a_open 0 0 box_a_open bo_box_a 0
@@ -4979,7 +4994,7 @@ spr_alexandria_lighthouse_icon 0 0 town_alexandria_lighthouse bo_town_alexandria
 spr_basic_chariot 1933312 1 basic_chariot_unified_nohorse bo_basic_chariot_unified_nohorse 3
 -40.000000  11 2071 1 1224979098644774912 1814 2 1224979098644774912 500 2124 1 1000 731 2 10 0 730 2 10 15 729 2 10 5000 1871 2 1224979098644774912 10 4 0 550 3 1224979098644774912 4 0 510 3 1224979098644774912 3 -1 3 0 
 -42.000000  3 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
--43.000000  1 1 2 936748722493064139 1080863910568920670 
+-43.000000  1 1 2 936748722493064151 1080863910568920675 
 
 
 spr_basic_chariot_destroyed 851968 0 basic_chariot_unified_destroyed bo_basic_chariot_unified_destroyed 2
@@ -4990,7 +5005,7 @@ spr_basic_chariot_destroyed 851968 0 basic_chariot_unified_destroyed bo_basic_ch
 spr_basic_chariot_b 1933312 1 basic_chariot_unified_nohorse_b bo_basic_chariot_unified_nohorse 3
 -40.000000  11 2071 1 1224979098644774912 1814 2 1224979098644774912 500 2124 1 1000 731 2 10 0 730 2 10 15 729 2 10 5000 1871 2 1224979098644774912 10 4 0 550 3 1224979098644774912 4 0 510 3 1224979098644774912 3 -1 3 0 
 -42.000000  3 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
--43.000000  1 1 2 936748722493064139 1080863910568920672 
+-43.000000  1 1 2 936748722493064151 1080863910568920677 
 
 
 spr_basic_chariot_b_destroyed 851968 0 basic_chariot_unified_destroyed_b bo_basic_chariot_unified_destroyed 2
@@ -5001,7 +5016,7 @@ spr_basic_chariot_b_destroyed 851968 0 basic_chariot_unified_destroyed_b bo_basi
 spr_quadriga_chariot 1933312 1 quadriga_chariot_unified_nohorse bo_basic_chariot_unified_nohorse 3
 -40.000000  11 2071 1 1224979098644774912 1814 2 1224979098644774912 750 2124 1 1000 731 2 10 0 730 2 10 15 729 2 10 5000 1871 2 1224979098644774912 10 4 0 550 3 1224979098644774912 4 0 510 3 1224979098644774912 3 -1 3 0 
 -42.000000  3 600 1 1152921504606847139 1969 3 1008806316530991141 1 3 1969 3 1008806316530991142 1 10 
--43.000000  1 1 2 936748722493064139 1080863910568920674 
+-43.000000  1 1 2 936748722493064151 1080863910568920679 
 
 
 spr_quadriga_chariot_destroyed 851968 0 quadriga_chariot_unified_destroyed bo_basic_chariot_unified_destroyed 2
@@ -5034,5 +5049,281 @@ spr_ado_wood_bridge_long_ramp 0 0 ado_wood_bridge_long_ramp bo_ado_wood_bridge_l
 
 
 spr_mp_mound_a_path_digg 65536 0 mp_mound_a_path bo_mp_mound_a 0
+
+
+spr_mud_wall 0 0 mud_wall bo_egy_wall_tower5 0
+
+
+spr_mud_wall_destroyed 0 0 mud_wall_destroyed bo_mud_wall_destroyed 0
+
+
+spr_mud_wall_gate 0 0 mud_wall_gate bo_egy_wall_tower3 0
+
+
+spr_mud_wall_low 0 0 mud_wall_low bo_egy_wall_tower4 0
+
+
+spr_mud_wall_tower_1 0 0 mud_wall_tower_1 bo_egy_wall_tower2 0
+
+
+spr_mud_wall_tower_2 0 0 mud_wall_tower_2 bo_egy_wall_tower1 0
+
+
+spr_market_stand_cloth 0 0 market_stand_cloth bovillage_stand 0
+
+
+spr_market_stand_food 0 0 market_stand_food bovillage_stand 0
+
+
+spr_market_stand_spices 0 0 market_stand_spices bovillage_stand 0
+
+
+spr_weapon_stand 0 0 weapon_stand_roman bovillage_stand 0
+
+
+spr_weapon_stand_dacian 0 0 weapon_stand_dacian bovillage_stand 0
+
+
+spr_weapon_stand_celtic 0 0 weapon_stand_celtic bovillage_stand 0
+
+
+spr_weapon_stand_caledonian 0 0 weapon_stand_caledonian bovillage_stand 0
+
+
+spr_weapon_stand_sarmatian 0 0 weapon_stand_sarmatian bovillage_stand 0
+
+
+spr_weapon_stand_germanic 0 0 weapon_stand_germanic bovillage_stand 0
+
+
+spr_weapon_stand_caucasian 0 0 weapon_stand_caucasian bovillage_stand 0
+
+
+spr_weapon_stand_parthian 0 0 weapon_stand_parthian bovillage_stand 0
+
+
+spr_weapon_stand_roman 0 0 weapon_stand_roman bovillage_stand 0
+
+
+spr_weapon_stand_judean 0 0 weapon_stand_judean bovillage_stand 0
+
+
+spr_weapon_stand_bosporan 0 0 weapon_stand_bosporan bovillage_stand 0
+
+
+spr_weapon_stand_arabian 0 0 weapon_stand_arabian bovillage_stand 0
+
+
+spr_weapon_stand_berber 0 0 weapon_stand_berber bovillage_stand 0
+
+
+spr_weapon_stand_garamantian 0 0 weapon_stand_garamantian bovillage_stand 0
+
+
+spr_weapon_stand_nubian 0 0 weapon_stand_nubian bovillage_stand 0
+
+
+spr_weapon_stand_saka 0 0 weapon_stand_saka bovillage_stand 0
+
+
+spr_weapon_stand_syrian 0 0 weapon_stand_syrian bovillage_stand 0
+
+
+spr_weapon_stand_egyptian 0 0 weapon_stand_egyptian bovillage_stand 0
+
+
+spr_weapon_stand_greek 0 0 weapon_stand_greek bovillage_stand 0
+
+
+spr_weapon_stand_south_semitic 0 0 weapon_stand_south_semitic bovillage_stand 0
+
+
+spr_weapon_stand_cushitic 0 0 weapon_stand_cushitic bovillage_stand 0
+
+
+spr_market_stand_cloth_b 0 0 market_stand_cloth_b bo_stand_thatched 0
+
+
+spr_market_stand_cloth_c 0 0 market_stand_cloth_c bowooden_stand 0
+
+
+spr_market_stand_food_b 0 0 market_stand_food_b bo_stand_thatched 0
+
+
+spr_market_stand_food_c 0 0 market_stand_food_c bovillage_stand 0
+
+
+spr_market_stand_spices_b 0 0 market_stand_spices_b bowooden_stand 0
+
+
+spr_market_stand_spices_c 0 0 market_stand_spices_c bovillage_stand 0
+
+
+spr_table_tavern_meal_a 0 0 table_tavern_meal_a botable_tavern 0
+
+
+spr_table_tavern_meal_b 0 0 table_tavern_meal_b botable_tavern 0
+
+
+spr_tavern_table_a_meal_a 0 0 tavern_table_a_meal_a bo_tavern_table_a 0
+
+
+spr_tavern_table_a_meal_b 0 0 tavern_table_a_meal_b bo_tavern_table_a 0
+
+
+spr_tavern_table_b_meal_a 0 0 tavern_table_b_meal_a bo_tavern_table_b 0
+
+
+spr_tavern_table_b_meal_b 0 0 tavern_table_b_meal_b bo_tavern_table_b 0
+
+
+spr_roman_palace_table_large_meal_a 0 0 roman_palace_table_large_meal_a bo_table_round_a 0
+
+
+spr_roman_palace_table_large_meal_b 0 0 roman_palace_table_large_meal_b bo_table_round_a 0
+
+
+spr_roman_palace_table_large_meal_c 0 0 roman_palace_table_large_meal_c bo_table_round_a 0
+
+
+spr_roman_palace_table_small_meal_a 0 0 roman_palace_table_small_meal_a bo_end_table_a 0
+
+
+spr_egy_throneroom 0 0 egy_throneroom bo_egy_throneroom 0
+
+
+spr_arabian_castle_house_c 0 0 arabian_castle_house_c bo_arabian_castle_house_a 0
+
+
+spr_arabian_castle_house_d 0 0 arabian_castle_house_d bo_arabian_castle_house_b 0
+
+
+spr_arabian_house_a2_2 0 0 arabian_house_a2_2 bo_arabian_house_a2 0
+
+
+spr_arabian_house_a_2 0 0 arabian_house_a_2 bo_arabian_house_a 0
+
+
+spr_arabian_house_b_2 0 0 arabian_house_b_2 bo_arabian_house_b 0
+
+
+spr_arabian_house_c_2 0 0 arabian_house_c_2 bo_arabian_house_c 0
+
+
+spr_arabian_house_d_2 0 0 arabian_house_d_2 bo_arabian_house_d 0
+
+
+spr_arabian_house_e_2 0 0 arabian_house_e_2 bo_arabian_house_e 0
+
+
+spr_arabian_house_f_2 0 0 arabian_house_f_2 bo_arabian_house_f 0
+
+
+spr_arabian_house_g_2 0 0 arabian_house_g_2 bo_arabian_house_g 0
+
+
+spr_arabian_house_h_2 0 0 arabian_house_h_2 bo_arabian_house_h 0
+
+
+spr_arabian_house_i_2 0 0 arabian_house_i_2 bo_arabian_house_i 0
+
+
+spr_arabian_passage_house_b 0 0 arabian_passage_house_b bo_arabian_passage_house_a 0
+
+
+spr_arabian_square_keep_b 0 0 arabian_square_keep_b bo_arabian_square_keep_a 0
+
+
+spr_arabian_wall_d 0 0 arabian_wall_d bo_arabian_wall_a 0
+
+
+spr_Sabean_Sidehall_1_a 0 0 Sabean_Sidehall_1_a bo_Sabean_Sidehall_1_a 0
+
+
+spr_Sabean_Sidehall_1_b 0 0 Sabean_Sidehall_1_b bo_Sabean_Sidehall_1_a 0
+
+
+spr_Sabean_Temple_Main 0 0 Sabean_Temple_Main bo_Sabean_Temple_Main 0
+
+
+spr_egy_wall_tower1_b 0 0 egy_wall_tower1_b bo_egy_wall_tower1 0
+
+
+spr_egy_wall_tower2_b 0 0 egy_wall_tower2_b bo_egy_wall_tower2 0
+
+
+spr_egy_wall_tower3_b 0 0 egy_wall_tower3_b bo_egy_wall_tower3 0
+
+
+spr_egy_wall_tower4_b 0 0 egy_wall_tower4_b bo_egy_wall_tower4 0
+
+
+spr_egy_wall_tower5_b 0 0 egy_wall_tower5_b bo_egy_wall_tower5 0
+
+
+spr_arabian_castle_stairs_2 11 0 arabian_castle_stairs_2 bo_arabian_castle_stairs 0
+
+
+spr_arabian_castle_stairs_2_b 11 0 arabian_castle_stairs_2_b bo_arabian_castle_stairs_b 0
+
+
+spr_arabian_castle_stairs_2_c 11 0 arabian_castle_stairs_2_c bo_arabian_castle_stairs_c 0
+
+
+spr_Sabean_Temple_Main_closed 0 0 Sabean_Temple_Main_closed bo_Sabean_Temple_Main_closed 0
+
+
+spr_bowl_clay_dates 0 0 bowl_clay_dates 0 0
+
+
+spr_bowl_gold_olives 0 0 bowl_gold_olives 0 0
+
+
+spr_plate_gold_fruit 0 0 plate_gold_fruit 0 0
+
+
+spr_plate_gold_chicken 0 0 plate_gold_chicken 0 0
+
+
+spr_plate_gold_fish 0 0 plate_gold_fish 0 0
+
+
+spr_plate_gold_bread_cheese 0 0 plate_gold_bread_cheese 0 0
+
+
+spr_plate_gold_wine 0 0 plate_gold_wine 0 0
+
+
+spr_plate_wood_bread 0 0 plate_wood_bread 0 0
+
+
+spr_plate_wood_cheese_grapes 0 0 plate_wood_cheese_grapes 0 0
+
+
+spr_bowl_gold_dates 0 0 bowl_gold_dates 0 0
+
+
+spr_bowl_clay_grapes 0 0 bowl_clay_grapes 0 0
+
+
+spr_nabatean_palace 0 0 nabatean_palace bo_nabatean_palace 0
+
+
+spr_nabatean_gateway 0 0 nabatean_gateway bo_nabatean_gateway 0
+
+
+spr_nabatean_shrine 0 0 nabatean_shrine bo_nabatean_shrine 0
+
+
+spr_nabatean_column_a 0 0 nabatean_column_a bo_column_standart 0
+
+
+spr_nabatean_column_b 0 0 nabatean_column_b bo_column_standart 0
+
+
+spr_nabatean_tomb_facade_a 0 0 nabatean_tomb_facade_a bo_nabatean_tomb_facade_a 0
+
+
+spr_nabatean_tomb_facade_b 0 0 nabatean_tomb_facade_b bo_nabatean_tomb_facade_b 0
 
 

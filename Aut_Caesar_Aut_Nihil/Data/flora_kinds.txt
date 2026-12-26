@@ -1,4 +1,4 @@
-97
+100
 grass 6442469688324 5
  grass_a  0
  grass_b  0
@@ -474,3 +474,20 @@ med_bushes_3 21474840592 3
  crusader_big_bush_b_1  0
  crusader_big_bush_b_2  0
  crusader_big_bush_b_3  0
+rock_floor 42952113212 10
+ sa_grass_rock_1  bo_sa_grass_rock_1
+ sa_grass_rock_2  bo_sa_grass_rock_2
+ sa_grass_rock_3  bo_sa_grass_rock_3
+ sa_grass_rock_6  bo_sa_grass_rock_6
+ sa_grass_rock_9  bo_sa_grass_rock_9
+ sa_grass_rock_10  bo_sa_grass_rock_10
+ rock2  bo_rock2
+ rock3  bo_rock3
+ rock4  bo_rock4
+ rock5  bo_rock5
+broadleaf_single 4194304 1
+ s_tree_j  bo_s_tree_j
+ 0 0
+broadleaf_dry 4194304 1
+ olive_tree  bo_olive_tree
+ 0 0

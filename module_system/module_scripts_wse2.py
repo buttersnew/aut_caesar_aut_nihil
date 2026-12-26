@@ -115,4 +115,4 @@ scripts_wse2 = [
 # # Called each time after initial window started with bMainMenuScene=true (requires WSE2)
 # ("wse_initial_window_start", [
 # ]),
-]#end of file
+] #end of file

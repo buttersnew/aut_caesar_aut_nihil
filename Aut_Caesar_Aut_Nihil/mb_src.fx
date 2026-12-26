@@ -21,7 +21,7 @@
 // These changes make the code easier to understand, debug, and maintain in the future.
 // *   **Elimination of "Magic Numbers":** Dozens of unnamed numerical constants throughout both shader files were replaced with named `static const` variables. This makes the code self-documenting. For example:
 //     *   Water effects are now controlled by `COASTAL_CONTRAST`, `FRESNEL_BASE`, etc.
-//     *   Wind and animation are controlled by `TREE_SWAY_AMPLITUDE`, `SAIL_WAVE_SPEED`, etc.
+//     *   Wind and animation are controlled by the `WIND_*` constants, `SAIL_WAVE_SPEED`, etc.
 //     *   Post-effects are controlled by `VIGNETTE_BLUR_STRENGTH`, `SATURATION_MULTIPLIER`, etc.
 // *   **Code Reorganization and Commenting:** Complex pixel shaders, particularly `ps_map_water_new` and `FinalScenePassPS`, were restructured with clear, commented sections (e.g., "1. PARALLAX," "2. LIGHTING," "3. COLOR CORRECTION") to make the rendering pipeline easier to follow.
 // *   **Removed Redundant Code:** Unused or debug-only code, such as the `ps_main_standart_sails` shader, was removed to clean up the file.
@@ -388,16 +388,6 @@ float GetWindAmount(float e)
 	wind = 1.5 + max(0.0, wind - 1.5) * 0.75;
 
 	return wind;
-}
-
-float GetWindAmountNew(float e, float position_z)
-{
-	float wind = vWindStrength * e;
-	wind = 1.5 + max(0.0, wind - 1.5) * 0.75;
-
-	float z_factor = clamp(position_z * 0.03 - 0.01, 0.0, 0.5);
-
-	return wind * z_factor; //!
 }
 
 float GetWindDirection(float e)
@@ -1397,9 +1387,22 @@ static const float FRESNEL_BASE = 0.0204h;
 static const float FRESNEL_SCALE = 0.9796h;
 static const float3 MUD_REFLECTION_TINT = float3(0.105h, 0.175h, 0.160h);
 static const float3 MUD_FRESNEL_ADDITIVE = float3(0.022h, 0.02h, 0.005h);
-static const float DEPTH_ALPHA_SCALE = 2048.0h;
-static const float DEEP_WATER_ALPHA_SCALE = 32.0h;
 static const float REFRACTION_NORMAL_SCALE = 0.1h;
+
+// Depth-based water opacity (only with "Depth Effects" on). The depth texture and In.Depth hold
+// view depth divided by the far plane (module.ini far_plane_distance), so the vanilla scales
+// (2048, 32 and 0.0005, tuned for the default far plane of 1250) are given here per metre and
+// converted with far_clip_Inv. Otherwise a larger far plane makes water nearly transparent.
+static const float WATER_EDGE_FADE_PER_METRE = 1.6384f;	// 2048 / 1250: opaque from ~0.6 m water depth
+static const float DEEP_WATER_ALPHA_PER_METRE = 0.0256f;	// 32 / 1250
+static const float WATER_OCCLUSION_TOLERANCE_M = 0.625f;	// 0.0005 * 1250
+
+half get_water_depth_alpha(half alpha, float scene_depth, float water_depth)
+{
+	float thickness = (scene_depth - water_depth) / far_clip_Inv; // metres behind the water surface
+	half alpha_factor = (thickness < -WATER_OCCLUSION_TOLERANCE_M) ? 1.0h : saturate(thickness * WATER_EDGE_FADE_PER_METRE);
+	return alpha * alpha_factor + saturate(thickness * DEEP_WATER_ALPHA_PER_METRE);
+}
 
 struct VS_OUTPUT_WATER
 {
@@ -1545,9 +1548,7 @@ PS_OUTPUT ps_main_water( VS_OUTPUT_WATER In, uniform const bool use_high, unifor
 
 	if(apply_depth && use_depth_effects) {
 		float depth = tex2Dproj(DepthTextureSampler, In.projCoord).r;
-		half alpha_factor = (depth + 0.0005f < In.Depth.x) ? 1.0h : saturate((depth - In.Depth.x) * DEPTH_ALPHA_SCALE);
-		Output.RGBColor.w *= alpha_factor;
-		Output.RGBColor.w += saturate((depth - In.Depth.x) * DEEP_WATER_ALPHA_SCALE);
+		Output.RGBColor.w = get_water_depth_alpha(Output.RGBColor.w, depth, In.Depth.x);
 
 		static const bool use_refraction = false;
 		if(use_refraction && use_high) {
@@ -1810,9 +1811,7 @@ PS_OUTPUT ps_parallax_water( VS_OUTPUT_PARALLAX_WATER In, uniform const bool use
 
 	if(apply_depth && use_depth_effects) {
 		float depth = tex2Dproj(DepthTextureSampler, In.projCoord).r;
-		half alpha_factor = (depth + 0.0005f < In.Depth.x) ? 1.0h : saturate((depth - In.Depth.x) * DEPTH_ALPHA_SCALE);
-		Output.RGBColor.w *= alpha_factor;
-		Output.RGBColor.w += saturate((depth - In.Depth.x) * DEEP_WATER_ALPHA_SCALE);
+		Output.RGBColor.w = get_water_depth_alpha(Output.RGBColor.w, depth, In.Depth.x);
 
 		static const bool use_refraction = false;
 		if(use_refraction && use_high) {
@@ -2012,9 +2011,7 @@ PS_OUTPUT ps_parallax_water2( VS_OUTPUT_PARALLAX_WATER In, uniform const bool us
 
 	if(apply_depth && use_depth_effects) {
 		float depth = tex2Dproj(DepthTextureSampler, In.projCoord).r;
-		half alpha_factor = (depth + 0.0005f < In.Depth.x) ? 1.0h : saturate((depth - In.Depth.x) * DEPTH_ALPHA_SCALE);
-		Output.RGBColor.w *= alpha_factor;
-		Output.RGBColor.w += saturate((depth - In.Depth.x) * DEEP_WATER_ALPHA_SCALE);
+		Output.RGBColor.w = get_water_depth_alpha(Output.RGBColor.w, depth, In.Depth.x);
 
 		static const bool use_refraction = false;
 		if(use_refraction && use_high) {
@@ -2961,32 +2958,140 @@ PS_OUTPUT ps_main_bump_simple_multitex( VS_OUTPUT_BUMP In, uniform const int Pcf
 	return Output;
 }
 
-// --- Named Constants for Tree Bark Animation ---
-static const float2 TREE_SWAY_AMPLITUDE = float2(0.9h, 1.0h);
-static const float2 TREE_SWAY_PERIOD = float2(0.025h, 100.0h);
-static const float TREE_SWAY_RATE = 1.5h;
+// --- Wind on trees, bushes and grass ---
+// vWindStrength is 0 (calm) to 1 (storm) in missions; the module sets it from $wind_power.
+//
+// Bark and leaves of a tree share ApplyTreeWind. It must depend only on the position: anything that
+// differs between touching parts (texture coordinates, normals, vertex colours) tears the model apart.
+// Keep it nearly linear in the height, without clamps: long trunk triangles are straight and cannot
+// follow a kink, so the leaves next to them would drift away.
+//
+// The engine merges all plants of a scene into big meshes in world coordinates (matWorld has no
+// position). There, the z of a vertex is the height of the TERRAIN plus the height in the plant, and
+// the foot of the plant is unknown. tools/flora_wind_height.py therefore stores the height above the
+// foot in the vertex alpha. Only plants placed as scene props have their own matWorld.
+static const float WIND_LEAN = 0.018f;			// steady lean in a storm, metres per metre of height
+static const float WIND_SWING = 0.013f;			// swing along the wind in a storm, metres per metre of height
+static const float WIND_SWING_ACROSS = 0.005f;	// swing across the wind
+static const float WIND_BRANCH_BOB = 0.010f;	// up and down of branches, metres per metre from the trunk
+static const float WIND_LEAF_FLUTTER = 0.007f;	// flutter of leaves, metres per metre from the trunk
+static const float WIND_GRASS_LEAN = 0.08f;		// metres per metre of height
+static const float WIND_GRASS_RIPPLE = 0.08f;
+
+// Strength of all movement: a little is left when it is calm.
+float GetWindStrength()
+{
+	return 0.08f + 0.92f * saturate(vWindStrength);
+}
+
+// Direction the wind blows to (same convention as the sails).
+float2 GetWindVector()
+{
+	float s, c;
+	sincos(vWindDirection * 0.0174532925f, s, c);
+	return float2(-s, c);
+}
+
+// Gusts: waves about 90 and 40 m long that travel with the wind. 0 = lull, 1 = peak.
+float GetWindGust(float2 place, float2 wind_dir)
+{
+	float along = dot(place, wind_dir);
+	float across = dot(place, float2(-wind_dir.y, wind_dir.x));
+	float gust = sin(0.07f * along + 0.021f * across - 0.55f * time_var);
+	gust += 0.6f * sin(0.16f * along - 0.047f * across - 0.97f * time_var);
+	return saturate(0.5f + 0.31f * gust);
+}
+
+// Turns a movement in world space into the space of the model, for any rotation and scale.
+float3 WorldOffsetToLocal(float3 offset)
+{
+	float3x3 frame = (float3x3)matWorld;
+	float3 scale_squared = frame[0] * frame[0] + frame[1] * frame[1] + frame[2] * frame[2];
+	return mul(offset, frame) / max(scale_squared, 0.0001f);
+}
+
+// 1 for plants merged into a big mesh, 0 for a plant with its own matWorld
+float IsMergedPlant()
+{
+	return (abs(matWorld._m03) + abs(matWorld._m13) + abs(matWorld._m23)) < 0.001f ? 1.0f : 0.0f;
+}
+
+// Height above the foot in metres, from the vertex alpha: 1 = ground, 191/255 = 50 m.
+float GetPlantHeight(float vertex_alpha)
+{
+	float steps = (1.0f - vertex_alpha) * (255.0f / 64.0f);
+	return 50.0f * steps * steps;
+}
+
+// The alpha is only data for the wind: draw the plant opaque.
+half4 WithoutPlantHeight(half4 vertex_color)
+{
+	return half4(vertex_color.rgb, vertex_color.a > 0.74h ? 1.0h : vertex_color.a);
+}
+
+float3 ApplyTreeWind(float3 position, float vertex_alpha, uniform const bool is_leaf)
+{
+	float merged = IsMergedPlant();
+	float3 place = mul((float3x3)matWorld, position); // merged: world position, else relative to the foot
+	float height = lerp(place.z, GetPlantHeight(vertex_alpha), merged);
+	float reach = lerp(min(length(place.xy), 7.0f), min(0.25f * height, 3.0f), merged); // distance from the trunk
+
+	// The same for the whole tree. In a merged mesh the tree is unknown: use values that change so
+	// slowly with the place that a tree hardly notices. The pace must not differ there: the phases
+	// would drift apart over time and tear the tree.
+	float2 origin = lerp(float2(matWorld._m03, matWorld._m13), place.xy, merged);
+	float tree_phase = dot(origin, lerp(float2(0.73f, 1.31f), float2(0.031f, 0.047f), merged));
+	float tree_time = time_var * (1.0f + (0.12f - 0.12f * merged) * sin(tree_phase)); // every tree swings at its own pace
+	float2 wind_dir = GetWindVector();
+	float gust = GetWindGust(origin, wind_dir);
+	float wind = saturate(vWindStrength);
+	float swing = GetWindStrength() * (0.35f + 0.65f * gust);
+
+	float along = WIND_LEAN * wind * wind * (0.35f + 0.65f * gust);
+	along += WIND_SWING * swing * (0.7f * sin(1.5f * tree_time + tree_phase) + 0.3f * sin(2.7f * tree_time + 1.7f * tree_phase));
+	float across = WIND_SWING_ACROSS * swing * sin(1.15f * tree_time + 2.1f * tree_phase);
+
+	float bend = height * (0.75f + 0.0125f * height);
+
+	float3 offset;
+	offset.xy = (along * wind_dir + across * float2(-wind_dir.y, wind_dir.x)) * bend;
+	offset.z = WIND_BRANCH_BOB * swing * reach * sin(2.3f * tree_time + tree_phase + dot(place, float3(0.17f, 0.13f, 0.05f)));
+
+	if (is_leaf)
+	{
+		float3 flutter = sin(time_var * float3(5.3f, 6.1f, 4.7f) + dot(place, float3(2.1f, 1.7f, 2.9f)) + float3(0.0f, 2.1f, 4.2f));
+		offset += (WIND_LEAF_FLUTTER * swing * min(reach, 3.0f)) * flutter;
+	}
+
+	return position + WorldOffsetToLocal(offset);
+}
+
+// Grass and crops: the foot stays, the tip follows the gusts at its own place.
+// is_prop: crops can be scene props without a stored height; those use their own z. Grass must never
+// use z: with the height of the terrain in it, the wind presses the grass on a mountain into the ground.
+float3 ApplyGrassWind(float3 position, float vertex_alpha, uniform const bool is_prop)
+{
+	float3 place = mul((float3x3)matWorld, position);
+	float2 world_place = place.xy + float2(matWorld._m03, matWorld._m13);
+	float2 wind_dir = GetWindVector();
+	float gust = GetWindGust(world_place, wind_dir);
+	float wind = saturate(vWindStrength);
+
+	float ripple = sin(2.6f * time_var - dot(world_place, wind_dir) * 1.1f + 0.6f * sin(0.9f * time_var + dot(world_place, float2(0.8f, -0.6f))));
+	float lean = WIND_GRASS_LEAN * wind * gust + WIND_GRASS_RIPPLE * GetWindStrength() * (0.35f + 0.65f * gust) * ripple;
+
+	float height = min(GetPlantHeight(vertex_alpha), 4.0f);
+	if (is_prop)
+		height = max(height, (1.0f - IsMergedPlant()) * clamp(place.z, 0.0f, 4.0f));
+	return position + WorldOffsetToLocal(float3(wind_dir * lean, -0.3f * abs(lean)) * height);
+}
 
 VS_OUTPUT_BUMP vs_main_bump_bark (uniform const int PcfMode, float4 vPosition : POSITION, half3 vNormal : NORMAL, half2 tc : TEXCOORD0,  half3 vTangent : TANGENT, half3 vBinormal : BINORMAL, half4 vVertexColor : COLOR0, half4 vPointLightDir : COLOR1)
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_BUMP, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-
-	if(tc.y < 0.90h)
-	{
-		float timer_variable = TREE_SWAY_RATE * time_var;
-		half2 WorldPosition = (half2)WorldPosit.zy;
-		half2 OriginalPosition = (half2)vPosition.xy;
-
-		half sway_falloff = saturate(pow((1.0h - tc.y) + 0.2h, 2.0h));
-		half treeamp = sway_falloff * TREE_SWAY_AMPLITUDE.x * WindFactor;
-
-		vPosition.x += treeamp * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-		vPosition.x += treeamp * sin((TREE_SWAY_PERIOD.x * 0.5h) * WorldPosition.x + (0.2h * timer_variable));
-		vPosition.y += treeamp * sin((TREE_SWAY_PERIOD.x * 0.76h) * WorldPosition.x + (1.1h * timer_variable));
-		vPosition.z -= 0.3h * sqrt(pow((OriginalPosition.x - vPosition.x), 2.0h));
-	}
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, vVertexColor.a, false);
+	vVertexColor = WithoutPlantHeight(vVertexColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	Out.Tex0 = tc;
@@ -4425,6 +4530,38 @@ VS_OUTPUT_STANDART vs_main_standart_sails (uniform const int PcfMode, uniform co
 	return Out;
 }
 
+// --- Metal shine ---
+// Used by the high quality shaders with a normal map and a specular map (armour, helmets, weapons).
+// Only strong specular counts as metal (specular colour * 0.1 * specular map); cloth, leather, wood
+// and stone stay below METAL_START and look as before.
+static const float METAL_START = 0.30f;
+static const float METAL_FULL = 0.70f;
+// The engine sets spec_coef to about 0.1 (measured in game, December 2026), so highlights had a tenth of
+// the strength the materials were made for. Metal uses its own values instead.
+static const float METAL_HIGHLIGHT = 0.50f;	// wide highlight of the sun
+static const float METAL_SPARKLE = 1.6f;	// small, bright highlight on top of the wide one
+static const float METAL_REFLECTION = 1.1f;	// reflection of sky and ground, also visible in the shade
+static const float METAL_DARKEN = 0.35f;	// less diffuse light, so that the shine stands out
+
+// spec: specular colour * 0.1 * specular map, without spec_coef
+half get_metal(half3 spec)
+{
+	return smoothstep(METAL_START, METAL_FULL, dot(spec, 0.333h));
+}
+
+// Bright where the surface mirrors the sky, dark where it mirrors the ground; stronger at the edges.
+// n: normal, v: direction to the camera, up: direction to the sky, all in the same space.
+half3 get_metal_reflection(half3 n, half3 v, half3 up, half3 tex_col, half sun_amount)
+{
+	half nv = dot(n, v);
+	half r_up = 2.0h * nv * dot(n, up) - dot(v, up);
+	// Most skyboxes have no sky light colour, so the brightness of the sky is taken from ambient and sun.
+	half3 sky = vSkyLightColor.rgb + 2.0h * vAmbientColor.rgb + (0.12h + 0.13h * sun_amount) * vSunColor.rgb;
+	half3 env = lerp(vGroundAmbientColor.rgb, sky, smoothstep(-0.25h, 0.65h, r_up));
+	half edge = 1.0h - saturate(nv);
+	return env * (tex_col + edge * edge * 0.35h) * METAL_REFLECTION;
+}
+
 PS_OUTPUT ps_main_standart ( VS_OUTPUT_STANDART In, uniform const int PcfMode,
 									uniform const bool use_bumpmap, uniform const bool use_specularfactor,
 									uniform const bool use_specularmap, uniform const bool ps2x,
@@ -4510,6 +4647,7 @@ PS_OUTPUT ps_main_standart ( VS_OUTPUT_STANDART In, uniform const int PcfMode,
 
 	// 6. SPECULAR HIGHLIGHTS
 	if(use_specularfactor) {
+		const bool use_metal = ps2x && use_bumpmap && use_specularmap;
 		half4 fSpecular = 0;
 		half4 specColor = 0.1h * spec_coef * vSpecularColor;
 
@@ -4527,7 +4665,19 @@ PS_OUTPUT ps_main_standart ( VS_OUTPUT_STANDART In, uniform const int PcfMode,
 		// Sun specular
 		half3 vHalf = normalize( In.ViewDir + (use_bumpmap ? In.SunLightDir : -vSunDir) );
         // Note: pow() is computationally expensive.
-		fSpecular = sun_specColor * pow(saturate(dot(vHalf, normal)), fMaterialPower);
+		half lobe = pow(saturate(dot(vHalf, normal)), fMaterialPower);
+		fSpecular = sun_specColor * lobe;
+		if(use_metal)
+		{
+			half3 metal_spec = 0.1h * vSpecularColor.rgb * dot(tex2D(SpecularTextureSampler, In.Tex0).rgb, 0.33h);
+			half metal = get_metal(metal_spec);
+			metal_spec /= 0.5h + dot(metal_spec, 0.333h);	// keeps very strong materials from turning white
+			half sparkle = lobe * lobe;
+			sparkle *= sparkle;
+			fSpecular.rgb += metal_spec * vSunColor.rgb * (sun_amount * metal * (lobe * METAL_HIGHLIGHT + sparkle * METAL_SPARKLE));
+			Output.RGBColor.rgb *= 1.0h - METAL_DARKEN * metal;
+			Output.RGBColor.rgb += get_metal_reflection(normalize(normal), In.ViewDir, In.SkyLightDir, tex_col.rgb, sun_amount) * In.VertexColor.rgb * metal;
+		}
 
 		if(PcfMode != PCF_DEFAULT)	// This logic seems intended to save instructions on the default shadow path.
 		{
@@ -4661,6 +4811,7 @@ PS_OUTPUT ps_main_standart_fresnel ( VS_OUTPUT_STANDART In, uniform const int Pc
 	Output.RGBColor.rgb *= In.VertexColor.rgb;
 
 	if(use_specularfactor) {
+		const bool use_metal = ps2x && use_bumpmap && use_specularmap;
 		half4 fSpecular = 0;
 		half4 specColor = 0.1h * spec_coef * vSpecularColor;
 		if(use_specularmap) {
@@ -4674,7 +4825,19 @@ PS_OUTPUT ps_main_standart_fresnel ( VS_OUTPUT_STANDART In, uniform const int Pc
 
 		half4 sun_specColor = specColor * vSunColor * sun_amount;
 		half3 vHalf = normalize( In.ViewDir + (use_bumpmap ? In.SunLightDir : -vSunDir) );
-		fSpecular = sun_specColor * pow(saturate(dot(vHalf, normal)), fMaterialPower);
+		half lobe = pow(saturate(dot(vHalf, normal)), fMaterialPower);
+		fSpecular = sun_specColor * lobe;
+		if(use_metal)
+		{
+			half3 metal_spec = 0.1h * vSpecularColor.rgb * dot(tex2D(SpecularTextureSampler, In.Tex0).rgb, 0.33h);
+			half metal = get_metal(metal_spec);
+			metal_spec /= 0.5h + dot(metal_spec, 0.333h);	// keeps very strong materials from turning white
+			half sparkle = lobe * lobe;
+			sparkle *= sparkle;
+			fSpecular.rgb += metal_spec * vSunColor.rgb * (sun_amount * metal * (lobe * METAL_HIGHLIGHT + sparkle * METAL_SPARKLE));
+			Output.RGBColor.rgb *= 1.0h - METAL_DARKEN * metal;
+			Output.RGBColor.rgb += get_metal_reflection(normalize(normal), In.ViewDir, In.SkyLightDir, tex_col.rgb, sun_amount) * In.VertexColor.rgb * metal;
+		}
 
 		if(PcfMode != PCF_DEFAULT)
 		{
@@ -5709,13 +5872,7 @@ static const float FLORA_SUN_INTENSITY = 0.34h;
 static const float ALPHA_CLIP_THRESHOLD = 0.05h;
 static const float GRASS_ALPHA_CLIP_THRESHOLD = 0.1h;
 
-static const float GRASS_SWAY_AMPLITUDE_SCALE = 0.35h;
-static const float GRASS_SWAY_PERIOD_SCALE_A = 30.5h;
-static const float GRASS_SWAY_PERIOD_SCALE_B = 30.76h;
-static const float GRASS_SWAY_SPEED_A = 0.2h;
-static const float GRASS_SWAY_SPEED_B = 1.1h;
-static const float GRASS_BEND_FACTOR = 0.1h;
-static const float LEAF_SHIMMER_AMOUNT = 0.015h;
+static const float LEAF_SHIMMER_AMOUNT = 0.006h;
 static const float LEAF_SHIMMER_FALLOFF = 0.1h;
 
 struct VS_OUTPUT_FLORA
@@ -5878,34 +6035,17 @@ VS_OUTPUT_FLORA vs_grass(uniform const int PcfMode, float4 vPosition : POSITION,
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-
-	// Only animate the upper parts of the grass blades.
-	bool is_top_vertex = (tc.y < 0.15h) || ((tc.y > 0.165h) && (tc.y < 0.320h)) || ((tc.x > 0.500h) && (tc.y > 0.330h) && (tc.y < 0.640h));
-	if (is_top_vertex)
-	{
-		half2 WorldPosition = (half2)WorldPosit.zy;
-		half2 OriginalPosition = (half2)vPosition.xy;
-		half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * GRASS_SWAY_AMPLITUDE_SCALE);
-
-		vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-		vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_A) * WorldPosition.x + (GRASS_SWAY_SPEED_A * timer_variable));
-		vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_B) * WorldPosition.x + (GRASS_SWAY_SPEED_B * timer_variable));
-		vPosition.z -= GRASS_BEND_FACTOR * sqrt(pow((OriginalPosition.x - vPosition.x), 2.0h));
-	}
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz, vColor.a, false);
+	vColor = WithoutPlantHeight(vColor);
 
 	float4 vWorldPos = mul(matWorld,vPosition);
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float3 P = mul(matWorldView, vPosition).xyz;
 
-    // Leaf shimmering effect.
-    half2 coords = tc;
-	half moveamount = sin(time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor();
-    coords.x += LEAF_SHIMMER_AMOUNT * moveamount;
-	coords.x = lerp(coords.x, tc.x, saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
-
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 	Out.Color = vColor * vAmbientColor;
 
@@ -5974,6 +6114,9 @@ VS_OUTPUT_FLORA_NO_SHADOW vs_grass_no_shadow(float4 vPosition : POSITION, half4 
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_NO_SHADOW, Out);
 
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz, vColor.a, false);
+	vColor = WithoutPlantHeight(vColor);
+
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 	float3 P = mul(matWorldView, vPosition).xyz;
@@ -6035,14 +6178,6 @@ DEFINE_LIGHTING_TECHNIQUE(flora, 0, 0, 0, 0, 0)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // --- Named Constants for Seasonal Flora Effects ---
-static const float LEAF_SWAY_AMPLITUDE_SCALE = 0.5h;
-static const float LEAF_SWAY_SPEED_A = 0.2h;
-static const float LEAF_SWAY_SPEED_B = 1.1h;
-static const float LEAF_FLUTTER_FREQ = 5.0h;
-static const float LEAF_FLUTTER_SPEED_A = 1.75h;
-static const float LEAF_FLUTTER_SPEED_B = 0.25h;
-static const float LEAF_FLUTTER_STRENGTH_A = 0.033h;
-static const float LEAF_FLUTTER_STRENGTH_B = 0.10h;
 
 struct VS_OUTPUT_FLORA_SEASON
 {
@@ -6067,31 +6202,16 @@ VS_OUTPUT_FLORA_SEASON vs_flora_season(uniform const int PcfMode, float4 vPositi
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-
-	// Apply procedural vertex animation for tree sway.
-	half2 WorldPosition = (half2)WorldPosit.zy;
-	half2 OriginalPosition = (half2)vPosition.xy;
-	half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * LEAF_SWAY_AMPLITUDE_SCALE);
-	vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-	vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * 0.5h) * WorldPosition.x + (LEAF_SWAY_SPEED_A * timer_variable));
-	vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * 0.76h) * WorldPosition.x + (LEAF_SWAY_SPEED_B * timer_variable));
-	vPosition.z -= 0.3h * abs(OriginalPosition.x - vPosition.x); // Simplified from sqrt(pow(x,2))
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, vColor.a, true);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 
-	// Leaf shimmering/fluttering effect applied to texture coordinates.
-    half2 coords = tc;
-	half falloff = 1.0h - tc.y;
-	coords.x += (WindFactor * 1.5h * (LEAF_FLUTTER_STRENGTH_A * falloff)) * sin(LEAF_FLUTTER_FREQ * falloff + LEAF_FLUTTER_SPEED_A * timer_variable);
-	coords.x += (WindFactor * 1.5h * (LEAF_FLUTTER_STRENGTH_B * falloff)) * sin(LEAF_FLUTTER_FREQ * falloff + LEAF_FLUTTER_SPEED_B * timer_variable);
-	half moveamount = sin(time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor();
-    coords.x += LEAF_SHIMMER_AMOUNT * moveamount;
-	coords.x = lerp(coords.x, tc.x, saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
-
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 	Out.Color = vColor * (vAmbientColor + vSunColor * FLORA_SUN_TRANSLUCENCY);
 	Out.Color.a *= vMaterialColor.a;
@@ -6158,25 +6278,16 @@ VS_OUTPUT_FLORA_SEASON_NO_SHADOW vs_flora_season_no_shadow(float4 vPosition : PO
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON_NO_SHADOW, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-
-	half2 WorldPosition = (half2)WorldPosit.zy;
-	half2 OriginalPosition = (half2)vPosition.xy;
-	half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * LEAF_SWAY_AMPLITUDE_SCALE);
-	vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-	vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * 0.5h) * WorldPosition.x + (LEAF_SWAY_SPEED_A * timer_variable));
-	vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * 0.76h) * WorldPosition.x + (LEAF_SWAY_SPEED_B * timer_variable));
-	vPosition.z -= 0.3h * abs(OriginalPosition.x - vPosition.x);
+	vPosition.xyz = ApplyTreeWind(vPosition.xyz, vColor.a, true);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 
-    half2 coords = tc;
-	half falloff = 1.0h - tc.y;
-	coords.x += (LEAF_FLUTTER_STRENGTH_A * falloff) * sin(LEAF_FLUTTER_FREQ * falloff + LEAF_FLUTTER_SPEED_A * timer_variable);
-	coords.x += (LEAF_FLUTTER_STRENGTH_B * falloff) * sin(LEAF_FLUTTER_FREQ * falloff + LEAF_FLUTTER_SPEED_B * timer_variable);
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 
 	float3 P = mul(matWorldView, vPosition).xyz;
@@ -6236,29 +6347,16 @@ VS_OUTPUT_FLORA_SEASON vs_flora_season_grass(uniform const int PcfMode, float4 v
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-
-	bool is_top_vertex = (tc.y < 0.15h) || ((tc.y > 0.165h) && (tc.y < 0.320h)) || ((tc.x > 0.500h) && (tc.y > 0.330h) && (tc.y < 0.640h));
-	if (is_top_vertex)
-	{
-		half2 WorldPosition = (half2)WorldPosit.zy;
-		half2 OriginalPosition = (half2)vPosition.xy;
-		half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * GRASS_SWAY_AMPLITUDE_SCALE);
-
-		vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-		vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_A) * WorldPosition.x + (GRASS_SWAY_SPEED_A * timer_variable));
-		vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_B) * WorldPosition.x + (GRASS_SWAY_SPEED_B * timer_variable));
-	}
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz, vColor.a, true);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 
-    half2 coords = tc;
-	half moveamount = sin(time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor();
-    coords.x += LEAF_SHIMMER_AMOUNT * moveamount;
-	coords.x = lerp(coords.x, tc.x, saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 
 	Out.Color = vColor * (vAmbientColor + vSunColor * FLORA_SUN_TRANSLUCENCY);
@@ -6325,29 +6423,17 @@ VS_OUTPUT_FLORA_SEASON_NO_SHADOW vs_flora_season_grass_no_shadow(float4 vPositio
 {
 	INITIALIZE_OUTPUT(VS_OUTPUT_FLORA_SEASON_NO_SHADOW, Out);
 
-	float4 WorldPosit = mul(matWorld,vPosition);
-	float timer_variable = TREE_SWAY_RATE * time_var;
-	half WindFactor = 0.333h * GetWindAmountNew(1.0f, vPosition.z);
-
-	bool is_top_vertex = (tc.y < 0.15h) || ((tc.y > 0.165h) && (tc.y < 0.320h)) || ((tc.x > 0.500h) && (tc.y > 0.330h) && (tc.y < 0.640h));
-	if (is_top_vertex)
-	{
-		half2 WorldPosition = (half2)WorldPosit.zy;
-		half sway_amplitude = WindFactor * (TREE_SWAY_AMPLITUDE.x * GRASS_SWAY_AMPLITUDE_SCALE);
-
-		vPosition.x += sway_amplitude * sin(TREE_SWAY_PERIOD.x * WorldPosition.x + timer_variable);
-		vPosition.x += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_A) * WorldPosition.x + (GRASS_SWAY_SPEED_A * timer_variable));
-		vPosition.y += sway_amplitude * sin((TREE_SWAY_PERIOD.x * GRASS_SWAY_PERIOD_SCALE_B) * WorldPosition.x + (GRASS_SWAY_SPEED_B * timer_variable));
-	}
+	vPosition.xyz = ApplyGrassWind(vPosition.xyz, vColor.a, true);
+	vColor = WithoutPlantHeight(vColor);
 
 	Out.Pos = mul(matWorldViewProj, vPosition);
 	float4 vWorldPos = mul(matWorld,vPosition);
 	float3 P = mul(matWorldView, vPosition).xyz;
 
-    half2 coords = tc;
-	half moveamount = sin(time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor();
-    coords.x += LEAF_SHIMMER_AMOUNT * moveamount;
-	coords.x = lerp(coords.x, tc.x, saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
+	// Leaf shimmer: tiny movement of the texture, only as strong as the wind.
+	half2 coords = tc;
+	half moveamount = sin(2.5h * time_var + dot((half2)vPosition.xy, FLORA_WIND_POS_SCALE)) * GetSeasonWindFactor() * GetWindStrength();
+	coords.x += LEAF_SHIMMER_AMOUNT * moveamount * (1.0h - saturate(tc.y * tc.y + LEAF_SHIMMER_FALLOFF));
 	Out.Tex0 = coords;
 
 	Out.Color = vColor * vMaterialColor;
@@ -7745,7 +7831,8 @@ technique map_water_river_new_high
 #ifdef SOFT_PARTICLE_SHADERS
 
 // --- Named Constants for Soft Particle & Flare Effects ---
-static const float SOFT_PARTICLE_FADE_SCALE = 4096.0h;
+// Soft particle fade per metre: vanilla 4096 at the default far plane of 1250 (see get_water_depth_alpha).
+static const float SOFT_PARTICLE_FADE_PER_METRE = 3.2768f;
 static const float SUN_FLARE_FOG_SCALE = 10.0h;
 
 struct VS_DEPTHED_FLARE
@@ -7803,7 +7890,7 @@ PS_OUTPUT ps_main_depthed_flare(VS_DEPTHED_FLARE In, uniform const bool sun_like
 		}
 		else {
 			// For standard soft particles, fade based on intersection with scene geometry.
-			alpha_factor = saturate((depth - In.Depth) * SOFT_PARTICLE_FADE_SCALE);
+			alpha_factor = saturate((depth - In.Depth) / far_clip_Inv * SOFT_PARTICLE_FADE_PER_METRE);
 		}
 
 		if(blend_adding)  {
