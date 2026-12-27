@@ -4204,13 +4204,12 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_56", slot_center_frankincense, 5),
     (party_set_slot, "p_town_56", slot_center_household_gardens, 2),
 
-    #Zabram -- Red Sea harbour, dates, fish, camels and horses
+    #Zabram -- royal seat inland on the coastal plain, dates, camels and horses
     (party_set_slot, "p_town_57", slot_center_breweries, 0),
     (party_set_slot, "p_town_57", slot_center_wine_presses, 0),
     (party_set_slot, "p_town_57", slot_center_olive_presses, 0),
     (party_set_slot, "p_town_57", slot_center_acres_dates, 1500),
     (party_set_slot, "p_town_57", slot_center_acres_pasture, 800),
-    (party_set_slot, "p_town_57", slot_center_fishing_fleet, 10),
     (party_set_slot, "p_town_57", slot_center_salt_pans, 5),
     (party_set_slot, "p_town_57", slot_center_head_horses, 15),
     (party_set_slot, "p_town_57", slot_center_head_sheep, 10),
@@ -4218,7 +4217,6 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_town_57", slot_center_pottery_kilns, 8),
     (party_set_slot, "p_town_57", slot_center_tanneries, 4),
     (party_set_slot, "p_town_57", slot_center_frankincense, 5),
-    (party_set_slot, "p_town_57", slot_center_shipyards, 1),
 
     #Zafar (Himyar) -- terraced highland fields, vines and incense
     (party_set_slot, "p_town_58", slot_center_breweries, 0),
@@ -64264,7 +64262,7 @@ scripts = scripts_hardcoded + [
 # Which shore of the Red Sea a party stands on. A ship that lands for a target on land has to
 # land on the shore of that target: the closest port by distance may lie across the water, and
 # the party then walks into the sea again, becomes a ship and loops (Blemmyes raiders of Suche
-# were sent to Zabram on the opposite shore).
+# were sent to a port on the opposite shore).
 # The line was fitted to the middle of the sea on map.txt: every water vertex of the Red Sea is
 # within it, so each point on land is clearly on one shore. South of the strait the sea turns east
 # (Gulf of Aden) and a second, steeper segment follows it. North of the head of the sea (Sinai,
@@ -64443,7 +64441,6 @@ scripts = scripts_hardcoded + [
     (party_set_slot, "p_village_227", slot_town_port, 1), # Rhodos
     (party_set_slot, "p_village_229", slot_town_port, 1), # Palma
     # Red Sea (separate sea, see script_cf_party_is_in_red_sea)
-    (party_set_slot, "p_town_57", slot_town_port, 1), # Zabram
     (party_set_slot, "p_castle_86", slot_town_port, 1), # Ambe
     (party_set_slot, "p_village_272", slot_town_port, 1), # Adulis
     (party_set_slot, "p_village_276", slot_town_port, 1), # Leuke Kome
@@ -64634,10 +64631,6 @@ scripts = scripts_hardcoded + [
                 (position_set_x, pos2, -19281),
                 (position_set_y, pos2, -406),
                 # Red Sea ports: nearest Red Sea water, measured on map.txt
-            (else_try),
-                (eq, ":cur_center", "p_town_57"), # Zabram
-                (position_set_x, pos2, 15246),
-                (position_set_y, pos2, -14829),
             (else_try),
                 (eq, ":cur_center", "p_castle_86"), # Ambe
                 (position_set_x, pos2, 18924),
@@ -90445,12 +90438,7 @@ scripts = scripts_hardcoded + [
             (assign, ":icon", "icon_nubian_town"),
         (else_try),
             (eq, ":culture_no", "fac_culture_arabian"),
-            (try_begin),
-                (party_slot_eq, ":center_no", slot_town_port, 1),
-                (assign, ":icon", "icon_arabian_town_harbour"),
-            (else_try),
-                (assign, ":icon", "icon_arabian_town"),
-            (try_end),
+            (assign, ":icon", "icon_arabian_town"),
         (else_try),
             (eq, ":culture_no", "fac_culture_south_semitic"),
             (try_begin),

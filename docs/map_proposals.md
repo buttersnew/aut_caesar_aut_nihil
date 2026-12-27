@@ -2,7 +2,7 @@
 
 Better names, better places and new settlements for the campaign map, for about AD 50-70. Who lived where is in [cultures_and_languages.md](cultures_and_languages.md).
 
-Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. So are the new settlements of [section 4](#4-new-settlements), except Marakanda. All of it works in new games only. Which villages belong to which town, and which town to which province, was checked and changed after that, see [regions_and_provinces.md](regions_and_provinces.md). Three more changes came from there: Cirta and Iol Caesarea changed places (and Cirta is a castle now), and so did the names of Scodra and Lissus.
+Checked 2026-12-24. **All names and places of sections 2 and 3 are in the game since 2026-12-25**, first and second choice. So are the new settlements of [section 4](#4-new-settlements), except Marakanda. All of it works in new games only. Which villages belong to which town, and which town to which province, was checked and changed after that, see [regions_and_provinces.md](regions_and_provinces.md). Three more changes came from there: Cirta and Iol Caesarea changed places (and Cirta is a castle now), and so did the names of Scodra and Lissus. On 2026-12-27 Zabram (`town_57`) moved from the shore at (154, -147) to (162, -154), inland on the coastal plain, and is no port any more; see [sources.md](sources.md).
 
 - [1. In short](#1-in-short)
 - [2. Better names](#2-better-names)

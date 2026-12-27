@@ -116,7 +116,7 @@ parties = [
 
 ("town_55", "Medewi", icon_arab_town|pf_town, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (116.010, -207.914), [], 135),
 ("town_56", "Axum", icon_arab_town|pf_town, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (171, -220), []),
-("town_57", "Zabram", icon_arab_town|pf_town, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (154.081, -147.268), [], 220),
+("town_57", "Zabram", icon_arab_town|pf_town, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (162, -154), []),
 ("town_58", "Zafar", icon_arab_town|pf_town, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (232.605, -194.357), []),
 ("town_59", "Sabwat", icon_arab_town|pf_town, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (247.459, -187.028), []),
 ("castle_1", "Carthago Nova", icon_landing_point|pf_castle, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (-227.06, -16.37), [], 50),

@@ -88,7 +88,6 @@ map_icons = [
 ("nubian_village_burned", mcn_no_shadow, "icon_nubian_village_burned", 0.30, 0),
 
 ("arabian_town", mcn_no_shadow, "icon_arabian_town", 0.35, 0),
-("arabian_town_harbour", mcn_no_shadow, "icon_arabian_town_harbour", 0.35, 0),
 ("arabian_castle", mcn_no_shadow, "icon_arabian_castle", 0.32, 0),
 ("arabian_village", mcn_no_shadow, "icon_arabian_village", 0.30, 0),
 ("arabian_village_burned", mcn_no_shadow, "icon_arabian_village_burned", 0.30, 0),

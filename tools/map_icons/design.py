@@ -67,7 +67,6 @@ arab_town_core = [
     p(V, 1, -3.2, 1.0, rot=-10), p(V, 0, -3.3, -0.9, rot=20), p(A, 4, -1.5, -3.0), p(A, 2, 0.6, -3.1, rot=15),
 ]
 designs["icon_arabian_town"] = arab_town_core + [p(B, 16, 3.1, 1.2), p(B, 19, 3.2, -1.0, rot=10)]
-designs["icon_arabian_town_harbour"] = arab_town_core + harbour(2.3, length=3.3)
 designs["icon_arabian_castle"] = [
     wall(0, 0, 0.8, 0.8, 0.85),
     tower(-1.25, -1.25, 0.85), tower(1.25, 1.25, 0.85),
@@ -247,7 +246,7 @@ def berenike_terrain():  # preview: the map terrain under the icon (land and wat
 
 VILLAGES = [n for n in designs if "_village" in n]
 # quay start of each harbour icon (preview: sea begins shortly after the quay)
-HARBOUR_X = {"icon_arabian_town_harbour": 2.3, "icon_arabian_village_harbour": 1.6, "icon_south_arabian_town_harbour": 2.5,
+HARBOUR_X = {"icon_arabian_village_harbour": 1.6, "icon_south_arabian_town_harbour": 2.5,
              "icon_south_arabian_castle_harbour": 1.8, "icon_south_arabian_village_harbour": 1.5}
 
 if __name__ == "__main__":
