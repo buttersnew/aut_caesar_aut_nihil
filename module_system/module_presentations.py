@@ -8145,7 +8145,7 @@ presentations = presentations_wse2 + [
                     (call_script, "script_diplomacy_start_peace_between_kingdoms", "$g_notification_menu_var1", ":player_faction", 1),
                     ##diplomacy end+
                     (presentation_set_duration, 0),
-                    (change_screen_return),
+                    (jump_to_menu, "mnu_auto_return_map"),
                 (else_try),
                     (str_store_party_name, s46, "$demanded_castle"),
                     (str_store_string, s45, "@They refuse your deal. Either suggest something different or break up negotiations."),
