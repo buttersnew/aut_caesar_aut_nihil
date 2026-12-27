@@ -1739,3 +1739,7 @@ spr_nabatean_column_a = 1737
 spr_nabatean_column_b = 1738
 spr_nabatean_tomb_facade_a = 1739
 spr_nabatean_tomb_facade_b = 1740
+spr_house_extension_f3 = 1741
+spr_house_extension_g3 = 1742
+spr_arabian_village_stairs_b = 1743
+spr_castle_i_battlement_b = 1744

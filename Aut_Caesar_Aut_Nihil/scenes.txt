@@ -1,5 +1,5 @@
 scenesfile version 1
- 988
+ 991
 scn_random_scene random_scene 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
@@ -3827,7 +3827,7 @@ scn_town_zabram_castle town_zabram_castle 1 arabian_interior_keep_a bo_arabian_i
 scn_town_zabram_center town_zabram_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002500005000007d1f400007308000052e6000031c4 
   0 
   0 
- outer_terrain_beach_desert 
+ outer_terrain_desert 
 scn_town_zabram_prison town_zabram_prison 1 interior_prison_cell_a bo_interior_prison_cell_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
@@ -3843,7 +3843,7 @@ scn_town_zabram_tavern town_zabram_tavern 1 viking_interior_tavern_a bo_viking_i
 scn_town_zabram_walls town_zabram_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002500005000007d1f400007308000052e6000031c4 
   0 
   0 
- outer_terrain_beach_desert 
+ outer_terrain_desert 
 scn_castle_south_arabian_exterior castle_south_arabian_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000150000a000006419000005f8a00001b6800002d46 
   0 
   0 
@@ -3949,6 +3949,18 @@ scn_castle_medewi_interior castle_medewi_interior 1 interior_castle_k bo_interio
   0 
  0 
 scn_castle_medewi_prison castle_medewi_prison 1 interior_prison_i bo_interior_prison_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+  1  100000 
+  0 
+ 0 
+scn_castle_arab_exterior castle_arab_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500005000006419000003b5e00006d2f00001c87 
+  0 
+  0 
+ outer_terrain_desert 
+scn_castle_arab_interior castle_arab_interior 1 arabian_interior_keep_a bo_arabian_interior_keep_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+  1  100000 
+  0 
+ 0 
+scn_castle_arab_prison castle_arab_prison 1 interior_prison_h bo_interior_prison_h -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 

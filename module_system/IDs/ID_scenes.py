@@ -987,4 +987,7 @@ scn_town_medewi_walls = 984
 scn_castle_medewi_exterior = 985
 scn_castle_medewi_interior = 986
 scn_castle_medewi_prison = 987
+scn_castle_arab_exterior = 988
+scn_castle_arab_interior = 989
+scn_castle_arab_prison = 990
 scn_exit = 100000

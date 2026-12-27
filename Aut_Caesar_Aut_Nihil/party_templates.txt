@@ -311,12 +311,12 @@ pt_dacians Dacian_Revolt 14073748839727105 0 1 255 375 250 350 0 360 350 450 0 3
 pt_jewish_revolt Great_Jewish_Revolt 562949953421313 0 66 360 679 550 650 0 59 30 50 0 51 30 50 0 157 100 200 0 151 100 200 0 -1 
 pt_slave_hideout Hideout 2098202 0 3 360 -1 -1 -1 -1 -1 -1 
 pt_player_camp Camp 1064975 0 26 15 -1 -1 -1 -1 -1 -1 
-pt_port port 6317180 0 0 0 -1 -1 -1 -1 -1 -1 
-pt_ferry_port port 2622588 0 0 0 -1 -1 -1 -1 -1 -1 
-pt_jetty_port port 2622588 0 0 0 -1 -1 -1 -1 -1 -1 
+pt_port port 6317179 0 0 0 -1 -1 -1 -1 -1 -1 
+pt_ferry_port port 2622587 0 0 0 -1 -1 -1 -1 -1 -1 
+pt_jetty_port port 2622587 0 0 0 -1 -1 -1 -1 -1 -1 
 pt_landet_ships your_ships 2123282 0 0 0 -1 -1 -1 -1 -1 -1 
 pt_traveller_ship Traveller 1125899973951489 0 1 7 53 5 15 0 49 5 15 0 -1 -1 -1 -1 
-pt_slave_trader_ship Slave_Trader 844424997240953 0 1 7 741 1 2 0 53 0 12 0 51 0 24 0 54 4 48 0 -1 -1 
+pt_slave_trader_ship Slave_Trader 844424997240952 0 1 7 741 1 2 0 53 0 12 0 51 0 24 0 54 4 48 0 -1 -1 
 pt_sea_traders Traders 7036874421960705 0 1 7 741 1 1 0 51 20 30 0 50 5 20 0 52 5 10 0 53 5 10 0 742 3 10 0 
 pt_rebels Rebels 562949953421313 0 64 360 49 15 55 0 659 12 24 0 688 30 70 0 685 30 70 0 686 20 40 0 687 10 20 0 
 pt_hord_siraken Horde 19 0 39 107 424 150 200 0 430 46 117 0 427 10 23 0 436 2 4 0 433 7 12 0 -1 
@@ -325,6 +325,6 @@ pt_crucified_slaves crucified_slaves 2638878 0 0 0 -1 -1 -1 -1 -1 -1
 pt_patrols_end Patrol 1 0 26 15 -1 -1 -1 -1 -1 -1 
 pt_slave_revolt Albus_party 562949953421313 0 3 31 659 20 25 0 629 10 15 0 688 50 60 0 -1 -1 -1 
 pt_grove Sacred_Grove 2098207 0 3 154 -1 -1 -1 -1 -1 -1 
-pt_latifundium Latifundium 1066109 0 3 154 -1 -1 -1 -1 -1 -1 
+pt_latifundium Latifundium 1066108 0 3 154 -1 -1 -1 -1 -1 -1 
 pt_parthian_exp Expedition_Force 56294995346325505 0 1 255 506 600 800 0 509 600 800 0 494 400 500 0 512 400 500 0 518 300 400 0 500 400 500 0 
 pt_barbarus_fleet Barbarus_Rufus_fleet 2533274790789137 0 3 31 681 80 120 0 2843 30 50 0 -1 -1 -1 -1 
