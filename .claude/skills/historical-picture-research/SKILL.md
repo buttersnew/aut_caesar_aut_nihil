@@ -1,6 +1,6 @@
 ---
 name: historical-picture-research
-description: Find, download, check and document reference pictures of real ancient objects for the mod - shield patterns, symbols, weapons, armour, clothing, jewellery, buildings, coins, reliefs, rock art - and save them with a source list in the research folder. Use whenever the user wants research on how something of a culture looked, asks for pictures, patterns, symbols or references for equipment or clothing, or names the _Research folder, even if they only say "find me something for the Dacians". Not for writing image generation prompts (historical-image-prompts) or for names and titles (ancient-linguist).
+description: Find, download, check and document reference pictures of real ancient objects for the mod - shield patterns, symbols, weapons, armour, clothing, jewellery, buildings, coins, reliefs, rock art - and save them with a source list in the research folder. Use whenever the user wants research on how something of a culture looked, asks for pictures, patterns, symbols or references for equipment or clothing, or names the picture library or the old _Research folder, even if they only say "find me something for the Dacians". Not for writing image generation prompts (historical-image-prompts) or for names and titles (ancient-linguist).
 ---
 
 # Historical Picture Research
@@ -12,8 +12,8 @@ The period of the mod is in the setting line of `AGENTS.md`.
 `scripts/picture_tool.py` (Python 3 with Pillow) does the mechanical steps. Paths below are relative to this skill's folder. Run it with `python -I`.
 
 ## 1. Before searching
-1. **Research folder:** the one the user names, else the culture's subfolder of their `_Research` folder. If you do not know the path, ask. It is outside the repository.
-2. **Look at what is there:** list the folder and the related ones (e.g. Syrian material next to Arabian), read existing `*_sources.txt` files, and open the pictures that touch the topic. Do not collect the same thing twice, and follow the naming already in use.
+1. **Research folder:** the one the user names, else the culture's subfolder of `Pictures` in their library (the Library of Alexandria, which replaced the old `_Research` folder). If you do not know the path, ask. It is outside the repository. The subfolders of `Pictures` have the same names as the topic folders of the library: use an existing name, or make the missing one with exactly the library's name.
+2. **Look at what is there:** search `_PICTURE_INDEX.json` in the library's main folder, which lists every picture with its source, list the folder and the related ones (e.g. Syrian material next to Arabian), read existing `*_sources.txt` files, and open the pictures that touch the topic. Do not collect the same thing twice, and follow the naming already in use.
 3. **Look at what the mod has:** search `module_items.py` and `docs/sources.md` for the culture.
 4. Write down the groups and how many options each needs. "Two symbols for each group" is a checklist: every cell gets filled or is reported as not found.
 
@@ -77,6 +77,8 @@ python -I scripts/picture_tool.py save RESEARCHFOLDER source.jpg=new_name.jpg ..
 ```
 
 It never overwrites a file. Do not rename, change or delete files of the user.
+
+Then add each new picture to `pictures` in `_PICTURE_INDEX.json` and update `picture_count` and `updated`: `name` (file name without its ending), `file` (path from the library's main folder, with `/`) and `source` (as in the source list, with the link). Leave the other entries as they are.
 
 Write one list per topic, `<topic>_sources.txt`, in the same folder. Use plain text, since the user reads it next to the pictures:
 
