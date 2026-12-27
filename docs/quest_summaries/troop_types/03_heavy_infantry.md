@@ -544,7 +544,7 @@ Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`, `parthian_sword`, `p
 Ranged: `throwing_spears_east`
 Shields: `arabian_oval_shield`, `eastern_shield_inf_light`
 Headgear: `pilos_chad`, `parthian_helm_cavalry_heavy`
-Armor: `syrian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
+Armor: `syrian_scale`, `syrian_scale_plain`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
 
 ## Egyptian
 

@@ -341,7 +341,7 @@ Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`, `parthian_sword`, `p
 Ranged: `throwing_spears_east`
 Shields: `arabian_oval_shield`, `eastern_shield_inf_light`
 Headgear: `pilos_simple`, `eastern_helm`, `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`, `phrygian_cap_red`, `phrygian_cap_blue`, `phrygian_cap_white`
-Armor: `arabian_tunic`, `sarranid_cloth_robe`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `judean_tunic`, `syrian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
+Armor: `arabian_tunic`, `sarranid_cloth_robe`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `judean_tunic`, `syrian_scale`, `syrian_scale_plain`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
 
 ### Regaly (exp) (`syrian_spearman_exp`)
 Level: 23
@@ -349,4 +349,4 @@ Melee: `syrian_spear_1`, `syrian_spear_2`, `eastern_spear`, `parthian_sword`, `p
 Ranged: `throwing_spears_east`
 Shields: `arabian_oval_shield`, `eastern_shield_inf_light`
 Headgear: `pilos_simple`, `eastern_helm`, `pilos_chad`, `parthian_helm_cavalry_heavy`
-Armor: `syrian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
+Armor: `syrian_scale`, `syrian_scale_plain`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`

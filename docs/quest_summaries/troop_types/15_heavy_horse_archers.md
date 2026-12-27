@@ -135,5 +135,5 @@ Ranged: `arabian_bow`
 Ammo: `syrian_barbed_arrows`
 Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`
 Headgear: `pilos_chad`, `parthian_helm_cavalry_heavy`
-Armor: `syrian_scale`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
+Armor: `syrian_scale`, `syrian_scale_plain`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
 Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`

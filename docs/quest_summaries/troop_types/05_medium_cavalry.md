@@ -117,7 +117,7 @@ Level: 23
 Melee: `syrian_lance`, `syrian_spear_2`
 Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`, `syrian_shield_ornament`
 Headgear: `pilos_simple`, `eastern_helm`
-Armor: `syrian_scale`, `arabian_tunic`, `sarranid_cloth_robe`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `judean_tunic`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
+Armor: `syrian_scale`, `syrian_scale_plain`, `arabian_tunic`, `sarranid_cloth_robe`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `judean_tunic`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
 Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`
 
 ### Rakkaba D-Dayyaqa (exp) (`syrian_horseman_exp`)
@@ -125,5 +125,5 @@ Level: 26
 Melee: `syrian_lance`, `syrian_spear_2`
 Shields: `old_round_shield`, `ad_mixed_round_shields`, `syrian_shield_studs`, `syrian_shield_ornament`
 Headgear: `pilos_simple`, `eastern_helm`
-Armor: `syrian_scale`, `arabian_tunic`, `sarranid_cloth_robe`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `judean_tunic`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
+Armor: `syrian_scale`, `syrian_scale_plain`, `arabian_tunic`, `sarranid_cloth_robe`, `sarranid_cloth_robe_b`, `sarranid_cloth_robe_c`, `judean_tunic`, `eastern_shoe`, `eastern_shoe_b`, `eastern_shoe_r`, `eastern_shoe_y`
 Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`

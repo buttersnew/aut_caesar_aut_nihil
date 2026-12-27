@@ -653,8 +653,8 @@ syrian_shield_oval = ["itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", 
 syrian_helm = ["itm_pilos_simple", "itm_pilos_simple_2", "itm_eastern_helm1", "itm_eastern_helm2", "itm_eastern_helm5", "itm_eastern_helm6"]
 syrian_helm_heavy = ["itm_pilos_chad", "itm_pilos_chad_2", "itm_parthian_helm_cavalry_heavy_1", "itm_parthian_helm_cavalry_heavy_2"]
 
-syrian_scale_armor = ["itm_syrian_scale_1", "itm_syrian_scale_2", "itm_syrian_scale_3"]
-syrian_scale_armor_heavy = ["itm_heavy_syrian_scale_1", "itm_heavy_syrian_scale_2", "itm_heavy_syrian_scale_3"]
+syrian_scale_armor = ["itm_syrian_scale_1", "itm_syrian_scale_2", "itm_syrian_scale_3", "itm_syrian_scale_plain_1", "itm_syrian_scale_plain_2", "itm_syrian_scale_plain_3"]
+syrian_scale_armor_heavy = ["itm_heavy_syrian_scale_1", "itm_heavy_syrian_scale_2", "itm_heavy_syrian_scale_3", "itm_heavy_syrian_scale_plain_1", "itm_heavy_syrian_scale_plain_2", "itm_heavy_syrian_scale_plain_3"]
 #only for cavalry; purple cloaks (musculata_statue_3 and _heavy_3) are kept for lords
 syrian_musculata_medium = ["itm_musculata_statue_4", "itm_musculata_statue_5"]
 syrian_musculata = ["itm_musculata_statue_1", "itm_musculata_statue_2"]
@@ -803,6 +803,7 @@ arab_armour = [
 "itm_arabian_lamellar_armor_1", "itm_arabian_lamellar_armor_2",
 "itm_arabian_lamellar_armor_3", "itm_arabian_armor_b", "itm_sarranid_mail_shirt"
 ]
+arab_scale_armour = ["itm_arabian_scale_armor_1", "itm_arabian_scale_armor_2", "itm_arabian_scale_armor_3"] #rare, only for the best infantry
 
 #south semitic (Himyar, Axum, Hadramawt, Ma'in)
 south_semitic_tunic = ["itm_desert_tunic_1", "itm_desert_tunic_2", "itm_desert_tunic_3", "itm_desert_tunic_4", "itm_desert_tunic_5", "itm_arab_simple_cloth_1", "itm_arab_simple_cloth_2", "itm_arab_simple_cloth_3", "itm_arab_simple_cloth_4"]
@@ -2078,7 +2079,7 @@ troops = [
     []+arab_spears+arab_short_swords+arab_armour_light+arab_armour+arab_shield_oval+arab_shield_pointed+nabatean_shields_pointed+arab_foot_noble+arab_helm,
     attrib_level_26_warrior, wp(175), knows_level_26_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 ["arab_heavy_infantry_vet", "Bar Mashrita (vet)", "Bnay Mashrita (vet)", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
-    []+arab_spears+arab_short_swords+arab_armour+arab_shield_oval+nabatean_shields_pointed+nabatean_shields_pointed+arab_foot_noble+arab_helm_heavy,
+    []+arab_spears+arab_short_swords+arab_armour+arab_armour+arab_scale_armour+arab_shield_oval+nabatean_shields_pointed+nabatean_shields_pointed+arab_foot_noble+arab_helm_heavy,
     attrib_level_29_warrior, wp(190), knows_level_29_warrior, eastern_man_face_younger_1, eastern_man_face_middle_2],
 
 ["arab_camel_rider", "Rakib Gamal", "Rakibin Gamal", tf_male_eastern|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_ranged|tf_guarantee_shield|tf_mounted|tf_guarantee_horse, no_scene, reserved, fac_culture_arabian,
