@@ -3695,5 +3695,9 @@ scene_props = [
 ("nabatean_column_b", 0, "nabatean_column_b", "bo_column_standart", []),
 ("nabatean_tomb_facade_a", 0, "nabatean_tomb_facade_a", "bo_nabatean_tomb_facade_a", []),
 ("nabatean_tomb_facade_b", 0, "nabatean_tomb_facade_b", "bo_nabatean_tomb_facade_b", []),
+("house_extension_f3", 0, "house_extension_f3", "bo_house_extension_f", []),
+("house_extension_g3", 0, "house_extension_g3", "bo_house_extension_g", []),
+("arabian_village_stairs_b", sokf_type_ladder, "arabian_village_stairs_b", "bo_arabian_village_stairs", []),
+("castle_i_battlement_b", 0, "castle_i_battlement_b", "bo_castle_g_battlement_b", []),
 
 ]

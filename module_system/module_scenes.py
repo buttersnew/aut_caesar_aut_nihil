@@ -1303,14 +1303,14 @@ scenes = [
 ("castle_nabatean_interior", sf_indoors, "arabian_interior_keep_b", "bo_arabian_interior_keep_b", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 ("castle_nabatean_prison", sf_indoors, "interior_prison_i", "bo_interior_prison_i", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 
-# Zabram: harbour town, the sea is in the south of center and walls
+# Zabram: oasis town in the desert, no harbour
 ("town_zabram_arena", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500000000004b12c0000508500003e6300001c41", [], [], "outer_terrain_desert"),
 ("town_zabram_castle", sf_indoors, "arabian_interior_keep_a", "bo_arabian_interior_keep_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
-("town_zabram_center", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002500005000007d1f400007308000052e6000031c4", [], [], "outer_terrain_beach_desert"),
+("town_zabram_center", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002500005000007d1f400007308000052e6000031c4", [], [], "outer_terrain_desert"),
 ("town_zabram_prison", sf_indoors, "interior_prison_cell_a", "bo_interior_prison_cell_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 ("town_zabram_store", sf_indoors, "viking_interior_merchant_a", "bo_viking_interior_merchant_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 ("town_zabram_tavern", sf_indoors, "viking_interior_tavern_a", "bo_viking_interior_tavern_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
-("town_zabram_walls", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002500005000007d1f400007308000052e6000031c4", [], [], "outer_terrain_beach_desert"),
+("town_zabram_walls", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000002500005000007d1f400007308000052e6000031c4", [], [], "outer_terrain_desert"),
 
 # Southern Arabia: castles and towns of the southern Semitic culture
 ("castle_south_arabian_exterior", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x0000000150000a000006419000005f8a00001b6800002d46", [], [], "outer_terrain_desert_mountain"),

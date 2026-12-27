@@ -342,7 +342,7 @@ def long_table(table, meal):
             t += setting(x, yb, 1, foods[k + 1], TT_LONG, rz=180)
         t += [it("bowl_wood", -1.55, yb, base=TT_LONG, scale=0.8), it("bread_a", 1.6, yb, base=TT_LONG, rz=60, scale=0.8),
               it("jug", -0.45, yb, base=TT_LONG),
-              it("roman_palace_plate_real", 0.5, yb, base=TT_LONG, scale=0.75, group="fish platter"),
+              it("plate_a", 0.5, yb, base=TT_LONG, scale=1.05, group="fish platter"),
               it("fish_roasted_a", 0.5, yb - 0.05, base=TT_LONG + 0.025, rz=5, group="fish platter"),
               it("fish_roasted_a", 0.5, yb + 0.05, base=TT_LONG + 0.025, rz=185, group="fish platter"),
               it("bread_b", -0.95, ya, base=TT_LONG, rz=-30, scale=0.7), it("jug", 1.05, ya, base=TT_LONG)]
