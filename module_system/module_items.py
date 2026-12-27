@@ -3517,10 +3517,6 @@ items = [
     pants_medium_armor_2_price, pants_medium_armor_2_armor, imodbits_cloth,
     [(ti_on_init_item, [skin_boots,]),], [fac_culture_roman, fac_culture_greek, fac_culture_caucasian, fac_culture_parthian, fac_culture_judean, fac_culture_arabian]],
 
-["sarranid_leather_armor", "Eastern Leather Armour", [("sarranid_leather_armor", 0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs, 0,
-    pants_medium_armor_2_price, pants_medium_armor_2_armor, imodbits_armor,
-    [(ti_on_init_item, [skin_boots,]),], [fac_culture_roman, fac_culture_greek, fac_culture_caucasian, fac_culture_parthian, fac_culture_judean, fac_culture_arabian, fac_culture_south_semitic]],
-
 ["sarranid_cavalry_robe", "Eastern Mail Armour", [("arabian_armor_a", 0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs, 0,
     pants_linothorax_price, pants_linothorax_armor, imodbits_armor,
     [(ti_on_init_item, [skin_boots,]),], [fac_culture_roman, fac_culture_greek, fac_culture_caucasian, fac_culture_parthian, fac_culture_judean, fac_culture_arabian]],

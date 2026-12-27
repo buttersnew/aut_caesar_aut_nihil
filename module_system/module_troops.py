@@ -807,7 +807,7 @@ arab_armour = [
 #south semitic (Himyar, Axum, Hadramawt, Ma'in)
 south_semitic_tunic = ["itm_desert_tunic_1", "itm_desert_tunic_2", "itm_desert_tunic_3", "itm_desert_tunic_4", "itm_desert_tunic_5", "itm_arab_simple_cloth_1", "itm_arab_simple_cloth_2", "itm_arab_simple_cloth_3", "itm_arab_simple_cloth_4"]
 south_semitic_noble_tunic = ["itm_desert_tunic_6", "itm_desert_tunic_7", "itm_desert_tunic_8", "itm_desert_tunic_9", "itm_desert_tunic_10", "itm_desert_tunic_11", "itm_desert_tunic_12"]
-south_semitic_armour_light = ["itm_arabian_armor_b", "itm_sarranid_leather_armor"]
+south_semitic_armour_light = ["itm_arabian_armor_b"]
 south_semitic_armour = ["itm_arabian_lamellar_armor_1", "itm_arabian_lamellar_armor_2", "itm_arabian_lamellar_armor_3", "itm_sarranid_mail_shirt"]
 south_semitic_armour_heavy = ["itm_arabian_lamellar_armor_3", "itm_sarranid_mail_shirt"]
 south_semitic_helm_light = ["itm_desert_padded_hat_a", "itm_sarranid_warrior_cap"]
@@ -834,7 +834,7 @@ south_semitic_standards = ["itm_battle_standard"]
 south_semitic_horns = ["itm_trumpet_eastern"]
 
 #arab (Nabatu, A'rab, Gerrha)
-arab_armour_light = ["itm_arabian_armor_b", "itm_sarranid_leather_armor", "itm_archers_vest"]
+arab_armour_light = ["itm_arabian_armor_b", "itm_archers_vest"]
 arab_helm_light = ["itm_desert_padded_hat_a", "itm_sarranid_warrior_cap"]+desert_turbans_1
 arab_helm = ["itm_sarranid_warrior_cap", "itm_sarranid_helmet1", "itm_eastern_helm1", "itm_eastern_helm2"]
 arab_helm_heavy = ["itm_sarranid_helmet1", "itm_sarranid_mail_coif", "itm_sarranid_veiled_helmet"]
@@ -1522,13 +1522,13 @@ troops = [
 ["arab_noble_archers", "Natar Hegra", "Natarin Hegra", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
     ["itm_arrows", "itm_shortened_spear", "itm_caligea", "itm_arabian_bow_1", "itm_arabian_bow_2",
         "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4", "itm_sarranid_mail_shirt", "itm_arabian_armor_b", "itm_desert_padded_hat_a", "itm_archers_vest_2", "itm_headcloth", "itm_skirmisher_armor",
-        "itm_sarranid_leather_armor", "itm_centurio_east_graves"]+arab_short_swords+nabatean_shields+desert_turbans_1,
+        "itm_centurio_east_graves"]+arab_short_swords+nabatean_shields+desert_turbans_1,
     attrib_level_23, wp(140), knows_level_23, eastern_man_face_middle_1, eastern_man_face_old_2],
 
 ["arab_spearmen", "Ramih", "Ramihin", tf_male_eastern|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
     ["itm_throwing_spears_east", "itm_throwing_spears_east", "itm_war_spear", "itm_caligea", "itm_arabian_tunic_1", "itm_arabian_tunic_2", "itm_arabian_tunic_3",
         "itm_arabian_oval_shield_1", "itm_arabian_oval_shield_2", "itm_arabian_oval_shield_3", "itm_arabian_oval_shield_4", "itm_arabian_armor_b", "itm_skirmisher_armor",
-        "itm_sarranid_leather_armor"]+arab_shield_pointed+desert_turbans_1,
+    ]+arab_shield_pointed+desert_turbans_1,
     attrib_level_23, wp(140), knows_level_23, eastern_man_face_middle_1, eastern_man_face_old_2],
 
 ["desert_bandit", "Faris", "Farisin", tf_male_eastern|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_helmet, no_scene, reserved, fac_culture_arabian,
