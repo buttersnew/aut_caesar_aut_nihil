@@ -44,6 +44,10 @@ def material(k, inf):
     nt.links.new(geo.outputs["Backfacing"], inv.inputs[1]); nt.links.new(inv.outputs[0], fac.inputs[0]); fac.inputs[1].default_value = 1
     if alpha is not None and (blend or fl & 0xF000 or inf["mflags"] & 0x700):
         a2 = nt.nodes.new("ShaderNodeMath"); a2.operation = "MULTIPLY"; nt.links.new(alpha, a2.inputs[0]); nt.links.new(vc.outputs[1], a2.inputs[1])
+        if inf["mat"] == "building_alpha":                    # painted shadows: the game blends in display space
+            i1 = nt.nodes.new("ShaderNodeMath"); i1.operation = "SUBTRACT"; i1.inputs[0].default_value = 1; nt.links.new(a2.outputs[0], i1.inputs[1])
+            pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 2.2; nt.links.new(i1.outputs[0], pw.inputs[0])
+            a2 = nt.nodes.new("ShaderNodeMath"); a2.operation = "SUBTRACT"; a2.inputs[0].default_value = 1; nt.links.new(pw.outputs[0], a2.inputs[1])
         nt.links.new(a2.outputs[0], fac.inputs[1])
     nt.links.new(fac.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], o.inputs[0])

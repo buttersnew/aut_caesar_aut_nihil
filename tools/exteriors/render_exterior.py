@@ -149,10 +149,14 @@ class View:
         self.table = props()
         self.textures, self.images = {}, []
         kinds = kinds_file.read_kinds(os.path.join(REPO, "Aut_Caesar_Aut_Nihil", "Data", "flora_kinds.txt"))
+        with open(os.path.join(REPO, "module_system", "module_items.py"), encoding="utf-8", errors="replace") as f:
+            items = dict(re.findall(r'^\["(\w+)", *"[^"]*", *\[\("([^"]+)"', f.read(), re.M))
         parts = [self._ground(path)]
         for o in self.objs:
             if o["type"] == 0 and o["name"] in self.table and not re.search(HIDDEN, o["name"]):
                 parts += self._mesh(o, self.table[o["name"]][1])
+            elif o["type"] == 2 and o["name"][4:] in items:
+                parts += self._mesh(o, items[o["name"][4:]])
             elif o["type"] == 4:
                 kind, variant = struct.unpack_from("<I", o["head"], 4)[0], numbers(o)[0]
                 name = kinds[kind]["variants"][variant % len(kinds[kind]["variants"])]

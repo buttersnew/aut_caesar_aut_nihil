@@ -61,6 +61,54 @@ def bend_ladders(mesh, faces, objs):
                 mesh.faces.append([new[0], new[1], c, d])
 
 
+TOWERS = {"spr_castle_i_tower_a": 15.9, "spr_castle_i_gate_house": 14.6}     # height of the upper floor
+
+
+def tower_stairs(mesh, objs):
+    """The inner stairs of the castle_i towers are too steep for the builder (about 60 degrees), so the upper floor stays
+    empty. Add both, as in the hand-made meshes: one face from the lower floor up the stair, five round the hole."""
+    errors = []
+    for o in objs:
+        if o["type"] != 0 or o["name"] not in TOWERS:
+            continue
+        axes, z = np.array(o["rot"]).reshape(3, 3), TOWERS[o["name"]] + aimesh_common.OFFSET
+        local = (np.array(mesh.verts) - o["pos"]) @ axes.T / np.array(o["scale"])
+        foot = [k for k, n in mesh.edge_use().items() if n == 1 and all(
+            -2.6 < local[i][0] < -1.5 and -2.1 < local[i][1] < .1 and 9 < local[i][2] < 10 for i in k)]
+        foot = max(foot, key=lambda k: max(local[i][0] for i in k), default=None)
+        if foot is None:                           # the builder can drop the tiny faces beside the stair: put them back
+            a = min(range(len(local)), key=lambda i: math.dist(local[i], (-1.86, -.15, 9.45)))
+            out = [k for k, n in mesh.edge_use().items() if n == 1 and a in k and min(local[i][0] for i in k) < -2.4]
+            if math.dist(local[a][:2], (-1.86, -.15)) < .2 and len(out) == 1:
+                w = sum(out[0]) - a                # the border runs from the doorway at w straight to a: split it at the wall
+                t = (-2.3 - local[a][0]) / (local[w][0] - local[a][0])
+                q, b = len(mesh.verts), len(mesh.verts) + 1
+                new = [local[a] + t * (local[w] - local[a]), (-1.85, -1.75, local[a][2])]
+                mesh.verts += list(aimesh_common.world(o, new))
+                k = next(k for k, f in enumerate(mesh.faces) if a in f and w in f)
+                f = list(mesh.faces[k])
+                n = next(n for n in range(len(f)) if {f[n - 1], f[n]} == {a, w})
+                mesh.faces[k] = f[:n] + [q] + f[n:]
+                if len(mesh.faces[k]) > 4:         # five corners are too many
+                    f = mesh.faces[k][n:] + mesh.faces[k][:n]
+                    mesh.faces[k] = f[:4]
+                    mesh.faces.append([f[0], f[3], f[4]])
+                mesh.faces.append([q, b, a])
+                local, foot = np.concatenate([local, new]), (a, b)
+        if foot is None or abs(local[foot[0]][1] - local[foot[1]][1]) < 1:
+            errors.append(f"no edge at the foot of the stair in {o['name']} at {o['pos'][0]:.1f}, {o['pos'][1]:.1f}")
+            continue
+        b, a = sorted(foot, key=lambda i: local[i][1])
+        mesh.verts[b] = aimesh_common.world(o, [(-1.85, local[b][1], local[b][2])])[0]
+        n = len(mesh.verts)
+        mesh.verts += list(aimesh_common.world(o, [(u, v, z) for u, v in (
+            (1.55, -.45), (1.55, -1.8), (2.3, -1.8), (2.3, -.3), (2.3, 2.9), (-2.3, 2.9), (-2.3, -.3), (-2.3, -1.8),
+            (-.6, -1.8), (-.6, -.3))]))
+        mesh.faces += [[b, n + 1, n, a]] + [[n + i for i in f] for f in (
+            (1, 2, 3, 0), (0, 3, 4), (9, 0, 4, 5), (6, 9, 5), (7, 8, 9, 6))]
+    return errors
+
+
 def ai_mesh(sco, scene, png=None):
     """The AI mesh of a flat scene: (bytes of the block, errors)."""
     table = aimesh_common.prop_table
@@ -72,6 +120,7 @@ def ai_mesh(sco, scene, png=None):
         aimesh_common.prop_table = table
     mesh = report["mesh"]
     bend_ladders(mesh, report["ladder_faces"], exterior.objects(sco)[1])
+    report["errors"] += tower_stairs(mesh, exterior.objects(sco)[1])
     if png:
         sco_aivec.G.draw(png, mesh.verts, mesh.faces, highlight=report["ladder_faces"], marks=report["marks"])
     print(f"AI mesh: {len(mesh.faces)} faces, {len(mesh.edge_use())} edges (the editor shows {aimesh_common.EDITOR_EDGES})")

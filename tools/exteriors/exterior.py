@@ -7,6 +7,7 @@ blocks, cuts and even AI floors are added (see block, cut and ai_floor)."""
 import math
 import os
 import random
+import re
 import struct
 import sys
 
@@ -30,10 +31,11 @@ STAIR = "arabian_village_stairs"      # stucco_5; steps from z -0.92 (y -4.77) t
 STAND_CUBE = {
     "market_stand_food": (.02, .19, -1.46), "market_stand_cloth": (.04, .19, -1.47),
     "market_stand_spices": (-.02, .23, -1.5), "market_stand_spices_b": (0, .36, -1.45),
-    "market_stand_food_b": (.05, -.04, 0), "market_stand_cloth_b": (.04, -.06, 0), "weapon_stand": (.01, .12, -1.5)}
+    "market_stand_food_b": (.05, -.04, 0), "market_stand_cloth_b": (.04, -.06, 0), "weapon_stand": (.01, .12, -1.5),
+    "village_stand": (.01, .12, -1.5)}
 WIDE_STANDS = ("market_stand_food_b", "market_stand_cloth_b")
 # Height of a stand's origin above the ground (median of the hand-made scenes; prop_heights.py)
-STAND_HEIGHT = {"market_stand_food_b": 0, "market_stand_cloth_b": 0, "weapon_stand": 1.44}
+STAND_HEIGHT = {"market_stand_food_b": 0, "market_stand_cloth_b": 0, "weapon_stand": 1.44, "village_stand": 1.54}
 
 
 def smooth(t):
@@ -89,15 +91,16 @@ class Exterior:
         self.z = self.z * (1 - w) + z * w
 
     def sink_field(self, x, y, z):
-        """A pit with an earth bank for a 12 x 12 m date field: the terrain grid (3 m) has a vertex at x, y."""
+        """A pit with an earth bank for a date field, two terrain cells to each side of x, y (12 x 12 m on a 3 m grid,
+        16 x 16 m on a 4 m grid). The terrain grid has a vertex at x, y."""
         self.fields.append((x, y, z))
         if not self.flat:
             dx, dy = abs(self.x - x), abs(self.y - y)
-            self.z[(dx <= 6.1) & (dy <= 6.1)] = z + .3
+            self.z[(dx <= 2 * self.cell + .1) & (dy <= 2 * self.cell + .1)] = z + .3
 
     def done_terrain(self):
         for x, y, z in () if self.flat else self.fields:
-            self.z[(abs(self.x - x) <= 3.1) & (abs(self.y - y) <= 3.1)] = z - 1.2
+            self.z[(abs(self.x - x) <= self.cell + .1) & (abs(self.y - y) <= self.cell + .1)] = z - 1.2
         self.terrain.z = self.z.astype("f4")
 
     def height(self, x, y):
@@ -120,6 +123,14 @@ class Exterior:
         self.objs.append(dict(head=struct.pack("<III", 1, 0, GARBAGE), rot=yaw(yaw_),
                               pos=[x, y, self.height(x, y) if z is None else z], name="",
                               mid=struct.pack("<II", number, 0), scale=[1.] * 3, type=1))
+
+    def item(self, name, x, y, z, yaw_=0, rot=None, s=1.):
+        """An item of module_items.py ("wine", "oil") lying in the scene. Trade goods have their origin in the middle.
+        rot = 9 numbers, the directions of its x, y and z axis (helmets: y up; shields: x along, z outside)."""
+        with open(os.path.join(REPO, "module_system", "IDs", "ID_items.py")) as f:
+            number = int(re.search(rf"^itm_{name} = (\d+)", f.read(), re.M).group(1))
+        self.objs.append(dict(head=struct.pack("<III", 2, number, GARBAGE), rot=yaw(yaw_) if rot is None else rot, pos=[float(x), float(y), float(z)],
+                              name="itm_" + name, mid=bytes(8), scale=[float(s)] * 3, type=2))
 
     def passage(self, x, y, z, yaw_, menu, s, entry=0):
         self.objs.append(dict(head=struct.pack("<III", 5, 0, GARBAGE), rot=yaw(yaw_), pos=[x, y, z], name="",
@@ -150,20 +161,22 @@ class Exterior:
         self.ai_floors.append((x0, x1, y0, y1, z))
 
     # ---- siege ----------------------------------------------------------------------------------
-    def siege_ladder(self, x, y, toward, ground, walk):
+    def siege_ladder(self, x, y, toward, ground, walk, breach=False):
         """siege_ladder_move_14m for a walk about 9 m above the ground. (x, y) = on the walk just behind the parapet, in the
         middle of a gap between two merlons; toward = direction from the attackers to the wall (0 east, 90 north). Its top
-        ends above the parapet, so two boxes under it make a step down to the walk. AI limiters on both sides."""
+        ends above the parapet, so two boxes under it make a step down to the walk. AI limiters on both sides.
+        breach: (x, y) = behind the middle of a gap in a damaged battlement (castle_i_battlement_b). The ladder lies lower,
+        with its top level with the walk, and needs no boxes; its foot can end in the ground."""
         def at(u, v):
             dx, dy = turn(u, v, toward)
             return x + dx, y + dy
 
         dx, dy = turn(1, 0, toward)
-        self.prop("siege_ladder_move_14m", *at(-9.42, 0), ground,
+        self.prop("siege_ladder_move_14m", *at(-9.42, 0), walk + .3 - 14 * .79 if breach else ground,
                   rot=[dy, -dx, 0, .79 * dx, .79 * dy, -.613, .613 * dx, .613 * dy, .79])
         for v, a in ((-.75, 179), (.75, -1)):
             self.prop(LIMITER, *at(-5.17, v), ground + 6.4, toward + a, (2.05, 1, 6))
-        for v in (-.58, .58):
+        for v in () if breach else (-.58, .58):
             self.prop("box_a", *at(.02, v), walk, toward + 90, 1.32)
 
     def siege_walls(self, x, y, yaw_, n=6):
@@ -184,11 +197,11 @@ class Exterior:
                 self.cuts.append((p, q, width, top))
 
     # ---- stairs ---------------------------------------------------------------------------------
-    def stair(self, x, y, yaw_, s, top, ground=None, wall=0):
+    def stair(self, x, y, yaw_, s, top, ground=None, wall=0, name=STAIR):
         """STAIR whose landing is level with a walkway at height top. It rises along its local +y; what is too long goes
         into the ground. ground = height at its foot, wall = -1 or 1: the side (local x) that runs into a wall; the other
-        side and the back of the landing get limiters. wall 0: no limiters."""
-        self.prop(STAIR, x, y, top - .015 - 6.64 * s[2], yaw_, s)
+        side and the back of the landing get limiters. wall 0: no limiters. name = a copy of STAIR in another plaster."""
+        self.prop(name, x, y, top - .015 - 6.64 * s[2], yaw_, s)
         if top - 7.56 * s[2] > (top if ground is None else ground):
             raise SystemExit(f"the foot of the stair at {x:.1f}, {y:.1f} ends above the ground: make it taller")
         if wall:
@@ -254,9 +267,11 @@ class Exterior:
             self.prop("mud_wall_low", m[0], m[1], m[2] - .05, rot=[*u, *v, *np.cross(u, v)], s=(length / 4.6, *s))
 
     def date_fields(self):
-        """The date field prop in every pit of sink_field, 15 % larger so that its edges end inside the bank."""
+        """The date field prop in every pit of sink_field, 15 % larger (on a 3 m grid) so that its edges end inside the
+        bank."""
+        s = 1.15 * self.cell / 3
         for i, (x, y, z) in enumerate(() if self.flat else self.fields):
-            self.prop("desert_field", x, y, z - .1, 180 * (i % 2), 1.15)
+            self.prop("desert_field", x, y, z - .1, 180 * (i % 2), (s, s, 1.15))
 
     def flower_bed(self, x, y, z, yaw_=0):
         """Parterre along local x with five flowers in it, closed for soldiers."""

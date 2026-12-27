@@ -86,6 +86,10 @@ def compact(verts, edges, faces):
     return [verts[v] for v in used_v], nedges, nfaces
 
 
+# bodies of the game's CommonRes that block soldiers: half length, half depth, lowest and highest z
+NATIVE = {"bo_barrier_20m": (10, .15, -2, 3), "bo_barrier_4m": (2, .02, -1.25, 1.25), "bo_barrier_box": (.25, .25, -.25, .25)}
+
+
 # --- collision bodies -----------------------------------------------------------------------------
 
 def _polys(r, out, parts=None):
@@ -155,6 +159,16 @@ def body_polys(module, names, parts=None):
                             parts[name] = pp
         except Exception as e:  # unreadable BRF: skip, but say so
             print(f"warning: {f}: {e}")
+    for name in set(names) & set(NATIVE):         # no game folder beside the module (cloud): CommonRes is missing
+        if name not in res:
+            (x, y, z0, z1) = NATIVE[name]
+            pts = [(i * x, j * y, z) for z in (z0, z1) for j in (-1, 1) for i in (-1, 1)]
+            res[name] = [[pts[i] for i in f] for f in ((4, 5, 7, 6), (0, 2, 3, 1), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5))]
+            if parts is not None:
+                parts[name] = [("manifold", pts, res[name])]
+    missing = sorted(set(names) - set(res) - {"0", "none"})
+    if missing:
+        print("WARNING: no collision body found, the AI mesh runs through these props: " + ", ".join(missing))
     return res
 
 
