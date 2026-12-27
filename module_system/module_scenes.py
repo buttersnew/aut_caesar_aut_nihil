@@ -1345,5 +1345,10 @@ scenes = [
 ("castle_medewi_interior", sf_indoors, "interior_castle_k", "bo_interior_castle_k", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 ("castle_medewi_prison", sf_indoors, "interior_prison_i", "bo_interior_prison_i", (-100, -100), (100, 100), -100, "0", ["exit"], []),
 
+# A'rab: default castle of the Arab culture. Empty: terrain or room only, to be built in the scene editor.
+("castle_arab_exterior", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x00000001500005000006419000003b5e00006d2f00001c87", [], [], "outer_terrain_desert"),
+("castle_arab_interior", sf_indoors, "arabian_interior_keep_a", "bo_arabian_interior_keep_a", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+("castle_arab_prison", sf_indoors, "interior_prison_h", "bo_interior_prison_h", (-100, -100), (100, 100), -100, "0", ["exit"], []),
+
 ] #end of file
 #
