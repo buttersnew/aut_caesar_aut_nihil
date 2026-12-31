@@ -94869,7 +94869,13 @@ scripts = scripts_hardcoded + [
 # script_get_slave_limit
 ("get_slave_limit", [
     (assign, reg0, 0),
-    (try_begin), #always 12 if player is faction leader
+    (try_begin),
+        (troop_slot_ge, "trp_player", slot_troop_renown, 2000),
+        (assign, reg0, 16),
+    (else_try),
+        (troop_slot_ge, "trp_player", slot_troop_renown, 1500),
+        (assign, reg0, 15),
+    (else_try), #at least 14 if player is faction leader
         (is_between, "$players_kingdom", kingdoms_begin, kingdoms_end),
         (faction_slot_eq, "$players_kingdom", slot_faction_leader, "trp_player"),
         (faction_slot_eq, "$players_kingdom", slot_faction_state, sfs_active),
@@ -94922,6 +94928,12 @@ scripts = scripts_hardcoded + [
     (else_try),
         (is_between, ":slave_slot", 13, 15),
         (assign, reg0, 1200),
+    (else_try),
+        (eq, ":slave_slot", 15),
+        (assign, reg0, 1500),
+    (else_try),
+        (eq, ":slave_slot", 16),
+        (assign, reg0, 2000),
     (else_try),
         (assign, reg0, ":slave_slot"),
         (display_message, "@Error: Invalid slave slot {reg0}."),
@@ -95109,20 +95121,20 @@ scripts = scripts_hardcoded + [
             (val_div, ":total_skill", 1000), # convert back to normal scale
         (else_try),
             (eq, ":modifier_type", household_mod_latifunida_limit),
-            (val_div, ":total_skill", 2), #14 slaves with 10 skill => 140 / 2 = 70
+            (val_div, ":total_skill", 2), #16 slaves with 10 skill => 160 / 2 = 80
             (store_skill_level, ":skill_level", "skl_trade", "trp_player"), # 10 / 2 = 5
             (val_div, ":skill_level", 2),
-            (val_add, ":total_skill", ":skill_level"), # 75max
+            (val_add, ":total_skill", ":skill_level"), # 85max
             (val_mul, ":number_household_slaves", 2),
-            (val_add, ":total_skill", ":number_household_slaves"), # 103
+            (val_add, ":total_skill", ":number_household_slaves"), # 117
         (else_try),
             (eq, ":modifier_type", household_mod_workshop_limit),
-            (val_div, ":total_skill", 4), # 14 => 140 => 35
-            (store_skill_level, ":skill_level", "skl_trade", "trp_player"), #2/3 => 37/38
+            (val_div, ":total_skill", 4), # 16 => 160 => 40
+            (store_skill_level, ":skill_level", "skl_trade", "trp_player"), # 10 / 2 = 5
             (val_div, ":skill_level", 2),
             (val_add, ":total_skill", ":skill_level"),
             (val_div, ":number_household_slaves", 2),
-            (val_add, ":total_skill", ":number_household_slaves"), # 51
+            (val_add, ":total_skill", ":number_household_slaves"), # 53
         (else_try),
             (val_mul, ":total_skill", 1000), # to avoid fractions
             (try_begin),

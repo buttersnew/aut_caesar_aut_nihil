@@ -8727,6 +8727,10 @@ attrib_level_18_warrior, wp(160), knows_level_18_warrior, arab_face_young, arab_
     tf_hero|tf_inactive, 0, reserved, fac_neutral, [], def_attrib|level(18), wp(60), knows_common, white_face_11, white_face_12],
 ["household_slave_14", "{!}Slave", "{!}Slave",
     tf_hero|tf_inactive, 0, reserved, fac_neutral, [], def_attrib|level(18), wp(60), knows_common, white_face_11, white_face_12],
+["household_slave_15", "{!}Slave", "{!}Slave",
+    tf_hero|tf_inactive, 0, reserved, fac_neutral, [], def_attrib|level(18), wp(60), knows_common, white_face_11, white_face_12],
+["household_slave_16", "{!}Slave", "{!}Slave",
+    tf_hero|tf_inactive, 0, reserved, fac_neutral, [], def_attrib|level(18), wp(60), knows_common, white_face_11, white_face_12],
 
 ["household_cook_1", "{!}Cook", "{!}Cook",
     tf_hero|tf_inactive, 0, reserved, fac_neutral, [], def_attrib|level(18), wp(60), knows_common, white_face_11, white_face_12],

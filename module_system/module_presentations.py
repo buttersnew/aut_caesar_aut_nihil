@@ -24219,7 +24219,7 @@ presentations = presentations_wse2 + [
         (assign, ":cur_y", 50),
 
         (set_container_overlay, reg1), #start scroll
-        (assign, ":slave_count", 15),
+        (assign, ":slave_count", 17),
         (try_for_range_backwards, ":slave", household_slaves_begin, household_slaves_end),
             (troop_set_slot, "trp_temp_array_a", ":slave", -1), #for button
             (troop_set_slot, "trp_temp_array_b", ":slave", -1), #for button
