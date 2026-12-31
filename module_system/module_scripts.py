@@ -77830,7 +77830,8 @@ scripts = scripts_hardcoded + [
     #32 - 34 slaves
     #35 heir, if player has one
     #45 Avaritia
-    #46 - 59 spawn of household slaves
+    #42, 43 spawn of household slaves 15, 16
+    #46 - 59 spawn of household slaves 1-14 and cooks 1-6
     (assign, "$temp4", 0),
     (set_jump_mission, "mt_palace"),
     (modify_visitors_at_site, "scn_imperial_palace"),
@@ -77971,6 +77972,16 @@ scripts = scripts_hardcoded + [
         (try_end),
         (gt, ":slave", -1),
         (set_visitor, ":entry", ":slave"),
+    (try_end),
+
+    # household slaves 15 and 16 spawn at entries 42 and 43
+    (try_for_range, ":extra_offset", 0, 2),
+        (store_add, ":entry", ":extra_offset", 42),
+        (store_add, ":slave_troop", ":extra_offset", "trp_household_slave_15"),
+        (troop_slot_ge, ":slave_troop", slot_slave_template_troop, 1),
+        (store_random_in_range, ":r", 0, 10),
+        (le, ":r", 7),
+        (set_visitor, ":entry", ":slave_troop"),
     (try_end),
 
     (jump_to_scene, "scn_imperial_palace"),
