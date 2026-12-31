@@ -61,7 +61,7 @@ Melee: `roman_spatha`
 Ranged: `javelin`
 Shields: `cetratus_aux`
 Headgear: `roman_aux_helm`
-Armor: `legio_armored_caligea`, `sarranid_mail_shirt`, `arabian_armor_b`, `auxilia_squamata_east`
+Armor: `legio_armored_caligea`, `auxilia_squamata_east`
 Horses: `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`
 
 ## Judean

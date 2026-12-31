@@ -1,5 +1,5 @@
 itemsfile version 3
-2105
+2116
  itm_no_item INVALID_ITEM INVALID_ITEM 1  invalid_item 0  12582914 9223388529554358287 3 0 1.500000 100 0 0 0 0 0 103 0 90 0 522 528
  0
 0
@@ -3555,35 +3555,107 @@ itemsfile version 3
 1
 -50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
 
- itm_arabian_lamellar_armor_1 Arabian_Lamellar_Armour Arabian_Lamellar_Armour 1  arab_lamellar_1 0  16842765 0 3763 123731968 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ itm_arab_noble_tunic_3 Noble_Robe Noble_Robe 1  arabian_noble_cloth_3 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
+ 6
+ 13 23 21 22 12 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_south_arab_cloth_1 Arabian_Pleated_Skirt_and_Tunic Arabian_Pleated_Skirt_and_Tunic 1  south_arab_cloth_1 0  553713677 0 33 123731968 1.000000 110 0 7 3 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789403 216172782113789418 0 -1 0 
+
+ itm_south_arab_cloth_2 Arabian_Wide_Tunic_and_Skirt Arabian_Wide_Tunic_and_Skirt 1  south_arab_cloth_2 0  553713677 0 33 123731968 1.000000 110 0 7 3 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789403 216172782113789418 0 -1 0 
+
+ itm_south_arab_cloth_3 Arabian_Wrapped_Skirt Arabian_Wrapped_Skirt 1  south_arab_cloth_3 0  553713677 0 33 123731968 1.000000 110 0 7 3 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789428 -1 216172782113789403 216172782113789418 0 -1 0 
+
+ itm_south_arab_cloth_4 Arabian_Patterned_Skirt_and_Tunic Arabian_Patterned_Skirt_and_Tunic 1  south_arab_cloth_4 0  553713677 0 33 123731968 1.000000 110 0 7 3 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789403 216172782113789418 0 -1 0 
+
+ itm_south_arab_cloth_5 Arabian_Short_Tunic Arabian_Short_Tunic 1  south_arab_cloth_5 0  553713677 0 33 123731968 1.000000 110 0 7 3 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789403 216172782113789418 0 -1 0 
+
+ itm_south_arab_cloth_6 Arabian_Shoulder_Cloth_and_Striped_Skirt Arabian_Shoulder_Cloth_and_Striped_Skirt 1  south_arab_cloth_6 0  553713677 0 33 123731968 1.000000 110 0 7 3 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789428 -1 216172782113789403 216172782113789418 0 -1 0 
+
+ itm_south_arab_noble_cloth_1 Arabian_Noble_Pleated_Tunic Arabian_Noble_Pleated_Tunic 1  south_arab_noble_cloth_1 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789408 -1 0 -1 0 
+
+ itm_south_arab_noble_cloth_2 Arabian_Noble_Tunic_with_Red_Cloak Arabian_Noble_Tunic_with_Red_Cloak 1  south_arab_noble_cloth_2 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789408 -1 0 -1 0 
+
+ itm_south_arab_noble_cloth_3 Arabian_Noble_Tunic_with_Purple_Cloak Arabian_Noble_Tunic_with_Purple_Cloak 1  south_arab_noble_cloth_3 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789408 -1 0 -1 0 
+
+ itm_south_arab_noble_cloth_4 Arabian_Noble_Pleated_Shoulder_Robe Arabian_Noble_Pleated_Shoulder_Robe 1  south_arab_noble_cloth_4 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789428 -1 216172782113789408 -1 0 -1 0 
+
+ itm_south_arab_noble_cloth_5 Arabian_Noble_Striped_Tunic Arabian_Noble_Striped_Tunic 1  south_arab_noble_cloth_5 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789403 216172782113789418 0 -1 0 
+
+ itm_south_arab_noble_cloth_6 Arabian_Royal_Tunic_with_Purple_Cloak Arabian_Royal_Tunic_with_Purple_Cloak 1  south_arab_noble_cloth_6 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789408 -1 0 -1 0 
+
+ itm_south_arab_noble_cloth_7 Arabian_Royal_Ibex_Tunic Arabian_Royal_Ibex_Tunic 1  south_arab_noble_cloth_7 0  553713677 0 585 123731968 2.500000 120 0 7 9 0 0 0 0 0 0 0 0
+ 3
+ 16 24 14
+1
+-50.000000  1 1 8 936748722493063939 216172782113789393 -1 216172782113789408 -1 0 -1 0 
+
+ itm_arabian_padded_armor_1 Arabian_Padded_Armour Arabian_Padded_Armour 1  arab_padded_1 0  16842765 0 3499 123731968 29.000000 100 0 44 10 8 0 0 0 0 0 0 0
  8
  12 21 22 13 23 16 24 14
 1
 -50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
 
- itm_arabian_lamellar_armor_2 Arabian_Lamellar_Armour Arabian_Lamellar_Armour 1  arab_lamellar_2 0  16842765 0 3763 123731968 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ itm_arabian_padded_armor_2 Arabian_Padded_Armour Arabian_Padded_Armour 1  arab_padded_2 0  16842765 0 3499 123731968 29.000000 100 0 44 10 8 0 0 0 0 0 0 0
  8
  12 21 22 13 23 16 24 14
 1
 -50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
 
- itm_arabian_lamellar_armor_3 Arabian_Lamellar_Armour Arabian_Lamellar_Armour 1  arab_lamellar_3 0  16842765 0 3763 123731968 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ itm_arabian_padded_armor_3 Arabian_Padded_Armour Arabian_Padded_Armour 1  arab_padded_3 0  16842765 0 3499 123731968 29.000000 100 0 44 10 8 0 0 0 0 0 0 0
  8
  12 21 22 13 23 16 24 14
 1
 -50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_arabian_armor_b Arabian_Lamellar_Armour Arabian_Lamellar_Armour 1  arabian_armor_b 0  16842765 0 3499 704643236 29.000000 100 0 44 10 8 0 0 0 0 0 0 0
- 8
- 13 23 21 22 12 14 16 24
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789403 216172782113789418 0 -1 0 
-
- itm_sarranid_mail_shirt Arabian_Lamellar_Armour Arabian_Lamellar_Armour 1  sarranian_mail_shirt 0  16842765 0 3499 704643236 29.000000 100 0 44 10 8 0 0 0 0 0 0 0
- 8
- 13 23 21 22 12 14 16 24
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789403 216172782113789418 0 -1 0 
 
  itm_syrian_scale_1 Syrian_Scale_Armour Syrian_Scale_Armour 1  syrian_scale_1 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
  6
@@ -3618,6 +3690,60 @@ itemsfile version 3
  itm_heavy_syrian_scale_3 Heavy_Syrian_Scale_Armour Heavy_Syrian_Scale_Armour 1  syrian_scale_6 0  16777229 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
  6
  13 23 21 22 12 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_syrian_scale_plain_1 Syrian_Scale_Armour Syrian_Scale_Armour 1  syrian_scale_plain_1 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ 6
+ 13 23 21 22 12 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_syrian_scale_plain_2 Syrian_Scale_Armour Syrian_Scale_Armour 1  syrian_scale_plain_2 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ 6
+ 13 23 21 22 12 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_syrian_scale_plain_3 Syrian_Scale_Armour Syrian_Scale_Armour 1  syrian_scale_plain_3 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ 6
+ 13 23 21 22 12 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_heavy_syrian_scale_plain_1 Heavy_Syrian_Scale_Armour Heavy_Syrian_Scale_Armour 1  syrian_scale_plain_4 0  16777229 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ 6
+ 13 23 21 22 12 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_heavy_syrian_scale_plain_2 Heavy_Syrian_Scale_Armour Heavy_Syrian_Scale_Armour 1  syrian_scale_plain_5 0  16777229 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ 6
+ 13 23 21 22 12 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_heavy_syrian_scale_plain_3 Heavy_Syrian_Scale_Armour Heavy_Syrian_Scale_Armour 1  syrian_scale_plain_6 0  16777229 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
+ 6
+ 13 23 21 22 12 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_arabian_scale_armor_1 Arabian_Scale_Armour Arabian_Scale_Armour 1  arab_scale_plain_1 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ 3
+ 13 16 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_arabian_scale_armor_2 Arabian_Scale_Armour Arabian_Scale_Armour 1  arab_scale_plain_2 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ 3
+ 13 16 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_arabian_scale_armor_3 Arabian_Scale_Armour Arabian_Scale_Armour 1  arab_scale_plain_3 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
+ 3
+ 13 16 14
 1
 -50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
 
@@ -3668,6 +3794,24 @@ itemsfile version 3
  21 14
 1
 -50.000000  1 1 8 936748722493063939 -1 -1 216172782113789403 216172782113789418 0 -1 0 
+
+ itm_palmyran_tunic_1 Palmyrene_Tunic Palmyrene_Tunic 1  palmyrene_tunic_1 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
+ 3
+ 12 21 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_palmyran_tunic_2 Palmyrene_Tunic Palmyrene_Tunic 1  palmyrene_tunic_2 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
+ 3
+ 12 21 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
+
+ itm_palmyran_tunic_3 Palmyrene_Tunic Palmyrene_Tunic 1  palmyrene_tunic_3 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
+ 3
+ 12 21 14
+1
+-50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
 
  itm_palmyran_lamellar_armor Palmyrene_Lamellar_Armour Palmyrene_Lamellar_Armour 1  palmyrene_lamellar_1 0  16842765 0 3763 123731968 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
  6
@@ -8304,6 +8448,51 @@ itemsfile version 3
  16 24 14
 0
 
+ itm_nabatean_pointed_shield_flower Pointed_Nabatean_Flower_Shield Pointed_Nabatean_Flower_Shield 1  nabatean_pointed_shield_flower 0  327687 4831838208 321 167772194 2.000000 60 0 26 0 0 375 95 80 38 0 0 0
+ 2
+ 16 14
+0
+
+ itm_nabatean_pointed_shield_branches Pointed_Nabatean_Branch_Shield Pointed_Nabatean_Branch_Shield 1  nabatean_pointed_shield_branches 0  327687 4831838208 321 167772194 2.000000 60 0 26 0 0 375 95 80 38 0 0 0
+ 2
+ 16 14
+0
+
+ itm_syrian_pointed_shield_ornament Pointed_Syrian_Ornamented_Shield Pointed_Syrian_Ornamented_Shield 1  syrian_pointed_shield_ornament 0  327687 4831838208 321 167772194 2.000000 60 0 26 0 0 375 95 80 38 0 0 0
+ 2
+ 21 14
+0
+
+ itm_gerrhaean_pointed_shield_leaves Pointed_Gerrhaean_Leaf_Shield Pointed_Gerrhaean_Leaf_Shield 1  gerrhaean_pointed_shield_leaves 0  327687 4831838208 321 167772194 2.000000 60 0 26 0 0 375 95 80 38 0 0 0
+ 2
+ 16 14
+0
+
+ itm_arabian_pointed_shield_lattice Pointed_Arabian_Lattice_Shield Pointed_Arabian_Lattice_Shield 1  arabian_pointed_shield_lattice 0  327687 4831838208 194 167772194 1.250000 60 0 22 0 0 340 95 80 38 0 0 0
+ 2
+ 16 14
+0
+
+ itm_arabian_pointed_shield_cross Pointed_Arabian_Cross_Shield Pointed_Arabian_Cross_Shield 1  arabian_pointed_shield_cross 0  327687 4831838208 194 167772194 1.250000 60 0 22 0 0 340 95 80 38 0 0 0
+ 2
+ 16 14
+0
+
+ itm_arabian_pointed_shield_rings Pointed_Arabian_Shield Pointed_Arabian_Shield 1  arabian_pointed_shield_rings 0  327687 4831838208 125 167772194 1.000000 60 0 19 0 0 310 95 80 38 0 0 0
+ 3
+ 16 24 14
+0
+
+ itm_arabian_pointed_shield_plain_red Pointed_Arabian_Shield Pointed_Arabian_Shield 1  arabian_pointed_shield_plain_red 0  327687 4831838208 125 167772194 1.000000 60 0 19 0 0 310 95 80 38 0 0 0
+ 3
+ 16 24 14
+0
+
+ itm_arabian_pointed_shield_wicker Pointed_Arabian_Wicker_Shield Pointed_Arabian_Wicker_Shield 1  arabian_pointed_shield_wicker 0  327687 4831838208 194 167772194 1.250000 60 0 22 0 0 340 95 80 38 0 0 0
+ 4
+ 16 21 24 14
+0
+
  itm_illyrian_shield_large1 Illyrian_Shield Illyrian_Shield 1  esquareillyrian1 0  327687 6442450944 310 167772194 3.250000 10 0 22 0 0 340 95 99 49 0 0 0
  3
  13 23 14
@@ -9754,129 +9943,6 @@ itemsfile version 3
  0
 1
 -52.000000  14 2071 1 1224979098644774912 2124 1 1 1710 2 2 1224979098644774912 710 3 72057594037927955 1 2 1718 2 1224979098644774913 1224979098644774912 2322 2 1 1224979098644774913 1106 1 1585267068834414593 500 3 360287970189642175 1224979098644774912 72057594037927955 4 0 32 2 72057594037927955 144115188075855917 2133 2 144115188075855920 1224979098644774912 2133 2 144115188075855917 72057594037927955 3 0 2105 2 144115188075855921 1 
-
- itm_arab_noble_tunic_3 Noble_Robe Noble_Robe 1  arabian_noble_cloth_3 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
- 6
- 13 23 21 22 12 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_palmyran_tunic_1 Palmyrene_Tunic Palmyrene_Tunic 1  palmyrene_tunic_1 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
- 3
- 12 21 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_palmyran_tunic_2 Palmyrene_Tunic Palmyrene_Tunic 1  palmyrene_tunic_2 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
- 3
- 12 21 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_palmyran_tunic_3 Palmyrene_Tunic Palmyrene_Tunic 1  palmyrene_tunic_3 0  553713677 0 533 0 1.500000 75 0 7 6 0 0 0 0 0 0 0 0
- 3
- 12 21 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_nabatean_pointed_shield_flower Pointed_Nabatean_Flower_Shield Pointed_Nabatean_Flower_Shield 1  nabatean_pointed_shield_flower 0  327687 4831838208 321 167772194 2.000000 60 0 26 0 0 375 95 80 38 0 0 0
- 2
- 16 14
-0
-
- itm_nabatean_pointed_shield_branches Pointed_Nabatean_Branch_Shield Pointed_Nabatean_Branch_Shield 1  nabatean_pointed_shield_branches 0  327687 4831838208 321 167772194 2.000000 60 0 26 0 0 375 95 80 38 0 0 0
- 2
- 16 14
-0
-
- itm_syrian_pointed_shield_ornament Pointed_Syrian_Ornamented_Shield Pointed_Syrian_Ornamented_Shield 1  syrian_pointed_shield_ornament 0  327687 4831838208 321 167772194 2.000000 60 0 26 0 0 375 95 80 38 0 0 0
- 2
- 21 14
-0
-
- itm_gerrhaean_pointed_shield_leaves Pointed_Gerrhaean_Leaf_Shield Pointed_Gerrhaean_Leaf_Shield 1  gerrhaean_pointed_shield_leaves 0  327687 4831838208 321 167772194 2.000000 60 0 26 0 0 375 95 80 38 0 0 0
- 2
- 16 14
-0
-
- itm_arabian_pointed_shield_lattice Pointed_Arabian_Lattice_Shield Pointed_Arabian_Lattice_Shield 1  arabian_pointed_shield_lattice 0  327687 4831838208 194 167772194 1.250000 60 0 22 0 0 340 95 80 38 0 0 0
- 2
- 16 14
-0
-
- itm_arabian_pointed_shield_cross Pointed_Arabian_Cross_Shield Pointed_Arabian_Cross_Shield 1  arabian_pointed_shield_cross 0  327687 4831838208 194 167772194 1.250000 60 0 22 0 0 340 95 80 38 0 0 0
- 2
- 16 14
-0
-
- itm_arabian_pointed_shield_rings Pointed_Arabian_Shield Pointed_Arabian_Shield 1  arabian_pointed_shield_rings 0  327687 4831838208 125 167772194 1.000000 60 0 19 0 0 310 95 80 38 0 0 0
- 3
- 16 24 14
-0
-
- itm_arabian_pointed_shield_plain_red Pointed_Arabian_Shield Pointed_Arabian_Shield 1  arabian_pointed_shield_plain_red 0  327687 4831838208 125 167772194 1.000000 60 0 19 0 0 310 95 80 38 0 0 0
- 3
- 16 24 14
-0
-
- itm_arabian_pointed_shield_wicker Pointed_Arabian_Wicker_Shield Pointed_Arabian_Wicker_Shield 1  arabian_pointed_shield_wicker 0  327687 4831838208 194 167772194 1.250000 60 0 22 0 0 340 95 80 38 0 0 0
- 4
- 16 21 24 14
-0
-
- itm_syrian_scale_plain_1 Syrian_Scale_Armour Syrian_Scale_Armour 1  syrian_scale_plain_1 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
- 6
- 13 23 21 22 12 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_syrian_scale_plain_2 Syrian_Scale_Armour Syrian_Scale_Armour 1  syrian_scale_plain_2 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
- 6
- 13 23 21 22 12 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_syrian_scale_plain_3 Syrian_Scale_Armour Syrian_Scale_Armour 1  syrian_scale_plain_3 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
- 6
- 13 23 21 22 12 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_heavy_syrian_scale_plain_1 Heavy_Syrian_Scale_Armour Heavy_Syrian_Scale_Armour 1  syrian_scale_plain_4 0  16777229 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
- 6
- 13 23 21 22 12 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_heavy_syrian_scale_plain_2 Heavy_Syrian_Scale_Armour Heavy_Syrian_Scale_Armour 1  syrian_scale_plain_5 0  16777229 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
- 6
- 13 23 21 22 12 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_heavy_syrian_scale_plain_3 Heavy_Syrian_Scale_Armour Heavy_Syrian_Scale_Armour 1  syrian_scale_plain_6 0  16777229 0 5400 704643236 36.000000 90 0 50 10 12 0 0 0 0 0 0 0
- 6
- 13 23 21 22 12 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_arabian_scale_armor_1 Arabian_Scale_Armour Arabian_Scale_Armour 1  arab_scale_plain_1 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
- 3
- 13 16 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_arabian_scale_armor_2 Arabian_Scale_Armour Arabian_Scale_Armour 1  arab_scale_plain_2 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
- 3
- 13 16 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
-
- itm_arabian_scale_armor_3 Arabian_Scale_Armour Arabian_Scale_Armour 1  arab_scale_plain_3 0  16777229 0 3763 704643236 31.250000 110 0 46 10 10 0 0 0 0 0 0 0
- 3
- 13 16 14
-1
--50.000000  1 1 8 936748722493063939 -1 -1 216172782113789413 -1 0 -1 0 
 
  itm_items_end Items_End Items_End 1  shield_round_a 0  0 0 1 0 0.000000 100 0 0 0 0 0 0 0 0 0 0 0
  0

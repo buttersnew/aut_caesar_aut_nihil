@@ -34,7 +34,7 @@ Melee: `nabatean_sword`, `old_spear`
 Ranged: `throwing_spears`
 Shields: `arabian_oval_shield`, `nabatean_shield_flower`, `nabatean_shield_branches`
 Headgear: `eastern_helm`, `desert_padded_hat_a`, `tuareg_new_1_green`, `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_green`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`
-Armor: `centurio_east_graves`, `archers_vest`, `sarranid_cavalry_robe`, `sarranid_mail_shirt`, `arabian_armor_b`
+Armor: `centurio_east_graves`, `archers_vest`, `sarranid_cavalry_robe`, `arabian_padded_armor`
 Horses: `camel`, `arabian_horse_a`, `arabian_horse_b`, `arabian_horse_c`
 
 ## Berber

@@ -146,7 +146,7 @@ Ranged: `arabian_bow`
 Ammo: `arrows`
 Shields: `arabian_oval_shield`, `nabatean_shield_flower`, `nabatean_shield_branches`
 Headgear: `desert_padded_hat_a`, `headcloth`, `tuareg_new_1_green`, `tuareg_new_1_blue`, `tuareg_new_1_red`, `tuareg_new_1_white`, `tuareg_new_2_green`, `tuareg_new_2_blue`, `tuareg_new_2_red`, `tuareg_new_2_white`
-Armor: `caligea`, `sarranid_mail_shirt`, `arabian_armor_b`, `archers_vest`, `skirmisher_armor`, `centurio_east_graves`
+Armor: `caligea`, `arabian_padded_armor`, `archers_vest`, `skirmisher_armor`, `centurio_east_graves`
 
 ## Syrian
 

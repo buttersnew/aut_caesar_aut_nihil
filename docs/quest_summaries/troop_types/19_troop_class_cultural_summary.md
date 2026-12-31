@@ -285,7 +285,7 @@ Main cultures: No single culture dominates; Britonic, Judean, Arabian, Berber, a
 Typical equipment by culture:
 - Britonic: Gallic spears, Celtic swords, javelins, Celtic shields, noble Britton helmets, heavier Celtic armor, and normal horses.
 - Judean: Old spears, javelins, round shields, Roman auxiliary or townguard helmets, Judean mail or scale, centurion-grade graves, and Parthian horses.
-- Arabian: Arabian swords or old spears, throwing spears, mixed round shields, Eastern helmets or padded desert hats, Sarranid mail shirts or cavalry robes, and Arabian horses or camels.
+- Arabian: Arabian swords or old spears, throwing spears, mixed round shields, Eastern helmets or padded desert hats, Arabian padded armour or cavalry robes, and Arabian horses or camels.
 - Berber and Garamantian: Numidian spears, Berber javelins, African shields, Eastern helmets or turbans, Numidian or Garamantian armor, centurion-grade graves, and Numidian horses.
 
 Common pattern: The class keeps javelins as its defining weapon but upgrades to stronger armor, better helmets, and more prestigious mounts.
@@ -296,7 +296,7 @@ Notable outliers: Arabian heavy skirmisher cavalry uniquely includes camel-mount
 
 The kingdoms around the Red Sea field four troop trees. Every troop has a base, an experienced and a veteran rank and upgrades only within its own line.
 
-- Southern Semitic (Himyar, Axum, Hadramawt, Ma'in): javelin skirmishers and slingers in desert tunics and turbans, bowmen with Arabian bows and barbed arrows, levy axemen with round shields, heavy spearmen in Arabian lamellar or mail with oval shields and pilos-with-turban helmets, camel archers, skirmisher cavalry with javelins and light spears, and noble cavalry with long lances on Arabian horses.
-- Arab (Nabatu, A'rab, Gerrha): archers and slingers in simple desert tunics, Bedouin and levy spearmen, javelin peltasts, heavy infantry in lamellar or mail with Sarranid helmets, camel riders with javelins, and skirmisher cavalry on Arabian horses.
+- Southern Semitic (Himyar, Axum, Hadramawt, Ma'in): javelin skirmishers and slingers in desert tunics and turbans, bowmen with Arabian bows and barbed arrows, levy axemen with round shields, heavy spearmen in Arabian padded armour with oval shields and pilos-with-turban helmets, camel archers, skirmisher cavalry with javelins and light spears, and noble cavalry with long lances on Arabian horses.
+- Arab (Nabatu, A'rab, Gerrha): archers and slingers in simple desert tunics, Bedouin and levy spearmen, javelin peltasts, heavy infantry in padded armour, rarely scale, with Sarranid helmets, camel riders with javelins, and skirmisher cavalry on Arabian horses.
 - Meroitic (Medewi): archers with Nubian war bows and African longbows, javelin skirmishers with feather bands, spearmen and macemen with African and Nubian kite shields, swordsmen in padded and light Nubian armour, and the royal guard in Numidian mail with long Nubian spears and Nubian or lion helmets.
 - Cushitic (Blemmyes): camel-mounted skirmishers with javelins, light spearmen and clubmen in Cushitic loincloths with hide or African round shields and feather bands. Experienced warriors add light Cushitic scale armour or clothing; veteran spearmen and clubmen wear Cushitic breastplates raided from traders, Romans and the Medewi.

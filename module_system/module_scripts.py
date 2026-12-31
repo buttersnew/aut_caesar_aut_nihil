@@ -77491,7 +77491,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_nabatean_sword_93"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_2"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_helmet1"),
-        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_3"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_padded_armor_3"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_centurio_east_graves"),
         (troop_set_inventory_slot, "trp_player", ek_horse, "itm_camel"),
         ## civilian
@@ -77503,7 +77503,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_southern_semitic_sword_91_noble"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_3"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_helmet1"),
-        (troop_set_inventory_slot, "trp_player", ek_body, "itm_sarranid_mail_shirt"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_padded_armor_2"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_eastern_shoe_r"),
         (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_a"),
         ## civilian
@@ -77515,7 +77515,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_nabatean_sword_90"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_nabatean_shield_flower"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_sarranid_mail_coif"),
-        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_2"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_padded_armor_2"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_centurio_east_graves"),
         (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_c"),
         ## civilian
@@ -77527,7 +77527,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_southern_semitic_sword_91_noble"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_southern_semitic_shield_bull"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_pilos_brass_with_turban_red"),
-        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_3"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_padded_armor_3"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_eastern_shoe_r"),
         (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_a"),
         ## civilian
@@ -77539,7 +77539,7 @@ scripts = scripts_hardcoded + [
         (troop_set_inventory_slot, "trp_player", ek_item_0, "itm_southern_semitic_sword_91_noble"),
         (troop_set_inventory_slot, "trp_player", ek_item_1, "itm_arabian_oval_shield_2"),
         (troop_set_inventory_slot, "trp_player", ek_head, "itm_pilos_brass_with_turban_yellow"),
-        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_lamellar_armor_1"),
+        (troop_set_inventory_slot, "trp_player", ek_body, "itm_arabian_padded_armor_1"),
         (troop_set_inventory_slot, "trp_player", ek_foot, "itm_eastern_shoe_y"),
         (troop_set_inventory_slot, "trp_player", ek_horse, "itm_arabian_horse_b"),
         ## civilian
