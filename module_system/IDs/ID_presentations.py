@@ -86,3 +86,4 @@ prsnt_select_minister = 84
 prsnt_ask_audience = 85
 prsnt_travel_port = 86
 prsnt_event_corruption_player = 87
+prsnt_chariot_health = 88

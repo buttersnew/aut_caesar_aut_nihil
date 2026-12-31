@@ -485,6 +485,13 @@ chariot_triggers = [
 ], [
     (call_script, "script_chariot_trigger", "spr_quadriga_chariot"),
 ]),
+(0.2, 0, 0, [
+    (neg|is_vanilla_warband),
+    (ge, "$g_player_chariot_agent", 0),
+    (neg|is_presentation_active, "prsnt_chariot_health"),
+], [
+    (start_presentation, "prsnt_chariot_health"),
+]),
 ]
 
 global_common_triggers = [
