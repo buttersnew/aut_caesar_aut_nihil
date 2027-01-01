@@ -127,6 +127,12 @@ slot_agent_is_poisoned              = 30
 
 slot_agent_is_blocked               = 31
 
+#overlay ids of prsnt_chariot_health, only set for the player agent
+slot_agent_chariot_bar_bg           = 32
+slot_agent_chariot_bar_fill         = 33
+slot_agent_chariot_bar_label        = 34
+slot_agent_chariot_bar_value        = 35
+
 ########################################################
 ##  FACTION SLOTS          #############################
 ########################################################
