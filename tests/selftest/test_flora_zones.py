@@ -44,13 +44,15 @@ class FloraZones(unittest.TestCase):
                 ("Augusta Emerita", -270, 4, "dry_mediterranean"), ("Tur", -3, 120, "pontic_steppe"),
                 ("Phasis", 105, 61, "humid_caucasus"), ("Ancyra", 59, 16, "anatolian_iranian"),
                 ("Hierosolyma", 87, -56, "levant_margin"), ("Thebae", 82, -121, "river_oasis"),
-                ("Ctesiphon", 161, -20, "river_oasis"), ("Palmyra", 110, -28, "desert")):
+                ("Ctesiphon", 161, -20, "river_oasis"), ("Palmyra", 110, -28, "desert"),
+                ("Axum", 171, -220, "savanna"), ("Zafar", 233, -194, "levant_margin"),
+                ("Ma'rib", 237, -177, "desert")):
             terrain, z = self.zones.map_position(MODULE, x, y)
             self.assertEqual(self.zones.zone_at(x, y, terrain, z), zone, name)
         self.assertIsNone(self.zones.zone_at(0, 0, 0))
-        # highlands that are desert on the map today: right as soon as the map gets other terrain
+        # the highlands of Aksum and South Arabia: the same zone on every open terrain but desert
         for terrain in (2, 3, 4):
-            self.assertEqual(self.zones.zone_at(183, -227, terrain, 3.5), "savanna")          # Axum
+            self.assertEqual(self.zones.zone_at(171, -220, terrain, 3.5), "savanna")          # Axum
             self.assertEqual(self.zones.zone_at(233, -194, terrain, 3.5), "levant_margin")    # Zafar
 
     def test_scatter(self):

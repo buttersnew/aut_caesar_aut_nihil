@@ -11472,10 +11472,17 @@ simple_triggers = [
     (try_begin),
         (eq, "$enlisted_party", -1), #no freelancer
         (party_get_current_terrain, ":terrain", "p_main_party"),
+        (assign, ":save_fpm", 1),
+        (convert_to_fixed_point, ":save_fpm"),
+        (set_fixed_point_multiplier, 100),
+        (party_get_position, pos1, "p_main_party"),
+        (position_get_y, ":pos_y", pos1),
+        (set_fixed_point_multiplier, ":save_fpm"),
         (try_begin),
             (this_or_next|eq, "$g_cur_month", 12),
             (this_or_next|eq, "$g_cur_month", 1),
             (eq, "$g_cur_month", 2),
+            (ge, ":pos_y", -13000), # no cold winter in Nubia, Aksum and South Arabia
             (neq, ":terrain", rt_snow),
             (neq, ":terrain", rt_snow_forest),
             (neq, ":terrain", rt_desert),

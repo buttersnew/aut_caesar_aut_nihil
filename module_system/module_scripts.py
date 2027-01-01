@@ -78097,6 +78097,9 @@ scripts = scripts_hardcoded + [
         (assign, reg1, region_nile),
     (else_try), # sudan/savane
         (le, ":y", -17500),
+        # not the highlands of South Arabia (Zafar, Sana'a)
+        (this_or_next|neg|is_between, ":x", 20000, 30000),
+        (neg|is_between, ":y", -22200, -13000),
         (this_or_next|eq, ":terrain_type", rt_steppe),
         (this_or_next|eq, ":terrain_type", rt_steppe_forest),
         (this_or_next|eq, ":terrain_type", rt_plain),
