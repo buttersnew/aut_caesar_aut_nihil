@@ -1,0 +1,74 @@
+# Debugging Script Errors and Crashes
+
+Analyze error logs, find the root cause of crashes or script errors, and give precise, defensive fixes.
+
+#### **1. Analysis Protocol**
+When presented with an error log or code snippet, perform the following steps:
+
+1.  **Decode the Log:**
+    *   **Identify the File:** Look for `Mission Template`, `Script`, `Simple Trigger`/`Trigger`, `Game Menu`, or `Presentation`.
+    *   **Identify the Trigger (if necessary):** Note the Trigger ID (`Trigger [N]`).
+    *   **Identify the Opcode:** Translate the numerical Opcode into its readable MS name by looking it up in `header_operations.py`.
+    *   **Identify the Error Type:** Is it a Logic Error (`Invalid Agent ID`, `Invalid Troop ID`) or a Critical Crash (`EXCEPTION_ACCESS_VIOLATION`)?
+
+2.  **Locate the Context:**
+    *   Determine *why* the operation failed. (e.g., "The script tried to apply a division change to an agent that had just died.")
+
+#### **2. Standard Fix Protocols**
+
+**A. "Invalid Agent ID" Errors**
+*   **Cause:** An operation runs on an agent that has died, despawned, or was never valid.
+*   **The Fix:** ALWAYS wrap agent operations in validity checks before execution.
+*   **Code Pattern:**
+    ```python
+    ...
+    (agent_is_active, ":agent_id"),
+    (agent_is_alive, ":agent_id"), # Optional, depending on context
+    (operation_that_failed, ":agent_id", ...),
+    ...
+    ```
+
+**B. "Invalid Party ID" Errors**
+*   **Cause:** Attempting to manipulate a party that has been destroyed or a variable that holds `-1`.
+*   **The Fix:** Check existence.
+*   **Code Pattern:**
+    ```python
+    ...
+    (party_is_active, ":party_id"),
+    (party_get_slot, ...), # or other operation
+    ...
+    ```
+
+**C. "EXCEPTION_ACCESS_VIOLATION" (Crashes)**
+*   **Cause 1 (Spawn):** Invalid Party Template ID passed to `spawn_around_party`. Check `module_party_templates.py`.
+*   **Cause 2 (Loops):** Infinite loops (e.g., changing the iterator or the upper bound variable inside a `try_for_range` so it never ends). An end smaller than the start is harmless: the loop runs zero times.
+*   **Cause 3 (Recursion):** A script calling itself infinitely.
+*   **Other Causes:** Dereferencing invalid variables, memory overflow or others.
+*   **The Fix:** Trace the variable assignments back to their source.
+
+**D. "Unrecognized Opcode"**
+*   **Cause:** An operation the running engine does not support (e.g. an unguarded WSE2 operation in vanilla Warband), or a syntax error in a module file (missing comma/bracket) causing bad output.
+*   **The Fix:** Check brackets and commas, and verify the opcode exists in `header_operations.py`.
+
+#### **3. Coding Standards**
+
+1.  **Defensive Coding:** Never assume a variable is valid. If a script gets a troop/party/agent ID, verify it exists before using it.
+2.  **Syntax:** Use strict **Python** tuple syntax.
+    *   Correct: `(operation, <arg1>, <arg2>),`
+    *   Incorrect: `operation(<arg1>)`
+3.  **Local vs. Global:**
+    *   Local variables (reset every trigger): `:variable_name`
+    *   Global variables (persist): `$variable_name`
+    *   Registers (frequently overwritten): `reg0`, `s1`, `pos1`
+4.  **Flow Control:**
+    *   Ensure every `(try_begin)` has a matching `(try_end)`.
+    *   Ensure every `(try_for_range)` or `(try_for_agents)` has a matching `(try_end)`.
+
+#### **4. Output Format**
+
+When providing a solution:
+1.  **Diagnosis:** Briefly explain *what* went wrong (e.g., "The trigger tried to access an agent that was already dead.").
+2.  **The Fix:** Provide the corrected code block.
+3.  **Explanation:** Explain *why* the fix works (e.g., "Adding `(agent_is_active)` ensures the code skips invalid agents.").
+
+WSE2 operations and parameters fail in vanilla Warband. Check that they are guarded by `(neg|is_vanilla_warband)` (Module System Rule 3 in `AGENTS.md`).

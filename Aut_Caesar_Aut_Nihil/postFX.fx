@@ -13,7 +13,8 @@
 // ### 3. Code Quality & Readability
 // *   **Elimination of "Magic Numbers":** Hardcoded numerical constants were replaced with named `static const half` variables inside the `FinalScenePassPS` function. This makes the effects self-documenting and easy to tweak. Key examples include:
 //     *   `VIGNETTE_BLUR_INNER_RADIUS` and `VIGNETTE_BLUR_STRENGTH` for the vignette effect.
-//     *   `WARMTH_LERP` and `CONTRAST_POWER` for the color correction.
+//     *   `CONTRAST_POWER` for the color correction (the warmth strength is now `WarmthLerp`, postfxParams3.z).
+//     *   Per preset tuning in postfxParams3: x = highlight shoulder knee, y = midtone lift, z = warmth, w = palette.
 //     *   `SATURATION_MULTIPLIER` for the final palette adjustment.
 // *   **Code Reorganization and Commenting:** The main `FinalScenePassPS` function was restructured into a clean, numbered pipeline with comments explaining each step:
 //     1.  Sample Scene & Apply Gamma
@@ -79,6 +80,13 @@ static const float3 LUMINANCE_WEIGHTS = float3(0.299h, 0.587h, 0.114h);
 static const float min_exposure = 0.15f;
 static const float max_exposure = 3.0f;
 
+// Exposure of the final picture. The scene is brightened towards SCENE_MIDDLE, at most by
+// SCENE_MAX_EXPOSURE. In game the measured average is close to 0, so this maximum is what counts
+// (tested 23.12.2026). With 3.0, sunlit skin and cloth ended up at one flat brightness; with 1.35 the
+// picture was too dark.
+static const float SCENE_MIDDLE = 0.75f;
+static const float SCENE_MAX_EXPOSURE = 2.1f;
+
 #pragma warning(disable: 3571) // pow(f,e) warning
 
 // --- Sampler Definitions ---
@@ -136,22 +144,51 @@ float g_DOF_Range = 5.19876;
 #define BrightpassPostPower (postfxParams2.y)
 #define BlurStrenght 		(postfxParams2.z)
 #define BlurAmount 			(postfxParams2.w)
+#define ShoulderKnee 		(postfxParams3.x)	// highlights above this roll off softly instead of clipping at 1.0
+#define MidtoneLift 		(postfxParams3.y)	// 1.0 = off; above 1.0 brightens the midtones, 0.0 and 1.0 stay fixed
+#define WarmthLerp 			(postfxParams3.z)	// strength of the warm "Antique/Roman" colour shift
 #define Palette 			(postfxParams3.w)
 #define HDRRangeInv 		(1.0f / HDRRange)
 
 // --- Helper Functions ---
+static const float HIGHLIGHT_FADE = 0.75f; // 0 = highlights keep their colour, 1 = they fade to white
+
 half vignette(half2 pos, half inner, half outer)
 {
   half r = dot(pos,pos);
   return 1.0h - smoothstep(inner, outer, r);
 }
 
+// Soft highlight shoulder. Values below the knee are untouched; above it they approach 1.0
+// asymptotically instead of clipping. Two versions are mixed: scaling all channels by the same
+// factor keeps the hue (a bright blue sky stays blue), but alone it turns bright skin into flat
+// orange plastic. Rolling off every channel for itself lets bright colours fade towards white, as
+// light does on real skin, cloth and metal.
+// Branch-free because ps_2_b has no dynamic branching; the max() guards keep a knee of 1.0
+// (room 0) and black pixels (m 0) away from a division by zero.
+half3 highlight_shoulder(half3 c, half knee)
+{
+	half m = max(max(c.r, c.g), max(c.b, 1e-4h));
+	half room = max(1.0h - knee, 1e-3h);
+	half over = max(m - knee, 0.0h);
+	half3 same_hue = c * ((min(m, knee) + room * over / (over + room)) / m);
+	half3 over3 = max(c - knee, 0.0h);
+	half3 per_channel = min(c, knee) + room * over3 / (over3 + room);
+	return lerp(same_hue, per_channel, HIGHLIGHT_FADE);
+}
+
+// Midtone lift: a gamma curve that keeps 0.0 and 1.0 fixed. Gives back the overall brightness
+// that the highlight shoulder takes away. lift 1.0 leaves the colour unchanged.
+half3 midtone_lift(half3 c, half lift)
+{
+	return pow(max(c, 0.0h), 1.0h / lift);
+}
+
 half3 tonemapping(const half3 scene_color, const half2 luminanceAvgMax, const int tonemapOp)
 {
 	half lum_avg = luminanceAvgMax.x * LuminanceAverageScaler;
-	static const half MiddleValue = 0.85h;
-	half exposure = MiddleValue / (Epsilon + lum_avg);
-	exposure = clamp(exposure * HDRExposureScaler, min_exposure, max_exposure);
+	half exposure = SCENE_MIDDLE / (Epsilon + lum_avg);
+	exposure = clamp(exposure * HDRExposureScaler, min_exposure, SCENE_MAX_EXPOSURE);
 
 	half3 scene_color_exposed = scene_color * exposure;
 	half3 final_color;
@@ -493,34 +530,43 @@ half4 FinalScenePassPS(uniform const bool use_dof, uniform const int use_hdr, un
 		color = scene;
 
 		// 4. COLOR CORRECTION for "Antique/Roman" Look
-        static const half WARMTH_LERP = 0.20h;
-        static const half CONTRAST_POWER = 1.325h;
+        static const half CONTRAST_POWER = 1.12h;
 
 		half3 AlteredColor;
 		half greyscale = dot(color.rgb, LUMINANCE_WEIGHTS);
 		half HighTones = greyscale * greyscale;
 		half LowTones = (1.0h - greyscale) * (1.0h - greyscale);
 
-		// Boost reds and greens in highlights and mid-tones to create warmth.
-		AlteredColor.b = color.b * (1.0h + HighTones * 0.1h);
+		// Boost reds and greens in the darker tones to create warmth, and blue in the brighter
+		// tones. The blue boost fades out again towards the very brightest pixels, so bright
+		// skies keep their colour instead of being pushed to white.
+		half HighToneFade = saturate(1.0h - HighTones);
+		AlteredColor.b = color.b * (1.0h + HighTones * HighToneFade * 0.1h);
 		AlteredColor.g = color.g * (1.0h + LowTones * 0.05h);
 		AlteredColor.r = color.r * (1.0h + LowTones * 0.09h);
 
-		color.rgb = lerp(color.rgb, AlteredColor.rgb, WARMTH_LERP);
-		color.rgb = pow(color.rgb, CONTRAST_POWER); // Add a gentle contrast curve.
+		color.rgb = lerp(color.rgb, AlteredColor.rgb, WarmthLerp);
+		// Gentle contrast curve on the brightness only. Applied to each channel for itself it also
+		// raises the saturation a lot (red cloth lost its green and blue completely).
+		color.rgb *= pow(max(dot(color.rgb, LUMINANCE_WEIGHTS), 1e-4h), CONTRAST_POWER - 1.0h);
 
 		// Add bloom back in.
 		color.rgb += blur.rgb * BlurAmount;
 
 		// 5. TONEMAPPING
 		color.rgb = tonemapping(color.rgb, luminanceAvgMax, postfxTonemapOp);
+
+		// 6. HIGHLIGHT SHOULDER & MIDTONE LIFT
+		// After the exposure, so neither the exposure nor the bloom can push anything past 1.0.
+		color.rgb = highlight_shoulder(color.rgb, ShoulderKnee);
+		color.rgb = midtone_lift(color.rgb, MidtoneLift);
 	}
 	else
 	{
 		color = scene;
 	}
 
-	// 6. FINAL GAMMA & PALETTE CORRECTION
+	// 7. FINAL GAMMA & PALETTE CORRECTION
 	color.rgb = pow(color.rgb, (half3)output_gamma_inv.rgb);
 
 	int paletteChoice = Palette;
@@ -529,7 +575,7 @@ half4 FinalScenePassPS(uniform const bool use_dof, uniform const int use_hdr, un
         static const half SATURATION_MULTIPLIER = 1.15h;
         static const half DESATURATION_LERP = 0.90h;
 		half3 hsv = RGBtoHSV(color.rgb);
-		hsv.y *= SATURATION_MULTIPLIER;
+		hsv.y = saturate(hsv.y * SATURATION_MULTIPLIER);
 		color.rgb = HSVtoRGB(hsv);
 		half greyscale = dot(color.rgb, LUMINANCE_WEIGHTS);
 		color.rgb = lerp(greyscale, color.rgb, DESATURATION_LERP);

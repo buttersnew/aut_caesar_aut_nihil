@@ -4,7 +4,8 @@ on:
   push:
     branches: ["develop", "main"]
     paths:
-      - 'website/**'
+      - 'website_code/**'
+      - 'website_content/**'
   workflow_run:
     workflows: ["Create Pre-Release", "Create Release"]
     types:
@@ -30,6 +31,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Assemble site
+        run: |
+          set -e
+          # Remove stale build output from the runner, then lay out the published site.
+          # website_code/ is the site root; website_content/ provides images, gallery and data.
+          rm -rf _site
+          mkdir -p _site/images _site/gallery _site/data
+          cp -R website_code/. _site/
+          rm -rf _site/_blocks
+          cp -R website_content/images/. _site/images/
+          cp -R website_content/gallery/. _site/gallery/
+          cp -R website_content/data/. _site/data/
+
       - name: Generate Download Sections and final index.html
         id: build_html
         env:
@@ -48,13 +62,13 @@ jobs:
             RELEASE_DATE_ISO=$(echo "$RELEASE_INFO" | jq -r '.publishedAt')
             UPDATE_DATE=$(date -d "$RELEASE_DATE_ISO" +"%d.%m.%Y")
 
-            cat website/_blocks/stable_available.html | \
+            cat website_code/_blocks/stable_available.html | \
               sed "s|__VERSION__|$VERSION|g" | \
               sed "s|__UPDATE_DATE__|$UPDATE_DATE|g" | \
               sed "s|__MOD_URL__|$MOD_URL|g" | \
               sed "s|__MANUAL_URL__|$MANUAL_URL|g" > all_blocks.html
           else
-            cp website/_blocks/stable_unavailable.html all_blocks.html
+            cp website_code/_blocks/stable_unavailable.html all_blocks.html
           fi
 
           # --- PROCESS PRE-RELEASE ---
@@ -68,26 +82,26 @@ jobs:
             RELEASE_DATE_ISO=$(echo "$RELEASE_INFO" | jq -r '.publishedAt')
             UPDATE_DATE=$(date -d "$RELEASE_DATE_ISO" +"%d.%m.%Y")
 
-            cat website/_blocks/prerelease_available.html | \
+            cat website_code/_blocks/prerelease_available.html | \
               sed "s|__VERSION__|$VERSION|g" | \
               sed "s|__UPDATE_DATE__|$UPDATE_DATE|g" | \
               sed "s|__MOD_URL__|$MOD_URL|g" | \
               sed "s|__MANUAL_URL__|$MANUAL_URL|g" >> all_blocks.html
           else
-            cat website/_blocks/prerelease_unavailable.html >> all_blocks.html
+            cat website_code/_blocks/prerelease_unavailable.html >> all_blocks.html
           fi
 
           # --- ASSEMBLE THE FINAL index.html ---
-          cp website/index.template.html website/index.html
+          cp _site/index.template.html _site/index.html
           # Inject the combined blocks into the single placeholder
-          sed -i -e "/__DOWNLOAD_SECTIONS__/r all_blocks.html" -e "/__DOWNLOAD_SECTIONS__/d" website/index.html
+          sed -i -e "/__DOWNLOAD_SECTIONS__/r all_blocks.html" -e "/__DOWNLOAD_SECTIONS__/d" _site/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './website'
+          path: './_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

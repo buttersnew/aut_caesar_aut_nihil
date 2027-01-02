@@ -1,0 +1,62 @@
+name: Update Release Notes
+
+on:
+  push:
+    branches: ["develop", "main"]
+    paths:
+      - 'docs/changelog/*.md'
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to edit the release notes
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needed to diff the pushed range
+
+      - name: Find changelog files in this push
+        id: changed
+        run: |
+          before="${{ github.event.before }}"
+          if [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then
+            files=$(git show --pretty=format: --name-only "${{ github.sha }}" -- 'docs/changelog/*.md')
+          else
+            files=$(git diff --name-only "$before" "${{ github.sha }}" -- 'docs/changelog/*.md')
+          fi
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$files" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Update release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FILES: ${{ steps.changed.outputs.files }}
+        run: |
+          set -e
+          printf '%s\n' "$FILES" | while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            [ -f "$file" ] || continue
+            version=$(basename "$file" .md)
+            tag="v$version"
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              echo "No release $tag yet; skipping $file."
+              continue
+            fi
+            prerelease=$(gh release view "$tag" --json isPrerelease --jq .isPrerelease)
+            {
+              cat "$file"
+              echo
+              echo "---"
+              if [ "$prerelease" = "true" ]; then
+                echo "_This is a development build and may be unstable._"
+              else
+                echo "_This is the stable release._"
+              fi
+            } > release_notes.md
+            gh release edit "$tag" --notes-file release_notes.md
+            echo "Updated release notes of $tag from $file."
+          done
