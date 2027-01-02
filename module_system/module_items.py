@@ -2931,13 +2931,13 @@ items = [
     [(ti_on_init_item, [skin_arms_short_boots,]),], [fac_culture_arabian, fac_culture_south_semitic]],
 
 ["arabian_padded_armor_1", "Arabian Padded Armour", [("arab_padded_1", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
-    pants_linothorax_price, pants_linothorax_armor, imodbits_cloth,
+    pants_medium_armor_2_price, pants_medium_armor_2_armor, imodbits_cloth,
     [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
 ["arabian_padded_armor_2", "Arabian Padded Armour", [("arab_padded_2", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
-    pants_linothorax_price, pants_linothorax_armor, imodbits_cloth,
+    pants_medium_armor_2_price, pants_medium_armor_2_armor, imodbits_cloth,
     [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
 ["arabian_padded_armor_3", "Arabian Padded Armour", [("arab_padded_3", 0)], itp_merchandise|itp_type_body_armor|itp_covers_legs, 0,
-    pants_linothorax_price, pants_linothorax_armor, imodbits_cloth,
+    pants_medium_armor_2_price, pants_medium_armor_2_armor, imodbits_cloth,
     [(ti_on_init_item, [skin_very_short_boots,]),], [fac_culture_parthian, fac_culture_syrian, fac_culture_egyptian, fac_culture_roman, fac_culture_greek, fac_culture_arabian, fac_culture_south_semitic]],
 
 ["syrian_scale_1", "Syrian Scale Armour", [("syrian_scale_1", 0)], itp_type_body_armor|itp_covers_legs, 0,
